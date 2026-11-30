@@ -13,7 +13,9 @@ import { runUxmlSupportsStage } from '../v045/tabs/xml-cii-2019-standalone/xml-c
 import { applyEffectiveFactsToJob } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-workflow-service.js';
 import { normalizeWorkflowJob } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-workflow-types.js';
 import { engineChangeSteps } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-engine-changes.js';
-import { buildCiiSidecar, enrichedPlaces, sidecarFileName } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-sidecar.js';
+import { buildCiiSidecar, enrichedPlaces, sidecarFileName, sidecarIdChanges } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-sidecar.js';
+import { sidecarDownload } from '../v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-uxml-run-record-button.js';
+import { readZipEntries } from '../tabs/model-converters/converters/fbx/browser-zip.js';
 import { enrichedFromDocument } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-enriched.js';
 
 installWeightBasisXmlDom(globalThis);
@@ -46,8 +48,10 @@ function directDiff(base, final) {
 }
 function listed(sc) {
   const out = new Set();
+  // D2: an id's changes are its own plus those its branch's ids all share (nodeChangesByBranch).
+  const changes = sidecarIdChanges(sc);
   for (const n of [...sc.nodes.flatMap((x) => x.ids), ...sc.notInCii]) {
-    for (const c of n.changed || []) out.add(`${n.id} ${c.field}`);
+    for (const c of changes.get(n.id)) out.add(`${n.id} ${c.field}`);
     for (const s of n.supports || []) for (const c of s.changed || []) out.add(`${s.id} ${c.field}`);
   }
   for (const b of sc.branches) for (const c of b.changed) out.add(`${b.id} ${c.field}`);
@@ -152,6 +156,34 @@ test('EF-05: the supports of joined-away duplicate nodes are listed with them (r
   assert.ok(withSupports.length >= 25, String(withSupports.length));
   assert.deepEqual([...listed(sc)].sort(), [...directDiff(run.chain.base, rec.uxml)].sort(), 'values as before');
   assert.equal(sc.document.notRecorded, rec.notRecorded);
+  // D2 (E4b review N7): changes all ids of a branch share are listed once; the saved sidecar is smaller than the CII.
+  const ids = [...sc.nodes.flatMap((n) => n.ids), ...sc.notInCii];
+  assert.ok(sc.nodeChangesByBranch.length > 30, String(sc.nodeChangesByBranch.length));
+  const key = (c) => JSON.stringify([c.field, c.before, c.after, c.by]);
+  for (const b of sc.nodeChangesByBranch) {
+    const mine = ids.filter((i) => i.branch === b.branch);
+    assert.equal(b.ids, mine.length);
+    assert.ok(b.ids >= 2);
+    const shared = new Set(b.changed.map(key));
+    for (const i of mine) for (const c of i.changed || []) assert.ok(!shared.has(key(c)), `${i.id} ${c.field} is listed twice`);
+  }
+  const saved = sidecarDownload([sc]);
+  assert.equal(saved.type, 'application/json');
+  assert.ok(saved.data.length < doc.cii.length, `sidecar ${saved.data.length} chars, CII ${doc.cii.length}`);
+});
+
+test('D2 (E4b review N11): several models give one zip of their sidecars; one model, its JSON file', async () => {
+  const a = { model: 'A.xml', cii: { name: 'A.cii' }, nodes: [], notInCii: [] };
+  const b = { model: 'B 2.xml', cii: { name: 'B 2.cii' }, nodes: [], notInCii: [] };
+  const one = sidecarDownload([a]);
+  assert.deepEqual([one.fileName, one.type, JSON.parse(one.data)], ['A.cii.sidecar.json', 'application/json', a]);
+  const both = sidecarDownload([a, b], new Date(2026, 10, 30, 21, 5));
+  assert.equal(both.fileName, 'cii-sidecars_20261130_2105.zip');
+  assert.equal(both.type, 'application/zip');
+  const entries = await readZipEntries(both.data);
+  assert.deepEqual(entries.map((e) => e.name), ['A.cii.sidecar.json', 'B 2.cii.sidecar.json']);
+  const text = (e) => new TextDecoder().decode(e.bytes ?? e.data ?? e.content);
+  assert.deepEqual(entries.map((e) => JSON.parse(text(e))), [a, b]);
 });
 
 /** The CII's elements in order: [from, to] of each 15-line block of #$ ELEMENTS. */
