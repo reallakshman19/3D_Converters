@@ -118,7 +118,7 @@ export function nodeWallThicknessForSize(row, node, config) {
   return { value: null, source: 'no-class-row-for-node-size', key };
 }
 
-async function applyStandaloneProcessParity(xmlText, config, stagedJsonText, diagnostics) {
+async function applyStandaloneProcessParity(xmlText, config, stagedJsonText, diagnostics, { expectOnly = false } = {}) {
   const result = { xmlText, branchRows: [], nodeRows: [], expectedEntries: [], appliedFields: 0 };
   if (typeof DOMParser === 'undefined' || typeof XMLSerializer === 'undefined') {
     throw new Error('DOMParser/XMLSerializer is unavailable for standalone run parity enrichment.');
@@ -188,7 +188,9 @@ async function applyStandaloneProcessParity(xmlText, config, stagedJsonText, dia
 
       const mapped = nodeWeights.get(`${branchName}|${nodeNumber}`);
       const existingWeight = numeric(childText(node, 'Weight'));
-      if (mapped !== undefined && (existingWeight === null || existingWeight === 0) && setChildText(document, node, 'Weight', mapped)) {
+      // expectOnly (E5b): the XML already carries the run's weights, so a node whose weight is the mapped one is expected too.
+      const weightOpen = existingWeight === null || existingWeight === 0 || (expectOnly && existingWeight === Number(mapped));
+      if (mapped !== undefined && weightOpen && setChildText(document, node, 'Weight', mapped)) {
         result.appliedFields += 1;
         recordExpected(result.expectedEntries, {
           scope: 'node', branchName, nodeNumber, nodeOrdinal, path: ['Weight'], field: 'weight',
@@ -217,6 +219,16 @@ async function applyStandaloneProcessParity(xmlText, config, stagedJsonText, dia
   });
   result.xmlText = new XMLSerializer().serializeToString(document);
   return result;
+}
+
+/**
+ * E5b (Owner 30 Nov 2026): today's preview expectations (branch values, node class, rating, material, wall by node size,
+ * corrosion, mapped weights) for an XML that already carries them, the UXML stage's XML, without today's route.
+ * The XML is not changed: only branchRows, nodeRows and expectedEntries are returned.
+ */
+export async function expectStandaloneProcessParity(xmlText, config, stagedJsonText, diagnostics = []) {
+  const { branchRows, nodeRows, expectedEntries } = await applyStandaloneProcessParity(xmlText, config, stagedJsonText, diagnostics, { expectOnly: true });
+  return { branchRows, nodeRows, expectedEntries };
 }
 
 const WEIGHT_MATCH_MODULE_URL = new URL(
