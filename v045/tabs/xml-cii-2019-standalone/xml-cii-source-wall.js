@@ -77,6 +77,25 @@ export function restoreSourceWalls(xmlText, walls) {
   return out;
 }
 
+/**
+ * E5b (Owner 30 Nov 2026): the nodes whose wall the source XML states, found on an XML that may already carry it (the
+ * UXML stage's XML). Same keys as restoreSourceWalls, without its "already equal" skip and without writing anything.
+ */
+export function sourceWallTargets(xmlText, walls) {
+  if (!walls) return [];
+  const document = new DOMParser().parseFromString(String(xmlText || ''), 'application/xml');
+  if (document.getElementsByTagName('parsererror').length) return [];
+  const out = [];
+  for (const [name, branch] of namedBranches(document)) {
+    const keys = wallKeys(branch);
+    for (const [nodeOrdinal, node] of kids(branch, 'Node').entries()) {
+      const want = walls.get(`${name}#${keys[nodeOrdinal]}`);
+      if (want !== undefined) out.push({ branchName: name, nodeNumber: textOf(first(node, 'NodeNumber')), nodeOrdinal, value: want });
+    }
+  }
+  return out;
+}
+
 /** The run's parity check expects the kept source walls. */
 export function expectSourceWalls(entries, kept) {
   if (!kept?.length || !Array.isArray(entries)) return entries;

@@ -40,7 +40,8 @@ export async function buildUxmlRunRecord({ job, stageInputXml, stage, evidence, 
     hashes: { sourceXml: await sha(job?.sourceText), stageInputXml: await sha(stageInputXml), ciiInputXml: await sha(stage.xmlText),
       stagedJson: await sha(job?.stagedJsonText), supportConfig: await sha(job?.supportConfigJson) },
     parity: { ok: evidence?.ok === true, comparisons: evidence?.comparisons ?? null, mismatches: evidence?.mismatchCount ?? null },
-    compare: { equal: compare?.equal === true, nodesDiffer: compare?.nodesDiffer ?? null, fields: compare?.fields || {} },
+    // E5b (Owner 30 Nov 2026): null when today's route did not run (route on), so there was nothing to compare with.
+    compare: compare ? { equal: compare.equal === true, nodesDiffer: compare.nodesDiffer ?? null, fields: compare.fields || {} } : null,
     transferProtected: transferKept(job?.sourceText, stage.xmlText),
     // End-to-end plan E1 (19 Nov 2026): the step-10 UXML document's revisions and the nodes its gasket drop removed.
     document,
