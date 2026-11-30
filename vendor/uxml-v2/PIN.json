@@ -1,7 +1,7 @@
 {
  "source": "reallakshman19/XML_Compare_Utilities",
  "path": "uxml/v2",
- "commit": "01d7b72d15ccdf3c67923e8090cbcbcd507e2310",
+ "commit": "9dc2c7372f21c6cdefe3999f145195e16c03046b",
  "entries": [
   "supports/SupportsStage.js",
   "topology/GasketDropStage.js",
@@ -16,7 +16,7 @@
   "../UxmlPsi116SchemaMapper.js": "3758b787a9ac9b778acfb110afafbd639a1f3cf679b629707e90aae3fe2c6a80",
   "../UxmlTypes.js": "bb515d18246b8238216cdf83dc36ee7f9f37ba737cc9bfe602793a877721fe34",
   "../UxmlValidationGate.js": "d2ca3cfcd085996ff2190f499b0a8c4cd5e68d9e155fe755b85fcc5cd027c1cb",
-  "UxmlV2Kernel.js": "dae30f9337198ac51b8effcae31b8dc56450d7bc47c4c91c01cba3b4ba0538ce",
+  "UxmlV2Kernel.js": "0db196ef1fc3869096d20554110aa31abae95bf0cd1bbde1d976a32a3c20a193",
   "UxmlV2Psi116Reader.js": "574cb758eaef038de0f7ea1342317fbfe1fc635e1ab3427fe7356e02718fec52",
   "UxmlV2Psi116Writer.js": "557c772992e85f0dd8ea64b68faad854b478083d50486c64e0dd239c30118c17",
   "UxmlV2StageFile.js": "59f49906f19be131336e6fa3c6b481f85147e770a4a0fdca551d972aebb40879",
