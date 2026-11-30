@@ -57,7 +57,9 @@ test('a value the transfer protected is expected as the transfer wrote it, and k
 });
 
 // (1) The stage and today's preview follow the same rules, so no input makes them disagree; the hold is checked with one
-// planted wrong expectation (Node's module mocks, in a child process so this file's own modules stay real).
+// planted wrong expectation (Node's module mocks, in a child process so this file's own modules stay real). "Engine reads
+// UXML" is turned on in the child, so a released Run hands the engine its document: the control run (nothing planted) must
+// get one, the held Run must not (review of PR 446, round 1).
 test('a parity mismatch on the stage\'s XML holds the Run: no engine input', () => {
   const dir = new URL('../v045/tabs/xml-cii-2019-standalone/', import.meta.url).href;
   const script = `
@@ -67,20 +69,31 @@ test('a parity mismatch on the stage\'s XML holds the Run: no engine input', () 
     const real = await import(P + '?real');
     mock.module(P, { namedExports: { ...real, expectStandaloneProcessParity: async (...args) => {
       const r = await real.expectStandaloneProcessParity(...args);
+      if (!globalThis.plant) return r;
       const i = r.expectedEntries.findIndex((e) => e.scope === 'node' && [e.path].flat().join('/') === 'CorrosionAllowance');
       r.expectedEntries[i] = { ...r.expectedEntries[i], expected: '9.876' };
       return r;
     } } });
+    globalThis.localStorage = { getItem: (k) => (k === 'xmlCii.engineReadsUxml' ? 'on' : null) };
     const { installWeightBasisXmlDom } = await import(${JSON.stringify(new URL('../tabs/xml-cii-2019-standalone/workers/weight-basis-xml-dom.js', import.meta.url).href)});
     installWeightBasisXmlDom(globalThis);
     const { enrichStandaloneXmlForUxmlRoute } = await import(${JSON.stringify(dir + 'xml-cii-uxml-route.js')});
-    const out = await enrichStandaloneXmlForUxmlRoute({ sourceKind: 'xml', sourceName: 'golden-30.xml', stagedJsonText: '', supportConfigJson: '{}',
-      options: { outputMode: 'both' }, sourceText: readFileSync(${JSON.stringify(new URL('golden-30.xml', G30).pathname.replace(/^\/([A-Za-z]:)/, '$1'))}, 'utf8') });
-    process.stdout.write(JSON.stringify({ applied: out.applied, error: out.error, ok: out.evidence?.ok, mismatches: out.evidence?.mismatchCount,
-      engineUxml: out.engineUxml !== undefined, last: out.logs.at(-1) }));`;
-  const r = spawnSync(process.execPath, ['--experimental-test-module-mocks', '--no-warnings', '--input-type=module', '-e', script], { encoding: 'utf8' });
-  assert.equal(r.status, 0, r.stderr);
-  const held = JSON.parse(r.stdout);
+    const sourceText = readFileSync(new URL(${JSON.stringify(new URL('golden-30.xml', G30).href)}), 'utf8');
+    const run = async (plant) => {
+      globalThis.plant = plant;
+      const out = await enrichStandaloneXmlForUxmlRoute({ sourceKind: 'xml', sourceName: 'golden-30.xml', stagedJsonText: '',
+        supportConfigJson: '{}', options: { outputMode: 'both' }, sourceText });
+      return { applied: out.applied, error: out.error, ok: out.evidence?.ok, mismatches: out.evidence?.mismatchCount,
+        engineUxml: out.engineUxml !== undefined, last: out.logs.at(-1) };
+    };
+    process.stdout.write(JSON.stringify({ released: await run(false), held: await run(true) }));`;
+  const r = spawnSync(process.execPath, ['--experimental-test-module-mocks', '--no-warnings', '--input-type=module', '-e', script],
+    { encoding: 'utf8', timeout: 300000 });
+  assert.equal(r.status, 0, r.error ? String(r.error) : r.stderr);
+  const { released, held } = JSON.parse(r.stdout);
+  // Control: nothing planted, the Run is released and the engine gets the UXML document.
+  assert.equal(released.applied, true, released.error);
+  assert.equal(released.engineUxml, true);
   assert.equal(held.applied, false);
   assert.equal(held.ok, false);
   assert.equal(held.mismatches, 1);
