@@ -13,7 +13,7 @@ import { runUxmlSupportsStage } from '../v045/tabs/xml-cii-2019-standalone/xml-c
 import { applyEffectiveFactsToJob } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-workflow-service.js';
 import { normalizeWorkflowJob } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-workflow-types.js';
 import { engineChangeSteps } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-engine-changes.js';
-import { buildCiiSidecar, enrichedPlaces, hoistBranchChanges, sidecarFileName, sidecarIdChanges } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-sidecar.js';
+import { buildCiiSidecar, engineNodeNumber, enrichedPlaces, hoistBranchChanges, sidecarFileName, sidecarIdChanges } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-sidecar.js';
 import { sidecarDownload } from '../v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-uxml-run-record-button.js';
 import { readZipEntries } from '../tabs/model-converters/converters/fbx/browser-zip.js';
 import { enrichedFromDocument } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-enriched.js';
@@ -155,11 +155,35 @@ test('D3 (E4b review N6): an id the engine joined into another CII node names bo
   const at360 = sc.nodes.find((n) => n.cii === 360).ids.find((i) => i.joinedByEngine);
   const steps = sidecarIdChanges(sc).get(at360.id).filter((c) => c.field === 'NodeNumber');
   assert.deepEqual(steps.map((c) => [c.before, c.after, c.by[0].stage]), [['-1', '359', 'supports:01-parent-enrichment']]);
-  // Independent of the sidecar: every id the engine's node map puts at a CII node other than its final NodeNumber.
+  // Every id the engine's node map puts at a CII node other than its final NodeNumber (the hard-coded list above is
+  // what ties this to the engine's own join log: 359 -> 360, 770 -> 769).
   const num = new Map(rec.uxml.pipelines.flatMap((p) => p.components).map((c) => [c.uid, c.values.NodeNumber?.text]));
   const want = doc.nodeMap.nodes.flatMap((n) => n.ids.filter((id) => num.get(id) !== String(n.cii)));
   assert.deepEqual(sc.nodes.flatMap((n) => n.ids.filter((i) => i.joinedByEngine).map((i) => i.id)).sort(), want.sort());
   assert.ok(!sc.notInCii.some((i) => i.joinedByEngine), 'an id not written to the CII is not joined by the engine');
+  // Review of PR 448: the number is read as the engine reads it. " +0359 " is 359 to the engine (it still writes the id
+  // at 360), so it is the same join.
+  const edited = structuredClone(rec.uxml);
+  edited.pipelines.flatMap((p) => p.components).find((c) => c.uid === at360.id).values.NodeNumber.text = ' +0359 ';
+  // Also when the names step joined other ids into it (both kinds are listed: `joined` ids, `joinedByEngine` numbers).
+  const names = [...run.changes.names, { node: at360.id, from: ['u:planted'] }];
+  const sc2 = buildCiiSidecar({ chain: run.chain, engineDeltas: rec.deltas, finalDoc: edited, nodeMap: doc.nodeMap, names });
+  const id360 = sc2.nodes.find((n) => n.cii === 360).ids.find((i) => i.id === at360.id);
+  assert.deepEqual([id360.joinedByEngine, id360.joined], [{ from: 359, into: 360 }, ['u:planted']]);
+});
+
+test('D3 (review of PR 448): a NodeNumber is read as the engine\'s Python int() reads it', () => {
+  const texts = ['359', ' +0359 ', '0359', '\t360\n', '1_000', '1__0', '_1', '-5', '0', '+0', '359.0', '1e2', '', 'abc', '+-3', '3 6'];
+  const py = spawnSync(process.env.PYTHON || 'python', ['-c', `import json,sys
+def n(t):
+    try:
+        v = int(t.strip())
+    except ValueError:
+        return None
+    return v if v > 0 else None
+print(json.dumps([n(t) for t in json.load(sys.stdin)]))`], { input: JSON.stringify(texts), encoding: 'utf8' });
+  assert.equal(py.status, 0, py.stderr);
+  assert.deepEqual(texts.map(engineNodeNumber), JSON.parse(py.stdout));
 });
 
 test('EF-05: the supports of joined-away duplicate nodes are listed with them (review B2)', async () => {
@@ -184,6 +208,10 @@ test('EF-05: the supports of joined-away duplicate nodes are listed with them (r
     const shared = new Set(b.changed.map(key));
     for (const i of mine) for (const c of i.changed || []) assert.ok(!shared.has(key(c)), `${i.id} ${c.field} is listed twice`);
   }
+  // D3 (review of PR 448): EF-05's engine joins, 4- and 5-digit numbers (the engine's log: 3080 -> 10060,
+  // 10040 -> 4200, 10050 -> 4300, 10100 -> 3360; node 3080 has two ids).
+  assert.deepEqual(sc.nodes.flatMap((n) => n.ids.filter((i) => i.joinedByEngine).map((i) => `${i.joinedByEngine.from}->${i.joinedByEngine.into}`)).sort(),
+    ['10040->4200', '10050->4300', '10100->3360', '3080->10060', '3080->10060']);
   const saved = sidecarDownload([sc]);
   assert.equal(saved.type, 'application/json');
   assert.equal(saved.data, JSON.stringify(sc), 'written without indentation');
