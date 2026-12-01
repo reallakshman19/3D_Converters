@@ -20,6 +20,7 @@ import { documentRecord, step10Document } from '../../../vendor/uxml-v2/topology
 import { runStage, sha256Hex } from '../../../vendor/uxml-v2/UxmlV2Kernel.js';
 import { firstNameParts } from './xml-cii-joined-names.js';
 import { runSupportsUnderLocks } from '../../../vendor/uxml-v2/supports/SupportsUnderLocks.js';
+import { withoutIds } from '../../../vendor/uxml-v2/supports/SupportsAsChanges.js';
 import { changeList } from '../../../vendor/uxml-v2/supports/ChangeList.js';
 import { noteLockStage } from '../../../vendor/uxml-v2/transfer/TransferStage.js';
 import { readTransferNote, withoutTransferNote } from '../../../vendor/uxml-v2/transfer/TransferNote.js';
@@ -32,7 +33,7 @@ import { buildUxmlRunRecord, rememberUxmlRunRecord } from './xml-cii-uxml-run-re
 export const UXML_ROUTE_STORAGE_KEY = 'xmlCii.uxmlRoute';
 /** End-to-end plan E3 (Owner 21 Nov 2026): "Engine reads UXML", off unless turned on in step 10 of this browser. */
 export const ENGINE_UXML_STORAGE_KEY = 'xmlCii.engineReadsUxml';
-export const UXML_ROUTE_VENDOR = 'vendor/uxml-v2 (XML_Compare_Utilities 47283334)';
+export const UXML_ROUTE_VENDOR = 'vendor/uxml-v2 (XML_Compare_Utilities 2fa41945)';
 
 /**
  * The step-10 switch: in a browser, on unless it was turned off there (blocked storage: on, the default).
@@ -111,6 +112,7 @@ export async function runUxmlSupportsStage(job, extraOptions = {}) {
     stagedJsonText: String(job?.stagedJsonText ?? ''),
     supportConfig: parseConfig(options.supportConfigJson),
     masters: { materialMapRows },
+    restraintAudit: true, // E5c: the restraint audit's records (recordStageAudit below)
   });
   let changes = null;
   if (prepared.uxml) {
@@ -223,6 +225,29 @@ function blocked(out, message) {
   return out;
 }
 
+/** E5c: a sub-step's diagnostics as today's closure returned them (without the stage's supportsSubStep label). */
+const subStepDiagnostics = (result, name) => (result?.diagnostics || []).filter((d) => d?.supportsSubStep === name)
+  .map((d) => Object.fromEntries(Object.entries(d).filter(([k]) => k !== 'supportsSubStep')));
+
+/**
+ * E5c (Owner 1 Dec 2026, "Yes, build A"): the stage's restraint audit records go into the journal as today's route puts
+ * them there: each sub-stage's XML under today's stage name with today's details, then today's write events. The audit
+ * then names the staged JSON item and rule behind each restraint the stage added (not "pipeline-stage").
+ */
+function recordStageAudit(journal, result, job, extraOptions, config) {
+  const audit = result?.restraintAudit;
+  if (!journal || !audit) return;
+  const closureConfig = parseConfig(extraOptions?.supportConfigJson || job?.supportConfigJson || '{}');
+  const details = {
+    'dtxr-enrichment': { config },
+    'atta-default': { decision: 'existing-xml-ATTA-default', config: closureConfig, diagnostics: subStepDiagnostics(result, 'atta') },
+    'mds-closure': { config: closureConfig, diagnostics: subStepDiagnostics(result, 'mds') },
+    'transfer-supports': { diagnostics: (result.diagnostics || []).filter((d) => d?.type === 'transfer-supports') },
+  };
+  for (const [name, xmlText] of Object.entries(audit.stages)) recordActiveRestraintStage(journal, name, withoutIds(xmlText), details[name] || {});
+  journal.events.push(...audit.events);
+}
+
 /**
  * Switch on (E5b, Owner 30 Nov 2026): the UXML supports stage only; today's route does not run. Same result shape as
  * today's enricher: xmlText, applied, error, evidence, branchRows/nodeRows/expectedEntries, the restraint journal,
@@ -242,7 +267,7 @@ export async function enrichStandaloneXmlForUxmlRoute(job, extraOptions = {}) {
   if (typeof DOMParser === 'undefined' || typeof XMLSerializer === 'undefined') return blocked(out, 'DOMParser/XMLSerializer is unavailable.');
   const options = { ...standaloneParityOptions(job?.supportConfigJson, job?.options || {}), ...extraOptions };
   const config = parseConfig(options.supportConfigJson);
-  // The restraint audit's journal: the source, then the stage's XML as one recorded stage (its sub-steps are in the Run record).
+  // The restraint audit's journal: the source, the stage's sub-stages and write events (E5c), then the stage's XML.
   out.restraintAuditJournal = createActiveRestraintJournal(job);
   try {
     const { inspectActiveSourceExpectations } = await import('./xml-cii-active-source-expectations.js');
@@ -289,6 +314,7 @@ export async function enrichStandaloneXmlForUxmlRoute(job, extraOptions = {}) {
     return out;
   }
   out.applied = true;
+  recordStageAudit(out.restraintAuditJournal, stage.result, job, extraOptions, config);
   recordActiveRestraintStage(out.restraintAuditJournal, 'uxml-route', stageXml, { vendor: UXML_ROUTE_VENDOR });
   const supportWarnings = stageSupportWarnings(stage);
   out.diagnostics.push(...supportWarnings.warnings);

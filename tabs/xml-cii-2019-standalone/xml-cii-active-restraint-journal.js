@@ -54,9 +54,18 @@ export function activeAuditSource(journal,member,decision) {
     fields:copy(original?.attributes||{}),decision};
 }
 
+// E5c (Owner 1 Dec 2026): with the UXML route on, step 10's Enriched XML gives a joined node its "|" name history
+// ("PS-171034.1|PS-171034.6"); the node's own name and reference are the first part, which is what earlier stages hold.
+// Review of PR 449: only one side may carry the history; "A|B" and "A|C" are two nodes, as before.
+const sameText=(a,b)=>{
+  const x=String(a??''),y=String(b??'');
+  if(x===y)return true;
+  return x.includes('|')!==y.includes('|')&&x.split('|')[0]===y.split('|')[0];
+};
+
 function sameIdentity(a,b) {
-  return a.branchOccurrenceIndex===b.branchOccurrenceIndex&&a.branch===b.branch&&
-    a.position===b.position&&a.nodeName===b.nodeName&&a.componentRefNo===b.componentRefNo;
+  return a.branchOccurrenceIndex===b.branchOccurrenceIndex&&a.branch===b.branch&&a.position===b.position&&
+    sameText(a.nodeName,b.nodeName)&&sameText(a.componentRefNo,b.componentRefNo);
 }
 
 function corresponding(rows,target) {

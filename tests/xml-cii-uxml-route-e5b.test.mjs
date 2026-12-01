@@ -22,12 +22,17 @@ test('EF-05, route on: today\'s route does not run, and the parity check is toda
   const out = await enrichStandaloneXmlForUxmlRoute(job);
   assert.equal(out.applied, true, out.error);
   assert.equal(out.evidence.ok, true);
-  assert.deepEqual(out.restraintAuditJournal.stages.map((s) => s.name), ['uxml-route'], 'no stage of today\'s route was recorded');
+  // E5c: the restraint audit's journal holds the UXML stage's own sub-stages under today's names, then its XML.
+  const stages = out.restraintAuditJournal.stages;
+  assert.deepEqual(stages.map((s) => s.name), ['parent-enrichment', 'dtxr-enrichment', 'process-parity', 'atta-default', 'mds-closure', 'uxml-route']);
   assert.ok(out.logs.some((l) => /today's route did not run/.test(l)));
   assert.ok(!out.logs.some((l) => /^Standalone run parity|closure applied/.test(l)), 'no log line of today\'s route');
 
   const today = await enrichStandaloneXmlForRun(job);
   assert.equal(today.applied, true, today.error);
+  // Those sub-stages are the stage's (plain-data XML), not today's route's (DOM XML) under the same names.
+  const todays = new Map(today.restraintAuditJournal.stages.map((s) => [s.name, s.xmlText]));
+  for (const s of stages.slice(0, -1)) assert.notEqual(s.xmlText, todays.get(s.name), s.name);
   const expectedToday = new Map(today.expectedEntries.map((e) => [key(e), e.expected]));
   assert.equal(out.expectedEntries.length, today.expectedEntries.length);
   for (const e of out.expectedEntries) assert.equal(e.expected, expectedToday.get(key(e)), key(e));
