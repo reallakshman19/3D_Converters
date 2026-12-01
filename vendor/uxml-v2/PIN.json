@@ -1,7 +1,7 @@
 {
  "source": "reallakshman19/XML_Compare_Utilities",
  "path": "uxml/v2",
- "commit": "6b6feef3eda8a78436928a5b82b9524073d72020",
+ "commit": "2fa41945719dee84787d3dfc844afeed30c1c3d8",
  "entries": [
   "supports/SupportsStage.js",
   "topology/GasketDropStage.js",
@@ -58,7 +58,7 @@
   "supports/SupportTable.js": "601c80ed43df3f92420c0e60823fdde7e333a989b78f776efcf04830fe8aec40",
   "supports/SupportsAsChanges.js": "88c9fb5f2522e79ffa4922fe609efba2835da732f3ed282922930aa8a4fc8bee",
   "supports/SupportsChain.js": "6c7cdf46a8229168103f4d1bac14b37434db807a8d87de0d30da9bc9a99cda7e",
-  "supports/SupportsStage.js": "966da08c7b8f8ae3621de48bbcb4816d01b091da8f263f0db0d8c8d0cef850b3",
+  "supports/SupportsStage.js": "44321b59fbb2777cb917c1637676bac7fbe8dde2fbd8a1f4c6e73f502120d210",
   "supports/SupportsUnderLocks.js": "9e6dffc496d0a122c8b4dd53fcd0af5f6373e4b60bf46545a76ab236fe5972d7",
   "supports/UnmatchedSupports.js": "ff761f384ee182afcab42e25e77e3c7ad7a175a14c4333aa2d628ea8d31b626b",
   "supports/closures/AttaDefaultClosure.js": "e4c14edb6f06541d96ff60daa89154293e38ab3d9d7e184f06fc5c6a82f1a3cb",
