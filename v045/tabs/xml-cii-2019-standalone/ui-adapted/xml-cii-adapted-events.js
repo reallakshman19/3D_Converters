@@ -7,6 +7,7 @@ import { runStandaloneSupportTypeMapper } from '../xml-cii-support-type-mapper.j
 import { buildStandaloneOutputRunReadiness } from '../xml-cii-output-run-readiness.js';
 import { readTextFile } from '../xml-cii-workflow-ui-adapter.js?v=20261113-x4-1';
 import { downloadTextFile } from '../../../../tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-dom.js';
+import { ciiDownloadText } from '../../../converters/xml-cii-2019-standalone/cii-line-numbers.js';
 import { applyPreviewDiagnosticsAuditReport, applyStandaloneManualElementSideloadResult, applyStandaloneOutputRunReadiness, applyStandaloneRegexTesterResult, applyStandaloneResolverJsonTraceResult, applyStandaloneSupportTypeMapperResult, applyStandaloneWeightMatchResult, clearWorkflowResult, patchResolverJsonTraceConfig, resetWorkflowState, updateManualElementSideloadConfig, updateRegexTesterConfig, updateResolverJsonTraceConfig, updateSupportTypeMapperConfig, updateSupportTypeMapperTestInput, updateWeightMatchOverrides, updateWorkflowOptions, updateWorkflowState } from './xml-cii-adapted-state.js';
 import { detectXmlCiiWorkflowSourceKind, maskedFileName } from '../../../../tabs/xml-cii-2019-standalone/xml-cii-workflow-source-detect.js';
 import { bindImportMastersEvents, clearMasterContextFromUi, loadImportMastersFromUi } from './xml-cii-adapted-master-events.js?v=20261113-x4-1';
@@ -323,7 +324,8 @@ export async function stagedJsonTextFromState(state) {
 function artifactText(state, kind) {
   const report = state.outputRunReadinessReport || buildStandaloneOutputRunReadiness(state);
   if (kind === 'enriched') return { name: state.result?.enrichedName, text: state.result?.enrichedText, mime: 'application/xml;charset=utf-8' };
-  if (kind === 'cii') return { name: state.result?.ciiName, text: state.result?.ciiText, mime: 'text/plain;charset=utf-8' };
+  // E6 (PR 450 review round 1): the CII for CAESAR II, with "CII line number once per branch" applied when the Run had it on.
+  if (kind === 'cii') return { name: state.result?.ciiName, text: ciiDownloadText(state.result), mime: 'text/plain;charset=utf-8' };
   if (kind === 'diagnostics') return { name: 'xml-cii-diagnostics.json', text: JSON.stringify(state.result?.diagnostics || {}, null, 2), mime: 'application/json;charset=utf-8' };
   return { name: 'xml-cii-run-manifest.json', text: JSON.stringify(report.manifest || {}, null, 2), mime: 'application/json;charset=utf-8' };
 }

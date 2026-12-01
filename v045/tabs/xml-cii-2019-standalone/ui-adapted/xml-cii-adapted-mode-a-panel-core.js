@@ -1,5 +1,6 @@
 import { createElement } from '../../../../tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-dom.js';
 import { buildModeAPreflight, normalizeModeABatchState } from '../xml-cii-mode-a-batch.js?v=20260804-mode-a-v1';
+import { ciiDownloadText } from '../../../converters/xml-cii-2019-standalone/cii-line-numbers.js';
 
 function text(value) { return value === undefined || value === null ? '' : String(value); }
 
@@ -179,7 +180,8 @@ export function modeABatchArtifactValue(batchResult, sourceId, kind) {
   const row = batchResult?.sources?.find((item) => item.sourceId === sourceId);
   if (!row) return null;
   if (kind === 'enriched') return { name: row.result?.enrichedName || `${row.alias}.enriched.xml`, text: row.result?.enrichedText || '', mime: 'application/xml;charset=utf-8' };
-  if (kind === 'cii') return { name: row.result?.ciiName || `${row.alias}.cii`, text: row.result?.ciiText || '', mime: 'text/plain;charset=utf-8' };
+  // E6 (PR 450 review round 1): the CII for CAESAR II, with "CII line number once per branch" applied when the Run had it on.
+  if (kind === 'cii') return { name: row.result?.ciiName || `${row.alias}.cii`, text: ciiDownloadText(row.result) || '', mime: 'text/plain;charset=utf-8' };
   if (kind === 'diagnostics') return { name: `${row.alias}.diagnostics.json`, text: JSON.stringify(row.result?.diagnostics || {}, null, 2), mime: 'application/json;charset=utf-8' };
   if (kind === 'manifest') return { name: `${row.alias}.manifest.json`, text: JSON.stringify(row.sourceManifest || {}, null, 2), mime: 'application/json;charset=utf-8' };
   return null;

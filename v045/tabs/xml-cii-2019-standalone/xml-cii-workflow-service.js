@@ -12,6 +12,9 @@ import { noteEngineOnRunRecord, noteEnrichedOnRunRecord, noteSidecarOnRunRecord 
 import { enrichedFromDocument } from './xml-cii-uxml-enriched.js';
 import { buildCiiSidecar, sidecarFileName } from './xml-cii-uxml-sidecar.js';
 import {captureActiveRestraintAudit} from '../../../tabs/xml-cii-2019-standalone/xml-cii-active-restraint-audit.js';
+import { withCiiLineNumberOption } from './ui-adapted/xml-cii-line-number-switch.js';
+// E6 (PR 450 review round 1): the sidecar records the fingerprint of the CII file it goes beside (the downloaded one).
+import { ciiDownloadText } from '../../converters/xml-cii-2019-standalone/cii-line-numbers.js';
 
 function parseSupportConfig(raw) {
   try {
@@ -137,7 +140,10 @@ async function runWorkflow(job, runtime) {
   const engineJob = { ...factedJob, sourceText: parity.xmlText, ...(parity.engineUxml ? { engineUxml: parity.engineUxml } : {}),
     // E4: the engine then skips its Enriched XML pass over the XML; the Enriched XML is written from the document below.
     // Only when an Enriched XML is asked for (PR 440 review N2: "CII only" gives none, as today; engine.js checks the same).
-    ...(parity.engineUxml && parity.enrichedUxml && factedJob.options?.outputMode === 'both' ? { enrichedFromUxml: true } : {}) };
+    ...(parity.engineUxml && parity.enrichedUxml && factedJob.options?.outputMode === 'both' ? { enrichedFromUxml: true } : {}),
+    // E6 (Owner 1 Dec 2026): "CII line number once per branch" (off by default) is kept with the run's options; the engine
+    // records it on the result and the CII downloads apply it (PR 450 review round 1: the result's own CII stays in full).
+    options: withCiiLineNumberOption(factedJob.options) };
   const result = await runXmlCii2019StandaloneEngineJob(engineJob, runtime);
   assertModeBRunResult(factedJob, result, engineJob.sourceText);
   // E4: the engine's steps are recorded after the "|" names step (the Enriched XML's document), built once for both.
@@ -167,7 +173,7 @@ async function runWorkflow(job, runtime) {
     const ciiName = result.ciiName || `${String(engineJob.sourceName || 'model').replace(/\.[^.]+$/, '')}.cii`;
     try {
       if (!result.engineUxml.nodeMap) throw new Error(`the CII engine gave no node map${result.engineUxml.nodeMapError ? ` (${result.engineUxml.nodeMapError})` : ''}`);
-      const sidecar = buildCiiSidecar({ model: engineJob.sourceName, cii: { name: ciiName, sha256: await ciiSha256(result.ciiText) }, chain: parity.uxmlChain,
+      const sidecar = buildCiiSidecar({ model: engineJob.sourceName, cii: { name: ciiName, sha256: await ciiSha256(ciiDownloadText(result)) }, chain: parity.uxmlChain,
         engineDeltas: recorded?.deltas || [], finalDoc: recorded?.uxml || parity.enrichedUxml || parity.engineUxml, nodeMap: result.engineUxml.nodeMap,
         names: parity.uxmlChanges?.names || [], notRecorded: recorded?.notRecorded || 0,
         // T1: places only in an Enriched XML written from the document (its structure is the document's).
