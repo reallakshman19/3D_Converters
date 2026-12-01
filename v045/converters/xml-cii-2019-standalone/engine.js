@@ -3,6 +3,7 @@ import { buildStandaloneCiiInvocation, outputStem } from './invocation-builder.j
 import { applyStandaloneSifFacts } from '../../../tabs/xml-cii-2019-standalone/xml-cii-standalone-sif-apply.js';
 import { runPsi116TopologyStage, topologyRequested } from './topology-integration.js';
 import { carryTransferNote } from '../../tabs/xml-cii-2019-standalone/xml-cii-transfer-protection.js';
+import { writeCiiLineNumbersSameAsPrevious } from './cii-line-numbers.js';
 
 const PYODIDE_INDEX_URL = new URL('../../../vendor/pyodide/', import.meta.url).href;
 const SCRIPT_FILE_NAMES = Object.freeze([
@@ -251,6 +252,16 @@ export async function runXmlCii2019StandaloneEngine(job) {
       else if (deferEnriched) await xmlEnrichedPass();
       ciiText = cii.ciiText;
       ciiName = cii.ciiName;
+      // E6 (Owner 1 Dec 2026): with its switch on, the finished CII gives each element's line number only where a branch
+      // run starts and leaves it empty after ("same as previous", as CAESAR II writes it); nothing else changes.
+      if (sourceKind === 'xml' && normalizedJob.options?.ciiLineNumbers === 'first-of-branch') {
+        const lined = writeCiiLineNumbersSameAsPrevious(ciiText);
+        if (lined.ok) {
+          ciiText = lined.text;
+          stdout.push(`CII line numbers: written on ${lined.written} of ${lined.elements} elements (where a branch run starts); `
+            + `empty on the other ${lined.emptied} ("same as previous", as CAESAR II writes them).`);
+        } else stdout.push(`CII line numbers: written on every element as before (${lined.error}).`);
+      }
       postprocess.push({ branch: `${sourceKind}-cii`, outputName: ciiName, argv: cii.argv, inputSource: topology.ciiInputSource || 'original' });
     }
     const warnings = [];

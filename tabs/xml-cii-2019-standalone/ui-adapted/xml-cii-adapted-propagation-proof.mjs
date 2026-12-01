@@ -65,7 +65,10 @@ export function parseCiiEngineeringFields(text) {
     const block = rows.slice(i, i + 15);
     const endpoints = /^\s*([+-]?\d+(?:\.\d+)?)\s+([+-]?\d+(?:\.\d+)?)/.exec(block[0]);
     if (!endpoints) throw new Error('CII_ELEMENT_ENDPOINTS_INVALID');
-    const branch = /^\s*\d+\s+(.+?)\s*$/.exec(block[10]);
+    // E6 (Owner 1 Dec 2026): an empty line number ("0") is the previous element's ("same as previous", as CAESAR II
+    // writes it and step 10 writes it with "CII line number once per branch" on).
+    const branch = /^\s*0\s*$/.test(block[10]) ? (elements.length ? [null, elements.at(-1).branch] : null)
+      : /^\s*\d+\s+(.+?)\s*$/.exec(block[10]);
     if (!branch) throw new Error('CII_ELEMENT_BRANCH_MISSING');
     const r2 = fields(block[1]);
     const r4 = fields(block[3]);

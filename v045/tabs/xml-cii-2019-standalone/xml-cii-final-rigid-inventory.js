@@ -110,6 +110,9 @@ function finalElementBranchName(line) {
 function parseElements(lines, pointerCount) {
   if (lines.length % 15 !== 0) fail(`ELEMENTS has ${lines.length} rows, not a multiple of 15.`);
   const elements = [];
+  // E6 (Owner 1 Dec 2026): an empty line number is the previous element's ("same as previous", as CAESAR II writes it
+  // and step 10 writes it with "CII line number once per branch" on), so each element still names its branch.
+  let carriedBranch = '';
   for (let offset = 0; offset < lines.length; offset += 15) {
     const index = offset / 15 + 1;
     const first = elementGeometryFields(lines[offset], `ELEMENTS ${index} numeric geometry`);
@@ -132,7 +135,7 @@ function parseElements(lines, pointerCount) {
     if (!Number.isFinite(lengthMm)) fail(`ELEMENTS ${index} length is not finite.`);
     elements.push({ index, fromNode: String(fromNode), toNode: String(toNode),
       rigidPointer: pointer, lengthMm, outsideDiameterMm,
-      branchName: finalElementBranchName(lines[offset + 10]) });
+      branchName: (carriedBranch = finalElementBranchName(lines[offset + 10]) || carriedBranch) });
   }
   return elements;
 }
