@@ -145,6 +145,23 @@ test('the sidecar lists exactly what changed, node id wise, with the "|" name hi
   assert.ok([...want].some((x) => !listed(noNames).has(x)), 'the names step is needed');
 });
 
+test('D3 (E4b review N6): an id the engine joined into another CII node names both numbers; WSW node 360 shows both steps', async () => {
+  const { run, doc, rec } = await setup();
+  const sc = buildCiiSidecar({ model: 'WSW-2-RE-AFC.xml', chain: run.chain, engineDeltas: rec.deltas, finalDoc: rec.uxml,
+    nodeMap: doc.nodeMap, names: run.changes.names, conflicts: run.changes.conflicts });
+  const joined = sc.nodes.flatMap((n) => n.ids.filter((i) => i.joinedByEngine).map((i) => [i.joinedByEngine.from, i.joinedByEngine.into, n.cii]));
+  assert.deepEqual(joined.sort(), [[359, 360, 360], [770, 769, 769], [770, 769, 769]]);
+  // Node 360: a step numbered the id 359 (it was -1), the engine wrote it at 360.
+  const at360 = sc.nodes.find((n) => n.cii === 360).ids.find((i) => i.joinedByEngine);
+  const steps = sidecarIdChanges(sc).get(at360.id).filter((c) => c.field === 'NodeNumber');
+  assert.deepEqual(steps.map((c) => [c.before, c.after, c.by[0].stage]), [['-1', '359', 'supports:01-parent-enrichment']]);
+  // Independent of the sidecar: every id the engine's node map puts at a CII node other than its final NodeNumber.
+  const num = new Map(rec.uxml.pipelines.flatMap((p) => p.components).map((c) => [c.uid, c.values.NodeNumber?.text]));
+  const want = doc.nodeMap.nodes.flatMap((n) => n.ids.filter((id) => num.get(id) !== String(n.cii)));
+  assert.deepEqual(sc.nodes.flatMap((n) => n.ids.filter((i) => i.joinedByEngine).map((i) => i.id)).sort(), want.sort());
+  assert.ok(!sc.notInCii.some((i) => i.joinedByEngine), 'an id not written to the CII is not joined by the engine');
+});
+
 test('EF-05: the supports of joined-away duplicate nodes are listed with them (review B2)', async () => {
   const { run, doc, rec } = await setup('EF-05-PRO.TEST.xml', false);
   const sc = buildCiiSidecar({ model: 'EF-05-PRO.TEST.xml', chain: run.chain, engineDeltas: rec.deltas, finalDoc: rec.uxml,
