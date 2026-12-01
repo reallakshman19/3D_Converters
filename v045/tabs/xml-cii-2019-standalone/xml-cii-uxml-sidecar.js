@@ -17,9 +17,10 @@ const changeKey = (c) => JSON.stringify([c.field, c.before, c.after, c.by]);
 
 /**
  * D2: moves the changes every id of a branch shares (ids of `nodes` and `notInCii`, by their `branch`; at least two ids)
- * off the ids, in place, and returns them per branch: [{branch, ids (how many), changed}].
+ * off the ids, in place, and returns them per branch: [{branch, ids (how many), changed}]. A change most but not all ids
+ * share stays on each id.
  */
-function hoistBranchChanges(ids) {
+export function hoistBranchChanges(ids) {
   const byBranch = new Map();
   for (const i of ids) byBranch.set(i.branch, [...(byBranch.get(i.branch) || []), i]);
   const out = [];
@@ -38,7 +39,10 @@ function hoistBranchChanges(ids) {
   return out;
 }
 
-/** D2: each node id's full list of changes (its own and its branch's shared ones): Map id -> changed[]. */
+/**
+ * D2: each node id's full list of changes: Map id -> changed[]. The same changes as before D2, but not in the same order:
+ * its branch's shared ones first, then its own (review of PR 447; no reader depends on the order).
+ */
 export function sidecarIdChanges(sidecar) {
   const shared = new Map((sidecar?.nodeChangesByBranch || []).map((b) => [b.branch, b.changed]));
   const out = new Map();

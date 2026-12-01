@@ -13,7 +13,7 @@ import { runUxmlSupportsStage } from '../v045/tabs/xml-cii-2019-standalone/xml-c
 import { applyEffectiveFactsToJob } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-workflow-service.js';
 import { normalizeWorkflowJob } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-workflow-types.js';
 import { engineChangeSteps } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-engine-changes.js';
-import { buildCiiSidecar, enrichedPlaces, sidecarFileName, sidecarIdChanges } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-sidecar.js';
+import { buildCiiSidecar, enrichedPlaces, hoistBranchChanges, sidecarFileName, sidecarIdChanges } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-sidecar.js';
 import { sidecarDownload } from '../v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-uxml-run-record-button.js';
 import { readZipEntries } from '../tabs/model-converters/converters/fbx/browser-zip.js';
 import { enrichedFromDocument } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-enriched.js';
@@ -169,7 +169,32 @@ test('EF-05: the supports of joined-away duplicate nodes are listed with them (r
   }
   const saved = sidecarDownload([sc]);
   assert.equal(saved.type, 'application/json');
+  assert.equal(saved.data, JSON.stringify(sc), 'written without indentation');
   assert.ok(saved.data.length < doc.cii.length, `sidecar ${saved.data.length} chars, CII ${doc.cii.length}`);
+});
+
+test('D2 (review of PR 447): only changes every id of a branch shares move to the branch; each id\'s list comes back', () => {
+  const by = { stage: 'branch', rule: 'class' };
+  const ch = (field, after, b = by) => ({ field, before: null, after, by: b });
+  const ids = [
+    { id: 'a1', branch: 'A', changed: [ch('PipingClass', 'C1'), ch('Rating', '300'), ch('BoreMm', '100')] },
+    { id: 'a2', branch: 'A', changed: [ch('PipingClass', 'C1'), ch('Rating', '300'), ch('BoreMm', '100', { stage: 'engine', rule: 'x' })] },
+    { id: 'a3', branch: 'A', changed: [ch('Rating', '300'), ch('PipingClass', 'C1'), ch('BoreMm', '100')] },
+    { id: 'b1', branch: 'B', changed: [ch('PipingClass', 'C1')] },
+    { id: 'c1', branch: 'C', changed: [ch('PipingClass', 'C2')] },
+    { id: 'c2', branch: 'C' },
+  ];
+  const nodes = [{ cii: 10, ids: ids.slice(0, 2) }, { cii: 20, ids: [ids[3], ids[4]] }];
+  const notInCii = [ids[2], ids[5]];
+  const before = new Map(structuredClone(ids).map((i) => [i.id, i.changed || []]));
+  const nodeChangesByBranch = hoistBranchChanges([...nodes.flatMap((n) => n.ids), ...notInCii]);
+  // A: PipingClass and Rating on all three (a3 is in notInCii); BoreMm has another step on a2, so it stays on each id.
+  assert.deepEqual(nodeChangesByBranch, [{ branch: 'A', ids: 3, changed: [ch('PipingClass', 'C1'), ch('Rating', '300')] }]);
+  assert.deepEqual(ids.map((i) => i.changed?.map((c) => c.field) ?? null),
+    [['BoreMm'], ['BoreMm'], ['BoreMm'], ['PipingClass'], ['PipingClass'], null], 'B has one id; C\'s ids differ');
+  const key = (c) => JSON.stringify(c);
+  const back = sidecarIdChanges({ nodes, notInCii, nodeChangesByBranch });
+  for (const [id, list] of before) assert.deepEqual(back.get(id).map(key).sort(), list.map(key).sort(), id);
 });
 
 test('D2 (E4b review N11): several models give one zip of their sidecars; one model, its JSON file', async () => {
@@ -184,6 +209,10 @@ test('D2 (E4b review N11): several models give one zip of their sidecars; one mo
   assert.deepEqual(entries.map((e) => e.name), ['A.cii.sidecar.json', 'B 2.cii.sidecar.json']);
   const text = (e) => new TextDecoder().decode(e.bytes ?? e.data ?? e.content);
   assert.deepEqual(entries.map((e) => JSON.parse(text(e))), [a, b]);
+  // Review of PR 447: names that differ only by case would overwrite each other when unzipped on Windows.
+  const c = { model: 'a.xml', cii: { name: 'a.cii' }, nodes: [], notInCii: [] };
+  const d = { model: 'A_2.xml', cii: { name: 'A_2.cii' }, nodes: [], notInCii: [] };
+  assert.deepEqual(sidecarDownload([a, c, d]).files, ['A.cii.sidecar.json', 'a_2.cii.sidecar.json', 'A_2_2.cii.sidecar.json']);
 });
 
 /** The CII's elements in order: [from, to] of each 15-line block of #$ ELEMENTS. */

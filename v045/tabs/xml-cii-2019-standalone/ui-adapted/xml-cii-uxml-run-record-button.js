@@ -9,9 +9,19 @@ import { createModeAStoredZip } from '../../../../tabs/xml-cii-2019-standalone/u
 import { ciiSidecars, uxmlRunRecordFileText, uxmlRunRecords } from '../xml-cii-uxml-run-record.js';
 import { sidecarFileName } from '../xml-cii-uxml-sidecar.js';
 
+/** A zip entry name not used yet, ignoring case (Windows unzips "Pipe" and "pipe" to one file): name, name_2, ... */
+function uniqueName(name, used) {
+  const stem = name.replace(/\.cii\.sidecar\.json$/i, '');
+  let candidate = name;
+  for (let k = 2; used.has(candidate.toLowerCase()); k += 1) candidate = `${stem}_${k}.cii.sidecar.json`;
+  used.add(candidate.toLowerCase());
+  return candidate;
+}
+
 /** D2: what "Download CII sidecar" saves: one JSON file for one model, one zip of them for several. */
 export function sidecarDownload(sidecars, date = new Date()) {
-  const files = sidecars.map((s) => ({ name: sidecarFileName(s.cii?.name), content: JSON.stringify(s) }));
+  const used = new Set();
+  const files = sidecars.map((s) => ({ name: uniqueName(sidecarFileName(s.cii?.name), used), content: JSON.stringify(s) }));
   if (files.length === 1) return { fileName: files[0].name, type: 'application/json', data: files[0].content };
   const pad = (n) => String(n).padStart(2, '0');
   const stamp = `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}_${pad(date.getHours())}${pad(date.getMinutes())}`;
