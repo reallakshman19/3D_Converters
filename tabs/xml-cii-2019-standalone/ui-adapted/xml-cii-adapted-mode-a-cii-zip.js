@@ -1,3 +1,5 @@
+import { ciiDownloadText } from '../../../v045/converters/xml-cii-2019-standalone/cii-line-numbers.js';
+
 function text(value) {
   return value === undefined || value === null ? '' : String(value).trim();
 }
@@ -30,7 +32,9 @@ export function collectModeASuccessfulCiiFiles(batchResult = {}) {
   const used = new Set();
   const files = [];
   for (const row of batchResult?.sources || []) {
-    const content = row?.result?.ciiText;
+    // E6 (PR 450 review round 1): each CII as CAESAR II gets it, with "CII line number once per branch" applied when the
+    // Run had it on.
+    const content = ciiDownloadText(row?.result);
     if (row?.status !== 'SUCCEEDED' || typeof content !== 'string' || !content.length) continue;
     files.push({
       sourceId: text(row.sourceId),

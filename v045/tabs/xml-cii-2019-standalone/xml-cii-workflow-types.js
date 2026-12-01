@@ -198,6 +198,8 @@ export function normalizeWorkflowResult(partial = {}) {
     ciiText: partial.ciiText == null ? null : String(partial.ciiText),
     ciiName: partial.ciiName == null ? null : String(partial.ciiName),
     ...(partial.restraintAudit?{restraintAudit:partial.restraintAudit}:{}),
+    // E6 (PR 450 review round 1): the Run had "CII line number once per branch" on; the CII downloads apply it.
+    ...(partial.ciiLineNumbers === 'first-of-branch' ? { ciiLineNumbers: 'first-of-branch' } : {}),
     topologyFindingsText: String(partial.topologyFindingsText || ''),
     topologyFindingsName: String(partial.topologyFindingsName || ''),
     topologyFixPlanText: String(partial.topologyFixPlanText || ''),

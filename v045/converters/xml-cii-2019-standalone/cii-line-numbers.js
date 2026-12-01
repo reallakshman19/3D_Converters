@@ -1,8 +1,11 @@
-// E6 (Owner 1 Dec 2026, "Yes, build A"): "Same as previous" for the CII line number, as CAESAR II writes it.
+// E6 (Owner 1 Dec 2026): "Same as previous" for the CII line number, as CAESAR II writes it.
 // CAESAR II's own exports write an element's line number (row 11 of its 15-row ELEMENTS block) only where it changes and
 // leave it empty on the elements after it; a reader carries the last one written forward (XCU's transfer does the same,
-// u3b_core.carry_line_numbers). Step 10's writer writes it on every element. This pass runs once on the finished CII,
-// behind its own switch (off by default), and changes nothing else: every number stays in full.
+// u3b_core.carry_line_numbers). Step 10's writer writes it on every element. Behind its own switch (off by default), this
+// pass changes nothing else: every number stays in full.
+// Review round 1 of PR 450 (Owner "Yes, repair with B"): the app keeps its own CII with the line number on every element
+// (its checks, fingerprints, replays and preview read it); only the CII files that leave the app for CAESAR II get this
+// pass (ciiDownloadText below).
 // The line number is kept on the first element of each branch run: when it names another branch than the element
 // before, or the chain breaks (this element does not start at the previous one's TO node), so an element never takes its
 // line number from another branch.
@@ -61,4 +64,19 @@ export function writeCiiLineNumbersSameAsPrevious(ciiText) {
     previousTo = Number.isFinite(to) ? to : null;
   }
   return { ok: true, text: lines.join('\n'), elements: rows / 15, written, emptied };
+}
+
+/** The value a step 10 result carries (result.ciiLineNumbers) when its Run had the switch on (engine.js sets it). */
+export const CII_LINE_NUMBERS_ONCE_PER_BRANCH = 'first-of-branch';
+
+/**
+ * The CII text a download gives CAESAR II for a step 10 result: result.ciiText unchanged (the same value, even when
+ * missing) unless the Run had the switch on; then the line number only where a branch run starts. A CII the pass cannot
+ * read is given in full, as today.
+ */
+export function ciiDownloadText(result) {
+  const text = result?.ciiText;
+  if (result?.ciiLineNumbers !== CII_LINE_NUMBERS_ONCE_PER_BRANCH || typeof text !== 'string' || !text) return text;
+  const lined = writeCiiLineNumbersSameAsPrevious(text);
+  return lined.ok ? lined.text : text;
 }
