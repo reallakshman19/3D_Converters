@@ -6,8 +6,51 @@
 // engine read the document ("Engine reads UXML" on, Owner 21 Nov): it is built from the route's recorded steps (the
 // chain from the source read), the engine's recorded steps and the engine's node map, so nothing is re-run and the CII
 // is not touched.
+// D2 (Owner 30 Nov 2026, "Yes, start D2"; E4b review N7): a change every node id of a branch got alike (same field,
+// before, after and steps, e.g. PipingClass from the branch pass) is listed once, in `nodeChangesByBranch`, not on each
+// id; sidecarIdChanges() gives each id's full list again. Version 1 stays: XML_Compare_Utilities reads per id only id,
+// at, NodeName and ComponentRefNo, which every id keeps.
 export const SIDECAR_FORMAT = 'xml-cii-sidecar';
 export const SIDECAR_VERSION = 1;
+
+const changeKey = (c) => JSON.stringify([c.field, c.before, c.after, c.by]);
+
+/**
+ * D2: moves the changes every id of a branch shares (ids of `nodes` and `notInCii`, by their `branch`; at least two ids)
+ * off the ids, in place, and returns them per branch: [{branch, ids (how many), changed}]. A change most but not all ids
+ * share stays on each id.
+ */
+export function hoistBranchChanges(ids) {
+  const byBranch = new Map();
+  for (const i of ids) byBranch.set(i.branch, [...(byBranch.get(i.branch) || []), i]);
+  const out = [];
+  for (const [branch, list] of byBranch) {
+    if (list.length < 2) continue;
+    const counts = new Map();
+    for (const i of list) for (const c of new Map((i.changed || []).map((x) => [changeKey(x), x])).values()) counts.set(changeKey(c), (counts.get(changeKey(c)) || 0) + 1);
+    const shared = new Set([...counts].filter(([, n]) => n === list.length).map(([k]) => k));
+    if (!shared.size) continue;
+    out.push({ branch, ids: list.length, changed: list[0].changed.filter((c) => shared.has(changeKey(c))) });
+    for (const i of list) {
+      i.changed = i.changed.filter((c) => !shared.has(changeKey(c)));
+      if (!i.changed.length) delete i.changed;
+    }
+  }
+  return out;
+}
+
+/**
+ * D2: each node id's full list of changes: Map id -> changed[]. The same changes as before D2, but not in the same order:
+ * its branch's shared ones first, then its own (review of PR 447; no reader depends on the order).
+ */
+export function sidecarIdChanges(sidecar) {
+  const shared = new Map((sidecar?.nodeChangesByBranch || []).map((b) => [b.branch, b.changed]));
+  const out = new Map();
+  for (const i of [...(sidecar?.nodes || []).flatMap((n) => n.ids || []), ...(sidecar?.notInCii || [])]) {
+    out.set(i.id, [...(shared.get(i.branch) || []), ...(i.changed || [])]);
+  }
+  return out;
+}
 
 const textOf = (value) => (value == null ? null : String(value.text ?? ''));
 const history = (value) => (value == null || value.text === '' ? [] : String(value.text).split('|'));
@@ -162,6 +205,9 @@ export function buildCiiSidecar({ model, cii = {}, chain, engineDeltas = [], fin
     return [...out.values()];
   };
   const last = deltas.at(-1);
+  const nodes = nodeMap.nodes.map((n) => ({ cii: n.cii, ids: n.ids.map(node) }));
+  const notInCii = (nodeMap.notInCii || []).map((n) => ({ ...node(n.id), nodeNumber: n.nodeNumber }));
+  const nodeChangesByBranch = hoistBranchChanges([...nodes.flatMap((n) => n.ids), ...notInCii]);
   return {
     format: SIDECAR_FORMAT, version: SIDECAR_VERSION, model: String(model || 'model'), createdAt,
     cii: { name: cii.name || null, sha256: cii.sha256 || null },
@@ -172,8 +218,9 @@ export function buildCiiSidecar({ model, cii = {}, chain, engineDeltas = [], fin
       // Engine changes the document could not record (an added support row): counted here, not listed (E4b review N5).
       notRecorded: Number(notRecorded) || 0,
     },
-    nodes: nodeMap.nodes.map((n) => ({ cii: n.cii, ids: n.ids.map(node) })),
-    notInCii: (nodeMap.notInCii || []).map((n) => ({ ...node(n.id), nodeNumber: n.nodeNumber })),
+    nodes,
+    notInCii,
+    nodeChangesByBranch,
     removed: [...removed].filter(([, r]) => r.entity?.kind === 'component').map(([id, r]) => ({ id, branch: at.get(r.parent)?.branch ?? '',
       NodeName: history(r.entity?.values?.NodeName), ComponentRefNo: history(r.entity?.values?.ComponentRefNo), stage: r.stage, rule: r.rule,
       ...(joinedInto.has(id) ? { joinedInto: joinedInto.get(id) } : {}),
