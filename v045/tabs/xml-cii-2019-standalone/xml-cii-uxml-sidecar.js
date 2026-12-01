@@ -10,6 +10,9 @@
 // before, after and steps, e.g. PipingClass from the branch pass) is listed once, in `nodeChangesByBranch`, not on each
 // id; sidecarIdChanges() gives each id's full list again. Version 1 stays: XML_Compare_Utilities reads per id only id,
 // at, NodeName and ComponentRefNo, which every id keeps.
+// D3 (road map D3, E4b review N6): an id the engine wrote at a CII node other than its NodeNumber (the engine joined the
+// node into another) has `joinedByEngine: {from, into}`, so a step's renumbering and the engine's join both show. `from`
+// and `into` are CII node numbers; `joined` and `joinedInto` are UXML node ids (the names step's joins).
 export const SIDECAR_FORMAT = 'xml-cii-sidecar';
 export const SIDECAR_VERSION = 1;
 
@@ -50,6 +53,17 @@ export function sidecarIdChanges(sidecar) {
     out.set(i.id, [...(shared.get(i.branch) || []), ...(i.changed || [])]);
   }
   return out;
+}
+
+/**
+ * D3 (review of PR 448): a NodeNumber text as the CII engine reads it (uxml_tree._number: Python int() of the stripped
+ * text, so a sign, leading zeros and "_" between digits are fine, "359.0" is not); null unless above 0.
+ */
+export function engineNodeNumber(text) {
+  const t = String(text ?? '').trim();
+  if (!/^[+-]?\d+(?:_\d+)*$/.test(t)) return null;
+  const n = Number(t.replace(/_/g, ''));
+  return n > 0 ? n : null;
 }
 
 const textOf = (value) => (value == null ? null : String(value.text ?? ''));
@@ -182,10 +196,15 @@ export function buildCiiSidecar({ model, cii = {}, chain, engineDeltas = [], fin
   };
   // T1: places in the Enriched XML delivered with this CII ({sha256, xmlText}); none when it was not written from the document.
   const places = enriched?.xmlText ? enrichedPlaces(enriched.xmlText, finalDoc) : null;
-  const node = (id) => {
+  const node = (id, cii) => {
     const e = at.get(id)?.entity;
     const out = { id, branch: at.get(id)?.branch ?? '', NodeName: history(e?.values?.NodeName), ComponentRefNo: history(e?.values?.ComponentRefNo) };
     if (joinedFrom.get(id)?.length) out.joined = joinedFrom.get(id);
+    // D3 (E4b review N6): the engine joined this id's node into another CII node (WSW: a step set NodeNumber -1 -> 359,
+    // the engine wrote it at 360; island node 770 went into 769). With its changes (sidecarIdChanges), the id's history
+    // shows every step. The number is read as the engine reads it.
+    const number = engineNodeNumber(textOf(e?.values?.NodeNumber));
+    if (cii != null && number !== null && number !== cii) out.joinedByEngine = { from: number, into: cii };
     const changed = changedOf(values, id), locks = locksOf(e), supports = supportsOf(id);
     if (changed.length) out.changed = changed;
     if (locks.length) out.locks = locks;
@@ -205,8 +224,8 @@ export function buildCiiSidecar({ model, cii = {}, chain, engineDeltas = [], fin
     return [...out.values()];
   };
   const last = deltas.at(-1);
-  const nodes = nodeMap.nodes.map((n) => ({ cii: n.cii, ids: n.ids.map(node) }));
-  const notInCii = (nodeMap.notInCii || []).map((n) => ({ ...node(n.id), nodeNumber: n.nodeNumber }));
+  const nodes = nodeMap.nodes.map((n) => ({ cii: n.cii, ids: n.ids.map((id) => node(id, n.cii)) }));
+  const notInCii = (nodeMap.notInCii || []).map((n) => ({ ...node(n.id, null), nodeNumber: n.nodeNumber }));
   const nodeChangesByBranch = hoistBranchChanges([...nodes.flatMap((n) => n.ids), ...notInCii]);
   return {
     format: SIDECAR_FORMAT, version: SIDECAR_VERSION, model: String(model || 'model'), createdAt,
