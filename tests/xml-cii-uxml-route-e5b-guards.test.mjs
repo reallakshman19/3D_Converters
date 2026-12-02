@@ -16,7 +16,9 @@ installWeightBasisXmlDom(globalThis);
 const G30 = new URL('./fixtures/uxml-golden-30/', import.meta.url);
 const read = (name) => readFileSync(new URL(name, G30), 'utf8');
 const g30 = (extra = {}) => ({ sourceKind: 'xml', sourceName: 'golden-30.xml', sourceText: read('golden-30.xml'), stagedJsonText: '',
-  supportConfigJson: '{}', options: { outputMode: 'both' }, ...extra });
+  supportConfigJson: '{}',
+  // J plan: the drop and join off, so the comparison with today's route is like for like (GOLDEN-30 drops 8 nodes).
+  options: { outputMode: 'both', topology: { shortDropMm: false, endJoinMm: false } }, ...extra });
 const key = (e) => [e.scope, e.branchName, e.nodeNumber ?? '', e.nodeOrdinal ?? '', [e.path].flat().join('/')].join('|');
 const warnings = (out) => (out.diagnostics || []).filter((d) => d?.type === 'staged-support-unmatched').map((d) => `${d.code} ${d.message}`);
 const wallsBySize = (out) => (out.diagnostics || []).filter((d) => d?.type === 'standalone-node-wall-by-size').map((d) => JSON.stringify(d));
