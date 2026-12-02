@@ -5,6 +5,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { bindActionEvents } from '../v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-events.js';
 import { CII_LINE_NUMBERS_ONCE_PER_BRANCH, ciiDownloadText, EMPTY_LINE_NUMBER_ROW } from '../v045/converters/xml-cii-2019-standalone/cii-line-numbers.js';
+import { sourceWeightOriginalCiiName } from '../v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-source-weight-review.js';
+import { installFakeDom } from './helpers/step10-dom.mjs';
+import fs from 'node:fs';
 
 /** A step 10 container: one control per [action, label]; querySelector gives the first match, as a browser does. */
 function fakeContainer(controls) {
@@ -64,4 +67,61 @@ test('step 10: every Enriched, CII, Diagnostics and Run Manifest download contro
   const container = fakeContainer(kinds.flatMap((k) => [[`download-${k}`, 'first'], [`download-${k}`, 'second']]));
   bindActionEvents(container, { current: { result: {} } }, () => {});
   assert.deepEqual(container.controls.map((c) => c.listeners.length), kinds.flatMap(() => [1, 1]));
+});
+
+// PR 452 review notes (Owner "Yes, do the batch", 2 Dec 2026): the same check on step 10 as the app draws it
+// (renderStandaloneOutputRunPanel) and wires it (the v055 seam, then the whole v045 binder chain).
+// Run with no phase and with the Run phase (activePhaseId 'run' goes through Mode A's shared ref, as in the app).
+for (const activePhaseId of [undefined, 'run']) {
+  test(`step 10 as the app draws and wires it (phase ${activePhaseId || 'none'}): each CII button gets one handler and downloads the current CII`, async () => {
+    const dom = installFakeDom();
+    const saved = { create: URL.createObjectURL, revoke: URL.revokeObjectURL };
+    const files = [];
+    URL.createObjectURL = (blob) => { files.push({ blob }); return 'blob:test'; };
+    URL.revokeObjectURL = () => {};
+    try {
+      const { renderStandaloneOutputRunPanel } = await import('../v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-output-run.js');
+      const { bindV045WorkflowEvents } = await import('../tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-v055-seam.js');
+      const result = { ok: true, ciiName: 'model.cii', ciiText, ciiLineNumbers: CII_LINE_NUMBERS_ONCE_PER_BRANCH,
+        enrichedName: 'model.xml', enrichedText: '<model/>', diagnostics: {} };
+      const phase = activePhaseId ? { activePhaseId } : {};
+      const viewRef = { current: { ...phase, result } };
+      const card = document.createElement('div');
+      document.body.appendChild(card);
+      renderStandaloneOutputRunPanel(card, viewRef, () => {});
+      const ciiButtons = () => card.querySelectorAll('[data-action="download-cii"]');
+      assert.deepEqual(ciiButtons().map((b) => [b.textContent, b.disabled]), [['Download CII', false], ['Download .cii', false]]);
+      bindV045WorkflowEvents(card, viewRef, () => {});
+      // Look the buttons up again after wiring: a binder may replace a control (as the chain does for Run).
+      const buttons = ciiButtons();
+      assert.deepEqual(buttons.map((b) => [b.textContent, (b.listeners.click || []).length]),
+        [['Download CII', 1], ['Download .cii', 1]], 'one handler each, on the buttons in the page');
+      const createElement = document.createElement;
+      document.createElement = (tag) => { const node = createElement(tag); if (tag === 'a') node.click = function () { files.at(-1).name = this.download; }; return node; };
+      const [row, preview] = buttons;
+      row.click();
+      preview.click();
+      // A new Run result: the button downloads it, not the result it was wired with.
+      viewRef.current = { ...phase, result: { ...result, ciiText: ciiText.replace('/A', '/B'), ciiLineNumbers: undefined } };
+      preview.click();
+      const got = await Promise.all(files.map(async (f) => [f.name, await f.blob.text()]));
+      assert.deepEqual(got, [['model.cii', ciiDownloadText(result)], ['model.cii', ciiDownloadText(result)],
+        ['model.cii', ciiText.replace('/A', '/B')]]);
+      assert.notEqual(ciiDownloadText(result), ciiText, 'the downloads above are the shortened CII');
+    } finally {
+      URL.createObjectURL = saved.create; URL.revokeObjectURL = saved.revoke;
+      dom.restore();
+    }
+  });
+}
+
+test('source weight review: "Original CII" has its own file name, never the step 10 CII name', () => {
+  assert.equal(sourceWeightOriginalCiiName({ ciiName: 'GLRD-1000-PI-01_xml_to_cii2019_standalone.cii' }),
+    'GLRD-1000-PI-01_xml_to_cii2019_standalone_original.cii');
+  assert.equal(sourceWeightOriginalCiiName({ ciiName: 'A.CII' }), 'A_original.cii');
+  assert.equal(sourceWeightOriginalCiiName({ ciiName: 'model' }), 'model_original.cii');
+  assert.equal(sourceWeightOriginalCiiName({}), 'model_original.cii');
+  assert.equal(sourceWeightOriginalCiiName(null), 'model_original.cii');
+  const source = fs.readFileSync(new URL('../v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-source-weight-review.js', import.meta.url), 'utf8');
+  assert.match(source, /downloads\.originalCii\.addEventListener\('click',\(\)=>\{\s*if\(session&&current\(\)===result\)download\(sourceWeightOriginalCiiName\(result\),\s*session\.custody\.originalCii,/);
 });
