@@ -48,7 +48,8 @@ export function appendCiiLineNumberSwitch(actions, storage) {
   label.title = 'Off (default): the CII you download names the line number on every element. On: the downloaded CII names '
     + 'it only where a branch run starts (a new branch, or a break in the chain); the elements after it leave it empty, '
     + 'which CAESAR II reads as "same as previous", as in its own exports. Every other value is written in full. The app\'s '
-    + 'own CII, its checks and its preview keep the line number on every element.';
+    + 'own CII, its checks and its preview keep the line number on every element, and so do the revised CII files of the '
+    + 'weight tools (property editor, source weight review). A change applies from the next Run.';
   Object.assign(label.style, { display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: '6px',
     margin: '6px 0', fontSize: '12px', cursor: 'pointer' });
   const box = document.createElement('input');
