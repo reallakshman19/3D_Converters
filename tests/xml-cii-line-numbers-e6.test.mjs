@@ -232,3 +232,60 @@ test('E6: the switch is added once, and tells you when the browser cannot keep i
     if (saved === undefined) delete globalThis.document; else globalThis.document = saved;
   }
 });
+
+// E6 follow-up (PR 450 re-review notes, Owner "Yes, do the batch", 2 Dec 2026).
+test('E6: step 10 shows the switch under "Engine reads UXML", and its tooltip says what it leaves alone', () => {
+  // The app's step 10 is the v045 binder, reached through the v055 seam.
+  const read = (path) => fs.readFileSync(new URL(path, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  const seam = read('../tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-v055-seam.js');
+  assert.match(seam, /import \{ bindAdaptedWorkflowEvents as bindV045Events \} from '\.\.\/\.\.\/\.\.\/v045\/tabs\/xml-cii-2019-standalone\/ui-adapted\/xml-cii-adapted-events-mode-a-consolidated-review-v2\.js/);
+  const binder = read('../v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-events-mode-a-consolidated-review-v2.js');
+  assert.match(binder, /^import \{ appendCiiLineNumberSwitch \} from '\.\/xml-cii-line-number-switch\.js';/m);
+  assert.match(binder, /appendUxmlRouteSwitch\(actions\);\s*appendEngineUxmlSwitch\(actions\);\s*appendCiiLineNumberSwitch\(actions\);/);
+  assert.equal((binder.match(/appendCiiLineNumberSwitch\(/g) || []).length, 1, 'added in one place');
+  const saved = globalThis.document;
+  const page = fakePage();
+  globalThis.document = page.document;
+  try {
+    const label = appendCiiLineNumberSwitch(page.actions, null);
+    assert.equal(label.children[1].textContent, 'CII line number once per branch');
+    assert.match(label.title, /^Off \(default\)/);
+    assert.match(label.title, /revised CII files of the weight tools \(property editor, source weight review\)/);
+    assert.match(label.title, /A change applies from the next Run\.$/);
+  } finally {
+    if (saved === undefined) delete globalThis.document; else globalThis.document = saved;
+  }
+});
+
+test('E6: the engine records the switch only when the pass could read the CII; otherwise the Run has no flag', () => {
+  const engine = fs.readFileSync(new URL('../v045/converters/xml-cii-2019-standalone/engine.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+  const block = engine.match(/if \(sourceKind === 'xml' && normalizedJob\.options\?\.ciiLineNumbers === CII_LINE_NUMBERS_ONCE_PER_BRANCH\) \{([\s\S]*?)\n {6}\}\n/);
+  assert.ok(block, 'the E6 block');
+  assert.match(block[1], /const lined = writeCiiLineNumbersSameAsPrevious\(ciiText\);\s*if \(lined\.ok\) \{\s*ciiLineNumbers = CII_LINE_NUMBERS_ONCE_PER_BRANCH;/);
+  assert.match(block[1], /\} else stdout\.push\(`CII line numbers: on every element as before \(\$\{lined\.error\}\)\.`\);$/);
+  assert.equal((engine.match(/(?<!let )\bciiLineNumbers = /g) || []).length, 1, 'set in one place only');
+  assert.match(engine, /let ciiLineNumbers = null;/);
+  // What that branch sees: a CII the pass cannot read gives ok false, so no flag and the downloads stay full.
+  const broken = twoBranches().replace('             -1           -1\n', '');
+  assert.equal(writeCiiLineNumbersSameAsPrevious(broken).ok, false);
+  assert.equal(writeCiiLineNumbersSameAsPrevious(twoBranches()).ok, true);
+});
+
+test('E6: a line-number row is read only in the writer\'s layout (7 spaces, 5-wide length, one space, the name)', () => {
+  const row = (lead, size, gap, name) => `${lead}${size}${gap}${name}`.padEnd(EMPTY_LINE_NUMBER_ROW.length);
+  assert.equal(ciiLineNumberText(row('       ', '    2', ' ', '/A')), '/A');
+  assert.equal(ciiLineNumberText(row('       ', '    2', ' ', '/A') + '\r'), '/A');
+  assert.equal(ciiLineNumberText(EMPTY_LINE_NUMBER_ROW), '');
+  // Not the writer's layout: read as no line number, so the pass never empties it.
+  for (const bad of [row('       ', '    2', 'X', '/A'), row('       ', '    2', '', '/A'), row('      x', '    2', ' ', '/A'),
+    row('       ', '   -2', ' ', '/A'), row('       ', '    0', ' ', '/A'), row('       ', '  2.0', ' ', '/A'), '       ', '', null, undefined])
+    assert.equal(ciiLineNumberText(bad), '', JSON.stringify(bad));
+  // The length counts the name exactly, spaces inside included.
+  assert.equal(ciiLineNumberText(row('       ', '    6', ' ', '/A B C')), '/A B C');
+  assert.equal(ciiLineNumberText(row('       ', '    2', ' ', '/A B C')), '/A');
+  // In a file: an element whose row has no space after the length keeps its row; the next same-branch element is not emptied.
+  const odd = (from, to) => element(from, to, '/A').map((l, i) => (i === 10 ? row('       ', '    2', 'X', '/A') : l));
+  const out = writeCiiLineNumbersSameAsPrevious(cii([element(10, 20, '/A'), odd(20, 30), element(30, 40, '/A')]));
+  assert.deepEqual(out.text.split('\n').filter((l, i, all) => i > all.indexOf('#$ ELEMENTS') && (i - all.indexOf('#$ ELEMENTS') - 1) % 15 === 10).map(ciiLineNumberText), ['/A', '', '/A']);
+  assert.equal(out.emptied, 0);
+});
