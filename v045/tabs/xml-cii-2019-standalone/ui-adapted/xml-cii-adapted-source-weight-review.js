@@ -24,6 +24,11 @@ function download(name,text,mime){
   document.body.appendChild(link);link.click();link.remove();
   setTimeout(()=>URL.revokeObjectURL(url),0);
 }
+/** The source weight review's "Original CII" file name: <model>_original.cii, so it is never named like the step 10 CII
+ * download, which can differ from it ("CII line number once per branch"). Same naming as the re-extract package. */
+export function sourceWeightOriginalCiiName(result){
+  return String(result?.ciiName||'model.cii').replace(/(\.cii)?$/i,'_original.cii');
+}
 function add(parent,tag,text,attrs){const n=el(tag,text,attrs);parent.appendChild(n);return n;}
 function button(parent,text,attr){
   const b=add(parent,'button',text,{'type':'button',...attr});
@@ -584,7 +589,7 @@ export function installSourceBackedWeightReview({
       session.custody.engineXml,'application/xml;charset=utf-8');
   });
   downloads.originalCii.addEventListener('click',()=>{
-    if(session&&current()===result)download(result.ciiName||'original.cii',
+    if(session&&current()===result)download(sourceWeightOriginalCiiName(result),
       session.custody.originalCii,'text/plain;charset=utf-8');
   });
   downloads.ownershipR4bJson.addEventListener('click',()=>{
