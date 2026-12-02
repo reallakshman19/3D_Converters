@@ -200,7 +200,13 @@ export function bindActionEvents(container, stateRef, render) {
   onClick(container, 'load-import-masters', () => loadImportMastersFromUi(stateRef, render));
   onClick(container, 'clear-master-context', () => clearMasterContextFromUi(stateRef, render));
   onClick(container, 'run', () => runWorkflowFromUi(stateRef, render));
-  for (const kind of ['enriched', 'cii', 'diagnostics', 'manifest']) onClick(container, `download-${kind}`, () => downloadArtifact(stateRef.current, kind));
+  // Step 10 has two "download-cii" controls: the Download CII row and the CII preview's "Download .cii". onClick() binds only
+  // the first, so the preview button did nothing; every download control is bound (as the v055 binder does).
+  for (const kind of ['enriched', 'cii', 'diagnostics', 'manifest']) {
+    container.querySelectorAll(`[data-action="download-${kind}"]`).forEach((control) => {
+      control.addEventListener('click', () => downloadArtifact(stateRef.current, kind));
+    });
+  }
   onClick(container, 'clear', () => replaceState(stateRef, resetWorkflowState(), render));
 }
 

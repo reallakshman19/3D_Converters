@@ -239,6 +239,10 @@ test('E6: step 10 shows the switch under "Engine reads UXML", and its tooltip sa
   const read = (path) => fs.readFileSync(new URL(path, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   const seam = read('../tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-v055-seam.js');
   assert.match(seam, /import \{ bindAdaptedWorkflowEvents as bindV045Events \} from '\.\.\/\.\.\/\.\.\/v045\/tabs\/xml-cii-2019-standalone\/ui-adapted\/xml-cii-adapted-events-mode-a-consolidated-review-v2\.js/);
+  // ...and calls it (PR 451 review: the import alone was checked), from the step 10 shell.
+  assert.match(seam, /export function bindV045WorkflowEvents\(container, viewRef, render\) \{\s*const result = bindV045Events\(container, viewRef, render\);/);
+  const shell = read('../tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-workflow-shell-mode-a-easy-bulk-v6.js');
+  assert.match(shell, /if \(v045Phase\) \{[^}]*bindV045WorkflowEvents\(container, v045Ref, render\);\s*\} else \{/);
   const binder = read('../v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-events-mode-a-consolidated-review-v2.js');
   assert.match(binder, /^import \{ appendCiiLineNumberSwitch \} from '\.\/xml-cii-line-number-switch\.js';/m);
   assert.match(binder, /appendUxmlRouteSwitch\(actions\);\s*appendEngineUxmlSwitch\(actions\);\s*appendCiiLineNumberSwitch\(actions\);/);
@@ -250,7 +254,7 @@ test('E6: step 10 shows the switch under "Engine reads UXML", and its tooltip sa
     const label = appendCiiLineNumberSwitch(page.actions, null);
     assert.equal(label.children[1].textContent, 'CII line number once per branch');
     assert.match(label.title, /^Off \(default\)/);
-    assert.match(label.title, /revised CII files of the weight tools \(property editor, source weight review\)/);
+    assert.match(label.title, /CII files of the weight tools \(the property editor's revised CII, the source weight review's original and re-extracted CII\)/);
     assert.match(label.title, /A change applies from the next Run\.$/);
   } finally {
     if (saved === undefined) delete globalThis.document; else globalThis.document = saved;
