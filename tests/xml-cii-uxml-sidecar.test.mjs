@@ -22,6 +22,9 @@ installWeightBasisXmlDom(globalThis);
 
 const repo = fileURLToPath(new URL('../', import.meta.url));
 const SCRIPT = path.join(repo, 'v045/converters/scripts/xml_to_cii2019_runtime_custody.py');
+// J plan: these tests pin the engine's own joins and drops, so the UXML short drop and end join are off here (the
+// engine still does them when the UXML route refuses); the last test has them on.
+const OFF = { topology: { shortDropMm: false, endJoinMm: false } };
 const job = (name = 'WSW-2-RE-AFC.xml') => applyEffectiveFactsToJob(normalizeWorkflowJob({ sourceKind: 'xml', sourceName: name,
   sourceText: fs.readFileSync(path.join(repo, 'Benchmarks', name), 'utf8'),
   stagedJsonText: '', supportConfigJson: '', options: { outputMode: 'both', splitCondensedValveFlange: true } }).job);
@@ -73,7 +76,7 @@ function listedRemoved(sc) {
 const shared = new Map();
 async function setup(name = 'WSW-2-RE-AFC.xml', withXml = true) {
   if (shared.has(name)) return shared.get(name);
-  const run = await runUxmlSupportsStage(job(name));
+  const run = await runUxmlSupportsStage(job(name), OFF);
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'e4b-sidecar-'));
   fs.writeFileSync(path.join(dir, 'doc.json'), JSON.stringify(run.engineUxml));
   const doc = engine(dir, path.join(dir, 'doc.json'), true);
@@ -499,3 +502,30 @@ for (const name of ['WSW-2-RE-AFC.xml', 'EF-05-PRO.TEST.xml']) {
     assert.equal(buildCiiSidecar({ chain: run.chain, finalDoc: rec.uxml, nodeMap: doc.nodeMap }).enriched, null, 'no Enriched XML (CII only)');
   });
 }
+
+test('J plan: with the short drop and end join on, the sidecar (built as step 10 builds it) lists every change; a joined end is under the partner CII node', async () => {
+  const run = await runUxmlSupportsStage(job('WSW-2-RE-AFC.xml'), { topology: { shortDropMm: 6, endJoinMm: 7 } });
+  const t = run.changes.topology;
+  assert.ok(t.made && t.dropped.length > 0, JSON.stringify(t.refusal));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'j-sidecar-'));
+  fs.writeFileSync(path.join(dir, 'doc.json'), JSON.stringify(run.engineUxml));
+  const doc = engine(dir, path.join(dir, 'doc.json'), true);
+  fs.writeFileSync(path.join(dir, 'in.xml'), run.xmlText);
+  const xml = engine(dir, path.join(dir, 'in.xml'), false);
+  fs.rmSync(dir, { recursive: true, force: true });
+  assert.equal(doc.cii, xml.cii, 'same CII as from the XML');
+  const rec = engineChangeSteps(run.namesUxml, doc.rows);
+  assert.equal(rec.deltas[0]?.base ?? rec.uxml.revision.id, run.fullChain.deltas.at(-1).result, 'the engine steps follow the end join');
+  const sc = buildCiiSidecar({ model: 'WSW-2-RE-AFC.xml', chain: run.fullChain, engineDeltas: rec.deltas, finalDoc: rec.uxml,
+    nodeMap: doc.nodeMap, names: run.changes.names, conflicts: run.changes.conflicts });
+  assert.deepEqual([...listed(sc)].sort(), [...directDiff(run.fullChain.base, rec.uxml)].sort(), 'no change missing, none extra');
+  assert.deepEqual([...listedRemoved(sc)].sort(), [...removedIds(run.fullChain.base, rec.uxml)].sort(), 'every removed node and support');
+  assert.equal(sc.removed.filter((r) => r.stage === 'short-drop').length, t.dropped.length, 'each dropped node, by the short drop');
+  const changes = sidecarIdChanges(sc);
+  for (const j of t.joined) {
+    const ids = sc.nodes.find((n) => n.cii === j.into)?.ids || [];
+    assert.ok(ids.some((i) => changes.get(i.id).some((c) => c.field === 'NodeNumber' && c.after === String(j.into)
+      && c.by.some((b) => b.stage === 'end-join'))), `${j.from} -> ${j.into}`);
+    assert.ok(!sc.nodes.some((n) => n.cii === j.from), `${j.from} is no CII node`);
+  }
+});

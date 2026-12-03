@@ -134,18 +134,58 @@ function fieldEvidence(name,before,preserved,selected,decision,member,ordinal) {
     writerBefore:selected?.event?.before||null,configuration:selected?.details?.config||null};
 }
 
+// J plan (Owner 2 Dec 2026): with the UXML route on, the short drop moves a dropped node's supports to the node before,
+// and the end join moves a loose end onto its partner; the route names, by support id, the source rows each row's
+// supports came from (journal.carried: [{to, from: [target]}], the targets of rows before the drop and join). A support
+// found there is the source's support, carried. A dropped node's support equal to one the node before already had is
+// merged into it (the CII has one support there): it is recorded against that support, as today's route recorded both
+// nodes against the one support the engine kept. Only a source support no row carries is removed. Without
+// journal.carried (today's route) nothing changes.
+// Review of PR 454 S1: each row named comes with its supports just before the drop and join (journal.carried:
+// [{to, from: [{target, restraints, gone}]}]); a source support counts as carried only when that row still had it then
+// (one the supports stage removed or replaced stays removed), and only a gone (dropped) row's support is merged.
+function carriedOriginals(journal,row,original) {
+  const out=new Map();
+  for(const f of (journal.carried||[]).filter(c=>sameIdentity(c.to,row.target)&&c.to.nodeNumber===row.target.nodeNumber).flatMap(c=>c.from)) {
+    const o=corresponding(journal.original,f.target);
+    if(o&&o!==original&&!out.has(o))out.set(o,{reached:f.restraints||[],gone:f.gone===true});
+  }
+  return out;
+}
+
 export function activeRestraintRecords(journal) {
-  const final=journal.stages.at(-1)?.nodes||journal.original,records=[],seen=new Set();
+  const final=journal.stages.at(-1)?.nodes||journal.original,records=[],seen=new Set(),carried=new Map();
   for(const row of final) {
     const original=corresponding(journal.original,row.target),used=new Set();
     if(original)seen.add(original);
-    row.restraints.forEach((after,ordinal)=>records.push(record(journal,row,original,after,ordinal,used)));
+    const info=carriedOriginals(journal,row,original),extras=[...info.keys()],usedOf=new Map(extras.map(o=>[o,new Set()]));
+    const reached=(o,r)=>info.get(o).reached.some(p=>equal(p,r));
+    row.restraints.forEach((after,ordinal)=>{
+      const own=original?.restraints.some((r,i)=>!used.has(i)&&equal(r,after));
+      const extra=!own&&extras.find(o=>o.restraints.some((r,i)=>!usedOf.get(o).has(i)&&equal(r,after)&&reached(o,r)));
+      if(!extra)return records.push(record(journal,row,original,after,ordinal,used));
+      const made=record(journal,row,extra,after,ordinal,usedOf.get(extra));
+      if(!carried.has(extra))carried.set(extra,new Set());
+      carried.get(extra).add(made.source.restraintOrdinal);
+      records.push({...made,carriedFrom:extra.target});
+    });
+    for(const extra of extras.filter(o=>info.get(o).gone))extra.restraints.forEach((before,i)=>{
+      if(usedOf.get(extra).has(i)||carried.get(extra)?.has(i)||!reached(extra,before))return;
+      const ordinal=row.restraints.findIndex(after=>equal(after,before));
+      if(ordinal<0)return;
+      const made=record(journal,row,extra,row.restraints[ordinal],ordinal,usedOf.get(extra));
+      if(!carried.has(extra))carried.set(extra,new Set());
+      carried.get(extra).add(made.source.restraintOrdinal);
+      const at=extra.target;
+      records.push({...made,id:`${made.id}:merged:${at.branchOccurrenceIndex}:${at.sourceNodeOrdinal}:${made.source.restraintOrdinal}`,
+        carriedFrom:at,merged:true});
+    });
     original?.restraints.forEach((before,ordinal)=>{
       if(!used.has(ordinal))records.push(removed(original,before,ordinal,row.target));
     });
   }
   for(const row of journal.original)if(!seen.has(row))
-    row.restraints.forEach((before,ordinal)=>records.push(removed(row,before,ordinal)));
+    row.restraints.forEach((before,ordinal)=>{if(!carried.get(row)?.has(ordinal))records.push(removed(row,before,ordinal));});
   return records;
 }
 

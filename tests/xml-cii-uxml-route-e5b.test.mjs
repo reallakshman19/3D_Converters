@@ -13,7 +13,9 @@ import { enrichStandaloneXmlForUxmlRoute } from '../v045/tabs/xml-cii-2019-stand
 installWeightBasisXmlDom(globalThis);
 
 const job = {
-  sourceKind: 'xml', sourceName: 'EF-05-PRO.TEST.xml', stagedJsonText: '', supportConfigJson: '{}', options: { outputMode: 'both' },
+  sourceKind: 'xml', sourceName: 'EF-05-PRO.TEST.xml', stagedJsonText: '', supportConfigJson: '{}',
+  // J plan: the drop and join off, so the UXML route's parity is today's, value for value (tests/xml-cii-uxml-route-topology.test.mjs has them on).
+  options: { outputMode: 'both', topology: { shortDropMm: false, endJoinMm: false } },
   sourceText: readFileSync(new URL('../Benchmarks/EF-05-PRO.TEST.xml', import.meta.url), 'utf8'),
 };
 const key = (e) => [e.scope, e.branchName, e.nodeNumber ?? '', e.nodeOrdinal ?? '', [e.path].flat().join('/')].join('|');

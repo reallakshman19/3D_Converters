@@ -1,14 +1,16 @@
 {
  "source": "reallakshman19/XML_Compare_Utilities",
  "path": "uxml/v2",
- "commit": "2fa41945719dee84787d3dfc844afeed30c1c3d8",
+ "commit": "a1af1560969b8fa4741128e110eed1f2a693877f",
  "entries": [
   "supports/SupportsStage.js",
   "topology/GasketDropStage.js",
   "supports/SupportsUnderLocks.js",
   "transfer/TransferStage.js",
   "supports/ChangeList.js",
-  "UxmlV2StageFile.js"
+  "UxmlV2StageFile.js",
+  "topology/ShortDropStage.js",
+  "topology/EndJoinStage.js"
  ],
  "files": {
   "../UxmlConstants.js": "f53478cc9921b1e6318208972eccf6fb16a111f8990a67fed5eafbe76d0b1c22",
@@ -108,7 +110,9 @@
   "supports/process/ProcessParityStep.js": "3e78696f66894cd0fe9a6aeee53b02afdf53041a831ae4a09f6b064a252effff",
   "supports/process/StandaloneProcessParity.js": "d8638f6fe5f6be402e03d99b328410dd61e2a031435e82ca6edae7c66f22123a",
   "supports/process/TransferSupportsKeep.js": "81849746dfdb588e3e4134a4b10d23a748960716325a867bff301fc9b4259b14",
+  "topology/EndJoinStage.js": "47c978e0782991bcf20fe47ed82fb35d687373bffa89d54d28a6d4275ed5c976",
   "topology/GasketDropStage.js": "ebc42781ee114dee95f34074089d982779d389075446923af57c551f7d0a0be6",
+  "topology/ShortDropStage.js": "95d0505f9b5f04476ab75f5634f047e9eabedbcdb5b49f5fd93aadaf931490a5",
   "transfer/LockedEngineering.js": "864150a2b8db6c7faf388a7630fefa18be9b6274ad072b340afaf2f7d03e1221",
   "transfer/TransferNote.js": "13ab134032fb8d30409167a6fe5828e7779e9ad38b68d2e6129a98431cc6b84d",
   "transfer/TransferStage.js": "0238f099f6b3c9c72fbf3a231971f99477aaff146510e986a670422b37acafb6"

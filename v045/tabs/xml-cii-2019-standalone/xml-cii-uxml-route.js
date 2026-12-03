@@ -7,6 +7,7 @@
 // the Run. The staged supports that became no restraint are the stage's own warnings.
 // Not used for Mode B (several staged JSON sources): the stage has no Mode B closure yet; today's route runs.
 import { createActiveRestraintJournal, recordActiveRestraintStage } from '../../../tabs/xml-cii-2019-standalone/xml-cii-active-restraint-journal.js';
+import { inventoryRestraintAudit } from '../../../tabs/xml-cii-2019-standalone/xml-cii-restraint-audit.js';
 import { createStandaloneRunParityEvidence } from './xml-cii-run-parity-evidence.js';
 import { enrichStandaloneXmlForRun, standaloneParityOptions } from './xml-cii-standalone-run-parity-mds-restraints.js?v=20261113-x4-1';
 import { expectStandaloneProcessParity } from './xml-cii-standalone-run-parity.js';
@@ -18,12 +19,15 @@ import { loadXmlCiiMaterialMap } from '../../converters/xml-cii2019-core/master-
 import { runSupportsStage } from '../../../vendor/uxml-v2/supports/SupportsStage.js';
 import { documentRecord, step10Document } from '../../../vendor/uxml-v2/topology/GasketDropStage.js';
 import { runStage, sha256Hex } from '../../../vendor/uxml-v2/UxmlV2Kernel.js';
+import { dropAndJoin } from '../../../vendor/uxml-v2/topology/EndJoinStage.js';
+import { writePsi116FromUxmlV2 } from '../../../vendor/uxml-v2/UxmlV2Psi116Writer.js';
 import { firstNameParts } from './xml-cii-joined-names.js';
 import { runSupportsUnderLocks } from '../../../vendor/uxml-v2/supports/SupportsUnderLocks.js';
 import { withoutIds } from '../../../vendor/uxml-v2/supports/SupportsAsChanges.js';
 import { changeList } from '../../../vendor/uxml-v2/supports/ChangeList.js';
 import { noteLockStage } from '../../../vendor/uxml-v2/transfer/TransferStage.js';
-import { readTransferNote, withoutTransferNote } from '../../../vendor/uxml-v2/transfer/TransferNote.js';
+import { noteFromLocks, readTransferNote, withTransferNote, withoutTransferNote } from '../../../vendor/uxml-v2/transfer/TransferNote.js';
+import { ENGINE_SHORT_DROP_MM, topologyTolerances } from './ui-adapted/xml-cii-topology-tolerances.js';
 import { parsePlainXml, serializePlainXml } from '../../../vendor/uxml-v2/supports/PlainDom.js';
 /** The document's XML laid out as today's supports stage writes it (SupportsAsChanges.js engineXml), note taken out. */
 const asToday = (xmlText) => serializePlainXml(parsePlainXml(withoutTransferNote(xmlText)));
@@ -33,7 +37,7 @@ import { buildUxmlRunRecord, rememberUxmlRunRecord } from './xml-cii-uxml-run-re
 export const UXML_ROUTE_STORAGE_KEY = 'xmlCii.uxmlRoute';
 /** End-to-end plan E3 (Owner 21 Nov 2026): "Engine reads UXML", off unless turned on in step 10 of this browser. */
 export const ENGINE_UXML_STORAGE_KEY = 'xmlCii.engineReadsUxml';
-export const UXML_ROUTE_VENDOR = 'vendor/uxml-v2 (XML_Compare_Utilities 2fa41945)';
+export const UXML_ROUTE_VENDOR = 'vendor/uxml-v2 (XML_Compare_Utilities a1af1560)';
 
 /**
  * The step-10 switch: in a browser, on unless it was turned off there (blocked storage: on, the default).
@@ -124,10 +128,23 @@ export async function runUxmlSupportsStage(job, extraOptions = {}) {
       const lockedWithBar = firstNameParts(prepared.xmlText, lockedNames(job?.sourceText)).locked;
       // E2c step 4: the whole chain from the source read, for the stage files (the Run record does not keep it).
       const chain = { base: prepared.source, deltas: [...prepared.deltas, ...(note.delta ? [note.delta] : []), ...under.deltas] };
+      // J plan: the short drop and the end join, after the supports and before the engine (CII and Enriched XML both).
+      // Changed: the drop or the join changed the document (else the documents stay as they were, same revision).
+      const topology = dropAndJoinUnder(under, topologyOptions(job, extraOptions));
+      const changed = topology.deltas?.length > 0;
+      // The sidecar's chain runs on to the document the Enriched XML is written from; the stage files stop before it.
+      const fullChain = changed ? { base: chain.base, deltas: [...chain.deltas, ...topology.deltas] } : chain;
+      const engineXmlText = changed ? topology.engineXmlText : under.engineXmlText;
       // E3: engineUxml is the document engineXmlText (the CII engine's input) is written from, before the "|" names.
       // E4: namesUxml is the final document (the "|" names included), the Enriched XML's document.
-      return { xmlText: asToday(under.engineXmlText), ms: Date.now() - started, chain, engineUxml: under.engineUxml, namesUxml: under.uxml,
-        stageInputXml: prepared.xmlText, result: { ...last, xmlText: asToday(under.engineXmlText) }, document: prepared.document, changes: { ...changesRecord(under, locked), lockedWithBar } };
+      // Before the drop and join: the XML and document today's source-wall check is keyed on (see wallTargetsAfter).
+      const preTopology = changed ? { xmlText: asToday(under.engineXmlText), uxml: under.engineUxml } : null;
+      // The Run record's steps run on through the drop and join, so the engine's steps follow them (E3).
+      return { xmlText: asToday(engineXmlText), ms: Date.now() - started, chain, fullChain, preTopology,
+        engineUxml: changed ? topology.engineUxml : under.engineUxml, namesUxml: changed ? topology.namesUxml : under.uxml,
+        stageInputXml: prepared.xmlText, result: { ...last, xmlText: asToday(engineXmlText) }, document: prepared.document,
+        changes: { ...changesRecord(under, locked, changed ? topology.deltas : [], changed ? topology.namesUxml : null), lockedWithBar,
+          topology: topology.record } };
     } catch (error) {
       const refusal = String(error?.code || error?.message || '').match(/^(PSI116|UXML)_[A-Z0-9_]+/)?.[0];
       if (!refusal) throw error;
@@ -139,6 +156,163 @@ export async function runUxmlSupportsStage(job, extraOptions = {}) {
   const stage = runToday(plain.xmlText);
   if (plain.cut || plain.locked) changes = { ...(changes || { made: false, refusal: null }), historyCut: plain.cut, lockedWithBar: plain.locked };
   return { xmlText: stage.xmlText, ms: Date.now() - started, stageInputXml: plain.xmlText, result: stage, document: prepared.document, changes };
+}
+
+/**
+ * The tolerances of this Run: the job's (a replay, a test) or this browser's step 10 boxes (defaults 6 and 7 mm).
+ * Review of PR 454 S2: the CII engine always drops elements of 6 mm or less (xml_to_cii2019.py), so a smaller short drop
+ * would leave nodes in the Enriched XML the CII does not have: it is raised to 6 mm (false, a test's "off", stays off).
+ */
+function topologyOptions(job, extraOptions) {
+  const given = extraOptions?.topology || job?.options?.topology;
+  const saved = topologyTolerances();
+  const drop = given?.shortDropMm ?? saved.shortDropMm;
+  return { shortDropMm: typeof drop === 'number' ? Math.max(drop, ENGINE_SHORT_DROP_MM) : drop, endJoinMm: given?.endJoinMm ?? saved.endJoinMm };
+}
+
+/** A kernel op as a stage gives it (the kernel fills `before` and stamps the revision again). */
+function stageOp({ before, ...op }) {
+  if (op.after && typeof op.after === 'object' && 'rev' in op.after) {
+    const { rev, ...after } = op.after;
+    return { ...op, after };
+  }
+  return op;
+}
+
+/**
+ * J plan (Owner 2 Dec 2026, "yes, build"; "Both (A)"): XCU's short drop and end join (vendor topology/EndJoinStage.js)
+ * after the supports stage and before the CII engine, so the Support Mapper keeps today's input. They run once, on the
+ * final document (the "|" names included, the Enriched XML's), and the same recorded steps are then applied to the
+ * engine's document (no "|" names): both get the same node ids, also for the supports a drop moves. The CII and the
+ * Enriched XML get the same drops and joins; the engine's own short drop and island join then find nothing left.
+ * A refusal (e.g. text between nodes) leaves both documents as they were; the engine then drops and joins as today.
+ */
+function dropAndJoinUnder(under, settings) {
+  try {
+    const named = dropAndJoin(under.uxml, settings);
+    let engineUxml = under.engineUxml;
+    if (engineUxml.revision.id === under.uxml.revision.id) engineUxml = named.uxml;
+    else {
+      for (const d of named.deltas) {
+        const stage = { id: d.stage, rulesVersion: d.rulesVersion, reads: ['topology', 'names', 'supports'],
+          writes: ['topology', 'names', 'supports'], run: () => ({ ops: d.ops.map(stageOp) }) };
+        engineUxml = runStage(stage, engineUxml).uxml;
+      }
+    }
+    const record = { made: true, settings, dropped: named.dropped, joined: named.joined, listed: named.listed };
+    // Nothing to drop or join: the documents stay as they were (a stage with no ops still makes a new revision, which
+    // no recorded step would lead to). Otherwise every step is kept, also one with no ops, so each starts where the
+    // one before ended.
+    if (!named.deltas.some((d) => d.ops.length)) return { made: true, deltas: [], record: { ...record, steps: [], revision: under.uxml.revision.id } };
+    const engineXmlText = withTransferNote(writePsi116FromUxmlV2(engineUxml).text, noteFromLocks(engineUxml));
+    return { made: true, deltas: named.deltas, namesUxml: named.uxml, engineUxml, engineXmlText,
+      record: { ...record, steps: named.deltas.map((d) => ({ stage: d.stage, rule: d.rulesVersion, base: d.base, result: d.result, ops: d.ops.length })),
+        revision: named.uxml.revision.id } };
+  } catch (error) {
+    // Review of PR 454 N3: the kernel's own refusals (STAGE_*) also leave both documents as they were.
+    const refusal = String(error?.code || error?.message || '').match(/^(PSI116|UXML|STAGE)_[A-Z0-9_]+/)?.[0];
+    if (!refusal) throw error;
+    return { made: false, record: { made: false, settings, refusal } };
+  }
+}
+
+/**
+ * The source walls step 10 keeps (xml-cii-source-wall.js) are found on the XML before the drop and join, where its keys
+ * hold; each is then moved to the node with the same id after them (a dropped node has none; a joined end keeps its
+ * id under its new number). The XML's nodes are the document's components, in order, in every branch.
+ */
+export function wallTargetsAfter(targets, before, after, beforeXml) {
+  const at = new Map();
+  (after?.pipelines || []).forEach((p) => p.components.forEach((c, i) => at.set(c.uid, { i, c })));
+  // Review of PR 454 N2: the XML's branches are the document's pipelines in order (a name such as "001" is the number 1
+  // in the document); when they do not line up node for node, no wall is moved (parity then reports it).
+  const xml = [...new DOMParser().parseFromString(String(beforeXml || ''), 'application/xml').getElementsByTagName('Branch')];
+  const pipes = before?.pipelines || [];
+  const nodesOf = (b) => [...b.childNodes].filter((n) => n.nodeType === 1 && n.nodeName.replace(/^.*:/, '') === 'Node').length;
+  const nameOf = (b) => [...b.childNodes].find((n) => n.nodeType === 1 && n.nodeName.replace(/^.*:/, '') === 'Branchname')?.textContent?.trim() ?? '';
+  const fits = xml.length === pipes.length && xml.every((b, i) => nodesOf(b) === pipes[i].components.length);
+  const branches = new Map(fits ? xml.map((b, i) => [nameOf(b), pipes[i]]) : []);
+  return (targets || []).flatMap((t) => {
+    const was = branches.get(t.branchName)?.components?.[t.nodeOrdinal];
+    const now = was && at.get(was.uid);
+    if (!now) return [];
+    return [{ ...t, nodeOrdinal: now.i, nodeNumber: String(now.c.values?.NodeNumber?.v ?? t.nodeNumber) }];
+  });
+}
+
+/**
+ * The restraint journal (xml-cii-active-restraint-journal.js) pairs each row of the engine's input with the source's
+ * row by its name and position. The short drop moves a dropped node's supports to the node before, and the end join
+ * moves a loose end (and merges supports with its partner): each support keeps its id. For each row after the drop and
+ * join whose supports came from another row, or which itself moved, this names the rows before them it took supports
+ * from (their journal targets). A support the drop or join copies to another node gets a new id; the step's op names
+ * the id it was copied from (lineage.from), which is followed back to the row before the drop and join. A dropped
+ * node's support equal to one the node before already has is not copied (the two are one support): the dropped row is
+ * named for every node that had the number it went into (`dropped`: the Run record's rows), and the journal pairs by value.
+ * Each named row comes with its supports just before the drop and join and whether it is gone (S1 below). Rows are the documents' components in order, branch by branch; when the XML and the
+ * document do not line up, nothing is named (the audit then reports the moves as it finds them).
+ */
+export function topologyCarried(preXml, preDoc, postXml, postDoc, deltas = [], dropped = []) {
+  const rowsOf = (xml, doc) => {
+    const byBranch = [];
+    for (const row of inventoryRestraintAudit(new DOMParser().parseFromString(xml, 'application/xml'))) {
+      (byBranch[row.target.branchOccurrenceIndex] ||= [])[row.target.sourceNodeOrdinal] = row;
+    }
+    const pipes = doc?.pipelines || [];
+    const fits = pipes.length === byBranch.length && pipes.every((p, b) => {
+      const rows = byBranch[b] || [];
+      const name = String(p.values?.Branchname?.v ?? '');
+      return p.components.length === rows.length && rows.every((r) => r.target.branch === name);
+    });
+    return fits ? pipes.flatMap((p, b) => p.components.map((c, i) => ({ c, row: byBranch[b][i] }))) : null;
+  };
+  const pre = rowsOf(preXml, preDoc);
+  const post = rowsOf(postXml, postDoc);
+  if (!pre || !post) return [];
+  const uidOf = new Map(pre.map(({ c, row }) => [row, c.uid]));
+  const kept = new Set(post.map(({ c }) => c.uid));
+  const own = new Map(pre.map(({ c, row }) => [c.uid, row]));
+  const holder = new Map(pre.flatMap(({ c, row }) => (c.restraints || []).map((r) => [r.uid, row])));
+  const copiedFrom = new Map(deltas.flatMap((d) => d.ops || []).filter((op) => op.op === 'add' && op.kind === 'restraint')
+    .map((op) => [op.uid, op.entity?.lineage?.from || []]));
+  const rowsOfSupport = (uid, seen = new Set()) => {
+    if (holder.has(uid)) return [holder.get(uid)];
+    if (seen.has(uid)) return [];
+    seen.add(uid);
+    return (copiedFrom.get(uid) || []).flatMap((from) => rowsOfSupport(from, seen));
+  };
+  const identity = ({ branch, branchOccurrenceIndex, nodeNumber, nodeName, componentRefNo, position }) =>
+    JSON.stringify([branch, branchOccurrenceIndex, nodeNumber, nodeName, componentRefNo, position]);
+  // The rows a dropped row went into: every copy of the number before the drop (a join may renumber it after).
+  const into = new Map();
+  for (const d of dropped) {
+    const row = own.get(d.uid);
+    if (!row?.restraints.length) continue;
+    for (const { c } of pre.filter((x) => x.row.target.nodeNumber === String(d.into))) into.set(c.uid, [...(into.get(c.uid) || []), row]);
+  }
+  return post.flatMap(({ c, row }) => {
+    const from = [...new Set([own.get(c.uid), ...(c.restraints || []).flatMap((r) => rowsOfSupport(r.uid)),
+      ...(row.restraints.length ? into.get(c.uid) || [] : [])].filter(Boolean))];
+    if (from.every((r) => identity(r.target) === identity(row.target))) return [];
+    // Review of PR 454 S1: the supports each row had just before the drop and join (the journal pairs only those), and
+    // whether the row is gone (only a dropped row's support can be merged into an equal one).
+    return [{ to: row.target, from: from.map((r) => ({ target: r.target, restraints: r.restraints, gone: !kept.has(uidOf.get(r)) })) }];
+  });
+}
+
+/** The log lines of the short drop and the end join. */
+export function topologyLog(record) {
+  if (!record) return [];
+  const { shortDropMm, endJoinMm } = record.settings || {};
+  if (!record.made) {
+    return [`UXML route: short drop (<= ${shortDropMm} mm) and end join (<= ${endJoinMm} mm) did not run (${record.refusal}); the CII engine dropped and joined as before.`];
+  }
+  const joins = record.joined.map((j) => `${j.from}->${j.into}`);
+  const listed = record.listed.map((l) => `${l.node} (${l.reason})`);
+  return [`UXML route: short drop removed ${record.dropped.length} node(s) on elements of ${shortDropMm} mm or less (their supports went to the node before); `
+    + `end join joined ${record.joined.length} loose end(s) within ${endJoinMm} mm${joins.length ? ` (${joins.slice(0, 12).join(', ')}${joins.length > 12 ? ', ...' : ''})` : ''}; `
+    + `${record.listed.length} listed, not joined${listed.length ? ` (${listed.slice(0, 12).join(', ')}${listed.length > 12 ? ', ...' : ''})` : ''}. `
+    + 'The CII and the Enriched XML both have the result (in the Run record).'];
 }
 
 /** The node values the source's transfer note protects: 'branch|node' -> [key] ({} without a note). */
@@ -172,18 +346,29 @@ function listOf(before, deltas) {
   }
 }
 
-function changesRecord(under, before) {
+function changesRecord(under, before, topologyDeltas = [], after = null) {
+  // J plan: the short drop and end join steps follow the supports' steps (none when they changed nothing).
+  const deltas = [...under.deltas, ...topologyDeltas];
+  // Review of PR 454 B1: the "|" names are written by branch and node number into the Enriched XML, which has the
+  // numbers after the drop and join: a joined end is found under its new number; a dropped node is not written.
+  const at = new Map((after?.pipelines || []).flatMap((p) => p.components.map((c) => [c.uid, c])));
+  const keyed = (n) => {
+    if (!after) return n;
+    const c = at.get(n.node);
+    if (!c) return { ...n, written: [], notWritten: [...n.notWritten, ...n.written.map((key) => ({ key, why: 'the node was dropped by the short drop' }))] };
+    return { ...n, nodeNumber: String(c.values?.NodeNumber?.v ?? n.nodeNumber) };
+  };
   return {
     made: true,
     rules: under.rules,
-    steps: under.deltas.map((d) => ({ stage: d.stage, rule: d.rulesVersion, base: d.base, result: d.result, ops: d.ops.length })),
+    steps: deltas.map((d) => ({ stage: d.stage, rule: d.rulesVersion, base: d.base, result: d.result, ops: d.ops.length })),
     // E2c step 3 (Owner 20 Nov): each recorded stage's changes, listed for the review page (vendor supports/ChangeList.js).
-    ...listOf(before, under.deltas),
+    ...listOf(before, deltas),
     joined: under.joined,
-    names: under.names.map((n) => ({ branch: n.branch, nodeNumber: n.nodeNumber, node: n.node, from: n.from,
+    names: under.names.map((n) => keyed({ branch: n.branch, nodeNumber: n.nodeNumber, node: n.node, from: n.from,
       NodeName: n.NodeName, ComponentRefNo: n.ComponentRefNo, written: n.written, notWritten: n.notWritten })),
     conflicts: under.conflicts,
-    revision: under.uxml.revision.id,
+    revision: deltas.at(-1)?.result ?? under.uxml.revision.id,
   };
 }
 
@@ -288,8 +473,12 @@ export async function enrichStandaloneXmlForUxmlRoute(job, extraOptions = {}) {
     const expected = await expectStandaloneProcessParity(stageXml, config, String(job?.stagedJsonText ?? ''), wallDiagnostics);
     out.branchRows = expected.branchRows;
     out.nodeRows = expected.nodeRows;
-    out.expectedEntries = protectExpectedEntries(
-      expectSourceWalls(expected.expectedEntries, sourceWallTargets(stageXml, snapshotSourceWalls(sourceText))),
+    const walls = snapshotSourceWalls(sourceText);
+    const wallTargets = stage.preTopology
+      ? wallTargetsAfter(sourceWallTargets(stage.preTopology.xmlText, walls), stage.preTopology.uxml, stage.engineUxml,
+        stage.preTopology.xmlText)
+      : sourceWallTargets(stageXml, walls);
+    out.expectedEntries = protectExpectedEntries(expectSourceWalls(expected.expectedEntries, wallTargets),
       snapshotTransferProtection(sourceText));
     out.diagnostics.push(...wallDiagnostics.filter((d) => d?.type === 'standalone-node-wall-by-size'));
   } catch (error) {
@@ -304,6 +493,8 @@ export async function enrichStandaloneXmlForUxmlRoute(job, extraOptions = {}) {
   out.diagnostics.push({ type: 'uxml-route', ...out.uxmlRoute,
     message: `UXML route: today's route did not run; parity on the stage's XML ${evidence.ok ? 'PASS' : 'FAILED'} (${evidence.comparisons} comparison(s)).` });
   out.stats = { ...stage.result?.stats, parityComparisons: evidence.comparisons, parityMismatches: evidence.mismatchCount };
+  // Review of PR 454 N5: the supports stage's counts are from before the drop and join; these say what they did.
+  if (stage.changes?.topology?.made) Object.assign(out.stats, { shortDropRemoved: stage.changes.topology.dropped.length, endJoinJoined: stage.changes.topology.joined.length });
   // Run record (Owner 17 Nov): this Run's own provenance, kept for the step-10 download; held Runs are recorded too.
   // E5b: compare is null, since today's route did not run.
   rememberUxmlRunRecord(await buildUxmlRunRecord({ job, stageInputXml: stage.stageInputXml, stage: stage.result, evidence, compare: null,
@@ -316,6 +507,11 @@ export async function enrichStandaloneXmlForUxmlRoute(job, extraOptions = {}) {
   out.applied = true;
   recordStageAudit(out.restraintAuditJournal, stage.result, job, extraOptions, config);
   recordActiveRestraintStage(out.restraintAuditJournal, 'uxml-route', stageXml, { vendor: UXML_ROUTE_VENDOR });
+  // J plan: the supports the short drop and the end join carried to another row (the journal's pairing is by name and place).
+  if (stage.preTopology) {
+    out.restraintAuditJournal.carried = topologyCarried(stage.preTopology.xmlText, stage.preTopology.uxml, stage.xmlText,
+      stage.engineUxml, stage.fullChain.deltas.slice(stage.chain.deltas.length), stage.changes.topology.dropped);
+  }
   const supportWarnings = stageSupportWarnings(stage);
   out.diagnostics.push(...supportWarnings.warnings);
   // Support locks in step 10 (Owner 18 Nov): the stage's own line for nodes that keep their transferred supports.
@@ -331,7 +527,7 @@ export async function enrichStandaloneXmlForUxmlRoute(job, extraOptions = {}) {
     // E4 (Owner 21 Nov 2026): the Enriched XML is then written from the final document after the engine.
     if (stage.namesUxml) out.enrichedUxml = stage.namesUxml;
     // E4b step 3: the recorded steps from the source read, the "|" names and the conflicts, for the CII sidecar.
-    if (stage.chain) out.uxmlChain = stage.chain;
+    if (stage.fullChain || stage.chain) out.uxmlChain = stage.fullChain || stage.chain;
     if (stage.changes?.made) out.uxmlChanges = { names: stage.changes.names, conflicts: stage.changes.conflicts };
   }
   out.diagnostics.push(...keptSupports);
@@ -343,6 +539,7 @@ export async function enrichStandaloneXmlForUxmlRoute(job, extraOptions = {}) {
       : `UXML route: the source was read into a UXML document; the gasket drop removed ${stage.document.removed.length} node(s) (recorded in the Run record).`,
     `UXML route ON: CII input from the UXML supports stage (${UXML_ROUTE_VENDOR}, ${stage.ms} ms); parity PASS, input ${evidence.engineInputDigest}.`,
     ...changesLog(stage.changes),
+    ...topologyLog(stage.changes?.topology),
     ...(engineReadsUxmlOn() ? [engineFromUxml ? 'Engine reads UXML ON: the CII engine gets the UXML document, not the XML; the Enriched XML is written from the document.'
       : 'Engine reads UXML ON, but this Run has no UXML document: the CII engine reads the XML.'] : [])];
   return out;
