@@ -6,6 +6,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { installWeightBasisXmlDom } from '../tabs/xml-cii-2019-standalone/workers/weight-basis-xml-dom.js';
 import { activeRestraintRecords } from '../tabs/xml-cii-2019-standalone/xml-cii-active-restraint-journal.js';
+import { inventoryRestraintAudit } from '../tabs/xml-cii-2019-standalone/xml-cii-restraint-audit.js';
+import { writeJoinedNames } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-joined-names.js';
 import { enrichStandaloneXmlForUxmlRoute, runUxmlSupportsStage, topologyCarried, topologyLog } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-route.js';
 import {
   END_JOIN_STORAGE_KEY, readMm, saveTolerance, SHORT_DROP_STORAGE_KEY, topologyTolerances,
@@ -14,7 +16,7 @@ import {
 installWeightBasisXmlDom(globalThis);
 
 const NS = ' xmlns="http://aveva.com/pipeStress116.xsd"';
-const node = ([n, x, y, z, type = 'PIPE']) => `<Node><NodeNumber>${n}</NodeNumber><NodeName></NodeName><ComponentType>${type}</ComponentType>`
+const node = ([n, x, y, z, type = 'PIPE', name = '']) => `<Node><NodeNumber>${n}</NodeNumber><NodeName>${name}</NodeName><ComponentType>${type}</ComponentType>`
   + `<Position>${x} ${y} ${z}</Position><OutsideDiameter>114.3</OutsideDiameter><WallThickness>6.02</WallThickness></Node>`;
 const branch = (name, nodes, between = '') => `<Branch><Branchname>/T/${name}</Branchname>${nodes.map(node).join(between)}</Branch>`;
 const EF05_LIKE = [['A', [[5, 0, -500, 0], [10, 0, 0, 0], [20, 0, 86, 0, 'FLAN'], [31, 0, 89, 0]]],
@@ -57,9 +59,11 @@ test('the step 10 run: the CII input carries the joins and the log says so', asy
 });
 
 test('the tolerances: the job\'s, or the step 10 boxes; a second run on the result changes nothing', async () => {
-  // At 2 mm nothing is dropped; the tail 31 and 30 are two loose ends at one point (0 mm): they join.
-  const tight = await runUxmlSupportsStage(job(xmlOf(EF05_LIKE), { topology: { shortDropMm: 2, endJoinMm: 2 } }));
-  assert.deepEqual([tight.changes.topology.settings, tight.changes.topology.dropped], [{ shortDropMm: 2, endJoinMm: 2 }, []]);
+  // The flange end 20 is 9 mm from the tail 31: nothing is dropped; 31 and 30 are two loose ends at one point (0 mm):
+  // at 2 mm they join. A drop below the engine's own 6 mm is raised to 6 (review of PR 454 S2).
+  const nine = [['A', [[5, 0, -500, 0], [10, 0, 0, 0], [20, 0, 80, 0, 'FLAN'], [31, 0, 89, 0]]], EF05_LIKE[1], EF05_LIKE[2]];
+  const tight = await runUxmlSupportsStage(job(xmlOf(nine), { topology: { shortDropMm: 2, endJoinMm: 2 } }));
+  assert.deepEqual([tight.changes.topology.settings, tight.changes.topology.dropped], [{ shortDropMm: 6, endJoinMm: 2 }, []]);
   assert.deepEqual(tight.changes.topology.joined.map((j) => [j.from, j.into, j.distanceMm]), [[31, 30, 0]]);
   assert.deepEqual(numbers(tight.xmlText), [5, 10, 20, 30, 30, 40, 50, 50, 5]);
   // The drop changed nothing but the join did: both steps stay, each starting where the one before ended, and the Run
@@ -101,8 +105,8 @@ const auditRows = (journal) => activeRestraintRecords(journal)
 test('the restraint journal: a support the drop moves, or merges with an equal one, is carried, not removed', async () => {
   const moved = await enrichStandaloneXmlForUxmlRoute(job(supported(xmlOf(EF05_LIKE), [31])));
   assert.equal(moved.applied, true, moved.logs.join('\n'));
-  assert.deepEqual(moved.restraintAuditJournal.carried.map((c) => [c.to.nodeNumber, c.from.map((f) => f.nodeNumber)]),
-    [['30', ['20', '31']]], 'the flange end (now 30) carries the tail 31\'s support');
+  assert.deepEqual(moved.restraintAuditJournal.carried.map((c) => [c.to.nodeNumber, c.from.map((f) => [f.target.nodeNumber, f.restraints.length, f.gone])]),
+    [['30', [['20', 0, false], ['31', 1, true]]]], 'the flange end (now 30) carries the tail 31\'s support; 31 is gone');
   assert.deepEqual(auditRows(moved.restraintAuditJournal), [['30', 'PRESERVED', '31', false]]);
   const merged = await enrichStandaloneXmlForUxmlRoute(job(supported(xmlOf(EF05_LIKE), [20, 31])));
   assert.deepEqual(auditRows(merged.restraintAuditJournal), [['30', 'PRESERVED', '20', false], ['30', 'PRESERVED', '31', true]],
@@ -146,16 +150,93 @@ test('the step 10 boxes: defaults, saved values, an empty box, a bad value, bloc
   const store = new Map();
   const storage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) };
   assert.deepEqual(topologyTolerances(storage), { shortDropMm: 6, endJoinMm: 7 });
-  assert.equal(saveTolerance(SHORT_DROP_STORAGE_KEY, '5.5', storage), true);
+  assert.equal(saveTolerance(SHORT_DROP_STORAGE_KEY, '8.5', storage), true);
   assert.equal(saveTolerance(END_JOIN_STORAGE_KEY, '10', storage), true);
-  assert.deepEqual(topologyTolerances(storage), { shortDropMm: 5.5, endJoinMm: 10 });
+  assert.deepEqual(topologyTolerances(storage), { shortDropMm: 8.5, endJoinMm: 10 });
   assert.equal(saveTolerance(END_JOIN_STORAGE_KEY, 'abc', storage), false, 'not a number: not saved');
   assert.equal(saveTolerance(END_JOIN_STORAGE_KEY, '-1', storage), false);
-  assert.deepEqual(topologyTolerances(storage), { shortDropMm: 5.5, endJoinMm: 10 }, 'the last good value stays');
+  assert.equal(saveTolerance(SHORT_DROP_STORAGE_KEY, '5.5', storage), false, 'below the engine\'s own 6 mm drop: not saved');
+  assert.equal(saveTolerance(END_JOIN_STORAGE_KEY, '0', storage), true, 'the join may be 0 (coincident only)');
+  assert.equal(saveTolerance(END_JOIN_STORAGE_KEY, '10', storage), true);
+  assert.deepEqual(topologyTolerances(storage), { shortDropMm: 8.5, endJoinMm: 10 }, 'the last good value stays');
+  store.set(SHORT_DROP_STORAGE_KEY, '5');
+  assert.equal(topologyTolerances(storage).shortDropMm, 6, 'a stored drop below 6 mm reads as the default');
+  assert.equal(saveTolerance(SHORT_DROP_STORAGE_KEY, '8.5', storage), true);
   assert.equal(saveTolerance(SHORT_DROP_STORAGE_KEY, '', storage), true, 'empty: the default');
   assert.deepEqual(topologyTolerances(storage), { shortDropMm: 6, endJoinMm: 10 });
-  assert.deepEqual([readMm('0'), readMm('100'), readMm('100.1'), readMm(null)], [0, 100, null, null]);
+  assert.deepEqual([readMm('0'), readMm('100'), readMm('100.1'), readMm(null), readMm('5.9', 6), readMm('6', 6)], [0, 100, null, null, null, 6]);
   const blocked = { getItem: () => { throw new Error('blocked'); }, setItem: () => { throw new Error('blocked'); }, removeItem: () => { throw new Error('blocked'); } };
   assert.deepEqual(topologyTolerances(blocked), { shortDropMm: 6, endJoinMm: 7 });
-  assert.equal(saveTolerance(SHORT_DROP_STORAGE_KEY, '4', blocked), false, 'blocked storage: the box says not saved');
+  assert.equal(saveTolerance(SHORT_DROP_STORAGE_KEY, '8', blocked), false, 'blocked storage: the box says not saved');
+});
+
+test('the "|" names follow a joined end to its new number; a dropped node\'s are not written (review of PR 454 B1)', async () => {
+  const named = [['A', [[5, 0, -500, 0], [10, 0, 0, 0, 'PIPE', 'K10|OLD10'], [20, 0, 86, 0, 'FLAN', 'F20|OLD20'], [31, 0, 89, 0]]],
+    EF05_LIKE[1], EF05_LIKE[2]];
+  const out = await enrichStandaloneXmlForUxmlRoute(job(xmlOf(named)));
+  assert.equal(out.applied, true, out.logs.join('\n'));
+  assert.deepEqual(out.uxmlNames.map((n) => [n.branch, n.nodeNumber, n.NodeName.join('|')]),
+    [['/T/A', '10', 'K10|OLD10'], ['/T/A', '30', 'F20|OLD20']], 'the flange end is now 30');
+  // The Enriched XML has the engine's numbers (after the join) and the plain names: both histories are written.
+  const written = writeJoinedNames(out.xmlText, out.uxmlNames);
+  assert.equal(written.ok, true, written.message);
+  assert.equal(written.written, 2);
+  // A dropped node with a history: not written, and the record says why (the others still are).
+  const dropped = [['A', [[5, 0, -500, 0], [10, 0, 0, 0, 'PIPE', 'K10|OLD10'], [20, 0, 86, 0, 'FLAN'], [31, 0, 89, 0, 'PIPE', 'T31|OLD31']]],
+    EF05_LIKE[1], EF05_LIKE[2]];
+  const stage = await runUxmlSupportsStage(job(xmlOf(dropped)));
+  const t31 = stage.changes.names.find((n) => n.NodeName[0] === 'T31');
+  assert.deepEqual(t31.written, []);
+  assert.deepEqual(t31.notWritten.filter((w) => w.key === 'NodeName').map((w) => w.why), ['the node was dropped by the short drop']);
+  const kept = stage.changes.names.filter((n) => n.written.length);
+  assert.deepEqual(writeJoinedNames(stage.xmlText, kept).written, 1);
+});
+
+// The journal by hand: the source, the engine's input after the drop and join, and what the route names.
+const journalOf = (source, final, carried) => ({ original: inventoryRestraintAudit(new DOMParser().parseFromString(source, 'application/xml')),
+  stages: [{ name: 'uxml-route', nodes: inventoryRestraintAudit(new DOMParser().parseFromString(final, 'application/xml')), details: {} }],
+  events: [], carried });
+const rowsOfXml = (xml) => inventoryRestraintAudit(new DOMParser().parseFromString(xml, 'application/xml'));
+const auditOf = (journal) => activeRestraintRecords(journal)
+  .map((r) => [r.target.nodeNumber, r.after?.Type ?? r.before?.Type, r.disposition, r.carriedFrom?.nodeNumber ?? null, r.merged === true]);
+
+test('the journal judges a carried support by what the row had just before the drop and join (review of PR 454 S1)', () => {
+  // Drop: 20 and the tail 31 both have +Y in the source; the supports stage made 31's +Y a GUI; 31 is dropped into 20.
+  // 31's +Y was replaced, not merged: it is removed, and the GUI is added at 20.
+  const a = (rows) => xmlOf([['A', rows]]);
+  const src = supported(a([[10, 0, 0, 0], [20, 0, 86, 0], [31, 0, 89, 0]]), [20, 31]);
+  const pre = supported(supported(a([[10, 0, 0, 0], [20, 0, 86, 0], [31, 0, 89, 0]]), [20]), [31], 'GUI');
+  const fin = supported(supported(a([[10, 0, 0, 0], [20, 0, 86, 0]]), [20]), [20], 'GUI');
+  const [, p20, p31] = rowsOfXml(pre);
+  const toOf = (xml, n) => rowsOfXml(xml).find((r) => r.target.nodeNumber === String(n)).target;
+  const drop = journalOf(src, fin, [{ to: toOf(fin, 20), from: [{ target: p31.target, restraints: p31.restraints, gone: true }] }]);
+  assert.deepEqual(auditOf(drop).sort(), [['20', '+Y', 'PRESERVED', null, false], ['20', 'GUI', 'ADDED', null, false], ['31', '+Y', 'REMOVED', null, false]]);
+  // The same drop where 31 still had its +Y: merged into 20's, as before.
+  const kept = journalOf(src, supported(a([[10, 0, 0, 0], [20, 0, 86, 0]]), [20]),
+    [{ to: toOf(fin, 20), from: [{ target: p31.target, restraints: [p20.restraints[0]], gone: true }] }]);
+  assert.deepEqual(auditOf(kept), [['20', '+Y', 'PRESERVED', null, false], ['20', '+Y', 'PRESERVED', '31', true]]);
+  // Join: J (20) had +Y and ANC, the supports stage removed J's +Y; J joins T (30, +Y) and both rows get +Y and ANC.
+  // J's +Y stays removed; the +Y on J's row is T's, carried; T's +Y is counted once on its own row (no merged copy).
+  const two = (j, t) => xmlOf([['A', [[10, 0, 0, 0], j]], ['B', [t, [40, 0, 389, 0]]]]);
+  const jsrc = supported(supported(two([20, 0, 86, 0], [30, 0, 89, 0]), [20, 30]), [20], 'ANC');
+  const jpre = supported(supported(two([20, 0, 86, 0], [30, 0, 89, 0]), [30]), [20], 'ANC');
+  const jfin = supported(supported(two([29, 0, 89, 0], [30, 0, 89, 0]), [29, 30]), [29, 30], 'ANC')
+    .replace('<NodeNumber>29</NodeNumber>', '<NodeNumber>30</NodeNumber>');
+  const [, preJ, preT] = rowsOfXml(jpre);
+  const [, finJ, finT] = rowsOfXml(jfin);
+  const join = journalOf(jsrc, jfin, [
+    { to: finJ.target, from: [{ target: preJ.target, restraints: preJ.restraints, gone: false }, { target: preT.target, restraints: preT.restraints, gone: false }] },
+    { to: finT.target, from: [{ target: preT.target, restraints: preT.restraints, gone: false }, { target: preJ.target, restraints: preJ.restraints, gone: false }] }]);
+  const rows = auditOf(join);
+  assert.deepEqual(rows.filter((r) => r[2] === 'REMOVED'), [['20', '+Y', 'REMOVED', null, false]], 'J\'s removed +Y stays removed');
+  assert.ok(!rows.some((r) => r[4]), 'no merged record for rows that are still there');
+  assert.deepEqual(rows.filter((r) => r[1] === '+Y' && r[2] === 'PRESERVED').map((r) => r[3]).sort(), ['30', null], 'T\'s +Y on each row, once');
+  // The same join where J kept its +Y: each row's +Y is its own (J's carried with it), none merged, none removed.
+  const kpre = supported(supported(two([20, 0, 86, 0], [30, 0, 89, 0]), [20, 30]), [20], 'ANC');
+  const [, kJ, kT] = rowsOfXml(kpre);
+  const kept2 = auditOf(journalOf(jsrc, jfin, [
+    { to: finJ.target, from: [{ target: kJ.target, restraints: kJ.restraints, gone: false }, { target: kT.target, restraints: kT.restraints, gone: false }] },
+    { to: finT.target, from: [{ target: kT.target, restraints: kT.restraints, gone: false }, { target: kJ.target, restraints: kJ.restraints, gone: false }] }]));
+  assert.deepEqual(kept2.sort(), [['30', '+Y', 'PRESERVED', null, false], ['30', '+Y', 'PRESERVED', '20', false],
+    ['30', 'ANC', 'PRESERVED', '20', false], ['30', 'ANC', 'PRESERVED', '20', false]]);
 });

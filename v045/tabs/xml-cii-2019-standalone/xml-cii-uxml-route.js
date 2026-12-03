@@ -27,7 +27,7 @@ import { withoutIds } from '../../../vendor/uxml-v2/supports/SupportsAsChanges.j
 import { changeList } from '../../../vendor/uxml-v2/supports/ChangeList.js';
 import { noteLockStage } from '../../../vendor/uxml-v2/transfer/TransferStage.js';
 import { noteFromLocks, readTransferNote, withTransferNote, withoutTransferNote } from '../../../vendor/uxml-v2/transfer/TransferNote.js';
-import { topologyTolerances } from './ui-adapted/xml-cii-topology-tolerances.js';
+import { ENGINE_SHORT_DROP_MM, topologyTolerances } from './ui-adapted/xml-cii-topology-tolerances.js';
 import { parsePlainXml, serializePlainXml } from '../../../vendor/uxml-v2/supports/PlainDom.js';
 /** The document's XML laid out as today's supports stage writes it (SupportsAsChanges.js engineXml), note taken out. */
 const asToday = (xmlText) => serializePlainXml(parsePlainXml(withoutTransferNote(xmlText)));
@@ -143,7 +143,8 @@ export async function runUxmlSupportsStage(job, extraOptions = {}) {
       return { xmlText: asToday(engineXmlText), ms: Date.now() - started, chain, fullChain, preTopology,
         engineUxml: changed ? topology.engineUxml : under.engineUxml, namesUxml: changed ? topology.namesUxml : under.uxml,
         stageInputXml: prepared.xmlText, result: { ...last, xmlText: asToday(engineXmlText) }, document: prepared.document,
-        changes: { ...changesRecord(under, locked, changed ? topology.deltas : []), lockedWithBar, topology: topology.record } };
+        changes: { ...changesRecord(under, locked, changed ? topology.deltas : [], changed ? topology.namesUxml : null), lockedWithBar,
+          topology: topology.record } };
     } catch (error) {
       const refusal = String(error?.code || error?.message || '').match(/^(PSI116|UXML)_[A-Z0-9_]+/)?.[0];
       if (!refusal) throw error;
@@ -157,11 +158,16 @@ export async function runUxmlSupportsStage(job, extraOptions = {}) {
   return { xmlText: stage.xmlText, ms: Date.now() - started, stageInputXml: plain.xmlText, result: stage, document: prepared.document, changes };
 }
 
-/** The tolerances of this Run: the job's (a replay, a test) or this browser's step 10 boxes (defaults 6 and 7 mm). */
+/**
+ * The tolerances of this Run: the job's (a replay, a test) or this browser's step 10 boxes (defaults 6 and 7 mm).
+ * Review of PR 454 S2: the CII engine always drops elements of 6 mm or less (xml_to_cii2019.py), so a smaller short drop
+ * would leave nodes in the Enriched XML the CII does not have: it is raised to 6 mm (false, a test's "off", stays off).
+ */
 function topologyOptions(job, extraOptions) {
   const given = extraOptions?.topology || job?.options?.topology;
   const saved = topologyTolerances();
-  return { shortDropMm: given?.shortDropMm ?? saved.shortDropMm, endJoinMm: given?.endJoinMm ?? saved.endJoinMm };
+  const drop = given?.shortDropMm ?? saved.shortDropMm;
+  return { shortDropMm: typeof drop === 'number' ? Math.max(drop, ENGINE_SHORT_DROP_MM) : drop, endJoinMm: given?.endJoinMm ?? saved.endJoinMm };
 }
 
 /** A kernel op as a stage gives it (the kernel fills `before` and stamps the revision again). */
@@ -203,7 +209,8 @@ function dropAndJoinUnder(under, settings) {
       record: { ...record, steps: named.deltas.map((d) => ({ stage: d.stage, rule: d.rulesVersion, base: d.base, result: d.result, ops: d.ops.length })),
         revision: named.uxml.revision.id } };
   } catch (error) {
-    const refusal = String(error?.code || error?.message || '').match(/^(PSI116|UXML)_[A-Z0-9_]+/)?.[0];
+    // Review of PR 454 N3: the kernel's own refusals (STAGE_*) also leave both documents as they were.
+    const refusal = String(error?.code || error?.message || '').match(/^(PSI116|UXML|STAGE)_[A-Z0-9_]+/)?.[0];
     if (!refusal) throw error;
     return { made: false, record: { made: false, settings, refusal } };
   }
@@ -214,10 +221,17 @@ function dropAndJoinUnder(under, settings) {
  * hold; each is then moved to the node with the same id after them (a dropped node has none; a joined end keeps its
  * id under its new number). The XML's nodes are the document's components, in order, in every branch.
  */
-export function wallTargetsAfter(targets, before, after) {
+export function wallTargetsAfter(targets, before, after, beforeXml) {
   const at = new Map();
   (after?.pipelines || []).forEach((p) => p.components.forEach((c, i) => at.set(c.uid, { i, c })));
-  const branches = new Map((before?.pipelines || []).map((p) => [String(p.values?.Branchname?.v ?? ''), p]));
+  // Review of PR 454 N2: the XML's branches are the document's pipelines in order (a name such as "001" is the number 1
+  // in the document); when they do not line up node for node, no wall is moved (parity then reports it).
+  const xml = [...new DOMParser().parseFromString(String(beforeXml || ''), 'application/xml').getElementsByTagName('Branch')];
+  const pipes = before?.pipelines || [];
+  const nodesOf = (b) => [...b.childNodes].filter((n) => n.nodeType === 1 && n.nodeName.replace(/^.*:/, '') === 'Node').length;
+  const nameOf = (b) => [...b.childNodes].find((n) => n.nodeType === 1 && n.nodeName.replace(/^.*:/, '') === 'Branchname')?.textContent?.trim() ?? '';
+  const fits = xml.length === pipes.length && xml.every((b, i) => nodesOf(b) === pipes[i].components.length);
+  const branches = new Map(fits ? xml.map((b, i) => [nameOf(b), pipes[i]]) : []);
   return (targets || []).flatMap((t) => {
     const was = branches.get(t.branchName)?.components?.[t.nodeOrdinal];
     const now = was && at.get(was.uid);
@@ -234,7 +248,8 @@ export function wallTargetsAfter(targets, before, after) {
  * from (their journal targets). A support the drop or join copies to another node gets a new id; the step's op names
  * the id it was copied from (lineage.from), which is followed back to the row before the drop and join. A dropped
  * node's support equal to one the node before already has is not copied (the two are one support): the dropped row is
- * named for every node that had the number it went into (`dropped`: the Run record's rows), and the journal pairs by value. Rows are the documents' components in order, branch by branch; when the XML and the
+ * named for every node that had the number it went into (`dropped`: the Run record's rows), and the journal pairs by value.
+ * Each named row comes with its supports just before the drop and join and whether it is gone (S1 below). Rows are the documents' components in order, branch by branch; when the XML and the
  * document do not line up, nothing is named (the audit then reports the moves as it finds them).
  */
 export function topologyCarried(preXml, preDoc, postXml, postDoc, deltas = [], dropped = []) {
@@ -254,6 +269,8 @@ export function topologyCarried(preXml, preDoc, postXml, postDoc, deltas = [], d
   const pre = rowsOf(preXml, preDoc);
   const post = rowsOf(postXml, postDoc);
   if (!pre || !post) return [];
+  const uidOf = new Map(pre.map(({ c, row }) => [row, c.uid]));
+  const kept = new Set(post.map(({ c }) => c.uid));
   const own = new Map(pre.map(({ c, row }) => [c.uid, row]));
   const holder = new Map(pre.flatMap(({ c, row }) => (c.restraints || []).map((r) => [r.uid, row])));
   const copiedFrom = new Map(deltas.flatMap((d) => d.ops || []).filter((op) => op.op === 'add' && op.kind === 'restraint')
@@ -277,7 +294,9 @@ export function topologyCarried(preXml, preDoc, postXml, postDoc, deltas = [], d
     const from = [...new Set([own.get(c.uid), ...(c.restraints || []).flatMap((r) => rowsOfSupport(r.uid)),
       ...(row.restraints.length ? into.get(c.uid) || [] : [])].filter(Boolean))];
     if (from.every((r) => identity(r.target) === identity(row.target))) return [];
-    return [{ to: row.target, from: from.map((r) => r.target) }];
+    // Review of PR 454 S1: the supports each row had just before the drop and join (the journal pairs only those), and
+    // whether the row is gone (only a dropped row's support can be merged into an equal one).
+    return [{ to: row.target, from: from.map((r) => ({ target: r.target, restraints: r.restraints, gone: !kept.has(uidOf.get(r)) })) }];
   });
 }
 
@@ -327,9 +346,18 @@ function listOf(before, deltas) {
   }
 }
 
-function changesRecord(under, before, topologyDeltas = []) {
+function changesRecord(under, before, topologyDeltas = [], after = null) {
   // J plan: the short drop and end join steps follow the supports' steps (none when they changed nothing).
   const deltas = [...under.deltas, ...topologyDeltas];
+  // Review of PR 454 B1: the "|" names are written by branch and node number into the Enriched XML, which has the
+  // numbers after the drop and join: a joined end is found under its new number; a dropped node is not written.
+  const at = new Map((after?.pipelines || []).flatMap((p) => p.components.map((c) => [c.uid, c])));
+  const keyed = (n) => {
+    if (!after) return n;
+    const c = at.get(n.node);
+    if (!c) return { ...n, written: [], notWritten: [...n.notWritten, ...n.written.map((key) => ({ key, why: 'the node was dropped by the short drop' }))] };
+    return { ...n, nodeNumber: String(c.values?.NodeNumber?.v ?? n.nodeNumber) };
+  };
   return {
     made: true,
     rules: under.rules,
@@ -337,7 +365,7 @@ function changesRecord(under, before, topologyDeltas = []) {
     // E2c step 3 (Owner 20 Nov): each recorded stage's changes, listed for the review page (vendor supports/ChangeList.js).
     ...listOf(before, deltas),
     joined: under.joined,
-    names: under.names.map((n) => ({ branch: n.branch, nodeNumber: n.nodeNumber, node: n.node, from: n.from,
+    names: under.names.map((n) => keyed({ branch: n.branch, nodeNumber: n.nodeNumber, node: n.node, from: n.from,
       NodeName: n.NodeName, ComponentRefNo: n.ComponentRefNo, written: n.written, notWritten: n.notWritten })),
     conflicts: under.conflicts,
     revision: deltas.at(-1)?.result ?? under.uxml.revision.id,
@@ -447,7 +475,8 @@ export async function enrichStandaloneXmlForUxmlRoute(job, extraOptions = {}) {
     out.nodeRows = expected.nodeRows;
     const walls = snapshotSourceWalls(sourceText);
     const wallTargets = stage.preTopology
-      ? wallTargetsAfter(sourceWallTargets(stage.preTopology.xmlText, walls), stage.preTopology.uxml, stage.engineUxml)
+      ? wallTargetsAfter(sourceWallTargets(stage.preTopology.xmlText, walls), stage.preTopology.uxml, stage.engineUxml,
+        stage.preTopology.xmlText)
       : sourceWallTargets(stageXml, walls);
     out.expectedEntries = protectExpectedEntries(expectSourceWalls(expected.expectedEntries, wallTargets),
       snapshotTransferProtection(sourceText));
@@ -464,6 +493,8 @@ export async function enrichStandaloneXmlForUxmlRoute(job, extraOptions = {}) {
   out.diagnostics.push({ type: 'uxml-route', ...out.uxmlRoute,
     message: `UXML route: today's route did not run; parity on the stage's XML ${evidence.ok ? 'PASS' : 'FAILED'} (${evidence.comparisons} comparison(s)).` });
   out.stats = { ...stage.result?.stats, parityComparisons: evidence.comparisons, parityMismatches: evidence.mismatchCount };
+  // Review of PR 454 N5: the supports stage's counts are from before the drop and join; these say what they did.
+  if (stage.changes?.topology?.made) Object.assign(out.stats, { shortDropRemoved: stage.changes.topology.dropped.length, endJoinJoined: stage.changes.topology.joined.length });
   // Run record (Owner 17 Nov): this Run's own provenance, kept for the step-10 download; held Runs are recorded too.
   // E5b: compare is null, since today's route did not run.
   rememberUxmlRunRecord(await buildUxmlRunRecord({ job, stageInputXml: stage.stageInputXml, stage: stage.result, evidence, compare: null,
