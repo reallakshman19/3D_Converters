@@ -81,7 +81,7 @@ function grip(bands,loads){
   // At different radii an ellipse is not the exact distributed friction envelope.
   if(bands.some(b=>Math.abs(b.radius-bands[0].radius)>1e-8))return {axial,torque,warning:"Different radii: separate pure capacities only; combined envelope requires traction allocation."};
   const demand=Math.hypot(loads.Fx,loads.Mx/bands[0].radius);
-  return {axial,torque,demand,utilization:axial?demand/axial:demand===0?0:"unbounded",warning:"Fixed contact axial/torsion only; transverse service contact changes not solved."};
+  return {axial,torque,demand,utilization:axial?demand/axial:demand===0?0:"unbounded",warning:"Axial/torsional grip uses the supplied or computed pressure state; pressure redistribution due to tangential slip is not solved."};
 }
 
 function transfer(loads,offset){
