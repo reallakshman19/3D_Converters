@@ -14,7 +14,7 @@ import {
   isEngineeringCalculationExecutable,
   parseEngineeringBatchEditor,
 } from './engineering-calculation-console-model.js';
-import { renderEngineeringCalculationConsoleHtml } from './engineering-calculation-console-view.js';
+import { renderEngineeringCalculationConsoleHtml } from './engineering-calculation-console-view.js?v=20261214-pua1-r10-1';
 import {
   VIBRATION_PROJECT_CHANGED_EVENT,
   VIBRATION_ROADMAP_STATE_EVENT,
@@ -29,6 +29,12 @@ import {
   VIBRATION_PROJECT_LIFECYCLE_HANDOFF_EVENT,
   createVibrationProjectLifecycleHandoff,
 } from './vibration-project-lifecycle-handoff.js';
+
+import { PU_A1_WORKSPACE, PU_A1_WORKSPACE_ID, includePuA1Workspace } from './engineering-pua1-workspace.js';
+
+function getConsoleDefinition(id) {
+  return id === PU_A1_WORKSPACE_ID ? PU_A1_WORKSPACE : getEngineeringCalculationDefinition(id);
+}
 
 const FIT_CALCULATION_ID = 'VIB.FIV.FLOW_TURBULENCE';
 const AIV_CALCULATION_ID = 'VIB.AIV.ACOUSTIC';
@@ -57,7 +63,7 @@ function ensureStylesheet() {
 }
 
 function initialDefinition(definitions, context) {
-  const requested = context?.calculationId ? getEngineeringCalculationDefinition(context.calculationId) : null;
+  const requested = context?.calculationId ? getConsoleDefinition(context.calculationId) : null;
   if (requested) return requested;
   return definitions.find((row) => row.id === 'PIPE.B313.THICKNESS')
     ?? definitions.find((row) => row.id === 'PIPE.B313.MATERIAL_DESIGN')
@@ -71,8 +77,7 @@ function validationOptions(request) {
 
 export function renderEngineeringCalculationsTab(container, { context = null } = {}) {
   ensureStylesheet();
-  const definitions = listEngineeringCalculations();
-  const families = listEngineeringCalculationFamilies();
+  const { definitions, families } = includePuA1Workspace(listEngineeringCalculations(), listEngineeringCalculationFamilies());
   let definition = initialDefinition(definitions, context);
   let productDestroy = null;
   let productToken = 0;
@@ -309,7 +314,7 @@ export function renderEngineeringCalculationsTab(container, { context = null } =
   function onClick(event) {
     const calc = event.target.closest('[data-calc-id]');
     if (calc) {
-      const next = getEngineeringCalculationDefinition(calc.dataset.calcId);
+      const next = getConsoleDefinition(calc.dataset.calcId);
       if (next) resetForDefinition(next);
       return;
     }

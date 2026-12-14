@@ -16,6 +16,8 @@ import {
 } from './engineering-calculation-console-sections.js';
 import { renderVibrationFamilyLanding } from './engineering-calculation-vibration-family.js';
 
+import { isPuA1Workspace, renderPuA1Workspace } from './engineering-pua1-workspace.js';
+
 const FIT_CALCULATION_ID = 'VIB.FIV.FLOW_TURBULENCE';
 const AIV_CALCULATION_ID = 'VIB.AIV.ACOUSTIC';
 const FIT_PRODUCT_SURFACE = 'VIBRATION_INTEGRITY_TABLE_WORKSPACE';
@@ -54,6 +56,7 @@ function activeView(definition, state) {
 }
 
 function renderConsoleActions(definition, state) {
+  if (isPuA1Workspace(definition)) return `<div class="engineering-console-actions">${pill('INDEPENDENT WORKSPACE', 'ok')}</div>`;
   if (isFitWorkspace(definition)) {
     const screening = definition.authority?.screeningAuthority === 'AUTHORIZED_BOUNDED'
       ? pill('BOUNDED SCREENING', 'ok')
@@ -67,6 +70,7 @@ function renderConsoleActions(definition, state) {
 }
 
 function renderDefinitionBody(definition, state) {
+  if (isPuA1Workspace(definition)) return renderPuA1Workspace();
   if (isFitWorkspace(definition)) {
     return `<section class="engineering-console-card engineering-console-product-card"><div data-fit-workspace-host><div class="tab-loading">Loading Flow-Induced Vibration Screening workspace...</div></div></section>`;
   }
