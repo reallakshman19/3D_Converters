@@ -8,11 +8,11 @@
 |PR|#457 draft, open; no merge|
 |Branch|feat/cl-a1-coupled-mechanics-r02|
 |Base|8a4207aa2a02eca79b338548432a60238e2952f3|
-|Production checkpoint|d29f8247aa9ef08fa8c6e79b67bd0ba42a9b7006 (Stage 4 report/units successor follows)|
-|Current stage|Stage 4 — shared elastic pipe beam, Coulomb service contact and local ear checks|
+|Production checkpoint|9fa01a224a42bf080a42c8ce004e3a19ffbc5299 (IR documentation-only successor follows)|
+|Current stage|Stage 4 IR handoff prepared — source-first packets, independent review not yet executed|
 |Last completed stage|Stage 3 — curved-frame contact and source import|
 |Engineering status|Coupled small-displacement beam/contact service solver implemented; actual geometry, shell ovalization, tightening friction and physical correlation incomplete|
-|EXACT_NEXT_ACTION|Replay exact HEAD in Chromium, reconcile actual CL-S1/S2 geometry and historical structural models; implement opposed-ear toe compliance feedback and independent pipe shell/liner contact benchmark.|
+|EXACT_NEXT_ACTION|Owner forwards Stage 1 only to a non-author reviewer, records the frozen return on this native PR, then forwards Stage 2. Continue feasible engineering work with independent evidence scoped to the exact code revision.|
 
 **Handover in 60 seconds:** Stage 4 adds separate coupled service mode to existing membrane/radial references. Two local bands share an elastic 3D beam with actual section and E/G. A six-component wrench is applied at an internal reference station. Contact pressure updates local vector Coulomb caps; elastic return mapping retains slip history across service increments. Installation still uses radial equilibrium and then initializes a stress-free tangential reference. Unresolved load steps preserve last converged state, never an ultimate rating. One-ear toe support and ligament screens added; toe reaction is not fed back to bolt compatibility. Highest risk: local peaks mesh-sensitive and actual shoe/liner boundary geometry unverified. Numerical replay passed; Chromium not run due remote retrieval failure. No merge.
 
@@ -126,3 +126,20 @@ Total normal 6→18 change 0.419%; peak is NOT converged. Three mesh points not 
 ### Remaining engineering items
 ISS-004: frictional installation history and sequential tightening absent. ISS-005: no pipe shell/liner radial compatibility beyond prescribed foundation; beam does not capture ovalization. ISS-006: no opposed-ear toe/bolt elongation feedback. RISK-005: load control near gross slip can become nonconvergent; last converged factor is not ultimate capacity. RISK-006: peak pressure mesh-sensitive. DEC-004: separate selectable coupled service mode; retain previous references. DEC-005: fixed tangential reference after radial installation, explicit restraint and tangent stiffness. 
 Next five: (1) actual CL-S1/S2 geometry + 20 sizes and real Chromium import/export; (2) coupled ear/bolt toe feedback and sequential tightening friction; (3) independent nine historical structural cases + six directional loads, base uplift and local plate checks; (4) independent 3D shell/solid solver + three refined meshes and seven falsifiers; (5) directional envelopes with physical calibration, five measurements and two repeats if available. No merge, no PU-A1 changes.
+
+## 7. Owner-approved Onboard-IR preparation (14 Dec 2026)
+Owner authorized onboarding after gross PR additions exceeded 2,000 (includes mirrors/backups/report). Read Common onboard-ir SKILL, PROTOCOL, bridge, methodology, checklist and actual Stage 1/2 templates plus independent-review SKILL. Read-only, existing CL-A1 WBS, native return PR457, Owner reconciliation. Exact production code checkpoint 9fa01a224a42bf080a42c8ce004e3a19ffbc5299; onboarding commit changes only this work report. Separate Stage 1 neutral source-first packet and Stage 2 candidate packet created in Owner-designated Drive Supp std folder; readback verified. Stage 1 contains seven original-source identities plus prior analytical baseline, exact pre-R02 main SHA, no candidate PR/head/producer outcomes. Stage 2 contains exact code/diff paths, producer claims explicitly marked reported, three review levels, independent analytical and adversarial controls, 20 drawing/18 historical/9 structural targets and next five tasks. Source identifiers/digests are provider metadata only; recipient download/hash verification remains NOT_RECEIVED. No original source data or private links reproduced in this public repository.
+
+|Event|Status|
+|---|---|
+|Owner authorization|RECORDED|
+|Stage 1 packet|PREPARED / Drive content verified|
+|Stage 2 packet|PREPARED / WITHHELD for Owner relay|
+|Reviewer identity and authorship exposure|UNKNOWN — no non-author principal assigned in this chat|
+|Reviewer receipt and original bytes|NOT_VERIFIED / NOT_RECEIVED|
+|Stage 1 independent return|NOT_RUN|
+|Stage 2 independent return|NOT_RUN|
+|Owner reconciliation|NOT_RECONCILED|
+|Merge/release|NOT_PERFORMED|
+
+Seven packet checks passed: original source identity references, exact baseline, candidate binding, no candidate exposure in Stage 1, distinct documents, both readbacks and read-only native return contract. These are handoff checks, not engineering falsifiers or independent review. Folder has inherited link-reader permission; separation is methodological, not access-control enforcement. Owner must send Stage 1 link alone and avoid handing over candidate or updated roadmap until Stage-1 return. The current agent is the producer, not an independent reviewer. Do not claim dispatch or ACK from Drive creation. No changes to production, PU-A1, CI or merge state. Next action: Owner relays Stage 1; reviewer returns original-source derivation and five critical + two general falsifiers; coordinator posts sanitized dated return on PR457 and releases Stage 2, followed by bounded claim reconciliation. No new WBS or approval controller. Engineering work can proceed with warnings and preserve exact-head evidence; if candidate code changes, mark affected Stage 2 claims stale and send delta.
