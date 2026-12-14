@@ -122,7 +122,7 @@ function weldGroup(l,segments,allow){
 
 function coupledBand(b,station,coupled){
  if(!station)return {status:'unknown',warnings:coupled.warnings||['Coupled result unavailable.']};
- const s={...station,converged:true,residual:Math.max(0,...Object.values(coupled.residual).map(Math.abs)),pipeDisplacement:station.displacement.slice(1,3),pipeReaction:station.force.slice(1,3)};
+ const s={...station,converged:true,residual:Math.max(0,...Object.entries(coupled.residual).map(([k,v])=>Math.abs(v)/(k.startsWith("M")?b.geometry.radius:1))),pipeDisplacement:station.displacement.slice(1,3),pipeReaction:station.force.slice(1,3)};
  const r={status:coupled.status,installed:station.installed,service:s,normal:station.normal,pressure:station.pressure,bolts:[0,1].map(j=>station.bolts.filter(v=>v.group===j)),warnings:coupled.warnings};
  return {...r,radius:b.geometry.radius,mu:b.mu,localStructural:localStructure(b,r)};
 }

@@ -8,13 +8,13 @@
 |PR|#457 draft, open; no merge|
 |Branch|feat/cl-a1-coupled-mechanics-r02|
 |Base|8a4207aa2a02eca79b338548432a60238e2952f3|
-|Production checkpoint|1b0455e7154ac7419bb14958e6474898e8fae211 (report and warning wording successor follows)|
-|Current stage|Stage 3 — coupled curved-frame contact, source import and structural integration|
-|Last completed stage|Stage 2 — membrane reference and independent workspace|
-|Engineering status|Conditional 2D curved-frame model implemented; 3D contact, actual shoe drawing reconciliation and physical correlation incomplete|
-|EXACT_NEXT_ACTION|Run Chromium on exact HEAD with imported private R01, then inspect CL-S1/S2 actual drawings and implement tangential stick/slip with coupled two-band pipe deformation.|
+|Production checkpoint|d29f8247aa9ef08fa8c6e79b67bd0ba42a9b7006 (Stage 4 report/units successor follows)|
+|Current stage|Stage 4 — shared elastic pipe beam, Coulomb service contact and local ear checks|
+|Last completed stage|Stage 3 — curved-frame contact and source import|
+|Engineering status|Coupled small-displacement beam/contact service solver implemented; actual geometry, shell ovalization, tightening friction and physical correlation incomplete|
+|EXACT_NEXT_ACTION|Replay exact HEAD in Chromium, reconcile actual CL-S1/S2 geometry and historical structural models; implement opposed-ear toe compliance feedback and independent pipe shell/liner contact benchmark.|
 
-**Handover in 60 seconds:** CL-A1 workspace in Engineering Calculations > Support. R02 membrane reference remains. New local mode uses two independent elastic half-band frames, unilateral radial contact, eccentric tension-only individual bolts, explicit foundation/clearance/shoe boundary conditions, locked shortening or force/torque installation and settlement. Band transverse force or displacement is solved; two-band static resultant distribution and global comparison provided. Private R01 HTML/JSON imported locally, no original source data committed. Lug-root and web Euler screening are elastic and conditional. Highest remaining engineering risk: frictionless radial foundation cannot resolve tangential force and moment transfer or pipe shell/axial coupling. Browser not run; code-mode exact module replay performed. Concept roadmap Drive updated and read back via second account.
+**Handover in 60 seconds:** Stage 4 adds separate coupled service mode to existing membrane/radial references. Two local bands share an elastic 3D beam with actual section and E/G. A six-component wrench is applied at an internal reference station. Contact pressure updates local vector Coulomb caps; elastic return mapping retains slip history across service increments. Installation still uses radial equilibrium and then initializes a stress-free tangential reference. Unresolved load steps preserve last converged state, never an ultimate rating. One-ear toe support and ligament screens added; toe reaction is not fed back to bolt compatibility. Highest risk: local peaks mesh-sensitive and actual shoe/liner boundary geometry unverified. Numerical replay passed; Chromium not run due remote retrieval failure. No merge.
 
 ## 1. Mission and engineering intent
 Deliver actual preload/contact compatibility, not a fixed correction factor. Compare membrane versus local frame and eventually an independent nonlinear shell/solid solver. No hidden physical inputs, no gate or universal torque, no PU-A1 or PG-B2 inheritance, no merge. Keep private drawing variants and historical input provenance explicit. 
@@ -30,7 +30,9 @@ The two-dimensional local formulation uses an elastic frame and convex tension/c
 |CL-03B load path|P0|IMPLEMENTED|3|Wrench, two-station loads, elastic weld/section, lug-root, rectangular web Euler checks|
 |CL-03B independent historical structural reproduction|P0|IN_PROGRESS|3|Nine cached minima classified, not independently re-derived|
 |Workspace UI, source import, pressure/deformation, save/export|P0|IMPLEMENTED|3|Exact JS syntax parsed; browser runtime NOT_RUN|
-|CL-04 independent nonlinear FEA|P1|NOT_STARTED|—|3D shell/solid contact, friction and mesh convergence|
+|CL-02B shared beam and vector friction|P0|IMPLEMENTED|4|8 coupled kernel + 9 integration/lug checks; local slip and six-component equilibrium|
+|CL-03B toe and ligament screens|P0|IMPLEMENTED|4|Unilateral cantilever toe, net section, bearing, tear-out; opposed-ear feedback pending|
+|CL-04 independent nonlinear FEA|P1|NOT_STARTED|—|Independent 3D shell/solid contact and local pressure convergence|
 |CL-05 physical/envelope|P1|NOT_STARTED|—|No physical tests available|
 
 ## 3. Engineering item register
@@ -39,9 +41,9 @@ The two-dimensional local formulation uses an elastic frame and convex tension/c
 |DEC-001|Design|P0|IMPLEMENTED|Independent CL-A1 workspace and membrane reference|Yes|
 |DEC-002|Design|P0|IMPLEMENTED|Elastic local curved-frame active contact as separate mode|Yes|
 |DEC-003|Design|P0|IMPLEMENTED|Private browser import only; preserve nominal/historical variants and actual OD|Yes|
-|ISS-001|Limitation|P0|IN_PROGRESS|Tangential stick/slip, local pipe shell bending and band axial coupling absent|Yes|
+|ISS-001|Limitation|P0|IN_PROGRESS|Coupled service stick/slip and beam implemented; local pipe shell bending, installation friction and band axial deformation absent|Yes|
 |ISS-002|Mechanics|P0|IMPLEMENTED|Balanced force targets solve; unbalanced free-half moment correctly unresolved without fictitious restraint|Yes|
-|ISS-003|Limitation|P0|IN_PROGRESS|Ear cantilever screening omits prying contact, net section, tear-out, bearing; web Euler omits plate buckling/torsion|Yes|
+|ISS-003|Limitation|P0|IN_PROGRESS|Toe support and nominal ligament/bearing/tear-out implemented; opposed-ear/bolt feedback, code interaction and plate buckling absent|Yes|
 |RISK-001|Data|P0|IN_PROGRESS|Nine nominal hardware diameter differences, all 18 matched numeric torque differences; group/per-bolt basis unknown|Yes|
 |RISK-002|Numerics|P0|IN_PROGRESS|Peak pressure remains mesh sensitive; integrated normal force converges more rapidly|Yes|
 |RISK-003|Engineering|P1|DEFERRED|Temperature evolution and actual liner calibration absent|Yes|
@@ -90,3 +92,37 @@ Production: converters/engineering-calculations/supports/cl-a1/ mechanics.mjs, l
 4. CL-04: independent nonlinear 3D shell/solid contact, 3 meshes, 5 critical + 2 general falsifiers.
 5. CL-05: directional capacity envelope and five physical benchmarks + two repeats when available.
 No merge without Approved.
+
+## 6. Stage 4 — implementation and evidence (14 Dec 2026)
+Commit 1a4e71e: coupled-contact.mjs assembles two local curved-frame models and a three-node elastic pipe beam (axial, two bending planes and torsion). At each interface patch the tangential trial traction is projected onto the disk of radius mu*N; a symmetric fixed-cap tangent solves equilibrium, then outer iteration updates pressure-dependent caps. User enters shear modulus, tangential stiffness, load station, number of increments, numerical limits and relaxation. Friction history is path-dependent and advances only after a converged service increment. Load reference lies between stations. Both bands must describe the same pipe section. Axial movement of clamp bands is assumed restrained. Installation uses the existing radial model; tangential preload history is not solved. No claim of shell/solid contact or unlimited sliding.
+Commit d29f824: workspace coupling and traction history views, actual retained fastener and frame response, ear toe and ligament checks. In coupled mode no independent friction limit is returned as a coupled capacity. For partial service, attained band results and full requested structural demand are distinguished. Toe model uses elastic cantilever flexibility with unilateral support: Q=max(0,(Cba*B-gap)/(Cbb+1/ktoe)); prescribed retained bolt force, not a two-ear compatibility solution. Bearing and tear-out use explicit in-plane demand, never inferred from bolt tension. Numerical residual display normalized moment terms by radius (report successor).
+ 
+### Executed validation 
+Exact authored kernel V8 replay: 8/8 checks (disk projection, elastic stick, zero cap, six-component equilibrium, positive contact, per-patch Coulomb inequality, zero wrench, station-order invariance). Exact integrated V8 replay: 9/9 checks, overlapping kernel check identified, not 17 independent physical validations.
+|ID|Status|Oracle / result|
+|---|---|---|
+|CF1|PASS|Combined six-load wrench (3000,1000,-3000 N; 100000,250000,100000 Nmm); maximum force component residual 1.64e-11 N, moment 1.11e-9 Nmm|
+|CF2|PASS|24 kN axial: full load achieved, seven sliding patches each band, Coulomb inequality within 1e-3 N numerical tolerance|
+|CF3|PASS|35 kN axial: partial 0.5 reached, 0.75 failed Newton limit, no false ultimate|
+|CF4|PASS|mu=0 axial demand: achieved factor zero, no invented friction|
+|CF5|PASS|Toe hand formula with 10 kN bolt load: Q=2504.604 N, root moment=112338.858 Nmm, compression=.025046 mm|
+|CF6|PASS|10 mm open toe: Q=0, root moment 200000 Nmm|
+|CF7|PASS|Net area 380 mm², bearing area 120 mm², tear area 280 mm²; stresses 10.5263,10,4.2857 MPa|
+|GF1|PASS|Actual coupled band forces drive local ear results, no independent fixed-contact capacity mixed in|
+|GF2|PASS|Exact JSON deterministic replay|
+|Root/Pages|PASS|9 runtime file pairs exact blob SHA equality at d29f824; final residual-display edit mirrored|
+|Browser/Node process|NOT_RUN|Chromium and Node available but GitHub raw DNS fails; web retrieval also unavailable. JS exact module replay is not browser evidence.|
+|Historical 20 size / nine independent structural cases|NOT_RUN|Source arithmetic replay Stage 3; actual CL-S1/S2 geometry and source load/model definitions not independently reconstructed|
+ 
+### Mesh and increment sensitivity
+Same six-load benchmark, 6/12/18 elements per half:
+|Mesh|Total normal (N)|Peak band 1 / band 2 (MPa)|
+|---|---:|---:|
+|6|87592.349|1.7826 / 1.8685|
+|12|87838.938|2.4349 / 2.4360|
+|18|87225.574|2.7476 / 2.7487|
+Total normal 6→18 change 0.419%; peak is NOT converged. Three mesh points not a physical proof. 24 kN sliding: four increments axial displacement .0162684711 mm, eight .0162678974 mm (0.00353%); seven sliding patches per band both. 
+ 
+### Remaining engineering items
+ISS-004: frictional installation history and sequential tightening absent. ISS-005: no pipe shell/liner radial compatibility beyond prescribed foundation; beam does not capture ovalization. ISS-006: no opposed-ear toe/bolt elongation feedback. RISK-005: load control near gross slip can become nonconvergent; last converged factor is not ultimate capacity. RISK-006: peak pressure mesh-sensitive. DEC-004: separate selectable coupled service mode; retain previous references. DEC-005: fixed tangential reference after radial installation, explicit restraint and tangent stiffness. 
+Next five: (1) actual CL-S1/S2 geometry + 20 sizes and real Chromium import/export; (2) coupled ear/bolt toe feedback and sequential tightening friction; (3) independent nine historical structural cases + six directional loads, base uplift and local plate checks; (4) independent 3D shell/solid solver + three refined meshes and seven falsifiers; (5) directional envelopes with physical calibration, five measurements and two repeats if available. No merge, no PU-A1 changes.
