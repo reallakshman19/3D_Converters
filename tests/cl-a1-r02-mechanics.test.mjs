@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {radialCompliance,boltTarget,solveBand,grip,transfer,weldGroup,calculate} from '../converters/engineering-calculations/supports/cl-a1/mechanics.mjs';
+const g={"radius":100,"width":50,"bandThickness":5,"bandE":200000,"pipeThickness":10,"pipeE":200000,"pipeNu":0.3,"lugCompliance":0}, bolt={"k":100000,"area":100,"force":10000,"loss":0}, inst={"mode":"force","gap":0,"serviceGapChange":0,"tolerance":0.000001}, split=[[bolt],[bolt]];
+const near=(a,b,t=1e-5)=>Math.abs(a-b)<=t, finite=Number.isFinite;
+const base=solveBand(g,split,inst);
+assert.ok(near(base.normal,20000*Math.PI,.0001)&&near(base.pressure,2),'CF01');
+const b={...base,radius:100,mu:.3},F=.3*20000*Math.PI;
+assert.ok(near(grip([b],{Fx:.8*F,Mx:.6*F*100}).utilization,1)&&grip([b],{Fx:.8*F,Mx:.8*F*100}).utilization>1,'CF02');
+assert.equal(solveBand(g,[[{...bolt,loss:1}],[{...bolt,loss:1}]],inst).normal,0,'CF03a');
+assert.equal(solveBand(g,[[bolt],[{...bolt,force:20000}]],inst).normal,undefined,'CF03b');
+assert.deepEqual(transfer({Fx:10,Fy:20,Fz:30,Mx:1,My:2,Mz:3},[4,5,6]),{Fx:10,Fy:20,Fz:30,Mx:31,My:-58,Mz:33},'CF04');
+const C=radialCompliance(g).total,d=.5,s=[[{...bolt,delta:d}],[{...bolt,delta:d}]],i={...inst,mode:'closure'};
+const r=solveBand(g,s,i);assert.ok(near(r.service.H,2*d/(C+2/bolt.k),.0001)&&solveBand({...g,pipeThickness:5},s,i).normal<r.normal&&solveBand(g,s,{...i,gap:.1}).normal<r.normal,'CF05');
+const q={...bolt,k:200000,delta:.4},v={...bolt,delta:.5};assert.ok(near(solveBand(g,[[q,v],[v]],i).normal,solveBand(g,[[v],[v,q]],i).normal),'GF01');
+const c={bands:[{geometry:g,splits:split,installation:inst,mu:.3}],loads:{Fx:0,Fy:0,Fz:0,Mx:0,My:0,Mz:0},offset:[0,0,0]};assert.deepEqual(calculate(c),calculate(JSON.parse(JSON.stringify(c))),'GF02');
+const w=[{x1:-10,y1:-10,x2:10,y2:-10,throat:2},{x1:10,y1:-10,x2:10,y2:10,throat:2},{x1:10,y1:10,x2:-10,y2:10,throat:2},{x1:-10,y1:10,x2:-10,y2:-10,throat:2}],a=weldGroup({Fx:0,Fy:0,Fz:0,Mx:0,My:0,Mz:10000},w,100);assert.ok(near(a.A,160)&&near(a.J,160*400/3)&&near(a.maximum,Math.sqrt(3)*10000*Math.sqrt(200)/a.J),'CF06');
+assert.ok(near(boltTarget({mode:'torque',k:100000,area:100,d:10,K:.2,torque:22,prev:2}),10000),'CF07');
+console.log('9 engineering checks passed');
