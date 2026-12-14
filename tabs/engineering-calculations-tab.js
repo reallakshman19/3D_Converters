@@ -14,7 +14,7 @@ import {
   isEngineeringCalculationExecutable,
   parseEngineeringBatchEditor,
 } from './engineering-calculation-console-model.js';
-import { renderEngineeringCalculationConsoleHtml } from './engineering-calculation-console-view.js?v=20261214-pua1-r10-1';
+import { renderEngineeringCalculationConsoleHtml } from './engineering-calculation-console-view.js?v=20261214-cla1-r02';
 import {
   VIBRATION_PROJECT_CHANGED_EVENT,
   VIBRATION_ROADMAP_STATE_EVENT,
@@ -31,9 +31,10 @@ import {
 } from './vibration-project-lifecycle-handoff.js';
 
 import { PU_A1_WORKSPACE, PU_A1_WORKSPACE_ID, includePuA1Workspace } from './engineering-pua1-workspace.js';
+import { CL_A1_WORKSPACE, CL_A1_WORKSPACE_ID, includeClA1Workspace } from './engineering-cla1-workspace.js';
 
 function getConsoleDefinition(id) {
-  return id === PU_A1_WORKSPACE_ID ? PU_A1_WORKSPACE : getEngineeringCalculationDefinition(id);
+  return id === CL_A1_WORKSPACE_ID ? CL_A1_WORKSPACE : id === PU_A1_WORKSPACE_ID ? PU_A1_WORKSPACE : getEngineeringCalculationDefinition(id);
 }
 
 const FIT_CALCULATION_ID = 'VIB.FIV.FLOW_TURBULENCE';
@@ -77,7 +78,8 @@ function validationOptions(request) {
 
 export function renderEngineeringCalculationsTab(container, { context = null } = {}) {
   ensureStylesheet();
-  const { definitions, families } = includePuA1Workspace(listEngineeringCalculations(), listEngineeringCalculationFamilies());
+  const pu = includePuA1Workspace(listEngineeringCalculations(), listEngineeringCalculationFamilies());
+  const { definitions, families } = includeClA1Workspace(pu.definitions, pu.families);
   let definition = initialDefinition(definitions, context);
   let productDestroy = null;
   let productToken = 0;
