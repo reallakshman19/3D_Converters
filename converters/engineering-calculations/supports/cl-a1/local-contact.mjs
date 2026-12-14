@@ -117,4 +117,4 @@ function solveLocalBand(g,splits,installation,settings,targetFn){
  if(!sol.converged)warnings.push('Service equilibrium unresolved: '+sol.reason+'; trial values only, grip unknown.');
  return {status:sol.converged?'conditional':'unknown',installed,service,normal:sol.converged?service.normal:null,pressure:sol.converged?service.pressure:null,bolts:sol.converged?m.bolts.reduce((a,b,j)=>{a[b.group].push(service.bolts[j]);return a},[[],[]]):null,bandMembrane:null,pipeHoopInner:null,warnings};
 }
-export { solveLocalBand };
+export { solveLocalBand, model as buildRadialModel, cholesky as solveScaledSPD };
