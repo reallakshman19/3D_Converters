@@ -77,6 +77,20 @@ function summary(m,sol,springs,external){
  return {...sol,contacts,bolts,frameStress,normal,pressure:normal/contacts.reduce((s,c)=>s+c.area,0),peakPressure:Math.max(...contacts.map(c=>c.pressure)),activeArea:contacts.filter(c=>c.force>0).reduce((s,c)=>s+c.area,0),pipeDisplacement:m.pipe.map(i=>u[i]),pipeReaction:[sumY,sumZ],supportReaction:[sy,sz,sm],forceBalance:[sy+sumY,sz+sumZ],externalPipeLoad:external,nodes:m.nodes.map(v=>({...v,uy:u[3*v.id],uz:u[3*v.id+1],rotation:u[3*v.id+2]}))};
 }
 
+// Frictionless radial springs cannot resist rigid rotation of an entirely free half.
+// Remove only that zero-energy gauge for force installation; a nonzero generalized
+// moment must be reported unresolved, not balanced by a fictitious restraint.
+function forceInstallationGauges(m,f){
+ const half=m.nodes.length/2,gauges=[],imbalances=[];
+ for(let h=0;h<2;h++){
+ const nodes=m.nodes.slice(h*half,(h+1)*half);
+ if(nodes.some(v=>m.supports.includes(v.id)))continue;
+ const moment=nodes.reduce((s,v)=>s-v.z*f[3*v.id]+v.y*f[3*v.id+1]+f[3*v.id+2],0);
+ if(Math.abs(moment)>m.settings.forceTolerance*m.geometry.radius)imbalances.push({half:h+1,moment});
+ else gauges.push(3*nodes[0].id+2);
+ }
+ return {gauges,imbalances};
+}
 function solveLocalBand(g,splits,installation,settings,targetFn){
  const m=model(g,splits,installation,settings),zero=vec(m.nd),fixed=[...m.fixed,...m.pipe],contact=gap=>m.contacts.map(s=>({...s,kind:'contact',offset:-gap})),bolts=offsets=>m.bolts.map((b,j)=>({...b,kind:'bolt',offset:offsets[j]}));
  let initial,locked,installed;const base=contact(installation.gap),mode=installation.mode;
@@ -85,7 +99,12 @@ function solveLocalBand(g,splits,installation,settings,targetFn){
  locked=m.bolts.map(b=>b.delta);const spr=[...base,...bolts(locked)];initial=solve(m,spr,zero,fixed,zero);installed=summary(m,initial,spr,[0,0]);
  }else if(mode==='force'||mode==='torque'){
  const targets=m.bolts.map(b=>targetFn({...b,mode})),f=zero.slice();m.bolts.forEach((b,j)=>add(f,b.c,-targets[j]));
- initial=solve(m,base,f,fixed,zero);locked=m.bolts.map((b,j)=>targets[j]/b.k-project(b.c,initial.u));
+ const gauge=forceInstallationGauges(m,f);
+ if(gauge.imbalances.length)return {status:'unknown',installed:{converged:false,reason:'Unbalanced rigid-half installation moment',prescribedTargets:targets,imbalances:gauge.imbalances},warnings:['Frictionless radial contact cannot balance prescribed unequal split moments on a free half. Supply actual restraint or use locked shortening; no pressure inferred.']};
+ initial=solve(m,base,f,[...fixed,...gauge.gauges],zero);
+ const gaugeResidual=Math.max(0,...gauge.gauges.map(j=>Math.abs(initial.reactions[j])/g.radius));
+ if(gaugeResidual>settings.forceTolerance){initial.converged=false;initial.reason='Nonzero gauge reaction';}
+ locked=m.bolts.map((b,j)=>targets[j]/b.k-project(b.c,initial.u));
  // At a free rigid rotation, force control can be indeterminate. Preserve target forces but do not publish pressure.
  installed=summary(m,initial,[...base,...bolts(locked)],[0,0]);installed.prescribedTargets=targets;
  }else throw Error('Unknown installation mode.');

@@ -18,6 +18,6 @@ export function evaluateWeb(reaction,geometry){
 export function localStructure(band,result){
  const out={lugs:[],warnings:[]};
  if(result.bolts&&Array.isArray(band.lugs))result.bolts.forEach((v,j)=>{try{out.lugs.push({split:j+1,...evaluateLug(v,band.lugs[j]||{})})}catch(e){out.warnings.push('Split '+(j+1)+': '+e.message)}});
- if(result.service?.frameStress?.length)out.peakFrameNormal=Math.max(...result.service.frameStress.map(v=>v.normalBound));
+ if(result.service?.converged&&result.service?.frameStress?.length)out.peakFrameNormal=Math.max(...result.service.frameStress.map(v=>v.normalBound));
  return out;
 }

@@ -7,7 +7,8 @@ assert.ok(base.status==='conditional'&&base.normal>0&&base.service.contacts.ever
 assert.ok(asym.status==='conditional'&&Math.abs(asym.service.bolts[0].force-asym.service.bolts[1].force)>100&&Math.abs(asym.service.bolts[0].force+asym.service.bolts[1].force-asym.service.bolts[2].force)<.001,'CF02');
 assert.ok(loaded.status==='conditional'&&Math.hypot(loaded.service.pipeReaction[0]-1000,loaded.service.pipeReaction[1]+3000)<.001,'CF03');
 assert.ok(loss.status==='conditional'&&loss.normal<.001&&zero.normal===0,'CF04');
-assert.ok(unbalanced.status==='unknown'&&unbalanced.normal===undefined&&unbalanced.installed.prescribedTargets[1]===15000,'CF05');
+assert.ok(unbalanced.status==='unknown'&&unbalanced.normal===undefined&&unbalanced.installed.prescribedTargets[1]===15000&&unbalanced.installed.imbalances.length===1,'CF05');
+const balanced=run(undefined,{...i,mode:'force'});assert.ok(balanced.status==='conditional'&&balanced.service.bolts.every(v=>Math.abs(v.force-10000)<.001),'CF06');
 assert.ok(Math.hypot(...base.service.forceBalance)<.001&&Math.hypot(...loaded.service.forceBalance)<.001,'GF01');
 assert.deepEqual(base,run(undefined,i,JSON.parse(JSON.stringify(s))),'GF02');
-console.log('7 local-contact checks passed', [12,24,36].map(n=>({n,normal:run(undefined,i,{...s,segmentsPerHalf:n}).normal})));
+console.log('8 local-contact checks passed', [12,24,36].map(n=>({n,normal:run(undefined,i,{...s,segmentsPerHalf:n}).normal})));
