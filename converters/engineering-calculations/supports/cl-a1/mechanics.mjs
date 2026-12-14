@@ -1,4 +1,5 @@
-import {solveLocalBand} from './local-contact.mjs';
+import {solveLocalBand,buildRadialModel,solveScaledSPD} from './local-contact.mjs';
+import {solveCoupled} from './coupled-contact.mjs';
 import {localStructure,evaluateWeb} from './structural-local.mjs';
 import {checkDistribution} from './distribution.mjs';
 function positive(x){return typeof x==="number"&&Number.isFinite(x)&&x>0}
@@ -119,9 +120,19 @@ function weldGroup(l,segments,allow){
   return {A,cx,cy,xx,yy,xy,J,points,maximum,utilization:maximum/allow,warning:"Elastic line-weld equivalent stress screen; not a code-specific weld interaction or fatigue check."};
 }
 
+function coupledBand(b,station,coupled){
+ if(!station)return {status:'unknown',warnings:coupled.warnings||['Coupled result unavailable.']};
+ const s={...station,converged:true,residual:Math.max(0,...Object.values(coupled.residual).map(Math.abs)),pipeDisplacement:station.displacement.slice(1,3),pipeReaction:station.force.slice(1,3)};
+ const r={status:coupled.status,installed:station.installed,service:s,normal:station.normal,pressure:station.pressure,bolts:[0,1].map(j=>station.bolts.filter(v=>v.group===j)),warnings:coupled.warnings};
+ return {...r,radius:b.geometry.radius,mu:b.mu,localStructural:localStructure(b,r)};
+}
 function calculate(c){
-  const warnings=[],bands=[];
-  for(const [i,b] of (c.bands||[]).entries()){
+  const warnings=[],bands=[];let coupled=null;
+  if(c.serviceModel==='coupled'){
+    try{coupled=solveCoupled(c.bands||[],c.loads||{},c.coupled||{},{radialModel:buildRadialModel,radialSolve:solveLocalBand,target:boltTarget,spd:solveScaledSPD})}
+    catch(e){coupled={status:'unknown',warnings:[e.message]};warnings.push(e.message)}
+    for(const [i,b] of (c.bands||[]).entries())bands.push(coupledBand(b,coupled.stations?.find(s=>s.inputIndex===i),coupled));
+  }else for(const [i,b] of (c.bands||[]).entries()){
     try{
       const r=b.contactModel==='local'?solveLocalBand(b.geometry,b.splits,b.installation,b.local||{},boltTarget):solveBand(b.geometry,b.splits,b.installation);
       bands.push({...r,radius:b.geometry.radius,mu:b.mu,localStructural:localStructure(b,r)});
@@ -129,7 +140,7 @@ function calculate(c){
     catch(e){bands.push({status:"unknown",warning:e.message});warnings.push("Band "+(i+1)+": "+e.message)}
   }
   if(!bands.length)warnings.push("Add an actual band.");
-  const contact=bands.length?grip(bands,c.loads||{}):null;
+  const contact=!coupled&&bands.length?grip(bands,c.loads||{}):null;
   let reactions=null,section=null,weld=null,web=null;
   try{reactions=transfer(c.loads,c.offset)}catch(e){warnings.push(e.message)}
   if(reactions){
@@ -137,7 +148,7 @@ function calculate(c){
     try{weld=weldGroup(reactions,c.welds,c.weldAllow)}catch(e){warnings.push(e.message)}
     if(c.web&&Object.keys(c.web).length)try{web=evaluateWeb(reactions,c.web)}catch(e){warnings.push(e.message)}
   }
-  return {schema:"CL-A1.R02",bands,contact,reactions,section,weld,web,distribution:checkDistribution(c.bands||[],bands,c.loads||{}),warnings,authority:"Conditional membrane or 2D curved-frame mechanics; full 3D contact FEA and field capacity are not established."};
+  return {schema:"CL-A1.R02",bands,contact,coupled,reactions,section,weld,web,distribution:coupled?null:checkDistribution(c.bands||[],bands,c.loads||{}),warnings,authority:"Conditional membrane, 2D curved-frame or coupled beam/contact mechanics; full 3D contact FEA and field capacity are not established."};
 }
 
 export { radialCompliance, boltTarget, equilibrium, solveBand, grip, transfer, sectionStress, weldGroup, calculate };

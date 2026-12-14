@@ -45,7 +45,7 @@ function buildAssembly(bands,settings,radialModel,radialSolve,target){
  if(ordered.some(v=>['radius','pipeThickness','pipeE'].some(k=>v.b.geometry[k]!==g[k])))throw Error('Coupled beam currently requires a common pipe section at both stations.');
  const sec=pipeSection(g,settings.pipeG),parts=ordered.map(({b,i},j)=>{
  const config={...b.local,serviceMode:'displacement',serviceY:0,serviceZ:0},r=radialSolve(b.geometry,b.splits,{...b.installation,serviceGapChange:0},config,target);
- if(!r.installed?.converged||!r.service?.converged)throw Error('Radial installation for band '+(i+1)+' unresolved; use compatible locked shortening or balanced targets. Tangential installation is not modeled.');
+ if(!r.installed?.converged)throw Error('Radial installation for band '+(i+1)+' unresolved; use compatible locked shortening or balanced targets. Tangential installation is not modeled.');
  const m=radialModel(b.geometry,b.splits,b.installation,config);
  return {b,i,j,m,r,localN:m.nd-2};
  });
@@ -111,11 +111,17 @@ function wrench(m,sol){
  const N=sol.q.normal[i],t=sol.q.friction[i],c=Math.cos(p.theta),s=Math.sin(p.theta),R=m.radius,x=m.x[p.part]-m.referenceX;
  const [Fx,T]=t.q,Fy=N*c-T*s,Fz=N*s+T*c,Mx=R*T,My=R*s*Fx-x*Fz,Mz=x*Fy-R*c*Fx;
  const v=[Fx,Fy,Fz,Mx,My,Mz],b=bands[p.part];for(let j=0;j<6;j++){totals[j]+=v[j];b.force[j]+=v[j]}
- b.normal+=N;b[t.state==='stick'?'stick':t.state==='slip'?'slip':'open']++;b.contacts.push({angle:p.theta*180/Math.PI,normal:N,pressure:N/p.area,traction:t.q.map(x=>x/p.area),frictionForce:t.q,cap:p.mu*N,state:t.state,plasticSlip:t.history});
+ b.normal+=N;b[t.state==='stick'?'stick':t.state==='slip'?'slip':'open']++;b.contacts.push({angle:p.theta*180/Math.PI,area:p.area,normal:N,force:N,pressure:N/p.area,gap:Math.max(0,p.gap+p.change-project(p.radial,sol.u)),traction:t.q.map(x=>x/p.area),frictionForce:t.q,cap:p.mu*N,state:t.state,plasticSlip:t.history});
  });
  return {totals,bands};
 }
 
+function stationResult(m,p,j,sol,w){
+ const offset=p.offset,g=p.b.geometry,nodes=p.m.nodes.map(v=>({...v,uy:sol.u[offset+3*v.id],uz:sol.u[offset+3*v.id+1],rotation:sol.u[offset+3*v.id+2]}));
+ const frameStress=p.m.frames.map(e=>{const local=e.T.map(row=>dot(row,e.ids.map(i=>sol.u[offset+i]))),f=e.k.map(row=>dot(row,local)),Z=e.I/(g.bandThickness/2);return {axial:f[3],shear:f[4],momentStart:f[2],momentEnd:f[5],normalBound:Math.abs(f[3])/e.A+Math.max(Math.abs(f[2]),Math.abs(f[5]))/Z}});
+ const contact=w.bands[j];
+ return {inputIndex:p.i,x:m.x[j],displacement:sol.u.slice(p.node,p.node+6),...contact,nodes,frameStress,peakPressure:Math.max(...contact.contacts.map(c=>c.pressure)),activeArea:contact.contacts.filter(c=>c.normal>0).reduce((a,c)=>a+c.area,0),pressure:contact.normal/contact.contacts.reduce((a,c)=>a+c.area,0),installed:{normal:p.r.installed.normal,pressure:p.r.installed.pressure,bolts:p.r.installed.bolts},bolts:m.bolts.map((b,i)=>({...b,force:sol.q.boltForces[i]})).filter(b=>b.part===j).map(b=>({group:b.group,index:b.index,force:b.force,stress:b.force/b.area}))};
+}
 function solveCoupled(bands,loads,s,deps){
  const names=['Fx','Fy','Fz','Mx','My','Mz'];
  if(!names.every(k=>finite(loads[k]))||![s.forceTolerance,s.relaxation].every(positive)||s.relaxation>1||![s.steps,s.maxNewton,s.maxOuter].every(v=>Number.isInteger(v)&&v>0))throw Error('Enter six loads and explicit step, iteration, tolerance and relaxation settings.');
@@ -124,7 +130,7 @@ function solveCoupled(bands,loads,s,deps){
  // Installation tangential reference is stress free at the end of the radial solve.
  // Apply settlement first, then monotonically ramp the requested six-component wrench.
  for(let step=0;step<=s.steps;step++){
- const lambda=step===0?1:1,f=zero(m.nd),factor=step/s.steps;
+ const lambda=1,f=zero(m.nd),factor=step/s.steps;
  target.forEach((v,j)=>f[m.beam+6+j]=v*factor);
  const sol=solveStep(m,u,f,lambda,history,s,deps.spd);
  if(!sol.converged){failed={step,factor,reason:sol.reason,residual:sol.residual,capResidual:sol.capResidual};break}
@@ -133,7 +139,7 @@ function solveCoupled(bands,loads,s,deps){
  const warning='Small-displacement pipe beam and 2D clamp frames; axial band restraint assumed rigid, Coulomb slip history begins at radial installed state; sequential tightening friction, shell ovalization, local liner calibration and large sliding not solved.';
  if(!last)return {status:'unknown',failed,path,warnings:[warning,'No service increment converged.']};
  const {factor,sol,w}=last,keys=names,residual=Object.fromEntries(keys.map((k,i)=>[k,w.totals[i]-factor*target[i]]));
- const stations=m.parts.map((p,j)=>({inputIndex:p.i,x:m.x[j],displacement:sol.u.slice(p.node,p.node+6),...w.bands[j],bolts:m.bolts.map((b,i)=>({...b,force:sol.q.boltForces[i]})).filter(b=>b.part===j).map(b=>({group:b.group,index:b.index,force:b.force,stress:b.force/b.area}))}));
+ const stations=m.parts.map((p,j)=>stationResult(m,p,j,sol,w));
  return {status:failed?'partial':'conditional',achievedFactor:factor,failed,path,referenceDisplacement:sol.u.slice(m.beam+6,m.beam+12),stations,transferredWrench:Object.fromEntries(keys.map((k,i)=>[k,w.totals[i]])),residual,warnings:[warning,...(failed?['Requested load not fully equilibrated. Last converged increment is not a verified ultimate capacity.']:[])]};
 }
 export { frictionReturn, pipeSection, addPipeElement, solveCoupled };

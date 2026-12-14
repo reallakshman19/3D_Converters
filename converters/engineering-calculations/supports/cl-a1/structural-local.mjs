@@ -1,3 +1,4 @@
+import {toePrying,ligamentChecks} from './lug-contact.mjs';
 
 const finite=v=>typeof v==='number'&&Number.isFinite(v);
 const pos=v=>finite(v)&&v>0;
@@ -17,7 +18,13 @@ export function evaluateWeb(reaction,geometry){
 }
 export function localStructure(band,result){
  const out={lugs:[],warnings:[]};
- if(result.bolts&&Array.isArray(band.lugs))result.bolts.forEach((v,j)=>{try{out.lugs.push({split:j+1,...evaluateLug(v,band.lugs[j]||{})})}catch(e){out.warnings.push('Split '+(j+1)+': '+e.message)}});
+ if(result.bolts&&Array.isArray(band.lugs))result.bolts.forEach((v,j)=>{
+ const g=band.lugs[j]||{},row={split:j+1};
+ try{Object.assign(row,evaluateLug(v,g))}catch(e){out.warnings.push('Split '+(j+1)+': '+e.message)}
+ if(g.toeLever!=null)try{row.toe=toePrying(v,g)}catch(e){out.warnings.push('Split '+(j+1)+' toe: '+e.message)}
+ if(g.holeDiameter!=null)try{row.ligament=ligamentChecks(g)}catch(e){out.warnings.push('Split '+(j+1)+' ligament: '+e.message)}
+ out.lugs.push(row);
+ });
  if(result.service?.converged&&result.service?.frameStress?.length)out.peakFrameNormal=Math.max(...result.service.frameStress.map(v=>v.normalBound));
  return out;
 }
