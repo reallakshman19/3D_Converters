@@ -9,10 +9,10 @@
 | Branch | fix/pages-artifact-discovery |
 | Base | 8a4207aa2a02eca79b338548432a60238e2952f3 |
 | Current HEAD | This implementation commit; exact SHA is in PR metadata |
-| Current stage | 2 — implementation |
-| Last completed stage | 1 — RCA |
-| Engineering status | Both failure mechanisms confirmed; workflow correction implemented |
-| Next action | Validate exact branch and obtain owner approval before production deployment |
+| Current stage | 3 — source validation |
+| Last completed stage | 2 — implementation |
+| Engineering status | Both failure mechanisms confirmed; 7/7 source falsifiers passed; production deployment unverified |
+| Next action | Await owner approval; verify the new main deployment and published page |
 
 ### Handover in 60 seconds
 Attempt 1 uploaded artifact 16783330088 (93,065,674 bytes), but immediate deploy lookup found zero; subsequent REST read found it. Attempt 2 rerun uploaded artifact 16783979139, then deployment found two same-name artifacts and failed. Both artifacts are nonexpired and belong to the same run. Unique per-run/attempt artifact names plus bounded exact-ID discovery polling fix these two observed failure mechanisms. The original run uses the old workflow; rerunning it again is not a fix. No merge or direct main change.
@@ -25,7 +25,7 @@ Preserve the existing app/archive and official Pages deployment. Add no app-spec
 |---|---|---|---|---|
 | RCA | P0 | VALIDATED | 1 | Both attempt logs and artifact REST metadata |
 | Retry original run | P0 | DONE | 1 | Attempt 2 exposed duplicate-name error |
-| Unique names and bounded retry | P0 | IMPLEMENTED | 2 | Workflow and bash helper |
+| Unique names and bounded retry | P0 | VALIDATED | 3 | 7/7 source checks; no runner execution yet |
 | Production deployment | P0 | NOT_STARTED | 3 | New workflow not on main |
 
 ## 3. Engineering Item Register
@@ -41,3 +41,6 @@ CF1 verify attempt-1 upload and zero discovery; CF2 verify later API visibility;
 
 ## Report custody
 Existing agents/PR456_workreport.md on base is an unrelated AIV report; preserved byte-for-byte. This distinct incident report uses a Pages suffix to avoid overwriting it.
+
+## 5. Source validation result
+Verified candidate bb56847acdd8ff634d33d519e2487afbbb9f4be5: CF1 original exact-run artifact visible; CF2 two same-name artifacts after rerun; CF3 attempt-specific name; CF4 shared upload/deploy name and artifact ID; CF5 exact run/name/ID and expiry filter; GF1 original triggers, archive, environment and concurrency unchanged, only three scoped files in compare; GF2 bounded polling and no continue-on-error. 7/7 source-level checks passed, not live production validation. Original AIV work report restored byte-for-byte. Production deploy must be performed with approved new main workflow; old run cannot benefit from a changed workflow. No merge.
