@@ -1,9 +1,11 @@
 import {calculate} from './mechanics.mjs';
+import {parseSource,sourceDiagnostics,applyDrawingGeometry} from './source-data.mjs';
+import {distributeTwoBands} from './distribution.mjs';
 const $=id=>document.getElementById(id);
 const blankBolt=()=>({mode:'force',k:null,area:null,loss:null,force:null,torque:null,prev:null,d:null,K:null,delta:null});
 const blankBand=()=>({geometry:{},installation:{mode:'closure'},mu:null,splits:[[blankBolt()],[blankBolt()]]});
 const empty=()=>({schema:'CL-A1.R02',source:{},bands:[blankBand()],loads:{},offset:[null,null,null],section:{},welds:[],weldAllow:null});
-let state=empty(), result=null;
+let state=empty(), result=null, library=null;
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
 function stale(){result=null;$('output').textContent='Inputs changed; calculate to refresh.'}
 function field(host,obj,key,label,options){
@@ -22,31 +24,47 @@ const geometryFields=[['radius','Actual pipe outer radius (mm)'],['width','Band 
 const installFields=[['gap','Initial radial clearance (mm)'],['serviceGapChange','Service radial gap change (mm, signed)'],['tolerance','Force solution tolerance (N)']];
 const boltFields=[['k','Axial stiffness (N/mm)'],['area','Stress area (mm²)'],['loss','Settlement shortening loss (mm)']];
 const modeFields={closure:[['delta','Locked shortening (mm)']],force:[['force','Measured installed force (N)']],torque:[['torque','Applied torque (Nm)'],['prev','Prevailing torque (Nm)'],['d','Nominal diameter (mm)'],['K','Nut factor']]};
-function renderBolt(host,b,mode,index,remove){
+function renderBolt(host,b,mode,index,remove,local){
  const d=el('details');d.open=true;d.append(el('summary','Bolt '+(index+1)));host.append(d);
- fields(grid(d),b,[...boltFields,...modeFields[mode]]);action(d,'Remove bolt',remove);
+ fields(grid(d),b,[...boltFields,...modeFields[mode],...(local?[['eccentricity','Bolt radial eccentricity beyond band OD (mm)']]:[])]);action(d,'Remove bolt',remove);
 }
 function renderBand(host,b,i){
  const d=el('details');d.open=true;d.append(el('summary','Clamp band '+(i+1)));host.append(d);
  fields(grid(d),b.geometry,geometryFields);
+ if(!b.contactModel)b.contactModel='membrane';
+ const model=field(grid(d),b,'contactModel','Contact calculation',[['membrane','Membrane reference'],['local','Local curved-frame contact']]);model.addEventListener('change',render);
+ if(b.contactModel==='local'){
+  b.local??={serviceMode:'force'};const g=grid(d);
+  const sm=field(g,b.local,'serviceMode','Transverse boundary',[['force','Absolute band force (N)'],['displacement','Pipe displacement (mm)']]);sm.addEventListener('change',render);
+  fields(g,b.local,[['segmentsPerHalf','Elements per half-band'],['splitAngleDeg','Split angle (deg from +Y)'],['shoeAngleDeg','Shoe restraint centre (deg)'],['shoeHalfWidthDeg','Shoe restraint half arc (deg)'],['foundationStiffness','Radial foundation (MPa/mm)'],['forceTolerance','Equilibrium tolerance (N)'],['maxIterations','Max iterations'],['stationX','Signed band station x (mm)'],['serviceY','Band Y force (N) / disp. (mm)'],['serviceZ','Band Z force (N) / disp. (mm)']]);
+  d.append(el('p','Contact stiffness represents local pipe/liner compliance. The shoe fixes the selected arc; if no mesh node falls within it the closest node is used. Supply actual restraint and stiffness; no implicit calibration.'));
+ }
+ if(library){
+  const choice={nps:b.drawingReference?.nps??library.drawing[0].nps};field(grid(d),choice,'nps','Private drawing row (NPS)',library.drawing.map(r=>[String(r.nps),String(r.nps)]));
+  action(d,'Apply drawing width and thickness',()=>{state.bands[i]=applyDrawingGeometry(b,library.drawing.find(r=>r.nps===Number(choice.nps)))});
+ }
+ if(b.drawingReference)d.append(el('p',JSON.stringify(b.drawingReference)));
+
  const g=grid(d);field(g,b,'mu','Interface friction coefficient');
  const mode=field(g,b.installation,'mode','Installation basis',[['closure','Locked shortening'],['force','Measured force'],['torque','Torque estimate']]);
  mode.addEventListener('change',render);
  fields(g,b.installation,installFields);
  b.splits.forEach((s,j)=>{
   const h=el('section');h.append(el('h3','Split '+(j+1)+' · parallel fasteners'));d.append(h);
-  s.forEach((v,k)=>renderBolt(h,v,b.installation.mode,k,()=>s.splice(k,1)));
+  s.forEach((v,k)=>renderBolt(h,v,b.installation.mode,k,()=>s.splice(k,1),b.contactModel==='local'));
   action(h,'Add fastener',()=>s.push(blankBolt()));
+  b.lugs??=[{},{}];const lug=el('details');lug.append(el('summary','Optional actual lug-root properties'));h.append(lug);fields(grid(lug),b.lugs[j],[['rootWidth','Root width (mm)'],['thickness','Ear thickness (mm)'],['lever','Bolt axis to root (mm)'],['allow','Ear stress limit (MPa)'],['boltAllow','Bolt tensile stress limit (MPa)']]);
  });
  action(d,'Remove band',()=>state.bands.splice(i,1));
 }
 function render(){
- for(const id of ['source','bands','loads','offset','section','weld-allow','welds'])$(id).replaceChildren();
+ for(const id of ['source','bands','loads','offset','section','web','weld-allow','welds'])$(id).replaceChildren();
  textField($('source'),state.source,'drawing','Drawing number / revision');textField($('source'),state.source,'variant','Shoe type / configuration');textField($('source'),state.source,'material','Material / interface basis');textField($('source'),state.source,'reference','Source or calculation reference');
  state.bands.forEach((b,i)=>renderBand($('bands'),b,i));
  fields($('loads'),state.loads,[['Fx','Fx axial (N)'],['Fy','Fy lateral (N)'],['Fz','Fz vertical (N)'],['Mx','Mx torsion (N·mm)'],['My','My (N·mm)'],['Mz','Mz (N·mm)']]);
  fields($('offset'),state.offset,[[0,'x (mm)'],[1,'y (mm)'],[2,'z (mm)']]);
  fields($('section'),state.section,[['A','Area (mm²)'],['Zx','Zx (mm³)'],['Zy','Zy (mm³)'],['Avx','Shear area x (mm²)'],['Avy','Shear area y (mm²)'],['Zt','Torsional modulus (mm³)'],['allow','Screening stress limit (MPa)']]);
+ state.web??={};fields($('web'),state.web,[['height','Web height (mm)'],['width','Web width (mm)'],['thickness','Web thickness (mm)'],['E','Young modulus (MPa)'],['unsupportedLength','Unsupported length (mm)'],['effectiveLengthFactor','Effective length factor'],['allow','Stress limit (MPa)']]);
  field($('weld-allow'),state,'weldAllow','Weld equivalent stress limit (MPa)');
  state.welds.forEach((w,i)=>{const d=el('details');d.open=true;d.append(el('summary','Weld segment '+(i+1)));$('welds').append(d);fields(grid(d),w,[['x1','x1'],['y1','y1'],['x2','x2'],['y2','y2'],['throat','Effective throat (mm)']]);action(d,'Remove segment',()=>state.welds.splice(i,1))});
 }
@@ -65,21 +83,36 @@ function circlePlot(host,b,geometry){
  circle((geometry.radius+geometry.bandThickness/2)*scale,'#0d9488',geometry.bandThickness*scale);
  const t=document.createElementNS(ns,'text');t.setAttribute('x','125');t.setAttribute('y','104');t.setAttribute('text-anchor','middle');t.setAttribute('fill','currentColor');t.textContent=fmt(b.pressure)+' MPa';svg.append(t);host.append(svg);
 }
+function localPlot(host,r,g){
+ const n=r.service?.nodes;if(!n?.length)return;
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 300 290');svg.setAttribute('role','img');svg.setAttribute('aria-label','Local contact pressure and actual-scale deformation');
+ const scale=110/Math.max(g.radius,...n.map(v=>Math.hypot(v.y+v.uy,v.z+v.uz))),pt=(y,z)=>[150+y*scale,145-z*scale];
+ const line=(a,b,color,w)=>{const v=document.createElementNS(ns,'line');for(const [k,x] of Object.entries({x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:color,'stroke-width':w}))v.setAttribute(k,x);svg.append(v)};
+ const c=document.createElementNS(ns,'circle'),[cx,cy]=pt(...r.service.pipeDisplacement);for(const [k,v] of Object.entries({cx,cy,r:g.radius*scale,fill:'none',stroke:'#64748b','stroke-width':2}))c.setAttribute(k,v);svg.append(c);
+ const mid=n.length/2,peak=r.service.peakPressure;for(let j=0;j<n.length;j++){const v=n[j];if(j&&j!==mid){const a=n[j-1];line(pt(a.y,a.z),pt(v.y,v.z),'#94a3b8',1);line(pt(a.y+a.uy,a.z+a.uz),pt(v.y+v.uy,v.z+v.uz),'#0d9488',3)}
+  const t=r.service.contacts[j],a=v.theta,origin=pt(g.radius*Math.cos(a)+r.service.pipeDisplacement[0],g.radius*Math.sin(a)+r.service.pipeDisplacement[1]);if(t.force>0&&peak>0){const l=22*t.pressure/peak;line(origin,[origin[0]-l*Math.cos(a),origin[1]+l*Math.sin(a)],'#c96635',2)}
+ }
+ host.append(svg,el('p','Grey: original geometry; teal: deformed band at actual scale; orange: relative local pressure.'));
+}
 function renderResult(){
  result=calculate(state);const host=$('output');host.replaceChildren();warning(host,result.authority);
  result.bands.forEach((b,i)=>{const d=el('section');host.append(d);d.append(el('h3','Band '+(i+1)));table(d,[['Installed hoop force (N)',b.installed?.H],['Retained hoop force (N)',b.service?.H],['Integrated contact normal (N)',b.normal],['Uniform pressure (MPa)',b.pressure],['Band membrane stress (MPa)',b.bandMembrane],['Pipe inner hoop stress (MPa)',b.pipeHoopInner],['Contact state',b.service?.contact]]);
- circlePlot(d,b,state.bands[i].geometry);if(b.bolts)table(d,b.bolts.flatMap((s,j)=>s.map((v,k)=>['Split '+(j+1)+' bolt '+(k+1)+' · N / MPa',fmt(v.force)+' / '+fmt(v.stress)])));
+ if(state.bands[i].contactModel==='local'){localPlot(d,b,state.bands[i].geometry);const s=b.service;if(s)table(d,[['Equilibrium residual (N equivalent)',s.residual],['Peak contact pressure (MPa)',s.converged?s.peakPressure:null],['Active contact area (mm²)',s.converged?s.activeArea:null],['Pipe Y displacement (mm)',s.pipeDisplacement[0]],['Pipe Z displacement (mm)',s.pipeDisplacement[1]],['Band reaction Y (N)',s.pipeReaction[0]],['Band reaction Z (N)',s.pipeReaction[1]]]);if(b.installed?.prescribedTargets)table(d,b.installed.prescribedTargets.map((v,j)=>['Prescribed target '+(j+1)+' (N)',v]));}else circlePlot(d,b,state.bands[i].geometry);if(b.bolts)table(d,b.bolts.flatMap((s,j)=>s.map((v,k)=>['Split '+(j+1)+' bolt '+(k+1)+' · N / MPa',fmt(v.force)+' / '+fmt(v.stress)])));
  if(b.targets)table(d,b.targets.flatMap((s,j)=>s.map((v,k)=>['Split '+(j+1)+' bolt '+(k+1)+' target N',v])));
- warning(d,b.warning);for(const w of b.warnings||[])warning(d,w)});
+ if(b.localStructural){table(d,[['Peak frame normal stress bound (MPa)',b.localStructural.peakFrameNormal]]);for(const l of b.localStructural.lugs){table(d,[['Split '+l.split+' ear root equivalent stress (MPa)',l.equivalent],['Ear utilization',l.utilization],['Bolt tensile utilization',l.boltUtilization]]);warning(d,l.warning)}for(const w of b.localStructural.warnings)warning(d,w)}warning(d,b.warning);for(const w of b.warnings||[])warning(d,w)});
  if(result.contact){host.append(el('h3','Fixed-contact grip'));table(host,[['Pure axial capacity (N)',result.contact.axial],['Pure torque capacity (N·mm)',result.contact.torque],['Combined utilization',result.contact.utilization]]);warning(host,result.contact.warning)}
+ if(result.distribution){host.append(el('h3','Global transverse wrench comparison'));table(host,Object.entries(result.distribution.residual).map(([k,v])=>[k+' residual',v]));warning(host,result.distribution.warning)}
  if(result.reactions){host.append(el('h3','Transferred section wrench'));table(host,Object.entries(result.reactions))}
  if(result.section){host.append(el('h3','Shoe section screening'));table(host,[['Normal bound (MPa)',result.section.normal],['Shear bound (MPa)',result.section.shear],['Equivalent stress (MPa)',result.section.equivalent],['Utilization',result.section.utilization]]);warning(host,result.section.warning)}
  if(result.weld){host.append(el('h3','Weld group screening'));table(host,[['Effective area (mm²)',result.weld.A],['Maximum equivalent stress (MPa)',result.weld.maximum],['Utilization',result.weld.utilization]]);warning(host,result.weld.warning)}
+ if(result.web){host.append(el('h3','Rectangular web elastic screening'));table(host,[['Euler load (N)',result.web.euler],['Compression / Euler',result.web.bucklingRatio],['Equivalent stress (MPa)',result.web.equivalent],['Stress utilization',result.web.stressRatio]]);warning(host,result.web.warning)}
  result.warnings.forEach(w=>warning(host,w));return result;
 }
 function download(name,payload){const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=el('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),0)}
 function isObject(v){return v&&typeof v==='object'&&!Array.isArray(v)}
 function validCase(v){return isObject(v)&&v.schema==='CL-A1.R02'&&isObject(v.source)&&isObject(v.loads)&&isObject(v.section)&&Array.isArray(v.offset)&&v.offset.length===3&&Array.isArray(v.bands)&&v.bands.every(b=>isObject(b)&&isObject(b.geometry)&&isObject(b.installation)&&Object.hasOwn(modeFields,b.installation.mode)&&Array.isArray(b.splits)&&b.splits.length===2&&b.splits.every(s=>Array.isArray(s)&&s.every(isObject)))&&Array.isArray(v.welds)&&v.welds.every(isObject)}
+$('source-import').onchange=async e=>{try{library=parseSource(await e.target.files[0].text());const d=sourceDiagnostics(library),host=$('source-report');host.replaceChildren();table(host,Object.entries(d.counts));for(const r of d.rows){const h=r.historical.map(v=>'DN'+v.dn+' / OD '+v.od+' mm / M'+v.bolt+' / '+v.torqueRounded+' Nm group').join('; ');host.append(el('p','NPS '+r.drawing.nps+' · drawing M'+r.drawing.bolt+' / '+r.drawing.torque+' Nm · '+h+' · '+r.flags.join('; ')))}host.append(el('p','Historical cached minima: '+d.legacy.map(r=>'DN'+r.dn+': '+r.governing.join('/')+' '+r.minimum+' kN').join('; ')));render()}catch(err){warning($('source-report'),err.message)}finally{e.target.value=''}};
+$('distribute').onclick=()=>{try{if(state.bands.some(b=>b.contactModel!=='local'||b.local?.serviceMode!=='force'))throw Error('Choose local contact and absolute band force for both bands.');const d=distributeTwoBands(state.loads,state.bands.map(b=>b.local.stationX));d.forEach((v,j)=>Object.assign(state.bands[j].local,v));stale();render()}catch(e){warning($('output'),e.message)}};
 $('add-band').onclick=()=>{state.bands.push(blankBand());stale();render()};
 $('add-weld').onclick=()=>{state.welds.push({});stale();render()};
 $('calculate').onclick=renderResult;

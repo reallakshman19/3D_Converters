@@ -1,3 +1,6 @@
+import {solveLocalBand} from './local-contact.mjs';
+import {localStructure,evaluateWeb} from './structural-local.mjs';
+import {checkDistribution} from './distribution.mjs';
 function positive(x){return typeof x==="number"&&Number.isFinite(x)&&x>0}
 
 function finite(x){return typeof x==="number"&&Number.isFinite(x)}
@@ -119,18 +122,22 @@ function weldGroup(l,segments,allow){
 function calculate(c){
   const warnings=[],bands=[];
   for(const [i,b] of (c.bands||[]).entries()){
-    try{bands.push({...solveBand(b.geometry,b.splits,b.installation),radius:b.geometry.radius,mu:b.mu});}
+    try{
+      const r=b.contactModel==='local'?solveLocalBand(b.geometry,b.splits,b.installation,b.local||{},boltTarget):solveBand(b.geometry,b.splits,b.installation);
+      bands.push({...r,radius:b.geometry.radius,mu:b.mu,localStructural:localStructure(b,r)});
+    }
     catch(e){bands.push({status:"unknown",warning:e.message});warnings.push("Band "+(i+1)+": "+e.message)}
   }
   if(!bands.length)warnings.push("Add an actual band.");
   const contact=bands.length?grip(bands,c.loads||{}):null;
-  let reactions=null,section=null,weld=null;
+  let reactions=null,section=null,weld=null,web=null;
   try{reactions=transfer(c.loads,c.offset)}catch(e){warnings.push(e.message)}
   if(reactions){
     try{section=sectionStress(reactions,c.section||{})}catch(e){warnings.push(e.message)}
     try{weld=weldGroup(reactions,c.welds,c.weldAllow)}catch(e){warnings.push(e.message)}
+    if(c.web&&Object.keys(c.web).length)try{web=evaluateWeb(reactions,c.web)}catch(e){warnings.push(e.message)}
   }
-  return {schema:"CL-A1.R02",bands,contact,reactions,section,weld,warnings,authority:"Conditional reduced mechanics; full clamp contact FEA and field capacity are not established."};
+  return {schema:"CL-A1.R02",bands,contact,reactions,section,weld,web,distribution:checkDistribution(c.bands||[],bands,c.loads||{}),warnings,authority:"Conditional membrane or 2D curved-frame mechanics; full 3D contact FEA and field capacity are not established."};
 }
 
 export { radialCompliance, boltTarget, equilibrium, solveBand, grip, transfer, sectionStress, weldGroup, calculate };
