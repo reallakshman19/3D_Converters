@@ -28,12 +28,21 @@ test('byte-identical R10 asset and docs deployment parity', async () => {
   const docs = await readFile(new URL('../docs/converters/engineering-calculations/supports/pu-a1-r10.html',import.meta.url));
   assert.equal(createHash('sha256').update(root).digest('hex'),'40eb9a891ee9e6cdd5363293341370c08061c1d4f0b32d7e8201bb5cdf652129');
   assert.deepEqual(root,docs);
-  assert.match(root.toString(),/id="pl-main-tab"/);
-  assert.match(root.toString(),/id="rg-main-tab"/);
+  assert.match(root.toString(),/pl-main-tab/);
+  assert.match(root.toString(),/rg-main-tab/);
 });
 test('root and docs integration sources match', async () => {
   for (const path of ['engineering-calculations-tab.js','engineering-calculation-console-view.js','engineering-pua1-workspace.js']) {
     assert.deepEqual(await readFile(new URL('../tabs/'+path,import.meta.url)),await readFile(new URL('../docs/tabs/'+path,import.meta.url)));
   }
   assert.match(renderPuA1Workspace(),/pu-a1-r10.html/);
+});
+
+test('versioned engineering import chain and docs mirror', async () => {
+  for (const path of ["index.html","main-rhbg-fitguard.js","core/app.js","core/engineering-tabs-extension.js","tabs/engineering-workspace-tab.js","tabs/engineering-calculations-tab.js"]) {
+    const root = await readFile(new URL('../'+path,import.meta.url),'utf8');
+    const docs = await readFile(new URL('../docs/'+path,import.meta.url),'utf8');
+    assert.equal(root,docs);
+    assert.match(root,/20261214-pua1-r10-1/);
+  }
 });

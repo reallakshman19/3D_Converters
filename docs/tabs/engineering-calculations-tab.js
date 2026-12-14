@@ -14,7 +14,7 @@ import {
   isEngineeringCalculationExecutable,
   parseEngineeringBatchEditor,
 } from './engineering-calculation-console-model.js';
-import { renderEngineeringCalculationConsoleHtml } from './engineering-calculation-console-view.js';
+import { renderEngineeringCalculationConsoleHtml } from './engineering-calculation-console-view.js?v=20261214-pua1-r10-1';
 import {
   VIBRATION_PROJECT_CHANGED_EVENT,
   VIBRATION_ROADMAP_STATE_EVENT,
