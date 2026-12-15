@@ -1,3 +1,4 @@
+import {auditCaseSource} from './source-authority.mjs';
 import {solveLocalBand,buildRadialModel,solveScaledSPD} from './local-contact.mjs';
 import {solveCoupled} from './coupled-contact.mjs';
 import {localStructure,evaluateWeb} from './structural-local.mjs';
@@ -148,7 +149,7 @@ function calculate(c){
     try{weld=weldGroup(reactions,c.welds,c.weldAllow)}catch(e){warnings.push(e.message)}
     if(c.web&&Object.keys(c.web).length)try{web=evaluateWeb(reactions,c.web)}catch(e){warnings.push(e.message)}
   }
-  return {schema:"CL-A1.R02",bands,contact,coupled,reactions,section,weld,web,distribution:coupled?null:checkDistribution(c.bands||[],bands,c.loads||{}),warnings,authority:"Conditional membrane, 2D curved-frame or coupled beam/contact mechanics; full 3D contact FEA and field capacity are not established."};
+  return {schema:"CL-A1.R02",bands,contact,coupled,reactions,section,weld,web,sourceAuthority:auditCaseSource(c),distribution:coupled?null:checkDistribution(c.bands||[],bands,c.loads||{}),warnings,authority:"Conditional membrane, 2D curved-frame or coupled beam/contact mechanics; full 3D contact FEA and field capacity are not established."};
 }
 
 export { radialCompliance, boltTarget, equilibrium, solveBand, grip, transfer, sectionStress, weldGroup, calculate };

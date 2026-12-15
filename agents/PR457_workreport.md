@@ -8,13 +8,13 @@
 |PR|#457 draft, open; no merge|
 |Branch|feat/cl-a1-coupled-mechanics-r02|
 |Base|8a4207aa2a02eca79b338548432a60238e2952f3|
-|Production checkpoint|9fa01a224a42bf080a42c8ce004e3a19ffbc5299 (IR documentation-only successor follows)|
-|Current stage|Stage 4 IR Stage 1 returned — Stage 2 candidate assessment prepared|
-|Last completed stage|Stage 3 — curved-frame contact and source import|
-|Engineering status|Coupled small-displacement beam/contact service solver implemented; actual geometry, shell ovalization, tightening friction and physical correlation incomplete|
-|EXACT_NEXT_ACTION|Owner relays updated Stage 2 prompt to Stage-1 reviewer; reviewer executes frozen falsifiers and returns claim evidence on PR457. Continue source reconciliation and compatibility engineering without artificial gates.|
+|Production checkpoint|B1 source authority commit (this report); parent d53bcc7c78905d3a6a16b74b4a2758a41f2eac5c|
+|Current stage|B1 implemented; source authority and source replay validated; independent changed-only return pending|
+|Last completed stage|B1 source authority, geometry references, historical reconstruction|
+|Engineering status|20 drawing configurations; 52 series-specific OD records; 108/108 historical torque and 126/126 legacy reference comparisons. Source errors preserved. Actual CL-S1/S2 geometry and physical joint/contact mechanics remain unresolved.|
+|EXACT_NEXT_ACTION|B2 unify opposed-ear, bolt and toe contact compatibility; execute independent source-delta review without redoing Stage 1. No merge.|
 
-**Handover in 60 seconds:** Stage 4 adds separate coupled service mode to existing membrane/radial references. Two local bands share an elastic 3D beam with actual section and E/G. A six-component wrench is applied at an internal reference station. Contact pressure updates local vector Coulomb caps; elastic return mapping retains slip history across service increments. Installation still uses radial equilibrium and then initializes a stress-free tangential reference. Unresolved load steps preserve last converged state, never an ultimate rating. One-ear toe support and ligament screens added; toe reaction is not fed back to bolt compatibility. Highest risk: local peaks mesh-sensitive and actual shoe/liner boundary geometry unverified. Numerical replay passed; Chromium not run due remote retrieval failure. No merge.
+**Handover in 60 seconds:** B1 separates immutable imported source identities from editable actual design inputs. Explicit source record selection applies only width/thickness or selected OD; no bolt, torque, material or stiffness autofill. Actual case, complete source library and warnings persist through save/reopen/export. Nine legacy structural references are reconstructed from original dimensions and loads; 16 erroneous modern summary rows and 232 original error cells remain invalid. Highest risk: opposed-ear/bolt/toe compatibility is still not solved and local pressure peaks remain mesh-sensitive. B2 is next; no merge.
 
 ## 1. Mission and engineering intent
 Deliver actual preload/contact compatibility, not a fixed correction factor. Compare membrane versus local frame and eventually an independent nonlinear shell/solid solver. No hidden physical inputs, no gate or universal torque, no PU-A1 or PG-B2 inheritance, no merge. Keep private drawing variants and historical input provenance explicit. 
@@ -23,13 +23,13 @@ The two-dimensional local formulation uses an elastic frame and convex tension/c
 ## 2. Mission status
 |Work item|Priority|Status|Stage|Evidence|
 |---|---|---|---|---|
-|CL-01B source import/reconciliation|P0|IMPLEMENTED|3|20 drawing, 18 historical arithmetic matches, nine cached capacities; selected width/thickness applied locally only|
-|CL-01B actual CL-S1/S2 assembly|P0|IN_PROGRESS|3|Visual drawing dimensions and bolt-count/torque semantics remain unresolved|
+|CL-01B source import/reconciliation|P0|VALIDATED|B1|20 drawing rows, 52 OD records, 18 torque rows, 108/108 comparisons, explicit selection and provenance|
+|CL-01B actual CL-S1/S2 assembly|P0|IN_PROGRESS|B1|20 drawing rows transcribed; referenced shoe drawings absent, installed bolt topology and torque basis unverified|
 |CL-02B reduced membrane|P0|VALIDATED|2|9 initial groups executed; membrane regression replayed|
 |CL-02B local curved frame|P0|IMPLEMENTED|3|8 local numerical checks passed; local frictionless radial foundation and asymmetric shortening|
 |CL-03B load path|P0|IMPLEMENTED|3|Wrench, two-station loads, elastic weld/section, lug-root, rectangular web Euler checks|
-|CL-03B independent historical structural reproduction|P0|IN_PROGRESS|3|Nine cached minima classified, not independently re-derived|
-|Workspace UI, source import, pressure/deformation, save/export|P0|IMPLEMENTED|3|Exact JS syntax parsed; browser runtime NOT_RUN|
+|CL-03B independent historical structural reproduction|P0|VALIDATED|B1|9 legacy reconstructions, 126/126 comparisons; 16 modern invalid rows remain unresolved|
+|Workspace UI, source import, pressure/deformation, save/export|P0|VALIDATED|B1|11/11 isolated Chromium journeys; exact host route not executed|
 |CL-02B shared beam and vector friction|P0|IMPLEMENTED|4|8 coupled kernel + 9 integration/lug checks; local slip and six-component equilibrium|
 |CL-03B toe and ligament screens|P0|IMPLEMENTED|4|Unilateral cantilever toe, net section, bearing, tear-out; opposed-ear feedback pending|
 |CL-04 independent nonlinear FEA|P1|NOT_STARTED|—|Independent 3D shell/solid contact and local pressure convergence|
@@ -44,10 +44,10 @@ The two-dimensional local formulation uses an elastic frame and convex tension/c
 |ISS-001|Limitation|P0|IN_PROGRESS|Coupled service stick/slip and beam implemented; local pipe shell bending, installation friction and band axial deformation absent|Yes|
 |ISS-002|Mechanics|P0|IMPLEMENTED|Balanced force targets solve; unbalanced free-half moment correctly unresolved without fictitious restraint|Yes|
 |ISS-003|Limitation|P0|IN_PROGRESS|Toe support and nominal ligament/bearing/tear-out implemented; opposed-ear/bolt feedback, code interaction and plate buckling absent|Yes|
-|RISK-001|Data|P0|IN_PROGRESS|Nine nominal hardware diameter differences, all 18 matched numeric torque differences; group/per-bolt basis unknown|Yes|
+|RISK-001|Data|P0|IN_PROGRESS|Nine nominal hardware differences, 16 corrected-designation torque comparisons differ, two heading conflicts, historical group/per-bolt basis unresolved|Yes|
 |RISK-002|Numerics|P0|IN_PROGRESS|Peak pressure remains mesh sensitive; integrated normal force converges more rapidly|Yes|
 |RISK-003|Engineering|P1|DEFERRED|Temperature evolution and actual liner calibration absent|Yes|
-|RISK-004|Validation|P0|IN_PROGRESS|Chromium exact branch replay unavailable: container DNS cannot resolve GitHub, raw web retrieval inaccessible|Yes|
+|RISK-004|Validation|P0|IN_PROGRESS|Isolated Chromium actual workspace executed; deployed host unavailable due environment navigation policy|Yes|
 |QST-001|Data|P0|INVESTIGATING|Actual CL-S1/S2 geometry, assembly restraints and hardware|Yes|
 |DEBT-001|Delivery|P1|ACCEPTED|Root and docs runtime mirrored, no workflow changes|Yes|
 
@@ -200,3 +200,33 @@ B2: unified opposing ear/bolt/toe compatibility, 20 preload,12 sequences,12 sett
 B3: persistent nonlinear friction loading history, 24 signed paths,3+ mesh resolutions,12 independent references; reject virgin-state reversal. 
 B4: parent shell/liner and actual shoe structure,24 structural comparisons,12 independent shell benchmarks; actual signed same-point section and achieved/demand recovery. Retain reduced order references, full FEA independent/selective.
 B5:20 deployed browser cases,10 negative controls (including six now addressed by producer checks),12 mirrors, UI/display precision and no PU-A1 contamination. No merge absent Approved. No physical calibration claim without source measurements. 
+
+
+## B1 — source authority implementation (2026-12-15)
+Parent d53bcc7c78905d3a6a16b74b4a2758a41f2eac5c; preserves independent Stage 2 findings and production checkpoint. Source content remains private in the owner's Drive; no owner data, source file identifiers or screenshots embedded in repository.
+
+### Production functionality
+- Source authority: distinct record IDs, source ID, original revision/locator/SHA-256, exact lookup linkage by series + actual OD + DN, nominal designation search-only. Duplicate nominal records are allowed; duplicate identity is not silently conflated. Explicit source geometry application does not overwrite fasteners, torque, material or stiffness. Material/OD/temperature mismatches warn; manual input values remain authoritative for conditional calculations.
+- Source view: full source library persistence, separate applied provenance, source errors and original arithmetic, legacy reconstructed reference; existing R01 HTML imports and old cases still work. Historical torque basis and equal-sharing equivalent are separate; neither applied to installation automatically.
+- Legacy reference: independent arithmetic using original workbook dimensions, loads, weld/attachment section geometry and historical formula basis. These reproduce historical arithmetic, not validation of a modern clamp capacity. No change to physical contact solver. Root/docs mirrors; four original files backed up.
+
+### Actual source and validation
+|Evidence|Result|
+|---|---|
+|Drawing source fields|20 rows, 300/300 visual transcription field checks|
+|Material series|52 original schedule records; 2 historical nominal-heading conflicts; 9 OD differences against metallic series|
+|Torque arithmetic|108/108 comparisons; 18/18 rows; 6 historical criterion exceedances|
+|Legacy reference|9/9 geometry/load reconstructions; 126/126 historical comparisons|
+|Invalid structural source|16/16 summary rows retained invalid; 232 original error cells preserved|
+|Node|6/6 test files passed; previous R01 source replay passed|
+|Critical falsifiers|5/5: same OD/different series, selective geometry, explicit OD override/warning, invalid source, group/per-bolt arithmetic|
+|General falsifiers|2/2: JSON and stale-reference provenance, duplicate identity vs repeated nominal and conditional calculation|
+|Chromium|11/11 isolated actual workspace journeys including import, explicit selection, no bolt overwrite, warnings, save/reopen/export, old case and R01 compatibility; no page errors|
+|Deployed host|NOT_RUN: direct localhost navigation rejected by environment; isolated document ran actual HTML/module bytes with relative import URLs rewritten to local Blob URLs|
+|Previous independent mutation suite|New B1 test did not rerun standalone Stage 2 mutation harness; old historical result retained|
+
+### Issue reconciliation
+IR2 ISS-015: source mapping corrected and producer-validated, independent B1 delta requested. ISS-001: original torque semantics exposed and automatic transfer prevented; actual installation torque basis unverified. ISS-002: 6 original criterion exceedances retained, not a current allowable. ISS-006/007: source geometry/material applicability exposed; referenced CL-S1/S2 shoe details and actual constitutive values still open. ISS-008: historical error rows preserved; legacy references reconstructed, modern structural model not repaired. ISS-009: historical combined-stress reference is conditional; actual signed recovery B4. ISS-011..014,016..017 remain open. ISS-018: new critical and general source checks added; six prior mutation oracles retained. ISS-019: isolated workspace now verified, full host not executed.
+
+### Next substantial batches
+B2 opposed ear/bolt/toe compatibility (20 preload,12 tightening sequences,12 settlement/opening,6 eccentric cases); B3 persistent signed history (24 paths,3+ meshes,12 independent references); B4 parent shell and actual structure (24 structural,12 shell references); B5 integrated deployed browser (20 cases,10 negative controls,15 runtime mirror pairs); B6 physical calibration if measurements supplied (5 cases + 2 repeats). B2 replaces downstream prying correction with coupled compatibility; source IDs first because wrong actual geometry corrupts stiffness. No merge.
