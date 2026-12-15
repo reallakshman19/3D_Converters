@@ -30,6 +30,8 @@ try:
         count=page.locator("#pu-dim-register [data-pu-key]").count()
         check("GF01_49_entries",count==49,count)
         check("CF01_baseline_dimensions",state(page,"carrier_od")=="entered" and row(page,"a0").inner_text()=="A1 = 250 mm" and row(page,"a1").inner_text()=="A2 = 500 mm")
+        desktop=page.locator(".pu-dim-scroll").evaluate("(e)=>({width:e.clientWidth,scroll:e.scrollWidth})")
+        check("GF09_desktop_no_horizontal_clip",desktop["scroll"]<=desktop["width"]+1,desktop)
         page.locator("#diagram").screenshot(path=str(OUT/"desktop-dimensioned.png"))
         page.locator("#pu-dim-guide").screenshot(path=str(OUT/"desktop-register.png"))
         original=page.locator("#carrier_od").input_value()
