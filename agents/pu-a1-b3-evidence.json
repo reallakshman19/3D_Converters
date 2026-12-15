@@ -1,0 +1,3570 @@
+{
+  "productionCommit": "50e23ae7c28029aa0044fffdd663014e0a30a25b",
+  "productionBlob": "bba73294643ca6361d6325323dfa98e783e18f6b",
+  "rows": [
+    {
+      "name": "L80x80x8",
+      "mesh": 12,
+      "payload": 0.05,
+      "fit": "Fitted",
+      "kind": "normal",
+      "steps": 53,
+      "forceResidual_N": 0.0005673177751837993,
+      "momentResidual_Nmm": 0.0022836735587361545,
+      "hardware": [
+        {
+          "leg": "Left",
+          "axial_N": 1845.9024520609134,
+          "guide_N": 87.50511391134542,
+          "seatOpen": false,
+          "engagement_mm": 10.078740157480315,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 10.078740157480315,
+          "stackMargin_mm": 0.34415593701202596,
+          "externalArea_mm2": 328.54476730968673,
+          "internalArea_mm2": 443.2861444953172,
+          "longitudinalLigament_mm": 9,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 1845.9024520609134,
+              "capacity": 21186.92481786855,
+              "unit": "N",
+              "utilization": 0.08712460481778475,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 1845.9024520609134,
+              "capacity": 26597.16866971903,
+              "unit": "N",
+              "utilization": 0.06940221626531548,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 4.080340273763121,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.028938583501866108,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 0.6836337024323861,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.004848465974697774,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 87.50511391134542,
+              "capacity": 11722.519865626164,
+              "unit": "N",
+              "utilization": 0.007464701695062668,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 1845.9024520609134,
+              "capacity": 61378.97048568593,
+              "unit": "N",
+              "utilization": 0.03007385815458395,
+              "detail": "Full perimeter only; truncated paths not credited"
+            },
+            {
+              "name": "Washer radial-strip bending",
+              "demand": 23.4469092938001,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.1662901368354617,
+              "detail": "Uniform pressure, radial cantilever strip; washer stress limit must be entered"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 476.46532138487515,
+            "flangeSlope_rad": 0.002382326606924376,
+            "minPressure_MPa": 3.8738266269486563,
+            "maxPressure_MPa": 4.2868539205775855,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 10105263.157894736,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 48624.53990343543,
+            "flangeRootStress_MPa": 151.9516871982357,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        },
+        {
+          "leg": "Right",
+          "axial_N": 2221.524750080235,
+          "guide_N": 118.2962047256916,
+          "seatOpen": false,
+          "engagement_mm": 10.078740157480315,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 10.078740157480315,
+          "stackMargin_mm": 0.3441559370122462,
+          "externalArea_mm2": 328.54476730968673,
+          "internalArea_mm2": 443.2861444953172,
+          "longitudinalLigament_mm": 103.30000000000001,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 2221.524750080235,
+              "capacity": 21186.92481786855,
+              "unit": "N",
+              "utilization": 0.10485357215251238,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 2221.524750080235,
+              "capacity": 26597.16866971903,
+              "unit": "N",
+              "utilization": 0.08352485851659273,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 4.910647849670234,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.03482728971397329,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 0.9241890994194656,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.00655453261999621,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 118.2962047256916,
+              "capacity": 134548.47801324254,
+              "unit": "N",
+              "utilization": 0.0008792087913030769,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 2221.524750080235,
+              "capacity": 61378.97048568593,
+              "unit": "N",
+              "utilization": 0.03619358116471361,
+              "detail": "Full perimeter only; truncated paths not credited"
+            },
+            {
+              "name": "Washer radial-strip bending",
+              "demand": 28.218115887385117,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.20012848147081644,
+              "detail": "Uniform pressure, radial cantilever strip; washer stress limit must be entered"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 573.4211484629984,
+            "flangeSlope_rad": 0.0028671057423149925,
+            "minPressure_MPa": 4.662110784715664,
+            "maxPressure_MPa": 5.159184914624803,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 10105263.157894736,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 58519.137203671264,
+            "flangeRootStress_MPa": 182.8723037614727,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        }
+      ],
+      "crown_MPa": 28.917358324423002,
+      "thread_MPa": 28.554154374054132
+    },
+    {
+      "name": "L80x80x8",
+      "mesh": 12,
+      "payload": 0.15,
+      "fit": "Nominal",
+      "kind": "short engagement",
+      "steps": 53,
+      "forceResidual_N": 0.0005680479212476319,
+      "momentResidual_Nmm": 0.0022975941002982836,
+      "hardware": [
+        {
+          "leg": "Left",
+          "axial_N": 1614.6282477559694,
+          "guide_N": 619.9640839916792,
+          "seatOpen": false,
+          "engagement_mm": 3,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 3,
+          "stackMargin_mm": 0.12520495864702497,
+          "externalArea_mm2": 97.79340339452395,
+          "internalArea_mm2": 131.94689144743427,
+          "longitudinalLigament_mm": 9,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 1614.6282477559694,
+              "capacity": 6306.420590318686,
+              "unit": "N",
+              "utilization": 0.2560292680501946,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 1614.6282477559694,
+              "capacity": 7916.813486846057,
+              "unit": "N",
+              "utilization": 0.20394925943862469,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 3.569112040085667,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.025312851348125297,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 4.843469406184994,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.03435084685237584,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 619.9640839916792,
+              "capacity": 11722.519865626164,
+              "unit": "N",
+              "utilization": 0.052886588472295465,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 1614.6282477559694,
+              "capacity": 61378.97048568593,
+              "unit": "N",
+              "utilization": 0.026305886771634816,
+              "detail": "Full perimeter only; truncated paths not credited"
+            },
+            {
+              "name": "Washer radial-strip bending",
+              "demand": 20.509232232761736,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.14545554775008324,
+              "detail": "Uniform pressure, radial cantilever strip; washer stress limit must be entered"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 416.76870092740904,
+            "flangeSlope_rad": 0.0020838435046370454,
+            "minPressure_MPa": 3.388472609588431,
+            "maxPressure_MPa": 3.7497514705829027,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 10105263.157894736,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 42532.34268938138,
+            "flangeRootStress_MPa": 132.9135709043168,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        },
+        {
+          "leg": "Right",
+          "axial_N": 2529.1771886317033,
+          "guide_N": 545.5139636885245,
+          "seatOpen": false,
+          "engagement_mm": 3,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 3,
+          "stackMargin_mm": 0.12520495864727366,
+          "externalArea_mm2": 97.79340339452395,
+          "internalArea_mm2": 131.94689144743427,
+          "longitudinalLigament_mm": 103,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 2529.1771886317033,
+              "capacity": 6306.420590318686,
+              "unit": "N",
+              "utilization": 0.40104797204841913,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 2529.1771886317033,
+              "capacity": 7916.813486846057,
+              "unit": "N",
+              "utilization": 0.3194690885207769,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 5.590709048972203,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.0396504187870369,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 4.261827841316598,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.030225729371039702,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 545.5139636885245,
+              "capacity": 134157.727351055,
+              "unit": "N",
+              "utilization": 0.004066213511958652,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 2529.1771886317033,
+              "capacity": 61378.97048568593,
+              "unit": "N",
+              "utilization": 0.041205923928318865,
+              "detail": "Full perimeter only; truncated paths not credited"
+            },
+            {
+              "name": "Washer radial-strip bending",
+              "demand": 32.125959886768165,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.22784368714019976,
+              "detail": "Uniform pressure, radial cantilever strip; washer stress limit must be entered"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 652.8325593128002,
+            "flangeSlope_rad": 0.003264162796564001,
+            "minPressure_MPa": 5.307752815786023,
+            "maxPressure_MPa": 5.873665282158382,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 10105263.157894736,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 66623.28065829052,
+            "flangeRootStress_MPa": 208.19775205715786,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        }
+      ],
+      "crown_MPa": 103.61658768516554,
+      "thread_MPa": 80.48294754831488
+    },
+    {
+      "name": "L80x80x8",
+      "mesh": 12,
+      "payload": 0.3,
+      "fit": "Fitted",
+      "kind": "no washer",
+      "steps": 69,
+      "forceResidual_N": 0.0005663301286097343,
+      "momentResidual_Nmm": 0.002263603361029709,
+      "hardware": [
+        {
+          "leg": "Left",
+          "axial_N": 1290.0277298663584,
+          "guide_N": 39.654309892847024,
+          "seatOpen": false,
+          "engagement_mm": 10.078740157480315,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 10.078740157480315,
+          "stackMargin_mm": 3.344155937011763,
+          "externalArea_mm2": 328.54476730968673,
+          "internalArea_mm2": 443.2861444953172,
+          "longitudinalLigament_mm": 9,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 1290.0277298663584,
+              "capacity": 21186.92481786855,
+              "unit": "N",
+              "utilization": 0.06088791747532798,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 1290.0277298663584,
+              "capacity": 26597.16866971903,
+              "unit": "N",
+              "utilization": 0.04850244572592644,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 9.034727260715359,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.0640760798632295,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 0.3097992960378674,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.0021971581279281375,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 39.654309892847024,
+              "capacity": 11722.519865626164,
+              "unit": "N",
+              "utilization": 0.0033827462309639574,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 1290.0277298663584,
+              "capacity": 46013.76820743589,
+              "unit": "N",
+              "utilization": 0.028035689753787393,
+              "detail": "Full perimeter only; truncated paths not credited"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 404.63121939298486,
+            "flangeSlope_rad": 0.0020231560969649247,
+            "minPressure_MPa": 8.420284618186871,
+            "maxPressure_MPa": 9.649169903243846,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 7915901.260936976,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 32434.839017466948,
+            "flangeRootStress_MPa": 135.2052537966886,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        },
+        {
+          "leg": "Right",
+          "axial_N": 3008.162237458046,
+          "guide_N": 183.35283482595239,
+          "seatOpen": false,
+          "engagement_mm": 10.078740157480315,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 10.078740157480315,
+          "stackMargin_mm": 3.3441559370125873,
+          "externalArea_mm2": 328.54476730968673,
+          "internalArea_mm2": 443.2861444953172,
+          "longitudinalLigament_mm": 103.30000000000001,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 3008.162237458046,
+              "capacity": 21186.92481786855,
+              "unit": "N",
+              "utilization": 0.14198201311976308,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 3008.162237458046,
+              "capacity": 26597.16866971903,
+              "unit": "N",
+              "utilization": 0.11310084448510677,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 21.067706330802856,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.14941635695604863,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 1.432444022077753,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.010159177461544348,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 183.35283482595239,
+              "capacity": 134548.47801324254,
+              "unit": "N",
+              "utilization": 0.0013627269333206908,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 3008.162237458046,
+              "capacity": 46013.76820743589,
+              "unit": "N",
+              "utilization": 0.06537526385356814,
+              "detail": "Full perimeter only; truncated paths not credited"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 943.5427829141904,
+            "flangeSlope_rad": 0.004717713914570952,
+            "minPressure_MPa": 19.634912979508297,
+            "maxPressure_MPa": 22.500499682097416,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 7915901.260936976,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 75633.45783309842,
+            "flangeRootStress_MPa": 315.2795318742987,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        }
+      ],
+      "crown_MPa": 42.41004919495541,
+      "thread_MPa": 41.148979992495775
+    },
+    {
+      "name": "L80x80x8",
+      "mesh": 24,
+      "payload": 0.05,
+      "fit": "Fitted",
+      "kind": "normal",
+      "steps": 53,
+      "forceResidual_N": 0.0005604118807008496,
+      "momentResidual_Nmm": 0.01048858031947475,
+      "hardware": [
+        {
+          "leg": "Left",
+          "axial_N": 1845.1627041310167,
+          "guide_N": 88.69935544061128,
+          "seatOpen": false,
+          "engagement_mm": 10.078740157480315,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 10.078740157480315,
+          "stackMargin_mm": 0.3441305241138082,
+          "externalArea_mm2": 328.54476730968673,
+          "internalArea_mm2": 443.2861444953172,
+          "longitudinalLigament_mm": 9,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 1845.1627041310167,
+              "capacity": 21186.92481786855,
+              "unit": "N",
+              "utilization": 0.08708968951335733,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 1845.1627041310167,
+              "capacity": 26597.16866971903,
+              "unit": "N",
+              "utilization": 0.06937440323231626,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 4.078705071823051,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.028926986324986175,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 0.6929637143797757,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.004914636272196991,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 88.69935544061128,
+              "capacity": 11722.519865626164,
+              "unit": "N",
+              "utilization": 0.007566577532592082,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 1845.1627041310167,
+              "capacity": 61378.97048568593,
+              "unit": "N",
+              "utilization": 0.030061806014835706,
+              "detail": "Full perimeter only; truncated paths not credited"
+            },
+            {
+              "name": "Washer radial-strip bending",
+              "demand": 23.437512912862847,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.1662234958359067,
+              "detail": "Uniform pressure, radial cantilever strip; washer stress limit must be entered"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 476.27437725629005,
+            "flangeSlope_rad": 0.00238137188628145,
+            "minPressure_MPa": 3.8722741856347263,
+            "maxPressure_MPa": 4.2851359580113755,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 10105263.157894736,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 48605.05355262876,
+            "flangeRootStress_MPa": 151.89079235196488,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        },
+        {
+          "leg": "Right",
+          "axial_N": 2220.7763722522527,
+          "guide_N": 120.91842995253594,
+          "seatOpen": false,
+          "engagement_mm": 10.078740157480315,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 10.078740157480315,
+          "stackMargin_mm": 0.3441305241540178,
+          "externalArea_mm2": 328.54476730968673,
+          "internalArea_mm2": 443.2861444953172,
+          "longitudinalLigament_mm": 103.30000000000001,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 2220.7763722522527,
+              "capacity": 21186.92481786855,
+              "unit": "N",
+              "utilization": 0.1048182495262032,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 2220.7763722522527,
+              "capacity": 26597.16866971903,
+              "unit": "N",
+              "utilization": 0.08349672101679809,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 4.908993571467126,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.0348155572444477,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 0.9446752340041871,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.006699824354639625,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 120.91842995253594,
+              "capacity": 134548.47801324254,
+              "unit": "N",
+              "utilization": 0.0008986978651712055,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 2220.7763722522527,
+              "capacity": 61378.97048568593,
+              "unit": "N",
+              "utilization": 0.03618138842472367,
+              "detail": "Full perimeter only; truncated paths not credited"
+            },
+            {
+              "name": "Washer radial-strip bending",
+              "demand": 28.20860988828392,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.20006106303747462,
+              "detail": "Uniform pressure, radial cantilever strip; washer stress limit must be entered"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 573.2279767805355,
+            "flangeSlope_rad": 0.002866139883902678,
+            "minPressure_MPa": 4.66054023262402,
+            "maxPressure_MPa": 5.157446910310232,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 10105263.157894736,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 58499.42352512939,
+            "flangeRootStress_MPa": 182.81069851602933,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        }
+      ],
+      "crown_MPa": 30.871802571942524,
+      "thread_MPa": 28.84011781886568
+    },
+    {
+      "name": "L80x80x8",
+      "mesh": 24,
+      "payload": 0.15,
+      "fit": "Nominal",
+      "kind": "short engagement",
+      "steps": 53,
+      "forceResidual_N": 0.0005604533193435681,
+      "momentResidual_Nmm": 0.009759480066634296,
+      "hardware": [
+        {
+          "leg": "Left",
+          "axial_N": 1613.0985795815545,
+          "guide_N": 529.6038151162877,
+          "seatOpen": false,
+          "engagement_mm": 3,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 3,
+          "stackMargin_mm": 0.12647892081138679,
+          "externalArea_mm2": 97.79340339452395,
+          "internalArea_mm2": 131.94689144743427,
+          "longitudinalLigament_mm": 9,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 1613.0985795815545,
+              "capacity": 6306.420590318686,
+              "unit": "N",
+              "utilization": 0.25578671077820375,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 1613.0985795815545,
+              "capacity": 7916.813486846057,
+              "unit": "N",
+              "utilization": 0.2037560417788988,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 3.565730731040549,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.025288870432911694,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 4.137529805595998,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.02934418301841133,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 529.6038151162877,
+              "capacity": 11722.519865626164,
+              "unit": "N",
+              "utilization": 0.04517832523954513,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 1613.0985795815545,
+              "capacity": 61378.97048568593,
+              "unit": "N",
+              "utilization": 0.026280965073497642,
+              "detail": "Full perimeter only; truncated paths not credited"
+            },
+            {
+              "name": "Washer radial-strip bending",
+              "demand": 20.489802175179292,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.14531774592325739,
+              "detail": "Uniform pressure, radial cantilever strip; washer stress limit must be entered"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 416.37386216573935,
+            "flangeSlope_rad": 0.0020818693108286966,
+            "minPressure_MPa": 3.3852624349132587,
+            "maxPressure_MPa": 3.746199027167839,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 10105263.157894736,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 42492.04835470361,
+            "flangeRootStress_MPa": 132.78765110844878,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        },
+        {
+          "leg": "Right",
+          "axial_N": 2527.6171121489056,
+          "guide_N": 451.5923436507292,
+          "seatOpen": false,
+          "engagement_mm": 3,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 3,
+          "stackMargin_mm": 0.12647892085324486,
+          "externalArea_mm2": 97.79340339452395,
+          "internalArea_mm2": 131.94689144743427,
+          "longitudinalLigament_mm": 103,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 2527.6171121489056,
+              "capacity": 6306.420590318686,
+              "unit": "N",
+              "utilization": 0.4008005929749091,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 2527.6171121489056,
+              "capacity": 7916.813486846057,
+              "unit": "N",
+              "utilization": 0.31927202988280473,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 5.587260522807776,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.03962596115466508,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 3.528065184771322,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.02502173889908739,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 451.5923436507292,
+              "capacity": 134157.727351055,
+              "unit": "N",
+              "utilization": 0.0033661299469469434,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 2527.6171121489056,
+              "capacity": 61378.97048568593,
+              "unit": "N",
+              "utilization": 0.041180506811178366,
+              "detail": "Full perimeter only; truncated paths not credited"
+            },
+            {
+              "name": "Washer radial-strip bending",
+              "demand": 32.10614357862972,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.2277031459477285,
+              "detail": "Uniform pressure, radial cantilever strip; washer stress limit must be entered"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 652.4298715424193,
+            "flangeSlope_rad": 0.0032621493577120963,
+            "minPressure_MPa": 5.304478825975569,
+            "maxPressure_MPa": 5.870042219639983,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 10105263.157894736,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 66582.18531161846,
+            "flangeRootStress_MPa": 208.0693290988077,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        }
+      ],
+      "crown_MPa": 89.74466303198602,
+      "thread_MPa": 70.34802263041216
+    },
+    {
+      "name": "L80x80x8",
+      "mesh": 24,
+      "payload": 0.3,
+      "fit": "Fitted",
+      "kind": "no washer",
+      "steps": 68,
+      "forceResidual_N": 0.0005598661734516398,
+      "momentResidual_Nmm": 0.00963620764900952,
+      "hardware": [
+        {
+          "leg": "Left",
+          "axial_N": 1287.5591165342678,
+          "guide_N": 39.076999722585924,
+          "seatOpen": false,
+          "engagement_mm": 10.078740157480315,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 10.078740157480315,
+          "stackMargin_mm": 3.344130524094929,
+          "externalArea_mm2": 328.54476730968673,
+          "internalArea_mm2": 443.2861444953172,
+          "longitudinalLigament_mm": 9,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 1287.5591165342678,
+              "capacity": 21186.92481786855,
+              "unit": "N",
+              "utilization": 0.06077140158860483,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 1287.5591165342678,
+              "capacity": 26597.16866971903,
+              "unit": "N",
+              "utilization": 0.04840963083413304,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 9.017438292694559,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.06395346306875574,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 0.30528906033270253,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.0021651706406574647,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 39.076999722585924,
+              "capacity": 11722.519865626164,
+              "unit": "N",
+              "utilization": 0.003333498272600164,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 1287.5591165342678,
+              "capacity": 46013.76820743589,
+              "unit": "N",
+              "utilization": 0.027982040304323445,
+              "detail": "Full perimeter only; truncated paths not credited"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 403.85691198885104,
+            "flangeSlope_rad": 0.0020192845599442556,
+            "minPressure_MPa": 8.404171455355396,
+            "maxPressure_MPa": 9.630705130033721,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 7915901.260936976,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 32372.771300495446,
+            "flangeRootStress_MPa": 134.94652331798346,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        },
+        {
+          "leg": "Right",
+          "axial_N": 3005.6874408619456,
+          "guide_N": 188.38948503277103,
+          "seatOpen": false,
+          "engagement_mm": 10.078740157480315,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 10.078740157480315,
+          "stackMargin_mm": 3.3441305241700974,
+          "externalArea_mm2": 328.54476730968673,
+          "internalArea_mm2": 443.2861444953172,
+          "longitudinalLigament_mm": 103.30000000000001,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 3005.6874408619456,
+              "capacity": 21186.92481786855,
+              "unit": "N",
+              "utilization": 0.1418652053896477,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 3005.6874408619456,
+              "capacity": 26597.16866971903,
+              "unit": "N",
+              "utilization": 0.11300779711503395,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 21.050374058206025,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.14929343303692216,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 1.4717928518185237,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.0104382471760179,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 188.38948503277103,
+              "capacity": 134548.47801324254,
+              "unit": "N",
+              "utilization": 0.0014001606544685652,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 3005.6874408619456,
+              "capacity": 46013.76820743589,
+              "unit": "N",
+              "utilization": 0.06532148002554206,
+              "detail": "Full perimeter only; truncated paths not credited"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 942.7665360620911,
+            "flangeSlope_rad": 0.004713832680310455,
+            "minPressure_MPa": 19.618759457201108,
+            "maxPressure_MPa": 22.48198865921094,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 7915901.260936976,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 75571.234651893,
+            "flangeRootStress_MPa": 315.0201533399275,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        }
+      ],
+      "crown_MPa": 45.151207690959914,
+      "thread_MPa": 41.68982786822573
+    },
+    {
+      "name": "L100x100x10",
+      "mesh": 12,
+      "payload": 0.05,
+      "fit": "Fitted",
+      "kind": "normal",
+      "steps": 16,
+      "forceResidual_N": 1.939950252402884e-8,
+      "momentResidual_Nmm": 0.000026258997946675412,
+      "hardware": [
+        {
+          "leg": "Left",
+          "axial_N": 1819.8785535500006,
+          "guide_N": 85.32421354736657,
+          "seatOpen": false,
+          "engagement_mm": 10.078740157480315,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 10.078740157480315,
+          "stackMargin_mm": -1.6569269734156578,
+          "externalArea_mm2": 328.54476730968673,
+          "internalArea_mm2": 443.2861444953172,
+          "longitudinalLigament_mm": 9,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 1819.8785535500006,
+              "capacity": 21186.92481786855,
+              "unit": "N",
+              "utilization": 0.08589630487644712,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 1819.8785535500006,
+              "capacity": 26597.16866971903,
+              "unit": "N",
+              "utilization": 0.06842377006925322,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 4.022814828116822,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.0285306016178498,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 0.5332763346710411,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.0037821016643336245,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 85.32421354736657,
+              "capacity": 14653.149832032705,
+              "unit": "N",
+              "utilization": 0.005822926437348132,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 1819.8785535500006,
+              "capacity": 76723.71310710743,
+              "unit": "N",
+              "utilization": 0.023719896754858874,
+              "detail": "Full perimeter only; truncated paths not credited"
+            },
+            {
+              "name": "Washer radial-strip bending",
+              "demand": 23.116350120873502,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.16394574553810995,
+              "detail": "Uniform pressure, radial cantilever strip; washer stress limit must be entered"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 288.3417225952431,
+            "flangeSlope_rad": 0.0014417086129762155,
+            "minPressure_MPa": 3.8978393094603265,
+            "maxPressure_MPa": 4.147790346773316,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 18103448.275862068,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 52488.13633035477,
+            "flangeRootStress_MPa": 104.97627266070953,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        },
+        {
+          "leg": "Right",
+          "axial_N": 2255.738254999416,
+          "guide_N": 121.06398497447005,
+          "seatOpen": false,
+          "engagement_mm": 10.078740157480315,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 10.078740157480315,
+          "stackMargin_mm": -1.6569269734109895,
+          "externalArea_mm2": 328.54476730968673,
+          "internalArea_mm2": 443.2861444953172,
+          "longitudinalLigament_mm": 103.30000000000001,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 2255.738254999416,
+              "capacity": 21186.92481786855,
+              "unit": "N",
+              "utilization": 0.10646841268332533,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 2255.738254999416,
+              "capacity": 26597.16866971903,
+              "unit": "N",
+              "utilization": 0.08481121742734901,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 4.986276300064491,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.03536366170258504,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 0.7566499060904378,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.005366311390712325,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 121.06398497447005,
+              "capacity": 168185.59751655316,
+              "unit": "N",
+              "utilization": 0.0007198237349815563,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 2255.738254999416,
+              "capacity": 76723.71310710743,
+              "unit": "N",
+              "utilization": 0.029400796229066394,
+              "detail": "Full perimeter only; truncated paths not credited"
+            },
+            {
+              "name": "Washer radial-strip bending",
+              "demand": 28.652700578232338,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.2032106423988109,
+              "detail": "Uniform pressure, radial cantilever strip; washer stress limit must be entered"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 357.3993731074809,
+            "flangeSlope_rad": 0.0017869968655374047,
+            "minPressure_MPa": 4.831369227929414,
+            "maxPressure_MPa": 5.141183372199568,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 18103448.275862068,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 65059.010021875576,
+            "flangeRootStress_MPa": 130.11802004375116,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        }
+      ],
+      "crown_MPa": 29.39533671848128,
+      "thread_MPa": 29.09652002866685
+    },
+    {
+      "name": "L100x100x10",
+      "mesh": 12,
+      "payload": 0.15,
+      "fit": "Nominal",
+      "kind": "short engagement",
+      "steps": 31,
+      "forceResidual_N": 0.00009516496631590431,
+      "momentResidual_Nmm": 0.0006042239092494128,
+      "hardware": [
+        {
+          "leg": "Left",
+          "axial_N": 1583.2578095593383,
+          "guide_N": 622.6352592440105,
+          "seatOpen": false,
+          "engagement_mm": 3,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 3,
+          "stackMargin_mm": -1.8758673611073817,
+          "externalArea_mm2": 97.79340339452395,
+          "internalArea_mm2": 131.94689144743427,
+          "longitudinalLigament_mm": 9,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 1583.2578095593383,
+              "capacity": 6306.420590318686,
+              "unit": "N",
+              "utilization": 0.2510549029967776,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 1583.2578095593383,
+              "capacity": 7916.813486846057,
+              "unit": "N",
+              "utilization": 0.199986751259197,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 3.4997681469474355,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.024821050687570463,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 3.8914703702750657,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.027599080640248692,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 622.6352592440105,
+              "capacity": 14653.149832032705,
+              "unit": "N",
+              "utilization": 0.04249156436542338,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 1583.2578095593383,
+              "capacity": 76723.71310710743,
+              "unit": "N",
+              "utilization": 0.020635834026294937,
+              "detail": "Full perimeter only; truncated paths not credited"
+            },
+            {
+              "name": "Washer radial-strip bending",
+              "demand": 20.110760570252186,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.14262950759044105,
+              "detail": "Uniform pressure, radial cantilever strip; washer stress limit must be entered"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 250.8515105198575,
+            "flangeSlope_rad": 0.0012542575525992872,
+            "minPressure_MPa": 3.3910419544602246,
+            "maxPressure_MPa": 3.6084943394346465,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 18103448.275862068,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 45663.62496670095,
+            "flangeRootStress_MPa": 91.3272499334019,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        },
+        {
+          "leg": "Right",
+          "axial_N": 2558.1775189544246,
+          "guide_N": 543.247300552715,
+          "seatOpen": false,
+          "engagement_mm": 3,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 3,
+          "stackMargin_mm": -1.8758673611026637,
+          "externalArea_mm2": 97.79340339452395,
+          "internalArea_mm2": 131.94689144743427,
+          "longitudinalLigament_mm": 103,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 2558.1775189544246,
+              "capacity": 6306.420590318686,
+              "unit": "N",
+              "utilization": 0.4056465125211623,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 2558.1775189544246,
+              "capacity": 7916.813486846057,
+              "unit": "N",
+              "utilization": 0.3231322202051226,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 5.6548138534466315,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.040105062790401644,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 3.395295628454469,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.024080110840102618,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 543.247300552715,
+              "capacity": 167697.1591888187,
+              "unit": "N",
+              "utilization": 0.003239454402093034,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 2558.1775189544246,
+              "capacity": 76723.71310710743,
+              "unit": "N",
+              "utilization": 0.033342723068983525,
+              "detail": "Full perimeter only; truncated paths not credited"
+            },
+            {
+              "name": "Washer radial-strip bending",
+              "demand": 32.49432610991712,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.23045621354551146,
+              "detail": "Uniform pressure, radial cantilever strip; washer stress limit must be entered"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 405.31787743795616,
+            "flangeSlope_rad": 0.0020265893871897808,
+            "minPressure_MPa": 5.479137536132455,
+            "maxPressure_MPa": 5.830490170760808,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 18103448.275862068,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 73781.83017224036,
+            "flangeRootStress_MPa": 147.56366034448072,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        }
+      ],
+      "crown_MPa": 103.74657559161389,
+      "thread_MPa": 80.57069405403064
+    },
+    {
+      "name": "L100x100x10",
+      "mesh": 12,
+      "payload": 0.3,
+      "fit": "Fitted",
+      "kind": "no washer",
+      "steps": 66,
+      "forceResidual_N": 0.0006980968065946785,
+      "momentResidual_Nmm": 0.0012832912695124184,
+      "hardware": [
+        {
+          "leg": "Left",
+          "axial_N": 1255.7276493717973,
+          "guide_N": 37.054904323808714,
+          "seatOpen": false,
+          "engagement_mm": 10.078740157480315,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 10.078740157480315,
+          "stackMargin_mm": 1.343073026411723,
+          "externalArea_mm2": 328.54476730968673,
+          "internalArea_mm2": 443.2861444953172,
+          "longitudinalLigament_mm": 9,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 1255.7276493717973,
+              "capacity": 21186.92481786855,
+              "unit": "N",
+              "utilization": 0.05926899067073417,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 1255.7276493717973,
+              "capacity": 26597.16866971903,
+              "unit": "N",
+              "utilization": 0.047212831747818616,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 8.794506166924572,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.062372384162585615,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 0.23159315202380445,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.0016425046242823011,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 37.054904323808714,
+              "capacity": 14653.149832032705,
+              "unit": "N",
+              "utilization": 0.0025288012985989106,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 1255.7276493717973,
+              "capacity": 57517.210259294865,
+              "unit": "N",
+              "utilization": 0.02183220715522916,
+              "detail": "Full perimeter only; truncated paths not credited"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 244.12572773531193,
+            "flangeSlope_rad": 0.0012206286386765596,
+            "minPressure_MPa": 8.423795134088543,
+            "maxPressure_MPa": 9.165217199760601,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 14128706.822158238,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 34735.934076917765,
+            "flangeRootStress_MPa": 92.67034435816211,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        },
+        {
+          "leg": "Right",
+          "axial_N": 3034.079537201139,
+          "guide_N": 185.97378108110766,
+          "seatOpen": false,
+          "engagement_mm": 10.078740157480315,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 10.078740157480315,
+          "stackMargin_mm": 1.3430730256997805,
+          "externalArea_mm2": 328.54476730968673,
+          "internalArea_mm2": 443.2861444953172,
+          "longitudinalLigament_mm": 103.30000000000001,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 3034.079537201139,
+              "capacity": 21186.92481786855,
+              "unit": "N",
+              "utilization": 0.14320528171423294,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 3034.079537201139,
+              "capacity": 26597.16866971903,
+              "unit": "N",
+              "utilization": 0.11407528278208985,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 21.24921850227944,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.15070367732113077,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 1.162336131756923,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.008243518664942715,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 185.97378108110766,
+              "capacity": 168185.59751655316,
+              "unit": "N",
+              "utilization": 0.0011057652012254127,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 3034.079537201139,
+              "capacity": 57517.210259294865,
+              "unit": "N",
+              "utilization": 0.05275081186175624,
+              "detail": "Full perimeter only; truncated paths not credited"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 589.8547152295283,
+            "flangeSlope_rad": 0.0029492735761476414,
+            "minPressure_MPa": 20.353509341534924,
+            "maxPressure_MPa": 22.144927663023957,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 14128706.822158238,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 83928.69810668593,
+            "flangeRootStress_MPa": 223.90937689644977,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        }
+      ],
+      "crown_MPa": 42.985679568036645,
+      "thread_MPa": 41.613342699081706
+    },
+    {
+      "name": "L100x100x10",
+      "mesh": 24,
+      "payload": 0.05,
+      "fit": "Fitted",
+      "kind": "normal",
+      "steps": 16,
+      "forceResidual_N": 1.1716371773479498e-7,
+      "momentResidual_Nmm": 0.0007194741064739751,
+      "hardware": [
+        {
+          "leg": "Left",
+          "axial_N": 1819.0410725285935,
+          "guide_N": 86.40796947826426,
+          "seatOpen": false,
+          "engagement_mm": 10.078740157480315,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 10.078740157480315,
+          "stackMargin_mm": -1.6569524036414336,
+          "externalArea_mm2": 328.54476730968673,
+          "internalArea_mm2": 443.2861444953172,
+          "longitudinalLigament_mm": 9,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 1819.0410725285935,
+              "capacity": 21186.92481786855,
+              "unit": "N",
+              "utilization": 0.08585677667551157,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 1819.0410725285935,
+              "capacity": 26597.16866971903,
+              "unit": "N",
+              "utilization": 0.06839228246875684,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 4.020963588612619,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.028517472259663966,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 0.5400498092391517,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.0038301404910578134,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 86.40796947826426,
+              "capacity": 14653.149832032705,
+              "unit": "N",
+              "utilization": 0.005896887049456836,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 1819.0410725285935,
+              "capacity": 76723.71310710743,
+              "unit": "N",
+              "utilization": 0.02370898121144353,
+              "detail": "Full perimeter only; truncated paths not credited"
+            },
+            {
+              "name": "Washer radial-strip bending",
+              "demand": 23.105712320635313,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.16387030014634973,
+              "detail": "Uniform pressure, radial cantilever strip; washer stress limit must be entered"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 288.2090320264784,
+            "flangeSlope_rad": 0.001441045160132392,
+            "minPressure_MPa": 3.8960455818295463,
+            "maxPressure_MPa": 4.145881595395692,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 18103448.275862068,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 52463.98207130274,
+            "flangeRootStress_MPa": 104.92796414260548,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        },
+        {
+          "leg": "Right",
+          "axial_N": 2254.8908125452244,
+          "guide_N": 123.80445602489391,
+          "seatOpen": false,
+          "engagement_mm": 10.078740157480315,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 10.078740157480315,
+          "stackMargin_mm": -1.65695240351711,
+          "externalArea_mm2": 328.54476730968673,
+          "internalArea_mm2": 443.2861444953172,
+          "longitudinalLigament_mm": 103.30000000000001,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 2254.8908125452244,
+              "capacity": 21186.92481786855,
+              "unit": "N",
+              "utilization": 0.10642841431350637,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 2254.8908125452244,
+              "capacity": 26597.16866971903,
+              "unit": "N",
+              "utilization": 0.08477935529703301,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 4.984403040959345,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.035350376177016626,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 0.773777850155587,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.00548778617131622,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 123.80445602489391,
+              "capacity": 168185.59751655316,
+              "unit": "N",
+              "utilization": 0.0007361180615522612,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 2254.8908125452244,
+              "capacity": 76723.71310710743,
+              "unit": "N",
+              "utilization": 0.029389750850527318,
+              "detail": "Full perimeter only; truncated paths not credited"
+            },
+            {
+              "name": "Washer radial-strip bending",
+              "demand": 28.641936246491536,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.20313429962050736,
+              "detail": "Uniform pressure, radial cantilever strip; washer stress limit must be entered"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 357.265104248405,
+            "flangeSlope_rad": 0.0017863255212420249,
+            "minPressure_MPa": 4.8295541647736835,
+            "maxPressure_MPa": 5.139251917145006,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 18103448.275862068,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 65034.5684595631,
+            "flangeRootStress_MPa": 130.0691369191262,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        }
+      ],
+      "crown_MPa": 31.42805823348226,
+      "thread_MPa": 29.394764892175377
+    },
+    {
+      "name": "L100x100x10",
+      "mesh": 24,
+      "payload": 0.15,
+      "fit": "Nominal",
+      "kind": "short engagement",
+      "steps": 31,
+      "forceResidual_N": 0.000021359094687369812,
+      "momentResidual_Nmm": 0.008933277954383811,
+      "hardware": [
+        {
+          "leg": "Left",
+          "axial_N": 1581.7318027785168,
+          "guide_N": 532.3628552491621,
+          "seatOpen": false,
+          "engagement_mm": 3,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 3,
+          "stackMargin_mm": -1.8745937678353357,
+          "externalArea_mm2": 97.79340339452395,
+          "internalArea_mm2": 131.94689144743427,
+          "longitudinalLigament_mm": 9,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 1581.7318027785168,
+              "capacity": 6306.420590318686,
+              "unit": "N",
+              "utilization": 0.2508129263066779,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 1581.7318027785168,
+              "capacity": 7916.813486846057,
+              "unit": "N",
+              "utilization": 0.19979399608271634,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 3.4963949313591094,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.024797127172759642,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 3.327267845307263,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.02359764429295931,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 532.3628552491621,
+              "capacity": 14653.149832032705,
+              "unit": "N",
+              "utilization": 0.03633095009274958,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 1581.7318027785168,
+              "capacity": 76723.71310710743,
+              "unit": "N",
+              "utilization": 0.02061594438958391,
+              "detail": "Full perimeter only; truncated paths not credited"
+            },
+            {
+              "name": "Washer radial-strip bending",
+              "demand": 20.091377020199634,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.14249203560425272,
+              "detail": "Uniform pressure, radial cantilever strip; washer stress limit must be entered"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 250.609729867508,
+            "flangeSlope_rad": 0.0012530486493375402,
+            "minPressure_MPa": 3.387773533495987,
+            "maxPressure_MPa": 3.6050163292222317,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 18103448.275862068,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 45619.61255070948,
+            "flangeRootStress_MPa": 91.23922510141895,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        },
+        {
+          "leg": "Right",
+          "axial_N": 2556.6188647861786,
+          "guide_N": 449.17919295314505,
+          "seatOpen": false,
+          "engagement_mm": 3,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 3,
+          "stackMargin_mm": -1.8745937677050364,
+          "externalArea_mm2": 97.79340339452395,
+          "internalArea_mm2": 131.94689144743427,
+          "longitudinalLigament_mm": 103,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 2556.6188647861786,
+              "capacity": 6306.420590318686,
+              "unit": "N",
+              "utilization": 0.40539935898201546,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 2556.6188647861786,
+              "capacity": 7916.813486846057,
+              "unit": "N",
+              "utilization": 0.32293534122460404,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 5.651368471287643,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.04008062745594073,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 2.8073699559571565,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.0199104252195543,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 449.17919295314505,
+              "capacity": 167697.1591888187,
+              "unit": "N",
+              "utilization": 0.002678514025675244,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 2556.6188647861786,
+              "capacity": 76723.71310710743,
+              "unit": "N",
+              "utilization": 0.033322407913406134,
+              "detail": "Full perimeter only; truncated paths not credited"
+            },
+            {
+              "name": "Washer radial-strip bending",
+              "demand": 32.47452786821564,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.23031580048379885,
+              "detail": "Uniform pressure, radial cantilever strip; washer stress limit must be entered"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 405.0709241305909,
+            "flangeSlope_rad": 0.0020253546206529544,
+            "minPressure_MPa": 5.47579919057363,
+            "maxPressure_MPa": 5.8269377520016565,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 18103448.275862068,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 73736.87615466859,
+            "flangeRootStress_MPa": 147.4737523093372,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        }
+      ],
+      "crown_MPa": 89.95064588889724,
+      "thread_MPa": 70.44481375766513
+    },
+    {
+      "name": "L100x100x10",
+      "mesh": 24,
+      "payload": 0.3,
+      "fit": "Fitted",
+      "kind": "no washer",
+      "steps": 66,
+      "forceResidual_N": 0.0005606124832397907,
+      "momentResidual_Nmm": 0.010102744592444424,
+      "hardware": [
+        {
+          "leg": "Left",
+          "axial_N": 1253.6239073548384,
+          "guide_N": 36.45773706793921,
+          "seatOpen": false,
+          "engagement_mm": 10.078740157480315,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 10.078740157480315,
+          "stackMargin_mm": 1.3430475859719309,
+          "externalArea_mm2": 328.54476730968673,
+          "internalArea_mm2": 443.2861444953172,
+          "longitudinalLigament_mm": 9,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 1253.6239073548384,
+              "capacity": 21186.92481786855,
+              "unit": "N",
+              "utilization": 0.05916969631654905,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 1253.6239073548384,
+              "capacity": 26597.16866971903,
+              "unit": "N",
+              "utilization": 0.04713373528296241,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 8.779772580265856,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.06226789064018338,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 0.22786085667462008,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.0016160344445008516,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 36.45773706793921,
+              "capacity": 14653.149832032705,
+              "unit": "N",
+              "utilization": 0.0024880477908060636,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 1253.6239073548384,
+              "capacity": 57517.210259294865,
+              "unit": "N",
+              "utilization": 0.021795631285024833,
+              "detail": "Full perimeter only; truncated paths not credited"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 243.7167397265551,
+            "flangeSlope_rad": 0.0012185836986327754,
+            "minPressure_MPa": 8.409682605966141,
+            "maxPressure_MPa": 9.149862554565571,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 14128706.822158238,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 34677.74037221398,
+            "flangeRootStress_MPa": 92.5150921446349,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        },
+        {
+          "leg": "Right",
+          "axial_N": 3031.9664822026793,
+          "guide_N": 191.16124126206964,
+          "seatOpen": false,
+          "engagement_mm": 10.078740157480315,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 10.078740157480315,
+          "stackMargin_mm": 1.3430476010085783,
+          "externalArea_mm2": 328.54476730968673,
+          "internalArea_mm2": 443.2861444953172,
+          "longitudinalLigament_mm": 103.30000000000001,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 3031.9664822026793,
+              "capacity": 21186.92481786855,
+              "unit": "N",
+              "utilization": 0.14310554779736562,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 3031.9664822026793,
+              "capacity": 26597.16866971903,
+              "unit": "N",
+              "utilization": 0.11399583616787691,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 21.234419692024446,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.15059872122003154,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 1.1947577578879351,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.008473459275800958,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 191.16124126206964,
+              "capacity": 168185.59751655316,
+              "unit": "N",
+              "utilization": 0.0011366088659479608,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 3031.9664822026793,
+              "capacity": 57517.210259294865,
+              "unit": "N",
+              "utilization": 0.052714074075119265,
+              "detail": "Full perimeter only; truncated paths not credited"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 589.4439166861483,
+            "flangeSlope_rad": 0.0029472195834307417,
+            "minPressure_MPa": 20.339334339158423,
+            "maxPressure_MPa": 22.129505044890468,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 14128706.822158238,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 83870.24678631873,
+            "flangeRootStress_MPa": 223.75343740236212,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        }
+      ],
+      "crown_MPa": 45.740006509736475,
+      "thread_MPa": 42.17307385558031
+    },
+    {
+      "name": "UPN 120",
+      "mesh": 12,
+      "payload": 0.05,
+      "fit": "Fitted",
+      "kind": "normal",
+      "steps": 31,
+      "forceResidual_N": 0.00005342487600219465,
+      "momentResidual_Nmm": 0.00016470257651235443,
+      "hardware": [
+        {
+          "leg": "Left",
+          "axial_N": 1824.2290337907893,
+          "guide_N": 85.74646310971472,
+          "seatOpen": false,
+          "engagement_mm": 10.078740157480315,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 10.078740157480315,
+          "stackMargin_mm": -0.6574366679841788,
+          "externalArea_mm2": 328.54476730968673,
+          "internalArea_mm2": 443.2861444953172,
+          "longitudinalLigament_mm": 9,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 1824.2290337907893,
+              "capacity": 21186.92481786855,
+              "unit": "N",
+              "utilization": 0.08610164285155145,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 1824.2290337907893,
+              "capacity": 26597.16866971903,
+              "unit": "N",
+              "utilization": 0.06858733936848249,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 4.032431500827171,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.028598804970405466,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 0.5954615493730189,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.004223131555837013,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 85.74646310971472,
+              "capacity": 13187.834848829434,
+              "unit": "N",
+              "utilization": 0.006501936374895207,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 1824.2290337907893,
+              "capacity": 69051.34179639668,
+              "unit": "N",
+              "utilization": 0.02641844439706432,
+              "detail": "Full perimeter only; truncated paths not credited"
+            },
+            {
+              "name": "Washer radial-strip bending",
+              "demand": 23.171610525060277,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.16433766329829985,
+              "detail": "Uniform pressure, radial cantilever strip; washer stress limit must be entered"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 317.89104255785884,
+            "flangeSlope_rad": 0.0015894552127892938,
+            "minPressure_MPa": 3.8946484649129025,
+            "maxPressure_MPa": 4.170214536741439,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 14720192.307692308,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 47112.063836002664,
+            "flangeRootStress_MPa": 116.32608354568559,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        },
+        {
+          "leg": "Right",
+          "axial_N": 2243.090852894038,
+          "guide_N": 120.09147463340739,
+          "seatOpen": false,
+          "engagement_mm": 10.078740157480315,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 10.078740157480315,
+          "stackMargin_mm": -0.6574366679795034,
+          "externalArea_mm2": 328.54476730968673,
+          "internalArea_mm2": 443.2861444953172,
+          "longitudinalLigament_mm": 103.30000000000001,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 2243.090852894038,
+              "capacity": 21186.92481786855,
+              "unit": "N",
+              "utilization": 0.10587146894495367,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 2243.090852894038,
+              "capacity": 26597.16866971903,
+              "unit": "N",
+              "utilization": 0.08433570056830166,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 4.958319403365301,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.035165385839470216,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 0.8339685738431069,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.005914670736475935,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 120.09147463340739,
+              "capacity": 151367.03776489783,
+              "unit": "N",
+              "utilization": 0.0007933793011126542,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 2243.090852894038,
+              "capacity": 69051.34179639668,
+              "unit": "N",
+              "utilization": 0.032484391968920286,
+              "detail": "Full perimeter only; truncated paths not credited"
+            },
+            {
+              "name": "Washer radial-strip bending",
+              "demand": 28.49205152029543,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.20207128737798177,
+              "detail": "Uniform pressure, radial cantilever strip; washer stress limit must be entered"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 390.88210776731836,
+            "flangeSlope_rad": 0.001954410538836592,
+            "minPressure_MPa": 4.788899959962937,
+            "maxPressure_MPa": 5.127738846767664,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 14720192.307692308,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 57929.48006747767,
+            "flangeRootStress_MPa": 143.0357532530313,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        }
+      ],
+      "crown_MPa": 29.22473140279791,
+      "thread_MPa": 28.901406669445546
+    },
+    {
+      "name": "UPN 120",
+      "mesh": 12,
+      "payload": 0.15,
+      "fit": "Nominal",
+      "kind": "short engagement",
+      "steps": 31,
+      "forceResidual_N": 0.0000960971650553196,
+      "momentResidual_Nmm": 0.000611850157383742,
+      "hardware": [
+        {
+          "leg": "Left",
+          "axial_N": 1585.0941452392706,
+          "guide_N": 622.3436097720432,
+          "seatOpen": false,
+          "engagement_mm": 3,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 3,
+          "stackMargin_mm": -0.8763741696076366,
+          "externalArea_mm2": 97.79340339452395,
+          "internalArea_mm2": 131.94689144743427,
+          "longitudinalLigament_mm": 9,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 1585.0941452392706,
+              "capacity": 6306.420590318686,
+              "unit": "N",
+              "utilization": 0.2513460880919727,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 1585.0941452392706,
+              "capacity": 7916.813486846057,
+              "unit": "N",
+              "utilization": 0.2002187051485975,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 3.5038273400118416,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.024849839290864126,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 4.321830623416967,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.03065128101714161,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 622.3436097720432,
+              "capacity": 13187.834848829434,
+              "unit": "N",
+              "utilization": 0.04719073425667619,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 1585.0941452392706,
+              "capacity": 69051.34179639668,
+              "unit": "N",
+              "utilization": 0.022955298246238945,
+              "detail": "Full perimeter only; truncated paths not credited"
+            },
+            {
+              "name": "Washer radial-strip bending",
+              "demand": 20.13408596107783,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.142794935894169,
+              "detail": "Uniform pressure, radial cantilever strip; washer stress limit must be entered"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 276.219280062318,
+            "flangeSlope_rad": 0.0013810964003115897,
+            "minPressure_MPa": 3.3841060333691333,
+            "maxPressure_MPa": 3.62354864665455,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 14720192.307692308,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 40936.22849615872,
+            "flangeRootStress_MPa": 101.07710739792276,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        },
+        {
+          "leg": "Right",
+          "axial_N": 2542.9784391401645,
+          "guide_N": 544.3449325652733,
+          "seatOpen": false,
+          "engagement_mm": 3,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 3,
+          "stackMargin_mm": -0.8763741696028831,
+          "externalArea_mm2": 97.79340339452395,
+          "internalArea_mm2": 131.94689144743427,
+          "longitudinalLigament_mm": 103,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 2542.9784391401645,
+              "capacity": 6306.420590318686,
+              "unit": "N",
+              "utilization": 0.40323641639823754,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 2542.9784391401645,
+              "capacity": 7916.813486846057,
+              "unit": "N",
+              "utilization": 0.32121237204405206,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 5.621216510628746,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.03986678376332444,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 3.780173142814398,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.026809738601520555,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 544.3449325652733,
+              "capacity": 150927.44326993686,
+              "unit": "N",
+              "utilization": 0.0036066663608135276,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 2542.9784391401645,
+              "capacity": 69051.34179639668,
+              "unit": "N",
+              "utilization": 0.03682735733996794,
+              "detail": "Full perimeter only; truncated paths not credited"
+            },
+            {
+              "name": "Washer radial-strip bending",
+              "demand": 32.30126528736049,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.22908698785362053,
+              "detail": "Uniform pressure, radial cantilever strip; washer stress limit must be entered"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 443.1406650406009,
+            "flangeSlope_rad": 0.0022157033252030046,
+            "minPressure_MPa": 5.429146719435278,
+            "maxPressure_MPa": 5.813286301822214,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 14720192.307692308,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 65674.29875260367,
+            "flangeRootStress_MPa": 162.15876235210783,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        }
+      ],
+      "crown_MPa": 103.72403980752412,
+      "thread_MPa": 80.55052435325057
+    },
+    {
+      "name": "UPN 120",
+      "mesh": 12,
+      "payload": 0.3,
+      "fit": "Fitted",
+      "kind": "no washer",
+      "steps": 66,
+      "forceResidual_N": 0.00044815011686928316,
+      "momentResidual_Nmm": 0.002643024103292646,
+      "hardware": [
+        {
+          "leg": "Left",
+          "axial_N": 1254.4456522919247,
+          "guide_N": 37.14221449754808,
+          "seatOpen": false,
+          "engagement_mm": 10.078740157480315,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 10.078740157480315,
+          "stackMargin_mm": 2.3425633320176615,
+          "externalArea_mm2": 328.54476730968673,
+          "internalArea_mm2": 443.2861444953172,
+          "longitudinalLigament_mm": 9,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 1254.4456522919247,
+              "capacity": 21186.92481786855,
+              "unit": "N",
+              "utilization": 0.059208481791277,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 1254.4456522919247,
+              "capacity": 26597.16866971903,
+              "unit": "N",
+              "utilization": 0.04716463123836619,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 8.78552768243348,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.062308706967613335,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 0.2579320451218617,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.0018293052845522106,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 37.14221449754808,
+              "capacity": 13187.834848829434,
+              "unit": "N",
+              "utilization": 0.002816399729243263,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 1254.4456522919247,
+              "capacity": 51765.48923336538,
+              "unit": "N",
+              "utilization": 0.024233242472349193,
+              "detail": "Full perimeter only; truncated paths not credited"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 265.52969884733534,
+            "flangeSlope_rad": 0.0013276484942366766,
+            "minPressure_MPa": 8.38231418330134,
+            "maxPressure_MPa": 9.188741181565621,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 11542946.702909669,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 30915.481317191803,
+            "flangeRootStress_MPa": 101.82461774679051,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        },
+        {
+          "leg": "Right",
+          "axial_N": 3015.7997330455732,
+          "guide_N": 184.62033219176175,
+          "seatOpen": false,
+          "engagement_mm": 10.078740157480315,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 10.078740157480315,
+          "stackMargin_mm": 2.3425633320179102,
+          "externalArea_mm2": 328.54476730968673,
+          "internalArea_mm2": 443.2861444953172,
+          "longitudinalLigament_mm": 103.30000000000001,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 3015.7997330455732,
+              "capacity": 21186.92481786855,
+              "unit": "N",
+              "utilization": 0.14234249467398494,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 3015.7997330455732,
+              "capacity": 26597.16866971903,
+              "unit": "N",
+              "utilization": 0.11338799894437906,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 21.12119563804075,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.14979571374496986,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 1.2820856402205676,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.009092805959011118,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 184.62033219176175,
+              "capacity": 151367.03776489783,
+              "unit": "N",
+              "utilization": 0.0012196864979184747,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 3015.7997330455732,
+              "capacity": 51765.48923336538,
+              "unit": "N",
+              "utilization": 0.05825888594329644,
+              "detail": "Full perimeter only; truncated paths not credited"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 638.3571846547507,
+            "flangeSlope_rad": 0.0031917859232737534,
+            "minPressure_MPa": 20.151834262502973,
+            "maxPressure_MPa": 22.090557013578525,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 11542946.702909669,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 74323.58678354727,
+            "flangeRootStress_MPa": 244.7955034617765,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        }
+      ],
+      "crown_MPa": 42.67215783616586,
+      "thread_MPa": 41.33797168978638
+    },
+    {
+      "name": "UPN 120",
+      "mesh": 24,
+      "payload": 0.05,
+      "fit": "Fitted",
+      "kind": "normal",
+      "steps": 29,
+      "forceResidual_N": 0.000021283989989243868,
+      "momentResidual_Nmm": 0.008841268631613275,
+      "hardware": [
+        {
+          "leg": "Left",
+          "axial_N": 1823.474457798272,
+          "guide_N": 86.85613830998533,
+          "seatOpen": false,
+          "engagement_mm": 10.078740157480315,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 10.078740157480315,
+          "stackMargin_mm": -0.6574620947490644,
+          "externalArea_mm2": 328.54476730968673,
+          "internalArea_mm2": 443.2861444953172,
+          "longitudinalLigament_mm": 9,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 1823.474457798272,
+              "capacity": 21186.92481786855,
+              "unit": "N",
+              "utilization": 0.08606602767856131,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 1823.474457798272,
+              "capacity": 26597.16866971903,
+              "unit": "N",
+              "utilization": 0.06855896883017867,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 4.030763521672343,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.028586975331009526,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 0.6031676271526759,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.00427778458973529,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 86.85613830998533,
+              "capacity": 13187.834848829434,
+              "unit": "N",
+              "utilization": 0.006586080225117072,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 1823.474457798272,
+              "capacity": 69051.34179639668,
+              "unit": "N",
+              "utilization": 0.02640751664428086,
+              "detail": "Full perimeter only; truncated paths not credited"
+            },
+            {
+              "name": "Washer radial-strip bending",
+              "demand": 23.162025796012394,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.1642696864965418,
+              "detail": "Uniform pressure, radial cantilever strip; washer stress limit must be entered"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 317.7595497767949,
+            "flangeSlope_rad": 0.0015887977488839749,
+            "minPressure_MPa": 3.893037478476177,
+            "maxPressure_MPa": 4.1684895648685085,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 14720192.307692308,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 47092.57635297827,
+            "flangeRootStress_MPa": 116.27796630365005,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        },
+        {
+          "leg": "Right",
+          "axial_N": 2242.3266994238306,
+          "guide_N": 122.79330291601154,
+          "seatOpen": false,
+          "engagement_mm": 10.078740157480315,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 10.078740157480315,
+          "stackMargin_mm": -0.6574620946245986,
+          "externalArea_mm2": 328.54476730968673,
+          "internalArea_mm2": 443.2861444953172,
+          "longitudinalLigament_mm": 103.30000000000001,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 2242.3266994238306,
+              "capacity": 21186.92481786855,
+              "unit": "N",
+              "utilization": 0.10583540172534646,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 2242.3266994238306,
+              "capacity": 26597.16866971903,
+              "unit": "N",
+              "utilization": 0.08430696993611682,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 4.956630253336629,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.03515340605203283,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 0.8527312702500801,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.006047739505319717,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 122.79330291601154,
+              "capacity": 151367.03776489783,
+              "unit": "N",
+              "utilization": 0.0008112288165851088,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 2242.3266994238306,
+              "capacity": 69051.34179639668,
+              "unit": "N",
+              "utilization": 0.03247332551531739,
+              "detail": "Full perimeter only; truncated paths not credited"
+            },
+            {
+              "name": "Washer radial-strip bending",
+              "demand": 28.482345136795864,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.20200244777869408,
+              "detail": "Uniform pressure, radial cantilever strip; washer stress limit must be entered"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 390.7489460103137,
+            "flangeSlope_rad": 0.0019537447300515686,
+            "minPressure_MPa": 4.787268526034097,
+            "maxPressure_MPa": 5.12599198063916,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 14720192.307692308,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 57909.74523900928,
+            "flangeRootStress_MPa": 142.9870252815044,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        }
+      ],
+      "crown_MPa": 31.229952109006252,
+      "thread_MPa": 29.195985549428674
+    },
+    {
+      "name": "UPN 120",
+      "mesh": 24,
+      "payload": 0.15,
+      "fit": "Nominal",
+      "kind": "short engagement",
+      "steps": 31,
+      "forceResidual_N": 0.000026540703025745183,
+      "momentResidual_Nmm": 0.00997553292631892,
+      "hardware": [
+        {
+          "leg": "Left",
+          "axial_N": 1583.7003096116891,
+          "guide_N": 532.056325553717,
+          "seatOpen": false,
+          "engagement_mm": 3,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 3,
+          "stackMargin_mm": -0.8751005025139094,
+          "externalArea_mm2": 97.79340339452395,
+          "internalArea_mm2": 131.94689144743427,
+          "longitudinalLigament_mm": 9,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 1583.7003096116891,
+              "capacity": 6306.420590318686,
+              "unit": "N",
+              "utilization": 0.2511250695906502,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 1583.7003096116891,
+              "capacity": 7916.813486846057,
+              "unit": "N",
+              "utilization": 0.20004264496606353,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 3.5007462868175754,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.02482798784977004,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 3.6948355941230346,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.026204507759737834,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 532.056325553717,
+              "capacity": 13187.834848829434,
+              "unit": "N",
+              "utilization": 0.04034447895751006,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 1583.7003096116891,
+              "capacity": 69051.34179639668,
+              "unit": "N",
+              "utilization": 0.02293511274960238,
+              "detail": "Full perimeter only; truncated paths not credited"
+            },
+            {
+              "name": "Washer radial-strip bending",
+              "demand": 20.116381267368865,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.14266937069055932,
+              "detail": "Uniform pressure, radial cantilever strip; washer stress limit must be entered"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 275.9763895849718,
+            "flangeSlope_rad": 0.001379881947924859,
+            "minPressure_MPa": 3.381130255828733,
+            "maxPressure_MPa": 3.6203623178064177,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 14720192.307692308,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 40900.23166031895,
+            "flangeRootStress_MPa": 100.98822632177519,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        },
+        {
+          "leg": "Right",
+          "axial_N": 2541.552417303552,
+          "guide_N": 450.32829949155007,
+          "seatOpen": false,
+          "engagement_mm": 3,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 3,
+          "stackMargin_mm": -0.8751005023838019,
+          "externalArea_mm2": 97.79340339452395,
+          "internalArea_mm2": 131.94689144743427,
+          "longitudinalLigament_mm": 103,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 2541.552417303552,
+              "capacity": 6306.420590318686,
+              "unit": "N",
+              "utilization": 0.4030102941762592,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 2541.552417303552,
+              "capacity": 7916.813486846057,
+              "unit": "N",
+              "utilization": 0.3210322463105127,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 5.618064310291887,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.03984442773256657,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 3.1272798575802088,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.022179289770072403,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 450.32829949155007,
+              "capacity": 150927.44326993686,
+              "unit": "N",
+              "utilization": 0.0029837403306841193,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 2541.552417303552,
+              "capacity": 69051.34179639668,
+              "unit": "N",
+              "utilization": 0.03680670572336624,
+              "detail": "Full perimeter only; truncated paths not credited"
+            },
+            {
+              "name": "Washer radial-strip bending",
+              "demand": 32.28315175995459,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.22895852312024534,
+              "detail": "Uniform pressure, radial cantilever strip; washer stress limit must be entered"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 442.8921657787462,
+            "flangeSlope_rad": 0.002214460828893731,
+            "minPressure_MPa": 5.426102225759309,
+            "maxPressure_MPa": 5.810026394824464,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 14720192.307692308,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 65637.4706841136,
+            "flangeRootStress_MPa": 162.06782884966321,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        }
+      ],
+      "crown_MPa": 89.92036049218055,
+      "thread_MPa": 70.4239313597027
+    },
+    {
+      "name": "UPN 120",
+      "mesh": 24,
+      "payload": 0.3,
+      "fit": "Fitted",
+      "kind": "no washer",
+      "steps": 66,
+      "forceResidual_N": 0.00044313480043299113,
+      "momentResidual_Nmm": 0.011287380106296041,
+      "hardware": [
+        {
+          "leg": "Left",
+          "axial_N": 1252.4763798237639,
+          "guide_N": 36.55475333146982,
+          "seatOpen": false,
+          "engagement_mm": 10.078740157480315,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 10.078740157480315,
+          "stackMargin_mm": 2.342537905305697,
+          "externalArea_mm2": 328.54476730968673,
+          "internalArea_mm2": 443.2861444953172,
+          "longitudinalLigament_mm": 9,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 1252.4763798237639,
+              "capacity": 21186.92481786855,
+              "unit": "N",
+              "utilization": 0.05911553425476146,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 1252.4763798237639,
+              "capacity": 26597.16866971903,
+              "unit": "N",
+              "utilization": 0.04709059055784808,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 8.771735855141744,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.06221089258965776,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 0.25385245369076265,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.0018003720119912244,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 36.55475333146982,
+              "capacity": 13187.834848829434,
+              "unit": "N",
+              "utilization": 0.002771854042038937,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 1252.4763798237639,
+              "capacity": 51765.48923336538,
+              "unit": "N",
+              "utilization": 0.024195200284449006,
+              "detail": "Full perimeter only; truncated paths not credited"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 265.11286107962195,
+            "flangeSlope_rad": 0.0013255643053981098,
+            "minPressure_MPa": 8.369155334601526,
+            "maxPressure_MPa": 9.174316375681961,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 11542946.702909669,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 30866.949118059336,
+            "flangeRootStress_MPa": 101.6647699160428,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        },
+        {
+          "leg": "Right",
+          "axial_N": 3013.821649557025,
+          "guide_N": 189.76223821835526,
+          "seatOpen": false,
+          "engagement_mm": 10.078740157480315,
+          "availableEngagement_mm": 14.8,
+          "requestedEngagement_mm": 10.078740157480315,
+          "stackMargin_mm": 2.3425379053457505,
+          "externalArea_mm2": 328.54476730968673,
+          "internalArea_mm2": 443.2861444953172,
+          "longitudinalLigament_mm": 103.30000000000001,
+          "fullFootprint": true,
+          "locknut": {
+            "count": 1,
+            "creditedCapacity_N": 0,
+            "retention": "Not established — installation locking procedure and preload retention unverified"
+          },
+          "rows": [
+            {
+              "name": "External thread stripping",
+              "demand": 3013.821649557025,
+              "capacity": 21186.92481786855,
+              "unit": "N",
+              "utilization": 0.14224913126681035,
+              "detail": "Primary nut effective engagement only"
+            },
+            {
+              "name": "Internal thread stripping",
+              "demand": 3013.821649557025,
+              "capacity": 26597.16866971903,
+              "unit": "N",
+              "utilization": 0.11331362698723159,
+              "detail": "Independent nut shear limit"
+            },
+            {
+              "name": "Mean bearing pressure",
+              "demand": 21.107342102644417,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.14969746172088239,
+              "detail": "Full supported annulus only"
+            },
+            {
+              "name": "Hole bearing",
+              "demand": 1.3177933209608004,
+              "capacity": 141,
+              "unit": "MPa",
+              "utilization": 0.009346051921707805,
+              "detail": "Projected area; not code bearing resistance"
+            },
+            {
+              "name": "Longitudinal tear-out screen",
+              "demand": 189.76223821835526,
+              "capacity": 151367.03776489783,
+              "unit": "N",
+              "utilization": 0.0012536562848847752,
+              "detail": "Conservative two-plane ligament screen, not block shear"
+            },
+            {
+              "name": "Punching shear",
+              "demand": 3013.821649557025,
+              "capacity": 51765.48923336538,
+              "unit": "N",
+              "utilization": 0.05822067354507818,
+              "detail": "Full perimeter only; truncated paths not credited"
+            }
+          ],
+          "compatibility": {
+            "status": "Conditional full-contact rotational compatibility",
+            "moment_Nmm": 637.9384818500104,
+            "flangeSlope_rad": 0.0031896924092500514,
+            "minPressure_MPa": 20.13861653780401,
+            "maxPressure_MPa": 22.076067667484825,
+            "fullContact": true,
+            "flangeK_Nmm_rad": 11542946.702909669,
+            "enteredK_Nmm_rad": 200000,
+            "flangeRootMoment_Nmm": 74274.83743914776,
+            "flangeRootStress_MPa": 244.63494043162476,
+            "scope": "One-way condensed sensitivity from coupled axial load; no feedback to planar contact or local washer plate. No capacity credit."
+          }
+        }
+      ],
+      "crown_MPa": 45.42082861216633,
+      "thread_MPa": 41.89376271191697
+    }
+  ],
+  "checks": [
+    {
+      "id": "CF01",
+      "description": "CF01 primary engagement and separate stripping",
+      "legCases": 36
+    },
+    {
+      "id": "CF02",
+      "description": "CF02 full annular pressure",
+      "legCases": 36
+    },
+    {
+      "id": "CF03",
+      "description": "CF03 projected hole bearing and clear ligament",
+      "legCases": 36
+    },
+    {
+      "id": "CF04",
+      "description": "CF04 full punching perimeter",
+      "legCases": 36
+    },
+    {
+      "id": "CF05",
+      "description": "CF05 rotational spring compatibility and root moment equilibrium",
+      "legCases": 36
+    },
+    {
+      "id": "GF01",
+      "description": "No second-nut capacity credit at identical reactions"
+    },
+    {
+      "id": "GF02",
+      "description": "Unsupported footprint cannot receive punching or bearing capacity credit"
+    },
+    {
+      "id": "GF03",
+      "description": "Blank restraint and washer stress limit remain unassessed"
+    },
+    {
+      "id": "GF04",
+      "description": "Open axial seat has zero bearing and stripping demand"
+    }
+  ],
+  "meshRows": [
+    {
+      "name": "L80x80x8",
+      "payload": 0.15,
+      "fit": "Nominal",
+      "mesh": 24,
+      "status": "Completed selected path",
+      "termination": "Completed",
+      "steps": 53,
+      "last": 0.15,
+      "crown_MPa": 89.74466303198602,
+      "thread_MPa": 70.34802263041216,
+      "forceResidual_N": 0.0005604533193435681
+    },
+    {
+      "name": "L80x80x8",
+      "payload": 0.15,
+      "fit": "Nominal",
+      "mesh": 48,
+      "status": "Completed selected path",
+      "termination": "Completed",
+      "steps": 53,
+      "last": 0.15,
+      "crown_MPa": 85.64968256257235,
+      "thread_MPa": 65.96729274163178,
+      "forceResidual_N": 0.000010561226000369361
+    },
+    {
+      "name": "L80x80x8",
+      "payload": 0.15,
+      "fit": "Nominal",
+      "mesh": 96,
+      "status": "Completed selected path",
+      "termination": "Completed",
+      "steps": 53,
+      "last": 0.15,
+      "crown_MPa": 85.91907404400875,
+      "thread_MPa": 67.06634969388375,
+      "forceResidual_N": 0.000007284887099880597
+    },
+    {
+      "name": "L100x100x10",
+      "payload": 0.15,
+      "fit": "Nominal",
+      "mesh": 24,
+      "status": "Completed selected path",
+      "termination": "Completed",
+      "steps": 31,
+      "last": 0.15,
+      "crown_MPa": 89.95064588889724,
+      "thread_MPa": 70.44481375766513,
+      "forceResidual_N": 0.000021359094687369812
+    },
+    {
+      "name": "L100x100x10",
+      "payload": 0.15,
+      "fit": "Nominal",
+      "mesh": 48,
+      "status": "Completed selected path",
+      "termination": "Completed",
+      "steps": 31,
+      "last": 0.15,
+      "crown_MPa": 85.92776006538048,
+      "thread_MPa": 66.06986552200236,
+      "forceResidual_N": 0.00000703469183617149
+    },
+    {
+      "name": "L100x100x10",
+      "payload": 0.15,
+      "fit": "Nominal",
+      "mesh": 96,
+      "status": "Completed selected path",
+      "termination": "Completed",
+      "steps": 31,
+      "last": 0.15,
+      "crown_MPa": 86.17444221462233,
+      "thread_MPa": 67.16339092349655,
+      "forceResidual_N": 0.0000071625480931713636
+    },
+    {
+      "name": "UPN 120",
+      "payload": 0.3,
+      "fit": "Fitted",
+      "mesh": 24,
+      "status": "Completed selected path",
+      "termination": "Completed",
+      "steps": 41,
+      "last": 0.3,
+      "crown_MPa": 45.42160170317921,
+      "thread_MPa": 41.89448389091971,
+      "forceResidual_N": 0.00008888107553464422
+    },
+    {
+      "name": "UPN 120",
+      "payload": 0.3,
+      "fit": "Fitted",
+      "mesh": 48,
+      "status": "Completed selected path",
+      "termination": "Completed",
+      "steps": 44,
+      "last": 0.3,
+      "crown_MPa": 45.91282619615868,
+      "thread_MPa": 42.34078740454957,
+      "forceResidual_N": 0.000007899797915952405
+    },
+    {
+      "name": "UPN 120",
+      "payload": 0.3,
+      "fit": "Fitted",
+      "mesh": 96,
+      "status": "Completed selected path",
+      "termination": "Completed",
+      "steps": 44,
+      "last": 0.3,
+      "crown_MPa": 46.262491577746246,
+      "thread_MPa": 42.761440211442796,
+      "forceResidual_N": 0.0000068867254742301816
+    }
+  ],
+  "limitations": [
+    "Nominal hardware screens are not code-rated joint strengths",
+    "Transverse spring solution is optional one-way sensitivity, not fully coupled plate/rod equilibrium",
+    "Locknut retention unverified",
+    "No browser replay"
+  ]
+}
