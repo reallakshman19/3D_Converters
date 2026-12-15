@@ -1,3 +1,4 @@
+import {bindEngineeringInput} from './input-readiness.mjs';
 import {refreshLoadTrial,markLoadManual} from './design-trials.mjs';
 const keys=['Fx','Fy','Fz','Mx','My','Mz'],names=['Fx axial','Fy lateral','Fz vertical','Mx torsion','My','Mz'];
 const finite=v=>typeof v==='number'&&Number.isFinite(v);
@@ -15,7 +16,7 @@ export function renderServiceInputs(host,offsetHost,state,ui){
  action(controls,'Set blank load components to zero',()=>{for(const k of keys)if(state.loads[k]==null)markLoadManual(state,k);fillUnusedLoads(state.loads)});
  if(state.serviceLoadTrial){const p=el('p',state.serviceLoadTrial.note+(Object.keys(state.serviceLoadTrial.manual).length?' Manual overrides retained.':''));p.className='warning';p.style.gridColumn='1/-1';host.append(p);}
  const hint=el('p','Enter only active load components, then set blanks to zero if the remaining components are absent. Zero is not an assumed design load.');hint.style.gridColumn='1/-1';host.append(hint);
- for(const [i,k] of keys.entries()){const name=names[i]+' ('+(i<3?units:units==='kN'?'kN·m':'N·mm')+')',l=el('label',name),input=el('input');input.type='number';input.step='any';input.setAttribute('aria-label',name);input.value=displayLoad(state.loads[k],units,k)??'';input.oninput=()=>{state.loads[k]=canonicalLoad(input.value,units,k);markLoadManual(state,k);stale()};l.append(input);if(state.serviceLoadTrial){const o=el('small',state.serviceLoadTrial.manual[k]?'Manual override':'Linked trial');o.className='input-origin';l.append(o);input.addEventListener('input',()=>o.textContent='Manual override')}host.append(l);}
+ for(const [i,k] of keys.entries()){const name=names[i]+' ('+(i<3?units:units==='kN'?'kN·m':'N·mm')+')',l=el('label',name),input=el('input');input.type='number';input.step='any';input.setAttribute('aria-label',name);input.value=displayLoad(state.loads[k],units,k)??'';bindEngineeringInput(input,state.loads,k);input.oninput=()=>{state.loads[k]=canonicalLoad(input.value,units,k);markLoadManual(state,k);stale()};l.append(input);if(state.serviceLoadTrial){const o=el('small',state.serviceLoadTrial.manual[k]?'Manual override':'Linked trial');o.className='input-origin';l.append(o);input.addEventListener('input',()=>o.textContent='Manual override')}host.append(l);}
  const bar=el('div');bar.className='bar';bar.style.gridColumn='1/-1';offsetHost.append(bar);action(bar,'Use load reference origin (0, 0, 0)',()=>{for(let i=0;i<3;i++)markLoadManual(state,'offset.'+i);state.offset=[0,0,0]});
  for(const [i,k] of ['x','y','z'].entries()){const input=field(offsetHost,state.offset,i,k+' (mm)');input.addEventListener('input',()=>markLoadManual(state,'offset.'+i));}
 }

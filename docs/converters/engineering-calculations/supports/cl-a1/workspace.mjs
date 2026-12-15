@@ -1,3 +1,4 @@
+import {bindEngineeringInput} from './input-readiness.mjs';
 import {renderEngineeringIllustrations} from './engineering-illustrations.mjs';
 import {syncAssembly} from './design-basis.mjs';
 import {renderTorqueReconciliation} from './torque-reconciliation-view.mjs';
@@ -30,10 +31,10 @@ function field(host,obj,key,label,options){
  const l=el('label',label),i=el(options?'select':'input');i.setAttribute('aria-label',label);
  if(options){for(const [v,t] of options){const o=el('option',t);o.value=v;i.append(o)}}else{i.type='number';i.step='any'}
  i.value=obj[key]??'';i.addEventListener('input',()=>{obj[key]=i.value===''?null:options?i.value:Number(i.value);stale()});
- l.append(i);host.append(l);return i;
+ l.append(i);host.append(l);return bindEngineeringInput(i,obj,key);
 }
 function textField(host,obj,key,label){
- const l=el('label',label),i=el('input');i.setAttribute('aria-label',label);i.type='text';i.value=obj[key]??'';i.oninput=()=>{obj[key]=i.value;stale()};l.append(i);host.append(l);
+ const l=el('label',label),i=el('input');i.setAttribute('aria-label',label);i.type='text';i.value=obj[key]??'';i.oninput=()=>{obj[key]=i.value;stale()};l.append(i);host.append(l);bindEngineeringInput(i,obj,key);
 }
 function fields(host,obj,defs){for(const [k,l] of defs)field(host,obj,k,l)}
 function action(host,label,fn){const b=el('button',label);b.type='button';b.onclick=()=>{fn();stale();render()};host.append(b)}
@@ -109,6 +110,7 @@ function render(){
   if(state.coupled.wallContinuity==='continuous'){const q=$('coupled-settings');fields(q,state.coupled,[['leftExtension','Pipe wall extension left of first station (mm)'],['rightExtension','Pipe wall extension right of last station (mm)'],['shellElements','Axial elements per interval (1–48)']]);for(const [key,label] of [['shellLeftEnd','Left modal wall end'],['shellRightEnd','Right modal wall end']])field(q,state.coupled,key,label,[['','Select end restraint'],['free','Free modal wall'],['clamped','Clamped modal wall']]);q.append(el('p','Both bands require modal wall with equal harmonic order. Independent strip widths are installation-reference inputs only; continuous stiffness replaces strip stiffness. Centred installation is re-equilibrated at locked settings; the sequence across stations is not solved.'))}
   const pathPanel=el('section');pathPanel.style.gridColumn='1 / -1';pathPanel.append(el('h3','Signed service path'));$('coupled-settings').append(pathPanel);
   const path=state.coupled.loadPath;
+  if(Array.isArray(path)&&!path.length)warning(pathPanel,'Empty signed path: add at least one leg or clear the path to use the ordinary wrench.');
   if(Array.isArray(path))path.forEach((leg,j)=>{const d=el('details');d.open=true;d.append(el('summary','Load leg '+(j+1)+' · absolute target'));pathPanel.append(d);
    if(isObject(leg))fields(grid(d),leg,[...['Fx','Fy','Fz','Mx','My','Mz'].map(k=>[k,'Leg '+(j+1)+' '+k+(k[0]==='F'?' (N)':' (N·mm)')]),['steps','Leg '+(j+1)+' increments']]);else warning(d,'Invalid saved leg; remove or replace it.');
    action(d,'Remove leg '+(j+1),()=>{path.splice(j,1);if(!path.length)delete state.coupled.loadPath});});
