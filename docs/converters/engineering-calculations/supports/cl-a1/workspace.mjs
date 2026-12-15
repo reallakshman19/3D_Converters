@@ -1,3 +1,4 @@
+import {renderEngineeringIllustrations} from './engineering-illustrations.mjs';
 import {syncAssembly} from './design-basis.mjs';
 import {renderTorqueReconciliation} from './torque-reconciliation-view.mjs';
 import {renderDesignBasis} from './design-basis-view.mjs';
@@ -22,7 +23,9 @@ const blankBand=()=>({sourcePopulationPending:true,geometry:{},installation:{mod
 const empty=()=>({schema:'CL-A1.R02',serviceModel:'empirical',inputPopulationMode:'trial',assemblyBasis:'drawing',source:{},bands:[blankBand()],loads:{},offset:[null,null,null],section:{},welds:[],weldAllow:null});
 let state=empty(), result=null, library=null;
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
-function stale(){result=null;showQuickResults($('quick-results'),null,fmt);$('output').textContent='Inputs changed; calculate to refresh.'}
+let illustrationFrame;
+function queueIllustrations(){cancelAnimationFrame(illustrationFrame);illustrationFrame=requestAnimationFrame(()=>renderEngineeringIllustrations(document,state));}
+function stale(){queueIllustrations();result=null;showQuickResults($('quick-results'),null,fmt);$('output').textContent='Inputs changed; calculate to refresh.'}
 function field(host,obj,key,label,options){
  const l=el('label',label),i=el(options?'select':'input');i.setAttribute('aria-label',label);
  if(options){for(const [v,t] of options){const o=el('option',t);o.value=v;i.append(o)}}else{i.type='number';i.step='any'}
@@ -121,6 +124,7 @@ function render(){
  if(!empiricalMode)field($('weld-allow'),state,'weldAllow','Weld equivalent stress limit (MPa)');if(state.serviceModel==='empirical')field($('weld-allow'),state,'weldPlaneZ','Actual weld plane Z from shoe check origin (mm)');
  if(!empiricalMode)renderShoeNetwork($('shoe-network'),state,{el,field,textField,fields,grid,action,warning});
  state.welds.forEach((w,i)=>{const d=el('details');d.open=true;d.append(el('summary','Weld segment '+(i+1)));$('welds').append(d);fields(grid(d),w,[['x1','x1'],['y1','y1'],['x2','x2'],['y2','y2'],['throat','Effective throat (mm)']]);action(d,'Remove segment',()=>state.welds.splice(i,1))});
+ queueIllustrations();
 }
 const fmt=v=>typeof v==='number'?Number(v.toPrecision(7)).toLocaleString('en-US'):v??'Unknown';
 function table(host,entries){
@@ -172,7 +176,7 @@ function installationEvidence(host,b){
  if(b.installed?.failedStep)warning(host,'Unresolved installation step '+b.installed.failedStep+': '+b.installed.reason);
 }
 function renderResult(){
- const templateWarnings=state.serviceModel==='empirical'?refreshTemplate(state):[];result=calculate(state);result.warnings.push(...templateWarnings);showQuickResults($('quick-results'),result,fmt,state);const host=$('output');host.replaceChildren();warning(host,result.authority);if(result.mode==='empirical'){renderTorqueReconciliation(host,result,{el,table,warning});const seen=new Set();showEmpiricalDesign(host,result,{el,table,warning:(h,w)=>{if(w&&!seen.has(w)){seen.add(w);warning(h,w)}},fmt});return result;}coupledResults(host,result.coupled);for(const w of result.sourceAuthority?.warnings??[])warning(host,w);for(const [j,v] of (result.sourceAuthority?.bands??[]).entries())for(const w of v.warnings)warning(host,'Band '+(j+1)+': '+w);
+ const templateWarnings=state.serviceModel==='empirical'?refreshTemplate(state):[];queueIllustrations();result=calculate(state);result.warnings.push(...templateWarnings);showQuickResults($('quick-results'),result,fmt,state);const host=$('output');host.replaceChildren();warning(host,result.authority);if(result.mode==='empirical'){renderTorqueReconciliation(host,result,{el,table,warning});const seen=new Set();showEmpiricalDesign(host,result,{el,table,warning:(h,w)=>{if(w&&!seen.has(w)){seen.add(w);warning(h,w)}},fmt});return result;}coupledResults(host,result.coupled);for(const w of result.sourceAuthority?.warnings??[])warning(host,w);for(const [j,v] of (result.sourceAuthority?.bands??[]).entries())for(const w of v.warnings)warning(host,'Band '+(j+1)+': '+w);
  result.bands.forEach((b,i)=>{const d=el('section');host.append(d);d.append(el('h3','Band '+(i+1)));table(d,[['Installed hoop force (N)',b.installed?.H],['Retained hoop force (N)',b.service?.H],['Integrated contact normal (N)',b.normal],[state.bands[i].contactModel==='local'?'Mean contact pressure (MPa)':'Uniform pressure (MPa)',b.pressure],['Band membrane stress (MPa)',b.bandMembrane],['Pipe inner hoop stress (MPa)',b.pipeHoopInner],['Contact state',b.service?.contact]]);
  if(state.bands[i].contactModel==='local'){if(b.service?.converged)localPlot(d,b,state.bands[i].geometry);const s=b.service;if(s)table(d,[['Equilibrium residual (N equivalent)',s.residual],['Peak contact pressure (MPa)',s.converged?s.peakPressure:null],['Active contact area (mm²)',s.converged?s.activeArea:null],['Pipe Y displacement (mm)',s.pipeDisplacement[0]],['Pipe Z displacement (mm)',s.pipeDisplacement[1]],['Band reaction Y (N)',s.pipeReaction[0]],['Band reaction Z (N)',s.pipeReaction[1]]]);if(b.installed?.prescribedTargets)table(d,b.installed.prescribedTargets.map((v,j)=>['Prescribed target '+(j+1)+' (N)',v]));if(b.installed?.imbalances)table(d,b.installed.imbalances.map(v=>['Unbalanced half '+v.half+' moment (N·mm)',v.moment]));}else circlePlot(d,b,state.bands[i].geometry);if(b.bolts)table(d,b.bolts.flatMap((s,j)=>s.map((v,k)=>['Split '+(j+1)+' bolt '+(k+1)+' · N / MPa',fmt(v.force)+' / '+fmt(v.stress)])));
  if(state.bands[i].contactModel==='local')installationEvidence(d,b);
