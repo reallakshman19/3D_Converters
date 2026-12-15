@@ -18,10 +18,12 @@ export function evaluateWeb(reaction,geometry){
 }
 export function localStructure(band,result){
  const out={lugs:[],warnings:[]};
+ const paired=result.service?.earPairs??[];
  if(result.bolts&&Array.isArray(band.lugs))result.bolts.forEach((v,j)=>{
  const g=band.lugs[j]||{},row={split:j+1};
- try{Object.assign(row,evaluateLug(v,g))}catch(e){out.warnings.push('Split '+(j+1)+': '+e.message)}
- if(g.toeLever!=null)try{row.toe=toePrying(v,g)}catch(e){out.warnings.push('Split '+(j+1)+' toe: '+e.message)}
+ if(paired.length){row.paired=paired.find(x=>x.group===j);row.warning='Coupled opposed-ear result; one-way prying/root screen intentionally not superimposed.';}
+ else try{Object.assign(row,evaluateLug(v,g))}catch(e){out.warnings.push('Split '+(j+1)+': '+e.message)}
+ if(!paired.length&&g.toeLever!=null)try{row.toe=toePrying(v,g)}catch(e){out.warnings.push('Split '+(j+1)+' toe: '+e.message)}
  if(g.holeDiameter!=null)try{row.ligament=ligamentChecks(g)}catch(e){out.warnings.push('Split '+(j+1)+' ligament: '+e.message)}
  out.lugs.push(row);
  });

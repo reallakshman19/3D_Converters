@@ -8,13 +8,13 @@ const source={id:'sample',revision:'R1',fileName:'test-reference',sha256:'a'.rep
 const record=(id,fields)=>({id,sourceId:'sample',revision:'R1',locator:id,...fields});
 const drawing=record('d1',{nps:4,width:40,thickness:6,bolt:20,torque:80});
 const d2=record('d2',{...drawing,id:'d2',locator:'d2',width:55});
-const schedule=[record('s1',{nps:4,dn:100,series:'metallic-b36',od:114}),record('s2',{nps:4,dn:100,series:'cuni-90-10',od:114}),record('s3',{nps:5,dn:125,series:'metallic-b36',od:140})];
-const historical=record('h1',{dn:100,nps:5,od:114,width:30,bolt:10,count:4,groupArea:200,pinstall:2,pmin:.5,pmax:1,mu:.2,torqueRounded:20,lookupScheduleId:'s2',lookupSeries:'cuni-90-10'});
+const schedule=[record('sample:Pipe Sch:C15',{locator:'Pipe Sch!C15',nps:4,dn:100,series:'metallic-b36',od:114}),record('sample:Pipe Sch:D15',{locator:'Pipe Sch!D15',nps:4,dn:100,series:'cuni-90-10',od:114}),record('sample:Pipe Sch:C16',{locator:'Pipe Sch!C16',nps:5,dn:125,series:'metallic-b36',od:140})];
+const historical=record('h1',{dn:100,nps:5,od:114,width:30,bolt:10,count:4,groupArea:200,pinstall:2,pmin:.5,pmax:1,mu:.2,torqueRounded:20,lookupScheduleId:'sample:Pipe Sch:D15',lookupSeries:'cuni-90-10',lookupColumn:4,column:'P',cells:{10:{cell:'P10',value:100},11:{cell:'P11',value:114,formula:"VLOOKUP(P10,'Pipe Sch'!$A$10:$D$50,4,0)"}}});
 const raw={schema:'CL-A1.source.v1',sources:[source],drawing:[drawing,d2],schedule,historical:[historical],legacy:[],historicalStructural:[record('err',{results:{x:{type:'e',value:'#REF!'}}})],structuralErrors:[record('cell',{cell:'X1',value:'#REF!',type:'e'})],historicalBasis:{sourceId:'sample',nutFactor:.2,stressCriterion:225}};
 const db=parseSource(JSON.stringify(raw)),d=sourceDiagnostics(db);
-assert.equal(d.rows.length,2);assert.equal(d.hist[0].identity.lookup.id,'s2');assert.equal(d.counts.nominalConflicts,1);assert.equal(d.rows[0].association,'SEARCH_CANDIDATES_ONLY');assert.equal(d.rows[1].drawing.width,55);
+assert.equal(d.rows.length,2);assert.equal(d.hist[0].identity.lookup.id,'sample:Pipe Sch:D15');assert.equal(d.counts.nominalConflicts,1);assert.equal(d.rows[0].association,'SEARCH_CANDIDATES_ONLY');assert.equal(d.rows[1].drawing.width,55);
 // CF01: identical numeric OD is not evidence of the same material series.
-let bad=structuredClone(raw);bad.historical[0].lookupScheduleId='s1';assert.equal(sourceDiagnostics(parseSource(JSON.stringify(bad))).hist[0].identity.lookup,null);
+let bad=structuredClone(raw);bad.historical[0].lookupScheduleId='sample:Pipe Sch:C15';assert.equal(sourceDiagnostics(parseSource(JSON.stringify(bad))).hist[0].identity.lookup,null);
 // CF02: width/thickness application does not alter hardware, radius, actual torque or materials.
 const band={geometry:{radius:77,bandE:200000},splits:[[{torque:9,d:10}],[{torque:9,d:10}]],installation:{mode:'torque'},mu:.2};
 let b=applyDrawingGeometry(band,db.drawing[1],db,'sloped-line');assert.equal(b.geometry.radius,77);assert.equal(b.geometry.width,55);assert.deepEqual(b.splits,band.splits);assert.equal(b.drawingReference.nominalTorque,80);assert.equal(b.drawingReference.arrangement,'sloped-line');assert.equal(b.geometry.bandE,200000);

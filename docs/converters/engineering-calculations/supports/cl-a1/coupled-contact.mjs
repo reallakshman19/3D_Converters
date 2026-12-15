@@ -1,3 +1,4 @@
+import {recoverEars} from './opposed-ears.mjs';
 function finite(x){return typeof x==='number'&&Number.isFinite(x)}
 
 function positive(x){return finite(x)&&x>0}
@@ -49,7 +50,7 @@ function buildAssembly(bands,settings,radialModel,radialSolve,target){
  const m=radialModel(b.geometry,b.splits,b.installation,config);
  return {b,i,j,m,r,localN:m.nd-2};
  });
- const a=parts[0].localN,beam=a+parts[1].localN,nd=beam+18,K=matrix(nd),u=zero(nd),fixed=[],patches=[],bolts=[];
+ const a=parts[0].localN,beam=a+parts[1].localN,nd=beam+18,K=matrix(nd),u=zero(nd),fixed=[],patches=[],bolts=[],toes=[];
  for(const part of parts){
  const {b,m,r,j}=part,offset=j===0?0:a,node=beam+12*j,map=k=>k<m.nd-2?offset+k:node+1+k-(m.nd-2);
  for(let i=0;i<part.localN;i++){u[offset+i]=r.installed.u[i];for(let k=0;k<part.localN;k++)K[offset+i][offset+k]+=m.K[i][k]}
@@ -60,23 +61,25 @@ function buildAssembly(bands,settings,radialModel,radialSolve,target){
  patches.push({part:j,id:c.id,theta:v.theta,area:c.area,radial,axial,tangent,k:c.k,kt:b.local.tangentStiffness*c.area,mu:b.mu,gap:b.installation.gap,change:b.installation.serviceGapChange,base:[project(axial,u),project(tangent,u)]});
  }
  for(const [k,q] of m.bolts.entries()){const locked=r.installed.bolts[k].lockedShortening;bolts.push({...q,part:j,c:q.c.map(([i,v])=>[map(i),v]),locked,loss:q.loss});}
+ for(const t of m.toes)toes.push({...t,part:j,c:t.c.map(([i,v])=>[map(i),v])});
  part.offset=offset;part.node=node;
  }
  addPipeElement(K,beam,beam+6,ref-x[0],sec);addPipeElement(K,beam+6,beam+12,x[1]-ref,sec);
- return {K,u,fixed,patches,bolts,parts,beam,nd,sec,x,referenceX:ref,radius:g.radius};
+ return {K,u,fixed,patches,bolts,toes,parts,beam,nd,sec,x,referenceX:ref,radius:g.radius};
 }
 
 function springResponse(m,u,f,lambda,caps,history,full=false){
  const r=m.K.map((row,i)=>dot(row,u)-f[i]),H=m.K.map(row=>row.slice());let energy=.5*dot(u,r)-.5*dot(u,f);
  const unilateral=(c,k,d)=>{const v=Math.max(0,d);scatter(r,c,k*v);energy+=k*v*v/2;if(d>0||full)outer(H,c,c,k);return k*v};
  const normal=m.patches.map(p=>unilateral(p.radial,p.k,project(p.radial,u)-p.gap-lambda*p.change));
+ const toeForces=m.toes.map(t=>unilateral(t.c,t.k,t.offset+project(t.c,u)));
  const boltForces=m.bolts.map(b=>unilateral(b.c,b.k,b.locked-lambda*b.loss+project(b.c,u)));
  const friction=m.patches.map((p,i)=>{
  const cs=[p.axial,p.tangent],slip=cs.map((c,j)=>project(c,u)-p.base[j]-history[i][j]),a=frictionReturn(slip,p.kt,caps[i]);energy+=a.energy;
  for(let j=0;j<2;j++){scatter(r,cs[j],a.q[j]);for(let k=0;k<2;k++)outer(H,cs[j],cs[k],full?(j===k?p.kt:0):a.tangent[j][k]);}
  return {...a,history:a.plastic.map((v,j)=>v+history[i][j])};
  });
- return {r,H,energy,normal,boltForces,friction};
+ return {r,H,energy,normal,boltForces,toeForces,friction};
 }
 
 function solveFrozen(m,initial,f,lambda,caps,history,s,spd){
@@ -120,7 +123,7 @@ function stationResult(m,p,j,sol,w){
  const offset=p.offset,g=p.b.geometry,nodes=p.m.nodes.map(v=>({...v,uy:sol.u[offset+3*v.id],uz:sol.u[offset+3*v.id+1],rotation:sol.u[offset+3*v.id+2]}));
  const frameStress=p.m.frames.map(e=>{const local=e.T.map(row=>dot(row,e.ids.map(i=>sol.u[offset+i]))),f=e.k.map(row=>dot(row,local)),Z=e.I/(g.bandThickness/2);return {axial:f[3],shear:f[4],momentStart:f[2],momentEnd:f[5],normalBound:Math.abs(f[3])/e.A+Math.max(Math.abs(f[2]),Math.abs(f[5]))/Z}});
  const contact=w.bands[j];
- return {inputIndex:p.i,x:m.x[j],displacement:sol.u.slice(p.node,p.node+6),...contact,nodes,frameStress,peakPressure:Math.max(...contact.contacts.map(c=>c.pressure)),activeArea:contact.contacts.filter(c=>c.normal>0).reduce((a,c)=>a+c.area,0),pressure:contact.normal/contact.contacts.reduce((a,c)=>a+c.area,0),installed:{normal:p.r.installed.normal,pressure:p.r.installed.pressure,bolts:p.r.installed.bolts},bolts:m.bolts.map((b,i)=>({...b,force:sol.q.boltForces[i]})).filter(b=>b.part===j).map(b=>({group:b.group,index:b.index,force:b.force,stress:b.force/b.area}))};
+ return {inputIndex:p.i,x:m.x[j],displacement:sol.u.slice(p.node,p.node+6),...contact,nodes,frameStress,peakPressure:Math.max(...contact.contacts.map(c=>c.pressure)),activeArea:contact.contacts.filter(c=>c.normal>0).reduce((a,c)=>a+c.area,0),pressure:contact.normal/contact.contacts.reduce((a,c)=>a+c.area,0),earPairs:recoverEars(p.m,sol.u.slice(offset,offset+p.localN)),installed:{normal:p.r.installed.normal,pressure:p.r.installed.pressure,bolts:p.r.installed.bolts,earPairs:p.r.installed.earPairs,history:p.r.installed.history},bolts:m.bolts.map((b,i)=>({...b,force:sol.q.boltForces[i]})).filter(b=>b.part===j).map(b=>({group:b.group,index:b.index,force:b.force,stress:b.force/b.area,lockedShortening:b.locked-b.loss,elasticElongation:b.force/b.k}))};
 }
 function solveCoupled(bands,loads,s,deps){
  const names=['Fx','Fy','Fz','Mx','My','Mz'];
