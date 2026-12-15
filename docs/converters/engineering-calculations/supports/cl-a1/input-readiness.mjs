@@ -13,6 +13,7 @@ export function readinessIndex(s){
  const add=(o,scope,prefix,requirements={})=>{if(o&&typeof o==='object')map.set(o,{scope,prefix,requirements});};
  const empirical=s.serviceModel==='empirical',coupled=s.serviceModel==='coupled';
  add(s,'structure','',s.welds?.length?{weldAllow:'assessment',...(empirical?{weldPlaneZ:'assessment'}:{})}:{});
+ add(s.structuralCriterion,'structure','criterion.', ['historical','project'].includes(s.structuralCriterion?.basis)?all(['fy','gammaM0','fu','betaW','gammaM2'],'assessment'):{});
  add(s.source,'geometry','source.', ['SS','other'].includes(s.source?.foilMaterial)?{foilThicknessMm:'assessment'}:{});
  add(s.loads,'service','loads.',coupled&&explicitPath(s.coupled)?{}:all(six));add(s.offset,'service','offset.',all(['0','1','2']));
  for(const [i,b] of list(s.bands).entries()){

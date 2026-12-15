@@ -1,3 +1,4 @@
+import {structuralCriteria} from './structural-criteria.mjs';
 import {elasticWeldGroup} from './weld-group.mjs';
 import {empiricalDesign} from './empirical-design.mjs';
 import {compareEmpirical} from './empirical-comparison.mjs';
@@ -113,7 +114,7 @@ function coupledBand(b,station,coupled){
  const r={status:coupled.status,installed:station.installed,service:s,normal:station.normal,pressure:station.pressure,bolts:[0,1].map(j=>station.bolts.filter(v=>v.group===j)),warnings:coupled.warnings};
  return {...r,radius:b.geometry.radius,mu:b.mu,localStructural:localStructure(b,r)};
 }
-function calculate(c){
+function calculateBase(c){
   if(c.serviceModel==='empirical')return empiricalDesign(c,{transfer,sectionStress,weldGroup,evaluateWeb,auditCaseSource});
   const warnings=[],bands=[];let coupled=null;
   if(c.serviceModel==='coupled'){
@@ -159,5 +160,7 @@ function calculate(c){
   const pathScreens=coupled?.signedPath?{requested:envelope((coupled.requestedLegs??[]).map((v,i)=>({leg:i+1,step:v.steps,wrench:v.wrench}))),achieved:envelope((coupled.path??[]).map(v=>({leg:v.leg,step:v.step,wrench:v.transferredWrench})))}:null;
   return {schema:"CL-A1.R02",bands,contact,coupled,reactions,section,weld,web,achieved,pathScreens,shoeCuts:recoverCuts(c,coupled,reactions,transfer),shoeNetwork:recoverShoeNetwork(c,coupled,transfer,weldGroup),empiricalComparison:compareEmpirical(c,bands,coupled),sourceAuthority:auditCaseSource(c),distribution:coupled?null:checkDistribution(c.bands||[],bands,c.loads||{}),warnings,authority:"Conditional membrane, 2D curved-frame or coupled beam/contact mechanics; full 3D contact FEA and field capacity are not established."};
 }
+
+function calculate(c){const r=calculateBase(c),v=structuralCriteria(c,r);if(v)r.structuralCriteria=v;return r;}
 
 export { radialCompliance, boltTarget, equilibrium, solveBand, grip, transfer, sectionStress, weldGroup, calculate };
