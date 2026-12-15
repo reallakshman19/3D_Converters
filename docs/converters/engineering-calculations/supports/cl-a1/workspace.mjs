@@ -1,3 +1,4 @@
+import {setupJointContinuum} from './joint-continuum-view.mjs';
 import {setupFrictionContinuum} from './friction-continuum-view.mjs';
 import {setupLocalContinuum} from './local-continuum-view.mjs';
 import {setupFEAGuide} from './fea-guide.mjs';
@@ -223,6 +224,7 @@ setupSplitContinuum(document,()=>state);
 setupContactContinuum(document,()=>state);
 setupFrictionContinuum(document);
 setupLocalContinuum(document);
+setupJointContinuum(document);
 setupFEAGuide(document);
 setupWorkspaceUI(document);
 document.addEventListener('fea-receipt-change',queueIllustrations);
