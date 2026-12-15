@@ -18,7 +18,7 @@ def download(page, selector, name):
     return path
 def open_case(page, case):
     page.locator("#rg-file").set_input_files({"name":"case.json","mimeType":"application/json","buffer":json.dumps({"case":case}).encode()})
-    page.wait_for_function("(q)=>JSON.stringify(RGWorkspace.getCase().geometry)===JSON.stringify(q.geometry) && RGWorkspace.getCase().loads.payload===q.loads.payload",arg=case,timeout=15000)
+    page.wait_for_function("(q)=>JSON.stringify(RGWorkspace.getCase())===JSON.stringify(q) && RGWorkspace.getResult()===null",arg=case,timeout=15000)
 def configure(base,fit,model,wall,pressure,restraint,payload=.05,mesh=12):
     q=copy.deepcopy(base)
     q["geometry"].update(fit_mode=fit,memberModel=model,physical_bolts=1,nbolt=1,carrierWall=wall,carrierWidth=40,carrierHarmonics=32,carrierPi=pressure,carrierPo=0,carrierPressureEnds="Closed ends",carrierTemperature=80,carrierSpanLeft=1000,carrierSpanRight=1500,carrierBendingBC="Simply supported",carrierTorsionBC=restraint,carrierBaseN=500,carrierBaseMx=30000,carrierBaseMy=-10000,carrierBaseT=2000)
@@ -39,7 +39,12 @@ def run_rg(page,q,label,partial=False):
         j=json.loads(download(page,"#rg-export",label+".json").read_text())
         result=j["result"]; steps=result["steps"]; warnings=result["warnings"]
         row.update(status=result["status"],steps=len(steps),termination=result.get("termination"),last_payload=steps[-1]["payload_kN"] if steps else None)
+        warning_panel=page.locator("#rg-result details").filter(has=page.locator("summary",has_text="Model and numerical warnings"))
+        if warning_panel.count() and not warning_panel.first.evaluate("(e)=>e.open"):
+            warning_panel.first.locator("summary").click()
         content=page.locator("#rg-result").inner_text()
+        if label in ("b4-3-2-Both","b5-Fitted-Flexible-beam-baseline","low-preload"):
+            page.screenshot(path=str(OUT/(label+"-result.png")))
         c=row["checks"]
         c["CF01"]=bool(steps) and max(s["forceError_N"] for s in steps)<=.05 and max(abs(s["momentError_Nmm"]) for s in steps)<=10
         c["CF02"]=all(not o or abs(s["leg_N"][i])<=q["analysis"]["forceTol"] for s in steps for i,o in enumerate(s["seatOpen"]))
@@ -60,7 +65,7 @@ def run_rg(page,q,label,partial=False):
             page.screenshot(path=str(OUT/(label+"-reopened.png")))
         row["pass"]=all(c.values())
     except Exception as ex:
-        row.update(error=str(ex),pass_=False)
+        row.update({"error":str(ex),"pass":False})
         page.screenshot(path=str(OUT/(label+"-error.png")))
         page.reload(wait_until="load")
         page.locator("#rg-main-tab").click()
@@ -101,7 +106,8 @@ with sync_playwright() as p:
                 q=configure(base,"Fitted","Flexible beam",wall,pressure,restraint,.15,24)
                 run_rg(page,q,f"b4-{wall}-{pressure}-{restraint.split()[0]}")
     q=configure(base,"Fitted","Flexible beam",5,0,"Both restrained",.3,24)
-    q["preload"]["force_kN"]=.97217
+    q["preload"]["force_kN"]=.9721716023621364
+    q["analysis"].update(steps=8,iterations=60)
     q["contact"].update(muUpper=.3,muLower=.3)
     q["loads"]["positions"]=base["loads"]["positions"]
     q["loads"]["weights"]=base["loads"]["weights"]
