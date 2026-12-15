@@ -1,3 +1,4 @@
+import {compareEmpirical} from './empirical-comparison.mjs';
 import {recoverShoeNetwork} from './shoe-network.mjs';
 import {recoverCuts} from './shoe-cuts.mjs';
 import {auditCaseSource} from './source-authority.mjs';
@@ -172,7 +173,7 @@ function calculate(c){
     return out;
   }
   const pathScreens=coupled?.signedPath?{requested:envelope((coupled.requestedLegs??[]).map((v,i)=>({leg:i+1,step:v.steps,wrench:v.wrench}))),achieved:envelope((coupled.path??[]).map(v=>({leg:v.leg,step:v.step,wrench:v.transferredWrench})))}:null;
-  return {schema:"CL-A1.R02",bands,contact,coupled,reactions,section,weld,web,achieved,pathScreens,shoeCuts:recoverCuts(c,coupled,reactions,transfer),shoeNetwork:recoverShoeNetwork(c,coupled,transfer,weldGroup),sourceAuthority:auditCaseSource(c),distribution:coupled?null:checkDistribution(c.bands||[],bands,c.loads||{}),warnings,authority:"Conditional membrane, 2D curved-frame or coupled beam/contact mechanics; full 3D contact FEA and field capacity are not established."};
+  return {schema:"CL-A1.R02",bands,contact,coupled,reactions,section,weld,web,achieved,pathScreens,shoeCuts:recoverCuts(c,coupled,reactions,transfer),shoeNetwork:recoverShoeNetwork(c,coupled,transfer,weldGroup),empiricalComparison:compareEmpirical(c,bands,coupled),sourceAuthority:auditCaseSource(c),distribution:coupled?null:checkDistribution(c.bands||[],bands,c.loads||{}),warnings,authority:"Conditional membrane, 2D curved-frame or coupled beam/contact mechanics; full 3D contact FEA and field capacity are not established."};
 }
 
 export { radialCompliance, boltTarget, equilibrium, solveBand, grip, transfer, sectionStress, weldGroup, calculate };

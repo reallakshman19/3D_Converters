@@ -1,3 +1,4 @@
+import {renderEmpiricalComparison} from './empirical-comparison.mjs';
 import {renderShoeNetwork,showShoeNetwork} from './shoe-network-view.mjs';
 import {calculate} from './mechanics.mjs';
 import {parseSource} from './source-data.mjs';
@@ -50,6 +51,7 @@ function renderBand(host,b,i){
  }
  if(library)renderSourceControls(d,b,library,{el,grid,field,replaceBand:v=>{state.bands[i]=v},stale,render,warning});
  renderAppliedSource(d,b,{el,table});
+ if(library)field(grid(d),b,'empiricalReferenceId','Historical pressure reference (comparison only)',[['','No reference selected'],...library.historical.map(r=>[r.id,`DN ${r.dn} / OD ${r.od} / ${r.locator??r.id}`])]);
 
  const g=grid(d);field(g,b,'mu','Interface friction coefficient');
  const mode=field(g,b.installation,'mode','Installation basis',[['closure','Locked shortening'],['force','Measured force'],['torque','Torque estimate']]);
@@ -153,6 +155,7 @@ function renderResult(){
  if(result.distribution){host.append(el('h3','Global transverse wrench comparison'));table(host,Object.entries(result.distribution.residual).map(([k,v])=>[k+' residual',v]));warning(host,result.distribution.warning)}
  if(result.achieved){host.append(el('h3','Achieved section wrench and stress screens'));table(host,[...Object.entries(result.achieved.reactions),['Section equivalent (MPa)',result.achieved.section?.equivalent],['Weld equivalent (MPa)',result.achieved.weld?.maximum],['Web equivalent (MPa)',result.achieved.web?.equivalent]]);} if(result.reactions){host.append(el('h3',result.coupled?'Final requested demand section wrench':'Transferred section wrench'));table(host,Object.entries(result.reactions))}
  if(result.pathScreens){host.append(el('h3','Path screening envelopes (MPa)'));table(host,Object.entries(result.pathScreens).flatMap(([basis,values])=>Object.entries(values).map(([kind,v])=>[basis+' '+kind,v?fmt(v.value)+' at leg '+v.leg+' / step '+v.step:'Unknown'])));}
+ renderEmpiricalComparison(host,result.empiricalComparison,{el,table,warning,fmt});
  showShoeNetwork(host,result.shoeNetwork,{el,table,warning,fmt});
  for(const cut of result.shoeCuts??[]){host.append(el('h3',cut.name+' · '+cut.scope));warning(host,cut.warning);for(const [label,v] of [['Requested',cut.requested],['Achieved',cut.achieved],['Requested path peak',cut.requestedEnvelope],['Achieved path peak',cut.achievedEnvelope]])if(v){table(host,[[label+' same-point stress (MPa)',v.peak.equivalent],['Signed normal / shear X / shear Y (MPa)',[v.peak.normal,v.peak.tx,v.peak.ty].map(fmt).join(' / ')],['Peak location X / Y (mm)',[v.peak.x,v.peak.y].map(fmt).join(' / ')],['Utilization',v.utilization]]);warning(host,v.warning);}}
  if(result.section){host.append(el('h3','Shoe section screening'));table(host,[['Normal bound (MPa)',result.section.normal],['Shear bound (MPa)',result.section.shear],['Equivalent stress (MPa)',result.section.equivalent],['Utilization',result.section.utilization]]);warning(host,result.section.warning)}
