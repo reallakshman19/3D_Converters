@@ -1,3 +1,4 @@
+import {empiricalDesign} from './empirical-design.mjs';
 import {compareEmpirical} from './empirical-comparison.mjs';
 import {recoverShoeNetwork} from './shoe-network.mjs';
 import {recoverCuts} from './shoe-cuts.mjs';
@@ -131,6 +132,7 @@ function coupledBand(b,station,coupled){
  return {...r,radius:b.geometry.radius,mu:b.mu,localStructural:localStructure(b,r)};
 }
 function calculate(c){
+  if(c.serviceModel==='empirical')return empiricalDesign(c,{transfer,sectionStress,weldGroup,evaluateWeb,auditCaseSource});
   const warnings=[],bands=[];let coupled=null;
   if(c.serviceModel==='coupled'){
     try{coupled=solveCoupled(c.bands||[],c.loads||{},c.coupled||{},{radialModel:buildRadialModel,radialSolve:solveLocalBand,target:boltTarget,spd:solveScaledSPD})}
