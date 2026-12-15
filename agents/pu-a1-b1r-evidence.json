@@ -1,0 +1,349 @@
+{
+  "productionCommit": "0d511125e0cebfe9f01b5e61f76178721ce1f5a4",
+  "productionBlob": "1ecd11507ad1af8b0de87839216c97c9ec1ce022",
+  "paths": [
+    {
+      "fit": "Fitted",
+      "mu": 0.3,
+      "mesh": 12,
+      "status": "Completed selected path",
+      "steps": 31,
+      "lastPayload_kN": 0.3,
+      "theta_deg": -0.025950923129113273,
+      "memberStress_MPa": 12.303461721057865,
+      "forceResidual_N": 0.00077225709470671,
+      "momentResidual_Nmm": 0.00297391961635185
+    },
+    {
+      "fit": "Fitted",
+      "mu": 0.3,
+      "mesh": 24,
+      "status": "Completed selected path",
+      "steps": 30,
+      "lastPayload_kN": 0.3,
+      "theta_deg": -0.028261761257831454,
+      "memberStress_MPa": 12.305372827700001,
+      "forceResidual_N": 0.00023856610441405407,
+      "momentResidual_Nmm": 0.0311466309331081
+    },
+    {
+      "fit": "Fitted",
+      "mu": 0.6,
+      "mesh": 12,
+      "status": "Completed selected path",
+      "steps": 30,
+      "lastPayload_kN": 0.3,
+      "theta_deg": -0.015729973720451974,
+      "memberStress_MPa": 12.26740090125922,
+      "forceResidual_N": 0.00033255364385311077,
+      "momentResidual_Nmm": 0.00296700153103302
+    },
+    {
+      "fit": "Fitted",
+      "mu": 0.6,
+      "mesh": 24,
+      "status": "Completed selected path",
+      "steps": 30,
+      "lastPayload_kN": 0.3,
+      "theta_deg": -0.01603998005718957,
+      "memberStress_MPa": 12.26565175283846,
+      "forceResidual_N": 0.00018390466054352096,
+      "momentResidual_Nmm": 0.027054410637902038
+    },
+    {
+      "fit": "Fitted",
+      "mu": 1,
+      "mesh": 12,
+      "status": "Completed selected path",
+      "steps": 31,
+      "lastPayload_kN": 0.3,
+      "theta_deg": -0.014015997063315286,
+      "memberStress_MPa": 12.26606898078305,
+      "forceResidual_N": 0.00008389249588832849,
+      "momentResidual_Nmm": 0.0022818990339459333
+    },
+    {
+      "fit": "Fitted",
+      "mu": 1,
+      "mesh": 24,
+      "status": "Completed selected path",
+      "steps": 29,
+      "lastPayload_kN": 0.3,
+      "theta_deg": -0.014649142234619125,
+      "memberStress_MPa": 12.250484537407333,
+      "forceResidual_N": 0.00009421266285366888,
+      "momentResidual_Nmm": 0.02066078234690849
+    },
+    {
+      "fit": "Nominal",
+      "mu": 0.3,
+      "mesh": 12,
+      "status": "Completed selected path",
+      "steps": 16,
+      "lastPayload_kN": 0.3,
+      "theta_deg": -0.013366115569337922,
+      "memberStress_MPa": 12.439914165646629,
+      "forceResidual_N": 0.00008501069608808168,
+      "momentResidual_Nmm": 0.0023202134486126624
+    },
+    {
+      "fit": "Nominal",
+      "mu": 0.3,
+      "mesh": 24,
+      "status": "Completed selected path",
+      "steps": 16,
+      "lastPayload_kN": 0.3,
+      "theta_deg": -0.014245622909323201,
+      "memberStress_MPa": 12.374366935474335,
+      "forceResidual_N": 0.00009557653407940641,
+      "momentResidual_Nmm": 0.02090959459712849
+    },
+    {
+      "fit": "Nominal",
+      "mu": 0.6,
+      "mesh": 12,
+      "status": "Completed selected path",
+      "steps": 16,
+      "lastPayload_kN": 0.3,
+      "theta_deg": -0.013366115569337922,
+      "memberStress_MPa": 12.439914165646629,
+      "forceResidual_N": 0.00008501069608808168,
+      "momentResidual_Nmm": 0.0023202134486126624
+    },
+    {
+      "fit": "Nominal",
+      "mu": 0.6,
+      "mesh": 24,
+      "status": "Completed selected path",
+      "steps": 16,
+      "lastPayload_kN": 0.3,
+      "theta_deg": -0.014245622909323201,
+      "memberStress_MPa": 12.374366935474335,
+      "forceResidual_N": 0.00009557653407940641,
+      "momentResidual_Nmm": 0.02090959459712849
+    },
+    {
+      "fit": "Nominal",
+      "mu": 1,
+      "mesh": 12,
+      "status": "Completed selected path",
+      "steps": 16,
+      "lastPayload_kN": 0.3,
+      "theta_deg": -0.013366115569337922,
+      "memberStress_MPa": 12.439914165646629,
+      "forceResidual_N": 0.00008501069608808168,
+      "momentResidual_Nmm": 0.0023202134486126624
+    },
+    {
+      "fit": "Nominal",
+      "mu": 1,
+      "mesh": 24,
+      "status": "Completed selected path",
+      "steps": 16,
+      "lastPayload_kN": 0.3,
+      "theta_deg": -0.014245622909323201,
+      "memberStress_MPa": 12.374366935474335,
+      "forceResidual_N": 0.00009557653407940641,
+      "momentResidual_Nmm": 0.02090959459712849
+    }
+  ],
+  "tests": [
+    {
+      "id": "CF01",
+      "fixture_Nmm": 34999.96952163951,
+      "applied_Nmm": -34999.96952174593,
+      "contact_Nmm": 8.526469461034303e-14
+    },
+    {
+      "id": "CF02",
+      "fixture_Nmm": -0.00005797843368782196,
+      "leg_N": [
+        50.000003378177425,
+        50.00000426454241
+      ]
+    },
+    {
+      "id": "CF03",
+      "leg_N": [
+        500.0000000015296,
+        499.9999999976835
+      ],
+      "lower": {
+        "i": "lower",
+        "gap": 0.012358965608143535,
+        "normal": 0,
+        "tangent": 0,
+        "slip": false,
+        "open": true,
+        "x": 0,
+        "y": -57.16235896560814,
+        "ds": 8.465214724879643e-11,
+        "mu": 0
+      }
+    },
+    {
+      "id": "CF04",
+      "cycles": [
+        {
+          "force_kN": 1,
+          "open": {
+            "w": 450,
+            "leg": [
+              0,
+              2422.0189202806805
+            ],
+            "gap": [
+              0.0024053909390681447,
+              0
+            ]
+          },
+          "reclosed": true
+        },
+        {
+          "force_kN": 2,
+          "open": {
+            "w": 900,
+            "leg": [
+              0,
+              4843.245335084699
+            ],
+            "gap": [
+              0.004826372191952579,
+              0
+            ]
+          },
+          "reclosed": true
+        }
+      ]
+    },
+    {
+      "id": "CF05",
+      "installation": [
+        {
+          "leg": [
+            2000.0000000007353,
+            1999.9999999969623
+          ],
+          "memberStress": 14.505351820138863,
+          "rodStress": 25.065314876195313
+        },
+        {
+          "leg": [
+            2000.000000000735,
+            2000.000000000734
+          ],
+          "memberStress": 14.505351820138866,
+          "rodStress": 25.065314876210184
+        }
+      ]
+    },
+    {
+      "id": "GF01",
+      "mirror": [
+        {
+          "theta": -0.0000723741733797348,
+          "leg": [
+            1769.8127626580513,
+            2306.872567699226
+          ],
+          "memberStress": 13.459016829423573,
+          "force": 4.207824667249427e-10,
+          "moment": -5.510628398042172e-9
+        },
+        {
+          "theta": 0.0000723741733805122,
+          "leg": [
+            2306.8725676916847,
+            1769.8127626618225
+          ],
+          "memberStress": 13.459016829419818,
+          "force": 1.0507160352332433e-9,
+          "moment": -5.148649506736547e-8
+        }
+      ]
+    },
+    {
+      "id": "GF02",
+      "equivalent": [
+        {
+          "leg": [
+            1769.8127626580513,
+            2306.872567699226
+          ],
+          "theta": -0.0000723741733797348,
+          "stress": 13.459016829423573
+        },
+        {
+          "leg": [
+            1769.8127626580513,
+            2306.872567699226
+          ],
+          "theta": -0.00007237417337984163,
+          "stress": 13.459016829422668
+        }
+      ]
+    },
+    {
+      "id": "HB01",
+      "hand_Nmm": 28484.99992869397,
+      "FE_Nmm": 28484.999928706515
+    },
+    {
+      "id": "GF03",
+      "sameNodeSignature": true,
+      "changedNodeSignature": true
+    }
+  ],
+  "originalLowPreload": [
+    {
+      "mesh": 24,
+      "preload_kN": 0.9721716023621364,
+      "status": "Warning — partial equilibrium path",
+      "termination": "Payload unresolved: residual 0.013056 N; last accepted state retained",
+      "steps": 46,
+      "lastPayload_kN": 0.20637537091970443,
+      "theta_deg": -0.12059073393724005,
+      "maxForceResidual_N": 0.03713855588253559,
+      "maxMomentResidual_Nmm": 2.255269349199807
+    },
+    {
+      "mesh": 48,
+      "preload_kN": 0.9721716023621364,
+      "status": "Warning — partial equilibrium path",
+      "termination": "Payload unresolved: residual 0.013238 N; last accepted state retained",
+      "steps": 41,
+      "lastPayload_kN": 0.20505681037902831,
+      "theta_deg": -0.12356826258480899,
+      "maxForceResidual_N": 0.06503470324072512,
+      "maxMomentResidual_Nmm": 4.008887942582078
+    }
+  ],
+  "legacySaturation": [
+    {
+      "mesh": 24,
+      "last": {
+        "w_N": 247.4894669189453,
+        "appliedTorque_Nmm": 100200.01436871456,
+        "contactTorqueBound_Nmm": 100201.32139257353,
+        "ratio": 0.9999869560217289
+      },
+      "failedUpper_N": 247.5041971710205
+    },
+    {
+      "mesh": 48,
+      "last": {
+        "w_N": 247.55126424865722,
+        "appliedTorque_Nmm": 100221.64343411374,
+        "contactTorqueBound_Nmm": 100222.13868054474,
+        "ratio": 0.9999950585126448
+      },
+      "failedUpper_N": 247.57041357635498
+    }
+  ],
+  "limitations": [
+    "Rigid circular carrier, lower single reference plane, idealized guide and pinned end offset",
+    "Source worker execution, no browser or independent external FEA",
+    "Low-preload paths remain unresolved; not allowable capacities",
+    "Nominal and fitted contact models use differing geometry; comparison conditional"
+  ]
+}
