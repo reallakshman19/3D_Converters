@@ -5,7 +5,7 @@ def ck(name,x):
  checks.append({'name':name,'pass':bool(x)});print(name,bool(x),flush=True);assert x,name
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox']);ctx=browser.new_context(accept_downloads=True,viewport={'width':1440,'height':1000},color_scheme='light');page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
- page.set_content(pathlib.Path(os.environ['CL_A1_UI_HTML']).read_text(),wait_until='load');page.get_by_label('Catalogue nominal pipe size',exact=True).wait_for(timeout=20000)
+ page.set_content(pathlib.Path(os.environ['CL_A1_UI_HTML']).read_text(),wait_until='load');page.get_by_label('Catalogue nominal pipe size',exact=True).wait_for(timeout=20000);page.get_by_label('Input population mode',exact=True).select_option('manual')
  def label(n):return page.get_by_label(n,exact=True)
  def button(n):return page.get_by_role('button',name=n,exact=True)
  def details(n):return page.locator('details').filter(has=page.locator('summary',has_text=n)).last

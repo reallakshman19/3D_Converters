@@ -1,3 +1,4 @@
+import {populateSourceTrials} from './preliminary-inputs.mjs';
 import {refreshTemplate} from './structural-template.mjs';
 import {renderStructuralTemplate} from './structural-template-view.mjs';
 import {renderServiceInputs} from './service-input-view.mjs';
@@ -14,8 +15,8 @@ import {renderSourceControls,renderAppliedSource,renderSourceReport} from './sou
 import {distributeTwoBands} from './distribution.mjs';
 const $=id=>document.getElementById(id);
 const blankBolt=()=>({mode:'force',k:null,area:null,loss:null,force:null,torque:null,prev:null,d:null,K:null,delta:null});
-const blankBand=()=>({geometry:{},installation:{mode:'closure'},mu:null,splits:[[blankBolt()],[blankBolt()]]});
-const empty=()=>({schema:'CL-A1.R02',serviceModel:'empirical',source:{},bands:[blankBand()],loads:{},offset:[null,null,null],section:{},welds:[],weldAllow:null});
+const blankBand=()=>({sourcePopulationPending:true,geometry:{},installation:{mode:'closure'},mu:null,splits:[[blankBolt()],[blankBolt()]]});
+const empty=()=>({schema:'CL-A1.R02',serviceModel:'empirical',inputPopulationMode:'trial',source:{},bands:[blankBand()],loads:{},offset:[null,null,null],section:{},welds:[],weldAllow:null});
 let state=empty(), result=null, library=null;
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
 function stale(){result=null;showQuickResults($('quick-results'),null,fmt);$('output').textContent='Inputs changed; calculate to refresh.'}
@@ -80,6 +81,12 @@ function render(){
  for(const id of ['source','project-material','bands','loads','offset','service-model','coupled-settings','section','web','weld-allow','welds','shoe-cuts','structural-template'])$(id).replaceChildren();
  textField($('source'),state.source,'drawing','Drawing number / revision');textField($('source'),state.source,'variant','Shoe type / configuration');textField($('source'),state.source,'material','Material / interface basis');textField($('source'),state.source,'reference','Source or calculation reference');const family=field($('project-material'),state.source,'pipeMaterial','Actual pipe material family',[['','Unspecified'],['CS','CS'],['LTCS','LTCS'],['SS','SS'],['DSS','DSS'],['CuNi','CuNi'],['other','Other / specified separately']]);family.addEventListener('change',()=>{if(state.serviceModel==='empirical')state.bands.forEach(b=>followMaterialSeries(b,library,state.source.pipeMaterial));render()});field($('source'),state.source,'designTemperatureC','Actual design temperature (°C)');textField($('source'),state.source,'interface','Actual liner / foil / interface basis');field($('source'),state.source,'foilMaterial','Actual interface foil material',[['','Unspecified'],['SS','Stainless steel'],['none','No foil'],['other','Other']]);fields($('source'),state.source,[['foilThicknessMm','Actual foil thickness (mm)'],['foilProjectionLeftMm','Foil projection left (mm)'],['foilProjectionRightMm','Foil projection right (mm)']]);
  $('source').onchange=render;
+ if(state.serviceModel==='empirical'){
+ const g=grid($('service-model'));const mode=field(g,state,'inputPopulationMode','Input population mode',[['manual','Manual / individual selections'],['trial','Automatic preliminary source trials']]);mode.value=state.inputPopulationMode??'manual';mode.addEventListener('change',()=>{if(mode.value==='trial')populateSourceTrials(state,library,{force:true});stale();render()});
+ action(g,'Populate missing inputs from source trials',()=>populateSourceTrials(state,library,{force:true}));
+ const note=el('p','Preliminary trials populate missing drawing fit, historical pressure, installation count and workbook loads; verify against actual configuration. Manual inputs and measured installation are retained. Select actual shoe topology and strength criteria separately.');note.style.gridColumn='1/-1';g.append(note);
+ if(state.inputPopulationMode==='trial')populateSourceTrials(state,library);
+ }
  state.bands.forEach((b,i)=>renderBand($('bands'),b,i));
  if(state.serviceModel==='empirical')renderServiceInputs($('loads'),$('offset'),state,{el,action,stale,grid,field,render,library});else{
  fields($('loads'),state.loads,[['Fx','Fx axial (N)'],['Fy','Fy lateral (N)'],['Fz','Fz vertical (N)'],['Mx','Mx torsion (N·mm)'],['My','My (N·mm)'],['Mz','Mz (N·mm)']]);
