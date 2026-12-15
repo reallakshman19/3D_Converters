@@ -1,3 +1,4 @@
+import {setupWorkspaceUI,showQuickResults} from './workspace-ui.mjs';
 import {renderSourceReplay} from './empirical-replay-view.mjs';
 import {renderEmpiricalCases} from './empirical-envelope-view.mjs';
 import {renderEmpiricalBand,renderLegacyEmpirical,renderEmpiricalPlate,renderEmpiricalStability,showEmpiricalDesign} from './empirical-view.mjs';
@@ -10,10 +11,10 @@ import {distributeTwoBands} from './distribution.mjs';
 const $=id=>document.getElementById(id);
 const blankBolt=()=>({mode:'force',k:null,area:null,loss:null,force:null,torque:null,prev:null,d:null,K:null,delta:null});
 const blankBand=()=>({geometry:{},installation:{mode:'closure'},mu:null,splits:[[blankBolt()],[blankBolt()]]});
-const empty=()=>({schema:'CL-A1.R02',source:{},bands:[blankBand()],loads:{},offset:[null,null,null],section:{},welds:[],weldAllow:null});
+const empty=()=>({schema:'CL-A1.R02',serviceModel:'empirical',source:{},bands:[blankBand()],loads:{},offset:[null,null,null],section:{},welds:[],weldAllow:null});
 let state=empty(), result=null, library=null;
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
-function stale(){result=null;$('output').textContent='Inputs changed; calculate to refresh.'}
+function stale(){result=null;showQuickResults($('quick-results'),null,fmt);$('output').textContent='Inputs changed; calculate to refresh.'}
 function field(host,obj,key,label,options){
  const l=el('label',label),i=el(options?'select':'input');i.setAttribute('aria-label',label);
  if(options){for(const [v,t] of options){const o=el('option',t);o.value=v;i.append(o)}}else{i.type='number';i.step='any'}
@@ -151,7 +152,7 @@ function installationEvidence(host,b){
  if(b.installed?.failedStep)warning(host,'Unresolved installation step '+b.installed.failedStep+': '+b.installed.reason);
 }
 function renderResult(){
- result=calculate(state);const host=$('output');host.replaceChildren();warning(host,result.authority);if(result.mode==='empirical'){showEmpiricalDesign(host,result,{el,table,warning,fmt});return result;}coupledResults(host,result.coupled);for(const w of result.sourceAuthority?.warnings??[])warning(host,w);for(const [j,v] of (result.sourceAuthority?.bands??[]).entries())for(const w of v.warnings)warning(host,'Band '+(j+1)+': '+w);
+ result=calculate(state);showQuickResults($('quick-results'),result,fmt);const host=$('output');host.replaceChildren();warning(host,result.authority);if(result.mode==='empirical'){showEmpiricalDesign(host,result,{el,table,warning,fmt});return result;}coupledResults(host,result.coupled);for(const w of result.sourceAuthority?.warnings??[])warning(host,w);for(const [j,v] of (result.sourceAuthority?.bands??[]).entries())for(const w of v.warnings)warning(host,'Band '+(j+1)+': '+w);
  result.bands.forEach((b,i)=>{const d=el('section');host.append(d);d.append(el('h3','Band '+(i+1)));table(d,[['Installed hoop force (N)',b.installed?.H],['Retained hoop force (N)',b.service?.H],['Integrated contact normal (N)',b.normal],[state.bands[i].contactModel==='local'?'Mean contact pressure (MPa)':'Uniform pressure (MPa)',b.pressure],['Band membrane stress (MPa)',b.bandMembrane],['Pipe inner hoop stress (MPa)',b.pipeHoopInner],['Contact state',b.service?.contact]]);
  if(state.bands[i].contactModel==='local'){if(b.service?.converged)localPlot(d,b,state.bands[i].geometry);const s=b.service;if(s)table(d,[['Equilibrium residual (N equivalent)',s.residual],['Peak contact pressure (MPa)',s.converged?s.peakPressure:null],['Active contact area (mm²)',s.converged?s.activeArea:null],['Pipe Y displacement (mm)',s.pipeDisplacement[0]],['Pipe Z displacement (mm)',s.pipeDisplacement[1]],['Band reaction Y (N)',s.pipeReaction[0]],['Band reaction Z (N)',s.pipeReaction[1]]]);if(b.installed?.prescribedTargets)table(d,b.installed.prescribedTargets.map((v,j)=>['Prescribed target '+(j+1)+' (N)',v]));if(b.installed?.imbalances)table(d,b.installed.imbalances.map(v=>['Unbalanced half '+v.half+' moment (N·mm)',v.moment]));}else circlePlot(d,b,state.bands[i].geometry);if(b.bolts)table(d,b.bolts.flatMap((s,j)=>s.map((v,k)=>['Split '+(j+1)+' bolt '+(k+1)+' · N / MPa',fmt(v.force)+' / '+fmt(v.stress)])));
  if(state.bands[i].contactModel==='local')installationEvidence(d,b);
@@ -170,7 +171,7 @@ function renderResult(){
  if(result.web){host.append(el('h3','Rectangular web elastic screening'));table(host,[['Euler load (N)',result.web.euler],['Compression / Euler',result.web.bucklingRatio],['Equivalent stress (MPa)',result.web.equivalent],['Stress utilization',result.web.stressRatio]]);warning(host,result.web.warning)}
  result.warnings.forEach(w=>warning(host,w));return result;
 }
-function refreshSourceReport(){const host=$('source-report');renderSourceReport(host,library,{el,table,warning});if(library){renderSourceReplay(host,library,{el,table,warning,fmt,download});const b=el('button','Detach private source library');b.type='button';b.onclick=()=>{library=null;delete state.sourceLibrary;refreshSourceReport();stale();render()};host.append(b)}}
+function refreshSourceReport(){const host=$('source-report');const status=$('database-status');status.replaceChildren();for(const [label,value] of [['Drawing rows',library?.drawing?.length??0],['OD records',library?.schedule?.length??0],['Historical pressure records',library?.historical?.length??0],['Legacy structural cases',library?.legacy?.length??0],['Modern source rows',library?.historicalStructural?.length??0]]){const d=el('div');d.append(el('small',label),el('strong',value));status.append(d)}$('catalogue-state').textContent=library?`${library.drawing.length} drawing records and ${library.schedule.length} OD records available for prefill.`:'No source library loaded. Enter actual values manually or open Source database.';renderSourceReport(host,library,{el,table,warning});if(library){renderSourceReplay(host,library,{el,table,warning,fmt,download});const b=el('button','Detach private source library');b.type='button';b.onclick=()=>{library=null;delete state.sourceLibrary;refreshSourceReport();stale();render()};host.append(b)}}
 function download(name,payload){const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=el('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),0)}
 function isObject(v){return v&&typeof v==='object'&&!Array.isArray(v)}
 function validCase(v){return isObject(v)&&v.schema==='CL-A1.R02'&&(!v.serviceModel||['independent','coupled','empirical'].includes(v.serviceModel))&&(!v.coupled||isObject(v.coupled))&&isObject(v.source)&&isObject(v.loads)&&isObject(v.section)&&(!v.web||isObject(v.web))&&Array.isArray(v.offset)&&v.offset.length===3&&Array.isArray(v.bands)&&v.bands.every(b=>isObject(b)&&isObject(b.geometry)&&isObject(b.installation)&&Object.hasOwn(modeFields,b.installation.mode)&&(!b.contactModel||['membrane','local'].includes(b.contactModel))&&(!b.local||isObject(b.local))&&(!b.lugs||(Array.isArray(b.lugs)&&b.lugs.length===2&&b.lugs.every(isObject)))&&Array.isArray(b.splits)&&b.splits.length===2&&b.splits.every(s=>Array.isArray(s)&&s.every(isObject)))&&Array.isArray(v.welds)&&v.welds.every(isObject)}
@@ -182,4 +183,7 @@ $('calculate').onclick=renderResult;
 $('save').onclick=()=>download('CL-A1-R02-case.json',state);
 $('export').onclick=()=>download('CL-A1-R02-results.json',{inputs:state,result:result??renderResult()});
 $('open').onchange=async e=>{try{const v=JSON.parse(await e.target.files[0].text()),candidate=v.inputs??v;if(!validCase(candidate))throw Error('Not a valid CL-A1 R02 input case.');const next=candidate.sourceLibrary?parseSource(JSON.stringify(candidate.sourceLibrary)):null;state=candidate;library=next;if(next)state.sourceLibrary=next;refreshSourceReport();stale();render()}catch(err){warning($('output'),err.message)}finally{e.target.value=''}};
-render();
+setupWorkspaceUI(document);
+const included=$('embedded-source-library');
+if(included){const attach=()=>{try{library=parseSource(included.textContent);state.sourceLibrary=library;refreshSourceReport();stale();render()}catch(e){warning($('source-report'),e.message)}};$('restore-catalogue').hidden=false;$('restore-catalogue').onclick=attach;attach();}else refreshSourceReport();
+showQuickResults($('quick-results'),null,fmt);render();
