@@ -9,17 +9,17 @@
 | PR | 458 — draft, unmerged |
 | Branch | feat/pu-a1-integrated-failure-audit-b1 |
 | Base | 187a28d137196b2aef28cafa04f327964729ea3f |
-| Production checkpoint | 50e23ae7c28029aa0044fffdd663014e0a30a25b |
-| Production blob | bba73294643ca6361d6325323dfa98e783e18f6b |
-| Evidence checkpoint | d2f8f4c60c37e3a3872dcfa84f82157820eee3f0 |
+| Production checkpoint | 824786ef036efa8cb677a06c08c311b02c4bdf42 |
+| Production blob | 24898d07cf4eab759d0fc9d48b9084e248d16041 |
+| Evidence checkpoint | ce4685afbfb7feb68276e4279b06366aa84c5cfb |
 | Current HEAD | Resolve live branch; report commit follows evidence checkpoint |
-| Current stage | Stage 5 — B3 hardware screening and mesh refinement validated at kernel level |
-| Last completed stage | Stage 4 — B2 coupled section action screens |
-| Engineering status | Primary hardware nominal screens implemented; 48/96 rod mesh agreement under 2% for three selected cases; full plate contact and retention unverified |
-| Exact next action | B4 carrier local shell and global bending/torsion using actual contact/load receipts, with explicit thickness, pressure and span/boundaries; 12 cases and 7 falsifiers |
+| Current stage | Stage 6 — B4 carrier ring/span screens implemented and source-kernel validated |
+| Last completed stage | Stage 5 — B3 hardware screens and selected mesh convergence |
+| Engineering status | B4 one-way local ring and global span screens implemented; shell width, actual compliance and code capacity unverified |
+| Exact next action | B5 integrated warning/geometry/figure/export consistency; 30 real configurations and 24 equation topics; actual browser replay if available; independent review thereafter |
 
 ### Handover in 60 seconds
-B3 adds per-leg primary engagement bounded by entered and available length, external/internal stripping, supported annular mean pressure, projected hole bearing, longitudinal two-plane tear-out, full-perimeter punching and radial washer-strip bending. Locknut capacity zero, retention unverified. Optional washer stress limit and transverse seat stiffness inputs remain blank until entered; the rotational spring compatibility is a one-way sensitivity, checks full-contact pressure and does not feed back into planar contact or establish out-of-plane capacity. EQ08–12 schematics corrected. 18/18 actual paths, 829 increments; 5 critical + 4 general falsifiers passed. Three critical cases each at 24/48/96 crown divisions all complete; 48/96 maximum relative difference crown .76%, thread 1.64%. No broad convergence claim. Original low preload unresolved at 205–206 N. B4 next: actual carrier local shell and global piping stress, explicit inputs and no fictitious restraints. Highest risk: rigid carrier and one-plane support, true transverse plate/washer/rod contact unresolved. Browser source rendering not replayed. No merge/deployment.
+B4 transfers the equal-and-opposite solved contact force and torque to the carrier, separating net pipe loading from clamp compression. Explicit wall, effective axial width, harmonic count, temperature/material properties, pressure/end condition, spans, torsional restraints and signed baseline section actions. Local inextensional Fourier ring excludes n=1 and mean tangential rigid modes; pressure hoop from Lamé added, not pressure stiffening. Global simply supported span uses actual F and explicitly selected torque restraints, positive axial cut-face bending and baseline pressure/axial/biaxial/torsion. No restraint, thickness or material property inferred; missing checks remain unassessed. EQ23/24 added. 12/12 real flexible paths, 896 accepted increments, 5 critical + 4 general assertions. Independent diametral ring moment within .7752% at 128 harmonics, diameter closure within .000067%; 16–128 harmonic sensitivity recorded. All sample local utilization peaks >1 for assumed 40 mm width; 3 mm wall produces >5% ovalization, small-deformation invalid warning. No physical collapse prediction. Highest risk: rigid carrier feedback, unknown effective width, pressure-stiffened shell/indentation/buckling, and true transverse plate/washer/rod feedback remain unresolved. B5 next integrated UI/export and warning consistency. Chromium exists; current raw GitHub DNS still fails. No merge/deployment.
 
 ## 1. Mission and engineering intent
 Preserve actual carrier/supported roles and upward nut reaction path; no small-pipe restraint or automatic second-nut load capacity. Distinguish contact event, strength crossing, displacement, and numerical termination. Reuse the existing corotational beam/contact law, no third independent solver. Keep legacy empirical mode labeled historical. Source/concept note: https://docs.google.com/document/d/1yfOklOXZ0MHeP9NAMWXCVHBj31Qh1V1Wb4iHgBgc-hM/edit
@@ -38,7 +38,9 @@ Preserve actual carrier/supported roles and upward nut reaction path; no small-p
 | EQ08–12 | High | IMPLEMENTED | B3 | Source diagrams; browser pending |
 | Transverse plate/washer contact | Critical | IN_PROGRESS | B3 | Optional condensed stiffness sensitivity only; true feedback unresolved |
 | EQ04/05/07/13/14 | High | IMPLEMENTED | B2 | Source SVG revised, browser pending |
-| Carrier shell and global piping | Critical | NOT_STARTED | B4 | Not evaluated |
+| Carrier shell and global piping | Critical | IMPLEMENTED | B4 | 12 paths, analytical ring/span screens; shell width and feedback not validated |
+| EQ23–24 | High | IMPLEMENTED | B4 | Source diagrams and navigation added |
+| Local carrier shell qualification | Critical | IN_PROGRESS | B4/B5/IR | One-way ring approximation; external shell benchmark and effective width pending |
 | Browser visual replay and full mechanism figure register | High | NOT_STARTED | B2–B5 | Chromium installed; GitHub DNS unavailable |
 
 ## 3. Engineering Item Register
@@ -54,7 +56,7 @@ Preserve actual carrier/supported roles and upward nut reaction path; no small-p
 | DEC-001 | High | ACCEPTED | Retain legacy empirical spread only as sensitivity | Yes |
 | DEC-002 | High | ACCEPTED | Existing RG corotational element forces reused for M1 with actual section A/I/Z/Av; optional mode keeps legacy rigid reference | Yes |
 | IMP-001 | High | IN_PROGRESS | Actual computed M1 shape; common SVG and remaining mechanism diagrams pending | Yes |
-| IMP-002 | Critical | NOT_STARTED | Carrier local shell/global piping, plate and hardware compatibility | Yes |
+| IMP-002 | Critical | IN_PROGRESS | Carrier ring/span screens and hardware screens implemented; shell/plate compatibility remains | Yes |
 | RISK-003 | High | INVESTIGATING | Flexible installed-state replay identity includes active load nodes; actual replay via browser not checked | Yes |
 
 | ISS-006 | Critical | VALIDATED | Offset force rotational virtual work omitted; corrected | Yes |
@@ -66,6 +68,10 @@ Preserve actual carrier/supported roles and upward nut reaction path; no small-p
 | DEC-005 | High | ACCEPTED | Washer strength and transverse rotational stiffness explicit optional inputs, no assumed default | Yes |
 | RISK-005 | High | INVESTIGATING | Locking procedure/preload retention unverified; no calculated locknut contribution | Yes |
 
+| DEC-006 | High | ACCEPTED | Carrier pressure, effective ring width and restraint entered explicitly; no automatic nominal NPS properties or torsional restraint | Yes |
+| RISK-006 | Critical | INVESTIGATING | One-way ring omits local 3D contact/pressure stiffening, indentation, buckling and shell feedback; small-deformation and thin-wall limits warned | Yes |
+| DEC-007 | High | ACCEPTED | Global positive axial cut-face actions; pressure plus baseline section loads; transverse shear reported separately from nominal bending-extreme VM | Yes |
+
 ## 4. Validation
 B1 evidence retained in agents/pu-a1-b1-falsifiers.mjs and agents/pu-a1-b1-evidence.json (140 states, 38 open, 10/12 paths). B1-R exact production evidence: agents/pu-a1-b1r-falsifiers.mjs and agents/pu-a1-b1r-evidence.json. All 12 new coupled paths at 2 kN initial force/leg, 0.3 kN payload, nominal/fitted, μ=.3/.6/1, 12/24 crown divisions and gravity converge; 277 accepted increments. Max independent force residual 0.000772257 N; max moment residual 0.031146631 Nmm. Five critical and three general assertions use coupled flexible kernel, plus HB01 independent actual deformed overhang section moment 28484.999928694 Nmm vs FE 28484.999928707 Nmm. CF05 compares installation gross M1 and rod stresses; earlier B1 CF05 verifies local strip. Two actual nut opening/reseating cycles at 1 and 2 kN preload. Installed state signature equivalent coincident load positions invariant, changed location invalidates. Original low-preload coupled paths remain unresolved, last states 206.375 and 205.057 N. Do not conflate 2 kN benchmark with original 0.97217 kN case. Small-displacement saturation receipt 99.9987/99.9995% at 247.489/247.551 N. Actual browser source not accessible from local runtime (GitHub DNS resolution failure); source scripts parsed and real kernels executed. No installed allowable or external validation asserted.
 
@@ -75,9 +81,12 @@ Production 828d769; evidence agents/pu-a1-b2-falsifiers.mjs and agents/pu-a1-b2-
 ### B3 checkpoint
 Production 50e23ae; evidence agents/pu-a1-b3-falsifiers.mjs and agents/pu-a1-b3-evidence.json. 18/18 actual flexible paths, 829 increments, max force residual .000698097 N, max moment .0112874 Nmm. 36 leg comparisons each for five critical falsifiers: engagement/stripping, annular pressure, hole/ligament, punching, condensed rotational equilibrium; four general checks: no locknut credit, invalid footprint no bearing/punching credit, blank inputs remain unassessed, open axial seat zero axial demand. Three sections × three mesh resolutions (24/48/96) all nine paths reached input payload. Maximum 48/96 rod stress differences using larger value denominator: crown .756%, thread 1.639%. Compare prior 12/24 >10% variation; use finer mesh for selected critical cases. Explicit optional rotational stiffness sensitivity is not a solved 3D joint; full-contact trial invalid on negative minimum pressure, no capacity credit. Nominal shear criteria not code rated joint capacities, washer bending is radial strip only, locking and actual local pressure unresolved. B2 original low-preload partial path not claimed solved. Source syntax parsed; Chromium UI replay not established.
 
+### B4 checkpoint
+Production 824786e; evidence agents/pu-a1-b4-falsifiers.mjs and agents/pu-a1-b4-evidence.json. 12/12 actual flexible paths (3/5/8 mm wall × 0/2 MPa × left/both torsion restraint), 896 increments; max force residual .000575903 N, max moment .00968791 Nmm. 5 critical falsifiers: equal/opposite transferred carrier loads, Lamé pressure boundaries, span equilibrium/deflection, torque restraint balance, independent diametral ring. 4 general checks: width scaling, rotation symmetry, missing thickness/unrestrained torque remains unassessed, equal pressure hydrostatic closed-end stress. Ring analytical moment 17395.63528 Nmm vs 17260.78539 at 128 harmonics (.7752%); diametral closure .291401379 vs .291401185 mm (.00006644%). 16/32/64/128 harmonic sweep retained. Benchmark 114.3 mm OD, entered effective width 40 mm, 2 kN/leg, .15 kN payload; 3/5/8 mm walls at 2 MPa both-end torsion restraint give local hoop screens 962.52/347.91/136.53 MPa vs global nominal VM 34.08/20.82/13.38 MPa; ovalization 5.535/1.132/.254%. 3 mm case outside small-deformation range; thick 8 mm ring outside thin-strip approximation; no physical capacity claim. Global one-plane transfer only, baseline loads entered at section, no complete piping code or span-wide stress evaluation. No local-global multiaxial shell combination, pressure stiffness or compliant carrier. Browser replay attempted: Chromium installed, raw.githubusercontent.com DNS unresolved. No deployment or merge.
+
 ## 5. Next five tasks
-1. B4 — 12 carrier shell/global piping configurations, explicit OD/thickness/pressure/temperature/support boundaries; EQ23/24; 5 critical + 2 general falsifiers. Distinguish shell local screening from qualified resistance, carry over unresolved transverse compatibility.
-2. B5 — 30 end-to-end configurations, all 22 original equation topics plus carrier mechanisms, browser UI/interop, integrated warning and export consistency; 7 falsifiers.
-3. IR — independent three-level engineering assessment, original-source and hand benchmarks; owner confirmation before onboarding.
-4. Findings reconciliation — all 20 original work packages, no unsupported closure, resolve or disclose unresolved transverse moment, preload retention and original low-preload path.
-5. Release reconciliation — full regression, UI/exports and owner approval, no merge without explicit Approved.
+1. B5 — 30 end-to-end configurations, 24 equation topics, integrated warning/figure/export consistency, actual browser replay if accessible and minimum five critical/two general falsifiers. Include missing data, failed equilibrium and peak stage warning persistence; reconcile all prior solver modes.
+2. IR — independent three-level assessment, independent shell/contact benchmark and original-source/hand calculations; owner confirmation before onboarding.
+3. Findings reconciliation — map all 20 original work packages to evidence and unresolved limitations; prioritize true transverse contact, effective ring width/shell feedback, preload retention and low-preload path.
+4. Targeted correction — consolidate IR-confirmed defects in substantial batch, rerun 30 configurations and critical falsifiers; do not claim unsupported capacity.
+5. Release reconciliation — final cross-mode UI/exports/CI and owner decision. No merge without explicit Approved.
