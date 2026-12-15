@@ -9,12 +9,12 @@
 |Branch|feat/cl-a1-coupled-mechanics-r02|
 |Base|8a4207aa2a02eca79b338548432a60238e2952f3|
 |Production checkpoint|B1 source authority commit (this report); parent d53bcc7c78905d3a6a16b74b4a2758a41f2eac5c|
-|Current stage|B1 implemented; source authority and source replay validated; independent changed-only return pending|
+|Current stage|B2 initiated; owner-authorized concept revision verified; production implementation in progress|
 |Last completed stage|B1 source authority, geometry references, historical reconstruction|
 |Engineering status|20 drawing configurations; 52 series-specific OD records; 108/108 historical torque and 126/126 legacy reference comparisons. Source errors preserved. Actual CL-S1/S2 geometry and physical joint/contact mechanics remain unresolved.|
-|EXACT_NEXT_ACTION|B2 unify opposed-ear, bolt and toe contact compatibility; execute independent source-delta review without redoing Stage 1. No merge.|
+|EXACT_NEXT_ACTION|Implement unified opposed-ear/bolt/toe compatibility and persistent tightening with five B1 corrections; retain service handoff and independent references. No merge.|
 
-**Handover in 60 seconds:** B1 separates immutable imported source identities from editable actual design inputs. Explicit source record selection applies only width/thickness or selected OD; no bolt, torque, material or stiffness autofill. Actual case, complete source library and warnings persist through save/reopen/export. Nine legacy structural references are reconstructed from original dimensions and loads; 16 erroneous modern summary rows and 232 original error cells remain invalid. Highest risk: opposed-ear/bolt/toe compatibility is still not solved and local pressure peaks remain mesh-sensitive. B2 is next; no merge.
+**Handover in 60 seconds:** Owner authorized B2. Concept updated in the existing roadmap. B1 changed-only AI review reported 288/288 arithmetic and 10/15 source authority challenges; five residual defects remain open. The highest risk is incompatible one-way toe reactions. Implement opposed-ear compatibility in the existing radial and coupled service assembly, explicit tightening history and source warnings, then execute independent falsifiers. Production baseline 1e912524; no merge.
 
 ## 1. Mission and engineering intent
 Deliver actual preload/contact compatibility, not a fixed correction factor. Compare membrane versus local frame and eventually an independent nonlinear shell/solid solver. No hidden physical inputs, no gate or universal torque, no PU-A1 or PG-B2 inheritance, no merge. Keep private drawing variants and historical input provenance explicit. 
@@ -230,3 +230,7 @@ IR2 ISS-015: source mapping corrected and producer-validated, independent B1 del
 
 ### Next substantial batches
 B2 opposed ear/bolt/toe compatibility (20 preload,12 tightening sequences,12 settlement/opening,6 eccentric cases); B3 persistent signed history (24 paths,3+ meshes,12 independent references); B4 parent shell and actual structure (24 structural,12 shell references); B5 integrated deployed browser (20 cases,10 negative controls,15 runtime mirror pairs); B6 physical calibration if measurements supplied (5 cases + 2 repeats). B2 replaces downstream prying correction with coupled compatibility; source IDs first because wrong actual geometry corrupts stiffness. No merge.
+
+
+## 11. B2 initialization — 15 December 2026
+Owner authorized B2 and requested concept update before implementation. Existing roadmap revised and read back: https://docs.google.com/document/d/1RLm41vJCYBrLEzPujD0vbGr_0E6WBsUhowM8PrASlss/edit. Production baseline 1e912524a1cc48297de9622d9037661022608c4e. PR remains draft, unmerged. Frozen Stage 1 and Stage 2 retained. B1 changed-only return reported 288 independent arithmetic comparisons and 10/15 source challenges; not a new blind review. Reconcile IR2 ISS-020 historical lookup lineage, ISS-021 legacy/schema bypass, ISS-022 stale reference fields, ISS-023 overall drawing temperature limit, ISS-024 SS/DSS foil applicability. All five open at initialization. B2 design: sum opposed-ear flexibility matrices, common toe reaction, connector locked-shortening and signed gap, shared residual and service handoff, sequence with locked previous connectors, no downstream prying multiplier. Retain analytical and existing curved-frame references. Targets 20 preload + 12 tightening sequences + 12 settlement/opening + 6 eccentric checks; five B1 defect controls; 6 critical/2 general falsifiers. Physical and deployed proof outstanding. Existing baseline workflows include failures unrelated in name to CL-A1; causality not investigated. No production changes in this report-only initialization.
