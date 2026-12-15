@@ -1,0 +1,20 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import {normalizeSource} from '../converters/engineering-calculations/supports/cl-a1/source-authority.mjs';
+import {changeSelection,markManual,refreshLinkedBand,resetLinked} from '../converters/engineering-calculations/supports/cl-a1/linked-inputs.mjs';
+import {populateSourceTrials} from '../converters/engineering-calculations/supports/cl-a1/preliminary-inputs.mjs';
+import {installationTargets} from '../converters/engineering-calculations/supports/cl-a1/installation-targets.mjs';
+import {captureInstallation,applyInstallationProfile} from '../converters/engineering-calculations/supports/cl-a1/installation-profiles.mjs';
+const db=normalizeSource(JSON.parse(fs.readFileSync(process.env.CL_A1_EMP03_SOURCE,'utf8'))),snapshot=JSON.stringify(db);
+const areas=new Map([[12,84.3],[20,245],[24,353],[30,561]]),pitch=new Map([[12,1.75],[20,2.5],[24,3],[30,3.5]]);let n=0;
+const eq=(a,b)=>{assert.deepEqual(a,b);n++},near=(a,b,t=1e-9)=>{assert.ok(Number.isFinite(a)&&Math.abs(a-b)<=t*Math.max(1,Math.abs(b)),`${a} != ${b}`);n++};
+function fresh(nps){const b={geometry:{},sourcePopulationPending:true};changeSelection(b,db,'nps',nps);const s={serviceModel:'empirical',source:{pipeMaterial:'CS'},bands:[b],loads:{},offset:[null,null,null]};populateSourceTrials(s,db);return {s,b};}
+test('coarse geometry and separate historical screen; 20 drawing rows and manual/roundtrip cases',()=>{
+ for(const d of db.drawing){const {b}=fresh(d.nps);markManual(b,'empirical.pinstall',3);for(const q of b.empirical.groups){eq(q.areaMode,'coarse');eq(q.pitch,pitch.get(d.bolt));near(q.area,areas.get(d.bolt),.002);eq(q.allow,undefined);}
+ const h=3*b.geometry.radius*d.width;for(const r of installationTargets(b).installation.bolts){near(r.force,h/r.count);near(r.stress,r.force/b.empirical.groups[r.split-1].area);eq(r.utilization,null);eq(r.historicalScreen.criterion,225);near(r.historicalScreen.ratio,r.stress/225);eq(r.historicalScreen.sourceId,db.historicalBasis.sourceId);}
+ const reopened=JSON.parse(JSON.stringify(b));refreshLinkedBand(reopened,db);eq(reopened,b);}
+ const {s,b}=fresh(10);let t=installationTargets(b);near(t.installation.hoopPerSplit,32772);near(t.installation.bolts[0].torque,78.6528);near(t.installation.bolts[0].stress,388.90960845963366);near(t.installation.bolts[0].historicalScreen.ratio,1.7284871487094828);eq(t.installation.bolts[0].utilization,null);eq(t.warnings.filter(w=>w.includes('exceeds historical')).length,2);
+ markManual(b,'empirical.groups.0.allow',500);t=installationTargets(b);near(t.installation.bolts[0].utilization,t.installation.bolts[0].stress/500);eq(t.installation.bolts[1].utilization,null);
+ markManual(b,'empirical.groups.0.pitch',1.5);refreshLinkedBand(b,db);eq(b.empirical.groups[0].pitch,1.5);near(b.empirical.groups[0].area,Math.PI/4*(12-.9382*1.5)**2);const prof=captureInstallation(b,'fine pitch');eq(prof.groups[0].areaMode,'metric');eq(prof.groups[1].areaMode,'coarse');b.empirical.groups[0].actualForce=1234;applyInstallationProfile(b,prof,db);eq(b.empirical.groups[0].actualForce,1234);eq(b.empirical.groups[0].pitch,1.5);eq(b.empirical.groups[1].pitch,1.75);
+ const c=fresh(10).b;changeSelection(c,db,'nps',20);eq(c.empirical.groups[0].pitch,2.5);near(c.empirical.groups[0].area,245,.002);markManual(c,'empirical.groups.0.d',13);refreshLinkedBand(c,db);eq(c.empirical.groups[0].pitch,null);eq(c.empirical.groups[0].area,null);resetLinked(c,'empirical.groups.0.d',db);eq(c.empirical.groups[0].pitch,2.5);markManual(c,'empirical.groups.0.area',250);changeSelection(c,db,'nps',24);eq(c.empirical.groups[0].area,250);eq(c.empirical.groups[1].pitch,3);changeSelection(c,db,'historicalStrengthScreen',false);eq(installationTargets(c).installation.bolts[0].historicalScreen,undefined);changeSelection(c,db,'historicalStrengthScreen',true);refreshLinkedBand(c,null);eq(c.linkedInputs.historicalStrengthReference,undefined);
+ eq(JSON.stringify(db),snapshot);console.log(JSON.stringify({checks:n}));
+});

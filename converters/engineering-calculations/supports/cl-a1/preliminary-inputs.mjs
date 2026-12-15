@@ -17,6 +17,9 @@ export function populateSourceTrials(state,db,{force=false}={}){
   const materials=['actualFit.bandMaterial','actualFit.fastenerMaterial'].map(fill);if(materials.some(Boolean))l.materialTrial=true;
   const pressures=pressurePaths.map(fill);if(pressures.some(Boolean))l.pressureMode='selected';
   const install=[0,1].flatMap(i=>['count','K','prev'].map(k=>`empirical.groups.${i}.${k}`)).map(fill);if(install.some(Boolean))l.installTrial=true;
+  // The coarse-thread basis is visible and editable. Actual allowables are never inferred.
+  for(let i=0;i<2;i++){const q=b.empirical.groups[i],prefix=`empirical.groups.${i}.`;if(q.areaMode==null&&fill(prefix+'area')){q.areaMode=missing(q.pitch)?'coarse':'metric';if(q.areaMode==='coarse')fill(prefix+'pitch');}}
+  if(l.historicalStrengthScreen==null&&b.empirical.groups.some(q=>missing(q.allow)))l.historicalStrengthScreen=true;
   refreshLinkedBand(b,db);delete b.sourcePopulationPending;activated=true;
  }
  // A shared load trial uses one source case, never a sum over bands. Existing selected
