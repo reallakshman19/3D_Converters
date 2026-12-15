@@ -2,12 +2,17 @@
 import {sourceReceipt} from './source-authority.mjs';
 const finite=v=>typeof v==='number'&&Number.isFinite(v),pos=v=>finite(v)&&v>0;
 export function modernStructuralAudit(db){
- const x=db?.modernAudit;if(!x)return null;
- const source=db.sources?.find(s=>s.id===x.sourceId);
- if(x.schema!=='CL-A1.modern-audit.v1'||!source||source.sha256!==x.sourceSha256||!Array.isArray(x.records))return {warning:'Modern audit source identity invalid; original records retained.',rows:[]};
- const rows=x.records.map(r=>{const original=db.historicalStructural?.find(v=>v.id===r.id),out={id:r.id,nps:r.nps,warnings:[]};
+ const originals=db?.historicalStructural??[],x=db?.modernAudit;
+ if(!db)return null;
+ const source=db.sources?.find(s=>s.id===x?.sourceId);
+ const valid=x?.schema==='CL-A1.modern-audit.v1'&&source&&source.sha256===x.sourceSha256&&Array.isArray(x.records);
+ const records=valid?x.records:[],byId=new Map();
+ for(const r of records){if(!r||typeof r!=='object')continue;const list=byId.get(r.id)??[];list.push(r);byId.set(r.id,list);}
+ const rows=originals.map(original=>{const matches=byId.get(original.id)??[],r=matches[0],out={id:original.id,nps:original.nps,source:sourceReceipt(db,original),originalResults:original.results,warnings:[]};
  try{
- if(!original||r.sourceSha256!==source.sha256||original.sourceId!==source.id||original.nps!==r.nps)throw Error('Modern source record identity mismatch.');
+ if(!valid)throw Error('Modern audit evidence absent or source identity invalid; original record retained.');
+ if(matches.length!==1)throw Error(matches.length?'Duplicate modern audit records; no ambiguous recalculation.':'Modern audit record missing; original record retained.');
+ if(r.sourceSha256!==source.sha256||original.sourceId!==source.id||original.nps!==r.nps)throw Error('Modern source record identity mismatch.');
  const v=k=>r.cells?.[k]?.cell===k?r.cells[k].value:null,L=r.loadRow,G=r.geometryRow,A=r.axialRow,C=r.combinedRow,W=r.weldRow;
  if(![L,G,A,C,W].every(Number.isInteger)||[v('C'+L),v('B'+G),v('C'+A),v('B'+C),v('C'+W)].some(n=>n!==r.nps))throw Error('Nominal row identity mismatch.');
  const area=v('U'+G),fy=v('K12'),gamma=v('K23'),height=v('K16'),vertical=v('L'+L),longitudinal=v('N'+L),circumferential=v('P'+L);
@@ -20,5 +25,6 @@ export function modernStructuralAudit(db){
  if(v('E'+C)!==vertical)out.warnings.push('Combined check uses different vertical design load from the matching nominal row.');
  out.warnings.push('Axial yield screen based on recorded gross area only. Actual plate locations, net area, stiffeners and weld layout not established; no bending/weld/shear capacity or overall safe verdict inferred from error or cached Safe cells.');
  }catch(e){out.warnings.push(e.message)}return out;});
- return {rows,warning:'Original workbook values are audit evidence, not authoritative geometry or capacity. Corrected values use independent dimensional equations; explicit plate geometry is required for full normal-stress recovery.'};
+ const orphanIds=[...byId.keys()].filter(id=>!originals.some(r=>r.id===id));
+ return {rows,orphanIds,warning:'Original workbook values are audit evidence, not authoritative geometry or capacity. Corrected values use independent dimensional equations; explicit plate geometry is required for full normal-stress recovery.'};
 }
