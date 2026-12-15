@@ -16,12 +16,12 @@ export function plateSection(plates){
  return {A,cx,cy,Ix,Iy,Ixy,det,cells,filledRectangle:cells.length===(xs.length-1)*(ys.length-1),overlapArea:sum(plates,p=>p.width*p.depth)-A};
 }
 export function checkPlateSection(load,config,transfer){
- if(!config||!pos(config.allow)||!finite(config.z))throw Error('Enter actual cut Z and elastic normal stress limit.');
+ if(!config||!finite(config.z))throw Error('Enter actual cut Z.');
  const s=plateSection(config.plates),l=transfer(load,[-s.cx,-s.cy,-config.z]);
  // Integral sigma*x = -My, integral sigma*y = Mx.
  const a=(-l.My*s.Ix-l.Mx*s.Ixy)/s.det,b=(l.Mx*s.Iy+l.My*s.Ixy)/s.det;
  const points=s.cells.flatMap(p=>[p.x0,p.x1].flatMap(x=>[p.y0,p.y1].map(y=>({x,y,stress:l.Fz/s.A+a*(x-s.cx)+b*(y-s.cy)}))));
  const min=Math.min(...points.map(p=>p.stress)),max=Math.max(...points.map(p=>p.stress)),peak=Math.max(Math.abs(min),Math.abs(max));
  const {cells,...properties}=s;
- return {...properties,wrench:l,gradient:{x:a,y:b},normalMin:min,normalMax:max,peak,utilization:peak/config.allow,axialElasticLimit:s.A*config.allow,points,warning:'Elastic normal stress at actual rectangular plate union; all entered plates assumed fully connected at the cut. Shear, torsion, local buckling, weld and connection capacity are separate, not inferred from area or polar inertia.'};
+ return {...properties,wrench:l,gradient:{x:a,y:b},normalMin:min,normalMax:max,peak,utilization:pos(config.allow)?peak/config.allow:null,axialElasticLimit:pos(config.allow)?s.A*config.allow:null,points,warning:'Elastic normal stress at actual rectangular plate union; all entered plates assumed fully connected at the cut. Shear, torsion, local buckling, weld and connection capacity are separate, not inferred from area or polar inertia.'};
 }

@@ -13,7 +13,7 @@ export function rectangleTorsion(width,depth,terms){
 }
 export function cutBasis(c){
  const {width,depth,allow,samples,terms}=c;
- if(![width,depth,allow].every(pos)||!Number.isInteger(samples)||samples<2||samples%2||samples>80||!Number.isInteger(terms)||terms<5||terms>150)throw Error('Cut requires positive rectangular dimensions and stress limit, even grid 2–80, torsion terms 5–150, and an explicit numerical resolution.');
+ if(![width,depth].every(pos)||!Number.isInteger(samples)||samples<2||samples%2||samples>80||!Number.isInteger(terms)||terms<5||terms>150)throw Error('Cut requires positive rectangular dimensions, even grid 2–80, torsion terms 5–150, and an explicit numerical resolution.');
  const A=width*depth,Ix=width*depth**3/12,Iy=depth*width**3/12,t=rectangleTorsion(width,depth,terms),points=[];
  for(let i=0;i<=samples;i++)for(let j=0;j<=samples;j++){const x=width*(i/samples-.5),y=depth*(j/samples-.5),[torsionX,torsionY]=t.shear(x,y,1);points.push({x,y,torsionX,torsionY,vx:1.5/A*(1-(2*x/width)**2),vy:1.5/A*(1-(2*y/depth)**2)})}
  return {A,Ix,Iy,J:t.J,points,allow};
@@ -22,7 +22,7 @@ export function evaluateCut(l,b){
  if(!l||!keys.every(k=>finite(l[k])))throw Error('Enter six finite signed loads.');
  const {A,Ix,Iy,J,points,allow}=b;let peak=null,lo=Infinity,hi=-Infinity;
  for(const p of points){const {x,y}=p,normal=l.Fz/A+l.Mx*y/Ix-l.My*x/Iy,tx=l.Fx*p.vx+l.Mz*p.torsionX,ty=l.Fy*p.vy+l.Mz*p.torsionY,equivalent=Math.hypot(normal,Math.sqrt(3)*Math.hypot(tx,ty));lo=Math.min(lo,normal);hi=Math.max(hi,normal);if(!peak||equivalent>peak.equivalent)peak={x,y,normal,tx,ty,equivalent};}
- return {A,Ix,Iy,J,peak,utilization:peak.equivalent/allow,normalRange:[lo,hi],warning:'Rectangular beam cut, signed same-point elastic stress; sampled peak, Saint-Venant torsion and parabolic transverse shear. No local plate/gusset buckling, joint flexibility, weld or load sharing authority.'};
+ return {A,Ix,Iy,J,peak,utilization:pos(allow)?peak.equivalent/allow:null,normalRange:[lo,hi],warning:'Rectangular beam cut, signed same-point elastic stress; sampled peak, Saint-Venant torsion and parabolic transverse shear. No local plate/gusset buckling, joint flexibility, weld or load sharing authority.'};
 }
 export function sectionCut(l,c){return evaluateCut(l,cutBasis(c));}
 export function recoverCuts(c,coupled,reactions,transfer){

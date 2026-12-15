@@ -98,11 +98,11 @@ function transfer(loads,offset){
 }
 
 function sectionStress(l,s){
-  if(!["A","Zx","Zy","Avx","Avy","Zt","allow"].every(k=>positive(s[k])))throw Error("Enter actual section properties and screening stress limit.");
+  if(!["A","Zx","Zy","Avx","Avy","Zt"].every(k=>positive(s[k])))throw Error("Enter actual section properties.");
   const normal=Math.abs(l.Fz)/s.A+Math.abs(l.Mx)/s.Zx+Math.abs(l.My)/s.Zy;
   const shear=Math.hypot(l.Fx/s.Avx,l.Fy/s.Avy)+Math.abs(l.Mz)/s.Zt;
   const equivalent=Math.hypot(normal,Math.sqrt(3)*shear);
-  return {normal,shear,equivalent,utilization:equivalent/s.allow,warning:"Conservative symmetric-section elastic screen; no buckling or local connection failure."};
+  return {normal,shear,equivalent,utilization:positive(s.allow)?equivalent/s.allow:null,warning:"Conservative symmetric-section elastic screen; no buckling or local connection failure."};
 }
 
 function weldGroup(l,segments,allow){return elasticWeldGroup(l,segments,allow,transfer);}

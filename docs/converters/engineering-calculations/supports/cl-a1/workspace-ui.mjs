@@ -6,7 +6,7 @@ export function setupWorkspaceUI(doc){
  for(const b of doc.querySelectorAll('[data-open-workspace]'))b.onclick=()=>select(b.dataset.openWorkspace);
  select('design');
 }
-export function showQuickResults(host,result,fmt){
+export function showQuickResults(host,result,fmt,state){
  host.replaceChildren();const doc=host.ownerDocument,add=(label,value)=>{const d=doc.createElement('div'),l=doc.createElement('small'),v=doc.createElement('strong');l.textContent=label;v.textContent=value;d.append(l,v);host.append(d)};
  if(!result){add('Calculation state','Enter inputs / calculate');return;}
  const util=v=>v==='unbounded'?'Unbounded':typeof v==='number'&&Number.isFinite(v)?fmt(v*100)+'%':'Unknown';
@@ -14,7 +14,7 @@ export function showQuickResults(host,result,fmt){
  if(result.mode==='empirical'){
   const e=result.empiricalDesign,g=e.grip?.combined;
   add('Minimum pressure grip utilization',util(g?.minUtilization));add('Maximum pressure grip utilization',util(g?.maxUtilization));
-  add('Weld equivalent stress',value(result.weld?.maximum,'MPa'));add('Section equivalent lower bound',value(e.combined?.lowerBound,'MPa'));
+  add('Weld equivalent stress',result.weld?value(result.weld.maximum,'MPa'):!state?.welds?.length?'Select weld geometry':'Check weld geometry / loads');add('Section equivalent lower bound',e.combined?value(e.combined.lowerBound,'MPa'):!state?.empiricalPlate?.plates?.length?'Select shoe section':'Check cut Z / loads');if(result.weld||e.combined)add('Strength assessment',result.weld?.utilization==null||e.combined?.utilization==null?'Stress available; missing or unselected criterion':'Conditional elastic screening');
   if(e.envelope){add('Min pressure — largest known screen',util(e.envelope.summary.min.governing?.utilization));add('Max pressure — largest known screen',util(e.envelope.summary.max.governing?.utilization));}
  }else{add('Service model',result.mode??'Reference');add('Grip utilization',util(result.contact?.utilization));add('Weld equivalent stress',value(result.weld?.maximum,'MPa'));add('Section equivalent stress',value(result.section?.equivalent,'MPa'));}
  add('Interpretation','Conditional screens — see results');

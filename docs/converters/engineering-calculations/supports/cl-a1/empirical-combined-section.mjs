@@ -8,7 +8,7 @@ export function combinedSection(section,config){
  const shearMeanSquare=(l.Fx*l.Fx+l.Fy*l.Fy)/(A*A)+l.Mz*l.Mz/(A*(Ix+Iy));
  const rms=Math.sqrt(Math.max(0,normalMeanSquare)+3*shearMeanSquare);
  const lowerBound=Math.max(section.peak,rms);
- const out={rms,lowerBound,utilization:lowerBound/config.allow,rectangle:null,warnings:[],warning:'Conditional on the elastic beam normal stress field, equilibrium lower bound on peak equivalent stress, not an upper bound. Exceedance proves the entered elastic limit cannot be met by this section; a smaller ratio does not establish resistance.'};
+ const out={rms,lowerBound,utilization:Number.isFinite(config.allow)&&config.allow>0?lowerBound/config.allow:null,rectangle:null,warnings:[],warning:'Conditional on the elastic beam normal stress field, equilibrium lower bound on peak equivalent stress, not an upper bound. Exceedance proves the entered elastic limit cannot be met by this section; a smaller ratio does not establish resistance.'};
  if(config.combined==null)return out;
  try{
   const xmin=Math.min(...section.points.map(p=>p.x)),xmax=Math.max(...section.points.map(p=>p.x)),ymin=Math.min(...section.points.map(p=>p.y)),ymax=Math.max(...section.points.map(p=>p.y));

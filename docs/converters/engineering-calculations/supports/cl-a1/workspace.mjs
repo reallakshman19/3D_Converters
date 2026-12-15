@@ -1,3 +1,5 @@
+import {syncAssembly,torqueComparison} from './design-basis.mjs';
+import {renderDesignBasis} from './design-basis-view.mjs';
 import {populateSourceTrials} from './preliminary-inputs.mjs';
 import {refreshTemplate} from './structural-template.mjs';
 import {renderStructuralTemplate} from './structural-template-view.mjs';
@@ -16,7 +18,7 @@ import {distributeTwoBands} from './distribution.mjs';
 const $=id=>document.getElementById(id);
 const blankBolt=()=>({mode:'force',k:null,area:null,loss:null,force:null,torque:null,prev:null,d:null,K:null,delta:null});
 const blankBand=()=>({sourcePopulationPending:true,geometry:{},installation:{mode:'closure'},mu:null,splits:[[blankBolt()],[blankBolt()]]});
-const empty=()=>({schema:'CL-A1.R02',serviceModel:'empirical',inputPopulationMode:'trial',source:{},bands:[blankBand()],loads:{},offset:[null,null,null],section:{},welds:[],weldAllow:null});
+const empty=()=>({schema:'CL-A1.R02',serviceModel:'empirical',inputPopulationMode:'trial',assemblyBasis:'drawing',source:{},bands:[blankBand()],loads:{},offset:[null,null,null],section:{},welds:[],weldAllow:null});
 let state=empty(), result=null, library=null;
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
 function stale(){result=null;showQuickResults($('quick-results'),null,fmt);$('output').textContent='Inputs changed; calculate to refresh.'}
@@ -41,7 +43,7 @@ function renderBolt(host,b,mode,index,remove,local){
  fields(grid(d),b,[...boltFields,...modeFields[mode],...(local?[['eccentricity','Bolt radial eccentricity beyond band OD (mm)']]:[])]);action(d,'Remove bolt',remove);
 }
 function renderBand(host,b,i){
- if(state.serviceModel==='empirical'){renderEmpiricalBand(host,b,i,library,{source:state.source,download,el,field,fields,grid,action,warning,stale,render,textField,table,replaceBand:v=>{state.bands[i]=v},remove:()=>state.bands.splice(i,1)});return;}
+ if(state.serviceModel==='empirical'){renderEmpiricalBand(host,b,i,library,{source:state.source,assemblyLinked:state.assemblyBasis==='drawing'&&b.assemblyCompanion,download,el,field,fields,grid,action,warning,stale,render,textField,table,replaceBand:v=>{state.bands[i]=v},remove:()=>{state.assemblyBasis='independent';state.bands.splice(i,1)}});return;}
  const d=el('details');d.open=true;d.append(el('summary','Clamp band '+(i+1)));host.append(d);
  fields(grid(d),b.geometry,geometryFields);
  if(!b.contactModel)b.contactModel='membrane';
@@ -86,6 +88,9 @@ function render(){
  action(g,'Populate missing inputs from source trials',()=>populateSourceTrials(state,library,{force:true}));
  const note=el('p','Preliminary trials populate missing drawing fit, historical pressure, installation count and workbook loads; verify against actual configuration. Manual inputs and measured installation are retained. Select actual shoe topology and strength criteria separately.');note.style.gridColumn='1/-1';g.append(note);
  if(state.inputPopulationMode==='trial')populateSourceTrials(state,library);
+ syncAssembly(state,library,blankBand);
+ if(state.inputPopulationMode==='trial')populateSourceTrials(state,library);
+ renderDesignBasis($('service-model'),state,library,{el,grid,field,fields,action,table,render,stale});
  }
  state.bands.forEach((b,i)=>renderBand($('bands'),b,i));
  if(state.serviceModel==='empirical')renderServiceInputs($('loads'),$('offset'),state,{el,action,stale,grid,field,render,library});else{
@@ -166,7 +171,7 @@ function installationEvidence(host,b){
  if(b.installed?.failedStep)warning(host,'Unresolved installation step '+b.installed.failedStep+': '+b.installed.reason);
 }
 function renderResult(){
- const templateWarnings=state.serviceModel==='empirical'?refreshTemplate(state):[];result=calculate(state);result.warnings.push(...templateWarnings);showQuickResults($('quick-results'),result,fmt);const host=$('output');host.replaceChildren();warning(host,result.authority);if(result.mode==='empirical'){showEmpiricalDesign(host,result,{el,table,warning,fmt});return result;}coupledResults(host,result.coupled);for(const w of result.sourceAuthority?.warnings??[])warning(host,w);for(const [j,v] of (result.sourceAuthority?.bands??[]).entries())for(const w of v.warnings)warning(host,'Band '+(j+1)+': '+w);
+ const templateWarnings=state.serviceModel==='empirical'?refreshTemplate(state):[];result=calculate(state);result.warnings.push(...templateWarnings);showQuickResults($('quick-results'),result,fmt,state);const host=$('output');host.replaceChildren();warning(host,result.authority);if(result.mode==='empirical'){host.append(el('h3','Drawing torque and calculated installation targets'));table(host,state.bands.flatMap((b,i)=>{const t=torqueComparison(b,library,result.empiricalDesign.bands[i]?.result?.installation??result.empiricalDesign.bands[i]?.installationScreen?.installation);return [['Band '+(i+1)+' drawing torque reference (Nm)',t.drawingReference],...t.splitTargets.map(x=>['Band '+(i+1)+' split '+x.split+' calculated torque per bolt (Nm)',x.perBolt])]}));warning(host,'Drawing torque reference basis unverified; not a per-bolt target or pressure substitute.');const seen=new Set();showEmpiricalDesign(host,result,{el,table,warning:(h,w)=>{if(w&&!seen.has(w)){seen.add(w);warning(h,w)}},fmt});return result;}coupledResults(host,result.coupled);for(const w of result.sourceAuthority?.warnings??[])warning(host,w);for(const [j,v] of (result.sourceAuthority?.bands??[]).entries())for(const w of v.warnings)warning(host,'Band '+(j+1)+': '+w);
  result.bands.forEach((b,i)=>{const d=el('section');host.append(d);d.append(el('h3','Band '+(i+1)));table(d,[['Installed hoop force (N)',b.installed?.H],['Retained hoop force (N)',b.service?.H],['Integrated contact normal (N)',b.normal],[state.bands[i].contactModel==='local'?'Mean contact pressure (MPa)':'Uniform pressure (MPa)',b.pressure],['Band membrane stress (MPa)',b.bandMembrane],['Pipe inner hoop stress (MPa)',b.pipeHoopInner],['Contact state',b.service?.contact]]);
  if(state.bands[i].contactModel==='local'){if(b.service?.converged)localPlot(d,b,state.bands[i].geometry);const s=b.service;if(s)table(d,[['Equilibrium residual (N equivalent)',s.residual],['Peak contact pressure (MPa)',s.converged?s.peakPressure:null],['Active contact area (mm²)',s.converged?s.activeArea:null],['Pipe Y displacement (mm)',s.pipeDisplacement[0]],['Pipe Z displacement (mm)',s.pipeDisplacement[1]],['Band reaction Y (N)',s.pipeReaction[0]],['Band reaction Z (N)',s.pipeReaction[1]]]);if(b.installed?.prescribedTargets)table(d,b.installed.prescribedTargets.map((v,j)=>['Prescribed target '+(j+1)+' (N)',v]));if(b.installed?.imbalances)table(d,b.installed.imbalances.map(v=>['Unbalanced half '+v.half+' moment (N·mm)',v.moment]));}else circlePlot(d,b,state.bands[i].geometry);if(b.bolts)table(d,b.bolts.flatMap((s,j)=>s.map((v,k)=>['Split '+(j+1)+' bolt '+(k+1)+' · N / MPa',fmt(v.force)+' / '+fmt(v.stress)])));
  if(state.bands[i].contactModel==='local')installationEvidence(d,b);
@@ -191,7 +196,7 @@ function isObject(v){return v&&typeof v==='object'&&!Array.isArray(v)}
 function validCase(v){return isObject(v)&&v.schema==='CL-A1.R02'&&(!v.serviceModel||['independent','coupled','empirical'].includes(v.serviceModel))&&(!v.coupled||isObject(v.coupled))&&isObject(v.source)&&isObject(v.loads)&&isObject(v.section)&&(!v.web||isObject(v.web))&&Array.isArray(v.offset)&&v.offset.length===3&&Array.isArray(v.bands)&&v.bands.every(b=>isObject(b)&&isObject(b.geometry)&&isObject(b.installation)&&Object.hasOwn(modeFields,b.installation.mode)&&(!b.contactModel||['membrane','local'].includes(b.contactModel))&&(!b.local||isObject(b.local))&&(!b.lugs||(Array.isArray(b.lugs)&&b.lugs.length===2&&b.lugs.every(isObject)))&&Array.isArray(b.splits)&&b.splits.length===2&&b.splits.every(s=>Array.isArray(s)&&s.every(isObject)))&&Array.isArray(v.welds)&&v.welds.every(isObject)}
 $('source-import').onchange=async e=>{try{const next=parseSource(await e.target.files[0].text());library=next;state.sourceLibrary=next;refreshSourceReport();stale();render()}catch(err){warning($('source-report'),err.message)}finally{e.target.value=''}};
 $('distribute').onclick=()=>{try{if(state.bands.some(b=>b.contactModel!=='local'||b.local?.serviceMode!=='force'))throw Error('Choose local contact and absolute band force for both bands.');const d=distributeTwoBands(state.loads,state.bands.map(b=>b.local.stationX));d.forEach((v,j)=>Object.assign(state.bands[j].local,v));stale();render()}catch(e){warning($('output'),e.message)}};
-$('add-band').onclick=()=>{state.bands.push(blankBand());stale();render()};
+$('add-band').onclick=()=>{state.assemblyBasis='independent';state.bands.push(blankBand());stale();render()};
 $('add-weld').onclick=()=>{state.welds.push({});stale();render()};
 $('calculate').onclick=renderResult;
 $('save').onclick=()=>download('CL-A1-R02-case.json',state);

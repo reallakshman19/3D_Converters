@@ -2,7 +2,7 @@
 const finite=v=>typeof v==='number'&&Number.isFinite(v),positive=v=>finite(v)&&v>0;
 const sum=(a,f)=>a.reduce((s,v)=>s+f(v),0),cross=(a,b,c,d)=>a*d-b*c;
 export function elasticWeldGroup(l,segments,allow,transfer){
- if(!positive(allow)||!Array.isArray(segments)||!segments.length)throw Error('Enter actual weld segments and allowable.');
+ if(!Array.isArray(segments)||!segments.length)throw Error('Enter actual weld segments.');
  const rows=segments.map(s=>{
   if(!s||![s.x1,s.y1,s.x2,s.y2].every(finite)||!positive(s.throat))throw Error('Invalid weld coordinates/throat.');
   const dx=s.x2-s.x1,dy=s.y2-s.y1,L=Math.hypot(dx,dy);
@@ -34,5 +34,5 @@ export function elasticWeldGroup(l,segments,allow,transfer){
   return {X,Y,normal,tx,ty,equivalent:Math.hypot(normal,Math.sqrt(3)*Math.hypot(tx,ty))};
  });
  const peak=points.reduce((m,v)=>v.equivalent>m.equivalent?v:m),maximum=peak.equivalent;
- return {A,cx,cy,xx,yy,xy,J,rank,wrench:q,peak,points,maximum,utilization:maximum/allow,warning:'Elastic line-weld equivalent stress screen with explicit effective throat and signed loads; not a code-specific directional weld interaction, fatigue, weld end concentration or connected plate resistance check.'};
+ return {A,cx,cy,xx,yy,xy,J,rank,wrench:q,peak,points,maximum,utilization:positive(allow)?maximum/allow:null,warning:'Elastic line-weld equivalent stress screen with explicit effective throat and signed loads; not a code-specific directional weld interaction, fatigue, weld end concentration or connected plate resistance check.'};
 }

@@ -1,8 +1,10 @@
+import {renderTrialPreset} from './design-basis-view.mjs';
 import {previewTemplate,refreshTemplate} from './structural-template.mjs';
 import {sourceReceipt} from './source-authority.mjs';
 export function renderStructuralTemplate(host,state,db,ui){
  const {el,grid,field,fields,action,warning,table,stale,render}=ui;
  const panel=el('section');panel.className='catalogue-card';host.append(panel);panel.append(el('h3','Linked shoe section and weld template'),el('p','Choose the actual cut topology and dimensions once. Apply to the existing section solver; then linked geometry refreshes automatically. Manual plate/weld edits detach the respective link. Historical workbook dimensions are reference trials only.'));
+ renderTrialPreset(panel,state,db,ui);
  const t=state.shoeTemplate??={};const g=grid(panel);
  function select(k,label,rows){const v=field(g,t,k,label,rows);v.addEventListener('change',()=>{refreshTemplate(state);stale();render()});}
  select('type','Shoe section topology',[['','Select actual topology'],['rectangle','Single rectangular plate'],['twin','Two parallel webs — composite assumption'],['i','I section — web along X'],['box','Closed rectangular box']]);

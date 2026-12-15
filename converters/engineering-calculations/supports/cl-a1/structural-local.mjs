@@ -11,10 +11,10 @@ export function evaluateLug(boltForces,geometry){
 }
 export function evaluateWeb(reaction,geometry){
  const {height,width,thickness,E,unsupportedLength,effectiveLengthFactor,allow}=geometry;
- if(![height,width,thickness,E,unsupportedLength,effectiveLengthFactor,allow].every(pos)||!reaction||!['Fx','Fy','Fz','Mx','My','Mz'].every(k=>finite(reaction[k])))throw Error('Enter actual rectangular web geometry, unsupported length, end factor, material and signed wrench.');
- const A=width*thickness,Ix=width*thickness**3/12,Iy=thickness*width**3/12,Zx=Ix/(thickness/2),Zy=Iy/(width/2),compression=Math.max(0,-reaction.Fz),euler=Math.PI**2*E*Math.min(Ix,Iy)/(effectiveLengthFactor*unsupportedLength)**2;
+ if(![height,width,thickness].every(pos)||!reaction||!['Fx','Fy','Fz','Mx','My','Mz'].every(k=>finite(reaction[k])))throw Error('Enter actual rectangular web geometry and signed wrench.');
+ const A=width*thickness,Ix=width*thickness**3/12,Iy=thickness*width**3/12,Zx=Ix/(thickness/2),Zy=Iy/(width/2),compression=Math.max(0,-reaction.Fz),euler=[E,unsupportedLength,effectiveLengthFactor].every(pos)?Math.PI**2*E*Math.min(Ix,Iy)/(effectiveLengthFactor*unsupportedLength)**2:null;
  const bending=Math.abs(reaction.Mx)/Zx+Math.abs(reaction.My)/Zy,normal=Math.abs(reaction.Fz)/A+bending,shear=1.5*Math.hypot(reaction.Fx,reaction.Fy)/A;
- return {A,Ix,Iy,Zx,Zy,euler,compression,bucklingRatio:compression/euler,normal,shear,equivalent:Math.hypot(normal,Math.sqrt(3)*shear),stressRatio:Math.hypot(normal,Math.sqrt(3)*shear)/allow,warning:'Elastic Euler column and rectangular section screen only. Applied web torsion Mz not included here; use full section and weld-group checks. Not a local plate buckling or code reduction check.'};
+ return {A,Ix,Iy,Zx,Zy,euler,compression,bucklingRatio:pos(euler)?compression/euler:null,normal,shear,equivalent:Math.hypot(normal,Math.sqrt(3)*shear),stressRatio:pos(allow)?Math.hypot(normal,Math.sqrt(3)*shear)/allow:null,warning:'Elastic Euler column and rectangular section screen only. Applied web torsion Mz not included here; use full section and weld-group checks. Not a local plate buckling or code reduction check.'};
 }
 export function localStructure(band,result){
  const out={lugs:[],warnings:[]};

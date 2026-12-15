@@ -8,13 +8,13 @@
 |PR|#457 draft, open; no merge|
 |Branch|feat/cl-a1-coupled-mechanics-r02|
 |Base|8a4207aa2a02eca79b338548432a60238e2952f3|
-|Production checkpoint|R08 linked bolt stress and independent historical screening; parent 2256866c9858172065646ae627fa406d859e014d|
-|Current stage|R08 integrated walkthrough complete; consolidated R09 corrective batch identified|
-|Last completed stage|R08 bolt thread geometry and historical stress-screening separation|
-|Engineering status|R08 full walkthrough: 27 calculation captures, 20 size sweep/160 input invariants, 43 source replays; four critical workflow defects reproduced, not corrected; no production change.|
-|EXACT_NEXT_ACTION|R09 unified assembly/design-basis, demand vs criterion separation, structural trial profile, readiness and warning deduplication in one substantial batch; then independent review. FEA paused.|
+|Production checkpoint|R09 integrated design workflow; parent fce44ad743a759e7ffa64aaf290f9c1c3d69e3a5|
+|Current stage|R09 producer validated; independent review outstanding|
+|Last completed stage|R09-A–D consolidated demand, assembly, profiles and browser walkthrough|
+|Engineering status|349 targeted assertions, 12 paired tests, 9 mutants, 29 native subtests, 60 browser capture states, 10 reopen, 6 mobile and 5 prior browser suites. Actual design limits, physical tests and independent acceptance open.|
+|EXACT_NEXT_ACTION|R09-E independent three-level review and material corrections; original torque basis and physical benchmark correlation unresolved. FEA paused.|
 
-**Handover in 60 seconds:** R08 production checkpoint adecfe87a5ff8d83bbe7491572cb1f3e0f355885 unchanged. Actual integrated browser walkthrough 20 sizes, 27 captures, 160 input invariants, 43 source replays. Confirmed geometry-complete weld/section stress incorrectly requires allowables; initial one band vs drawing two-band basis; irrelevant optional section warning. 16/20 pressure and loads each, 14/20 both; NPS8/10/12 exceed historical 225 MPa. Consolidated R09 concept and evidence in Drive; implement as one batch before independent acceptance, no FEA or merge. Actual geometry/site loads and allowables remain unknown.
+**Handover in 60 seconds:** R09 weld/section/combined/entered/cut/web demand independent of allowable, null ratios, blank optional screens suppressed. Visible default drawing two-band trial for new cases, linked nominal companion with independent measured/manual inputs; shared service load once. Explicit historical twin-web/weld trial for 12 sizes, editable project fallback only to blanks. Assumptions register, result readiness and torque-reference comparison. NPS10 weld 4.0246468 MPa, section lower bound 4.5020068 MPa, min/max grip 9.7129/4.8564%. 349 assertions, 9 mutants, 29 native subtests, 60 captures, 10 reopen and 6 mobile; five previous browser suites passed in independent mode. No physical calibration, actual limits or current independent acceptance. Next R09-E. No merge or FEA expansion.
 
 ## 1. Mission and engineering intent
 Deliver actual preload/contact compatibility, not a fixed correction factor. Owner requires empirical completion first; later independent 2D continuum FEA, not shell development. Existing membrane, local frame and modal wall retained as references. No hidden physical inputs, no gate or universal torque, no PU-A1 or PG-B2 inheritance, no merge. Keep private drawing variants and historical input provenance explicit.
@@ -44,21 +44,21 @@ The two-dimensional local formulation uses an elastic frame and convex tension/c
 |R07 unified preliminary input workflow|P0|VALIDATED|R07|282 assertions, 7 mutants, 27 native subtests and 103 browser checks across four sequences|
 |R08 bolt area and historical screening|P0|VALIDATED|R08|445 assertions, 8 mutants, 28 native subtests, 82 browser checks across three sequences|
 |R08 full walkthrough|P0|DONE|R09 audit|27 calculation captures, 160 input invariants, 43 replay records; four critical failures found|
-|R09 integrated design-basis and calculation readiness|P0|ACCEPTED|R09 plan|Unified corrective batch proposed; production changes not started|
+|R09 integrated design-basis and calculation readiness|P0|VALIDATED|R09-A–D|349 assertions, 12 pairs, 9 mutants, 29 native, 60 capture states, 10 reopen, 6 mobile|
 |R05 source-linked installation/load trial|P0|VALIDATED|R05|610 assertions, 80 original workbook cells, 8 mutants, 24 native and 21 browser checks|
 
 ## 3. Engineering item register
 |ID|Type|Priority|Status|Summary|Current PR?|
 |---|---|---|---|---|---|
 |DEC-001|Design|P0|IMPLEMENTED|Independent CL-A1 workspace and membrane reference|Yes|
-|ISS-R09-01|Mechanics/UI|P0|ACCEPTED|Weld stress suppressed solely by missing allowable even with geometry and loads|Yes|
-|ISS-R09-02|Mechanics/UI|P0|ACCEPTED|Plate and combined stress suppressed by missing allowable; separate stress and ratio|Yes|
-|ISS-R09-03|Assembly|P0|ACCEPTED|Fresh one-band case differs from two-band drawing basis; expose explicit assembly selection|Yes|
-|ISS-R09-04|UI|P1|ACCEPTED|Disconnected structural template actions; consolidate into editable profile|Yes|
-|ISS-R09-05|UI|P1|ACCEPTED|Unused optional section raises irrelevant warning|Yes|
-|IMP-R09-06|UI|P1|ACCEPTED|Deduplicate assumptions and provide result-specific readiness|Yes|
+|ISS-R09-01|Mechanics/UI|P0|VALIDATED|Weld stress suppressed solely by missing allowable even with geometry and loads|Yes|
+|ISS-R09-02|Mechanics/UI|P0|VALIDATED|Plate and combined stress suppressed by missing allowable; separate stress and ratio|Yes|
+|ISS-R09-03|Assembly|P0|VALIDATED|Fresh one-band case differs from two-band drawing basis; expose explicit assembly selection|Yes|
+|ISS-R09-04|UI|P1|VALIDATED|Disconnected structural template actions; consolidate into editable profile|Yes|
+|ISS-R09-05|UI|P1|VALIDATED|Unused optional section raises irrelevant warning|Yes|
+|IMP-R09-06|UI|P1|VALIDATED|Deduplicate assumptions and provide result-specific readiness|Yes|
 |RISK-R09-07|Engineering|P0|INVESTIGATING|Drawing torque basis unresolved; NPS8/10/12 exceed historical 225 MPa screen|Yes|
-|IMP-R09-08|Data|P1|ACCEPTED|Explicit user-configured preliminary profile for historical source gaps|Yes|
+|IMP-R09-08|Data|P1|VALIDATED|Explicit user-configured preliminary profile for historical source gaps|Yes|
 |RISK-R09-09|Engineering|P1|INVESTIGATING|Section lower bound not peak or acceptance; actual design limits absent|Yes|
 |DEC-002|Design|P0|IMPLEMENTED|Elastic local curved-frame active contact as separate mode|Yes|
 |DEC-003|Design|P0|IMPLEMENTED|Private browser import only; preserve nominal/historical variants and actual OD|Yes|
@@ -442,3 +442,7 @@ Validation: 20 drawing rows, 445 assertions including source immutability and ex
 
 ## 33. R08 full integrated walkthrough — 15 December 2026
 Owner reported repeated trial warnings and unknown weld/section stresses. Actual R08 SHA256 9cf0b01f766c3c7c781bbef236aabbb49d84e250fbbfc72b92c964741fbf6ca4 tested in isolated Chromium. Six inspected runtime blob hashes match production HEAD adecfe87a5ff8d83bbe7491572cb1f3e0f355885. 20 size sweep, 160/160 input invariants, 16 pressure cases and 16 load cases, 14 overlap; NPS8,10,12 exceed historical 225 MPa. NPS10 geometry complete with no allowable produces null weld and plate stress; illustrative entered limits only yield 4.0246467579 MPa weld and 4.5020068017 MPa section lower bound, proving artificial calculation dependency. One vs two bands gives min grip bounds 15.4434 vs 30.8869 kN; drawing basis 2 bands all 20 rows, fresh case 1. Unused optional section warning remains even with exact plate solution. 27 total captures (20 sweep+3 staged+4 assembly), exact reopen, 43 original source replays, mobile no overflow, no JS errors. C1,C2,C7 and G1,G2 pass; C3–C6 fail, no false acceptance. R09 consolidated correction: assembly/design basis, demand vs criterion separation, structural trial/profile, result readiness and warning deduplication, torque/source reconciliation. Plan 60 journeys, ≥24 demand comparisons and 12 no-limit/with-limit pairs, 43 source replays, 10 reopen, 6 mobile, independent three-level review. Actual geometry, tightening/allowables and field performance remain unverified. No production code changed, no merge or FEA expansion. Detailed audit/concept https://docs.google.com/document/d/1-Cwe_E7hRwY7QYzN-091bHILEsoBYLg9/edit ; evidence https://drive.google.com/file/d/1v9FPsAe2_W-SUZwoO_E6Ehs2dCy7x4FB/view SHA256 399212343f1837670af8cb8278fe2ab084d1d10b4b47738647acb677b66dd369.
+
+
+## 34. R09-A–D — consolidated integrated design workflow, 15 December 2026
+Owner approved section 33 in one batch. Demand kernels weld/plate/combined/entered section/rectangular cuts/optional web no longer require positive allowable to calculate stress; absent/invalid criterion yields null utilization, and incomplete Euler inputs yield null Euler ratio while stress survives. Blank optional entered section/weld not evaluated. New cases visible drawing two-band trial, automatic source-linked companion after size selection, manual/actual values independently retained, loads once; older cases without assembly setting retain independent basis. Independent mode and manual add/remove available. Explicit historical twin-web and longitudinal weld profile uses source length/thickness/sketch width for 12 eligible sizes, assumed composite, throat 0.7 clamp leg and Z=0; not actual CL-S1/S2 topology or fabrication data. Editable project fallback applies to blanks as manual values, no neighbor size substitution. Consolidated assumptions register and exact warning deduplication, result readiness instead of generic unknown, separate live drawing torque vs individual calculated torque. No actual allowable inferred; historical criterion and actual strength remain separate. Drawing torque basis unresolved, three bolt-screen exceedances remain. NPS10 no-limit trial weld=4.024646757928317 MPa, section lower=4.502006801721834 MPa, two-band min/max grip=9.7129/4.8564%. 349 targeted assertions, 12 independent no-limit/with-limit pairs (24 cases, section normal/combined lower and weld reference), all 20 drawing assemblies/torque references, 9 detected deliberate faults, 29 native subtests before final source-reference assertion additions (strengthened targeted test passed separately), 43 source replays. Actual isolated Chromium 20 independent size-selection journeys × 3 capture stages=60, 10 exact reopen checks, 6 mobile, no page errors. 54 captures then harness timeout, remaining 6 resumed on exact same HTML. Five prior R04C/R05/R06/R07/R08 browser suites passed after selecting independent assembly explicitly and moving one assumption assertion. Earlier browser suites not rerun, deployed host and direct-file navigation not executed. Actual topology, actual thread/allowables and physical correlation unknown; no independent acceptance claim. Offline https://drive.google.com/file/d/17DeXUsia26ocmtqEgxZtPVjf9h9vvWQ1/view SHA256 5d17e16a25892e40b74cabbb152581a8d6fbc60774b765f5988ade197f6c4225; evidence https://drive.google.com/file/d/11ZiOWK2Fm5gOK9OBC1UQuJsNGR1lC6Sl/view SHA256 f075439e045feb83a5aba00aeb853b4fc7fc984d09c27739a35068e4cd98bf4e; changed-only concept/reviewer delta https://docs.google.com/document/d/1udX8I0uBxjKp_RKz_QorvsqHBZ7RIFG9/edit. Next R09-E independent review; resolve material findings together, no FEA expansion until empirical reviewed, later 2D continuum not shell. No merge.
