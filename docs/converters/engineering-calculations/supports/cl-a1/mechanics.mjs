@@ -143,13 +143,34 @@ function calculate(c){
   if(!bands.length)warnings.push("Add an actual band.");
   const contact=!coupled&&bands.length?grip(bands,c.loads||{}):null;
   let reactions=null,section=null,weld=null,web=null;
-  try{reactions=transfer(c.loads,c.offset)}catch(e){warnings.push(e.message)}
+  try{if(coupled?.requestedWrench)reactions=transfer(coupled.requestedWrench,c.offset);else if(!coupled||c.coupled?.loadPath==null||c.coupled?.loadPath==='')reactions=transfer(c.loads,c.offset)}catch(e){warnings.push(e.message)}
   if(reactions){
     try{section=sectionStress(reactions,c.section||{})}catch(e){warnings.push(e.message)}
     try{weld=weldGroup(reactions,c.welds,c.weldAllow)}catch(e){warnings.push(e.message)}
     if(c.web&&Object.keys(c.web).length)try{web=evaluateWeb(reactions,c.web)}catch(e){warnings.push(e.message)}
   }
-  return {schema:"CL-A1.R02",bands,contact,coupled,reactions,section,weld,web,sourceAuthority:auditCaseSource(c),distribution:coupled?null:checkDistribution(c.bands||[],bands,c.loads||{}),warnings,authority:"Conditional membrane, 2D curved-frame or coupled beam/contact mechanics; full 3D contact FEA and field capacity are not established."};
+  let achieved=null;
+  if(coupled?.achievedWrench){
+    try{const r=transfer(coupled.transferredWrench,c.offset);achieved={reactions:r,section:null,weld:null,web:null};
+      try{achieved.section=sectionStress(r,c.section||{})}catch(e){warnings.push(e.message)}
+      try{achieved.weld=weldGroup(r,c.welds,c.weldAllow)}catch(e){warnings.push(e.message)}
+      if(c.web&&Object.keys(c.web).length)try{achieved.web=evaluateWeb(r,c.web)}catch(e){warnings.push(e.message)}
+    }catch(e){warnings.push(e.message)}
+  }
+  // Demand envelope at absolute leg endpoints, achieved envelope at committed states only.
+  // These are the existing elastic screening equations, not new local stress recovery.
+  function envelope(records){
+    const out={section:null,weld:null,web:null};
+    for(const v of records){try{const r=transfer(v.wrench,c.offset),candidates={};
+      if(section)candidates.section=sectionStress(r,c.section).equivalent;
+      if(weld)candidates.weld=weldGroup(r,c.welds,c.weldAllow).maximum;
+      if(web)candidates.web=evaluateWeb(r,c.web).equivalent;
+      for(const [k,value] of Object.entries(candidates))if(Number.isFinite(value)&&(!out[k]||value>out[k].value))out[k]={value,leg:v.leg,step:v.step,wrench:r};
+    }catch(e){warnings.push('Path stress screen: '+e.message);break}}
+    return out;
+  }
+  const pathScreens=coupled?.signedPath?{requested:envelope((coupled.requestedLegs??[]).map((v,i)=>({leg:i+1,step:v.steps,wrench:v.wrench}))),achieved:envelope((coupled.path??[]).map(v=>({leg:v.leg,step:v.step,wrench:v.transferredWrench})))}:null;
+  return {schema:"CL-A1.R02",bands,contact,coupled,reactions,section,weld,web,achieved,pathScreens,sourceAuthority:auditCaseSource(c),distribution:coupled?null:checkDistribution(c.bands||[],bands,c.loads||{}),warnings,authority:"Conditional membrane, 2D curved-frame or coupled beam/contact mechanics; full 3D contact FEA and field capacity are not established."};
 }
 
 export { radialCompliance, boltTarget, equilibrium, solveBand, grip, transfer, sectionStress, weldGroup, calculate };

@@ -1,4 +1,5 @@
 import {recoverEars} from './opposed-ears.mjs';
+import {loadProgram,asWrench,increments,historyReceipt} from './signed-history.mjs';
 function finite(x){return typeof x==='number'&&Number.isFinite(x)}
 
 function positive(x){return finite(x)&&x>0}
@@ -126,23 +127,27 @@ function stationResult(m,p,j,sol,w){
  return {inputIndex:p.i,x:m.x[j],displacement:sol.u.slice(p.node,p.node+6),...contact,nodes,frameStress,peakPressure:Math.max(...contact.contacts.map(c=>c.pressure)),activeArea:contact.contacts.filter(c=>c.normal>0).reduce((a,c)=>a+c.area,0),pressure:contact.normal/contact.contacts.reduce((a,c)=>a+c.area,0),earPairs:recoverEars(p.m,sol.u.slice(offset,offset+p.localN)),installed:{normal:p.r.installed.normal,pressure:p.r.installed.pressure,bolts:p.r.installed.bolts,earPairs:p.r.installed.earPairs,history:p.r.installed.history},bolts:m.bolts.map((b,i)=>({...b,force:sol.q.boltForces[i]})).filter(b=>b.part===j).map(b=>({group:b.group,index:b.index,force:b.force,stress:b.force/b.area,lockedShortening:b.locked-b.loss,elasticElongation:b.force/b.k}))};
 }
 function solveCoupled(bands,loads,s,deps){
- const names=['Fx','Fy','Fz','Mx','My','Mz'];
- if(!names.every(k=>finite(loads[k]))||![s.forceTolerance,s.relaxation].every(positive)||s.relaxation>1||![s.steps,s.maxNewton,s.maxOuter].every(v=>Number.isInteger(v)&&v>0))throw Error('Enter six loads and explicit step, iteration, tolerance and relaxation settings.');
- const m=buildAssembly(bands,s,deps.radialModel,deps.radialSolve,deps.target),target=names.map(k=>loads[k]),path=[];
- let u=m.u,history=m.patches.map(()=>[0,0]),last=null,failed=null;
- // Installation tangential reference is stress free at the end of the radial solve.
- // Apply settlement first, then monotonically ramp the requested six-component wrench.
- for(let step=0;step<=s.steps;step++){
- const lambda=1,f=zero(m.nd),factor=step/s.steps;
- target.forEach((v,j)=>f[m.beam+6+j]=v*factor);
- const sol=solveStep(m,u,f,lambda,history,s,deps.spd);
- if(!sol.converged){failed={step,factor,reason:sol.reason,residual:sol.residual,capResidual:sol.capResidual};break}
- u=sol.u;history=sol.q.friction.map(a=>a.history);const w=wrench(m,sol);last={factor,sol,w,history};path.push({factor,residual:sol.residual,capResidual:sol.capResidual,normal:w.bands.map(b=>b.normal),slip:w.bands.reduce((v,b)=>v+b.slip,0)});
+ if(![s.forceTolerance,s.relaxation].every(positive)||s.relaxation>1||![s.maxNewton,s.maxOuter].every(v=>Number.isInteger(v)&&v>0))throw Error('Enter explicit iteration, tolerance and relaxation settings.');
+ const program=loadProgram(loads,s),m=buildAssembly(bands,s,deps.radialModel,deps.radialSolve,deps.target),path=[];
+ let u=m.u,history=m.patches.map(()=>[0,0]),last=null,failed=null,firstSlip=null;
+ const accumulated=zero(m.patches.length),work=zero(m.patches.length);
+ // Apply prescribed settlement once, then keep it fixed through signed service legs.
+ // A rejected trial cannot update displacement, plastic slip or dissipation.
+ for(const inc of increments(program.legs)){
+ const {leg,step,factor,load}=inc,f=zero(m.nd);
+ load.forEach((v,j)=>f[m.beam+6+j]=v);
+ const sol=solveStep(m,u,f,1,history,s,deps.spd);
+ if(!sol.converged){failed={leg,step,factor,requestedWrench:asWrench(load),reason:sol.reason,residual:sol.residual,capResidual:sol.capResidual};break}
+ const receipt=historyReceipt(m,sol,history,accumulated,work,s.forceTolerance);
+ u=sol.u;history=sol.q.friction.map(a=>a.history);const w=wrench(m,sol);last={leg,step,factor,load,sol,w,history};
+ if(firstSlip===null&&receipt.sliding>0)firstSlip={leg,step,factor,wrench:asWrench(load)};
+ path.push({leg,step,factor,requestedWrench:asWrench(load),transferredWrench:asWrench(w.totals),referenceDisplacement:u.slice(m.beam+6,m.beam+12),residual:sol.residual,capResidual:sol.capResidual,normal:w.bands.map(b=>b.normal),slip:w.bands.reduce((v,b)=>v+b.slip,0),...receipt});
  }
  const warning='Small-displacement pipe beam and 2D clamp frames; axial band restraint assumed rigid, Coulomb slip history begins at radial installed state; sequential tightening friction, shell ovalization, local liner calibration and large sliding not solved.';
- if(!last)return {status:'unknown',failed,path,warnings:[warning,'No service increment converged.']};
- const {factor,sol,w}=last,keys=names,residual=Object.fromEntries(keys.map((k,i)=>[k,w.totals[i]-factor*target[i]]));
+ const requestedWrench=asWrench(program.requested),signedPath=program.explicit,requestedLegs=program.legs.map(l=>({wrench:asWrench(l.target),steps:l.steps}));
+ if(!last)return {status:'unknown',signedPath,requestedWrench,requestedLegs,failed,path,warnings:[warning,'No service increment converged.']};
+ const {leg,step,factor,load,sol,w}=last,residual=asWrench(w.totals.map((v,i)=>v-load[i]));
  const stations=m.parts.map((p,j)=>stationResult(m,p,j,sol,w));
- return {status:failed?'partial':'conditional',achievedFactor:factor,failed,path,referenceDisplacement:sol.u.slice(m.beam+6,m.beam+12),stations,transferredWrench:Object.fromEntries(keys.map((k,i)=>[k,w.totals[i]])),residual,warnings:[warning,...(failed?['Requested load not fully equilibrated. Last converged increment is not a verified ultimate capacity.']:[])]};
+ return {status:failed?'partial':'conditional',signedPath,requestedWrench,requestedLegs,achievedWrench:asWrench(load),achievedFactor:signedPath?null:factor,achievedLeg:leg,achievedStep:step,completedLegs:leg===0?0:factor===1?leg:leg-1,totalLegs:program.legs.length,firstSlip,failed,path,referenceDisplacement:sol.u.slice(m.beam+6,m.beam+12),stations,transferredWrench:asWrench(w.totals),residual,warnings:[warning,'Reported all-active sliding is a discrete contact state, not proof of gross sliding capacity. End-step friction work is an increment approximation.',...(failed?['Requested load not fully equilibrated. Last converged increment is not a verified ultimate capacity.']:[])]};
 }
-export { frictionReturn, pipeSection, addPipeElement, solveCoupled };
+export { frictionReturn, pipeSection, addPipeElement, buildAssembly, solveCoupled };
