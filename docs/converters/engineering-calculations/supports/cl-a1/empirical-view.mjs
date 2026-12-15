@@ -14,7 +14,7 @@ export function renderLegacyEmpirical(host,state,library,ui){
 export function renderEmpiricalPlate(host,state,ui){
  const {el,fields,grid,action,warning}=ui,d=el('details');d.append(el('summary','Corrected geometry-based plate section'));host.append(d);
  if(!state.empiricalPlate){action(d,'Enable actual plate section',()=>{state.empiricalPlate={plates:[]}});return;}
- const p=state.empiricalPlate;fields(grid(d),p,[['z','Cut Z from shoe check origin (mm)'],['allow','Elastic normal stress limit (MPa)']]);
+ const p=state.empiricalPlate;fields(grid(d),p,[['z','Cut Z from shoe check origin (mm)']]);
  d.append(el('p','Enter actual plate rectangles in global XY coordinates. Overlaps are counted once. All plates must be connected; shear, torsion, buckling and weld checks remain separate.'));
  if(!Array.isArray(p.plates)){warning(d,'Invalid plate list; remove and re-enter.');}else{p.plates.forEach((v,i)=>{const q=el('section');q.append(el('h3','Plate '+(i+1)));d.append(q);if(v&&typeof v==='object')fields(grid(q),v,[['x','Centre X (mm)'],['y','Centre Y (mm)'],['width','Width X (mm)'],['depth','Depth Y (mm)']]);action(q,'Remove plate',()=>removePlate(state,i))});action(d,'Add actual plate',()=>p.plates.push({}));}
  if(p.combined==null)action(d,'Enable filled rectangle shear / torsion',()=>{p.combined={}});else{fields(grid(d),p.combined,[['samples','Combined rectangle even sampling grid (2–80)'],['terms','Combined rectangle torsion terms (5–150)']]);action(d,'Remove rectangle shear / torsion',()=>{delete p.combined});}

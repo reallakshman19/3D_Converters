@@ -25,5 +25,5 @@ export function renderStructuralTemplate(host,state,db,ui){
  if(t.linked)action(panel,'Detach plate template (keep geometry)',()=>{t.linked=false;t.weldLinked=false});if(t.weldLinked)action(panel,'Detach weld template (keep welds)',()=>{t.weldLinked=false});if(q.weldError)warning(panel,q.weldError);
  }catch(e){warning(panel,e.message);}
  }
- if(state.empiricalPlate){const z=grid(panel);fields(z,state.empiricalPlate,[['z','Actual cut Z (mm)'],['allow','Actual section elastic stress limit (MPa)']]);}
+ if(state.empiricalPlate){const z=grid(panel);fields(z,state.empiricalPlate,[['z','Actual cut Z (mm)']]);}
 }
