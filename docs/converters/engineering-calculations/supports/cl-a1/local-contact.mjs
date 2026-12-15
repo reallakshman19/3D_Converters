@@ -1,3 +1,4 @@
+import {pipeRing,radialShape,ringResult} from './pipe-ring.mjs';
 import {attachOpposedEars,recoverEars} from './opposed-ears.mjs';
 import {installSequence} from './tightening-sequence.mjs';
 function finite(v){return typeof v==='number'&&Number.isFinite(v)}
@@ -29,16 +30,17 @@ function model(g,splits,i,s){
  const phi=splitAngleDeg*Math.PI/180,step=Math.PI/n,R=g.radius+i.gap+g.bandThickness/2,nodes=[],elements=[];
  for(let h=0;h<2;h++)for(let j=0;j<=n;j++){const theta=phi+h*Math.PI+j*step,id=nodes.length;nodes.push({id,theta,y:R*Math.cos(theta),z:R*Math.sin(theta),weight:j===0||j===n?.5:1});if(j)elements.push([id-1,id])}
  const pairs=[[2*n+1,0],[n,n+1]],ears=attachOpposedEars(nodes,pairs,splits,g,phi,s,frame);
- const nd=(nodes.length+(ears?.extra.length??0))*3+2,pipe=[nd-2,nd-1],K=mat(nd),frames=elements.map(([a,b])=>frame(nodes[a],nodes[b],g));
+ const frameN=(nodes.length+(ears?.extra.length??0))*3,wall=pipeRing(g,s,frameN),nd=frameN+(wall?.modes.length??0)+2,pipe=[nd-2,nd-1],K=mat(nd),frames=elements.map(([a,b])=>frame(nodes[a],nodes[b],g));
  for(const e of [...frames,...(ears?.earFrames??[])])for(let a=0;a<6;a++)for(let b=0;b<6;b++)K[e.ids[a]][e.ids[b]]+=e.global[a][b];
+ for(const b of wall?.blocks??[])b.ids.forEach((i,j)=>b.ids.forEach((k,l)=>K[i][k]+=b.K[j][l]));
  const shoe=shoeAngleDeg*Math.PI/180,ds=nodes.map(v=>Math.abs(Math.atan2(Math.sin(v.theta-shoe),Math.cos(v.theta-shoe)))),min=Math.min(...ds),lim=shoeHalfWidthDeg*Math.PI/180;
  const supports=nodes.filter((_,j)=>ds[j]<=Math.max(lim,min)+1e-9).map(v=>v.id),fixed=supports.flatMap(j=>[3*j,3*j+1,3*j+2]);
- const contacts=nodes.map(v=>{const c=Math.cos(v.theta),s=Math.sin(v.theta),area=g.radius*g.width*step*v.weight;return {id:v.id,theta:v.theta,area,k:foundationStiffness*area,c:[[3*v.id,-c],[3*v.id+1,-s],[pipe[0],c],[pipe[1],s]]}});
+ const contacts=nodes.map(v=>{const c=Math.cos(v.theta),s=Math.sin(v.theta),area=g.radius*g.width*step*v.weight;return {id:v.id,theta:v.theta,area,k:foundationStiffness*area,c:[[3*v.id,-c],[3*v.id+1,-s],[pipe[0],c],[pipe[1],s],...radialShape(wall,v.theta)]}});
  const bolts=ears?.bolts??splits.flatMap((group,j)=>group.map((b,k)=>{
  const [a,z]=pairs[j],theta=phi+j*Math.PI,c=-Math.sin(theta),s=Math.cos(theta),arm=g.bandThickness/2+b.eccentricity;
  return {...b,group:j,index:k,c:[[3*a,-c],[3*a+1,-s],[3*a+2,-arm],[3*z,c],[3*z+1,s],[3*z+2,arm]]};
  }));
- return {K,nd,nodes,frames,fixed,pipe,contacts,bolts,supports,settings:s,geometry:g,toes:ears?.toes??[],earPairs:ears?.earPairs??[]};
+ return {K,nd,frameN,wall,nodes,frames,fixed,pipe,contacts,bolts,supports,settings:s,geometry:g,toes:ears?.toes??[],earPairs:ears?.earPairs??[]};
 }
 
 function cholesky(K,r,free){
@@ -57,7 +59,7 @@ function response(m,u,springs,f,all=false){
 
 function solve(m,springs,f,fixed,initial){
  const set=new Set(fixed),free=Array.from({length:m.nd},(_,i)=>i).filter(i=>!set.has(i)),u=initial.slice();
- const norm=r=>Math.max(0,...free.map(i=>Math.abs(r[i])/(i<m.nd-2&&i%3===2?m.geometry.radius:1)));
+ const norm=r=>Math.max(0,...free.map(i=>Math.abs(r[i])/(i<m.frameN&&i%3===2?m.geometry.radius:1)));
  const {forceTolerance:tol,maxIterations}=m.settings;let iterations=0,reason='iteration limit';
  for(;iterations<maxIterations;iterations++){
  const q=response(m,u,springs,f);if(norm(q.r)<=tol){reason='converged';break}
@@ -77,7 +79,7 @@ function summary(m,sol,springs,external){
  const frameStress=m.frames.map(e=>{const local=e.T.map(row=>dot(row,e.ids.map(i=>u[i]))),f=e.k.map(row=>dot(row,local)),Z=e.I/(m.geometry.bandThickness/2);return {axial:f[3],shear:f[4],momentStart:f[2],momentEnd:f[5],normalBound:Math.abs(f[3])/e.A+Math.max(Math.abs(f[2]),Math.abs(f[5]))/Z}});
  const normal=contacts.reduce((s,c)=>s+c.force,0),sumY=contacts.reduce((s,c)=>s+c.force*Math.cos(c.angle*Math.PI/180),0),sumZ=contacts.reduce((s,c)=>s+c.force*Math.sin(c.angle*Math.PI/180),0);
  const sy=m.supports.reduce((s,j)=>s+sol.reactions[3*j],0),sz=m.supports.reduce((s,j)=>s+sol.reactions[3*j+1],0),sm=m.supports.reduce((s,j)=>s+sol.reactions[3*j+2]+m.nodes[j].y*sol.reactions[3*j+1]-m.nodes[j].z*sol.reactions[3*j],0);
- return {...sol,contacts,bolts,earPairs:recoverEars(m,u),frameStress,normal,pressure:normal/contacts.reduce((s,c)=>s+c.area,0),peakPressure:Math.max(...contacts.map(c=>c.pressure)),activeArea:contacts.filter(c=>c.force>0).reduce((s,c)=>s+c.area,0),pipeDisplacement:m.pipe.map(i=>u[i]),pipeReaction:[sumY,sumZ],supportReaction:[sy,sz,sm],forceBalance:[sy+sumY,sz+sumZ],externalPipeLoad:external,nodes:m.nodes.map(v=>({...v,uy:u[3*v.id],uz:u[3*v.id+1],rotation:u[3*v.id+2]}))};
+ return {...sol,contacts,bolts,earPairs:recoverEars(m,u),pipeWall:ringResult(m.wall,u,m.contacts),frameStress,normal,pressure:normal/contacts.reduce((s,c)=>s+c.area,0),peakPressure:Math.max(...contacts.map(c=>c.pressure)),activeArea:contacts.filter(c=>c.force>0).reduce((s,c)=>s+c.area,0),pipeDisplacement:m.pipe.map(i=>u[i]),pipeReaction:[sumY,sumZ],supportReaction:[sy,sz,sm],forceBalance:[sy+sumY,sz+sumZ],externalPipeLoad:external,nodes:m.nodes.map(v=>({...v,uy:u[3*v.id],uz:u[3*v.id+1],rotation:u[3*v.id+2]}))};
 }
 
 // Frictionless radial springs cannot resist rigid rotation of an entirely free half.
@@ -121,7 +123,8 @@ function solveLocalBand(g,splits,installation,settings,targetFn){
  const spr=[...contact(installation.gap+installation.serviceGapChange),...m.toes,...bolts(locked.map((v,j)=>v-m.bolts[j].loss))],f=zero.slice(),u=initial.u.slice();
  if(serviceMode==='force'){f[m.pipe[0]]=serviceY;f[m.pipe[1]]=serviceZ}else{u[m.pipe[0]]=serviceY;u[m.pipe[1]]=serviceZ}
  const sol=solve(m,spr,f,serviceMode==='force'?m.fixed:fixed,u),service=summary(m,sol,spr,serviceMode==='force'?[serviceY,serviceZ]:null);
- const warnings=['2D small-displacement curved-frame screening with frictionless radial foundation. Local contact stiffness and shoe restraints are explicit; no pipe shell bending, axial coupling, local bolt-hole bearing, friction redistribution or geometric nonlinearity.',history?'Sequential radial installation; each accepted connector setting remains locked. Tangential installation friction is not modeled.':'Without an explicit sequence, installation is simultaneous.'];
+ const warnings=['2D small-displacement curved-frame screening with frictionless radial foundation. Local contact stiffness and shoe restraints are explicit; no full axial shell coupling, local bolt-hole bearing, friction redistribution or geometric nonlinearity.',history?'Sequential radial installation; each accepted connector setting remains locked. Tangential installation friction is not modeled.':'Without an explicit sequence, installation is simultaneous.'];
+ if(m.wall)warnings.push(service.pipeWall.warning);else warnings.push('Rigid pipe cross-section; modal wall feedback not selected.');
  if(m.earPairs.length)warnings.push('Opposed elastic ears and common unilateral toe springs share the band and bolt equilibrium. Ear sections and restraint are explicit; no local plate/hole or shell-solid stress authority.');
  if(!sol.converged)warnings.push('Service equilibrium unresolved: '+sol.reason+'; trial values only, grip unknown.');
  return {status:sol.converged?'conditional':'unknown',installed,service,normal:sol.converged?service.normal:null,pressure:sol.converged?service.pressure:null,bolts:sol.converged?m.bolts.reduce((a,b,j)=>{a[b.group].push(service.bolts[j]);return a},[[],[]]):null,bandMembrane:null,pipeHoopInner:null,warnings};

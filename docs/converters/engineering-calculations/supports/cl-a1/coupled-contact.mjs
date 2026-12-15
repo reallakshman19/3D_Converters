@@ -1,3 +1,4 @@
+import {tangentShape,ringResult} from './pipe-ring.mjs';
 import {recoverEars} from './opposed-ears.mjs';
 import {loadProgram,asWrench,increments,historyReceipt} from './signed-history.mjs';
 function finite(x){return typeof x==='number'&&Number.isFinite(x)}
@@ -58,7 +59,7 @@ function buildAssembly(bands,settings,radialModel,radialSolve,target){
  fixed.push(...m.fixed.map(map));
  for(const c of m.contacts){
  const v=m.nodes[c.id],cos=Math.cos(v.theta),sin=Math.sin(v.theta),R=b.geometry.radius,arm=Math.hypot(v.y,v.z)-R;
- const radial=c.c.map(([i,k])=>[map(i),k]),axial=[[node,1],[node+4,R*sin],[node+5,-R*cos]],tangent=[[node+1,-sin],[node+2,cos],[node+3,R],[offset+3*v.id,sin],[offset+3*v.id+1,-cos],[offset+3*v.id+2,arm]];
+ const radial=c.c.map(([i,k])=>[map(i),k]),axial=[[node,1],[node+4,R*sin],[node+5,-R*cos]],tangent=[[node+1,-sin],[node+2,cos],[node+3,R],[offset+3*v.id,sin],[offset+3*v.id+1,-cos],[offset+3*v.id+2,arm],...tangentShape(m.wall,v.theta).map(([i,k])=>[map(i),k])];
  patches.push({part:j,id:c.id,theta:v.theta,area:c.area,radial,axial,tangent,k:c.k,kt:b.local.tangentStiffness*c.area,mu:b.mu,gap:b.installation.gap,change:b.installation.serviceGapChange,base:[project(axial,u),project(tangent,u)]});
  }
  for(const [k,q] of m.bolts.entries()){const locked=r.installed.bolts[k].lockedShortening;bolts.push({...q,part:j,c:q.c.map(([i,v])=>[map(i),v]),locked,loss:q.loss});}
@@ -85,7 +86,7 @@ function springResponse(m,u,f,lambda,caps,history,full=false){
 
 function solveFrozen(m,initial,f,lambda,caps,history,s,spd){
  const set=new Set(m.fixed),free=Array.from({length:m.nd},(_,i)=>i).filter(i=>!set.has(i)),u=initial.slice();
- const norm=r=>Math.max(0,...free.map(i=>Math.abs(r[i])/(i<m.beam?i%3===2?m.radius:1:(i-m.beam)%6>=3?m.radius:1)));
+ const norm=r=>Math.max(0,...free.map(i=>Math.abs(r[i])/(i<m.beam?m.parts.some(p=>i>=p.offset&&i<p.offset+p.m.frameN&&(i-p.offset)%3===2)?m.radius:1:(i-m.beam)%6>=3?m.radius:1)));
  let reason='Newton iteration limit',iter=0;
  for(;iter<s.maxNewton;iter++){
  const q=springResponse(m,u,f,lambda,caps,history);if(norm(q.r)<=s.forceTolerance){reason='converged';break}
@@ -124,7 +125,7 @@ function stationResult(m,p,j,sol,w){
  const offset=p.offset,g=p.b.geometry,nodes=p.m.nodes.map(v=>({...v,uy:sol.u[offset+3*v.id],uz:sol.u[offset+3*v.id+1],rotation:sol.u[offset+3*v.id+2]}));
  const frameStress=p.m.frames.map(e=>{const local=e.T.map(row=>dot(row,e.ids.map(i=>sol.u[offset+i]))),f=e.k.map(row=>dot(row,local)),Z=e.I/(g.bandThickness/2);return {axial:f[3],shear:f[4],momentStart:f[2],momentEnd:f[5],normalBound:Math.abs(f[3])/e.A+Math.max(Math.abs(f[2]),Math.abs(f[5]))/Z}});
  const contact=w.bands[j];
- return {inputIndex:p.i,x:m.x[j],displacement:sol.u.slice(p.node,p.node+6),...contact,nodes,frameStress,peakPressure:Math.max(...contact.contacts.map(c=>c.pressure)),activeArea:contact.contacts.filter(c=>c.normal>0).reduce((a,c)=>a+c.area,0),pressure:contact.normal/contact.contacts.reduce((a,c)=>a+c.area,0),earPairs:recoverEars(p.m,sol.u.slice(offset,offset+p.localN)),installed:{normal:p.r.installed.normal,pressure:p.r.installed.pressure,bolts:p.r.installed.bolts,earPairs:p.r.installed.earPairs,history:p.r.installed.history},bolts:m.bolts.map((b,i)=>({...b,force:sol.q.boltForces[i]})).filter(b=>b.part===j).map(b=>({group:b.group,index:b.index,force:b.force,stress:b.force/b.area,lockedShortening:b.locked-b.loss,elasticElongation:b.force/b.k}))};
+ return {inputIndex:p.i,x:m.x[j],displacement:sol.u.slice(p.node,p.node+6),...contact,nodes,frameStress,peakPressure:Math.max(...contact.contacts.map(c=>c.pressure)),activeArea:contact.contacts.filter(c=>c.normal>0).reduce((a,c)=>a+c.area,0),pressure:contact.normal/contact.contacts.reduce((a,c)=>a+c.area,0),earPairs:recoverEars(p.m,sol.u.slice(offset,offset+p.localN)),pipeWall:ringResult(p.m.wall,sol.u.slice(offset,offset+p.localN),p.m.contacts),installed:{normal:p.r.installed.normal,pressure:p.r.installed.pressure,bolts:p.r.installed.bolts,earPairs:p.r.installed.earPairs,pipeWall:p.r.installed.pipeWall,history:p.r.installed.history},bolts:m.bolts.map((b,i)=>({...b,force:sol.q.boltForces[i]})).filter(b=>b.part===j).map(b=>({group:b.group,index:b.index,force:b.force,stress:b.force/b.area,lockedShortening:b.locked-b.loss,elasticElongation:b.force/b.k}))};
 }
 function solveCoupled(bands,loads,s,deps){
  if(![s.forceTolerance,s.relaxation].every(positive)||s.relaxation>1||![s.maxNewton,s.maxOuter].every(v=>Number.isInteger(v)&&v>0))throw Error('Enter explicit iteration, tolerance and relaxation settings.');
@@ -141,13 +142,13 @@ function solveCoupled(bands,loads,s,deps){
  const receipt=historyReceipt(m,sol,history,accumulated,work,s.forceTolerance);
  u=sol.u;history=sol.q.friction.map(a=>a.history);const w=wrench(m,sol);last={leg,step,factor,load,sol,w,history};
  if(firstSlip===null&&receipt.sliding>0)firstSlip={leg,step,factor,wrench:asWrench(load)};
- path.push({leg,step,factor,requestedWrench:asWrench(load),transferredWrench:asWrench(w.totals),referenceDisplacement:u.slice(m.beam+6,m.beam+12),residual:sol.residual,capResidual:sol.capResidual,normal:w.bands.map(b=>b.normal),slip:w.bands.reduce((v,b)=>v+b.slip,0),...receipt});
+ path.push({leg,step,factor,requestedWrench:asWrench(load),transferredWrench:asWrench(w.totals),referenceDisplacement:u.slice(m.beam+6,m.beam+12),residual:sol.residual,capResidual:sol.capResidual,normal:w.bands.map(b=>b.normal),stationWrenches:w.bands.map((b,j)=>({x:m.x[j],wrench:asWrench(b.force)})),pipeWall:m.parts.map(p=>({x:m.x[p.j],result:ringResult(p.m.wall,sol.u.slice(p.offset,p.offset+p.localN),p.m.contacts)})),slip:w.bands.reduce((v,b)=>v+b.slip,0),...receipt});
  }
- const warning='Small-displacement pipe beam and 2D clamp frames; axial band restraint assumed rigid, Coulomb slip history begins at radial installed state; sequential tightening friction, shell ovalization, local liner calibration and large sliding not solved.';
+ const warning='Small-displacement pipe beam and 2D clamp frames; axial band restraint assumed rigid, Coulomb slip history begins at radial installed state; sequential tightening friction, full axially coupled shell/indentation, local liner calibration and large sliding not solved.';
  const requestedWrench=asWrench(program.requested),signedPath=program.explicit,requestedLegs=program.legs.map(l=>({wrench:asWrench(l.target),steps:l.steps}));
  if(!last)return {status:'unknown',signedPath,requestedWrench,requestedLegs,failed,path,warnings:[warning,'No service increment converged.']};
  const {leg,step,factor,load,sol,w}=last,residual=asWrench(w.totals.map((v,i)=>v-load[i]));
  const stations=m.parts.map((p,j)=>stationResult(m,p,j,sol,w));
- return {status:failed?'partial':'conditional',signedPath,requestedWrench,requestedLegs,achievedWrench:asWrench(load),achievedFactor:signedPath?null:factor,achievedLeg:leg,achievedStep:step,completedLegs:leg===0?0:factor===1?leg:leg-1,totalLegs:program.legs.length,firstSlip,failed,path,referenceDisplacement:sol.u.slice(m.beam+6,m.beam+12),stations,transferredWrench:asWrench(w.totals),residual,warnings:[warning,'Reported all-active sliding is a discrete contact state, not proof of gross sliding capacity. End-step friction work is an increment approximation.',...(failed?['Requested load not fully equilibrated. Last converged increment is not a verified ultimate capacity.']:[])]};
+ return {status:failed?'partial':'conditional',signedPath,requestedWrench,requestedLegs,achievedWrench:asWrench(load),achievedFactor:signedPath?null:factor,achievedLeg:leg,achievedStep:step,completedLegs:leg===0?0:factor===1?leg:leg-1,totalLegs:program.legs.length,firstSlip,failed,path,referenceDisplacement:sol.u.slice(m.beam+6,m.beam+12),stations,transferredWrench:asWrench(w.totals),residual,warnings:[warning,...m.parts.filter(p=>p.m.wall).map(p=>p.r.installed.pipeWall.warning),'Reported all-active sliding is a discrete contact state, not proof of gross sliding capacity. End-step friction work is an increment approximation.',...(failed?['Requested load not fully equilibrated. Last converged increment is not a verified ultimate capacity.']:[])]};
 }
 export { frictionReturn, pipeSection, addPipeElement, buildAssembly, solveCoupled };
