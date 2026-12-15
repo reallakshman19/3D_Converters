@@ -16,10 +16,11 @@ for(const row of env.cases){const requested=row.index===0?{loads:base.loads,offs
  const rr={name:row.name,loads:row.loads,offset:row.offset};
  for(const [basis,p] of [['min',.8],['max',3]]){
   const expected={grip:Math.hypot(Fx,Mx/100)/(2*Math.PI*100*p*(40*.3+60*.2)),'band:0':p*100/10/40,'band:1':p*100/12/40,plate,weld:weldPeak,'local:0':local,column};
+  if(Fx||Fy||mz)expected.plateLower=Math.max(plate,Math.sqrt(mean**2+pmx**2/(A*Ix)+pmy**2/(A*Iy)+3*((Fx**2+Fy**2)/A**2+mz**2/(A*(Ix+Iy))))/200);
   const screen=row[basis];for(const [id,v] of Object.entries(expected)){near(screen.screens.find(a=>a.id===id).utilization,v,id==='grip'?'E_GRIP':id==='weld'?'E_WELD':id==='plate'?'E_PLATE':id==='band:0'?'E_PRESSURE':'E_STABILITY');checks++;}
   const max=Math.max(...Object.values(expected));near(screen.governing.utilization,max,'E_GOVERN');checks++;
   const expectIds=Object.keys(expected).filter(k=>Math.abs(expected[k]-max)<1e-12);assert.ok(screen.governing.ids.every(k=>expectIds.includes(k)),'E_GOVERN_ID');checks++;
-  const exceeds=Object.keys(expected).filter(k=>expected[k]>1);assert.deepEqual(screen.exceeded,exceeds,'E_EXCEED');checks++;
+  const exceeds=Object.keys(expected).filter(k=>expected[k]>1).sort();assert.deepEqual(screen.exceeded.slice().sort(),exceeds,'E_EXCEED');checks++;
   governs[basis].add(screen.governing.ids[0]);rr[basis]={reference:expected,computed:Object.fromEntries(screen.screens.map(x=>[x.id,x.utilization])),governing:screen.governing};
  }
  receipt.push(rr);

@@ -1,3 +1,5 @@
+import {coaxialGrip} from './empirical-grip.mjs';
+import {combinedSection} from './empirical-combined-section.mjs';
 import {plateStability} from './empirical-stability.mjs';
 import {checkPlateSection} from './empirical-section.mjs';
 import {modernStructuralAudit} from './modern-structural-audit.mjs';
@@ -60,7 +62,8 @@ export function evaluateEmpiricalLoad(c,deps,bands){
  let grip=null;const ok=bands.length>0&&bands.every(b=>b.result),loads=c.loads??{};
  if(ok){const a=bands.map(b=>b.result),same=a.every(b=>b.radius===a[0].radius);grip={minAxial:sum(a.map(b=>b.min.axial)),maxAxial:sum(a.map(b=>b.max.axial)),minTorsion:sum(a.map(b=>b.min.torsion)),maxTorsion:sum(a.map(b=>b.max.torsion)),combined:null};
   if(same&&finite(loads.Fx)&&finite(loads.Mx)){const demand=Math.hypot(loads.Fx,loads.Mx/a[0].radius);grip.combined={demand,minUtilization:ratio(demand,grip.minAxial),maxUtilization:ratio(demand,grip.maxAxial)};}
-  else warnings.push('Combined axial/torsion utilization requires common radius and explicit signed Fx and Mx; pure bounds retained.');
+  else if(c.empiricalGripBasis==='coaxial-free-allocation'&&finite(loads.Fx)&&finite(loads.Mx))try{const min=coaxialGrip(a,'min',loads.Fx,loads.Mx),max=coaxialGrip(a,'max',loads.Fx,loads.Mx);grip.combined={minUtilization:min.utilization,maxUtilization:max.utilization,allocation:{min,max},warning:'Ideal coaxial required traction allocation at fixed pressure; utilization above 1 is infeasible, not predicted actual load sharing.'};}catch(e){warnings.push(e.message)}
+  else warnings.push('Combined axial/torsion utilization requires common radius or explicit coaxial free-allocation assumption and signed Fx/Mx; pure bounds retained.');
  }else warnings.push('Incomplete band pressure inputs: aggregate grip unknown, valid individual results retained.');
  let reactions=null,section=null,weld=null,web=null;
  try{reactions=deps.transfer(loads,c.offset)}catch(e){warnings.push(e.message)}
@@ -68,13 +71,14 @@ export function evaluateEmpiricalLoad(c,deps,bands){
  let plate=null;if(c.empiricalPlate){try{if(!reactions)throw Error('Enter actual signed loads and load reference.');plate=checkPlateSection(reactions,c.empiricalPlate,deps.transfer)}catch(e){warnings.push('Plate section: '+e.message)}}
  const stability=plateStability(plate,c.empiricalPlate,c.empiricalStability);
  const cuts=reactions?recoverCuts(c,null,reactions,deps.transfer):null;
- return {grip,reactions,section,weld,web,plate,stability,cuts,warnings};
+ const combined=combinedSection(plate,c.empiricalPlate);
+ return {grip,reactions,section,weld,web,plate,combined,stability,cuts,warnings};
 }
 export function empiricalDesign(c,deps){
  let db=null;const warnings=[];try{if(c.sourceLibrary)db=normalizeSource(c.sourceLibrary)}catch(e){warnings.push(e.message)}
  const bands=(c.bands??[]).map((b,i)=>{let result=null;try{result=pressureBand(b)}catch(e){warnings.push('Band '+(i+1)+': '+e.message)}return {inputIndex:i,result,historical:historical(db,b)}});
  const primary=evaluateEmpiricalLoad(c,deps,bands);
- const {grip,reactions,section,weld,web,plate,stability,cuts}=primary;warnings.push(...primary.warnings);
+ const {grip,reactions,section,weld,web,plate,combined,stability,cuts}=primary;warnings.push(...primary.warnings);
  let legacy=null;if(c.empiricalLegacy){const e=c.empiricalLegacy,src=db?.legacy.find(v=>v.id===e.referenceId);const g=e.inputs??{};const r=legacyReference({inputs:g,cached:src?.cached??{}});const match=!!src&&Object.keys(src.inputs??{}).every(k=>src.inputs[k]===g[k]);legacy={...r,status:r.status==='HISTORICAL_RECONSTRUCTION'&&!match?'EMPIRICAL_LEGACY_FORMULATION':r.status,source:src?sourceReceipt(db,src):null,sourceInputsMatch:match,checks:match?r.checks??[]:[]};if(r.minimum<0)warnings.push('Legacy formula gives negative remaining capacity: entered compression exceeds its elastic limit. No positive capacity inferred.');if(r.status!=='HISTORICAL_RECONSTRUCTION')warnings.push(r.warning);}
- return {schema:'CL-A1.R02',mode:'empirical',empiricalDesign:{bands,grip,legacy,plate,stability,cuts,envelope:buildEmpiricalEnvelope(c,bands,primary,config=>evaluateEmpiricalLoad(config,deps,bands)),modernAudit:modernStructuralAudit(db)},bands:[],contact:null,coupled:null,reactions,section,weld,web,warnings,sourceAuthority:deps.auditCaseSource(c),authority:'Empirical prescribed-pressure and elastic structural screening only; no FEA, achieved slip capacity, physical calibration or field rating.'};
+ return {schema:'CL-A1.R02',mode:'empirical',empiricalDesign:{bands,grip,legacy,plate,combined,stability,cuts,envelope:buildEmpiricalEnvelope(c,bands,primary,config=>evaluateEmpiricalLoad(config,deps,bands)),modernAudit:modernStructuralAudit(db)},bands:[],contact:null,coupled:null,reactions,section,weld,web,warnings,sourceAuthority:deps.auditCaseSource(c),authority:'Empirical prescribed-pressure and elastic structural screening only; no FEA, achieved slip capacity, physical calibration or field rating.'};
 }

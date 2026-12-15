@@ -10,12 +10,16 @@ function mechanisms(c,bands,q,basis){
  const rows=[];
  function add(id,label,value,note,partial=false){rows.push({id,label,utilization:numeric(value)?value:null,status:!numeric(value)?'UNKNOWN':partial?'PARTIAL':'EVALUATED',note});}
  const grip=q.grip?.combined;
- add('grip','Axial / rotational friction',grip?.[basis+'Utilization'],'Frozen prescribed pressure; input Fx/Mx at pipe axis. Transverse pressure redistribution not solved.',!!grip&&keys.filter(k=>!['Fx','Mx'].includes(k)).some(k=>c.loads[k]!==0));
+ add('grip','Axial / rotational friction',grip?.[basis+'Utilization'],'Frozen prescribed pressure; input Fx/Mx at pipe axis. Transverse pressure redistribution not solved.'+(grip?.allocation?' Ideal coaxial free allocation; actual load sharing not solved.':''),!!grip&&keys.filter(k=>!['Fx','Mx'].includes(k)).some(k=>c.loads[k]!==0));
  for(const [i,b] of bands.entries()){
   const allow=c.bands[i]?.empirical?.bandStressAllow,stress=b.result?.[basis]?.bandStress;
   add('band:'+i,'Band '+(i+1)+' membrane',positive(allow)&&finite(stress)?stress/allow:null,'Uniform-pressure hoop stress only; explicit band limit, no local lug/bending check.');
  }
  add('plate','Actual plate normal stress',q.plate?.utilization,'Connected section normal stress only; not a combined shear/torsion check.',!!q.plate&&['Fx','Fy','Mz'].some(k=>q.plate.wrench[k]!==0));
+ if(q.combined&&['Fx','Fy','Mz'].some(k=>q.plate.wrench[k]!==0)){
+  add('plateLower','Combined plate equilibrium lower bound',q.combined.utilization,q.combined.warning,true);
+  if(c.empiricalPlate?.combined!=null)add('plateRectangle','Filled rectangle same-point beam stress',q.combined.rectangle?.utilization,q.combined.rectangle?.warning??q.combined.warnings.join('; '),true);
+ }
  add('weld','Weld group equivalent stress',q.weld?.utilization,'Elastic line weld, not code-specific resistance.'+(q.weld?.planeZ==null?' Explicit weld plane not established.':''),q.weld?.planeZ==null);
  // Legacy symmetric bound and web screens are alternatives, not added to exact plate stress.
  if(Object.values(c.section??{}).some(v=>v!=null))add('section','Entered section-property bound',q.section?.utilization,'Independent symmetric section-property bound; not added to other stress ratios.');

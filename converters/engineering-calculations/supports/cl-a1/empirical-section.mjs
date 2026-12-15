@@ -13,7 +13,7 @@ export function plateSection(plates){
  const A=sum(cells,p=>p.A),cx=sum(cells,p=>p.A*p.x)/A,cy=sum(cells,p=>p.A*p.y)/A;
  const Ix=sum(cells,p=>p.A*(p.d*p.d/12+(p.y-cy)**2)),Iy=sum(cells,p=>p.A*(p.w*p.w/12+(p.x-cx)**2)),Ixy=sum(cells,p=>p.A*(p.x-cx)*(p.y-cy)),det=Ix*Iy-Ixy*Ixy;
  if(![A,Ix,Iy,det].every(pos))throw Error('Degenerate or numerically unresolved plate section.');
- return {A,cx,cy,Ix,Iy,Ixy,det,cells,overlapArea:sum(plates,p=>p.width*p.depth)-A};
+ return {A,cx,cy,Ix,Iy,Ixy,det,cells,filledRectangle:cells.length===(xs.length-1)*(ys.length-1),overlapArea:sum(plates,p=>p.width*p.depth)-A};
 }
 export function checkPlateSection(load,config,transfer){
  if(!config||!pos(config.allow)||!finite(config.z))throw Error('Enter actual cut Z and elastic normal stress limit.');
