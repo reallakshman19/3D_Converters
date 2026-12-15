@@ -33,7 +33,7 @@ function renderBolt(host,b,mode,index,remove,local){
  fields(grid(d),b,[...boltFields,...modeFields[mode],...(local?[['eccentricity','Bolt radial eccentricity beyond band OD (mm)']]:[])]);action(d,'Remove bolt',remove);
 }
 function renderBand(host,b,i){
- if(state.serviceModel==='empirical'){renderEmpiricalBand(host,b,i,library,{el,field,fields,grid,action,warning,stale,render,replaceBand:v=>{state.bands[i]=v},remove:()=>state.bands.splice(i,1)});return;}
+ if(state.serviceModel==='empirical'){renderEmpiricalBand(host,b,i,library,{el,field,fields,grid,action,warning,stale,render,textField,table,replaceBand:v=>{state.bands[i]=v},remove:()=>state.bands.splice(i,1)});return;}
  const d=el('details');d.open=true;d.append(el('summary','Clamp band '+(i+1)));host.append(d);
  fields(grid(d),b.geometry,geometryFields);
  if(!b.contactModel)b.contactModel='membrane';

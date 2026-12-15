@@ -1,3 +1,4 @@
+import {drawingFit,drawingSourceReconciliation} from './drawing-applicability.mjs';
 const finite=v=>typeof v==='number'&&Number.isFinite(v);
 const positive=v=>finite(v)&&v>0;
 const text=v=>typeof v==='string'&&v.trim().length>0;
@@ -90,8 +91,8 @@ function auditCaseSource(c){
   for(const r of app.temperatureRestrictions??[])if(source.pipeMaterial===r.material&&finite(source.designTemperatureC)&&source.designTemperatureC>r.maxC)warnings.push('Entered design temperature exceeds the selected drawing reference restriction for '+r.material+'; conditional calculation proceeds.');
   warnings.push('Drawing reference material/foil restrictions and shoe geometry are not constitutive material or friction calibration.');
  }
- const bands=(c.bands??[]).map(b=>auditBandSource(b,c.sourceLibrary??null));
+ const bands=(c.bands??[]).map(b=>{const q=auditBandSource(b,c.sourceLibrary??null),row=c.sourceLibrary?.drawing?.find(r=>r.id===b.drawingReference?.id);const fit=drawingFit(b,row,app,source,!!row&&referenceMatches(c.sourceLibrary,b.drawingReference,'drawing'));if(fit)q.drawingFit=fit;return q;});
  for(const b of bands)if(b.od&&((source.pipeMaterial==='CuNi'&&b.od.series==='metallic-b36')||(['CS','LTCS','SS','DSS'].includes(source.pipeMaterial)&&b.od.series==='cuni-90-10')))b.warnings.push('Selected OD series differs from entered pipe material family; verify actual OD.');
- return {bands,warnings,actualMaterial:source.pipeMaterial??null,actualTemperatureC:source.designTemperatureC??null,actualInterface:source.interface??null};
+ return {bands,warnings,...(c.sourceLibrary?.geometryAudit?{geometryReconciliation:drawingSourceReconciliation(c.sourceLibrary,historicalIdentity)}:{}),actualMaterial:source.pipeMaterial??null,actualTemperatureC:source.designTemperatureC??null,actualInterface:source.interface??null};
 }
 export {normalizeSource,sourceReceipt,historicalIdentity,applyDrawingGeometry,applyScheduleGeometry,auditBandSource,auditCaseSource};
