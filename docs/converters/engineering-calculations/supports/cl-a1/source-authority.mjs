@@ -67,6 +67,7 @@ function referenceMatches(library,ref,key){
 function auditBandSource(band,library=null){
  const d=band.drawingReference,o=band.odReference,g=band.geometry??{},warnings=[];
  if(d){
+  if(!library)warnings.push('Applied drawing source library unavailable; retained actual values used without source verification.');
   if(library&&!referenceMatches(library,d,'drawing'))warnings.push('Applied drawing reference is absent or changed in the loaded library; retained actual values used.');
   if(!d.sha256||!d.revision||!d.locator)warnings.push('Drawing provenance incomplete.');
   if(!d.arrangement)warnings.push('Normal/sloped arrangement not specified.');
@@ -74,6 +75,7 @@ function auditBandSource(band,library=null){
   if(!o)warnings.push('Actual pipe OD series not linked; entered geometry used.');
  }
  if(o){
+  if(!library)warnings.push('Applied OD source library unavailable; retained actual values used without source verification.');
   if(library&&!referenceMatches(library,o,'schedule'))warnings.push('Applied OD reference is absent or changed in the loaded library; retained actual values used.');
   if(!o.sha256||!o.revision||!o.locator)warnings.push('OD schedule provenance incomplete.');
   if(!finite(g.radius)||Math.abs(2*g.radius-o.od)>1e-8)warnings.push('Actual pipe OD differs from selected source; manual radius used.');

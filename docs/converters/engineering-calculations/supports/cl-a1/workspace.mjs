@@ -1,3 +1,4 @@
+import {renderSourceReplay} from './empirical-replay-view.mjs';
 import {renderEmpiricalCases} from './empirical-envelope-view.mjs';
 import {renderEmpiricalBand,renderLegacyEmpirical,renderEmpiricalPlate,renderEmpiricalStability,showEmpiricalDesign} from './empirical-view.mjs';
 import {renderEmpiricalComparison} from './empirical-comparison.mjs';
@@ -43,6 +44,7 @@ function renderBand(host,b,i){
   b.local??={serviceMode:'force'};const g=grid(d);
   const em=field(g,b.local,'earModel','Ear compatibility',[['','Existing curved-frame reference'],['opposed','Coupled opposed elastic ears and toe']]);em.addEventListener('change',render);
   const sm=field(g,b.local,'serviceMode','Transverse boundary',[['force','Absolute band force (N)'],['displacement','Pipe displacement (mm)']]);sm.addEventListener('change',render);
+ const empiricalMode=state.serviceModel==='empirical';$('distribute').hidden=empiricalMode;$('shoe-network').closest('details').hidden=empiricalMode;
   fields(g,b.local,[['segmentsPerHalf','Elements per half-band'],['splitAngleDeg','Split angle (deg from +Y)'],['shoeAngleDeg','Shoe restraint centre (deg)'],['shoeHalfWidthDeg','Shoe restraint half arc (deg)'],['foundationStiffness','Radial foundation (MPa/mm)'],['forceTolerance','Equilibrium tolerance (N)'],['maxIterations','Max iterations'],['stationX','Signed band station x (mm)'],['tangentStiffness','Tangential interface stiffness (MPa/mm; coupled mode)'],['serviceY','Band Y force (N) / disp. (mm)'],['serviceZ','Band Z force (N) / disp. (mm)']]);
   const wall=field(g,b.local,'pipeWallModel','Parent pipe wall',[['','Rigid cross-section reference'],['modal','Elastic circumferential strip (modal)']]);wall.addEventListener('change',render);
   if(b.local.pipeWallModel==='modal'){fields(g,b.local,[['shellWidth','Effective axial strip width (mm)'],['shellModes','Maximum circumferential harmonic']]);d.append(el('p','Foundation stiffness is interface-only in this mode. Effective strip width is explicit; axial shell continuity is not solved.'));}
@@ -76,6 +78,7 @@ function render(){
  fields($('loads'),state.loads,[['Fx','Fx axial (N)'],['Fy','Fy lateral (N)'],['Fz','Fz vertical (N)'],['Mx','Mx torsion (N·mm)'],['My','My (N·mm)'],['Mz','Mz (N·mm)']]);
  fields($('offset'),state.offset,[[0,'x (mm)'],[1,'y (mm)'],[2,'z (mm)']]);
  state.serviceModel??='independent';const sm=field($('service-model'),state,'serviceModel','Assembly service model',[['independent','Independent band reference'],['empirical','Empirical prescribed-pressure design'],['coupled','Coupled two-band beam + Coulomb contact']]);sm.addEventListener('change',render);
+ const empiricalMode=state.serviceModel==='empirical';$('distribute').hidden=empiricalMode;$('shoe-network').closest('details').hidden=empiricalMode;
  if(state.serviceModel==='coupled'){
   state.coupled??={};fields($('coupled-settings'),state.coupled,[['referenceX','Load reference station x (mm)'],['pipeG','Pipe shear modulus (MPa)'],['steps','Service load increments'],['maxNewton','Max inner Newton iterations'],['maxOuter','Max normal-friction iterations'],['forceTolerance','Force equilibrium tolerance (N)'],['relaxation','Normal-cap relaxation (0–1)']]);
   const continuity=field($('coupled-settings'),state.coupled,'wallContinuity','Axial pipe wall model',[['','Independent wall strips / rigid reference'],['continuous','Axially continuous modal wall']]);continuity.addEventListener('change',render);
@@ -95,7 +98,7 @@ function render(){
  const cuts=$('shoe-cuts');for(const [j,c] of (Array.isArray(state.shoeCuts)?state.shoeCuts:[]).entries()){if(!c||typeof c!=='object'||Array.isArray(c)){warning(cuts,'Invalid saved cut '+(j+1));action(cuts,'Remove invalid cut',()=>state.shoeCuts.splice(j,1));continue;}const d=el('details');d.open=true;d.append(el('summary','Section cut '+(j+1)));cuts.append(d);const g=grid(d);textField(g,c,'name','Cut name / actual web, gusset or base');field(g,c,'scope','Cut load path',[['','Select actual load path'],['all','Whole assembly'],['band1','Band 1 achieved only'],['band2','Band 2 achieved only']]);fields(g,c,[['width','Cut X width (mm)'],['depth','Cut Y depth (mm)'],['x','Cut centroid X (mm)'],['y','Cut centroid Y (mm)'],['z','Cut centroid Z (mm)'],['allow','Elastic stress limit (MPa)'],['samples','Even sampling grid (2–80)'],['terms','Torsion series terms (5–150)']]);action(d,'Remove cut',()=>state.shoeCuts.splice(j,1));}action(cuts,'Add rectangular shoe cut',()=>{if(!Array.isArray(state.shoeCuts))state.shoeCuts=[];state.shoeCuts.push({})});
  state.web??={};fields($('web'),state.web,[['height','Web height (mm)'],['width','Web width (mm)'],['thickness','Web thickness (mm)'],['E','Young modulus (MPa)'],['unsupportedLength','Unsupported length (mm)'],['effectiveLengthFactor','Effective length factor'],['allow','Stress limit (MPa)']]);
  field($('weld-allow'),state,'weldAllow','Weld equivalent stress limit (MPa)');if(state.serviceModel==='empirical')field($('weld-allow'),state,'weldPlaneZ','Actual weld plane Z from shoe check origin (mm)');
- renderShoeNetwork($('shoe-network'),state,{el,field,textField,fields,grid,action,warning});
+ if(!empiricalMode)renderShoeNetwork($('shoe-network'),state,{el,field,textField,fields,grid,action,warning});
  state.welds.forEach((w,i)=>{const d=el('details');d.open=true;d.append(el('summary','Weld segment '+(i+1)));$('welds').append(d);fields(grid(d),w,[['x1','x1'],['y1','y1'],['x2','x2'],['y2','y2'],['throat','Effective throat (mm)']]);action(d,'Remove segment',()=>state.welds.splice(i,1))});
 }
 const fmt=v=>typeof v==='number'?Number(v.toPrecision(7)).toLocaleString('en-US'):v??'Unknown';
@@ -167,15 +170,16 @@ function renderResult(){
  if(result.web){host.append(el('h3','Rectangular web elastic screening'));table(host,[['Euler load (N)',result.web.euler],['Compression / Euler',result.web.bucklingRatio],['Equivalent stress (MPa)',result.web.equivalent],['Stress utilization',result.web.stressRatio]]);warning(host,result.web.warning)}
  result.warnings.forEach(w=>warning(host,w));return result;
 }
+function refreshSourceReport(){const host=$('source-report');renderSourceReport(host,library,{el,table,warning});if(library){renderSourceReplay(host,library,{el,table,warning,fmt,download});const b=el('button','Detach private source library');b.type='button';b.onclick=()=>{library=null;delete state.sourceLibrary;refreshSourceReport();stale();render()};host.append(b)}}
 function download(name,payload){const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=el('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),0)}
 function isObject(v){return v&&typeof v==='object'&&!Array.isArray(v)}
 function validCase(v){return isObject(v)&&v.schema==='CL-A1.R02'&&(!v.serviceModel||['independent','coupled','empirical'].includes(v.serviceModel))&&(!v.coupled||isObject(v.coupled))&&isObject(v.source)&&isObject(v.loads)&&isObject(v.section)&&(!v.web||isObject(v.web))&&Array.isArray(v.offset)&&v.offset.length===3&&Array.isArray(v.bands)&&v.bands.every(b=>isObject(b)&&isObject(b.geometry)&&isObject(b.installation)&&Object.hasOwn(modeFields,b.installation.mode)&&(!b.contactModel||['membrane','local'].includes(b.contactModel))&&(!b.local||isObject(b.local))&&(!b.lugs||(Array.isArray(b.lugs)&&b.lugs.length===2&&b.lugs.every(isObject)))&&Array.isArray(b.splits)&&b.splits.length===2&&b.splits.every(s=>Array.isArray(s)&&s.every(isObject)))&&Array.isArray(v.welds)&&v.welds.every(isObject)}
-$('source-import').onchange=async e=>{try{const next=parseSource(await e.target.files[0].text());library=next;state.sourceLibrary=next;renderSourceReport($('source-report'),library,{el,table,warning});stale();render()}catch(err){warning($('source-report'),err.message)}finally{e.target.value=''}};
+$('source-import').onchange=async e=>{try{const next=parseSource(await e.target.files[0].text());library=next;state.sourceLibrary=next;refreshSourceReport();stale();render()}catch(err){warning($('source-report'),err.message)}finally{e.target.value=''}};
 $('distribute').onclick=()=>{try{if(state.bands.some(b=>b.contactModel!=='local'||b.local?.serviceMode!=='force'))throw Error('Choose local contact and absolute band force for both bands.');const d=distributeTwoBands(state.loads,state.bands.map(b=>b.local.stationX));d.forEach((v,j)=>Object.assign(state.bands[j].local,v));stale();render()}catch(e){warning($('output'),e.message)}};
 $('add-band').onclick=()=>{state.bands.push(blankBand());stale();render()};
 $('add-weld').onclick=()=>{state.welds.push({});stale();render()};
 $('calculate').onclick=renderResult;
 $('save').onclick=()=>download('CL-A1-R02-case.json',state);
 $('export').onclick=()=>download('CL-A1-R02-results.json',{inputs:state,result:result??renderResult()});
-$('open').onchange=async e=>{try{const v=JSON.parse(await e.target.files[0].text()),candidate=v.inputs??v;if(!validCase(candidate))throw Error('Not a valid CL-A1 R02 input case.');const next=candidate.sourceLibrary?parseSource(JSON.stringify(candidate.sourceLibrary)):null;state=candidate;library=next;if(next)state.sourceLibrary=next;renderSourceReport($('source-report'),library,{el,table,warning});stale();render()}catch(err){warning($('output'),err.message)}finally{e.target.value=''}};
+$('open').onchange=async e=>{try{const v=JSON.parse(await e.target.files[0].text()),candidate=v.inputs??v;if(!validCase(candidate))throw Error('Not a valid CL-A1 R02 input case.');const next=candidate.sourceLibrary?parseSource(JSON.stringify(candidate.sourceLibrary)):null;state=candidate;library=next;if(next)state.sourceLibrary=next;refreshSourceReport();stale();render()}catch(err){warning($('output'),err.message)}finally{e.target.value=''}};
 render();
