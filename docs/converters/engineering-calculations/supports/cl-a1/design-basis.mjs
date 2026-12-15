@@ -36,6 +36,7 @@ export function applyStructuralTrial(state,db){
 export function fillMissingProjectBasis(state){
  const p=state.projectBasis;if(!p)return 0;let count=0;
  for(const b of state.bands??[]){initializeLinks(b);for(const [k,v] of Object.entries({mu:p.mu,'empirical.pmin':p.pmin,'empirical.pmax':p.pmax,'empirical.pinstall':p.pinstall})){if(!finite(v)||v<0)continue;const o=k==='mu'?b:b.empirical,key=k==='mu'?'mu':k.split('.')[1];if(o[key]==null){markManual(b,k,v);count++;}}}
+ for(const b of state.bands??[]){if(pos(p.bandStressAllow)&&b.empirical.bandStressAllow==null){markManual(b,'empirical.bandStressAllow',p.bandStressAllow);count++;}if(pos(p.boltStressAllow)){for(const [i,q] of b.empirical.groups.entries()){if(q.allow==null||q.allowBasis==='historical-workbook'){markManual(b,`empirical.groups.${i}.allow`,p.boltStressAllow);count++;}}}}
  for(const k of ['Fx','Fy','Fz','Mx','My','Mz'])if(state.loads[k]==null&&finite(p.loads?.[k])){markLoadManual(state,k);state.loads[k]=p.loads[k];count++;}for(let i=0;i<3;i++)if(state.offset[i]==null&&finite(p.offset?.[i])){markLoadManual(state,'offset.'+i);state.offset[i]=p.offset[i];count++;}
  return count;
 }

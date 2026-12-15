@@ -1,4 +1,4 @@
-import {coarseThreadPitch,historicalStrengthReference} from './bolt-strength-reference.mjs';
+import {coarseThreadPitch,historicalStrengthReference,refreshBoltLimit} from './bolt-strength-reference.mjs';
 import {installationTrial} from './design-trials.mjs';
 import {catalogueOptions,applyCatalogueGeometry,applyPressureTrial} from './catalogue-selection.mjs';
 const finite=v=>typeof v==='number'&&Number.isFinite(v),positive=v=>finite(v)&&v>0;
@@ -7,8 +7,8 @@ const get=(b,path)=>path.split('.').reduce((v,k)=>v?.[k],b);
 const set=(b,path,value)=>{const keys=path.split('.'),key=keys.pop();let q=b;for(const k of keys){q[k]??={};q=q[k]}q[key]=value??null};
 export const cataloguePaths=['geometry.radius','geometry.width','geometry.bandThickness','actualFit.holeDiameter','actualFit.boltDiameter','actualFit.boltLength','actualFit.holeSpacing'];
 export const pressurePaths=['mu','empirical.pmin','empirical.pmax','empirical.pinstall'];
-export const splitKeys=['count','d','pitch','areaMode','area','K','prev','allow','torqueTrial'];
-const validPaths=new Set([...cataloguePaths,...pressurePaths,'actualFit.clampID','actualFit.bandMaterial','actualFit.fastenerMaterial','actualFit.bendRadius','actualFit.weldLeg',...['0','1'].flatMap(i=>['d','pitch','area','count','K','prev'].map(k=>'empirical.groups.'+i+'.'+k))]);
+export const splitKeys=['count','d','pitch','areaMode','area','K','prev','allow','allowBasis','torqueTrial'];
+const validPaths=new Set([...cataloguePaths,...pressurePaths,'actualFit.clampID','actualFit.bandMaterial','actualFit.fastenerMaterial','actualFit.bendRadius','actualFit.weldLeg',...['0','1'].flatMap(i=>['d','pitch','area','count','K','prev','allow'].map(k=>'empirical.groups.'+i+'.'+k))]);
 export function initializeLinks(b){
  b.geometry??={};if(!object(b.actualFit))b.actualFit={};if(!object(b.empirical))b.empirical={};const e=b.empirical;
  if(!Array.isArray(e.groups)||e.groups.length!==2||e.groups.some(q=>!object(q)))e.groups=[{},{}];
@@ -21,8 +21,8 @@ export function initializeLinks(b){
  const l=b.linkedInputs;if(!object(l.manual))l.manual={};if(!object(l.expected))l.expected={};return l;
 }
 function linked(b,path,value){const l=b.linkedInputs;if(!validPaths.has(path)||l.manual[path])return;set(b,path,value);l.expected[path]=value??null;}
-export function markManual(b,path,value){const l=initializeLinks(b);if(validPaths.has(path))l.manual[path]=true;set(b,path,value)}
-export function resetLinked(b,path,db){const l=initializeLinks(b);if(validPaths.has(path)){delete l.manual[path];delete l.expected[path];refreshLinkedBand(b,db)}}
+export function markManual(b,path,value){const l=initializeLinks(b);if(validPaths.has(path))l.manual[path]=true;if(path.endsWith('.allow')){const q=get(b,path.slice(0,-6));if(q)delete q.allowBasis;}set(b,path,value)}
+export function resetLinked(b,path,db){const l=initializeLinks(b);if(validPaths.has(path)){delete l.manual[path];delete l.expected[path];if(path.endsWith('.allow')){set(b,path,null);const q=get(b,path.slice(0,-6));if(q)delete q.allowBasis;}refreshLinkedBand(b,db)}}
 export function metricStressArea(d,p){return positive(d)&&positive(p)&&p<d?Math.PI/4*(d-.9382*p)**2:null}
 export function materialSeries(family){return ['CS','LTCS','SS','DSS'].includes(family)?'metallic-b36':family==='CuNi'?'cuni-90-10':null}
 export function followMaterialSeries(b,db,family,force=false){const l=initializeLinks(b);if(force)l.seriesBasis='material';if(l.seriesBasis!=='manual'){const series=materialSeries(family);if(l.series!==series){l.series=series;l.scheduleId=null;}}return refreshLinkedBand(b,db)}
@@ -35,7 +35,7 @@ export function pressureDifferences(b,h,lookup){const d=[];const g=b.geometry??{
 export function refreshLinkedBand(b,db){
  const l=initializeLinks(b),warnings=[];
  // Catch edits made outside the linked form (old-mode UI, JSON edits). Never overwrite them.
- for(const [p,v] of Object.entries(l.expected))if(validPaths.has(p)&&!Object.is(get(b,p)??null,v??null))l.manual[p]=true;
+ for(const [p,v] of Object.entries(l.expected))if(validPaths.has(p)&&!Object.is(get(b,p)??null,v??null)){l.manual[p]=true;if(p.endsWith('.allow')){const q=get(b,p.slice(0,-6));if(q)delete q.allowBasis;}}
  if(db){
   const a=catalogueOptions(db,l.nps);const d=a.drawings.find(r=>r.id===l.drawingId)??(a.drawings.length===1?a.drawings[0]:null);
   let o=a.od.find(r=>r.id===l.scheduleId&&r.series===l.series)??a.od.find(r=>r.series===l.series);if(!o&&a.od.length===1&&!l.series)o=a.od[0];
@@ -60,7 +60,7 @@ export function refreshLinkedBand(b,db){
  if(trial){l.installTrialSource=trial.source;warnings.push(trial.warning);}
  for(let i=0;i<2;i++){
   if(i===1&&l.linkSplit2){for(const k of splitKeys){g[1][k]=g[0][k]??null;const p=`empirical.groups.1.${k}`;if(validPaths.has(p)&&!l.manual[p])l.expected[p]=g[1][k];}continue;}
-  const q=g[i];linked(b,`empirical.groups.${i}.d`,b.actualFit.boltDiameter);
+  const q=g[i];refreshBoltLimit(q,l,`empirical.groups.${i}.allow`,screen);linked(b,`empirical.groups.${i}.d`,b.actualFit.boltDiameter);
   if(trial){for(const k of ['count','K','prev'])linked(b,`empirical.groups.${i}.${k}`,trial[k]);}
   else if(!l.installTrial){for(const k of ['count','K','prev']){const p=`empirical.groups.${i}.${k}`;if(Object.hasOwn(l.expected,p)){l.manual[p]=true;delete l.expected[p];}}}
   const pitchPath=`empirical.groups.${i}.pitch`,path=`empirical.groups.${i}.area`;
@@ -77,8 +77,8 @@ export function changeSelection(b,db,key,value){const l=initializeLinks(b);if(![
  if(key==='nps'&&l.nps!==value){l.drawingId=null;l.scheduleId=null;l.profileId=null;}
  if(key==='series'&&l.series!==value)l.scheduleId=null;if(key==='series'||key==='scheduleId')l.seriesBasis='manual';
  if(key==='pressureMode'&&value==='selected'&&l.pressureMode!=='selected'){for(const p of pressurePaths)if(get(b,p)==null)delete l.manual[p];}
- if(key==='linkSplit2'&&l.linkSplit2&&!value){for(const k of ['d','pitch','area','count','K','prev']){const p='empirical.groups.1.'+k;l.manual[p]=true;delete l.expected[p];}}
+ if(key==='linkSplit2'&&l.linkSplit2&&!value){delete l.expected['empirical.groups.1.allow'];delete l.manual['empirical.groups.1.allow'];for(const k of ['d','pitch','area','count','K','prev']){const p='empirical.groups.1.'+k;l.manual[p]=true;delete l.expected[p];}}
  l[key]=value;return refreshLinkedBand(b,db);
 }
-export function fieldOrigin(b,p){const l=b.linkedInputs;if(l?.manual?.[p])return 'Manual override';if(Object.hasOwn(l?.expected??{},p)&&get(b,p)!=null)return pressurePaths.includes(p)?'Historical trial':['actualFit.bendRadius','actualFit.weldLeg'].includes(p)?'Derived drawing trial':['actualFit.bandMaterial','actualFit.fastenerMaterial'].includes(p)?'Drawing material trial':p.endsWith('.pitch')?'Coarse metric thread trial':p.endsWith('.area')?'Derived from metric thread':p.endsWith('.d')?'Linked to bolt diameter':/\.(count|K|prev)$/.test(p)?'Installation trial linked':p==='geometry.radius'?'Linked to OD / 2':p==='actualFit.clampID'?'Drawing tolerance trial':p.startsWith('actualFit.')?'Nominal drawing linked':'Catalogue linked';return 'User input / unknown';}
+export function fieldOrigin(b,p){const l=b.linkedInputs;if(p.endsWith('.allow')&&get(b,p.slice(0,-6))?.allowBasis==='historical-workbook')return 'Historical 225 MPa screen · workbook G50/B52; not grade allowable';if(l?.manual?.[p])return 'Manual override';if(Object.hasOwn(l?.expected??{},p)&&get(b,p)!=null)return pressurePaths.includes(p)?'Historical trial':['actualFit.bendRadius','actualFit.weldLeg'].includes(p)?'Derived drawing trial':['actualFit.bandMaterial','actualFit.fastenerMaterial'].includes(p)?'Drawing material trial':p.endsWith('.pitch')?'Coarse metric thread trial':p.endsWith('.area')?'Derived from metric thread':p.endsWith('.d')?'Linked to bolt diameter':/\.(count|K|prev)$/.test(p)?'Installation trial linked':p==='geometry.radius'?'Linked to OD / 2':p==='actualFit.clampID'?'Drawing tolerance trial':p.startsWith('actualFit.')?'Nominal drawing linked':'Catalogue linked';return 'User input / unknown';}
 export {get as linkedValue};

@@ -9,6 +9,7 @@ import {modernStructuralAudit} from './modern-structural-audit.mjs';
 import {legacyReference} from './legacy-section-reference.mjs';
 import {normalizeSource,historicalIdentity,applyScheduleGeometry,sourceReceipt,auditBandSource} from './source-authority.mjs';
 import {torqueReference} from './source-data.mjs';
+import {enteredBoltLimit} from './bolt-strength-reference.mjs';
 const finite=v=>typeof v==='number'&&Number.isFinite(v),pos=v=>finite(v)&&v>0,nonneg=v=>finite(v)&&v>=0;
 const sum=v=>v.reduce((a,b)=>a+b,0);
 const ratio=(a,b)=>b>0?a/b:a===0?0:'unbounded';
@@ -17,6 +18,9 @@ export function pressureBand(b){
  if(![r,w].every(pos)||!nonneg(mu)||!nonneg(e.pmin)||!nonneg(e.pmax)||e.pmax<e.pmin)throw Error('Enter actual radius, band width, friction and ordered nonnegative service pressure limits.');
  const area=2*Math.PI*r*w,at=p=>({pressure:p,normal:p*area,hoop:p*r*w,axial:mu*p*area,torsion:mu*p*area*r,bandStress:pos(g.bandThickness)?p*r/g.bandThickness:null});
  const out={radius:r,width:w,mu,area,min:at(e.pmin),max:at(e.pmax),installation:null,warnings:[]};
+ const limit=pos(e.bandStressAllow)?e.bandStressAllow:null,installationStress=pos(g.bandThickness)&&nonneg(e.pinstall)?e.pinstall*r/g.bandThickness:null;
+ out.bandMembrane={limit,minStress:out.min.bandStress,maxStress:out.max.bandStress,installationStress,minUtilization:limit!==null&&out.min.bandStress!==null?out.min.bandStress/limit:null,maxUtilization:limit!==null&&out.max.bandStress!==null?out.max.bandStress/limit:null,installationUtilization:limit!==null&&installationStress!==null?installationStress/limit:null};
+ if([out.bandMembrane.minUtilization,out.bandMembrane.maxUtilization,out.bandMembrane.installationUtilization].some(x=>x!==null&&x>1))out.warnings.push('Band uniform-pressure membrane stress exceeds entered criterion; no local bending or ear resistance included.');
  const target=installationTargets(b);out.installation=target.installation;out.warnings.push(...target.warnings);
  // Independent reverse check of actual input. Never substitutes for service pressure.
  const groups=Array.isArray(e.groups)?e.groups.slice(0,2):[];
@@ -25,7 +29,7 @@ export function pressureBand(b){
    if(!q||!Number.isInteger(q.count)||q.count<1||!pos(q.area)){out.warnings.push('Split '+(j+1)+': actual count and stress area required for reverse check.');continue;}
    const f=q.actualBasis==='force'&&nonneg(q.actualForce)?q.actualForce:q.actualBasis==='torque'&&pos(q.d)&&pos(q.K)&&nonneg(q.prev)&&nonneg(q.actualTorque)&&q.actualTorque>=q.prev?1000*(q.actualTorque-q.prev)/(q.K*q.d):null;
    if(f===null){out.warnings.push('Split '+(j+1)+': missing actual force or valid torque above prevailing torque.');continue;}
-   const H=f*q.count,stress=f/q.area;measured.push({split:j+1,force:f,stress,groupForce:H,idealPressure:H/(r*w),utilization:pos(q.allow)?stress/q.allow:null});if(pos(q.allow)&&stress>q.allow)out.warnings.push('Split '+(j+1)+': actual bolt stress estimate exceeds entered limit.');
+   const H=f*q.count,stress=f/q.area,allow=enteredBoltLimit(q);measured.push({split:j+1,force:f,stress,groupForce:H,idealPressure:H/(r*w),utilization:allow===null?null:stress/allow});if(allow!==null&&stress>allow)out.warnings.push('Split '+(j+1)+': actual bolt stress estimate exceeds entered limit.');
   }
   const difference=measured.length===2?Math.abs(measured[0].groupForce-measured[1].groupForce):null;
   const balanced=difference!==null&&nonneg(e.splitBalanceTolerance)?difference<=e.splitBalanceTolerance:null;

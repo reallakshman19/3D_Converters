@@ -49,7 +49,8 @@ export function showQuickResults(host,result,fmt,state){
   if(e.envelope){add('Min pressure — largest known screen',util(e.envelope.summary.min.governing?.utilization));add('Max pressure — largest known screen',util(e.envelope.summary.max.governing?.utilization));}
   const gripExceeded=[g?.minUtilization,g?.maxUtilization].some(v=>v==='unbounded'||nonnegative(v)&&v>1);
   const boltExceeded=e.bands?.some(b=>b.result?.installation?.bolts?.some(v=>nonnegative(v.utilization)&&v.utilization>1));
-  const exceeded=w.kind==='exceeded'||s.kind==='exceeded'||gripExceeded||boltExceeded||['min','max'].some(k=>e.envelope?.summary[k]?.exceededCases?.length);
+  const bandExceeded=e.bands?.some(b=>['minUtilization','maxUtilization','installationUtilization'].some(k=>nonnegative(b.result?.bandMembrane?.[k])&&b.result.bandMembrane[k]>1));
+  const exceeded=bandExceeded||w.kind==='exceeded'||s.kind==='exceeded'||gripExceeded||boltExceeded||['min','max'].some(k=>e.envelope?.summary[k]?.exceededCases?.length);
   const trial=state?.shoeTemplate?.trialBasis?'Historical shoe geometry trial; ':'';
   const load=state?.serviceLoadTrial?.mode==='workbook'?'workbook load trial; ':'';
   add('Interpretation',`${exceeded?'At least one entered screen exceeds its limit. ':''}${trial}${load}grip covers axial/torsional demand only; no overall structural rating.`);
