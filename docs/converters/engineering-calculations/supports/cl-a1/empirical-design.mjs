@@ -1,3 +1,5 @@
+import {checkPlateSection} from './empirical-section.mjs';
+import {modernStructuralAudit} from './modern-structural-audit.mjs';
 // Prescribed-pressure engineering method. Independent of contact/FEA stiffness.
 import {legacyReference} from './legacy-section-reference.mjs';
 import {normalizeSource,historicalIdentity,applyScheduleGeometry,sourceReceipt,auditBandSource} from './source-authority.mjs';
@@ -62,5 +64,6 @@ export function empiricalDesign(c,deps){
  try{reactions=deps.transfer(loads,c.offset)}catch(e){warnings.push(e.message)}
  if(reactions){for(const [name,fn] of [['section',()=>deps.sectionStress(reactions,c.section??{})],['weld',()=>deps.weldGroup(reactions,c.welds,c.weldAllow)],['web',()=>c.web&&Object.values(c.web).some(v=>v!=null)?deps.evaluateWeb(reactions,c.web):null]])try{const q=fn();if(name==='section')section=q;else if(name==='weld')weld=q;else web=q}catch(e){warnings.push(name+': '+e.message)}}
  let legacy=null;if(c.empiricalLegacy){const e=c.empiricalLegacy,src=db?.legacy.find(v=>v.id===e.referenceId);const g=e.inputs??{};const r=legacyReference({inputs:g,cached:src?.cached??{}});const match=!!src&&Object.keys(src.inputs??{}).every(k=>src.inputs[k]===g[k]);legacy={...r,status:r.status==='HISTORICAL_RECONSTRUCTION'&&!match?'EMPIRICAL_LEGACY_FORMULATION':r.status,source:src?sourceReceipt(db,src):null,sourceInputsMatch:match,checks:match?r.checks??[]:[]};if(r.minimum<0)warnings.push('Legacy formula gives negative remaining capacity: entered compression exceeds its elastic limit. No positive capacity inferred.');if(r.status!=='HISTORICAL_RECONSTRUCTION')warnings.push(r.warning);}
- return {schema:'CL-A1.R02',mode:'empirical',empiricalDesign:{bands,grip,legacy},bands:[],contact:null,coupled:null,reactions,section,weld,web,warnings,sourceAuthority:deps.auditCaseSource(c),authority:'Empirical prescribed-pressure and elastic structural screening only; no FEA, achieved slip capacity, physical calibration or field rating.'};
+ let plate=null;if(c.empiricalPlate){try{if(!reactions)throw Error('Enter actual signed loads and load reference.');plate=checkPlateSection(reactions,c.empiricalPlate,deps.transfer)}catch(e){warnings.push('Plate section: '+e.message)}}
+ return {schema:'CL-A1.R02',mode:'empirical',empiricalDesign:{bands,grip,legacy,plate,modernAudit:modernStructuralAudit(db)},bands:[],contact:null,coupled:null,reactions,section,weld,web,warnings,sourceAuthority:deps.auditCaseSource(c),authority:'Empirical prescribed-pressure and elastic structural screening only; no FEA, achieved slip capacity, physical calibration or field rating.'};
 }
