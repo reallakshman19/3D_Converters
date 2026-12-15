@@ -1,0 +1,6 @@
+import pathlib,os,subprocess,tempfile,shutil
+root=pathlib.Path(__file__).resolve().parents[1];base=root/'converters/engineering-calculations/supports/cl-a1';cases=[('count','design-trials.mjs','d.nps<=14&&d.F==null?1','d.nps<=14&&d.F==null?2'),('nut factor','design-trials.mjs','nutSource?.sha256?K:null','nutSource?.sha256?K*2:null'),('force unit','design-trials.mjs','Fx:1000*vals[1]','Fx:vals[1]'),('vertical sign','design-trials.mjs','Fz:-1000*vals[0]','Fz:1000*vals[0]'),('reference height','design-trials.mjs','offset:[0,0,height]','offset:[0,0,0]'),('manual override','design-trials.mjs','if(manual[k])continue;','if(false)continue;'),('mixed size','design-trials.mjs','||bands.some(b=>b.linkedInputs?.nps!==nps)',''),('source custody','design-trials.mjs','s.sha256!==x.sourceSha256||','')]
+with tempfile.TemporaryDirectory() as td:
+ t=pathlib.Path(td);target=t/'converters/engineering-calculations/supports/cl-a1';shutil.copytree(base,target);(t/'tests').mkdir();shutil.copy(root/'tests/cl-a1-r05-trials.test.mjs',t/'tests')
+ for name,file,old,new in cases:
+  p=target/file;orig=p.read_text();assert orig.count(old)==1,(name,orig.count(old));p.write_text(orig.replace(old,new));r=subprocess.run(['node','--test',str(t/'tests/cl-a1-r05-trials.test.mjs')],capture_output=True,text=True);p.write_text(orig);assert r.returncode!=0,name;print(name,'DETECTED')

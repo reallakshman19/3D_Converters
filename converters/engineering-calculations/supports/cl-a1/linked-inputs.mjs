@@ -1,3 +1,4 @@
+import {installationTrial} from './design-trials.mjs';
 import {catalogueOptions,applyCatalogueGeometry,applyPressureTrial} from './catalogue-selection.mjs';
 const finite=v=>typeof v==='number'&&Number.isFinite(v),positive=v=>finite(v)&&v>0;
 const object=v=>v&&typeof v==='object'&&!Array.isArray(v);
@@ -6,7 +7,7 @@ const set=(b,path,value)=>{const keys=path.split('.'),key=keys.pop();let q=b;for
 export const cataloguePaths=['geometry.radius','geometry.width','geometry.bandThickness','actualFit.holeDiameter','actualFit.boltDiameter','actualFit.boltLength','actualFit.holeSpacing'];
 export const pressurePaths=['mu','empirical.pmin','empirical.pmax','empirical.pinstall'];
 export const splitKeys=['count','d','pitch','areaMode','area','K','prev','allow','torqueTrial'];
-const validPaths=new Set([...cataloguePaths,...pressurePaths,'actualFit.clampID','actualFit.bandMaterial','actualFit.fastenerMaterial','actualFit.bendRadius','actualFit.weldLeg',...['0','1'].flatMap(i=>['d','area'].map(k=>'empirical.groups.'+i+'.'+k))]);
+const validPaths=new Set([...cataloguePaths,...pressurePaths,'actualFit.clampID','actualFit.bandMaterial','actualFit.fastenerMaterial','actualFit.bendRadius','actualFit.weldLeg',...['0','1'].flatMap(i=>['d','area','count','K','prev'].map(k=>'empirical.groups.'+i+'.'+k))]);
 export function initializeLinks(b){
  b.geometry??={};if(!object(b.actualFit))b.actualFit={};if(!object(b.empirical))b.empirical={};const e=b.empirical;
  if(!Array.isArray(e.groups)||e.groups.length!==2||e.groups.some(q=>!object(q)))e.groups=[{},{}];
@@ -52,21 +53,26 @@ export function refreshLinkedBand(b,db){
     l.manual[p]=true;delete l.expected[p];}delete b.empirical.referenceId;delete b.empiricalReferenceId;}
  }else warnings.push('Source library unavailable. Retained catalogue values are unverified; source refresh not applied.');
  const g=b.empirical.groups;
+ const trial=l.installTrial&&db?installationTrial(b,db):null;
+ if(trial){l.installTrialSource=trial.source;warnings.push(trial.warning);}
  for(let i=0;i<2;i++){
-  if(i===1&&l.linkSplit2){for(const k of splitKeys)g[1][k]=g[0][k]??null;continue;}
+  if(i===1&&l.linkSplit2){for(const k of splitKeys){g[1][k]=g[0][k]??null;const p=`empirical.groups.1.${k}`;if(validPaths.has(p)&&!l.manual[p])l.expected[p]=g[1][k];}continue;}
   const q=g[i];linked(b,`empirical.groups.${i}.d`,b.actualFit.boltDiameter);
+  if(trial){for(const k of ['count','K','prev'])linked(b,`empirical.groups.${i}.${k}`,trial[k]);}
+  else if(!l.installTrial){for(const k of ['count','K','prev']){const p=`empirical.groups.${i}.${k}`;if(Object.hasOwn(l.expected,p)){l.manual[p]=true;delete l.expected[p];}}}
   const path=`empirical.groups.${i}.area`;if(q.areaMode==='metric'){linked(b,path,metricStressArea(q.d,q.pitch));if(!positive(q.area))warnings.push('Split '+(i+1)+': enter actual metric thread diameter and pitch.');}
   else if(Object.hasOwn(l.expected,path)&&!l.manual[path]){set(b,path,null);delete l.expected[path];}
  }
  return {warnings,derived:fitDerived(b,db)};
 }
-export function changeSelection(b,db,key,value){const l=initializeLinks(b);if(!['nps','series','scheduleId','drawingId','arrangement','pressureMode','profileId','fitTrial','materialTrial','linkSplit2','clampIdBasis'].includes(key))throw Error('Unknown linked selection.');
+export function changeSelection(b,db,key,value){const l=initializeLinks(b);if(!['nps','series','scheduleId','drawingId','arrangement','pressureMode','profileId','fitTrial','materialTrial','linkSplit2','clampIdBasis','installTrial'].includes(key))throw Error('Unknown linked selection.');
+ if(key==='installTrial'&&value===true){for(const i of [0,1])for(const k of ['count','K','prev']){const p=`empirical.groups.${i}.${k}`;if(get(b,p)==null)delete l.manual[p];}}
  if(key==='clampIdBasis'){if(!['manual','minimum','maximum'].includes(value))throw Error('Invalid free ID basis.');if(value==='manual'){l.manual['actualFit.clampID']=true;delete l.expected['actualFit.clampID'];}else{delete l.manual['actualFit.clampID'];delete l.expected['actualFit.clampID'];}}
  if(key==='nps'&&l.nps!==value){l.drawingId=null;l.scheduleId=null;l.profileId=null;}
  if(key==='series'&&l.series!==value)l.scheduleId=null;if(key==='series'||key==='scheduleId')l.seriesBasis='manual';
  if(key==='pressureMode'&&value==='selected'&&l.pressureMode!=='selected'){for(const p of pressurePaths)if(get(b,p)==null)delete l.manual[p];}
- if(key==='linkSplit2'&&l.linkSplit2&&!value){for(const k of ['d','area']){const p='empirical.groups.1.'+k;l.manual[p]=true;delete l.expected[p];}}
+ if(key==='linkSplit2'&&l.linkSplit2&&!value){for(const k of ['d','area','count','K','prev']){const p='empirical.groups.1.'+k;l.manual[p]=true;delete l.expected[p];}}
  l[key]=value;return refreshLinkedBand(b,db);
 }
-export function fieldOrigin(b,p){const l=b.linkedInputs;if(l?.manual?.[p])return 'Manual override';if(Object.hasOwn(l?.expected??{},p)&&get(b,p)!=null)return pressurePaths.includes(p)?'Historical trial':['actualFit.bendRadius','actualFit.weldLeg'].includes(p)?'Derived drawing trial':['actualFit.bandMaterial','actualFit.fastenerMaterial'].includes(p)?'Drawing material trial':p.endsWith('.area')?'Derived from metric thread':p.endsWith('.d')?'Linked to bolt diameter':p==='geometry.radius'?'Linked to OD / 2':p==='actualFit.clampID'?'Drawing tolerance trial':p.startsWith('actualFit.')?'Nominal drawing linked':'Catalogue linked';return 'User input / unknown';}
+export function fieldOrigin(b,p){const l=b.linkedInputs;if(l?.manual?.[p])return 'Manual override';if(Object.hasOwn(l?.expected??{},p)&&get(b,p)!=null)return pressurePaths.includes(p)?'Historical trial':['actualFit.bendRadius','actualFit.weldLeg'].includes(p)?'Derived drawing trial':['actualFit.bandMaterial','actualFit.fastenerMaterial'].includes(p)?'Drawing material trial':p.endsWith('.area')?'Derived from metric thread':p.endsWith('.d')?'Linked to bolt diameter':/\.(count|K|prev)$/.test(p)?'Installation trial linked':p==='geometry.radius'?'Linked to OD / 2':p==='actualFit.clampID'?'Drawing tolerance trial':p.startsWith('actualFit.')?'Nominal drawing linked':'Catalogue linked';return 'User input / unknown';}
 export {get as linkedValue};
