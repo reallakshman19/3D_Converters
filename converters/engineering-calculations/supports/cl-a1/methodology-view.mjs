@@ -1,3 +1,4 @@
+import {deformationPanel} from './fea-deformation-link.mjs';
 import {inputBindings,readinessIndex,inputDescriptor} from './input-readiness.mjs';
 import {mechanismCards} from './methodology-data.mjs';
 import {mechanismDiagram} from './methodology-diagrams.mjs';
@@ -26,8 +27,8 @@ export function renderMethodology(doc,state,result){
  const status=el(doc,'p',result?'Current calculation receipt · '+(result.mode??state.serviceModel):'Inputs changed or no calculation yet — results unavailable until Calculate.');status.className='method-status';root.append(status);
  const index=readinessIndex(state),lookup=inputLookup(doc),cards=mechanismCards(state,result,i),grid=el(doc,'div');grid.className='method-grid';root.append(grid);
  for(const [j,c] of cards.entries()){
-  const ar=el(doc,'article');ar.id='method-mechanism-'+c.id;ar.append(el(doc,'h3',`${j+1}. ${c.title}`));const scope=el(doc,'p',c.scope);scope.className='method-scope';ar.append(scope);const d=el(doc,'div');d.innerHTML=mechanismDiagram(c.id,c.title);ar.append(d);const f=el(doc,'p',c.formula);f.className='method-formula';ar.append(f,el(doc,'p',c.explanation),el(doc,'h4','Current inputs · select to edit'),table(doc,c.inputs,c,i,true,index,lookup),el(doc,'h4','Calculated results'),table(doc,c.results,c,i,false));
-  ar.append(button(doc,'Open input section',()=>jumpInput(doc,{},c,i)),button(doc,'View linked result',()=>{tab(doc,'results');reveal(doc.getElementById('result-mechanism-'+c.id));}));if(['section','weld'].includes(c.id))ar.append(button(doc,'Edit source-linked criteria',()=>{tab(doc,'design');reveal(doc.getElementById('structural-source-criteria'));}));if(c.fea)ar.append(button(doc,'Open independent normal-contact FEA',()=>tab(doc,c.fea)));grid.append(ar);
+  const ar=el(doc,'article');ar.id='method-mechanism-'+c.id;ar.append(el(doc,'h3',`${j+1}. ${c.title}`));const scope=el(doc,'p',c.scope);scope.className='method-scope';ar.append(scope);const d=el(doc,'div');d.innerHTML=mechanismDiagram(c.id,c.title);ar.append(d,deformationPanel(doc,c.id));const f=el(doc,'p',c.formula);f.className='method-formula';ar.append(f,el(doc,'p',c.explanation),el(doc,'h4','Current inputs · select to edit'),table(doc,c.inputs,c,i,true,index,lookup),el(doc,'h4','Calculated results'),table(doc,c.results,c,i,false));
+  ar.append(button(doc,'Open input section',()=>jumpInput(doc,{},c,i)),button(doc,'View linked result',()=>{tab(doc,'results');reveal(doc.getElementById('result-mechanism-'+c.id));}));if(['section','weld'].includes(c.id))ar.append(button(doc,'Edit source-linked criteria',()=>{tab(doc,'design');reveal(doc.getElementById('structural-source-criteria'));}));if(c.fea)ar.append(button(doc,'Open independent normal-contact FEA',()=>tab(doc,c.fea)));if(['ear','web','weld'].includes(c.id))ar.append(button(doc,'Open local continuum strip FEA',()=>tab(doc,'fea-local')));if(c.id==='slip')ar.append(button(doc,'Open signed friction FEA',()=>tab(doc,'fea-friction')));grid.append(ar);
  }
  linkDesignInputs(doc,state,result,i,lookup);
  // A receipt in Detailed results contains the exact same values, and a return link to its explanatory card.

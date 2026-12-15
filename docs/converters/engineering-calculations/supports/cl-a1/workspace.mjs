@@ -1,3 +1,6 @@
+import {setupFrictionContinuum} from './friction-continuum-view.mjs';
+import {setupLocalContinuum} from './local-continuum-view.mjs';
+import {setupFEAGuide} from './fea-guide.mjs';
 import {renderMethodology} from './methodology-view.mjs';
 import {renderStructuralCriteria} from './structural-criteria.mjs';
 import {setupContactContinuum} from './contact-continuum-view.mjs';
@@ -218,7 +221,11 @@ $('open').onchange=async e=>{try{const v=JSON.parse(await e.target.files[0].text
 setupContinuumFEA(document,()=>state);
 setupSplitContinuum(document,()=>state);
 setupContactContinuum(document,()=>state);
+setupFrictionContinuum(document);
+setupLocalContinuum(document);
+setupFEAGuide(document);
 setupWorkspaceUI(document);
+document.addEventListener('fea-receipt-change',queueIllustrations);
 const included=$('embedded-source-library');
 if(included){const attach=()=>{try{library=parseSource(included.textContent);state.sourceLibrary=library;refreshSourceReport();stale();render()}catch(e){warning($('source-report'),e.message)}};$('restore-catalogue').hidden=false;$('restore-catalogue').onclick=attach;attach();}else refreshSourceReport();
 showQuickResults($('quick-results'),null,fmt);render();
