@@ -21,7 +21,7 @@ function renderAppliedSource(host,band,ui){
  const {el,table}=ui,d=band.drawingReference,o=band.odReference;
  if(!d&&!o)return;
  const box=group(host,el,'Applied source provenance');
- if(d)table(box,[['Drawing identity',d.id],['Revision',d.revision],['Source locator',d.locator],['Original SHA-256',d.sha256],['Nominal designation',d.nps],['Arrangement',d.arrangement],['Applied width (mm)',d.appliedWidth],['Applied thickness (mm)',d.appliedThickness],['Drawing bolt reference (mm; not applied)',d.nominalBolt],['Drawing torque reference (Nm; not applied)',d.nominalTorque],['Torque basis',d.torqueBasis],['Reference clamp dimensions C/D/E/F (not shoe section)',JSON.stringify(d.shoeDimensions??{})]]);
+ if(d)table(box,[['Drawing identity',d.id],['Revision',d.revision],['Source locator',d.locator],['Original SHA-256',d.sha256],['Nominal designation',d.nps],['Arrangement',d.arrangement],['Applied width (mm)',d.appliedWidth],['Applied thickness (mm)',d.appliedThickness],['Drawing nominal bolt reference (mm)',d.nominalBolt],['Drawing torque reference (Nm; not applied)',d.nominalTorque],['Torque basis',d.torqueBasis],['Reference clamp dimensions C/D/E/F (not shoe section)',JSON.stringify(d.shoeDimensions??{})]]);
  if(o)table(box,[['OD record identity',o.id],['Source locator',o.locator],['Original SHA-256',o.sha256],['Series',o.series],['Selected OD (mm)',o.od]]);
 }
 function renderSourceReport(host,library,ui){

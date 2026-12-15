@@ -1,3 +1,4 @@
+import {followMaterialSeries} from './linked-inputs.mjs';
 import {setupWorkspaceUI,showQuickResults} from './workspace-ui.mjs';
 import {renderSourceReplay} from './empirical-replay-view.mjs';
 import {renderEmpiricalCases} from './empirical-envelope-view.mjs';
@@ -36,7 +37,7 @@ function renderBolt(host,b,mode,index,remove,local){
  fields(grid(d),b,[...boltFields,...modeFields[mode],...(local?[['eccentricity','Bolt radial eccentricity beyond band OD (mm)']]:[])]);action(d,'Remove bolt',remove);
 }
 function renderBand(host,b,i){
- if(state.serviceModel==='empirical'){renderEmpiricalBand(host,b,i,library,{el,field,fields,grid,action,warning,stale,render,textField,table,replaceBand:v=>{state.bands[i]=v},remove:()=>state.bands.splice(i,1)});return;}
+ if(state.serviceModel==='empirical'){renderEmpiricalBand(host,b,i,library,{source:state.source,el,field,fields,grid,action,warning,stale,render,textField,table,replaceBand:v=>{state.bands[i]=v},remove:()=>state.bands.splice(i,1)});return;}
  const d=el('details');d.open=true;d.append(el('summary','Clamp band '+(i+1)));host.append(d);
  fields(grid(d),b.geometry,geometryFields);
  if(!b.contactModel)b.contactModel='membrane';
@@ -73,8 +74,9 @@ function renderBand(host,b,i){
  action(d,'Remove band',()=>state.bands.splice(i,1));
 }
 function render(){
- for(const id of ['source','bands','loads','offset','service-model','coupled-settings','section','web','weld-allow','welds','shoe-cuts'])$(id).replaceChildren();
- textField($('source'),state.source,'drawing','Drawing number / revision');textField($('source'),state.source,'variant','Shoe type / configuration');textField($('source'),state.source,'material','Material / interface basis');textField($('source'),state.source,'reference','Source or calculation reference');field($('source'),state.source,'pipeMaterial','Actual pipe material family',[['','Unspecified'],['CS','CS'],['LTCS','LTCS'],['SS','SS'],['DSS','DSS'],['CuNi','CuNi'],['other','Other / specified separately']]);field($('source'),state.source,'designTemperatureC','Actual design temperature (°C)');textField($('source'),state.source,'interface','Actual liner / foil / interface basis');field($('source'),state.source,'foilMaterial','Actual interface foil material',[['','Unspecified'],['SS','Stainless steel'],['none','No foil'],['other','Other']]);fields($('source'),state.source,[['foilThicknessMm','Actual foil thickness (mm)'],['foilProjectionLeftMm','Foil projection left (mm)'],['foilProjectionRightMm','Foil projection right (mm)']]);
+ for(const id of ['source','project-material','bands','loads','offset','service-model','coupled-settings','section','web','weld-allow','welds','shoe-cuts'])$(id).replaceChildren();
+ textField($('source'),state.source,'drawing','Drawing number / revision');textField($('source'),state.source,'variant','Shoe type / configuration');textField($('source'),state.source,'material','Material / interface basis');textField($('source'),state.source,'reference','Source or calculation reference');const family=field($('project-material'),state.source,'pipeMaterial','Actual pipe material family',[['','Unspecified'],['CS','CS'],['LTCS','LTCS'],['SS','SS'],['DSS','DSS'],['CuNi','CuNi'],['other','Other / specified separately']]);family.addEventListener('change',()=>{if(state.serviceModel==='empirical')state.bands.forEach(b=>followMaterialSeries(b,library,state.source.pipeMaterial));render()});field($('source'),state.source,'designTemperatureC','Actual design temperature (°C)');textField($('source'),state.source,'interface','Actual liner / foil / interface basis');field($('source'),state.source,'foilMaterial','Actual interface foil material',[['','Unspecified'],['SS','Stainless steel'],['none','No foil'],['other','Other']]);fields($('source'),state.source,[['foilThicknessMm','Actual foil thickness (mm)'],['foilProjectionLeftMm','Foil projection left (mm)'],['foilProjectionRightMm','Foil projection right (mm)']]);
+ $('source').onchange=render;
  state.bands.forEach((b,i)=>renderBand($('bands'),b,i));
  fields($('loads'),state.loads,[['Fx','Fx axial (N)'],['Fy','Fy lateral (N)'],['Fz','Fz vertical (N)'],['Mx','Mx torsion (N·mm)'],['My','My (N·mm)'],['Mz','Mz (N·mm)']]);
  fields($('offset'),state.offset,[[0,'x (mm)'],[1,'y (mm)'],[2,'z (mm)']]);
