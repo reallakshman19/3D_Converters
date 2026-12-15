@@ -1,3 +1,4 @@
+import {reconcileWorkbookStructure} from './benchmark-reconciliation.mjs';
 // Original cached XLSX inputs; use the same production empirical kernels as the design.
 import {pressureBand} from './empirical-design.mjs';
 import {torqueReference} from './source-data.mjs';
@@ -35,6 +36,7 @@ export function runWorkbookCase(d,r){
   const row=modernStructuralAudit({sources:[source],historicalStructural:[original],modernAudit:{schema:'CL-A1.modern-audit.v1',sourceId:source.id,sourceSha256:source.sha256,records:[{...r,sourceSha256:source.sha256}]}}).rows[0];
   out.inputs=[['Recorded gross area','U'+G,'mm²'],['Yield strength','K12','MPa'],['Material factor','K23',''],['Lever arm','K16','mm'],['Factored vertical load','L'+L,'kN'],['Factored longitudinal load','N'+L,'kN'],['Factored circumferential load','P'+L,'kN']].map(([l,k,u])=>input(l,c(k),u));
   out.checks=[checked('Gross axial resistance',c('F'+A),row.capacity,'kN'),checked('Combined-check axial denominator',c('G'+C),row.capacity,'kN'),checked('Longitudinal moment',c('R'+L),row.exactMx,'kN·m'),checked('Circumferential moment',c('T'+L),row.exactMz,'kN·m'),checked('Original combined result AQ',c('AQ'+L),null,''),checked('Original combined result AR',c('AR'+L),null,'')];
+  out.reconciliation=reconcileWorkbookStructure(r);
   out.derived=[{label:'Recalculated gross axial stress',value:row.axialStress??null,unit:'MPa'},{label:'Recalculated gross axial utilization',value:row.axialUtilization??null,unit:''}];out.warnings.push(...row.warnings);
  }
  out.summary={matches:out.checks.filter(x=>x.status==='MATCH').length,differences:out.checks.filter(x=>x.status==='DIFFERENT').length,unavailable:out.checks.filter(x=>x.status==='UNAVAILABLE').length};return out;

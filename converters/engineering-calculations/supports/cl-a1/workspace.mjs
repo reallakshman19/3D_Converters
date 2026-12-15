@@ -1,3 +1,4 @@
+import {makeBenchmarkDesign} from './benchmark-design-load.mjs';
 import {setupWorkbookBenchmarks} from './xlsx-benchmark-view.mjs';
 import {setupVectorFriction} from './vector-friction-view.mjs';
 import {setupJointContinuum} from './joint-continuum-view.mjs';
@@ -96,6 +97,7 @@ function renderBand(host,b,i){
  action(d,'Remove band',()=>state.bands.splice(i,1));
 }
 function render(){
+ const badge=$('benchmark-design-origin');if(badge){badge.hidden=!state.benchmarkOrigin;badge.textContent=state.benchmarkOrigin?`Loaded benchmark ${state.benchmarkOrigin.kind} · NPS ${state.benchmarkOrigin.nps}. ${state.benchmarkOrigin.notes.join(' ')}`:'';}
  for(const id of ['source','project-material','bands','loads','offset','service-model','coupled-settings','section','web','weld-allow','welds','shoe-cuts','structural-template'])$(id).replaceChildren();
  textField($('source'),state.source,'drawing','Drawing number / revision');textField($('source'),state.source,'variant','Shoe type / configuration');textField($('source'),state.source,'material','Material / interface basis');textField($('source'),state.source,'reference','Source or calculation reference');const family=field($('project-material'),state.source,'pipeMaterial','Actual pipe material family',[['','Unspecified'],['CS','CS'],['LTCS','LTCS'],['SS','SS'],['DSS','DSS'],['CuNi','CuNi'],['other','Other / specified separately']]);family.addEventListener('change',()=>{if(state.serviceModel==='empirical')state.bands.forEach(b=>followMaterialSeries(b,library,state.source.pipeMaterial));render()});field($('source'),state.source,'designTemperatureC','Actual design temperature (°C)');textField($('source'),state.source,'interface','Actual liner / foil / interface basis');field($('source'),state.source,'foilMaterial','Actual interface foil material',[['','Unspecified'],['SS','Stainless steel'],['none','No foil'],['other','Other']]);fields($('source'),state.source,[['foilThicknessMm','Actual foil thickness (mm)'],['foilProjectionLeftMm','Foil projection left (mm)'],['foilProjectionRightMm','Foil projection right (mm)']]);
  $('source').onchange=render;
@@ -229,7 +231,16 @@ setupVectorFriction(document);
 setupLocalContinuum(document);
 setupJointContinuum(document);
 setupFEAGuide(document);
-setupWorkbookBenchmarks(document);
+let previousBenchmarkDesign=null;
+setupWorkbookBenchmarks(document,{
+ loadDesign(row,receipt){
+  const next=makeBenchmarkDesign(row,receipt,library);if(!validCase(next))throw Error('Invalid benchmark design case.');
+  if(!previousBenchmarkDesign)previousBenchmarkDesign={state:structuredClone(state),library};
+  state=next;stale();render();document.querySelector('[data-workspace-tab="design"]').click();
+ },
+ restoreDesign(){if(!previousBenchmarkDesign)return;state=previousBenchmarkDesign.state;library=previousBenchmarkDesign.library;previousBenchmarkDesign=null;refreshSourceReport();stale();render();document.querySelector('[data-workspace-tab="design"]').click();},
+ canRestore:()=>!!previousBenchmarkDesign
+});
 setupWorkspaceUI(document);
 document.addEventListener('fea-receipt-change',queueIllustrations);
 const included=$('embedded-source-library');
