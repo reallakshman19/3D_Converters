@@ -1,3 +1,4 @@
+import {selectModernRecord} from './modern-structural-audit.mjs';
 import {initializeLinks,followMaterialSeries,refreshLinkedBand,markManual} from './linked-inputs.mjs';
 import {refreshTemplate} from './structural-template.mjs';
 import {markLoadManual} from './design-trials.mjs';
@@ -19,7 +20,7 @@ export function syncAssembly(state,db,blankBand){
 }
 export function structuralTrial(state,db){
  const b=state.bands?.[0],nps=b?.linkedInputs?.nps;if(!nps||!state.bands.every(b=>b.linkedInputs?.nps===nps))return null;
- const r=db?.modernAudit?.records?.find(r=>r.nps===nps),src=db?.historicalStructural?.find(s=>s.id===r?.id),s=db?.sources?.find(s=>s.id===src?.sourceId),sk=db?.geometryAudit?.sketches?.find(s=>s.nps.includes(nps));
+ const r=selectModernRecord(db,nps),src=db?.historicalStructural?.find(s=>s.id===r?.id),s=db?.sources?.find(s=>s.id===src?.sourceId),sk=db?.geometryAudit?.sketches?.find(s=>s.nps.includes(nps));
  if(!r||!src||!s?.sha256||r.sourceSha256!==s.sha256||!sk)return null;
  const row=r.geometryRow,w=r.cells?.['R'+row]?.value,t=r.cells?.['L'+row]?.value,d=Number(sk.description?.match(/(?:width (\d+(?:\.\d+)?) mm|(\d+(?:\.\d+)?) mm transverse)/)?.slice(1).find(Boolean)),leg=b.actualFit?.weldLeg;
  if(![w,t,d,leg].every(pos)||2*t>=d)return null;

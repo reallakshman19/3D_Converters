@@ -1,6 +1,15 @@
 // Source-derived audit only, not an actual geometry selection or a design rating.
 import {sourceReceipt} from './source-authority.mjs';
 const finite=v=>typeof v==='number'&&Number.isFinite(v),pos=v=>finite(v)&&v>0;
+// A source trial may only select an unambiguous, provenance-matched nominal row.
+export function selectModernRecord(db,nps){
+ const x=db?.modernAudit,source=db?.sources?.find(s=>s.id===x?.sourceId);
+ if(!pos(nps)||x?.schema!=='CL-A1.modern-audit.v1'||!source||source.sha256!==x.sourceSha256||!Array.isArray(x.records))return null;
+ const originals=(db.historicalStructural??[]).filter(r=>r.nps===nps),matches=x.records.filter(r=>r?.nps===nps);
+ if(originals.length!==1||matches.length!==1)return null;
+ const original=originals[0],record=matches[0];
+ return record.id===original.id&&original.sourceId===source.id&&record.sourceSha256===source.sha256&&x.records.filter(r=>r?.id===original.id).length===1?record:null;
+}
 export function modernStructuralAudit(db){
  const originals=db?.historicalStructural??[],x=db?.modernAudit;
  if(!db)return null;

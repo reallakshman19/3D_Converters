@@ -1,3 +1,4 @@
+import {selectModernRecord} from './modern-structural-audit.mjs';
 import {sourceReceipt} from './source-authority.mjs';
 const finite=v=>typeof v==='number'&&Number.isFinite(v),positive=v=>finite(v)&&v>0;
 const keys=['Fx','Fy','Fz','Mx','My','Mz'];
@@ -16,7 +17,7 @@ export function sourceLoadTrial(state,db,mode){
  const bands=state.bands??[],nps=bands[0]?.linkedInputs?.nps;
  if(!db||!positive(nps)||!bands.length||bands.some(b=>b.linkedInputs?.nps!==nps))return {note:'Select a common nominal size for the assembly; no load trial is inferred for mixed or missing sizes.'};
  if(mode==='workbook'){
-  const x=db.modernAudit,s=db.sources?.find(s=>s.id===x?.sourceId),r=x?.records?.find(r=>r.nps===nps),o=db.historicalStructural?.find(o=>o.id===r?.id);
+  const x=db.modernAudit,s=db.sources?.find(s=>s.id===x?.sourceId),r=selectModernRecord(db,nps),o=db.historicalStructural?.find(o=>o.id===r?.id);
   const L=r?.loadRow,v=k=>r?.cells?.[k]?.cell===k?r.cells[k].value:null;
   if(x?.schema!=='CL-A1.modern-audit.v1'||!s||s.sha256!==x.sourceSha256||!r||r.sourceSha256!==s.sha256||o?.sourceId!==s.id||o.nps!==nps||!Number.isInteger(L)||v('C'+L)!==nps)return {note:'No verified matching modern workbook load row. Select a drawing vertical-only trial or enter loads.'};
   const vals=['F','H','J'].map(k=>v(k+L)),height=v('K16');if(!vals.every(q=>finite(q)&&q>=0)||!positive(height))return {note:'Original workbook force magnitudes or lever unavailable. Enter loads.'};

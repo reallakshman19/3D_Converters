@@ -1,3 +1,4 @@
+import {selectModernRecord} from './modern-structural-audit.mjs';
 import {renderTrialPreset} from './design-basis-view.mjs';
 import {previewTemplate,refreshTemplate} from './structural-template.mjs';
 import {sourceReceipt} from './source-authority.mjs';
@@ -8,7 +9,7 @@ export function renderStructuralTemplate(host,state,db,ui){
  const t=state.shoeTemplate??={};const g=grid(panel);
  function select(k,label,rows){const v=field(g,t,k,label,rows);v.addEventListener('change',()=>{refreshTemplate(state);stale();render()});}
  select('type','Shoe section topology',[['','Select actual topology'],['rectangle','Single rectangular plate'],['twin','Two parallel webs — composite assumption'],['i','I section — web along X'],['box','Closed rectangular box']]);
- const nps=state.bands?.[0]?.linkedInputs?.nps,record=state.bands?.every(b=>b.linkedInputs?.nps===nps)?db?.modernAudit?.records?.find(r=>r.nps===nps):null,src=db?.historicalStructural?.find(r=>r.id===record?.id),row=record?.geometryRow;
+ const nps=state.bands?.[0]?.linkedInputs?.nps,record=state.bands?.every(b=>b.linkedInputs?.nps===nps)?selectModernRecord(db,nps):null,src=db?.historicalStructural?.find(r=>r.id===record?.id),row=record?.geometryRow;
  if(src&&record?.sourceSha256===db.sources?.find(s=>s.id===src.sourceId)?.sha256){const length=record.cells?.['R'+row]?.value,thick=record.cells?.['L'+row]?.value;const sketch=db.geometryAudit?.sketches?.find(s=>s.nps.includes(nps));panel.append(el('p',`Historical NPS ${nps}: recorded longitudinal length ${length} mm and web thickness ${thick} mm (Final!R${row}/L${row}). ${sketch?.description??'No matching historical sketch.'} These do not establish actual plate positions or welds.`));if(['twin','i','box'].includes(t.type)&&length>0&&thick>0)action(panel,'Use recorded length and web thickness as trial',()=>{t.width=length;t.web=thick;t.dimensionSource={...sourceReceipt(db,src),cells:['R'+row,'L'+row],nps};refreshTemplate(state)});const sketchWidth=Number(sketch?.description?.match(/(?:width (\d+(?:\.\d+)?) mm|(\d+(?:\.\d+)?) mm transverse)/)?.slice(1).find(Boolean));if(Number.isFinite(sketchWidth)&&sketchWidth>0)action(panel,'Use historical sketch transverse width as trial',()=>{t.depth=sketchWidth;t.widthSource={member:sketch.member,sha256:sketch.sha256,nps,description:sketch.description};refreshTemplate(state)});}
  if(t.widthSource&&t.widthSource.nps!==nps)warning(panel,'Sketch width trial belongs to another nominal size; explicitly reapply or edit.');
  if(t.dimensionSource&&t.dimensionSource.nps!==nps)warning(panel,'Historical trial dimensions were copied at a different size. Reapply or edit them explicitly; no silent topology change.');
