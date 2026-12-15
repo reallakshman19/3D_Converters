@@ -162,3 +162,41 @@ Owner supplied the source-first Stage 1 report as an attachment. Frozen exact or
 |IR1-ISS-010|ACCEPT baseline defect; INVESTIGATE candidate|mechanics.mjs:88–100 wrench transfer and combined screen, weld group; independent native replay must prove axial and torsional response, actual reference offset and no double counting.|
 
 All 10 findings retained; none closed solely by producer source inspection. Reviewer's CF01–05 and GF01–02 frozen in private returned record; Stage 2 to execute against exact candidate, including independent expected reference, seeded negative control and real UI output where available. Reviewer's original architecture recommendation agrees with preserving historical reproduction, analytical reference and numerical contact; actual candidate modes remain selectable. No independent Stage-2 PASS, no field rating, no merge. Updated Stage 2 includes IR1 issue crosswalk, new source errors, source-derived counterexamples, and all mode-specific limitations. Continue feasible engineering work, with changed-code evidence scoped; next reviewer receives candidate only now that Stage 1 is returned. No claim of reviewer ACK for Stage 2.
+
+## 9. Stage 2 reviewer return — producer reconciliation (15 December 2026)
+Native independent return: https://github.com/reallakshman19/3D_Converters/pull/457#issuecomment-7718723383 . Reviewer bound to e72a6fa6b107e0813e1212801a631edec0680009; verified comparison with 9fa01a224a42bf080a42c8ce004e3a19ffbc5299 shows only prior work report changes. Private detailed return and ZIP metadata located in Owner Drive. Reviewer reports 47 original assertions, 0/6 detected mutants, 20 isolated Chromium workspace cases (3 retries), 418 analytical/equilibrium and 116 DOM comparisons, 12 mirrors; 20 preload and 24 structural fixtures; 24 contact cases (22 full, 2 partial); five local mesh levels. Full deployed host, original nine legacy structural reconstructions, independent nonlinear shell reference and field calibration not established. These are reviewer-returned execution claims; producer did not rerun full browser or private evidence bundle.
+Disposition: accept reported core mechanism limitations and test coverage gap; preserve scope of independently supported analytical/conditional claims. No global engineering PASS or field capacity. Actual production code inspected to confirm source identity, downstream ear response, monotonic history, rigid beam cross-section and requested structural wrench.
+|IR2 issue|Disposition and exact corrective batch|
+|---|---|
+|001,002|ACCEPT historical torque/criterion findings; retain explicit per-fastener input and separation; B1 provenance and source applicability|
+|003,004|ACCEPT incomplete compatibility/liner basis; B1 source data, B2 joint compatibility, B4 liner/shell|
+|005|ACCEPT bounded friction interaction support; B3 history and independent references|
+|006,007,008|ACCEPT source geometry/material/formula deficiencies; B1 retain source errors and variants, B4 structural reconstruction|
+|009,010|ACCEPT conditional stress/transfer support; B4 actual signed section and achieved/demand distinction|
+|011|ACCEPT P0; integrate opposing ear/toe springs into same equilibrium B2, no empirical multiplier|
+|012|ACCEPT P0; B2 sequence, B3 signed unload/reverse path; commit state only after convergence|
+|013|ACCEPT P0; parent shell/liner deformation B4, not beam stress as local wall stress|
+|014|ACCEPT P0; B3 physical pressure recovery and mesh study; do not infer peak convergence from integrated normal|
+|015|ACCEPT P0; B1 actual OD + series + variant + revision identity, nominal only as search hint, distinguish source lookup OD from corrected candidate OD|
+|016|ACCEPT P0; B2/B4 separate requested structural demand and recovered attained wrench, both useful and labelled|
+|017|ACCEPT P1; B4 actual shoe/gusset/base assembly|
+|018|ACCEPT P0; new targeted regression oracles below, rerun mutation controls in later batches|
+|019|INVESTIGATE P1; B5 deployed host/browser/precision; isolated download retries not proven production defect|
+ 
+### Immediate producer test-oracle improvement
+Six generic numerical regression fixtures and reproducible temporary mutation runner added, no runtime changes. Exact authored test expressions executed in V8 on exact pinned production modules and temporary variants. Native Node runner written but not executed in producer environment. New fixtures intentionally generic; no restricted engineering source rows embedded.
+|NC|Baseline|Mutant|Detection|
+|---|---|---|---|
+|01|290000 Nmm,14.5 MPa|0,0|PASS|
+|02|127 MPa (generic concurrent fixture)|117 MPa|PASS|
+|03|10000 N per bolt, 20000 N hoop|5000 N per bolt,10000 N hoop|PASS|
+|04|-0.030 mm virtual closure|+0.006 mm|PASS|
+|05|68 MPa|2 MPa|PASS|
+|06|local traction reconstruction max residual 4.920579e-5 N|Error: ORACLE_REJECT NC06 {"maxError":115.22850190272639,"slipCount":24}|PASS|
+NC06 first simple axial test failed to distinguish reset; replaced with combined axial/torsional path and independent prefix-state recurrence. These checks do not implement unloading/reversal or ear coupling. Harness checks unique mutation anchors, full baseline completion, actual intended assertion rejection rather than arbitrary crash. No production changes, no mutant committed. Reviewer original 0/6 remains the historical result, not overwritten.
+### Five substantial reconciled batches
+B1 (next): source authority and geometry 20 drawing,18 torque x6,16 invalid historical structural rows,9 legacy independent derivations where actual evidence permits. Separate immutable original, corrected interpretation, user-selected actual geometry, material series, OD, revision, variant, hardware and torque basis. Never infer current physical defaults or silently replace source errors. Explicit compare/provenance UI; no nominal-only join. Preserve originals.
+B2: unified opposing ear/bolt/toe compatibility, 20 preload,12 sequences,12 settlement/opening,6 eccentric cases; distinguish requested vs attained reaction state. Reject downstream multiplier.
+B3: persistent nonlinear friction loading history, 24 signed paths,3+ mesh resolutions,12 independent references; reject virgin-state reversal. 
+B4: parent shell/liner and actual shoe structure,24 structural comparisons,12 independent shell benchmarks; actual signed same-point section and achieved/demand recovery. Retain reduced order references, full FEA independent/selective.
+B5:20 deployed browser cases,10 negative controls (including six now addressed by producer checks),12 mirrors, UI/display precision and no PU-A1 contamination. No merge absent Approved. No physical calibration claim without source measurements. 
