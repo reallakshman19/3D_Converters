@@ -1,0 +1,295 @@
+{
+  "productionCommit": "4e2bef861743790290bb089d80b489baa8ec81a4",
+  "productionBlob": "000d46a9323147662d7b57cb046c96f9ac531280",
+  "rows": [
+    {
+      "model": "Rigid reference",
+      "mode": "target",
+      "F": [
+        1500.000000010836,
+        1500.0000000598711
+      ],
+      "F0": [
+        999.9999999961684,
+        1000.0000000037112
+      ],
+      "angle": [
+        4.154652342530367,
+        4.154652342355861
+      ],
+      "completed": true,
+      "steps": 9,
+      "receipt": true,
+      "maxForce": 4.368136958227026e-9,
+      "maxMoment": 0.000010644316212617966,
+      "warnings": [
+        "Planar R6 single bolt plane, rigid carrier/bracket/washer; no torsional windup, embedding or locking mechanics unless measured separately. Installed force is a model result, not a tightening instruction.",
+        "K method does not establish thread torsional stress."
+      ],
+      "checks": {
+        "CF01": true,
+        "CF02": true,
+        "CF03": true,
+        "CF04": true,
+        "GF01": true,
+        "GF02": true
+      }
+    },
+    {
+      "model": "Rigid reference",
+      "mode": "turn",
+      "F": [
+        999.9999999961684,
+        1000.0000000037112
+      ],
+      "F0": [
+        999.9999999961684,
+        1000.0000000037112
+      ],
+      "angle": [
+        0,
+        0
+      ],
+      "completed": true,
+      "steps": 9,
+      "receipt": true,
+      "maxForce": 4.368136958227026e-9,
+      "maxMoment": 0.000010644316212617966,
+      "warnings": [
+        "Planar R6 single bolt plane, rigid carrier/bracket/washer; no torsional windup, embedding or locking mechanics unless measured separately. Installed force is a model result, not a tightening instruction.",
+        "K method does not establish thread torsional stress."
+      ],
+      "checks": {
+        "CF01": true,
+        "CF02": true,
+        "CF03": true,
+        "CF05": true,
+        "GF01": true,
+        "GF02": true
+      }
+    },
+    {
+      "model": "Rigid reference",
+      "mode": "unknown",
+      "F": null,
+      "F0": null,
+      "angle": null,
+      "completed": null,
+      "steps": 0,
+      "receipt": false,
+      "maxForce": null,
+      "maxMoment": null,
+      "warnings": [
+        "Planar R6 single bolt plane, rigid carrier/bracket/washer; no torsional windup, embedding or locking mechanics unless measured separately. Installed force is a model result, not a tightening instruction.",
+        "Coupled draw path needs a known positive seated starting force for both legs, and zero unmodeled gap/settlement. Unknown initial force remains unknown."
+      ],
+      "checks": {
+        "GF03": true
+      }
+    },
+    {
+      "model": "Flexible beam",
+      "mode": "target",
+      "F": [
+        1499.9999999957781,
+        1500.0000000599005
+      ],
+      "F0": [
+        999.9999999915156,
+        999.9999999915153
+      ],
+      "angle": [
+        4.237214142163295,
+        4.23721414200033
+      ],
+      "completed": true,
+      "steps": 9,
+      "receipt": true,
+      "maxForce": 4.14810402527832e-9,
+      "maxMoment": 0.000010137661462685799,
+      "warnings": [
+        "Planar R6 single bolt plane, rigid carrier/bracket/washer; no torsional windup, embedding or locking mechanics unless measured separately. Installed force is a model result, not a tightening instruction.",
+        "K method does not establish thread torsional stress."
+      ],
+      "checks": {
+        "CF01": true,
+        "CF02": true,
+        "CF03": true,
+        "CF04": true,
+        "GF01": true,
+        "GF02": true
+      }
+    },
+    {
+      "model": "Flexible beam",
+      "mode": "turn",
+      "F": [
+        999.9999999915156,
+        999.9999999915153
+      ],
+      "F0": [
+        999.9999999915156,
+        999.9999999915153
+      ],
+      "angle": [
+        0,
+        0
+      ],
+      "completed": true,
+      "steps": 9,
+      "receipt": true,
+      "maxForce": 4.14810402527832e-9,
+      "maxMoment": 0.000010137661462685799,
+      "warnings": [
+        "Planar R6 single bolt plane, rigid carrier/bracket/washer; no torsional windup, embedding or locking mechanics unless measured separately. Installed force is a model result, not a tightening instruction.",
+        "K method does not establish thread torsional stress."
+      ],
+      "checks": {
+        "CF01": true,
+        "CF02": true,
+        "CF03": true,
+        "CF05": true,
+        "GF01": true,
+        "GF02": true
+      }
+    },
+    {
+      "model": "Flexible beam",
+      "mode": "unknown",
+      "F": null,
+      "F0": null,
+      "angle": null,
+      "completed": null,
+      "steps": 0,
+      "receipt": false,
+      "maxForce": null,
+      "maxMoment": null,
+      "warnings": [
+        "Planar R6 single bolt plane, rigid carrier/bracket/washer; no torsional windup, embedding or locking mechanics unless measured separately. Installed force is a model result, not a tightening instruction.",
+        "Coupled draw path needs a known positive seated starting force for both legs, and zero unmodeled gap/settlement. Unknown initial force remains unknown."
+      ],
+      "checks": {
+        "GF03": true
+      }
+    }
+  ],
+  "replays": [
+    {
+      "model": "Rigid reference",
+      "changed": false,
+      "steps": 33,
+      "status": "Completed selected path",
+      "replay": {
+        "ok": true,
+        "verification": {
+          "node_mm": 0,
+          "friction_N": 0,
+          "force_N": 0,
+          "stress_MPa": 0,
+          "contactDelta": 0,
+          "residual_N": 2.299188963661436e-7
+        }
+      },
+      "installCount": 1,
+      "installedLeg": [
+        1500.000000010836,
+        1500.0000000598711
+      ],
+      "checks": {
+        "GF04": true,
+        "GF05": true,
+        "CF06": true
+      }
+    },
+    {
+      "model": "Rigid reference",
+      "changed": true,
+      "steps": 52,
+      "status": "Completed selected path",
+      "replay": {
+        "ok": false,
+        "reason": "Geometry/material/contact/mesh or installation friction changed"
+      },
+      "installCount": 20,
+      "installedLeg": [
+        1499.999999999525,
+        1500.0000000598648
+      ],
+      "checks": {
+        "GF04": true,
+        "GF05": true,
+        "CF06": true
+      }
+    },
+    {
+      "model": "Flexible beam",
+      "changed": false,
+      "steps": 47,
+      "status": "Completed selected path",
+      "replay": {
+        "ok": true,
+        "verification": {
+          "node_mm": 0,
+          "friction_N": 0,
+          "force_N": 0,
+          "stress_MPa": 0,
+          "contactDelta": 0,
+          "residual_N": 6.826096523582237e-7
+        }
+      },
+      "installCount": 1,
+      "installedLeg": [
+        1499.9999999957781,
+        1500.0000000599005
+      ],
+      "checks": {
+        "GF04": true,
+        "GF05": true,
+        "CF06": true
+      }
+    },
+    {
+      "model": "Flexible beam",
+      "changed": true,
+      "steps": 66,
+      "status": "Completed selected path",
+      "replay": {
+        "ok": false,
+        "reason": "Geometry/material/contact/mesh or installation friction changed"
+      },
+      "installCount": 20,
+      "installedLeg": [
+        1499.9999999920128,
+        1500.0000000448056
+      ],
+      "checks": {
+        "GF04": true,
+        "GF05": true,
+        "CF06": true
+      }
+    }
+  ],
+  "scalar": [
+    {
+      "initial": "force",
+      "F0": 1000,
+      "F": 1944.3,
+      "angle": 0.8105480661159469,
+      "warnings": [
+        "Combined tightening stress is undetermined: the selected torque law does not resolve thread torque/root stress. Axial stress is a lower-bound screen."
+      ],
+      "check": true
+    },
+    {
+      "initial": "unknown",
+      "F0": null,
+      "F": null,
+      "angle": null,
+      "warnings": [
+        "Target angle needs known starting force, compatible seated/gap state, lead, settlement and compliance."
+      ],
+      "check": true
+    }
+  ],
+  "scope": "Exact production kernels, not browser; zero-turn test and target use known 1 kN per leg; unknown starting state remains unassessed."
+}
