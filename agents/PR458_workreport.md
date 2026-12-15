@@ -9,14 +9,14 @@
 | PR | 458 — draft, unmerged |
 | Branch | feat/pu-a1-integrated-failure-audit-b1 |
 | Base | 187a28d137196b2aef28cafa04f327964729ea3f |
-| Production checkpoint | 824786ef036efa8cb677a06c08c311b02c4bdf42 |
-| Production blob | 24898d07cf4eab759d0fc9d48b9084e248d16041 |
-| Evidence checkpoint | ce4685afbfb7feb68276e4279b06366aa84c5cfb |
+| Production checkpoint | 4e2bef861743790290bb089d80b489baa8ec81a4 |
+| Production blob | 000d46a9323147662d7b57cb046c96f9ac531280 |
+| Evidence checkpoint | a373c200b746ddd1a540e1e24fbf7ca587e66f27 |
 | Current HEAD | Resolve live branch; report commit follows evidence checkpoint |
 | Current stage | Stage 7 — B5-A integrated source-kernel replay; B5-B UI/export/figure replay pending |
 | Last completed stage | Stage 6 — B4 carrier ring/span screens |
-| Engineering status | B4 one-way local ring and global span screens implemented; shell width, actual compliance and code capacity unverified |
-| Exact next action | B5-B: preserve path-level applicability warnings, real browser/export/reopen and 24 equation topic semantics; IR after owner confirmation |
+| Engineering status | B5-A kernel integration and carrier warning correction validated; browser/export and shell qualification outstanding |
+| Exact next action | B5-B: real browser/export/reopen, partial path and 24 equation topic semantics; IR after owner confirmation |
 
 ### Handover in 60 seconds
 B4 transfers the equal-and-opposite solved contact force and torque to the carrier, separating net pipe loading from clamp compression. Explicit wall, effective axial width, harmonic count, temperature/material properties, pressure/end condition, spans, torsional restraints and signed baseline section actions. Local inextensional Fourier ring excludes n=1 and mean tangential rigid modes; pressure hoop from Lamé added, not pressure stiffening. Global simply supported span uses actual F and explicitly selected torque restraints, positive axial cut-face bending and baseline pressure/axial/biaxial/torsion. No restraint, thickness or material property inferred; missing checks remain unassessed. EQ23/24 added. 12/12 real flexible paths, 896 accepted increments, 5 critical + 4 general assertions. Independent diametral ring moment within .7752% at 128 harmonics, diameter closure within .000067%; 16–128 harmonic sensitivity recorded. All sample local utilization peaks >1 for assumed 40 mm width; 3 mm wall produces >5% ovalization, small-deformation invalid warning. No physical collapse prediction. Highest risk: rigid carrier feedback, unknown effective width, pressure-stiffened shell/indentation/buckling, and true transverse plate/washer/rod feedback remain unresolved. B5 next integrated UI/export and warning consistency. Chromium exists; current raw GitHub DNS still fails. No merge/deployment.
@@ -41,7 +41,7 @@ Preserve actual carrier/supported roles and upward nut reaction path; no small-p
 | Carrier shell and global piping | Critical | IMPLEMENTED | B4 | 12 paths, analytical ring/span screens; shell width and feedback not validated |
 | EQ23–24 | High | IMPLEMENTED | B4 | Source diagrams and navigation added |
 | Local carrier shell qualification | Critical | IN_PROGRESS | B4/B5/IR | One-way ring approximation; external shell benchmark and effective width pending |
-| B5 source-kernel integration | Critical | VALIDATED | B5-A | 30 paths, 1728 increments; 126 new assertions and 9 B4 assertions |
+| B5 source-kernel integration | Critical | VALIDATED | B5-A | 18 post-fix paths, 832 increments, 144 checks; prior B4 12 paths, 896 increments, 9 assertions |
 | Browser visual replay and full mechanism figure register | High | IN_PROGRESS | B5-B | All 24 IDs found; Chromium installed; GitHub DNS unavailable |
 
 ## 3. Engineering Item Register
@@ -73,7 +73,7 @@ Preserve actual carrier/supported roles and upward nut reaction path; no small-p
 | RISK-006 | Critical | INVESTIGATING | One-way ring omits local 3D contact/pressure stiffening, indentation, buckling and shell feedback; small-deformation and thin-wall limits warned | Yes |
 | DEC-007 | High | ACCEPTED | Global positive axial cut-face actions; pressure plus baseline section loads; transverse shear reported separately from nominal bending-extreme VM | Yes |
 
-| ISS-008 | High | INVESTIGATING | Detailed carrier applicability warnings displayed from final increment only; earlier path warnings not aggregated in UI | Yes |
+| ISS-008 | High | VALIDATED | Carrier warnings aggregated across all accepted steps with first stage and payload; corrected RG kernel replay; browser pending | Yes |
 
 ## 4. Validation
 B1 evidence retained in agents/pu-a1-b1-falsifiers.mjs and agents/pu-a1-b1-evidence.json (140 states, 38 open, 10/12 paths). B1-R exact production evidence: agents/pu-a1-b1r-falsifiers.mjs and agents/pu-a1-b1r-evidence.json. All 12 new coupled paths at 2 kN initial force/leg, 0.3 kN payload, nominal/fitted, μ=.3/.6/1, 12/24 crown divisions and gravity converge; 277 accepted increments. Max independent force residual 0.000772257 N; max moment residual 0.031146631 Nmm. Five critical and three general assertions use coupled flexible kernel, plus HB01 independent actual deformed overhang section moment 28484.999928694 Nmm vs FE 28484.999928707 Nmm. CF05 compares installation gross M1 and rod stresses; earlier B1 CF05 verifies local strip. Two actual nut opening/reseating cycles at 1 and 2 kN preload. Installed state signature equivalent coincident load positions invariant, changed location invalidates. Original low-preload coupled paths remain unresolved, last states 206.375 and 205.057 N. Do not conflate 2 kN benchmark with original 0.97217 kN case. Small-displacement saturation receipt 99.9987/99.9995% at 247.489/247.551 N. Actual browser source not accessible from local runtime (GitHub DNS resolution failure); source scripts parsed and real kernels executed. No installed allowable or external validation asserted.
@@ -90,6 +90,10 @@ Production 824786e; evidence agents/pu-a1-b4-falsifiers.mjs and agents/pu-a1-b4-
 
 ### B5-A integrated source-kernel checkpoint
 Exact production unchanged: 824786ef036efa8cb677a06c08c311b02c4bdf42; blob 24898d07cf4eab759d0fc9d48b9084e248d16041. Independent B4 replay 12/12, 896 increments, all 9 assertions reproduced. Additional B5 exact-source 18/18 rigid/flexible and nominal/fitted paths, 832 increments; 5 critical and 2 general assertion families each passed 18/18 (126 checks). Combined 30/30 paths, 1,728 increments. All 24 EQ IDs present; source syntax parsed. JSON serialization and CSV field schema checked, not actual UI download/reopen. No browser replay: Chromium present, GitHub DNS resolution failed. Tests: agents/pu-a1-b5-falsifiers.mjs; receipt: agents/pu-a1-b5-evidence.json. ISS-008: showCarrierAudit displays detailed carrier warnings only from final state; earlier applicability warnings can be absent from the visible aggregate despite preserved per-step receipts. Fix and replay across both RG and pickup worker paths; no premature qualification. Low-preload termination, 3D shell/contact, joint compatibility and locknut retention remain open. B5-A source-kernel stage complete; B5-B browser, export/reopen and actual figure semantics still outstanding. No production change/merge/deployment in B5-A.
+
+
+### B5-A warning correction and replay
+Production 4e2bef861743790290bb089d80b489baa8ec81a4, blob 000d46a9323147662d7b57cb046c96f9ac531280. ISS-008 corrected in RG and pickup worker copies: aggregate distinct carrier warnings over accepted increments, including first stage and payload, in existing result warnings so the current UI and result JSON can consume them. No changes to mechanical equations or input defaults. Actual corrected RG source replay 18/18, 832 increments, 5 critical and 3 general families, 144/144 checks; all 18 configurations retained path-level carrier warnings. Previous B4 independent 12/12 replay at 824786e is separately identified in receipt; not a post-fix B4 run. All 24 equation IDs and script syntax checked. Pickup worker source parses but its runtime and UI not independently replayed. Browser/actual figures, JSON download and reopen, CSV download, partial paths and other solver modes still need actual execution. No merge or deployment.
 
 ## 5. Next five tasks
 1. B5-B — 30 kernel paths done; complete actual browser figure semantics (24 topics), warning persistence, UI export/reopen and legacy mode coverage; distinguish source assertions from browser evidence.
