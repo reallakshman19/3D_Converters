@@ -1,4 +1,4 @@
-import {renderEmpiricalBand,renderLegacyEmpirical,renderEmpiricalPlate,showEmpiricalDesign} from './empirical-view.mjs';
+import {renderEmpiricalBand,renderLegacyEmpirical,renderEmpiricalPlate,renderEmpiricalStability,showEmpiricalDesign} from './empirical-view.mjs';
 import {renderEmpiricalComparison} from './empirical-comparison.mjs';
 import {renderShoeNetwork,showShoeNetwork} from './shoe-network-view.mjs';
 import {calculate} from './mechanics.mjs';
@@ -89,11 +89,11 @@ function render(){
   if(Array.isArray(path))action(pathPanel,'Clear signed path',()=>{delete state.coupled.loadPath});
   $('coupled-settings').append(el('p','Use two local bands on the same pipe section, reference x strictly between stations. Individual band service loads are ignored; the global six loads are applied to the shared pipe beam. Friction starts stress-free at radial installation. Axial band movement is restrained. A signed path overrides the single service wrench; blank retains the original ramp. Each leg is an absolute target, not a load increment.'));
  }
- if(state.serviceModel==='empirical'){renderLegacyEmpirical($('coupled-settings'),state,library,{el,field,fields,grid,action});renderEmpiricalPlate($('coupled-settings'),state,{el,fields,grid,action,warning});}
+ if(state.serviceModel==='empirical'){renderLegacyEmpirical($('coupled-settings'),state,library,{el,field,fields,grid,action});renderEmpiricalPlate($('coupled-settings'),state,{el,fields,grid,action,warning});renderEmpiricalStability($('coupled-settings'),state,{el,field,fields,grid,action,warning});}
  fields($('section'),state.section,[['A','Area (mm²)'],['Zx','Zx (mm³)'],['Zy','Zy (mm³)'],['Avx','Shear area x (mm²)'],['Avy','Shear area y (mm²)'],['Zt','Torsional modulus (mm³)'],['allow','Screening stress limit (MPa)']]);
  const cuts=$('shoe-cuts');for(const [j,c] of (Array.isArray(state.shoeCuts)?state.shoeCuts:[]).entries()){if(!c||typeof c!=='object'||Array.isArray(c)){warning(cuts,'Invalid saved cut '+(j+1));action(cuts,'Remove invalid cut',()=>state.shoeCuts.splice(j,1));continue;}const d=el('details');d.open=true;d.append(el('summary','Section cut '+(j+1)));cuts.append(d);const g=grid(d);textField(g,c,'name','Cut name / actual web, gusset or base');field(g,c,'scope','Cut load path',[['','Select actual load path'],['all','Whole assembly'],['band1','Band 1 achieved only'],['band2','Band 2 achieved only']]);fields(g,c,[['width','Cut X width (mm)'],['depth','Cut Y depth (mm)'],['x','Cut centroid X (mm)'],['y','Cut centroid Y (mm)'],['z','Cut centroid Z (mm)'],['allow','Elastic stress limit (MPa)'],['samples','Even sampling grid (2–80)'],['terms','Torsion series terms (5–150)']]);action(d,'Remove cut',()=>state.shoeCuts.splice(j,1));}action(cuts,'Add rectangular shoe cut',()=>{if(!Array.isArray(state.shoeCuts))state.shoeCuts=[];state.shoeCuts.push({})});
  state.web??={};fields($('web'),state.web,[['height','Web height (mm)'],['width','Web width (mm)'],['thickness','Web thickness (mm)'],['E','Young modulus (MPa)'],['unsupportedLength','Unsupported length (mm)'],['effectiveLengthFactor','Effective length factor'],['allow','Stress limit (MPa)']]);
- field($('weld-allow'),state,'weldAllow','Weld equivalent stress limit (MPa)');
+ field($('weld-allow'),state,'weldAllow','Weld equivalent stress limit (MPa)');if(state.serviceModel==='empirical')field($('weld-allow'),state,'weldPlaneZ','Actual weld plane Z from shoe check origin (mm)');
  renderShoeNetwork($('shoe-network'),state,{el,field,textField,fields,grid,action,warning});
  state.welds.forEach((w,i)=>{const d=el('details');d.open=true;d.append(el('summary','Weld segment '+(i+1)));$('welds').append(d);fields(grid(d),w,[['x1','x1'],['y1','y1'],['x2','x2'],['y2','y2'],['throat','Effective throat (mm)']]);action(d,'Remove segment',()=>state.welds.splice(i,1))});
 }

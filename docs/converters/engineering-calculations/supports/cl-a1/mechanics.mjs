@@ -1,3 +1,4 @@
+import {elasticWeldGroup} from './weld-group.mjs';
 import {empiricalDesign} from './empirical-design.mjs';
 import {compareEmpirical} from './empirical-comparison.mjs';
 import {recoverShoeNetwork} from './shoe-network.mjs';
@@ -104,26 +105,7 @@ function sectionStress(l,s){
   return {normal,shear,equivalent,utilization:equivalent/s.allow,warning:"Conservative symmetric-section elastic screen; no buckling or local connection failure."};
 }
 
-function weldGroup(l,segments,allow){
-  if(!positive(allow)||!Array.isArray(segments)||!segments.length)throw Error("Enter actual weld segments and allowable.");
-  const rows=segments.map(s=>{
-    if(![s.x1,s.y1,s.x2,s.y2].every(finite)||!positive(s.throat))throw Error("Invalid weld coordinates/throat.");
-    const dx=s.x2-s.x1,dy=s.y2-s.y1,L=Math.hypot(dx,dy);
-    if(!positive(L))throw Error("Zero-length weld.");
-    return {...s,dx,dy,A:L*s.throat,x:(s.x1+s.x2)/2,y:(s.y1+s.y2)/2};
-  });
-  const A=sum(rows.map(s=>s.A)),cx=sum(rows.map(s=>s.A*s.x))/A,cy=sum(rows.map(s=>s.A*s.y))/A;
-  const xx=sum(rows.map(s=>s.A*((s.x-cx)**2+s.dx*s.dx/12))),yy=sum(rows.map(s=>s.A*((s.y-cy)**2+s.dy*s.dy/12))),xy=sum(rows.map(s=>s.A*((s.x-cx)*(s.y-cy)+s.dx*s.dy/12)));
-  const det=xx*yy-xy*xy,J=xx+yy;
-  if(det<=1e-12*J*J)throw Error("Line weld geometry has singular biaxial section; use appropriate local model.");
-  const q=transfer(l,[-cx,-cy,0]),a=(-q.My*yy-q.Mx*xy)/det,b=(q.Mx*xx+q.My*xy)/det;
-  const points=rows.flatMap(s=>[[s.x1,s.y1],[s.x2,s.y2]]).map(([X,Y])=>{
-    const x=X-cx,y=Y-cy,normal=q.Fz/A+a*x+b*y,tx=q.Fx/A-q.Mz*y/J,ty=q.Fy/A+q.Mz*x/J;
-    return {X,Y,normal,tx,ty,equivalent:Math.hypot(normal,Math.sqrt(3)*Math.hypot(tx,ty))};
-  });
-  const maximum=Math.max(...points.map(p=>p.equivalent));
-  return {A,cx,cy,xx,yy,xy,J,points,maximum,utilization:maximum/allow,warning:"Elastic line-weld equivalent stress screen; not a code-specific weld interaction or fatigue check."};
-}
+function weldGroup(l,segments,allow){return elasticWeldGroup(l,segments,allow,transfer);}
 
 function coupledBand(b,station,coupled){
  if(!station)return {status:'unknown',warnings:coupled.warnings||['Coupled result unavailable.']};

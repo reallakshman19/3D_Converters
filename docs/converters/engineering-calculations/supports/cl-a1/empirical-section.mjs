@@ -23,5 +23,5 @@ export function checkPlateSection(load,config,transfer){
  const points=s.cells.flatMap(p=>[p.x0,p.x1].flatMap(x=>[p.y0,p.y1].map(y=>({x,y,stress:l.Fz/s.A+a*(x-s.cx)+b*(y-s.cy)}))));
  const min=Math.min(...points.map(p=>p.stress)),max=Math.max(...points.map(p=>p.stress)),peak=Math.max(Math.abs(min),Math.abs(max));
  const {cells,...properties}=s;
- return {...properties,wrench:l,normalMin:min,normalMax:max,peak,utilization:peak/config.allow,axialElasticLimit:s.A*config.allow,points,warning:'Elastic normal stress at actual rectangular plate union; all entered plates assumed fully connected at the cut. Shear, torsion, local buckling, weld and connection capacity are separate, not inferred from area or polar inertia.'};
+ return {...properties,wrench:l,gradient:{x:a,y:b},normalMin:min,normalMax:max,peak,utilization:peak/config.allow,axialElasticLimit:s.A*config.allow,points,warning:'Elastic normal stress at actual rectangular plate union; all entered plates assumed fully connected at the cut. Shear, torsion, local buckling, weld and connection capacity are separate, not inferred from area or polar inertia.'};
 }
