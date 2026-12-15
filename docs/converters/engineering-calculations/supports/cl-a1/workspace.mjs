@@ -1,3 +1,4 @@
+import {setupContinuumFEA} from './continuum-fea-view.mjs';
 import {bindEngineeringInput} from './input-readiness.mjs';
 import {renderEngineeringIllustrations} from './engineering-illustrations.mjs';
 import {syncAssembly} from './design-basis.mjs';
@@ -209,6 +210,7 @@ $('calculate').onclick=renderResult;
 $('save').onclick=()=>download('CL-A1-R02-case.json',state);
 $('export').onclick=()=>download('CL-A1-R02-results.json',{inputs:state,result:result??renderResult()});
 $('open').onchange=async e=>{try{const v=JSON.parse(await e.target.files[0].text()),candidate=v.inputs??v;if(!validCase(candidate))throw Error('Not a valid CL-A1 R02 input case.');const next=candidate.sourceLibrary?parseSource(JSON.stringify(candidate.sourceLibrary)):null;state=candidate;library=next;if(next)state.sourceLibrary=next;refreshSourceReport();stale();render()}catch(err){warning($('output'),err.message)}finally{e.target.value=''}};
+setupContinuumFEA(document,()=>state);
 setupWorkspaceUI(document);
 const included=$('embedded-source-library');
 if(included){const attach=()=>{try{library=parseSource(included.textContent);state.sourceLibrary=library;refreshSourceReport();stale();render()}catch(e){warning($('source-report'),e.message)}};$('restore-catalogue').hidden=false;$('restore-catalogue').onclick=attach;attach();}else refreshSourceReport();
