@@ -1227,7 +1227,7 @@ const RG=(()=>{
 /* PL-R02 matched installation-state identity and equilibrium verification. */
 const PLReplay=(()=>{
  const stable=x=>Array.isArray(x)?x.map(stable):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])])):x;
- const signature=c=>JSON.stringify(stable({geometry:c.geometry,materials:c.materials,contact:c.contact,segments:c.analysis.segments,installFriction:c.preload.installFriction}));
+ const signature=c=>JSON.stringify(stable({geometry:c.geometry,materials:c.materials,contact:c.contact,segments:c.analysis.segments,installFriction:c.preload.installFriction,...(c.geometry.memberModel==='Flexible beam'?{memberLoadNodes:c.loads.positions.filter((v,i)=>c.loads.weights[i]>0&&Number.isFinite(v)).filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>a-b)}:{})}));
  function receipt(c,s,history=[]){return {schema:'PL-installed-state-1',signature:signature(c),installFriction:c.preload.installFriction,state:structuredClone(s),forces:s.leg.slice(),history:structuredClone(history)};}
  function check(c,M,r){
   if(!r)return {ok:false,reason:'No installed-state receipt'};
@@ -1590,7 +1590,7 @@ build();window.RGWorkspace={getLeverStudy:()=>copy(leverScan),getCase:()=>copy(c
 /* PL-R02 matched installation-state identity and equilibrium verification. */
 const PLReplay=(()=>{
  const stable=x=>Array.isArray(x)?x.map(stable):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])])):x;
- const signature=c=>JSON.stringify(stable({geometry:c.geometry,materials:c.materials,contact:c.contact,segments:c.analysis.segments,installFriction:c.preload.installFriction}));
+ const signature=c=>JSON.stringify(stable({geometry:c.geometry,materials:c.materials,contact:c.contact,segments:c.analysis.segments,installFriction:c.preload.installFriction,...(c.geometry.memberModel==='Flexible beam'?{memberLoadNodes:c.loads.positions.filter((v,i)=>c.loads.weights[i]>0&&Number.isFinite(v)).filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>a-b)}:{})}));
  function receipt(c,s,history=[]){return {schema:'PL-installed-state-1',signature:signature(c),installFriction:c.preload.installFriction,state:structuredClone(s),forces:s.leg.slice(),history:structuredClone(history)};}
  function check(c,M,r){
   if(!r)return {ok:false,reason:'No installed-state receipt'};
@@ -1912,7 +1912,7 @@ const PLMath=(()=>{
 <script type="text/plain" id="pl-coupled-source">/* PL-R02 matched installation-state identity and equilibrium verification. */
 const PLReplay=(()=>{
  const stable=x=>Array.isArray(x)?x.map(stable):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])])):x;
- const signature=c=>JSON.stringify(stable({geometry:c.geometry,materials:c.materials,contact:c.contact,segments:c.analysis.segments,installFriction:c.preload.installFriction}));
+ const signature=c=>JSON.stringify(stable({geometry:c.geometry,materials:c.materials,contact:c.contact,segments:c.analysis.segments,installFriction:c.preload.installFriction,...(c.geometry.memberModel==='Flexible beam'?{memberLoadNodes:c.loads.positions.filter((v,i)=>c.loads.weights[i]>0&&Number.isFinite(v)).filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>a-b)}:{})}));
  function receipt(c,s,history=[]){return {schema:'PL-installed-state-1',signature:signature(c),installFriction:c.preload.installFriction,state:structuredClone(s),forces:s.leg.slice(),history:structuredClone(history)};}
  function check(c,M,r){
   if(!r)return {ok:false,reason:'No installed-state receipt'};
