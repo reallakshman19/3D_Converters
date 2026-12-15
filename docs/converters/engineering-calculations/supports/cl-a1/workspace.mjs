@@ -1,3 +1,4 @@
+import {setupVectorFriction} from './vector-friction-view.mjs';
 import {setupJointContinuum} from './joint-continuum-view.mjs';
 import {setupFrictionContinuum} from './friction-continuum-view.mjs';
 import {setupLocalContinuum} from './local-continuum-view.mjs';
@@ -223,6 +224,7 @@ setupContinuumFEA(document,()=>state);
 setupSplitContinuum(document,()=>state);
 setupContactContinuum(document,()=>state);
 setupFrictionContinuum(document);
+setupVectorFriction(document);
 setupLocalContinuum(document);
 setupJointContinuum(document);
 setupFEAGuide(document);
