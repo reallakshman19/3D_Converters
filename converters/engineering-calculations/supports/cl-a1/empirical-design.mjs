@@ -1,3 +1,4 @@
+import {torqueReconciliation} from './torque-reconciliation.mjs';
 import {installationTargets} from './installation-targets.mjs';
 import {coaxialGrip} from './empirical-grip.mjs';
 import {combinedSection} from './empirical-combined-section.mjs';
@@ -68,7 +69,7 @@ export function evaluateEmpiricalLoad(c,deps,bands){
 }
 export function empiricalDesign(c,deps){
  let db=null;const warnings=[];try{if(c.sourceLibrary)db=normalizeSource(c.sourceLibrary)}catch(e){warnings.push(e.message)}
- const bands=(c.bands??[]).map((b,i)=>{let result=null;try{result=pressureBand(b)}catch(e){warnings.push('Band '+(i+1)+': '+e.message)}return {inputIndex:i,result,historical:historical(db,b),...(!result?{installationScreen:installationTargets(b)}:{})}});
+ const bands=(c.bands??[]).map((b,i)=>{let result=null;try{result=pressureBand(b)}catch(e){warnings.push('Band '+(i+1)+': '+e.message)}const installationScreen=result?null:installationTargets(b);return {inputIndex:i,result,historical:historical(db,b),torqueReconciliation:torqueReconciliation(b,db,result?.installation??installationScreen?.installation),...(!result?{installationScreen}:{})}});
  const primary=evaluateEmpiricalLoad(c,deps,bands);
  const {grip,reactions,section,weld,web,plate,combined,stability,cuts}=primary;warnings.push(...primary.warnings);
  let legacy=null;if(c.empiricalLegacy){const e=c.empiricalLegacy,src=db?.legacy.find(v=>v.id===e.referenceId);const g=e.inputs??{};const r=legacyReference({inputs:g,cached:src?.cached??{}});const match=!!src&&Object.keys(src.inputs??{}).every(k=>src.inputs[k]===g[k]);legacy={...r,status:r.status==='HISTORICAL_RECONSTRUCTION'&&!match?'EMPIRICAL_LEGACY_FORMULATION':r.status,source:src?sourceReceipt(db,src):null,sourceInputsMatch:match,checks:match?r.checks??[]:[]};if(r.minimum<0)warnings.push('Legacy formula gives negative remaining capacity: entered compression exceeds its elastic limit. No positive capacity inferred.');if(r.status!=='HISTORICAL_RECONSTRUCTION')warnings.push(r.warning);}
