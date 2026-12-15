@@ -1,0 +1,38 @@
+import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+function auditB3(html){
+ const scripts=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)],src=id=>scripts.find(s=>s[1].includes('id="'+id+'"'))[2];for(const s of scripts)new Function(s[2]);
+ const A=new Function("self",src("worker-source")+";return {DATA}")({}),RG=new Function("self","structuredClone",src("rg-worker-source")+";return {RGSolver,RG}")({},v=>JSON.parse(JSON.stringify(v)));
+ const x=A.DATA.initial,assert=(v,m)=>{if(!v)throw Error(m)},close=(a,b,t=1e-7)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=t*Math.max(1,Math.abs(a),Math.abs(b));
+ function cfg(name,mesh,payload,fit="Fitted"){return {geometry:{...x,section:name,sectionData:A.DATA.sections.find(s=>s[0]===name),fit_mode:fit,memberModel:"Flexible beam",physical_bolts:1,nbolt:1},materials:{E:200000,memberE:210000,memberSm:141,nu:.3,Sy:248.211263,Sm:148.9267578,density:7850,memberDensity:7850,eff_ext:x.eff_ext,eff_int:x.eff_int,tau_ext:x.tau_ext,tau_int:x.tau_int,washerSm:141,transverseK:200000},preload:{method:"force",force_kN:2,left_N:null,right_N:null,schedule:"simultaneous",installFriction:"frictionless"},loads:{payload,positions:[350,500,750],weights:[100,0,0],gravity:9.80665,memberGravityFraction:1,plateGravityFraction:1,loadY:-x.carrier_od/2,vertical_kN:0,torque_kNm:0,mode:"payload",direction:"positive",reverse:"no"},contact:{muUpper:.6,muLower:.6,kn:1000,kt:1000,lowerKn:100000,lowerKt:100000,guideClearance_mm:0},analysis:{segments:mesh,steps:8,iterations:80,forceTol:.001,minStep:1e-5,maxAngle_deg:1,rotationLimit_deg:.5,eventStep:.001,saturationLimit:.98,plateauTol_pct:2,plateauSpan_deg:.25}}}
+ const run=c=>RG.RGSolver.run(c),rows=[],meshRows=[],checks=[];
+ const get=(h,name)=>h.rows.find(r=>r.name===name);
+ for(const name of ["L80x80x8","L100x100x10","UPN 120"])for(const mesh of [12,24])for(const [payload,fit,kind] of [[.05,"Fitted","normal"],[.15,"Nominal","short engagement"],[.3,"Fitted","no washer"]]){
+  const c=cfg(name,mesh,payload,fit);if(kind==="short engagement")c.geometry.engagement=3;if(kind==="no washer")c.geometry.washers_per_leg=0;
+  const v=run(c),a=v.final?.sectionAudit,g=c.geometry,tf=g.sectionData[9],mat=c.materials;
+  assert(v.status==="Completed selected path"&&a?.hardware?.length===2,`${name} ${kind}: ${v.termination}`);
+  const f=Math.max(...v.steps.map(s=>s.forceError_N)),mom=Math.max(...v.steps.map(s=>Math.abs(s.momentError_Nmm)));assert(f<=.05&&mom<=10,"equilibrium");
+  for(let j=0;j<2;j++){const h=a.hardware[j],P=h.axial_N,eng=h.engagement_mm,d=g.rod_d,foot=g.washers_per_leg?g.washer_od_mm:g.nut_face_mm,bore=g.washers_per_leg?Math.max(d+g.hole_extra,g.washer_id_mm):d+g.hole_extra;
+   const male=Math.PI*eng*g.nut_minor*(.5+(g.bolt_pitch_min-g.nut_minor)/(Math.sqrt(3)*g.pitch))*mat.eff_ext*mat.tau_ext,female=Math.PI*eng*g.bolt_major_min*(.5+(g.bolt_major_min-g.nut_pitch_max)/(Math.sqrt(3)*g.pitch))*mat.eff_int*mat.tau_int;
+   assert(close(get(h,"External thread stripping").capacity,male)&&close(get(h,"Internal thread stripping").capacity,female)&&eng<=g.engagement&&eng<=g.nut_h_mm&&h.locknut.creditedCapacity_N===0,"CF01");
+   assert(h.fullFootprint&&close(get(h,"Mean bearing pressure").demand,4*P/(Math.PI*(foot**2-bore**2))),"CF02");
+   assert(close(get(h,"Hole bearing").demand,h.guide_N/(d*tf))&&close(get(h,"Longitudinal tear-out screen").capacity,2*h.longitudinalLigament_mm*tf*mat.memberSm/Math.sqrt(3)),"CF03");
+   assert(close(get(h,"Punching shear").capacity,Math.PI*foot*tf*mat.memberSm/Math.sqrt(3)),"CF04");
+   const z=h.compatibility;assert(z.fullContact&&close(z.moment_Nmm,z.enteredK_Nmm_rad*z.flangeSlope_rad)&&close(z.flangeRootMoment_Nmm+z.moment_Nmm,P*a.flange[j].lever_mm),"CF05");
+   if(g.washers_per_leg){const ro=foot/2,rn=g.nut_face_mm/2,pr=get(h,"Mean bearing pressure").demand,span=ro-rn,ref=6*pr*(rn*span**2/2+span**3/3)/(rn*g.washer_h_mm**2);assert(close(get(h,"Washer radial-strip bending").demand,ref),"washer radial moment");}else assert(!get(h,"Washer radial-strip bending"),"no washer check");
+  }
+  rows.push({name,mesh,payload,fit,kind,steps:v.steps.length,forceResidual_N:f,momentResidual_Nmm:mom,hardware:a.hardware,crown_MPa:a.crown.stress_MPa,thread_MPa:a.thread.stress_MPa});
+ }
+ checks.push(...["CF01 primary engagement and separate stripping","CF02 full annular pressure","CF03 projected hole bearing and clear ligament","CF04 full punching perimeter","CF05 rotational spring compatibility and root moment equilibrium"].map((description,i)=>({id:"CF0"+(i+1),description,legCases:36})));
+ // Same real equilibrium state, changed postprocessing geometry: prevent credit for clipped footprint or excess engagement.
+ const c=cfg("L80x80x8",12,.1),v=run(c),a=v.final.sectionAudit,m=RG.RG.mesh(c),ends=[v.final.memberRest.findIndex(p=>close(p[0],-m.r)),v.final.memberRest.findIndex(p=>close(p[0],m.r))],last=v.steps.at(-1),state={leg:last.leg_N,guideForce:last.guideForce_N,draw:last.draw_mm,seatOpen:last.seatOpen};
+ const inspect=q=>RG.RGSolver.sectionChecks(q,m,state,ends,v.final.memberElements,v.final.elements,v.final.memberRest).hardware;
+ const one=JSON.parse(JSON.stringify(c));one.geometry.nuts_per_leg=1;const both=inspect(c),single=inspect(one);assert(both.every((h,i)=>close(get(h,"External thread stripping").capacity,get(single[i],"External thread stripping").capacity)&&close(get(h,"Internal thread stripping").capacity,get(single[i],"Internal thread stripping").capacity)),"GF01 locknut");checks.push({id:"GF01",description:"No second-nut capacity credit at identical reactions"});
+ const clipped=JSON.parse(JSON.stringify(c));clipped.geometry.washer_od_mm=200;const invalid=inspect(clipped);assert(invalid.every(h=>get(h,"Punching shear").capacity===null&&get(h,"Mean bearing pressure").utilization===null),"GF02 clipped footprint");checks.push({id:"GF02",description:"Unsupported footprint cannot receive punching or bearing capacity credit"});
+ const blank=JSON.parse(JSON.stringify(c));delete blank.materials.transverseK;delete blank.materials.washerSm;assert(inspect(blank).every(h=>h.compatibility.moment_Nmm===null&&get(h,"Washer radial-strip bending").utilization===null),"GF03 unknown inputs");checks.push({id:"GF03",description:"Blank restraint and washer stress limit remain unassessed"});
+ const open={...state,leg:[0,state.leg[1]],seatOpen:[true,false]};const opened=RG.RGSolver.sectionChecks(c,m,open,ends,v.final.memberElements,v.final.elements,v.final.memberRest).hardware[0];assert(get(opened,"External thread stripping").demand===0&&get(opened,"Mean bearing pressure").demand===0&&opened.compatibility.moment_Nmm===0,"GF04 open nut");checks.push({id:"GF04",description:"Open axial seat has zero bearing and stripping demand"});
+ for(const [name,payload,fit] of [["L80x80x8",.15,"Nominal"],["L100x100x10",.15,"Nominal"],["UPN 120",.3,"Fitted"]])for(const mesh of [24,48,96]){const c=cfg(name,mesh,payload,fit),v=run(c),a=v.final?.sectionAudit;meshRows.push({name,payload,fit,mesh,status:v.status,termination:v.termination,steps:v.steps.length,last:v.steps.at(-1)?.payload_kN,crown_MPa:a?.crown?.stress_MPa,thread_MPa:a?.thread?.stress_MPa,forceResidual_N:Math.max(0,...v.steps.map(s=>s.forceError_N))});}
+ return {rows,checks,meshRows,limitations:["Nominal hardware screens are not code-rated joint strengths","Transverse spring solution is optional one-way sensitivity, not fully coupled plate/rod equilibrium","Locknut retention unverified","No browser replay"]};
+}
+const path=process.argv[2]||fileURLToPath(new URL('../converters/engineering-calculations/supports/pu-a1-r10.html',import.meta.url));
+console.log(JSON.stringify(auditB3(readFileSync(path,'utf8')),null,2));
