@@ -11,16 +11,16 @@ export function validateAnnulus(c){
  if(!Number.isInteger(c.nt)||c.nt<16||c.nt>256||c.nt%4||!Number.isInteger(c.nr)||c.nr<1||c.nr>24)e.push('Mesh: circumferential 16–256 (multiple of 4), radial 1–24');
  return e;
 }
-function material(c){const {E,nu:v}=c;const k=c.mode==='stress'?E/(1-v*v):E/((1+v)*(1-2*v));return c.mode==='stress'?[k,k*v,k,k*(1-v)/2]:[k*(1-v),k*v,k*(1-v),k*(1-2*v)/2];}
-function shape(x,y,xy){
+export function material(c){const {E,nu:v}=c;const k=c.mode==='stress'?E/(1-v*v):E/((1+v)*(1-2*v));return c.mode==='stress'?[k,k*v,k,k*(1-v)/2]:[k*(1-v),k*v,k*(1-v),k*(1-2*v)/2];}
+export function shape(x,y,xy){
  const dx=[-(1-y),1-y,1+y,-(1+y)].map(v=>v/4),dy=[-(1-x),-(1+x),1+x,1-x].map(v=>v/4);
  let a=0,b=0,c=0,d=0;for(let i=0;i<4;i++){a+=dx[i]*xy[i][0];b+=dy[i]*xy[i][0];c+=dx[i]*xy[i][1];d+=dy[i]*xy[i][1];}
  const det=a*d-b*c;if(!(det>0))throw Error('Nonpositive Jacobian');
  const B=[new Float64Array(8),new Float64Array(8),new Float64Array(8)];for(let i=0;i<4;i++){const X=(d*dx[i]-c*dy[i])/det,Y=(-b*dx[i]+a*dy[i])/det;B[0][2*i]=X;B[1][2*i+1]=Y;B[2][2*i]=Y;B[2][2*i+1]=X;}
  return {B,det};
 }
-function stress(B,u,D){const e=B.map(b=>b.reduce((s,v,i)=>s+v*u[i],0));return [D[0]*e[0]+D[1]*e[1],D[1]*e[0]+D[2]*e[1],D[3]*e[2]];}
-function solveCG(rows,f,fixed){
+export function stress(B,u,D){const e=B.map(b=>b.reduce((s,v,i)=>s+v*u[i],0));return [D[0]*e[0]+D[1]*e[1],D[1]*e[0]+D[2]*e[1],D[3]*e[2]];}
+export function solveCG(rows,f,fixed){
  const n=f.length,x=new Float64Array(n),r=Float64Array.from(f),p=new Float64Array(n),z=new Float64Array(n),ap=new Float64Array(n),diag=new Float64Array(n);
  const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);for(let i=0;i<n;i++){diag[i]=rows[i].get(i);if(fixed.has(i))r[i]=0;else if(!(diag[i]>0))throw Error('Invalid stiffness diagonal');z[i]=fixed.has(i)?0:r[i]/diag[i];p[i]=z[i];}
  const norm=Math.sqrt(dot(r,r));if(!norm)return {x,iterations:0,residual:0};let rz=dot(r,z),residual=1,iterations=0;
