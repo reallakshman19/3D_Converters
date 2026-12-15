@@ -1,3 +1,4 @@
+import {renderServiceInputs} from './service-input-view.mjs';
 import {followMaterialSeries} from './linked-inputs.mjs';
 import {setupWorkspaceUI,showQuickResults} from './workspace-ui.mjs';
 import {renderSourceReplay} from './empirical-replay-view.mjs';
@@ -78,8 +79,10 @@ function render(){
  textField($('source'),state.source,'drawing','Drawing number / revision');textField($('source'),state.source,'variant','Shoe type / configuration');textField($('source'),state.source,'material','Material / interface basis');textField($('source'),state.source,'reference','Source or calculation reference');const family=field($('project-material'),state.source,'pipeMaterial','Actual pipe material family',[['','Unspecified'],['CS','CS'],['LTCS','LTCS'],['SS','SS'],['DSS','DSS'],['CuNi','CuNi'],['other','Other / specified separately']]);family.addEventListener('change',()=>{if(state.serviceModel==='empirical')state.bands.forEach(b=>followMaterialSeries(b,library,state.source.pipeMaterial));render()});field($('source'),state.source,'designTemperatureC','Actual design temperature (°C)');textField($('source'),state.source,'interface','Actual liner / foil / interface basis');field($('source'),state.source,'foilMaterial','Actual interface foil material',[['','Unspecified'],['SS','Stainless steel'],['none','No foil'],['other','Other']]);fields($('source'),state.source,[['foilThicknessMm','Actual foil thickness (mm)'],['foilProjectionLeftMm','Foil projection left (mm)'],['foilProjectionRightMm','Foil projection right (mm)']]);
  $('source').onchange=render;
  state.bands.forEach((b,i)=>renderBand($('bands'),b,i));
+ if(state.serviceModel==='empirical')renderServiceInputs($('loads'),$('offset'),state,{el,action,stale,grid,field,render});else{
  fields($('loads'),state.loads,[['Fx','Fx axial (N)'],['Fy','Fy lateral (N)'],['Fz','Fz vertical (N)'],['Mx','Mx torsion (N·mm)'],['My','My (N·mm)'],['Mz','Mz (N·mm)']]);
  fields($('offset'),state.offset,[[0,'x (mm)'],[1,'y (mm)'],[2,'z (mm)']]);
+ }
  state.serviceModel??='independent';const sm=field($('service-model'),state,'serviceModel','Assembly service model',[['independent','Independent band reference'],['empirical','Empirical prescribed-pressure design'],['coupled','Coupled two-band beam + Coulomb contact']]);sm.addEventListener('change',render);
  const empiricalMode=state.serviceModel==='empirical';$('distribute').hidden=empiricalMode;$('shoe-network').closest('details').hidden=empiricalMode;
  if(state.serviceModel==='coupled'){

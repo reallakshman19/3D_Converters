@@ -1,3 +1,4 @@
+import {installationTargets} from './installation-targets.mjs';
 import {coaxialGrip} from './empirical-grip.mjs';
 import {combinedSection} from './empirical-combined-section.mjs';
 import {plateStability} from './empirical-stability.mjs';
@@ -15,16 +16,7 @@ export function pressureBand(b){
  if(![r,w].every(pos)||!nonneg(mu)||!nonneg(e.pmin)||!nonneg(e.pmax)||e.pmax<e.pmin)throw Error('Enter actual radius, band width, friction and ordered nonnegative service pressure limits.');
  const area=2*Math.PI*r*w,at=p=>({pressure:p,normal:p*area,hoop:p*r*w,axial:mu*p*area,torsion:mu*p*area*r,bandStress:pos(g.bandThickness)?p*r/g.bandThickness:null});
  const out={radius:r,width:w,mu,area,min:at(e.pmin),max:at(e.pmax),installation:null,warnings:[]};
- if(nonneg(e.pinstall)){
-  const h=e.pinstall*r*w;out.installation={pressure:e.pinstall,hoopPerSplit:h,totalTwoSplitForce:2*h,bolts:[]};
-  // Actual symmetric split target; never interpret the historical D*b*p group formula as per bolt.
-  for(const [j,q] of (Array.isArray(e.groups)?e.groups:[]).entries()){
-   if(j>=2)break;
-   if(!Number.isInteger(q?.count)||q.count<1||![q.area,q.d,q.K,q.allow].every(pos)||!nonneg(q.prev)){out.warnings.push('Split '+(j+1)+': enter actual equal-sharing count, individual stress area, diameter, nut factor, prevailing torque and stress limit.');continue;}
-   const force=h/q.count,stress=force/q.area;out.installation.bolts.push({split:j+1,count:q.count,force,stress,torque:q.K*force*q.d/1000+q.prev,utilization:stress/q.allow,allow:q.allow});if(stress>q.allow)out.warnings.push('Split '+(j+1)+': estimated bolt stress exceeds entered limit.');
-  }
-  if(out.installation.bolts.length!==2)out.warnings.push('Individual installation estimates incomplete; pressure-based service screening remains available.');
- }else out.warnings.push('Installation pressure absent or invalid; service pressure results retained, bolt targets unknown.');
+ const target=installationTargets(b);out.installation=target.installation;out.warnings.push(...target.warnings);
  // Independent reverse check of actual input. Never substitutes for service pressure.
  const groups=Array.isArray(e.groups)?e.groups.slice(0,2):[];
  if(groups.some(q=>q?.actualBasis==='torque'||q?.actualBasis==='force')){
@@ -76,7 +68,7 @@ export function evaluateEmpiricalLoad(c,deps,bands){
 }
 export function empiricalDesign(c,deps){
  let db=null;const warnings=[];try{if(c.sourceLibrary)db=normalizeSource(c.sourceLibrary)}catch(e){warnings.push(e.message)}
- const bands=(c.bands??[]).map((b,i)=>{let result=null;try{result=pressureBand(b)}catch(e){warnings.push('Band '+(i+1)+': '+e.message)}return {inputIndex:i,result,historical:historical(db,b)}});
+ const bands=(c.bands??[]).map((b,i)=>{let result=null;try{result=pressureBand(b)}catch(e){warnings.push('Band '+(i+1)+': '+e.message)}return {inputIndex:i,result,historical:historical(db,b),...(!result?{installationScreen:installationTargets(b)}:{})}});
  const primary=evaluateEmpiricalLoad(c,deps,bands);
  const {grip,reactions,section,weld,web,plate,combined,stability,cuts}=primary;warnings.push(...primary.warnings);
  let legacy=null;if(c.empiricalLegacy){const e=c.empiricalLegacy,src=db?.legacy.find(v=>v.id===e.referenceId);const g=e.inputs??{};const r=legacyReference({inputs:g,cached:src?.cached??{}});const match=!!src&&Object.keys(src.inputs??{}).every(k=>src.inputs[k]===g[k]);legacy={...r,status:r.status==='HISTORICAL_RECONSTRUCTION'&&!match?'EMPIRICAL_LEGACY_FORMULATION':r.status,source:src?sourceReceipt(db,src):null,sourceInputsMatch:match,checks:match?r.checks??[]:[]};if(r.minimum<0)warnings.push('Legacy formula gives negative remaining capacity: entered compression exceeds its elastic limit. No positive capacity inferred.');if(r.status!=='HISTORICAL_RECONSTRUCTION')warnings.push(r.warning);}
