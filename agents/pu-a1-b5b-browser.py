@@ -16,9 +16,18 @@ def download(page, selector, name):
     path=OUT/name
     event.value.save_as(path)
     return path
+def case_hash(page, case):
+    return page.evaluate("""raw=>{const s=JSON.stringify(JSON.parse(raw));let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,'0')}""",json.dumps(case))
+def verify_import(page, case):
+    expected=case_hash(page,case)
+    page.wait_for_function("h=>RGWorkspace.hash()===h && document.getElementById('rg-file').files.length===0",arg=expected,timeout=15000)
+    actual=page.evaluate("RGWorkspace.getCase()")
+    require(actual==case,"Imported case differs semantically from submitted case")
+    require(page.evaluate("RGWorkspace.getResult()") is None,"Imported case retained an old result")
+    return expected
 def open_case(page, case):
     page.locator("#rg-file").set_input_files({"name":"case.json","mimeType":"application/json","buffer":json.dumps({"case":case}).encode()})
-    page.wait_for_function("(q)=>JSON.stringify(RGWorkspace.getCase())===JSON.stringify(q) && RGWorkspace.getResult()===null",arg=case,timeout=15000)
+    return verify_import(page,case)
 def configure(base,fit,model,wall,pressure,restraint,payload=.05,mesh=12):
     q=copy.deepcopy(base)
     q["geometry"].update(fit_mode=fit,memberModel=model,physical_bolts=1,nbolt=1,carrierWall=wall,carrierWidth=40,carrierHarmonics=32,carrierPi=pressure,carrierPo=0,carrierPressureEnds="Closed ends",carrierTemperature=80,carrierSpanLeft=1000,carrierSpanRight=1500,carrierBendingBC="Simply supported",carrierTorsionBC=restraint,carrierBaseN=500,carrierBaseMx=30000,carrierBaseMy=-10000,carrierBaseT=2000)
@@ -32,10 +41,15 @@ def run_rg(page,q,label,partial=False):
     row={"label":label,"checks":{}}
     report["paths"].append(row)
     try:
-        open_case(page,q)
+        q=copy.deepcopy(q)
+        q['caseId']='B5B-'+label
+        row['phase']='import'
+        row['inputHash']=open_case(page,q)
+        row['phase']='calculate'
         page.locator("#rg-tab-4").click()
         page.locator("#rg-run").click()
         page.wait_for_function("!document.getElementById('rg-export').disabled",timeout=180000)
+        row["phase"]="result export"
         j=json.loads(download(page,"#rg-export",label+".json").read_text())
         result=j["result"]; steps=result["steps"]; warnings=result["warnings"]
         row.update(status=result["status"],steps=len(steps),termination=result.get("termination"),last_payload=steps[-1]["payload_kN"] if steps else None)
@@ -51,21 +65,24 @@ def run_rg(page,q,label,partial=False):
         c["CF03"]=all(any(w.startswith("Carrier path: "+a+" First observed: ") for w in warnings) for s in steps for a in (s.get("carrierAudit") or {}).get("warnings",[])) and all(w in content for w in warnings if w.startswith("Carrier path:"))
         c["CF04"]=q["geometry"]["carrierWall"] is not None or all(not (s.get("carrierAudit") or {}).get(k) for s in steps for k in ("local","global","pressure"))
         c["CF05"]=q["geometry"]["carrierTorsionBC"]!="Unrestrained" or all(abs((s.get("carrierAudit") or {}).get("torque_Nmm",0))<.01 or not ((s.get("carrierAudit") or {}).get("global") or {}).get("combined") for s in steps)
+        row["phase"]="CSV export"
         raw=download(page,"#rg-csv",label+".csv").read_text()
         records=list(csv.DictReader(io.StringIO(raw)))
         c["GF01"]=len(records)==len(steps) and all(json.loads(r["carrierAudit"])==s["carrierAudit"] and float(r["payload_kN"])==s["payload_kN"] for r,s in zip(records,steps))
         saved=json.loads(download(page,"#rg-save",label+"-case.json").read_text())
         c["GF02"]=saved["case"]==j["case"]
         page.locator("#rg-file").set_input_files(str(OUT/(label+".json")))
-        page.wait_for_function("q=>JSON.stringify(RGWorkspace.getCase())===JSON.stringify(q) && RGWorkspace.getResult()===null",arg=saved["case"],timeout=15000)
+        row["phase"]="reopen"
+        verify_import(page,saved["case"])
         c["GF03"]=page.evaluate("RGWorkspace.getResult()===null")
         c["GF04"]=result["status"]=="Completed selected path" if not partial else bool(steps) and (result["status"]=="Completed selected path" or any(result["termination"] in w for w in warnings))
         if label in ("b4-3-2-Both","b5-Fitted-Flexible-beam-baseline","low-preload"):
             page.locator("#rg-tab-4").click()
             page.screenshot(path=str(OUT/(label+"-reopened.png")))
+        row["phase"]="complete"
         row["pass"]=all(c.values())
     except Exception as ex:
-        row.update({"error":str(ex),"pass":False})
+        row.update({"error":str(ex),"pass":False,"actualHash":page.evaluate("RGWorkspace.hash()"),"caseStatus":page.locator("#rg-case").inner_text()})
         page.screenshot(path=str(OUT/(label+"-error.png")))
         page.reload(wait_until="load")
         page.locator("#rg-main-tab").click()
