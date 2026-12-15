@@ -233,8 +233,8 @@ setupJointContinuum(document);
 setupFEAGuide(document);
 let previousBenchmarkDesign=null;
 setupWorkbookBenchmarks(document,{
- loadDesign(row,receipt){
-  const next=makeBenchmarkDesign(row,receipt,library);if(!validCase(next))throw Error('Invalid benchmark design case.');
+ loadDesign(row,receipt,data,options){
+  const next=makeBenchmarkDesign(row,receipt,library,data,options);if(!validCase(next))throw Error('Invalid benchmark design case.');
   if(!previousBenchmarkDesign)previousBenchmarkDesign={state:structuredClone(state),library};
   state=next;stale();render();document.querySelector('[data-workspace-tab="design"]').click();
  },
