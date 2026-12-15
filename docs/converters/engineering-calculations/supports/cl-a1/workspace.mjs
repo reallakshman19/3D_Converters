@@ -1,3 +1,4 @@
+import {setupWorkbookBenchmarks} from './xlsx-benchmark-view.mjs';
 import {setupVectorFriction} from './vector-friction-view.mjs';
 import {setupJointContinuum} from './joint-continuum-view.mjs';
 import {setupFrictionContinuum} from './friction-continuum-view.mjs';
@@ -228,6 +229,7 @@ setupVectorFriction(document);
 setupLocalContinuum(document);
 setupJointContinuum(document);
 setupFEAGuide(document);
+setupWorkbookBenchmarks(document);
 setupWorkspaceUI(document);
 document.addEventListener('fea-receipt-change',queueIllustrations);
 const included=$('embedded-source-library');
