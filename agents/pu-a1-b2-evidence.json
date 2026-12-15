@@ -1,0 +1,826 @@
+{
+  "productionCommit": "828d7691664d3e8dcf4bab3f86691dc7a0016c7e",
+  "productionBlob": "7baf66d02d5315fd9a35aea8ad0ce5decc7a2fa8",
+  "rows": [
+    {
+      "name": "L80x80x8",
+      "mesh": 12,
+      "payload": 0.05,
+      "fit": "Fitted",
+      "offset": 0,
+      "force": 0.008824124514919448,
+      "moment": 0.0028416074529325707,
+      "handMoment_Nmm": 19334.95133396687,
+      "FE_Moment_Nmm": 19334.951347382423,
+      "net_MPa": 6.765504702973591,
+      "crown_MPa": 28.917357844484403,
+      "thread_MPa": 28.554142871660794,
+      "flange": [
+        {
+          "P_N": 1845.9015272980146,
+          "lever_mm": 26.6,
+          "width_mm": 30,
+          "t_mm": 8,
+          "stress_MPa": 153.44056445664745,
+          "deflection_mm": 0.04308270070910535,
+          "slope_rad": 0.0024294756038969185
+        },
+        {
+          "P_N": 2221.5238369177373,
+          "lever_mm": 26.6,
+          "width_mm": 30,
+          "t_mm": 8,
+          "stress_MPa": 184.66416894378693,
+          "deflection_mm": 0.05184959499121662,
+          "slope_rad": 0.00292384934160996
+        }
+      ],
+      "screen": [
+        "Local flange-strip screen exceeded"
+      ],
+      "steps": 53
+    },
+    {
+      "name": "L80x80x8",
+      "mesh": 12,
+      "payload": 0.15,
+      "fit": "Nominal",
+      "offset": 20,
+      "force": 0.00883555620475966,
+      "moment": 0.006263515389036911,
+      "handMoment_Nmm": 47847.60411150908,
+      "FE_Moment_Nmm": 47847.60411146321,
+      "net_MPa": 8.927407770560846,
+      "crown_MPa": 103.61660073736302,
+      "thread_MPa": 80.48295298095667,
+      "flange": [
+        {
+          "P_N": 1614.6240620239523,
+          "lever_mm": 26.6,
+          "width_mm": 30,
+          "t_mm": 8,
+          "stress_MPa": 134.21562515574107,
+          "deflection_mm": 0.037684764974284184,
+          "slope_rad": 0.0021250807316325663
+        },
+        {
+          "P_N": 2529.181008237818,
+          "lever_mm": 26.6,
+          "width_mm": 30,
+          "t_mm": 8,
+          "stress_MPa": 210.23817130976866,
+          "deflection_mm": 0.059030206544420594,
+          "slope_rad": 0.003328771045738003
+        }
+      ],
+      "screen": [
+        "Local flange-strip screen exceeded"
+      ],
+      "steps": 53
+    },
+    {
+      "name": "L80x80x8",
+      "mesh": 12,
+      "payload": 0.3,
+      "fit": "Fitted",
+      "offset": 40,
+      "force": 0.008824124514919448,
+      "moment": 0.011962546080212633,
+      "handMoment_Nmm": 90552.30783489814,
+      "FE_Moment_Nmm": 90552.30783620608,
+      "net_MPa": 12.501180617147774,
+      "crown_MPa": 42.41168057656194,
+      "thread_MPa": 41.15041011174588,
+      "flange": [
+        {
+          "P_N": 1290.0507055297362,
+          "lever_mm": 26.6,
+          "width_mm": 30,
+          "t_mm": 8,
+          "stress_MPa": 107.23546489715932,
+          "deflection_mm": 0.03010933553279129,
+          "slope_rad": 0.0016978948608716894
+        },
+        {
+          "P_N": 3008.2598583256054,
+          "lever_mm": 26.6,
+          "width_mm": 30,
+          "t_mm": 8,
+          "stress_MPa": 250.06160072331596,
+          "deflection_mm": 0.0702117405586466,
+          "slope_rad": 0.003959308678119169
+        }
+      ],
+      "screen": [
+        "Local flange-strip screen exceeded"
+      ],
+      "steps": 68
+    },
+    {
+      "name": "L80x80x8",
+      "mesh": 24,
+      "payload": 0.05,
+      "fit": "Fitted",
+      "offset": 0,
+      "force": 0.004786838520589455,
+      "moment": 0.024485312886781685,
+      "handMoment_Nmm": 19334.951331515993,
+      "FE_Moment_Nmm": 19334.951344964542,
+      "net_MPa": 6.7641328008004855,
+      "crown_MPa": 30.871809850081736,
+      "thread_MPa": 28.84012579594993,
+      "flange": [
+        {
+          "P_N": 1845.1599304880417,
+          "lever_mm": 26.6,
+          "width_mm": 30,
+          "t_mm": 8,
+          "stress_MPa": 153.3789192218185,
+          "deflection_mm": 0.04306539209705947,
+          "slope_rad": 0.0024284995543454595
+        },
+        {
+          "P_N": 2220.7736221090267,
+          "lever_mm": 26.6,
+          "width_mm": 30,
+          "t_mm": 8,
+          "stress_MPa": 184.60180733781283,
+          "deflection_mm": 0.05183208523807256,
+          "slope_rad": 0.0029228619495153705
+        }
+      ],
+      "screen": [
+        "Local flange-strip screen exceeded"
+      ],
+      "steps": 53
+    },
+    {
+      "name": "L80x80x8",
+      "mesh": 24,
+      "payload": 0.15,
+      "fit": "Nominal",
+      "offset": 20,
+      "force": 0.00478935235811218,
+      "moment": 0.03452096340993194,
+      "handMoment_Nmm": 47847.62861154339,
+      "FE_Moment_Nmm": 47847.62861158936,
+      "net_MPa": 8.87020472402073,
+      "crown_MPa": 89.74470747941996,
+      "thread_MPa": 70.34804349429344,
+      "flange": [
+        {
+          "P_N": 1613.093814029851,
+          "lever_mm": 26.6,
+          "width_mm": 30,
+          "t_mm": 8,
+          "stress_MPa": 134.08842329123138,
+          "deflection_mm": 0.037649049517437964,
+          "slope_rad": 0.0021230667021111638
+        },
+        {
+          "P_N": 2527.620728027406,
+          "lever_mm": 26.6,
+          "width_mm": 30,
+          "t_mm": 8,
+          "stress_MPa": 210.10847301727816,
+          "deflection_mm": 0.058993790146073546,
+          "slope_rad": 0.0033267174894402373
+        }
+      ],
+      "screen": [
+        "Local flange-strip screen exceeded"
+      ],
+      "steps": 53
+    },
+    {
+      "name": "L80x80x8",
+      "mesh": 24,
+      "payload": 0.3,
+      "fit": "Fitted",
+      "offset": 40,
+      "force": 0.004786838520589455,
+      "moment": 0.029926988200713822,
+      "handMoment_Nmm": 90552.373228727,
+      "FE_Moment_Nmm": 90552.3732291221,
+      "net_MPa": 12.499998218480155,
+      "crown_MPa": 45.15288382976,
+      "thread_MPa": 41.6913057644908,
+      "flange": [
+        {
+          "P_N": 1287.5803612696398,
+          "lever_mm": 26.6,
+          "width_mm": 30,
+          "t_mm": 8,
+          "stress_MPa": 107.03011753053882,
+          "deflection_mm": 0.030051678555519067,
+          "slope_rad": 0.0016946435275668646
+        },
+        {
+          "P_N": 3005.7843219536007,
+          "lever_mm": 26.6,
+          "width_mm": 30,
+          "t_mm": 8,
+          "stress_MPa": 249.85582176239308,
+          "deflection_mm": 0.07015396239928526,
+          "slope_rad": 0.00395605051123789
+        }
+      ],
+      "screen": [
+        "Local flange-strip screen exceeded"
+      ],
+      "steps": 67
+    },
+    {
+      "name": "L100x100x10",
+      "mesh": 12,
+      "payload": 0.05,
+      "fit": "Fitted",
+      "offset": 0,
+      "force": 0.00020706691176736105,
+      "moment": 0.0062172652163781095,
+      "handMoment_Nmm": 22199.45519513781,
+      "FE_Moment_Nmm": 22199.455209225533,
+      "net_MPa": 4.326477366219416,
+      "crown_MPa": 29.395338048989146,
+      "thread_MPa": 29.096510668640434,
+      "flange": [
+        {
+          "P_N": 1819.877942527051,
+          "lever_mm": 29,
+          "width_mm": 30,
+          "t_mm": 10,
+          "stress_MPa": 105.55292066656895,
+          "deflection_mm": 0.028180954374788725,
+          "slope_rad": 0.0014576355711097616
+        },
+        {
+          "P_N": 2255.7376478403244,
+          "lever_mm": 29,
+          "width_mm": 30,
+          "t_mm": 10,
+          "stress_MPa": 130.8327835747388,
+          "deflection_mm": 0.034930276503604876,
+          "slope_rad": 0.0018067384398416312
+        }
+      ],
+      "screen": [],
+      "steps": 16
+    },
+    {
+      "name": "L100x100x10",
+      "mesh": 12,
+      "payload": 0.15,
+      "fit": "Nominal",
+      "offset": 20,
+      "force": 0.0004798517216849517,
+      "moment": 0.006281986324893296,
+      "handMoment_Nmm": 50714.662504706415,
+      "FE_Moment_Nmm": 50714.66251904084,
+      "net_MPa": 5.4424057279952756,
+      "crown_MPa": 103.74658739933713,
+      "thread_MPa": 80.57070412565692,
+      "flange": [
+        {
+          "P_N": 1583.2536304525602,
+          "lever_mm": 29,
+          "width_mm": 30,
+          "t_mm": 10,
+          "stress_MPa": 91.82871056624847,
+          "deflection_mm": 0.02451680812260793,
+          "slope_rad": 0.001268110764962479
+        },
+        {
+          "P_N": 2558.1805606889925,
+          "lever_mm": 29,
+          "width_mm": 30,
+          "t_mm": 10,
+          "stress_MPa": 148.37447251996159,
+          "deflection_mm": 0.03961362901247228,
+          "slope_rad": 0.0020489808109899455
+        }
+      ],
+      "screen": [
+        "Local flange-strip screen exceeded"
+      ],
+      "steps": 31
+    },
+    {
+      "name": "L100x100x10",
+      "mesh": 12,
+      "payload": 0.3,
+      "fit": "Fitted",
+      "offset": 40,
+      "force": 0.0006463102384185303,
+      "moment": 0.008046797284805507,
+      "handMoment_Nmm": 93416.11027600823,
+      "FE_Moment_Nmm": 93416.11027699827,
+      "net_MPa": 7.23968505479377,
+      "crown_MPa": 42.98717032726627,
+      "thread_MPa": 41.61466688363135,
+      "flange": [
+        {
+          "P_N": 1255.7548760084444,
+          "lever_mm": 29,
+          "width_mm": 30,
+          "t_mm": 10,
+          "stress_MPa": 72.83378280848977,
+          "deflection_mm": 0.01944546391807616,
+          "slope_rad": 0.0010057998578315256
+        },
+        {
+          "P_N": 3034.170631777919,
+          "lever_mm": 29,
+          "width_mm": 30,
+          "t_mm": 10,
+          "stress_MPa": 175.9818966431193,
+          "deflection_mm": 0.04698437304027407,
+          "slope_rad": 0.0024302261917383138
+        }
+      ],
+      "screen": [
+        "Local flange-strip screen exceeded"
+      ],
+      "steps": 34
+    },
+    {
+      "name": "L100x100x10",
+      "mesh": 24,
+      "payload": 0.05,
+      "fit": "Fitted",
+      "offset": 0,
+      "force": 0.00023284038196967282,
+      "moment": 0.035229620322297706,
+      "handMoment_Nmm": 22199.455190223125,
+      "FE_Moment_Nmm": 22199.455204402213,
+      "net_MPa": 4.325377650952166,
+      "crown_MPa": 31.42805496439062,
+      "thread_MPa": 29.39476556293556,
+      "flange": [
+        {
+          "P_N": 1819.0389422960288,
+          "lever_mm": 29,
+          "width_mm": 30,
+          "t_mm": 10,
+          "stress_MPa": 105.50425865316967,
+          "deflection_mm": 0.02816796238962403,
+          "slope_rad": 0.001456963571877105
+        },
+        {
+          "P_N": 2254.8886924522462,
+          "lever_mm": 29,
+          "width_mm": 30,
+          "t_mm": 10,
+          "stress_MPa": 130.78354416223027,
+          "deflection_mm": 0.03491713036204307,
+          "slope_rad": 0.0018060584670022276
+        }
+      ],
+      "screen": [],
+      "steps": 16
+    },
+    {
+      "name": "L100x100x10",
+      "mesh": 24,
+      "payload": 0.15,
+      "fit": "Nominal",
+      "offset": 20,
+      "force": 0.00024138478832132286,
+      "moment": 0.03564658256425446,
+      "handMoment_Nmm": 50714.6885541552,
+      "FE_Moment_Nmm": 50714.688567828634,
+      "net_MPa": 5.409791629006573,
+      "crown_MPa": 89.95066199448127,
+      "thread_MPa": 70.44481704076424,
+      "flange": [
+        {
+          "P_N": 1581.7261472747023,
+          "lever_mm": 29,
+          "width_mm": 30,
+          "t_mm": 10,
+          "stress_MPa": 91.74011654193272,
+          "deflection_mm": 0.024493154924369976,
+          "slope_rad": 0.0012668873236743093
+        },
+        {
+          "P_N": 2556.62082869929,
+          "lever_mm": 29,
+          "width_mm": 30,
+          "t_mm": 10,
+          "stress_MPa": 148.2840080645588,
+          "deflection_mm": 0.03958947643882348,
+          "slope_rad": 0.0020477315399391456
+        }
+      ],
+      "screen": [
+        "Local flange-strip screen exceeded"
+      ],
+      "steps": 31
+    },
+    {
+      "name": "L100x100x10",
+      "mesh": 24,
+      "payload": 0.3,
+      "fit": "Fitted",
+      "offset": 40,
+      "force": 0.0002632218786983636,
+      "moment": 0.035229620322297706,
+      "handMoment_Nmm": 93416.18718225887,
+      "FE_Moment_Nmm": 93416.18718282627,
+      "net_MPa": 7.238906979742273,
+      "crown_MPa": 45.74152834718057,
+      "thread_MPa": 42.17442716468973,
+      "flange": [
+        {
+          "P_N": 1253.6493848287394,
+          "lever_mm": 29,
+          "width_mm": 30,
+          "t_mm": 10,
+          "stress_MPa": 72.71166432006689,
+          "deflection_mm": 0.019412860220055953,
+          "slope_rad": 0.0010041134596580664
+        },
+        {
+          "P_N": 3032.056990344845,
+          "lever_mm": 29,
+          "width_mm": 30,
+          "t_mm": 10,
+          "stress_MPa": 175.85930544000104,
+          "deflection_mm": 0.04695164313493361,
+          "slope_rad": 0.002428533265600014
+        }
+      ],
+      "screen": [
+        "Local flange-strip screen exceeded"
+      ],
+      "steps": 36
+    },
+    {
+      "name": "UPN 120",
+      "mesh": 12,
+      "payload": 0.05,
+      "fit": "Fitted",
+      "offset": 0,
+      "force": 0.00016881432803884868,
+      "moment": 0.0049606963426640505,
+      "handMoment_Nmm": 21391.22273357164,
+      "FE_Moment_Nmm": 21391.2227417829,
+      "net_MPa": 4.2548444472814415,
+      "crown_MPa": 29.224731365453508,
+      "thread_MPa": 28.901406688313138,
+      "flange": [
+        {
+          "P_N": 1824.2290338058442,
+          "lever_mm": 26,
+          "width_mm": 30,
+          "t_mm": 9,
+          "stress_MPa": 117.11099970111592,
+          "deflection_mm": 0.027924880352012123,
+          "slope_rad": 0.001611050789539161
+        },
+        {
+          "P_N": 2243.0908541047147,
+          "lever_mm": 26,
+          "width_mm": 30,
+          "t_mm": 9,
+          "stress_MPa": 144.00089433758663,
+          "deflection_mm": 0.034336721189491555,
+          "slope_rad": 0.001980964684009128
+        }
+      ],
+      "screen": [
+        "Local flange-strip screen exceeded"
+      ],
+      "steps": 31
+    },
+    {
+      "name": "UPN 120",
+      "mesh": 12,
+      "payload": 0.15,
+      "fit": "Nominal",
+      "offset": 20,
+      "force": 0.0004854029074333659,
+      "moment": 0.005686153768692748,
+      "handMoment_Nmm": 49905.64329759268,
+      "FE_Moment_Nmm": 49905.64331067788,
+      "net_MPa": 4.827069713814745,
+      "crown_MPa": 103.72405043877352,
+      "thread_MPa": 80.55053341310244,
+      "flange": [
+        {
+          "P_N": 1585.0904179421932,
+          "lever_mm": 26,
+          "width_mm": 30,
+          "t_mm": 9,
+          "stress_MPa": 101.7588910283877,
+          "deflection_mm": 0.024264201176433898,
+          "slope_rad": 0.0013998577601788784
+        },
+        {
+          "P_N": 2542.9811386986007,
+          "lever_mm": 26,
+          "width_mm": 30,
+          "t_mm": 9,
+          "stress_MPa": 163.2531101386756,
+          "deflection_mm": 0.038927372999557217,
+          "slope_rad": 0.0022458099807436856
+        }
+      ],
+      "screen": [
+        "Local flange-strip screen exceeded"
+      ],
+      "steps": 31
+    },
+    {
+      "name": "UPN 120",
+      "mesh": 12,
+      "payload": 0.3,
+      "fit": "Fitted",
+      "offset": 40,
+      "force": 0.0006718183170327218,
+      "moment": 0.008339342149611184,
+      "handMoment_Nmm": 92607.4034532805,
+      "FE_Moment_Nmm": 92607.40345377376,
+      "net_MPa": 5.652250759450966,
+      "crown_MPa": 42.67355773529105,
+      "thread_MPa": 41.33922148565346,
+      "flange": [
+        {
+          "P_N": 1254.4755768150073,
+          "lever_mm": 26,
+          "width_mm": 30,
+          "t_mm": 9,
+          "stress_MPa": 80.53423456096343,
+          "deflection_mm": 0.019203224890021617,
+          "slope_rad": 0.0011078783590397086
+        },
+        {
+          "P_N": 3015.8862296011603,
+          "lever_mm": 26,
+          "width_mm": 30,
+          "t_mm": 9,
+          "stress_MPa": 193.6124493077288,
+          "deflection_mm": 0.04616649584903868,
+          "slope_rad": 0.0026634516835983856
+        }
+      ],
+      "screen": [
+        "Local flange-strip screen exceeded"
+      ],
+      "steps": 44
+    },
+    {
+      "name": "UPN 120",
+      "mesh": 24,
+      "payload": 0.05,
+      "fit": "Fitted",
+      "offset": 0,
+      "force": 0.00018985759333880876,
+      "moment": 0.03102603997905362,
+      "handMoment_Nmm": 21391.222728985686,
+      "FE_Moment_Nmm": 21391.22273991784,
+      "net_MPa": 4.253571594611922,
+      "crown_MPa": 31.22994924754813,
+      "thread_MPa": 29.195985546965805,
+      "flange": [
+        {
+          "P_N": 1823.4731775942366,
+          "lever_mm": 26,
+          "width_mm": 30,
+          "t_mm": 9,
+          "stress_MPa": 117.06247559864234,
+          "deflection_mm": 0.02791330987819479,
+          "slope_rad": 0.0016103832622035457
+        },
+        {
+          "P_N": 2242.325417477634,
+          "lever_mm": 26,
+          "width_mm": 30,
+          "t_mm": 9,
+          "stress_MPa": 143.951755196095,
+          "deflection_mm": 0.0343250040608678,
+          "slope_rad": 0.0019802886958192965
+        }
+      ],
+      "screen": [
+        "Local flange-strip screen exceeded"
+      ],
+      "steps": 29
+    },
+    {
+      "name": "UPN 120",
+      "mesh": 24,
+      "payload": 0.15,
+      "fit": "Nominal",
+      "offset": 20,
+      "force": 0.0003333825960581545,
+      "moment": 0.03909029119836305,
+      "handMoment_Nmm": 49905.668870275666,
+      "FE_Moment_Nmm": 49905.66888265096,
+      "net_MPa": 4.806876581394472,
+      "crown_MPa": 89.92037490037475,
+      "thread_MPa": 70.42393429082202,
+      "flange": [
+        {
+          "P_N": 1583.6952882352248,
+          "lever_mm": 26,
+          "width_mm": 30,
+          "t_mm": 9,
+          "stress_MPa": 101.66932714596506,
+          "deflection_mm": 0.02424284485032535,
+          "slope_rad": 0.0013986256644418474
+        },
+        {
+          "P_N": 2541.5542181182054,
+          "lever_mm": 26,
+          "width_mm": 30,
+          "t_mm": 9,
+          "stress_MPa": 163.1615053606749,
+          "deflection_mm": 0.03890553002603747,
+          "slope_rad": 0.00224454980919447
+        }
+      ],
+      "screen": [
+        "Local flange-strip screen exceeded"
+      ],
+      "steps": 31
+    },
+    {
+      "name": "UPN 120",
+      "mesh": 24,
+      "payload": 0.3,
+      "fit": "Fitted",
+      "offset": 40,
+      "force": 0.00029372216259063985,
+      "moment": 0.03648259567125933,
+      "handMoment_Nmm": 92607.47793134778,
+      "FE_Moment_Nmm": 92607.47793161515,
+      "net_MPa": 5.649869091127826,
+      "crown_MPa": 45.4222630907265,
+      "thread_MPa": 41.89503954106712,
+      "flange": [
+        {
+          "P_N": 1252.5051933829693,
+          "lever_mm": 26,
+          "width_mm": 30,
+          "t_mm": 9,
+          "stress_MPa": 80.40774080977087,
+          "deflection_mm": 0.01917306271160674,
+          "slope_rad": 0.0011061382333619272
+        },
+        {
+          "P_N": 3013.9081745313415,
+          "lever_mm": 26,
+          "width_mm": 30,
+          "t_mm": 9,
+          "stress_MPa": 193.48546305633306,
+          "deflection_mm": 0.04613621623494925,
+          "slope_rad": 0.002661704782785534
+        }
+      ],
+      "screen": [
+        "Local flange-strip screen exceeded"
+      ],
+      "steps": 41
+    }
+  ],
+  "checks": [
+    {
+      "id": "CF01",
+      "description": "Strip equilibrium, stress, deflection and slope independent hand formulas",
+      "cases": 36
+    },
+    {
+      "id": "CF02",
+      "description": "Thread root axial/shear/bending hand equation",
+      "cases": 18
+    },
+    {
+      "id": "CF03",
+      "description": "Curved circular rod neutral axis and fibre bending hand equation",
+      "cases": 18
+    },
+    {
+      "id": "CF04",
+      "description": "Net ligament area and positive section modulus",
+      "cases": 18
+    },
+    {
+      "id": "CF05",
+      "description": "Actual deformed overhang cut moment including gravity and offset load",
+      "cases": 18
+    },
+    {
+      "id": "GF01",
+      "description": "Coincident load decomposition invariance",
+      "net": [
+        7.641991067423444,
+        7.64199106781396
+      ]
+    },
+    {
+      "id": "GF02",
+      "description": "Member net/strip mesh agreement within 1%; rod sensitivity retained separately",
+      "pairs": [
+        {
+          "name": "L80x80x8",
+          "payload": 0.05,
+          "netPct": 0.020277898447144765,
+          "crownPct": 6.330863059498139,
+          "threadPct": 0.9916146909778653,
+          "flangePct": 0.03377027949211263
+        },
+        {
+          "name": "L80x80x8",
+          "payload": 0.15,
+          "netPct": 0.6407576309973074,
+          "crownPct": 13.387713126301202,
+          "threadPct": 12.592616338345943,
+          "flangePct": 0.06169112472891642
+        },
+        {
+          "name": "L80x80x8",
+          "payload": 0.3,
+          "netPct": 0.009458296010841843,
+          "crownPct": 6.070937270658551,
+          "threadPct": 1.2973823746379567,
+          "flangePct": 0.08229130755288244
+        },
+        {
+          "name": "L100x100x10",
+          "payload": 0.05,
+          "netPct": 0.025418260033815757,
+          "crownPct": 6.467841925644559,
+          "threadPct": 1.0146530805171732,
+          "flangePct": 0.03763537789472537
+        },
+        {
+          "name": "L100x100x10",
+          "payload": 0.15,
+          "netPct": 0.5992588685723685,
+          "crownPct": 13.297714894228909,
+          "threadPct": 12.567703354187513,
+          "flangePct": 0.060970363611982166
+        },
+        {
+          "name": "L100x100x10",
+          "payload": 0.3,
+          "netPct": 0.010747360494387235,
+          "crownPct": 6.021569718896533,
+          "threadPct": 1.327250465957808,
+          "flangePct": 0.06966125803660557
+        },
+        {
+          "name": "UPN 120",
+          "payload": 0.05,
+          "netPct": 0.02991537494002678,
+          "crownPct": 6.42081697347636,
+          "threadPct": 1.0089704222479343,
+          "flangePct": 0.03412419187926954
+        },
+        {
+          "name": "UPN 120",
+          "payload": 0.15,
+          "netPct": 0.4183310707629,
+          "crownPct": 13.308076073009538,
+          "threadPct": 12.571734404719932,
+          "flangePct": 0.05611211812312337
+        },
+        {
+          "name": "UPN 120",
+          "payload": 0.3,
+          "netPct": 0.04213663590840102,
+          "crownPct": 6.051449594101434,
+          "threadPct": 1.3266918029014525,
+          "flangePct": 0.06558785442247901
+        }
+      ]
+    }
+  ],
+  "low": [
+    {
+      "mesh": 24,
+      "tolerance": 0.001,
+      "status": "Warning — partial equilibrium path",
+      "termination": "Payload unresolved: residual 0.0057691 N; last accepted state retained",
+      "last": 0.20636718385649147,
+      "force": 0.0004946712414964192,
+      "moment": 0.028352038862863083
+    },
+    {
+      "mesh": 48,
+      "tolerance": 0.001,
+      "status": "Warning — partial equilibrium path",
+      "termination": "Payload unresolved: residual 0.0030437 N; last accepted state retained",
+      "last": 0.2050451876653824,
+      "force": 0.000047632987800841734,
+      "moment": 0.10249315413602744
+    }
+  ],
+  "limitations": [
+    "Transverse strip is not a coupled plate or washer model",
+    "Rod stress is nominal elastic curved/straight fibre envelope",
+    "M1 shear uses gross area, net properties simplified, no rupture check",
+    "Original low preload remains conditional",
+    "Source replay only"
+  ]
+}
