@@ -106,6 +106,8 @@ with sync_playwright() as p:
  page.locator('[data-record-id="CAST-B-75000"]').click()
  page.locator('#ext-check-record').click();page.wait_for_function('PUExternalBenchmarks.getLoadedRecord()?.check!==null',timeout=30000)
  chk('CAST_loaded_desktop','Independent continuum research' in page.locator('#ext-record-detail').inner_text() and 'Thick-ring warning' in page.locator('.pu-record-figure svg').text_content() and page.evaluate('PUExternalBenchmarks.getLoadedRecord()')['check']['reproduced'])
+ chk('CAST_desktop_width_label','Axial specimen width (in)' in page.locator('#ext-record-detail').inner_text() and 'Effective source lever (in)' not in page.locator('#ext-record-detail').inner_text() and 'Inside diameter (in)' in page.locator('#ext-record-detail').inner_text())
+ chk('CAST_desktop_continuum_column',page.locator('.pu-record-grid > div').first.locator('.pu-continuum-trial').count()==1 and page.locator('.pu-continuum-trial').bounding_box()['x']<page.locator('.pu-record-grid > div').nth(1).bounding_box()['x'])
  page.locator('#ext-record-inspector').screenshot(path=str(P/'desktop-cast-checked.png'))
  with page.expect_download() as dl:page.locator('#ext-export-record').click()
  dl.value.save_as(P/'cast-record-export.json');chk('CAST_record_export',json.loads((P/'cast-record-export.json').read_text())==page.evaluate('PUExternalBenchmarks.getLoadedRecord()'))
