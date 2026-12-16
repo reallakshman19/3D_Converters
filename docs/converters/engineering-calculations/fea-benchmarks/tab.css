@@ -133,3 +133,11 @@
 
 [data-editable-module=joint] .ring-drawing-svg{max-height:510px}
 [data-editable-module=joint] .ring-results p{margin:.45rem 0}
+
+[data-workbench-evidence]>p{margin:.45rem 0;line-height:1.4}
+.fea-evidence-list>details{border:1px solid #476078;border-radius:.65rem;padding:.7rem}
+.fea-evidence-list summary{font-weight:650;cursor:pointer}
+.fea-evidence-list details>p{margin:.45rem 0}
+.fea-evidence-path{padding:.55rem .65rem;border-inline-start:2px solid #7893ab;margin:.65rem 0}
+.fea-evidence-path h5,.fea-evidence-path p{margin:.3rem 0;line-height:1.4}
+.fea-evidence-path a{overflow-wrap:anywhere}

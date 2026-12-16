@@ -4,6 +4,7 @@ import http.server
 import json
 import math
 import os
+import re
 from pathlib import Path
 from threading import Thread
 
@@ -873,6 +874,32 @@ def joint_geometry_analysis(page):
     print(f'joint {page.viewport_size["width"]}px: eccentric root moment {bearing["values"]["mz"]:.3f} N-mm; pin {pin["values"]["bearingX"]:.3f} N')
 
 
+def evidence_analysis(page):
+    button=page.get_by_role('button',name='Evidence',exact=True)
+    button.click()
+    expect(button).to_have_attribute('aria-pressed','true')
+    panel=page.locator('[data-workbench-evidence]')
+    expect(panel.get_by_role('heading',name='What the evidence supports')).to_be_visible()
+    expect(panel.locator('[data-evidence-module]')).to_have_count(7)
+    expect(panel.get_by_text('no matched full-assembly physical validation',exact=False)).to_be_visible()
+    ring=panel.locator('[data-evidence-module=ring]')
+    expect(ring.get_by_text('Conditional measured comparison',exact=False)).to_be_visible()
+    expect(ring.get_by_role('link',name='Ring A, original test table')).to_have_attribute('href',re.compile(r'#page=105$'))
+    expect(ring.get_by_role('link',name='Ring B, original test table')).to_have_attribute('href',re.compile(r'#page=106$'))
+    for key,title in [('split','Split Clamp'),('normal','Normal Contact'),('rotation','Rotational Slip'),
+                      ('combined','Combined Slip'),('local','Local Structure'),('joint','Joint Geometry')]:
+        panel.locator(f'[data-evidence-module={key}]').get_by_text(title,exact=True).click()
+    expect(panel.get_by_text('No matched paired motion and force/torque history',exact=False)).to_be_visible()
+    expect(panel.get_by_text('Travel-controlled pin',exact=True)).to_be_visible()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    panel.get_by_role('button',name='Open Joint Geometry check').click()
+    expect(page.get_by_label('What do you want to check?')).to_have_value('joint')
+    expect(page.get_by_label('What do you want to check?')).to_be_focused()
+    expect(panel).to_be_hidden()
+    page.get_by_role('button',name='Benchmarks',exact=True).click()
+    expect(page.get_by_label('Benchmark case')).to_be_visible()
+
+
 def main():
     launch = {}
     if os.environ.get('FEA_CHROME_EXECUTABLE'):
@@ -904,6 +931,7 @@ def main():
                     page.get_by_role('button',name='Analysis',exact=True).click()
                     local_structure_analysis(page)
                     joint_geometry_analysis(page)
+                    evidence_analysis(page)
                     assert not errors, errors
                     print(f'{prefix or "root"}: editable Pipe Ring, Split Clamp, Normal Contact, Rotational Slip, Combined Slip, Local Structure and Joint Geometry workflows + 35 cases and falsifiers passed at {width}px')
                     page.close()

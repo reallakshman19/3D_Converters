@@ -3,7 +3,7 @@ import {slipCases} from './cl-slip-cases.mjs';
 import {installationCases} from './cl-installation-cases.mjs';
 // Frozen published readings plus the existing declared research-trial baseline.
 export const CATALOG_VERSION = '2026-12-16.4';
-const castSource = "https://www.govinfo.gov/content/pkg/SERIALSET-06627_00_00-002-0404-0000/pdf/SERIALSET-06627_00_00-002-0404-0000.pdf#page=105";
+const castSource = "https://www.govinfo.gov/content/pkg/SERIALSET-06627_00_00-002-0404-0000/pdf/SERIALSET-06627_00_00-002-0404-0000.pdf";
 const referenceBaselineLbf = 1000;
 const series = [
   {
@@ -103,7 +103,7 @@ function castCase(ring, row) {
   return {
     id:`CAST-${ring.id}-${appliedLbf}`, module:'annulus', solver:'pu-platen',
     title:`PU-A1 · Ring ${ring.id} · ${appliedLbf.toLocaleString('en-US')} lbf`,
-    evidence:'Conditional physical comparison', source:castSource,
+    evidence:'Conditional physical comparison', source:castSource+'#page='+(ring.id==='A'?105:106),
     scope:'Cast-steel ring, not the full PU-A1 assembly. Platen footprint, Poisson ratio and out-of-plane restraint are unverified. '+(ring.id==='A'||appliedLbf===ring.rows.at(-1)[0] ? ring.note : 'Selected loading row before unloading.'),
     input:{...ring.trial,P:(appliedLbf-referenceBaselineLbf)*4.4482216152605},
     sourceReading:{appliedLbf, baselineLbf:referenceBaselineLbf, outerCompression, outerExtension, innerCompression, innerExtension, lengthUnit:'in', forceUnit:'lbf'},

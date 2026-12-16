@@ -4,6 +4,7 @@ import {renderRotationAnalysis} from './rotation-analysis-tab.mjs';
 import {renderJointAnalysis} from './joint-analysis-tab.mjs';
 import {renderLocalAnalysis} from './local-analysis-tab.mjs';
 import {renderClampAnalysis} from './clamp-analysis-tab.mjs';
+import {renderEvidenceView} from './evidence-view.mjs';
 import {renderOperatingComparison} from './operating-comparison-view.mjs';
 import {renderFEABenchmarksTab} from './tab.mjs';
 
@@ -69,27 +70,34 @@ export function renderFEAWorkbenchTab(container){
   const root=el(container,'section');root.className='fea-benchmarks fea-workbench';
   const css=el(root,'link');css.rel='stylesheet';css.href=new URL('./tab.css',import.meta.url).href;
   el(root,'h2','FEA Workbench');
-  el(root,'p','Run a check in Analysis, review the same joint in Compare checks, or replay a reference in Benchmarks.');
+  el(root,'p','Run a check in Analysis, review the same joint in Compare checks, replay a reference in Benchmarks, or see its limits in Evidence.');
   const tabs=el(root,'div');tabs.className='fea-benchmarks-actions';
   const analysis=el(root,'div');const benchmarks=el(root,'div');benchmarks.hidden=true;
   const compare=el(root,'div');compare.hidden=true;compare.dataset.operatingComparison='';
+  const evidence=el(root,'div');evidence.hidden=true;evidence.dataset.workbenchEvidence='';
   const outcomes={};
   const redrawCompare=()=>renderOperatingComparison(compare,outcomes,key=>{module(key);show('analysis');},next=>{
     if(ensure('rotation').useTwist(next)){module('rotation');show('analysis');}
   });
   const track=key=>value=>{outcomes[key]=value;if(!compare.hidden)redrawCompare();};
-  let closeBench=null;
+  let closeBench=null,evidenceMounted=false;
   const show=mode=>{
     analysis.hidden=mode!=='analysis';benchmarks.hidden=mode!=='benchmark';
     live.setAttribute('aria-pressed',String(mode==='analysis'));
     bench.setAttribute('aria-pressed',String(mode==='benchmark'));
     compare.hidden=mode!=='compare';compareBtn.setAttribute('aria-pressed',String(!compare.hidden));
     if(!compare.hidden)redrawCompare();
+    evidence.hidden=mode!=='evidence';evidenceBtn.setAttribute('aria-pressed',String(!evidence.hidden));
+    if(!evidence.hidden&&!evidenceMounted){
+      renderEvidenceView(evidence,key=>{module(key);show('analysis');selector.focus();});
+      evidenceMounted=true;
+    }
     if(!benchmarks.hidden&&!closeBench)closeBench=renderFEABenchmarksTab(benchmarks);
   };
   const live=action(tabs,'Analysis',()=>show('analysis'));
   const compareBtn=action(tabs,'Compare checks',()=>show('compare'));
   const bench=action(tabs,'Benchmarks',()=>show('benchmark'));
+  const evidenceBtn=action(tabs,'Evidence',()=>show('evidence'));
   const panes=new Map();
   const controls=el(analysis,'div');controls.className='fea-analysis-chooser';
   const selector=choice(controls,'What do you want to check?',[['ring','Pipe Ring · deformation'],['split','Split Clamp · known loads'],['normal','Normal Contact · bolt tightening'],['rotation','Rotational Slip · pipe twist'],['combined','Combined Slip · axial movement + twist'],['local','Local Structure · ear or web bending'],['joint','Joint Geometry · bolt hole or gusset']],'ring',module);

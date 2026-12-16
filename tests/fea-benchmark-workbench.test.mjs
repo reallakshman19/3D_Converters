@@ -38,10 +38,21 @@ test('CL-A1 annulus: independent Lamé oracle, signed displacement at both radii
   for(const [radial,actual] of [[ri,r.innerDisplacement],[ro,r.outerDisplacement]]){
     assert.ok(actual<0);assert.ok(Math.abs(actual/reference(radial)-1)<0.001);
   }
+  const profile=pressureResult(r,c).radialProfile;
+  for(const {radius,hoop,radial} of profile){
+    assert.ok(Math.abs(hoop/(A+B/radius**2)-1)<.001);
+    assert.ok(Math.abs(radial/(A-B/radius**2)-1)<.05);
+  }
 });
 test('PU-A1 six real rows: source reading, history and research replay',async()=>{
   const source=JSON.parse(await asset(support+'cast-steel-domain-inputs.json'));
   const receipt=JSON.parse(await asset(support+'annulus-research-receipt.json'));
+  // Independent transcription of the published averages, pp. 71–72:
+  // (outer compression + extension, inner compression + extension), in inches.
+  const printed={
+    'CAST-A-10000':[.0045,.0034], 'CAST-A-20000':[.0073,.0070], 'CAST-A-30000':[.0122,.0112],
+    'CAST-B-25000':[.0073,.0041], 'CAST-B-50000':[.0143,.0089], 'CAST-B-75000':[.0205,.0131],
+  };
   let near=0;
   for(const fixture of fixtures.filter(x=>x.solver==='pu-platen')){
     const raw=source.fixtures.find(r=>fixture.id.startsWith('CAST-'+r.id+'-'));
@@ -49,6 +60,8 @@ test('PU-A1 six real rows: source reading, history and research replay',async()=
     assert.equal(fixture.input.P,(force-source.baselineLoad_lbf)*4.4482216152605);
     assert.equal(fixture.references[0].value,(oc+oe)*25.4);
     assert.equal(fixture.references[1].value,(ic+ie)*25.4);
+    fixture.references.forEach(({value},i)=>assert.ok(Math.abs(value-25.4*printed[fixture.id][i])<1e-12));
+    assert.ok(fixture.source.endsWith('#page='+(raw.id==='A'?105:106)));
     const replay=platen(fixture.input);
     const q=receipt.results.flatMap(r=>r.comparisons).find(r=>r.id===fixture.id);
     assert.ok(Math.abs(q.trialPlaneStressOuter_mm-replay.outer.spread_mm)<1e-8);
@@ -260,7 +273,7 @@ test('benchmark copy produces a normal editable case with no verdict or saved re
   }
 });
 test('editable analysis sources, UI and worker remain in Pages parity',async()=>{
-  for(const n of ['workbench.mjs','dimension-canvas.mjs','ring-setup-drawing.mjs','clamp-case.mjs','clamp-setup-drawing.mjs','clamp-analysis-tab.mjs','clamp-analysis-inputs.mjs','clamp-analysis-output.mjs','rotation-case.mjs','rotation-analysis-tab.mjs','rotation-output.mjs','operating-comparison.mjs','operating-comparison-view.mjs','local-case.mjs','local-drawing.mjs','local-analysis-tab.mjs','local-inputs.mjs','local-output.mjs','joint-case.mjs','joint-drawing.mjs','joint-view.mjs','joint-analysis-tab.mjs','structure-figure.mjs','structure-result.mjs','slip-figure.mjs','installation-result.mjs','ring-case.mjs','ring-sources.mjs','ring-input-view.mjs','ring-file-controls.mjs','ring-analysis-tab.mjs','ring-output-view.mjs','ring-pressure-result.mjs','pressure-worker.mjs','platen-worker.js','runner.mjs','tab.css']){
+  for(const n of ['workbench.mjs','dimension-canvas.mjs','ring-setup-drawing.mjs','clamp-case.mjs','clamp-setup-drawing.mjs','clamp-analysis-tab.mjs','clamp-analysis-inputs.mjs','clamp-analysis-output.mjs','rotation-case.mjs','rotation-analysis-tab.mjs','rotation-output.mjs','operating-comparison.mjs','operating-comparison-view.mjs','local-case.mjs','local-drawing.mjs','local-analysis-tab.mjs','local-inputs.mjs','local-output.mjs','joint-case.mjs','joint-drawing.mjs','joint-view.mjs','joint-analysis-tab.mjs','evidence-coverage.mjs','evidence-view.mjs','structure-figure.mjs','structure-result.mjs','slip-figure.mjs','installation-result.mjs','ring-case.mjs','ring-sources.mjs','ring-input-view.mjs','ring-file-controls.mjs','ring-analysis-tab.mjs','ring-output-view.mjs','ring-pressure-result.mjs','pressure-worker.mjs','platen-worker.js','runner.mjs','tab.css']){
     const p='converters/engineering-calculations/fea-benchmarks/'+n;assert.deepEqual(await asset(p),await asset('docs/'+p),n);
   }
   const nav=String(await asset('core/engineering-tabs-extension.js'));
@@ -540,4 +553,19 @@ test('joint design transfer preserves traceable hole and web dimensions without 
   assert.deepEqual([h.input.length,h.input.holeY,h.input.Fx,h.input.Fy],[null,null,null,null]);
   const g=jointDesign(newJointCase('gusset'),design,{band:0,plate:0}).case;
   assert.deepEqual([g.input.depth,g.input.width,g.input.length,g.input.tipDepth],[88,11,null,null]);
+});
+
+import {evidenceCoverage} from '../converters/engineering-calculations/fea-benchmarks/evidence-coverage.mjs';
+test('evidence inventory covers every editable check without promoting test counts or source leads',()=>{
+  const x=evidenceCoverage();
+  assert.deepEqual(x.map(e=>e.key),['ring','split','normal','rotation','combined','local','joint']);
+  const all=x.flatMap(e=>e.cases);
+  assert.equal(all.length,35);
+  assert.equal(new Set(all.map(e=>e.id)).size,35);
+  assert.equal(all.filter(e=>e.basis.startsWith('Analytical')).length,13);
+  assert.equal(all.filter(e=>e.basis.startsWith('Controlled')).length,16);
+  assert.equal(all.filter(e=>e.basis==='Conditional physical comparison').length,6);
+  const measured=x.flatMap(e=>e.paths).filter(p=>p.basis.includes('measured'));
+  assert.deepEqual(measured.map(p=>p.name),['Diametral loading']);
+  assert.ok(x.every(e=>e.paths.every(p=>p.missing&&p.verified)));
 });
