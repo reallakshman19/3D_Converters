@@ -1,0 +1,18 @@
+import {checkInputs} from './comparison.mjs';
+export function createRunner(onResult) {
+  let worker=null;
+  const cancel=()=>{worker?.terminate();worker=null;};
+  function run(kind,input) {
+    cancel();
+    checkInputs(kind,input);
+    const w=kind==='cl-pressure'
+      ? new Worker(new URL('./pressure-worker.mjs',import.meta.url),{type:'module'})
+      : new Worker(new URL('./platen-worker.js',import.meta.url));
+    worker=w;
+    const finish=data=>{if(worker===w){cancel();onResult(data);}};
+    w.onmessage=e=>finish(e.data);
+    w.onerror=()=>finish({error:'Benchmark worker could not execute the selected case.'});
+    w.postMessage(input);
+  }
+  return {cancel,run};
+}

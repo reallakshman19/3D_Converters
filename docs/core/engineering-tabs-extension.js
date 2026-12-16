@@ -9,6 +9,11 @@ const ENGINEERING_TABS = Object.freeze([
     label: 'Engineering Calculations',
     load: () => import('../tabs/engineering-workspace-tab.js?v=20261214-pua1-r10-1').then((module) => module.renderEngineeringWorkspaceTab),
   },
+  {
+    id: 'fea-benchmarks',
+    label: 'FEA Benchmarks',
+    load: () => import('../converters/engineering-calculations/fea-benchmarks/tab.mjs').then((module) => module.renderFEABenchmarksTab),
+  },
 ]);
 const TAB_IDS = new Set(ENGINEERING_TABS.map((tab) => tab.id));
 const ENGINEERING_SUBTAB_IDS = new Set([

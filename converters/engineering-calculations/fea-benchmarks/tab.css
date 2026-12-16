@@ -1,0 +1,12 @@
+.fea-benchmarks{padding:clamp(.75rem,2vw,1.5rem);max-width:1100px;margin-inline:auto}
+.fea-benchmarks select,.fea-benchmarks input,.fea-benchmarks button{font:inherit;max-width:100%;padding:.4rem;border:1px solid #7893ab;border-radius:.3rem}
+.fea-benchmarks-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1rem}
+.fea-benchmarks-columns>section{min-width:0;border:1px solid #476078;padding:.6rem;border-radius:.4rem}
+.fea-benchmarks svg{width:100%;max-height:240px;background:#142436;border-radius:.3rem}
+.fea-benchmarks table{width:100%;border-collapse:collapse;font-size:.9em}
+.fea-benchmarks th,.fea-benchmarks td{padding:.38rem;border-bottom:1px solid #476078;text-align:left;overflow-wrap:anywhere}
+.fea-benchmarks-inputs,.fea-benchmarks-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-block:.7rem}
+.fea-benchmarks-inputs label{display:grid;gap:.2rem;flex:1 1 10rem}
+.fea-benchmarks small{font-size:.76em}
+.fea-benchmarks details{margin-top:.8rem}
+@media(max-width:650px){.fea-benchmarks-columns{grid-template-columns:minmax(0,1fr)}.fea-benchmarks th,.fea-benchmarks td{padding:.2rem}.fea-benchmarks table{font-size:.8em}}
