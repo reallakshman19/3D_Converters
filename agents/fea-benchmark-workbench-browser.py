@@ -687,6 +687,102 @@ def comparison_analysis(page):
     page.remove_listener('dialog',accept_replace)
 
 
+def local_structure_analysis(page):
+    page.get_by_label('What do you want to check?').select_option('local')
+    local=page.locator('[data-editable-module=local]')
+    purpose=page.get_by_role('complementary',name='What this analysis tells you')
+    expect(purpose).to_contain_text('How much does an ear or web bend')
+    expect(purpose).to_contain_text('does not find local loads from slip')
+    region=local.get_by_label('Local region')
+    length=local.get_by_label('Free length (mm)')
+    width=local.get_by_label('Out-of-plane width (mm)')
+    fy=local.get_by_label('Transverse force Fy (N)')
+    run=local.get_by_role('button',name='Run local structure')
+    export=local.get_by_role('button',name='Export local results')
+    status=local.get_by_role('status')
+    drawing=local.get_by_role('group',name='Interactive local strip dimensions and loads')
+    expect(width).to_have_value('')
+    run.click()
+    expect(status).to_contain_text('Cannot run')
+    expect(region).to_be_focused()
+    expect(export).to_be_disabled()
+    region.select_option('ear')
+    local.get_by_text('Optional sources & example cases').click()
+    design={'schema':'CL-A1.R02','bands':[{'geometry':{},'lugs':[
+        {'lever':81,'thickness':12,'rootWidth':54,'earE':200000},
+        {'lever':85,'thickness':13,'rootWidth':57,'earE':205000}]}],
+        'empiricalPlate':{'plates':[{'width':91,'depth':15}]},'loads':{'Fx':9999,'Fy':9999}}
+    local.get_by_label('Open CL-A1 design for local structure').set_input_files(
+        {'name':'CL-A1-R02.json','mimeType':'application/json','buffer':json.dumps(design).encode()})
+    local.get_by_label('Local design band').select_option('0')
+    local.get_by_label('Local ear split').select_option('1')
+    local.get_by_role('button',name='Apply selected design geometry').click()
+    expect(status).to_contain_text('4 design fields copied')
+    expect(length).to_have_value('85')
+    expect(fy).to_have_value('')
+    expect(local.get_by_text('bolt line treated as strip end',exact=False)).to_be_visible()
+    drawing.get_by_role('button',name='Length · 85 mm').locator('.ring-callout').click()
+    expect(length).to_be_focused()
+    expect(length.locator('../..')).to_have_class('ring-number is-linked')
+    length.fill('90')
+    expect(drawing.get_by_role('button',name='Length · 90 mm')).to_be_visible()
+    drawing.get_by_role('button',name='Width · 57 mm').press('Enter')
+    expect(width).to_be_focused()
+    expect(drawing.locator('[data-dimension=width]')).to_have_class('ring-dimension is-linked')
+    local.get_by_label('Local example case').select_option('CL-LOCAL-4')
+    page.once('dialog',lambda d:d.accept())
+    local.get_by_role('button',name='Copy local example inputs').click()
+    expect(export).to_be_disabled()
+    expect(fy).to_have_value('-1000')
+    run.click()
+    expect(status).to_contain_text('Calculated',timeout=25000)
+    with page.expect_download() as d:
+        export.click()
+    receipt=json.loads(Path(d.value.path()).read_text())
+    assert receipt['schema']=='fea-workbench.local-strip-result/1'
+    x=receipt['input']; actual=receipt['values']
+    assert x['Fx']==0 and x['Fy']==-1000 and x['M']==-20000
+    assert abs(actual['ry']-1000)<.02 and abs(actual['mz']-120000)<.02
+    I=x['width']*x['depth']**3/12
+    hand=(x['Fy']*x['length']**3/3+x['M']*x['length']**2/2)/(x['E']*I)
+    assert math.isclose(actual['uy'],hand,rel_tol=.1) and actual['uy']<0
+    local.get_by_label('Field view').select_option('displacement')
+    expect(local.get_by_role('img',name='Solved displacement shape with amplified display')).to_be_visible()
+    local.get_by_label('Field view').select_option('stress')
+    expect(local.get_by_role('img',name='Solved element-mean von Mises stress')).to_be_visible()
+    print(f'local {page.viewport_size["width"]}px ear: FEA {actual["uy"]:.6f} mm; beam {hand:.6f} mm; root {actual["mz"]:.2f} N-mm')
+    if os.environ.get('FEA_SCREENSHOT_DIR'):
+        drawing.screenshot(path=str(Path(os.environ['FEA_SCREENSHOT_DIR'])/f'local-strip-{page.viewport_size["width"]}.png'))
+    with page.expect_download() as saved:
+        local.get_by_role('button',name='Save local case').click()
+    fy.fill('1000')
+    expect(export).to_be_disabled()
+    expect(local.get_by_text('Out of date:',exact=False)).to_be_visible()
+    page.once('dialog',lambda d:d.accept())
+    local.get_by_label('Open editable Local Structure case').set_input_files(saved.value.path())
+    expect(fy).to_have_value('-1000')
+    expect(export).to_be_disabled()
+    region.select_option('web')
+    local.get_by_label('Local design band').select_option('0')
+    local.get_by_label('Local shoe plate').select_option('0')
+    local.get_by_role('button',name='Apply selected design geometry').click()
+    expect(status).to_contain_text('2 design fields copied')
+    expect(length).to_have_value('')
+    expect(width).to_have_value('15')
+    expect(local.get_by_label('In-plane depth (mm)')).to_have_value('91')
+    expect(local.get_by_label('Young’s modulus (MPa)')).to_have_value('')
+    local.get_by_label('Local example case').select_option('CL-LOCAL-5')
+    page.once('dialog',lambda d:d.accept())
+    local.get_by_role('button',name='Copy local example inputs').click()
+    run.click()
+    expect(status).to_contain_text('Calculated',timeout=25000)
+    with page.expect_download() as d:
+        export.click()
+    web=json.loads(Path(d.value.path()).read_text())
+    assert web['input']['region']=='web' and abs(web['values']['rx']+2000)<.02 and abs(web['values']['mz']+90000)<.02
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+
 def main():
     launch = {}
     if os.environ.get('FEA_CHROME_EXECUTABLE'):
@@ -715,8 +811,10 @@ def main():
                     rotation_analysis(page)
                     combined_analysis(page)
                     comparison_analysis(page)
+                    page.get_by_role('button',name='Analysis',exact=True).click()
+                    local_structure_analysis(page)
                     assert not errors, errors
-                    print(f'{prefix or "root"}: editable Pipe Ring, Split Clamp, Normal Contact, Rotational Slip and Combined Slip workflows + 35 cases and falsifiers passed at {width}px')
+                    print(f'{prefix or "root"}: editable Pipe Ring, Split Clamp, Normal Contact, Rotational Slip and Combined Slip and Local Structure workflows + 35 cases and falsifiers passed at {width}px')
                     page.close()
                 browser.close()
         finally:

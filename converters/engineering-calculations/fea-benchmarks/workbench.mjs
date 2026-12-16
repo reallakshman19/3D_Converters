@@ -1,11 +1,18 @@
 import {action,choice,el} from './ring-input-view.mjs';
 import {renderRingAnalysis} from './ring-analysis-tab.mjs';
 import {renderRotationAnalysis} from './rotation-analysis-tab.mjs';
+import {renderLocalAnalysis} from './local-analysis-tab.mjs';
 import {renderClampAnalysis} from './clamp-analysis-tab.mjs';
 import {renderOperatingComparison} from './operating-comparison-view.mjs';
 import {renderFEABenchmarksTab} from './tab.mjs';
 
 const purpose={
+  local:{
+    question:'How much does an ear or web bend under known local loads?',
+    input:'Choose the region, enter a rectangular strip, material and signed forces or moment at its free end.',
+    result:'See root reactions, tip movement, deformed shape and local elastic stress.',
+    limit:'Fixed-root strip only. It does not find local loads from slip, model a bolt hole or weld, or rate the whole joint.',
+  },
   ring:{
     question:'How does a pipe ring deform under pressure or a diametral load?',
     input:'Pipe dimensions, material and pressure or diametral load.',
@@ -78,14 +85,14 @@ export function renderFEAWorkbenchTab(container){
   const bench=action(tabs,'Benchmarks',()=>show('benchmark'));
   const panes=new Map();
   const controls=el(analysis,'div');controls.className='fea-analysis-chooser';
-  const selector=choice(controls,'What do you want to check?',[['ring','Pipe Ring · deformation'],['split','Split Clamp · known loads'],['normal','Normal Contact · bolt tightening'],['rotation','Rotational Slip · pipe twist'],['combined','Combined Slip · axial movement + twist']],'ring',module);
-  el(controls,'p','Know the loads? Choose Split Clamp. For bolt tightening choose Normal Contact; for twist alone choose Rotational Slip, and for twist plus axial movement choose Combined Slip.');
+  const selector=choice(controls,'What do you want to check?',[['ring','Pipe Ring · deformation'],['split','Split Clamp · known loads'],['normal','Normal Contact · bolt tightening'],['rotation','Rotational Slip · pipe twist'],['combined','Combined Slip · axial movement + twist'],['local','Local Structure · ear or web bending']],'ring',module);
+  el(controls,'p','Know the loads? Choose Split Clamp. For bolt tightening choose Normal Contact; for twist alone choose Rotational Slip, and for twist plus axial movement choose Combined Slip. Use Local Structure for ear or web bending under known local loads.');
   const explain=purposeView(analysis);
   function ensure(key){
     if(!panes.has(key)){
       const pane=el(analysis,'div');pane.dataset.editableModule=key;pane.hidden=true;
       const controller=key==='rotation'||key==='combined'?renderRotationAnalysis(pane,()=>module('normal'),key==='combined',track(key)):{close:
-        key==='ring'?renderRingAnalysis(pane):renderClampAnalysis(pane,key,(target,snapshot)=>{
+        key==='ring'?renderRingAnalysis(pane):key==='local'?renderLocalAnalysis(pane):renderClampAnalysis(pane,key,(target,snapshot)=>{
           if(ensure(target).useInstallation(snapshot))module(target);
         },key==='normal'?track(key):undefined)};
       panes.set(key,{pane,...controller});

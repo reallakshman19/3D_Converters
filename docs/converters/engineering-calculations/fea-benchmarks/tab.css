@@ -122,3 +122,11 @@
 [data-operating-comparison] .ring-results h4{margin:0 0 .35rem}
 [data-operating-comparison] .ring-results p+p{margin-top:.35rem}
 @media (max-width:760px){.fea-operating-cards{grid-template-columns:1fr}}
+
+
+.fea-local-fields section{margin-block:.85rem}
+.fea-local-fields h4{margin:0 0 .45rem}
+.fea-local-fields p{line-height:1.35}
+.fea-local-fields label{max-width:100%}
+[data-editable-module=local] .ring-drawing-svg{max-height:520px}
+[data-editable-module=local] .ring-results p{margin:.45rem 0}

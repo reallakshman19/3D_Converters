@@ -260,7 +260,7 @@ test('benchmark copy produces a normal editable case with no verdict or saved re
   }
 });
 test('editable analysis sources, UI and worker remain in Pages parity',async()=>{
-  for(const n of ['workbench.mjs','dimension-canvas.mjs','ring-setup-drawing.mjs','clamp-case.mjs','clamp-setup-drawing.mjs','clamp-analysis-tab.mjs','clamp-analysis-inputs.mjs','clamp-analysis-output.mjs','rotation-case.mjs','rotation-analysis-tab.mjs','rotation-output.mjs','operating-comparison.mjs','operating-comparison-view.mjs','slip-figure.mjs','installation-result.mjs','ring-case.mjs','ring-sources.mjs','ring-input-view.mjs','ring-file-controls.mjs','ring-analysis-tab.mjs','ring-output-view.mjs','ring-pressure-result.mjs','pressure-worker.mjs','platen-worker.js','runner.mjs','tab.css']){
+  for(const n of ['workbench.mjs','dimension-canvas.mjs','ring-setup-drawing.mjs','clamp-case.mjs','clamp-setup-drawing.mjs','clamp-analysis-tab.mjs','clamp-analysis-inputs.mjs','clamp-analysis-output.mjs','rotation-case.mjs','rotation-analysis-tab.mjs','rotation-output.mjs','operating-comparison.mjs','operating-comparison-view.mjs','local-case.mjs','local-drawing.mjs','local-analysis-tab.mjs','local-inputs.mjs','local-output.mjs','slip-figure.mjs','installation-result.mjs','ring-case.mjs','ring-sources.mjs','ring-input-view.mjs','ring-file-controls.mjs','ring-analysis-tab.mjs','ring-output-view.mjs','ring-pressure-result.mjs','pressure-worker.mjs','platen-worker.js','runner.mjs','tab.css']){
     const p='converters/engineering-calculations/fea-benchmarks/'+n;assert.deepEqual(await asset(p),await asset('docs/'+p),n);
   }
   const nav=String(await asset('core/engineering-tabs-extension.js'));
@@ -419,4 +419,69 @@ test('production solver control: with zero axial motion both service modes agree
     assert.ok(Math.abs(t.torque-s.torque)<.1,'torque mismatch exceeds 0.0001 N·m');
     assert.ok(Math.abs(t.axialForce)<1e-6,'zero axial motion produced an axial reaction');
   }
+});
+
+import {newLocalCase,localRequest,localExample,localExamples,readLocalCase,localDesign} from '../converters/engineering-calculations/fea-benchmarks/local-case.mjs';
+import {localChecks} from '../converters/engineering-calculations/fea-benchmarks/local-output.mjs';
+test('local cases have no defaults; explicit zero, direction, active source and save/reopen survive',()=>{
+  const blank=newLocalCase('ear');
+  assert.equal(blank.input.Fy,null);
+  assert.throws(()=>localRequest(blank),/required/);
+  const c=localExample('CL-LOCAL-4');
+  const req=localRequest(c);
+  assert.equal(req.input.Fx,0);assert.equal(req.input.Fy,-1000);assert.equal(req.input.M,-20000);
+  const reopened=readLocalCase(JSON.parse(JSON.stringify(c)));
+  assert.deepEqual(reopened,c);
+  assert.equal(reopened.sources.Fy.kind,'Example');
+  assert.equal(localExamples().length,4);
+  assert.throws(()=>localExample('CL-LOCAL-3'),/ear or web/);
+  for(const [key,value] of [['nx',3],['ny',2.25],['depth',0],['nu',.5],['Fx',null]]){
+    assert.throws(()=>localRequest({...c,input:{...c.input,[key]:value}}),/required/);
+  }
+  assert.throws(()=>readLocalCase({...c,input:{...c.input,region:'weld'}}),/region/);
+  assert.throws(()=>localRequest({...c,input:{...c.input,width:1e300,depth:1e300}}),/range/);
+});
+test('CL-A1 transfer maps actual strip dimensions by region without borrowing global or other-region loads',()=>{
+  const design={bands:[{geometry:{},lugs:[{lever:80,rootWidth:55,thickness:12,earE:200000,allow:120},{}]}],
+    loads:{Fx:8888,Fy:9999,Mz:7777},empiricalPlate:{allow:125,plates:[{width:90,depth:14}]}};
+  const ear=newLocalCase('ear');ear.input.Fy=-123;
+  const a=localDesign(ear,design,{band:0,split:0,axes:'XY'}).case;
+  assert.deepEqual([a.input.length,a.input.depth,a.input.width,a.input.E],[80,12,55,200000]);
+  assert.equal(a.input.Fx,null);assert.equal(a.input.Fy,-123);assert.equal(a.input.M,null);assert.equal(a.input.limit,undefined);
+  assert.match(a.sources.length.label,/bolt line/);
+  const changed={...a,input:{...a.input,depth:13}};
+  const b=localDesign(changed,design,{band:0,split:1}).case;
+  assert.equal(b.input.length,null);assert.equal(b.input.E,null);assert.equal(b.input.depth,13);assert.equal(b.input.Fy,-123);
+  const web=localDesign(newLocalCase('web'),design,{band:0,plate:0}).case;
+  assert.deepEqual([web.input.length,web.input.depth,web.input.width,web.input.E,web.input.nu],[null,90,14,null,null]);
+  assert.throws(()=>localDesign(newLocalCase('web'),design,{band:0,plate:1}),/plate/);
+});
+test('ear and web production solves satisfy signed equilibrium and independent beam estimates',()=>{
+  for(const f of localExamples()){
+    const {input}=localRequest(localExample(f.id));
+    const r=solveLocal(input),{Fx,Fy,M,length:L,width:b,depth:h,E}=input;
+    const I=b*h*h*h/12;
+    const expected=[-Fx,-Fy,-(M+Fy*L)];
+    for(let i=0;i<3;i++)assert.ok(Math.abs(r.reactions[i]-expected[i])<.02);
+    const axial=Fx*L/(b*h*E),tip=(Fy*L*L*L/3+M*L*L/2)/(E*I);
+    assert.ok(Math.abs(r.tipMean[0]-axial)<Math.max(.00001,Math.abs(axial)*.04));
+    assert.ok(Math.abs(r.tipMean[1]-tip)<Math.max(.00001,Math.abs(tip)*.1));
+    assert.ok(Math.abs(r.energy*2-r.work)<Math.abs(r.work)*1e-6);
+    assert.equal(localChecks({...input,mode:'strain'}).uy,null);
+  }
+});
+test('local strip falsifiers: reverse end wrench, double width, zero load and refine displacement',()=>{
+  const c=localRequest(localExample('CL-LOCAL-5')).input;
+  const a=solveLocal(c),r=solveLocal({...c,Fx:-c.Fx,Fy:-c.Fy,M:-c.M});
+  const w=solveLocal({...c,width:c.width*2}),z=solveLocal({...c,Fx:0,Fy:0,M:0});
+  const coarse=solveLocal({...c,nx:40,ny:8});
+  for(let i=0;i<2;i++){
+    assert.ok(Math.abs(a.tipMean[i]+r.tipMean[i])<1e-9);
+    assert.ok(Math.abs(a.tipMean[i]-2*w.tipMean[i])<1e-9);
+    assert.equal(z.tipMean[i],0);
+    assert.ok(Math.abs(a.tipMean[i]-coarse.tipMean[i])<Math.abs(a.tipMean[i])*.035);
+  }
+  assert.ok(Math.abs(a.peakVM-r.peakVM)<1e-6);
+  assert.ok(Math.abs(a.peakVM-2*w.peakVM)<1e-6);
+  assert.equal(z.peakVM,0);
 });
