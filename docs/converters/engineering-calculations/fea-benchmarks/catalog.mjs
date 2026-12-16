@@ -101,7 +101,7 @@ function castCase(ring, row) {
     id:`CAST-${ring.id}-${appliedLbf}`, module:'annulus', solver:'pu-platen',
     title:`PU-A1 · Ring ${ring.id} · ${appliedLbf.toLocaleString('en-US')} lbf`,
     evidence:'Conditional physical comparison', source:castSource,
-    scope:'Cast-steel ring, not the full PU-A1 assembly. Platen footprint, Poisson ratio and out-of-plane restraint are unverified. '+ring.note,
+    scope:'Cast-steel ring, not the full PU-A1 assembly. Platen footprint, Poisson ratio and out-of-plane restraint are unverified. '+(ring.id==='A'||appliedLbf===ring.rows.at(-1)[0] ? ring.note : 'Selected loading row before unloading.'),
     input:{...ring.trial,P:(appliedLbf-referenceBaselineLbf)*4.4482216152605},
     sourceReading:{appliedLbf, baselineLbf:referenceBaselineLbf, outerCompression, outerExtension, innerCompression, innerExtension, lengthUnit:'in', forceUnit:'lbf'},
     references:[

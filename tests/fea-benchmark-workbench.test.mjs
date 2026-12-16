@@ -45,11 +45,15 @@ test('PU-A1 six real rows: source reading, history and research replay',async()=
     assert.equal(fixture.evidence,'Conditional physical comparison');
   }
   assert.equal(near,3);
+  assert.doesNotMatch(fixtures.find(x=>x.id==='CAST-B-25000').scope,/follows unloading/);
+  assert.match(fixtures.find(x=>x.id==='CAST-B-75000').scope,/follows unloading/);
 });
 test('zero reference has absolute delta, no percentage or accuracy score',()=>{
   const fixture={...fixtures[1],references:[{key:'outer',value:0}]};
   const [row]=compareRows(fixture,{outer:.2});
   assert.equal(row.delta,.2);assert.equal(row.percent,null);assert.equal(row.withinTarget,null);
+  const boundary=compareRows({...fixture,references:[{key:'outer',value:1}]},{outer:1.1});
+  assert.equal(boundary[0].withinTarget,true);
 });
 test('root and Pages mirror files match, including the classic worker dependency',async()=>{
   const dir=base+'fea-benchmarks/';

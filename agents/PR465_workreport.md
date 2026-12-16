@@ -1,4 +1,4 @@
-# WIP-FEA-BENCH-PILOT — prepopulated benchmark workbench
+# PR465 — prepopulated benchmark workbench
 
 Base: `8a572fae1b91634bf54e0de81f0b87899fbf1c92`. Branch: `feat/fea-benchmark-workbench`.
 Scope: standalone top-level Engineering tab for replay, not a replacement for either assembly model.
@@ -17,11 +17,14 @@ The seven case definitions are bundled: one controlled, analytic CL-A1 pressure 
 ## Remaining checklist
 - [x] Original-case binding and non-destructive top-level tab.
 - [x] Independent numerical oracle and original-source custody checks added.
-- [ ] Exact-build browser verification including native Windows Chrome and 390 px behavior.
+- [x] Registrar + real workers browser replay in cloud Chromium: all 7 cases in root at 1120 px and Pages tree at 390 px, with receipt export, what-if invalidation, restore, blank input and stale-worker isolation.
+- [ ] Full application entry and Windows Chrome acceptance are not verified.
 - [ ] Extend catalog and adapters to six remaining analysis modules using known fixtures and story-specific quantities.
 - [ ] Add actual mesh / computed-field displays by solver output support.
 - [ ] Reconcile zero-cap friction tangent before shared adoption.
 - [ ] Record matched physical evidence separately from analytical and conditional cases.
 - [ ] Exact-HEAD independent review. Owner-only merge/deploy/default decisions.
 
-EXACT_NEXT_ACTION: run `node --test tests/fea-benchmark-workbench.test.mjs`; then serve static root and docs builds, select and run all seven cases through the new Engineering tab. Falsify stale worker results, inner/outer exchange, missing-field carryover and false physical passes. Verify in Windows Chrome before any user acceptance claim.
+5/5 focused Node tests passed. Browser reproduction: `FEA_CHROME_CHANNEL=chrome python agents/fea-benchmark-workbench-browser.py` with installed Chrome and Python Playwright (PowerShell: set `$env:FEA_CHROME_CHANNEL='chrome'`). Install dependencies if absent; keep Windows test caches and outputs on D: per the project preference. This harness mounts the production Engineering registrar; it is not whole-app live verification.
+
+EXACT_NEXT_ACTION: run the same browser acceptance on Windows; add named CL-A1 fixtures and outputs for the other six analysis modules using the existing benchmark workers, not a replacement solver.

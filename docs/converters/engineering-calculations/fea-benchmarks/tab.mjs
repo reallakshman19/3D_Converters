@@ -51,13 +51,19 @@ function renderInputs(host,fixture,input,onEdit){
 function renderTable(table,caseData,values,modified){
   table.replaceChildren();
   const head=add(add(table,'thead'),'tr');
-  for(const label of ['Quantity (mm)','Reference','Calculated','Signed error','±10% target'])add(head,'th',label).scope='col';
+  const labels=['Quantity (mm)','Reference','Calculated','Signed error','±10% target'];
+  for(const label of labels)add(head,'th',label).scope='col';
   const body=add(table,'tbody');
   for(const r of compareRows(caseData,values)){
     const tr=add(body,'tr');
     const score=modified?'What-if':r.withinTarget===null?'—':r.withinTarget?'Within (conditional)':'Outside (conditional)';
     const error=r.percent===null?(r.delta===null?'—':fmt(r.delta)+' mm'):fmt(r.percent)+'%';
-    for(const v of [r.title,fmt(r.value),fmt(r.calculated),error,score])add(tr,'td',v);
+    [r.title,fmt(r.value),fmt(r.calculated),error,score].forEach((value,i)=>{
+      const cell=add(tr,'td');
+      cell.dataset.label=labels[i];
+      if(i>0){const label=add(cell,'span',labels[i]);label.className='fea-mobile-value-label';label.setAttribute('aria-hidden','true');}
+      add(cell,'span',value);
+    });
   }
 }
 function download(doc,fixture,input,result,modified){

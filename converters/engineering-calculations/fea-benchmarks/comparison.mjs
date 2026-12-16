@@ -3,7 +3,7 @@ export function compareRows(fixture, values) {
     const calculated = Number.isFinite(values?.[ref.key]) ? values[ref.key] : null;
     const delta = calculated === null ? null : calculated-ref.value;
     const percent = delta === null || ref.value === 0 ? null : delta/Math.abs(ref.value)*100;
-    const withinTarget = fixture.evidence==='Conditional physical comparison' && percent!==null ? Math.abs(percent)<=10 : null;
+    const withinTarget = fixture.evidence==='Conditional physical comparison' && percent!==null ? Math.abs(delta)<=Math.abs(ref.value)*0.1+Number.EPSILON*Math.abs(ref.value) : null;
     return {...ref, calculated, delta, percent, withinTarget};
   });
 }

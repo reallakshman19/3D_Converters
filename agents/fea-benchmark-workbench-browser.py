@@ -1,0 +1,104 @@
+"""Exercise the real Engineering registrar and benchmark workers in both static roots."""
+import functools
+import http.server
+import json
+import os
+from pathlib import Path
+from threading import Thread
+
+from playwright.sync_api import expect, sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+CASES = ['CL-LAME-EXTERNAL', 'CAST-A-10000', 'CAST-A-20000', 'CAST-A-30000',
+         'CAST-B-25000', 'CAST-B-50000', 'CAST-B-75000']
+PREVIEW = b"""<!doctype html><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="styles/base.css"><link rel="stylesheet" href="styles/tabs.css">
+<link rel="stylesheet" href="styles/app-shell-header-fix.css"><link rel="stylesheet" href="styles/app-content-scroll.css">
+<div class="app-shell"><nav class="app-nav"></nav><main class="app-content"></main></div>
+<script type="module">import {installEngineeringTabs} from './core/engineering-tabs-extension.js';
+installEngineeringTabs(document);</script>"""
+
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def do_GET(self):
+        if self.path in ('/__fea_browser_test__.html', '/docs/__fea_browser_test__.html'):
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/html; charset=utf-8')
+            self.end_headers()
+            self.wfile.write(PREVIEW)
+        else:
+            super().do_GET()
+
+
+def run_cases(page):
+    page.get_by_role('button', name='FEA Benchmarks', exact=True).click()
+    select = page.get_by_label('Benchmark case')
+    expect(select.locator('option')).to_have_count(7)
+    for case in CASES:
+        select.select_option(case)
+        expect(page.get_by_role('status')).to_contain_text('Case selected')
+        expect(page.get_by_role('button', name='Export JSON receipt')).to_be_disabled()
+        page.get_by_role('button', name='Run benchmark', exact=True).click()
+        expect(page.get_by_role('status')).to_contain_text('Calculated.', timeout=15000)
+        if case.startswith('CAST'):
+            expect(page.get_by_role('status')).to_contain_text('remains conditional')
+    select.select_option('CAST-B-25000')
+    page.get_by_role('button', name='Run benchmark', exact=True).click()
+    expect(page.locator('table')).to_contain_text('-28.85668', timeout=15000)
+    with page.expect_download() as result:
+        page.get_by_role('button', name='Export JSON receipt').click()
+    d = json.loads(Path(result.value.path()).read_text())
+    assert d['case']['id'] == 'CAST-B-25000' and not d['modified']
+    assert d['rows'][0]['withinTarget'] is False
+
+
+def run_falsifiers(page):
+    page.get_by_text('Case inputs and settings', exact=True).click()
+    field = page.get_by_label('Outer radius (mm)')
+    expect(field).to_have_value('136.4996')
+    field.fill('140')
+    expect(page.get_by_role('button', name='Export JSON receipt')).to_be_disabled()
+    page.get_by_role('button', name='Run what-if', exact=True).click()
+    expect(page.get_by_role('status')).to_contain_text('no benchmark verdict')
+    page.get_by_role('button', name='Reset to benchmark').click()
+    expect(field).to_have_value('136.4996')
+    field.fill('')
+    page.get_by_role('button', name='Run what-if', exact=True).click()
+    expect(page.get_by_role('status')).to_contain_text('Enter finite values')
+    page.get_by_role('button', name='Reset to benchmark').click()
+    page.get_by_role('button', name='Run benchmark', exact=True).click()
+    page.get_by_label('Benchmark case').select_option('CL-LAME-EXTERNAL')
+    expect(page.get_by_role('button', name='Export JSON receipt')).to_be_disabled()
+    expect(page.get_by_role('status')).to_contain_text('Case selected')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+
+def main():
+    launch = {}
+    if os.environ.get('FEA_CHROME_EXECUTABLE'):
+        launch['executable_path'] = os.environ['FEA_CHROME_EXECUTABLE']
+    elif os.environ.get('FEA_CHROME_CHANNEL'):
+        launch['channel'] = os.environ['FEA_CHROME_CHANNEL']
+    handler = functools.partial(Handler, directory=ROOT)
+    with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
+        Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            with sync_playwright() as p:
+                browser = p.chromium.launch(**launch)
+                for prefix, width in [('', 1120), ('docs/', 390)]:
+                    page = browser.new_page(viewport={'width': width, 'height': 900}, accept_downloads=True)
+                    errors = []
+                    page.on('pageerror', lambda error: errors.append(str(error)))
+                    page.goto(f'http://127.0.0.1:{server.server_port}/{prefix}__fea_browser_test__.html')
+                    run_cases(page)
+                    run_falsifiers(page)
+                    assert not errors, errors
+                    print(f'{prefix or "root"}: seven cases + browser falsifiers passed at {width}px')
+                    page.close()
+                browser.close()
+        finally:
+            server.shutdown()
+
+
+if __name__ == '__main__':
+    main()

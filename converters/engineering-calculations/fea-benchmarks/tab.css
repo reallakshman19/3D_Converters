@@ -9,4 +9,15 @@
 .fea-benchmarks-inputs label{display:grid;gap:.2rem;flex:1 1 10rem}
 .fea-benchmarks small{font-size:.76em}
 .fea-benchmarks details{margin-top:.8rem}
-@media(max-width:650px){.fea-benchmarks-columns{grid-template-columns:minmax(0,1fr)}.fea-benchmarks th,.fea-benchmarks td{padding:.2rem}.fea-benchmarks table{font-size:.8em}}
+.fea-benchmarks button:disabled{opacity:.52;cursor:not-allowed}
+.fea-mobile-value-label{display:none}
+@media(max-width:650px){
+  .fea-benchmarks-columns{grid-template-columns:minmax(0,1fr)}
+  .fea-benchmarks table,.fea-benchmarks tbody,.fea-benchmarks tr{display:block}
+  .fea-benchmarks thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .fea-benchmarks tr{border-bottom:1px solid #476078;padding:.25rem 0}
+  .fea-benchmarks td{display:flex;gap:.5rem;justify-content:space-between;border:0;padding:.2rem}
+  .fea-benchmarks td:first-child{font-weight:700}
+  .fea-benchmarks td:not(:first-child)>span:last-child{text-align:right}
+  .fea-benchmarks .fea-mobile-value-label{display:inline;font-weight:600}
+}
