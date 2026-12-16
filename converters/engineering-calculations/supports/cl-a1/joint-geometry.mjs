@@ -7,6 +7,7 @@ export function validateJoint(c){
  if(!['stress','strain'].includes(c.mode))e.push('Select constitutive model');
  if(!Number.isInteger(c.mesh)||c.mesh<2||c.mesh>16)e.push('Mesh subdivisions must be integer 2–16');
  if(c.model==='hole'){
+  if(c.angularBlend!=null&&(!Number.isFinite(c.angularBlend)||c.angularBlend<0||c.angularBlend>1))e.push('Optional angular spacing blend must be between 0 and 1');
   if(c.bearingIntegration!=null&&!['polygon','circular'].includes(c.bearingIntegration))e.push('Select polygon or circular bearing integration');
   if(c.radialMesh!=null&&(!Number.isInteger(c.radialMesh)||c.radialMesh<2||c.radialMesh>32))e.push('Optional radial subdivisions must be integer 2–32');
   for(const k of ['holeRadius','holeX','holeY','bearingPressure','bearingAngle'])if(!Number.isFinite(c[k]))e.push(k+' required');
@@ -27,7 +28,7 @@ export function meshJoint(c){
   // Each outer rectangle side is subdivided exactly. The paired inner ring is
   // sampled along the corresponding rays. Corners are shared, not cut off.
   const corners=[[0,-h/2],[L,-h/2],[L,h/2],[0,h/2]],outer=[];
-  for(let k=0;k<4;k++)for(let j=0;j<2*n;j++){const a=corners[k],b=corners[(k+1)%4],t=j/(2*n);outer.push(a.map((v,i)=>v+(b[i]-v)*t));}
+  for(let k=0;k<4;k++)for(let j=0;j<2*n;j++){const a=corners[k],b=corners[(k+1)%4];let t=j/(2*n);if(c.angularBlend>0&&j>0){const x=a[0]-c.holeX,y=a[1]-c.holeY,ex=b[0]-a[0],ey=b[1]-a[1],theta=Math.atan2(y,x),span=Math.atan2(x*ey-y*ex,x*(x+ex)+y*(y+ey)),u=theta+t*span,dx=Math.cos(u),dy=Math.sin(u),te=(y*dx-x*dy)/(ex*dy-ey*dx);t=(1-c.angularBlend)*t+c.angularBlend*te;}outer.push(a.map((v,i)=>v+(b[i]-v)*t));}
   const nt=outer.length,nr=c.radialMesh??n,id=(i,j)=>i*nt+(j+nt)%nt;
   for(let i=0;i<=nr;i++)for(const [x,y] of outer){const dx=x-c.holeX,dy=y-c.holeY,r=Math.hypot(dx,dy),t=i/nr,s=c.holeRadius+(r-c.holeRadius)*t;nodes.push([c.holeX+s*dx/r,c.holeY+s*dy/r]);}
   for(let i=0;i<nr;i++)for(let j=0;j<nt;j++){elements.push([id(i,j),id(i+1,j),id(i+1,j+1),id(i,j+1)]);regions.push('ear');}
