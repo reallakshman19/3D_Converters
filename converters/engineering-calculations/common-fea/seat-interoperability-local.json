@@ -1,0 +1,735 @@
+{
+  "schema": "seat-interoperability-1",
+  "scope": "Actual worker paths, independent fixed-cap contract comparison, no measured benchmark or CL-A1 adoption claim",
+  "runs": [
+    {
+      "i": 0,
+      "mode": "turn",
+      "sequence": "simultaneous",
+      "completed": true,
+      "steps": 9,
+      "force": [
+        2120.2844075188095,
+        2120.284407533896
+      ],
+      "angle": [
+        1.9999999999999978,
+        1.9999999999999978
+      ],
+      "drawError": 2.220446049250313e-15,
+      "active": true,
+      "seatDisplacement": [
+        0.09600170864321786,
+        0.09600170864343459
+      ],
+      "seatEnergy": 203.55092593249086,
+      "seatMatrix": [
+        [
+          0.00004527775061801861,
+          0
+        ],
+        [
+          0,
+          0.00004527775061801861
+        ]
+      ],
+      "seatObserved": [
+        [
+          0.00004527775064044476,
+          2.2426505097428162e-14
+        ],
+        [
+          5.342948306008566e-15,
+          0.000045277750623361204
+        ]
+      ],
+      "seatDifference": 2.2426505097428162e-14,
+      "recompositionError": 0,
+      "oldMechanicalEqual": true,
+      "legacyEqual": true,
+      "rgStatus": "Completed selected path",
+      "replay": true,
+      "replayVerification": {
+        "node_mm": 0,
+        "friction_N": 0,
+        "force_N": 0,
+        "stress_MPa": 0,
+        "contactDelta": 0,
+        "residual_N": 0.0000013319631761987694
+      },
+      "installedForce": [
+        2120.2844075188095,
+        2120.284407533896
+      ],
+      "oneInstallation": 1
+    },
+    {
+      "i": 1,
+      "mode": "turn",
+      "sequence": "left-right",
+      "completed": true,
+      "steps": 13,
+      "force": [
+        2144.663724995454,
+        2156.0468110581105
+      ],
+      "angle": [
+        1.9999999999999978,
+        2.999999999999999
+      ],
+      "drawError": 2.220446049250313e-15,
+      "active": true,
+      "seatDisplacement": [
+        0.09710554929963489,
+        0.09762094983196248
+      ],
+      "seatEnergy": 209.36704332804635,
+      "seatMatrix": [
+        [
+          0.00004527775061801861,
+          0
+        ],
+        [
+          0,
+          0.00004527775061801861
+        ]
+      ],
+      "seatObserved": [
+        [
+          0.00004527775064044476,
+          2.2426505097428162e-14
+        ],
+        [
+          5.342948306008566e-15,
+          0.000045277750623361204
+        ]
+      ],
+      "seatDifference": 2.2426505097428162e-14,
+      "recompositionError": 0,
+      "oldMechanicalEqual": true,
+      "legacyEqual": true,
+      "rgStatus": "Completed selected path",
+      "replay": true,
+      "replayVerification": {
+        "node_mm": 0,
+        "friction_N": 0,
+        "force_N": 0,
+        "stress_MPa": 0,
+        "contactDelta": 0,
+        "residual_N": 9.385762496094685e-7
+      },
+      "installedForce": [
+        2144.663724995454,
+        2156.0468110581105
+      ],
+      "oneInstallation": 1
+    },
+    {
+      "i": 2,
+      "mode": "turn",
+      "sequence": "right-left",
+      "completed": true,
+      "steps": 13,
+      "force": [
+        2156.046811046796,
+        2144.6637249916807
+      ],
+      "angle": [
+        2.999999999999999,
+        1.9999999999999978
+      ],
+      "drawError": 2.220446049250313e-15,
+      "active": true,
+      "seatDisplacement": [
+        0.09762094983172305,
+        0.09710554929986227
+      ],
+      "seatEnergy": 209.3670433280178,
+      "seatMatrix": [
+        [
+          0.00004527775061801861,
+          0
+        ],
+        [
+          0,
+          0.00004527775061801861
+        ]
+      ],
+      "seatObserved": [
+        [
+          0.00004527775064044476,
+          2.2426505097428162e-14
+        ],
+        [
+          5.342948306008566e-15,
+          0.000045277750623361204
+        ]
+      ],
+      "seatDifference": 2.2426505097428162e-14,
+      "recompositionError": 0,
+      "oldMechanicalEqual": true,
+      "legacyEqual": true,
+      "rgStatus": "Completed selected path",
+      "replay": true,
+      "replayVerification": {
+        "node_mm": 0,
+        "friction_N": 0,
+        "force_N": 0,
+        "stress_MPa": 0,
+        "contactDelta": 0,
+        "residual_N": 4.241055648890324e-7
+      },
+      "installedForce": [
+        2156.046811046796,
+        2144.6637249916807
+      ],
+      "oneInstallation": 1
+    },
+    {
+      "i": 3,
+      "mode": "turn",
+      "sequence": "alternate",
+      "completed": true,
+      "steps": 37,
+      "force": [
+        2169.042937883169,
+        2191.8091367427487
+      ],
+      "angle": [
+        1.9999999999999978,
+        4.000000000000001
+      ],
+      "drawError": 2.220446049250313e-15,
+      "active": true,
+      "seatDisplacement": [
+        0.09820938522114825,
+        0.09924018749560791
+      ],
+      "seatEnergy": 215.26796156611243,
+      "seatMatrix": [
+        [
+          0.00004527775061801861,
+          0
+        ],
+        [
+          0,
+          0.00004527775061801861
+        ]
+      ],
+      "seatObserved": [
+        [
+          0.00004527775064044476,
+          2.2426505097428162e-14
+        ],
+        [
+          5.342948306008566e-15,
+          0.000045277750623361204
+        ]
+      ],
+      "seatDifference": 2.2426505097428162e-14,
+      "recompositionError": 0,
+      "oldMechanicalEqual": true,
+      "legacyEqual": true,
+      "rgStatus": "Completed selected path",
+      "replay": true,
+      "replayVerification": {
+        "node_mm": 0,
+        "friction_N": 0,
+        "force_N": 0,
+        "stress_MPa": 0,
+        "contactDelta": 0,
+        "residual_N": 4.112753231311217e-7
+      },
+      "installedForce": [
+        2169.042937883169,
+        2191.8091367427487
+      ],
+      "oneInstallation": 1
+    },
+    {
+      "i": 4,
+      "mode": "target",
+      "sequence": "simultaneous",
+      "completed": true,
+      "steps": 9,
+      "force": [
+        2200.000000006842,
+        2400.000000093408
+      ],
+      "angle": [
+        -3.7967011846291827,
+        13.773119184018672
+      ],
+      "drawError": 9.340783435618505e-8,
+      "active": true,
+      "seatDisplacement": [
+        0.09961105135943549,
+        0.10866660148348499
+      ],
+      "seatEnergy": 239.97207827562343,
+      "seatMatrix": [
+        [
+          0.00004527775061801861,
+          0
+        ],
+        [
+          0,
+          0.00004527775061801861
+        ]
+      ],
+      "seatObserved": [
+        [
+          0.00004527775064044476,
+          2.2426505097428162e-14
+        ],
+        [
+          5.342948306008566e-15,
+          0.000045277750623361204
+        ]
+      ],
+      "seatDifference": 2.2426505097428162e-14,
+      "recompositionError": 0,
+      "oldMechanicalEqual": true,
+      "legacyEqual": true,
+      "rgStatus": "Completed selected path",
+      "replay": true,
+      "replayVerification": {
+        "node_mm": 0,
+        "friction_N": 0,
+        "force_N": 0,
+        "stress_MPa": 0,
+        "contactDelta": 0,
+        "residual_N": 1.8383149039057317e-7
+      },
+      "installedForce": [
+        2200.000000006842,
+        2400.000000093408
+      ],
+      "oneInstallation": 1
+    },
+    {
+      "i": 5,
+      "mode": "target",
+      "sequence": "left-right",
+      "completed": true,
+      "steps": 13,
+      "force": [
+        2300.000000013494,
+        2100.000000025011
+      ],
+      "angle": [
+        10.052978443802523,
+        -6.1453005946261525
+      ],
+      "drawError": 2.5011104298755527e-8,
+      "active": true,
+      "seatDisplacement": [
+        0.016508182054104658,
+        0.01507268796224774
+      ],
+      "seatEnergy": 34.81073172266883,
+      "seatMatrix": [
+        [
+          0.000007177470458245802,
+          0
+        ],
+        [
+          0,
+          0.000007177470458245802
+        ]
+      ],
+      "seatObserved": [
+        [
+          0.000007177470464507854,
+          6.2620048035810786e-15
+        ],
+        [
+          3.55427492992888e-15,
+          0.000007177470461800124
+        ]
+      ],
+      "seatDifference": 6.2620518986129456e-15,
+      "recompositionError": 6.776263578034403e-21,
+      "oldMechanicalEqual": true,
+      "legacyEqual": true,
+      "rgStatus": "Completed selected path",
+      "replay": true,
+      "replayVerification": {
+        "node_mm": 0,
+        "friction_N": 0,
+        "force_N": 0,
+        "stress_MPa": 0,
+        "contactDelta": 0,
+        "residual_N": 7.566202345897225e-7
+      },
+      "installedForce": [
+        2300.000000013494,
+        2100.000000025011
+      ],
+      "oneInstallation": 1
+    }
+  ],
+  "checks": [
+    {
+      "id": "CF1-six complete PL controlled paths",
+      "pass": true,
+      "detail": [
+        [
+          0,
+          9,
+          true
+        ],
+        [
+          1,
+          13,
+          true
+        ],
+        [
+          2,
+          13,
+          true
+        ],
+        [
+          3,
+          37,
+          true
+        ],
+        [
+          4,
+          9,
+          true
+        ],
+        [
+          5,
+          13,
+          true
+        ]
+      ]
+    },
+    {
+      "id": "CF2-six real installed-state transfers",
+      "pass": true,
+      "detail": [
+        [
+          0,
+          true,
+          {
+            "node_mm": 0,
+            "friction_N": 0,
+            "force_N": 0,
+            "stress_MPa": 0,
+            "contactDelta": 0,
+            "residual_N": 0.0000013319631761987694
+          }
+        ],
+        [
+          1,
+          true,
+          {
+            "node_mm": 0,
+            "friction_N": 0,
+            "force_N": 0,
+            "stress_MPa": 0,
+            "contactDelta": 0,
+            "residual_N": 9.385762496094685e-7
+          }
+        ],
+        [
+          2,
+          true,
+          {
+            "node_mm": 0,
+            "friction_N": 0,
+            "force_N": 0,
+            "stress_MPa": 0,
+            "contactDelta": 0,
+            "residual_N": 4.241055648890324e-7
+          }
+        ],
+        [
+          3,
+          true,
+          {
+            "node_mm": 0,
+            "friction_N": 0,
+            "force_N": 0,
+            "stress_MPa": 0,
+            "contactDelta": 0,
+            "residual_N": 4.112753231311217e-7
+          }
+        ],
+        [
+          4,
+          true,
+          {
+            "node_mm": 0,
+            "friction_N": 0,
+            "force_N": 0,
+            "stress_MPa": 0,
+            "contactDelta": 0,
+            "residual_N": 1.8383149039057317e-7
+          }
+        ],
+        [
+          5,
+          true,
+          {
+            "node_mm": 0,
+            "friction_N": 0,
+            "force_N": 0,
+            "stress_MPa": 0,
+            "contactDelta": 0,
+            "residual_N": 7.566202345897225e-7
+          }
+        ]
+      ]
+    },
+    {
+      "id": "CF3-draw and inverse target fidelity",
+      "pass": true,
+      "detail": [
+        [
+          0,
+          2.220446049250313e-15
+        ],
+        [
+          1,
+          2.220446049250313e-15
+        ],
+        [
+          2,
+          2.220446049250313e-15
+        ],
+        [
+          3,
+          2.220446049250313e-15
+        ],
+        [
+          4,
+          9.340783435618505e-8
+        ],
+        [
+          5,
+          2.5011104298755527e-8
+        ]
+      ]
+    },
+    {
+      "id": "CF4-identified seat matrix and reconstruction",
+      "pass": true,
+      "detail": [
+        [
+          0,
+          2.2426505097428162e-14,
+          0
+        ],
+        [
+          1,
+          2.2426505097428162e-14,
+          0
+        ],
+        [
+          2,
+          2.2426505097428162e-14,
+          0
+        ],
+        [
+          3,
+          2.2426505097428162e-14,
+          0
+        ],
+        [
+          4,
+          2.2426505097428162e-14,
+          0
+        ],
+        [
+          5,
+          6.2620518986129456e-15,
+          6.776263578034403e-21
+        ]
+      ]
+    },
+    {
+      "id": "CF5-changed geometry and corrupted seat state fall back with warning",
+      "pass": true,
+      "detail": {
+        "corrupted": {
+          "ok": false,
+          "reason": "State changed during equilibrium verification"
+        },
+        "changed": {
+          "ok": false,
+          "reason": "Geometry/material/contact/mesh or installation friction changed"
+        }
+      }
+    },
+    {
+      "id": "GF1-no mechanical response change and exact legacy parity",
+      "pass": true,
+      "detail": [
+        [
+          0,
+          true,
+          true
+        ],
+        [
+          1,
+          true,
+          true
+        ],
+        [
+          2,
+          true,
+          true
+        ],
+        [
+          3,
+          true,
+          true
+        ],
+        [
+          4,
+          true,
+          true
+        ],
+        [
+          5,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "id": "GF2-pinned CL-A1 contract histories and explicit tangent discrepancy",
+      "pass": true,
+      "detail": {
+        "fixtures": [
+          {
+            "i": 0,
+            "e": [
+              0,
+              0
+            ],
+            "cap": 0,
+            "forceDelta": 0,
+            "plasticDelta": 0,
+            "energyDelta": 0,
+            "vectorTangentDifference": 200,
+            "state": "zero-cap"
+          },
+          {
+            "i": 1,
+            "e": [
+              0.02,
+              0.01
+            ],
+            "cap": 30,
+            "forceDelta": 0,
+            "plasticDelta": 0,
+            "energyDelta": 6.938893903907228e-18,
+            "vectorTangentDifference": 0,
+            "state": "stick"
+          },
+          {
+            "i": 2,
+            "e": [
+              0.4,
+              -0.3
+            ],
+            "cap": 30,
+            "forceDelta": 0,
+            "plasticDelta": 0,
+            "energyDelta": 0,
+            "vectorTangentDifference": 0,
+            "state": "slip"
+          },
+          {
+            "i": 3,
+            "e": [
+              0.15,
+              0
+            ],
+            "cap": 30,
+            "forceDelta": 0,
+            "plasticDelta": 0,
+            "energyDelta": 0,
+            "vectorTangentDifference": null,
+            "state": "yield-boundary"
+          },
+          {
+            "i": 4,
+            "e": [
+              -0.2,
+              0.1
+            ],
+            "cap": 0,
+            "forceDelta": 0,
+            "plasticDelta": 0,
+            "energyDelta": 0,
+            "vectorTangentDifference": 0,
+            "state": "zero-cap"
+          },
+          {
+            "i": 5,
+            "e": [
+              0,
+              0
+            ],
+            "cap": 30,
+            "forceDelta": 0,
+            "plasticDelta": 0,
+            "energyDelta": 0,
+            "vectorTangentDifference": 0,
+            "state": "stick"
+          }
+        ],
+        "histories": [
+          {
+            "i": 0,
+            "maxDelta": 2.220446049250313e-16
+          },
+          {
+            "i": 1,
+            "maxDelta": 7.105427357601002e-15
+          },
+          {
+            "i": 2,
+            "maxDelta": 7.105427357601002e-15
+          },
+          {
+            "i": 3,
+            "maxDelta": 7.105427357601002e-15
+          },
+          {
+            "i": 4,
+            "maxDelta": 7.105427357601002e-15
+          },
+          {
+            "i": 5,
+            "maxDelta": 7.105427357601002e-15
+          },
+          {
+            "i": 6,
+            "maxDelta": 7.105427357601002e-15
+          },
+          {
+            "i": 7,
+            "maxDelta": 2.1316282072803006e-14
+          },
+          {
+            "i": 8,
+            "maxDelta": 1.4210854715202004e-14
+          },
+          {
+            "i": 9,
+            "maxDelta": 7.105427357601002e-15
+          }
+        ],
+        "adoption": false
+      }
+    }
+  ],
+  "passed": 7,
+  "total": 7
+}

@@ -1,0 +1,895 @@
+{
+  "schema": "seat-axial-compliance-verification-1",
+  "checks": [
+    {
+      "name": "CF1-six independent annular-strip compliance and energy checks",
+      "pass": true,
+      "detail": [
+        {
+          "i": 0,
+          "k": 50,
+          "Kr": 0,
+          "compliance": 0.00006754935919219316,
+          "quadrature": 0.00006754872167797539,
+          "err": 0.000009437753746163352,
+          "energy": 0,
+          "contactFraction": 1
+        },
+        {
+          "i": 1,
+          "k": 100,
+          "Kr": 100000,
+          "compliance": 0.00004527775061801861,
+          "quadrature": 0.000045277431744479774,
+          "err": 0.000007042609990151821,
+          "energy": 0,
+          "contactFraction": 1
+        },
+        {
+          "i": 2,
+          "k": 200,
+          "Kr": 2000000,
+          "compliance": 0.00003206202897470873,
+          "quadrature": 0.000032061858230401944,
+          "err": 0.00000532543673151303,
+          "energy": 0,
+          "contactFraction": 1
+        },
+        {
+          "i": 3,
+          "k": 10000,
+          "Kr": 1000000000,
+          "compliance": 0.000007177470458245802,
+          "quadrature": 0.0000071774402031759714,
+          "err": 0.000004215283087044929,
+          "energy": 7.080764334859984e-16,
+          "contactFraction": 0.32556958353157145
+        },
+        {
+          "i": 4,
+          "k": 100000,
+          "Kr": 1000000000,
+          "compliance": 0.000006193977027724646,
+          "quadrature": 0.000006193968062844662,
+          "err": 0.0000014473544128435842,
+          "energy": 8.205063823739663e-16,
+          "contactFraction": 0.19707481454771783
+        },
+        {
+          "i": 5,
+          "k": 500,
+          "Kr": 10000000,
+          "compliance": 0.00002101379594653851,
+          "quadrature": 0.00002101369407763714,
+          "err": 0.00000484771535938702,
+          "energy": 0,
+          "contactFraction": 0.9996573474934022
+        }
+      ]
+    },
+    {
+      "name": "CF2-12 actual coupled assembly paths and leg equilibrium",
+      "pass": true,
+      "detail": [
+        [
+          0,
+          "Completed selected path",
+          0.0003013016255408729,
+          0.0007535265088611337
+        ],
+        [
+          1,
+          "Completed selected path",
+          0.0003497389818676311,
+          0.00024005434027909366
+        ],
+        [
+          2,
+          "Completed selected path",
+          0.00000836602646359097,
+          0.0009650787164213197
+        ],
+        [
+          3,
+          "Completed selected path",
+          0.00035637063979265804,
+          0.0007541495662251015
+        ],
+        [
+          4,
+          "Completed selected path",
+          0.0002870198979962879,
+          0.0007535265088611337
+        ],
+        [
+          5,
+          "Completed selected path",
+          0.0003808005988048535,
+          0.0007535265088611337
+        ],
+        [
+          6,
+          "Completed selected path",
+          0.0004057079875110503,
+          0.0007689759723024793
+        ],
+        [
+          7,
+          "Completed selected path",
+          0.00038623831392214925,
+          0.0007539301565324934
+        ],
+        [
+          8,
+          "Completed selected path",
+          0.000302285563066107,
+          0.0007540246164795927
+        ],
+        [
+          9,
+          "Completed selected path",
+          0.0004507471253418771,
+          0.000033377091617195597
+        ],
+        [
+          10,
+          "Completed selected path",
+          0.0003015032425537356,
+          0.0007535265088611337
+        ],
+        [
+          11,
+          "Completed selected path",
+          0.0007514516000810545,
+          0.0007535265088611337
+        ]
+      ]
+    },
+    {
+      "name": "CF3-12 independent assembled tangent matrices",
+      "pass": true,
+      "detail": [
+        [
+          0,
+          55,
+          0,
+          false
+        ],
+        [
+          1,
+          55,
+          0,
+          false
+        ],
+        [
+          2,
+          55,
+          0,
+          false
+        ],
+        [
+          3,
+          55,
+          0,
+          false
+        ],
+        [
+          4,
+          54,
+          0,
+          false
+        ],
+        [
+          5,
+          54,
+          0,
+          false
+        ],
+        [
+          6,
+          57,
+          0,
+          false
+        ],
+        [
+          7,
+          55,
+          0,
+          false
+        ],
+        [
+          8,
+          55,
+          0,
+          false
+        ],
+        [
+          9,
+          61,
+          0,
+          true
+        ],
+        [
+          10,
+          55,
+          0,
+          false
+        ],
+        [
+          11,
+          54,
+          0,
+          false
+        ]
+      ]
+    },
+    {
+      "name": "CF4-stored energy and changed mechanical load path",
+      "pass": true,
+      "detail": [
+        [
+          0,
+          2.842170943040401e-14,
+          8.887627988912347e-8,
+          [
+            1847.1753578499286,
+            2222.811739595563
+          ],
+          [
+            1827.4107250646834,
+            2202.574196556547
+          ]
+        ],
+        [
+          1,
+          2.842170943040401e-14,
+          1.1709230448579475e-7,
+          [
+            1886.83143305168,
+            2264.8794720784213
+          ],
+          [
+            1847.0408226870693,
+            2225.7802409494566
+          ]
+        ],
+        [
+          2,
+          2.842170943040401e-14,
+          0.004093709279812288,
+          [
+            1950.0313916576754,
+            2323.109315156931
+          ],
+          [
+            1880.5582256910534,
+            2252.0706060538537
+          ]
+        ],
+        [
+          3,
+          2.842170943040401e-14,
+          1.0414700706205481e-7,
+          [
+            1905.0556970818598,
+            2154.4081149163794
+          ],
+          [
+            1888.215086932906,
+            2137.253134482796
+          ]
+        ],
+        [
+          4,
+          5.684341886080802e-14,
+          2.16389878460177e-7,
+          [
+            2020.8486883059875,
+            2020.9242351922153
+          ],
+          [
+            2010.6110202535535,
+            2010.6864555772406
+          ]
+        ],
+        [
+          5,
+          5.684341886080802e-14,
+          0.0014070170978616328,
+          [
+            678.9734073757269,
+            3821.236368249334
+          ],
+          [
+            1181.7235274116192,
+            2890.583759900272
+          ]
+        ],
+        [
+          6,
+          2.842170943040401e-14,
+          1.8437742666379653e-7,
+          [
+            1845.6621211912736,
+            2221.754120122632
+          ],
+          [
+            1826.9047984365284,
+            2202.5471917616987
+          ]
+        ],
+        [
+          7,
+          7.105427357601002e-15,
+          4.830701043600493e-10,
+          [
+            1847.1753578499286,
+            2222.811739595563
+          ],
+          [
+            1841.0999918671448,
+            2216.660956420385
+          ]
+        ],
+        [
+          8,
+          5.684341886080802e-14,
+          8.927479774531172e-8,
+          [
+            1847.1753578499286,
+            2222.811739595563
+          ],
+          [
+            1827.3801437613097,
+            2202.5418810298365
+          ]
+        ],
+        [
+          9,
+          5.684341886080802e-14,
+          0.0006040784963357059,
+          [
+            1853.0849510247497,
+            2228.5839184930064
+          ],
+          [
+            1842.9568808030688,
+            2218.126462544769
+          ]
+        ],
+        [
+          10,
+          5.684341886080802e-14,
+          1.5767681595753092e-7,
+          [
+            1789.9722642770041,
+            2299.878990861398
+          ],
+          [
+            1764.6194634877695,
+            2273.8871065371704
+          ]
+        ],
+        [
+          11,
+          4.547473508864641e-13,
+          0.009642981424394093,
+          [
+            17900.164373017196,
+            0
+          ],
+          [
+            10444.147245939583,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "GF1-accepted stage replay and historical unchanged mode",
+      "pass": true,
+      "detail": {
+        "parity": 12,
+        "paused": "Paused at accepted stage",
+        "resume": {
+          "ok": true,
+          "reason": null,
+          "verification": {
+            "coordinates_mm": 0,
+            "force_N": 0,
+            "residual_N": 2.3777192836860195e-7
+          }
+        }
+      }
+    },
+    {
+      "name": "GF2-actual RG and PL installation history boundary replay",
+      "pass": true,
+      "detail": {
+        "negative": true,
+        "receipts": [
+          {
+            "failed": false,
+            "force": 0,
+            "coords": 0,
+            "residual": 0.0000016159773963408952,
+            "active": true
+          },
+          {
+            "failed": false,
+            "force": 0,
+            "coords": 0,
+            "residual": 2.8342958557914244e-7,
+            "active": true
+          },
+          {
+            "failed": false,
+            "force": 0,
+            "coords": 0,
+            "residual": 0.0000010937905017271987,
+            "active": true
+          },
+          {
+            "failed": false,
+            "force": 0,
+            "coords": 0,
+            "residual": 0.00005418124868320623,
+            "active": true
+          },
+          {
+            "failed": false,
+            "force": 0,
+            "coords": 0,
+            "residual": 0.00004072413471637449,
+            "active": true
+          },
+          {
+            "failed": false,
+            "force": 0,
+            "coords": 0,
+            "residual": 0.00006093501120355911,
+            "active": true
+          },
+          {
+            "failed": false,
+            "force": 0,
+            "coords": 0,
+            "residual": 0.00009157890046640777,
+            "active": true
+          },
+          {
+            "failed": false,
+            "force": 0,
+            "coords": 0,
+            "residual": 0.00013870398814041718,
+            "active": true
+          },
+          {
+            "failed": false,
+            "force": 0,
+            "coords": 0,
+            "residual": 0.00020876160969324084,
+            "active": true
+          },
+          {
+            "failed": false,
+            "force": 0,
+            "coords": 0,
+            "residual": 0.0003166200728798607,
+            "active": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "CF5-invalid input warns, no invented stiffness; open seat zero when observed",
+      "pass": true,
+      "detail": {
+        "invalid": "Explicit positive strip/seat properties and full supported annulus are required.",
+        "openObservations": 136
+      }
+    }
+  ],
+  "runs": [
+    {
+      "i": 0,
+      "parity": true,
+      "status": "Completed selected path",
+      "steps": 63,
+      "oldLeg": [
+        1847.1753578499286,
+        2222.811739595563
+      ],
+      "newLeg": [
+        1827.4107250646834,
+        2202.574196556547
+      ],
+      "maxSeat": 0.0003013016255408729,
+      "forceError": 0.0007535265088611337,
+      "energyErr": 2.842170943040401e-14,
+      "serviceEnergyRelative": 8.887627988912347e-8,
+      "open": 0,
+      "maxTangent": 0,
+      "ndof": 55,
+      "ring": false,
+      "contactFraction": 1,
+      "displacement": [
+        0.08274104708654141,
+        0.09972760518932232
+      ],
+      "finalStress": 27.70195383590818
+    },
+    {
+      "i": 1,
+      "parity": true,
+      "status": "Completed selected path",
+      "steps": 67,
+      "oldLeg": [
+        1886.83143305168,
+        2264.8794720784213
+      ],
+      "newLeg": [
+        1847.0408226870693,
+        2225.7802409494566
+      ],
+      "maxSeat": 0.0003497389818676311,
+      "forceError": 0.00024005434027909366,
+      "energyErr": 2.842170943040401e-14,
+      "serviceEnergyRelative": 1.1709230448579475e-7,
+      "open": 0,
+      "maxTangent": 0,
+      "ndof": 55,
+      "ring": false,
+      "contactFraction": 1,
+      "displacement": [
+        0.08362985375019523,
+        0.10077832268001341
+      ],
+      "finalStress": 87.9664995417882
+    },
+    {
+      "i": 2,
+      "parity": true,
+      "status": "Completed selected path",
+      "steps": 67,
+      "oldLeg": [
+        1950.0313916576754,
+        2323.109315156931
+      ],
+      "newLeg": [
+        1880.5582256910534,
+        2252.0706060538537
+      ],
+      "maxSeat": 0.00000836602646359097,
+      "forceError": 0.0009650787164213197,
+      "energyErr": 2.842170943040401e-14,
+      "serviceEnergyRelative": 0.004093709279812288,
+      "open": 0,
+      "maxTangent": 0,
+      "ndof": 55,
+      "ring": false,
+      "contactFraction": 1,
+      "displacement": [
+        0.08514744637318108,
+        0.10196869128095856
+      ],
+      "finalStress": 87.76641770271976
+    },
+    {
+      "i": 3,
+      "parity": true,
+      "status": "Completed selected path",
+      "steps": 63,
+      "oldLeg": [
+        1905.0556970818598,
+        2154.4081149163794
+      ],
+      "newLeg": [
+        1888.215086932906,
+        2137.253134482796
+      ],
+      "maxSeat": 0.00035637063979265804,
+      "forceError": 0.0007541495662251015,
+      "energyErr": 2.842170943040401e-14,
+      "serviceEnergyRelative": 1.0414700706205481e-7,
+      "open": 0,
+      "maxTangent": 0,
+      "ndof": 55,
+      "ring": false,
+      "contactFraction": 1,
+      "displacement": [
+        0.0854941318194419,
+        0.09677001443024595
+      ],
+      "finalStress": 26.702429791532346
+    },
+    {
+      "i": 4,
+      "parity": true,
+      "status": "Completed selected path",
+      "steps": 95,
+      "oldLeg": [
+        2020.8486883059875,
+        2020.9242351922153
+      ],
+      "newLeg": [
+        2010.6110202535535,
+        2010.6864555772406
+      ],
+      "maxSeat": 0.0002870198979962879,
+      "forceError": 0.0007535265088611337,
+      "energyErr": 5.684341886080802e-14,
+      "serviceEnergyRelative": 2.16389878460177e-7,
+      "open": 0,
+      "maxTangent": 0,
+      "ndof": 54,
+      "ring": false,
+      "contactFraction": 1,
+      "displacement": [
+        0.09103594410132473,
+        0.09103935966459827
+      ],
+      "finalStress": 24.748883534120722
+    },
+    {
+      "i": 5,
+      "parity": true,
+      "status": "Completed selected path",
+      "steps": 124,
+      "oldLeg": [
+        678.9734073757269,
+        3821.236368249334
+      ],
+      "newLeg": [
+        1181.7235274116192,
+        2890.583759900272
+      ],
+      "maxSeat": 0.0003808005988048535,
+      "forceError": 0.0007535265088611337,
+      "energyErr": 5.684341886080802e-14,
+      "serviceEnergyRelative": 0.0014070170978616328,
+      "open": 0,
+      "maxTangent": 0,
+      "ndof": 54,
+      "ring": false,
+      "contactFraction": 1,
+      "displacement": [
+        0.05350578317328542,
+        0.1308791306210237
+      ],
+      "finalStress": 38.62523565942569
+    },
+    {
+      "i": 6,
+      "parity": true,
+      "status": "Completed selected path",
+      "steps": 68,
+      "oldLeg": [
+        1845.6621211912736,
+        2221.754120122632
+      ],
+      "newLeg": [
+        1826.9047984365284,
+        2202.5471917616987
+      ],
+      "maxSeat": 0.0004057079875110503,
+      "forceError": 0.0007689759723024793,
+      "energyErr": 2.842170943040401e-14,
+      "serviceEnergyRelative": 1.8437742666379653e-7,
+      "open": 0,
+      "maxTangent": 0,
+      "ndof": 57,
+      "ring": false,
+      "contactFraction": 1,
+      "displacement": [
+        0.08271813986673934,
+        0.09972638247311573
+      ],
+      "finalStress": 23.379522051713515
+    },
+    {
+      "i": 7,
+      "parity": true,
+      "status": "Completed selected path",
+      "steps": 63,
+      "oldLeg": [
+        1847.1753578499286,
+        2222.811739595563
+      ],
+      "newLeg": [
+        1841.0999918671448,
+        2216.660956420385
+      ],
+      "maxSeat": 0.00038623831392214925,
+      "forceError": 0.0007539301565324934,
+      "energyErr": 7.105427357601002e-15,
+      "serviceEnergyRelative": 4.830701043600493e-10,
+      "open": 0,
+      "maxTangent": 0,
+      "ndof": 55,
+      "ring": false,
+      "contactFraction": 0.32556958353157145,
+      "displacement": [
+        0.013214440802314101,
+        0.015910018530629722
+      ],
+      "finalStress": 27.898482321443673
+    },
+    {
+      "i": 8,
+      "parity": true,
+      "status": "Completed selected path",
+      "steps": 63,
+      "oldLeg": [
+        1847.1753578499286,
+        2222.811739595563
+      ],
+      "newLeg": [
+        1827.3801437613097,
+        2202.5418810298365
+      ],
+      "maxSeat": 0.000302285563066107,
+      "forceError": 0.0007540246164795927,
+      "energyErr": 5.684341886080802e-14,
+      "serviceEnergyRelative": 8.927479774531172e-8,
+      "open": 0,
+      "maxTangent": 0,
+      "ndof": 55,
+      "ring": false,
+      "contactFraction": 1,
+      "displacement": [
+        0.0830443878798632,
+        0.10009342769485424
+      ],
+      "finalStress": 27.701494890612555
+    },
+    {
+      "i": 9,
+      "parity": true,
+      "status": "Completed selected path",
+      "steps": 66,
+      "oldLeg": [
+        1853.0849510247497,
+        2228.5839184930064
+      ],
+      "newLeg": [
+        1842.9568808030688,
+        2218.126462544769
+      ],
+      "maxSeat": 0.0004507471253418771,
+      "forceError": 0.000033377091617195597,
+      "energyErr": 5.684341886080802e-14,
+      "serviceEnergyRelative": 0.0006040784963357059,
+      "open": 0,
+      "maxTangent": 0,
+      "ndof": 61,
+      "ring": true,
+      "contactFraction": 1,
+      "displacement": [
+        0.08344494204871865,
+        0.10043177680991441
+      ],
+      "finalStress": 77.48967463690515
+    },
+    {
+      "i": 10,
+      "parity": true,
+      "status": "Completed selected path",
+      "steps": 63,
+      "oldLeg": [
+        1789.9722642770041,
+        2299.878990861398
+      ],
+      "newLeg": [
+        1764.6194634877695,
+        2273.8871065371704
+      ],
+      "maxSeat": 0.0003015032425537356,
+      "forceError": 0.0007535265088611337,
+      "energyErr": 5.684341886080802e-14,
+      "serviceEnergyRelative": 1.5767681595753092e-7,
+      "open": 0,
+      "maxTangent": 0,
+      "ndof": 55,
+      "ring": false,
+      "contactFraction": 1,
+      "displacement": [
+        0.0798980000034899,
+        0.10295649334369925
+      ],
+      "finalStress": 28.790069373223655
+    },
+    {
+      "i": 11,
+      "parity": true,
+      "status": "Completed selected path",
+      "steps": 229,
+      "oldLeg": [
+        17900.164373017196,
+        0
+      ],
+      "newLeg": [
+        10444.147245939583,
+        0
+      ],
+      "maxSeat": 0.0007514516000810545,
+      "forceError": 0.0007535265088611337,
+      "energyErr": 4.547473508864641e-13,
+      "serviceEnergyRelative": 0.009642981424394093,
+      "open": 136,
+      "maxTangent": 0,
+      "ndof": 54,
+      "ring": false,
+      "contactFraction": 1,
+      "displacement": [
+        0.4728874942276041,
+        0
+      ],
+      "finalStress": 296.4084654317829
+    }
+  ],
+  "component": [
+    {
+      "i": 0,
+      "k": 50,
+      "Kr": 0,
+      "compliance": 0.00006754935919219316,
+      "quadrature": 0.00006754872167797539,
+      "err": 0.000009437753746163352,
+      "energy": 0,
+      "contactFraction": 1
+    },
+    {
+      "i": 1,
+      "k": 100,
+      "Kr": 100000,
+      "compliance": 0.00004527775061801861,
+      "quadrature": 0.000045277431744479774,
+      "err": 0.000007042609990151821,
+      "energy": 0,
+      "contactFraction": 1
+    },
+    {
+      "i": 2,
+      "k": 200,
+      "Kr": 2000000,
+      "compliance": 0.00003206202897470873,
+      "quadrature": 0.000032061858230401944,
+      "err": 0.00000532543673151303,
+      "energy": 0,
+      "contactFraction": 1
+    },
+    {
+      "i": 3,
+      "k": 10000,
+      "Kr": 1000000000,
+      "compliance": 0.000007177470458245802,
+      "quadrature": 0.0000071774402031759714,
+      "err": 0.000004215283087044929,
+      "energy": 7.080764334859984e-16,
+      "contactFraction": 0.32556958353157145
+    },
+    {
+      "i": 4,
+      "k": 100000,
+      "Kr": 1000000000,
+      "compliance": 0.000006193977027724646,
+      "quadrature": 0.000006193968062844662,
+      "err": 0.0000014473544128435842,
+      "energy": 8.205063823739663e-16,
+      "contactFraction": 0.19707481454771783
+    },
+    {
+      "i": 5,
+      "k": 500,
+      "Kr": 10000000,
+      "compliance": 0.00002101379594653851,
+      "quadrature": 0.00002101369407763714,
+      "err": 0.00000484771535938702,
+      "energy": 0,
+      "contactFraction": 0.9996573474934022
+    }
+  ],
+  "passed": 7,
+  "total": 7
+}

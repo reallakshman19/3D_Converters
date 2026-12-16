@@ -1,32 +1,86 @@
 name: PU-A1 external benchmark evidence
 on:
   push:
-    branches: [feat/pu-a1-external-benchmarks-b1]
+    branches: [feat/pu-a1-external-benchmarks-b1, feat/pu-a1-mechanism-benchmark-b7-b9]
     paths:
       - 'converters/engineering-calculations/supports/pu-a1-r10.html'
       - 'converters/engineering-calculations/supports/pu-a1-external/**'
       - 'agents/pu-a1-external-benchmark-browser.py'
+      - 'agents/pu-a1-common-fea-browser.py'
+      - 'agents/pu-a1-checkpoint-ui.py'
+      - 'agents/pu-a1-progressive-interoperability-ui.py'
+      - 'converters/engineering-calculations/common-fea/**'
       - '.github/workflows/pu-a1-external-benchmark-evidence.yml'
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   evidence:
-    if: github.ref == 'refs/heads/feat/pu-a1-external-benchmarks-b1'
+    if: github.ref == 'refs/heads/feat/pu-a1-external-benchmarks-b1' || github.ref == 'refs/heads/feat/pu-a1-mechanism-benchmark-b7-b9'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    continue-on-error: true
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install playwright==1.51.0
       - run: python -m playwright install chromium
+      - name: Check reusable mechanics and independent component falsifiers
+        run: |
+          mkdir -p pu-a1-external-benchmark-evidence
+          python converters/engineering-calculations/common-fea/sync-pu-a1.py
+          node converters/engineering-calculations/common-fea/contact-verification.cjs > pu-a1-external-benchmark-evidence/common-fea-component.json
+      - name: Verify shared response and profile actual ring recovery
+        run: node converters/engineering-calculations/common-fea/response-verification.cjs > pu-a1-external-benchmark-evidence/response-replay.json
+      - name: Actual stage restart and whole-solver profiling
+        run: node converters/engineering-calculations/common-fea/history-verification.cjs > pu-a1-external-benchmark-evidence/history-verification.json
+      - name: Source-conditioned ring resolution sensitivity
+        run: node converters/engineering-calculations/common-fea/ring-resolution.cjs > pu-a1-external-benchmark-evidence/ring-resolution.json
+      - name: Pinned cross-app scalar fixtures and extended full-solver timings
+        run: node converters/engineering-calculations/common-fea/scaling-cross-app.cjs > pu-a1-external-benchmark-evidence/scaling-cross-app.json
+      - name: Fixed-cap friction energy and tangent cross-app replay
+        run: node converters/engineering-calculations/common-fea/friction-contract-verification.cjs > pu-a1-external-benchmark-evidence/friction-contract.json
+      - name: Coupled derivatives, transverse seat compliance and actual deformation replay
+        run: node converters/engineering-calculations/common-fea/coupled-mechanics-verification.cjs > pu-a1-external-benchmark-evidence/coupled-mechanics.json
+      - name: Coupled axial seating and assembled tangent verification
+        run: node converters/engineering-calculations/common-fea/seat-axial-verification.cjs > pu-a1-external-benchmark-evidence/seat-axial-verification.json
+      - name: Full PL draw paths, RG transfer, and current CL-A1 contract
+        run: node converters/engineering-calculations/common-fea/seat-interoperability-verification.cjs > pu-a1-external-benchmark-evidence/seat-interoperability-verification.json
+      - name: Progressive inclined seating and actual assembly paths
+        run: node converters/engineering-calculations/common-fea/progressive-seat-verification.cjs > pu-a1-external-benchmark-evidence/progressive-seat-verification.json
+      - name: Progressive seating displacement and open-contact paths
+        run: node converters/engineering-calculations/common-fea/progressive-displacement-verification.cjs > pu-a1-external-benchmark-evidence/progressive-displacement-verification.json
+      - name: Terminal biaxial stress and actual inclined seating paths
+        run: node converters/engineering-calculations/common-fea/terminal-biaxial-verification.cjs > pu-a1-external-benchmark-evidence/terminal-biaxial-verification.json
       - name: Check standalone source bundle
         run: python converters/engineering-calculations/supports/pu-a1-external/bundle-external-benchmarks.py
+      - name: Execute independent mechanism verification
+        run: node converters/engineering-calculations/supports/pu-a1-external/mechanism-verification.cjs
+      - name: Investigate cast-steel ring physical domain
+        run: |
+          mkdir -p pu-a1-external-benchmark-evidence
+          node converters/engineering-calculations/supports/pu-a1-external/cast-steel-domain-investigation.cjs > pu-a1-external-benchmark-evidence/cast-steel-domain-receipt.json
+      - name: Independent annulus continuum replay
+        run: node converters/engineering-calculations/supports/pu-a1-external/annulus-research.cjs > pu-a1-external-benchmark-evidence/annulus-replay.json
+      - name: Reconcile signed bridge and preload source observations
+        run: node converters/engineering-calculations/supports/pu-a1-external/accuracy-reconciliation.cjs > pu-a1-external-benchmark-evidence/accuracy-reconciliation-replay.json
       - name: Replay actual external benchmark browser
         run: python agents/pu-a1-external-benchmark-browser.py
+      - name: Actual 12-case assembly sensitivity
+        if: always()
+        run: python agents/pu-a1-common-fea-browser.py
+      - name: Checkpoint UI export reopen resume
+        if: always()
+        run: python agents/pu-a1-checkpoint-ui.py
+      - name: Coupled seating UI draws, transfers, and checkpoints
+        if: always()
+        run: python agents/pu-a1-seat-interoperability-ui.py
+      - name: Progressive seating UI draws transfers and checkpoints
+        if: always()
+        run: python agents/pu-a1-progressive-interoperability-ui.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

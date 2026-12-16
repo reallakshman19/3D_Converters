@@ -12,11 +12,14 @@ MARKER = b'\n<script type="application/json" id="pu-ext-data">'
 
 def suffix():
     data = json.loads((HERE / 'external-benchmarks.json').read_text(encoding='utf-8'))
-    js = (HERE / 'external-benchmarks.js').read_text(encoding='utf-8')
+    js = '\n'.join((HERE / name).read_text(encoding='utf-8') for name in ('mechanism-verification.js', 'cast-steel-domain.js', 'annulus-elasticity.js', 'accuracy-reconciliation.js', 'record-diagrams.js', 'record-inspector.js', 'external-benchmarks.js'))
+    snapshot = (HERE / 'validated-records.json').read_text(encoding='utf-8').strip()
+    json.loads(snapshot)  # Validate, but retain the exact serialized snapshot bytes.
+    record_json = snapshot.replace('<', '\\u003c')
     packed = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
     if '</script' in js.lower():
         raise ValueError('Unsafe embedded script closing tag')
-    return MARKER + packed.encode('utf-8') + b'</script>\n<script>\n' + js.encode('utf-8') + b'\n</script>\n'
+    return MARKER + packed.encode('utf-8') + b'</script>\n<script type="application/json" id="pu-ext-records">' + record_json.encode('utf-8') + b'</script>\n<script>\n' + js.encode('utf-8') + b'\n</script>\n'
 
 
 def main():

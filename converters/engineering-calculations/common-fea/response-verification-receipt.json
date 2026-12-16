@@ -1,0 +1,615 @@
+{
+  "baseline": "74df81270f3941fff2303f22ad16338d3956d417",
+  "scope": "Actual isolated V8 component execution; analytical fixtures. Warm ring recovery timings: 30 batches of 10 calls per variant per setting, not full solver timings.",
+  "checks": [
+    {
+      "id": "C1-12-signed-normal-stresses",
+      "pass": true,
+      "detail": 12
+    },
+    {
+      "id": "C2-curved-straight-limit",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "C3-10-work-activation-reversal-immutable-replay",
+      "pass": true,
+      "detail": 10
+    },
+    {
+      "id": "C4-missing-nonzero-endpoint-disclosed",
+      "pass": true,
+      "detail": {
+        "work_Nmm": 0,
+        "unmatchedKeys": [
+          "A"
+        ]
+      }
+    },
+    {
+      "id": "C5-actual-ring-output-exact-parity",
+      "pass": true,
+      "detail": [
+        {
+          "harmonics": 16,
+          "match": true
+        },
+        {
+          "harmonics": 32,
+          "match": true
+        },
+        {
+          "harmonics": 64,
+          "match": true
+        },
+        {
+          "harmonics": 128,
+          "match": true
+        }
+      ]
+    },
+    {
+      "id": "G1-cache-reuse-and-invalidation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "G2-repeatability-and-state-isolation",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "rows": [
+    {
+      "R": null,
+      "N": 1000,
+      "M": 0,
+      "result": {
+        "axial_MPa": 12.732395447351626,
+        "innerNormal_MPa": 12.732395447351626,
+        "outerNormal_MPa": 12.732395447351626,
+        "peakAbsNormal_MPa": 12.732395447351626,
+        "neutralRadius_mm": null,
+        "convention": "Positive signed section moment tensions inner fibre. Normal stress only; existing conservative combined screen retained."
+      },
+      "reference": [
+        12.732395447351626,
+        12.732395447351626
+      ],
+      "pass": true
+    },
+    {
+      "R": null,
+      "N": 0,
+      "M": 1500,
+      "result": {
+        "axial_MPa": 0,
+        "innerNormal_MPa": 15.278874536821952,
+        "outerNormal_MPa": -15.278874536821952,
+        "peakAbsNormal_MPa": 15.278874536821952,
+        "neutralRadius_mm": null,
+        "convention": "Positive signed section moment tensions inner fibre. Normal stress only; existing conservative combined screen retained."
+      },
+      "reference": [
+        15.278874536821952,
+        -15.278874536821952
+      ],
+      "pass": true
+    },
+    {
+      "R": null,
+      "N": 1000,
+      "M": -1500,
+      "result": {
+        "axial_MPa": 12.732395447351626,
+        "innerNormal_MPa": -2.546479089470326,
+        "outerNormal_MPa": 28.01126998417358,
+        "peakAbsNormal_MPa": 28.01126998417358,
+        "neutralRadius_mm": null,
+        "convention": "Positive signed section moment tensions inner fibre. Normal stress only; existing conservative combined screen retained."
+      },
+      "reference": [
+        -2.546479089470326,
+        28.01126998417358
+      ],
+      "pass": true
+    },
+    {
+      "R": 40,
+      "N": 1000,
+      "M": 0,
+      "result": {
+        "axial_MPa": 12.732395447351626,
+        "innerNormal_MPa": 12.732395447351626,
+        "outerNormal_MPa": 12.732395447351626,
+        "peakAbsNormal_MPa": 12.732395447351626,
+        "neutralRadius_mm": 39.84313483298443,
+        "convention": "Positive signed section moment tensions inner fibre. Normal stress only; existing conservative combined screen retained."
+      },
+      "reference": [
+        12.732395447351626,
+        12.732395447351626
+      ],
+      "pass": true
+    },
+    {
+      "R": 40,
+      "N": 0,
+      "M": 1500,
+      "result": {
+        "axial_MPa": 0,
+        "innerNormal_MPa": 16.847419002737773,
+        "outerNormal_MPa": -13.952374476397269,
+        "peakAbsNormal_MPa": 16.847419002737773,
+        "neutralRadius_mm": 39.84313483298443,
+        "convention": "Positive signed section moment tensions inner fibre. Normal stress only; existing conservative combined screen retained."
+      },
+      "reference": [
+        16.847419002738125,
+        -13.952374476397544
+      ],
+      "pass": true
+    },
+    {
+      "R": 40,
+      "N": 1000,
+      "M": -1500,
+      "result": {
+        "axial_MPa": 12.732395447351626,
+        "innerNormal_MPa": -4.115023555386147,
+        "outerNormal_MPa": 26.684769923748895,
+        "peakAbsNormal_MPa": 26.684769923748895,
+        "neutralRadius_mm": 39.84313483298443,
+        "convention": "Positive signed section moment tensions inner fibre. Normal stress only; existing conservative combined screen retained."
+      },
+      "reference": [
+        -4.115023555386498,
+        26.684769923749172
+      ],
+      "pass": true
+    },
+    {
+      "R": 100,
+      "N": 1000,
+      "M": 0,
+      "result": {
+        "axial_MPa": 12.732395447351626,
+        "innerNormal_MPa": 12.732395447351626,
+        "outerNormal_MPa": 12.732395447351626,
+        "peakAbsNormal_MPa": 12.732395447351626,
+        "neutralRadius_mm": 99.93746088859545,
+        "convention": "Positive signed section moment tensions inner fibre. Normal stress only; existing conservative combined screen retained."
+      },
+      "reference": [
+        12.732395447351626,
+        12.732395447351626
+      ],
+      "pass": true
+    },
+    {
+      "R": 100,
+      "N": 0,
+      "M": 1500,
+      "result": {
+        "axial_MPa": 0,
+        "innerNormal_MPa": 15.871929823940771,
+        "outerNormal_MPa": -14.724100186823122,
+        "peakAbsNormal_MPa": 15.871929823940771,
+        "neutralRadius_mm": 99.93746088859545,
+        "convention": "Positive signed section moment tensions inner fibre. Normal stress only; existing conservative combined screen retained."
+      },
+      "reference": [
+        15.871929823938578,
+        -14.724100186821135
+      ],
+      "pass": true
+    },
+    {
+      "R": 100,
+      "N": 1000,
+      "M": -1500,
+      "result": {
+        "axial_MPa": 12.732395447351626,
+        "innerNormal_MPa": -3.139534376589145,
+        "outerNormal_MPa": 27.45649563417475,
+        "peakAbsNormal_MPa": 27.45649563417475,
+        "neutralRadius_mm": 99.93746088859545,
+        "convention": "Positive signed section moment tensions inner fibre. Normal stress only; existing conservative combined screen retained."
+      },
+      "reference": [
+        -3.1395343765869512,
+        27.45649563417276
+      ],
+      "pass": true
+    },
+    {
+      "R": 1000,
+      "N": 1000,
+      "M": 0,
+      "result": {
+        "axial_MPa": 12.732395447351626,
+        "innerNormal_MPa": 12.732395447351626,
+        "outerNormal_MPa": 12.732395447351626,
+        "peakAbsNormal_MPa": 12.732395447351626,
+        "neutralRadius_mm": 999.9937499609371,
+        "convention": "Positive signed section moment tensions inner fibre. Normal stress only; existing conservative combined screen retained."
+      },
+      "reference": [
+        12.732395447351626,
+        12.732395447351626
+      ],
+      "pass": true
+    },
+    {
+      "R": 1000,
+      "N": 0,
+      "M": 1500,
+      "result": {
+        "axial_MPa": 0,
+        "innerNormal_MPa": 15.33636226139521,
+        "outerNormal_MPa": -15.221768792467946,
+        "peakAbsNormal_MPa": 15.33636226139521,
+        "neutralRadius_mm": 999.9937499609371,
+        "convention": "Positive signed section moment tensions inner fibre. Normal stress only; existing conservative combined screen retained."
+      },
+      "reference": [
+        15.336362261529214,
+        -15.221768792600402
+      ],
+      "pass": true
+    },
+    {
+      "R": 1000,
+      "N": 1000,
+      "M": -1500,
+      "result": {
+        "axial_MPa": 12.732395447351626,
+        "innerNormal_MPa": -2.6039668140435843,
+        "outerNormal_MPa": 27.954164239819573,
+        "peakAbsNormal_MPa": 27.954164239819573,
+        "neutralRadius_mm": 999.9937499609371,
+        "convention": "Positive signed section moment tensions inner fibre. Normal stress only; existing conservative combined screen retained."
+      },
+      "reference": [
+        -2.6039668141775874,
+        27.95416423995203
+      ],
+      "pass": true
+    }
+  ],
+  "history": [
+    {
+      "i": 0,
+      "x": {
+        "work_Nmm": 10,
+        "unmatchedKeys": []
+      },
+      "y": {
+        "work_Nmm": -10,
+        "unmatchedKeys": []
+      },
+      "pass": true
+    },
+    {
+      "i": 1,
+      "x": {
+        "work_Nmm": 16.5,
+        "unmatchedKeys": []
+      },
+      "y": {
+        "work_Nmm": -16.5,
+        "unmatchedKeys": []
+      },
+      "pass": true
+    },
+    {
+      "i": 2,
+      "x": {
+        "work_Nmm": 24,
+        "unmatchedKeys": []
+      },
+      "y": {
+        "work_Nmm": -24,
+        "unmatchedKeys": []
+      },
+      "pass": true
+    },
+    {
+      "i": 3,
+      "x": {
+        "work_Nmm": 32.5,
+        "unmatchedKeys": []
+      },
+      "y": {
+        "work_Nmm": -32.5,
+        "unmatchedKeys": []
+      },
+      "pass": true
+    },
+    {
+      "i": 4,
+      "x": {
+        "work_Nmm": 42,
+        "unmatchedKeys": []
+      },
+      "y": {
+        "work_Nmm": -42,
+        "unmatchedKeys": []
+      },
+      "pass": true
+    },
+    {
+      "i": 5,
+      "x": {
+        "work_Nmm": 52.5,
+        "unmatchedKeys": []
+      },
+      "y": {
+        "work_Nmm": -52.5,
+        "unmatchedKeys": []
+      },
+      "pass": true
+    },
+    {
+      "i": 6,
+      "x": {
+        "work_Nmm": 64,
+        "unmatchedKeys": []
+      },
+      "y": {
+        "work_Nmm": -64,
+        "unmatchedKeys": []
+      },
+      "pass": true
+    },
+    {
+      "i": 7,
+      "x": {
+        "work_Nmm": 76.5,
+        "unmatchedKeys": []
+      },
+      "y": {
+        "work_Nmm": -76.5,
+        "unmatchedKeys": []
+      },
+      "pass": true
+    },
+    {
+      "i": 8,
+      "x": {
+        "work_Nmm": 90,
+        "unmatchedKeys": []
+      },
+      "y": {
+        "work_Nmm": -90,
+        "unmatchedKeys": []
+      },
+      "pass": true
+    },
+    {
+      "i": 9,
+      "x": {
+        "work_Nmm": 104.5,
+        "unmatchedKeys": []
+      },
+      "y": {
+        "work_Nmm": -104.5,
+        "unmatchedKeys": []
+      },
+      "pass": true
+    }
+  ],
+  "timings": [
+    {
+      "n": 32,
+      "oldMs": [
+        2.8,
+        2.6,
+        2.6,
+        2.8,
+        2.9,
+        3.1,
+        3.1,
+        2.9,
+        3.2,
+        2.6,
+        2.6,
+        3,
+        2.6,
+        2.8,
+        2.6,
+        2.7,
+        3,
+        2.6,
+        2.6,
+        2.7,
+        2.7,
+        2.9,
+        2.8,
+        2.6,
+        3.1,
+        2.8,
+        2.7,
+        3,
+        2.7,
+        2.8
+      ],
+      "newMs": [
+        1.9,
+        2,
+        1.9,
+        2.1,
+        2.2,
+        2.1,
+        2,
+        2.3,
+        2,
+        1.9,
+        2,
+        2,
+        2.1,
+        2.1,
+        2.1,
+        2,
+        2,
+        2.1,
+        2,
+        2.1,
+        2.2,
+        2.2,
+        2.1,
+        2.3,
+        2.1,
+        2.2,
+        2.2,
+        2.1,
+        2.1,
+        2.1
+      ],
+      "oldMedianMs": 2.8,
+      "newMedianMs": 2.1,
+      "cacheBytes": 178560
+    },
+    {
+      "n": 64,
+      "oldMs": [
+        8.1,
+        7.4,
+        7.5,
+        7.5,
+        7.5,
+        7.6,
+        7.1,
+        7.3,
+        7.2,
+        9.5,
+        7.5,
+        7.1,
+        7.3,
+        7.4,
+        7.4,
+        7.3,
+        7.3,
+        7,
+        7,
+        6.9,
+        7,
+        7.1,
+        7,
+        7,
+        7.4,
+        7.4,
+        7.4,
+        7.1,
+        7.3,
+        7.8
+      ],
+      "newMs": [
+        5.7,
+        5.8,
+        5.3,
+        5.7,
+        5.6,
+        5.8,
+        6.2,
+        5.6,
+        5.7,
+        7.5,
+        5.5,
+        5.5,
+        5.4,
+        5.7,
+        5.7,
+        5.8,
+        5.6,
+        5.5,
+        5.5,
+        5.2,
+        6.2,
+        8.5,
+        5.3,
+        5.5,
+        5.7,
+        5.6,
+        5.9,
+        5.7,
+        5.7,
+        6
+      ],
+      "oldMedianMs": 7.3,
+      "newMedianMs": 5.7,
+      "cacheBytes": 516096
+    },
+    {
+      "n": 128,
+      "oldMs": [
+        27.6,
+        28.8,
+        29.4,
+        28.1,
+        31.2,
+        31.6,
+        28.4,
+        29.2,
+        28.4,
+        31.5,
+        28,
+        28.3,
+        30,
+        29.3,
+        29.2,
+        29.5,
+        29.6,
+        28.9,
+        29.8,
+        29.3,
+        29.4,
+        27.7,
+        27.6,
+        29.7,
+        28.1,
+        29.7,
+        30.9,
+        30.3,
+        28.2,
+        32.1
+      ],
+      "newMs": [
+        23.6,
+        24.2,
+        22.8,
+        23.5,
+        22.2,
+        23.5,
+        22.5,
+        22.1,
+        21.6,
+        22.9,
+        24.7,
+        22.4,
+        21.7,
+        21.1,
+        25.3,
+        24.1,
+        23.4,
+        22.1,
+        24.2,
+        22,
+        22.1,
+        21.3,
+        22.3,
+        22.5,
+        22.5,
+        22.2,
+        22.1,
+        20.6,
+        22.3,
+        21.3
+      ],
+      "oldMedianMs": 29.3,
+      "newMedianMs": 22.4,
+      "cacheBytes": 2080768
+    }
+  ]
+}

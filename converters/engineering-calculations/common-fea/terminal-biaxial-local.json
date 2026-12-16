@@ -1,0 +1,744 @@
+{
+  "schema": "terminal-biaxial-verification-1",
+  "scope": "Conditional nominal equivalent section, numerical verification, not experimentally validated thread stress",
+  "checks": [
+    {
+      "id": "CF1-six independent circular fibre integrations",
+      "pass": true,
+      "detail": [
+        {
+          "i": 0,
+          "min": 9.94718394324346,
+          "max": 9.94718394324346,
+          "refMin": 9.94718394324346,
+          "refMax": 9.94718394324346,
+          "absError": 0,
+          "stress": 9.94718394324346,
+          "combined": 9.94718394324346
+        },
+        {
+          "i": 1,
+          "min": -24.867959858108648,
+          "max": 24.867959858108648,
+          "refMin": -24.867959858108648,
+          "refMax": 24.867959858108648,
+          "absError": 0,
+          "stress": 24.867959858108648,
+          "combined": 24.867959858108648
+        },
+        {
+          "i": 2,
+          "min": -24.867959858108648,
+          "max": 24.867959858108648,
+          "refMin": -24.867959858108648,
+          "refMax": 24.867959858108648,
+          "absError": 0,
+          "stress": 24.867959858108648,
+          "combined": 24.867959858108648
+        },
+        {
+          "i": 3,
+          "min": -50.112926687827105,
+          "max": 24.12844618302787,
+          "refMin": -50.1129266875546,
+          "refMax": 24.12844618275536,
+          "absError": 2.725073500187136e-10,
+          "stress": 50.112926687827105,
+          "combined": 50.1129266875546
+        },
+        {
+          "i": 4,
+          "min": -24.12844618302787,
+          "max": 50.112926687827105,
+          "refMin": -24.12844618275536,
+          "refMax": 50.1129266875546,
+          "absError": 2.725073500187136e-10,
+          "stress": 50.314622308357464,
+          "combined": 50.31462230808605
+        },
+        {
+          "i": 5,
+          "min": 0,
+          "max": 0,
+          "refMin": 0,
+          "refMax": 0,
+          "absError": 0,
+          "stress": 0,
+          "combined": 0
+        }
+      ]
+    },
+    {
+      "id": "CF2-six full actual assembly paths with resolved terminal cuts",
+      "pass": true,
+      "detail": [
+        [
+          0,
+          "Completed selected path",
+          248,
+          0
+        ],
+        [
+          1,
+          "Completed selected path",
+          266,
+          0
+        ],
+        [
+          2,
+          "Completed selected path",
+          300,
+          0
+        ],
+        [
+          3,
+          "Completed selected path",
+          310,
+          0
+        ],
+        [
+          4,
+          "Completed selected path",
+          500,
+          0
+        ],
+        [
+          5,
+          "Completed selected path",
+          520,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "CF3-transmitted moment and pressure footprint bounds / open seats",
+      "pass": true,
+      "detail": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0,
+          160
+        ],
+        [
+          5,
+          0,
+          0,
+          146
+        ]
+      ]
+    },
+    {
+      "id": "CF4-conditional warning and actual endpoint equilibrium",
+      "pass": true,
+      "detail": [
+        [
+          0,
+          0,
+          0,
+          0.0014070170978616328
+        ],
+        [
+          1,
+          0,
+          0,
+          0.00140699517559598
+        ],
+        [
+          2,
+          0.000013537225072468573,
+          59,
+          0.0033532381183006433
+        ],
+        [
+          3,
+          0.0000043769875901489286,
+          59,
+          0.004757085103806791
+        ],
+        [
+          4,
+          0.0008513591892551631,
+          198,
+          0.0045168651843775325
+        ],
+        [
+          5,
+          1.9085928215645254e-7,
+          147,
+          0.00788812973397003
+        ]
+      ]
+    },
+    {
+      "id": "CF5-missing inclination warns and no fabricated terminal moment",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "GF1-six exact legacy result parities",
+      "pass": true,
+      "detail": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "GF2-exact progressive checkpoint replay",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "reason": null,
+        "verification": {
+          "coordinates_mm": 0,
+          "force_N": 0,
+          "residual_N": 2.610076990094967e-7
+        }
+      }
+    }
+  ],
+  "component": [
+    {
+      "i": 0,
+      "min": 9.94718394324346,
+      "max": 9.94718394324346,
+      "refMin": 9.94718394324346,
+      "refMax": 9.94718394324346,
+      "absError": 0,
+      "stress": 9.94718394324346,
+      "combined": 9.94718394324346
+    },
+    {
+      "i": 1,
+      "min": -24.867959858108648,
+      "max": 24.867959858108648,
+      "refMin": -24.867959858108648,
+      "refMax": 24.867959858108648,
+      "absError": 0,
+      "stress": 24.867959858108648,
+      "combined": 24.867959858108648
+    },
+    {
+      "i": 2,
+      "min": -24.867959858108648,
+      "max": 24.867959858108648,
+      "refMin": -24.867959858108648,
+      "refMax": 24.867959858108648,
+      "absError": 0,
+      "stress": 24.867959858108648,
+      "combined": 24.867959858108648
+    },
+    {
+      "i": 3,
+      "min": -50.112926687827105,
+      "max": 24.12844618302787,
+      "refMin": -50.1129266875546,
+      "refMax": 24.12844618275536,
+      "absError": 2.725073500187136e-10,
+      "stress": 50.112926687827105,
+      "combined": 50.1129266875546
+    },
+    {
+      "i": 4,
+      "min": -24.12844618302787,
+      "max": 50.112926687827105,
+      "refMin": -24.12844618275536,
+      "refMax": 50.1129266875546,
+      "absError": 2.725073500187136e-10,
+      "stress": 50.314622308357464,
+      "combined": 50.31462230808605
+    },
+    {
+      "i": 5,
+      "min": 0,
+      "max": 0,
+      "refMin": 0,
+      "refMax": 0,
+      "absError": 0,
+      "stress": 0,
+      "combined": 0
+    }
+  ],
+  "runs": [
+    {
+      "i": 0,
+      "L": 0,
+      "R": 0,
+      "angle": 0.05,
+      "status": "Completed selected path",
+      "oldStatus": "Completed selected path",
+      "steps": 124,
+      "count": 248,
+      "unassessed": 0,
+      "transfer": 0,
+      "bound": 0,
+      "nonzero": 248,
+      "open": 0,
+      "screen": 0,
+      "endpointDifference": 0,
+      "final": [
+        {
+          "axial_N": 1181.8491910732323,
+          "shear_N": 34.63219421887413,
+          "planarMoment_Nmm": -6.140672157764888e-8,
+          "transverseMoment_Nmm": 149.72409247894376,
+          "diameter_mm": 13.546262,
+          "area_mm2": 144.12151659239643,
+          "inertia_mm4": 1652.904580194225,
+          "axial_MPa": 8.200366045381903,
+          "bending_MPa": 0.6135265788281854,
+          "shear_MPa": 0.320398092181435,
+          "minNormal_MPa": 7.586839466553718,
+          "maxNormal_MPa": 8.813892624210089,
+          "peakNormal_MPa": 8.813892624210089,
+          "stress_MPa": 8.831345764011594,
+          "utilization": 0.059299926315938334,
+          "leg": "Left",
+          "element": [
+            0,
+            1
+          ],
+          "node": 0,
+          "section": "Equivalent threaded rod end",
+          "contactFraction": 1,
+          "scope": "Conditional nominal biaxial bending at equivalent rod/seat cut; no resolved transverse stress along rod, thread notch, extra thread friction, torsion, or intervening load distribution."
+        },
+        {
+          "axial_N": 2890.941138995022,
+          "shear_N": -166.04129698242048,
+          "planarMoment_Nmm": 2.5792790063185472e-8,
+          "transverseMoment_Nmm": 366.23628128575376,
+          "diameter_mm": 13.546262,
+          "area_mm2": 144.12151659239643,
+          "inertia_mm4": 1652.904580194225,
+          "axial_MPa": 20.05905299464176,
+          "bending_MPa": 1.500731705764757,
+          "shear_MPa": 1.5361231356084735,
+          "minNormal_MPa": 18.558321288877003,
+          "maxNormal_MPa": 21.559784700406517,
+          "peakNormal_MPa": 21.559784700406517,
+          "stress_MPa": 21.723336281315945,
+          "utilization": 0.14586590483953948,
+          "leg": "Right",
+          "element": [
+            11,
+            12
+          ],
+          "node": 12,
+          "section": "Equivalent threaded rod end",
+          "contactFraction": 1,
+          "scope": "Conditional nominal biaxial bending at equivalent rod/seat cut; no resolved transverse stress along rod, thread notch, extra thread friction, torsion, or intervening load distribution."
+        }
+      ],
+      "oldPlanar": 38.62523565942569,
+      "legacyExact": true,
+      "work": 0.0014070170978616328,
+      "screenObserved": false
+    },
+    {
+      "i": 1,
+      "L": 0.2,
+      "R": -0.2,
+      "angle": 0.05,
+      "status": "Completed selected path",
+      "oldStatus": "Completed selected path",
+      "steps": 133,
+      "count": 266,
+      "unassessed": 0,
+      "transfer": 0,
+      "bound": 0,
+      "nonzero": 266,
+      "open": 0,
+      "screen": 0,
+      "endpointDifference": 0,
+      "final": [
+        {
+          "axial_N": 1181.8491910770042,
+          "shear_N": 34.63219422427077,
+          "planarMoment_Nmm": 1.4518840470616943e-8,
+          "transverseMoment_Nmm": 485.7549476995768,
+          "diameter_mm": 13.546262,
+          "area_mm2": 144.12151659239643,
+          "inertia_mm4": 1652.904580194225,
+          "axial_MPa": 8.200366045408074,
+          "bending_MPa": 1.990485073421952,
+          "shear_MPa": 0.32039809223136173,
+          "minNormal_MPa": 6.209880971986123,
+          "maxNormal_MPa": 10.190851118830027,
+          "peakNormal_MPa": 10.190851118830027,
+          "stress_MPa": 10.205949800909062,
+          "utilization": 0.06852999388206021,
+          "leg": "Left",
+          "element": [
+            0,
+            1
+          ],
+          "node": 0,
+          "section": "Equivalent threaded rod end",
+          "contactFraction": 1,
+          "scope": "Conditional nominal biaxial bending at equivalent rod/seat cut; no resolved transverse stress along rod, thread notch, extra thread friction, torsion, or intervening load distribution."
+        },
+        {
+          "axial_N": 2890.941138995022,
+          "shear_N": -166.04129697908135,
+          "planarMoment_Nmm": -2.0631723794784223e-8,
+          "transverseMoment_Nmm": 30.20542606521473,
+          "diameter_mm": 13.546262,
+          "area_mm2": 144.12151659239643,
+          "inertia_mm4": 1652.904580194225,
+          "axial_MPa": 20.05905299464176,
+          "bending_MPa": 0.12377321117137571,
+          "shear_MPa": 1.5361231355775817,
+          "minNormal_MPa": 19.935279783470385,
+          "maxNormal_MPa": 20.182826205813136,
+          "peakNormal_MPa": 20.182826205813136,
+          "stress_MPa": 20.357443270632675,
+          "utilization": 0.13669432928884104,
+          "leg": "Right",
+          "element": [
+            11,
+            12
+          ],
+          "node": 12,
+          "section": "Equivalent threaded rod end",
+          "contactFraction": 1,
+          "scope": "Conditional nominal biaxial bending at equivalent rod/seat cut; no resolved transverse stress along rod, thread notch, extra thread friction, torsion, or intervening load distribution."
+        }
+      ],
+      "oldPlanar": 38.62523565924114,
+      "legacyExact": true,
+      "work": 0.00140699517559598,
+      "screenObserved": false
+    },
+    {
+      "i": 2,
+      "L": 0.5,
+      "R": -0.5,
+      "angle": 0.05,
+      "status": "Completed selected path",
+      "oldStatus": "Completed selected path",
+      "steps": 150,
+      "count": 300,
+      "unassessed": 0,
+      "transfer": 0,
+      "bound": 0,
+      "nonzero": 300,
+      "open": 0,
+      "screen": 59,
+      "endpointDifference": 0.000013537225072468573,
+      "final": [
+        {
+          "axial_N": 784.269378891615,
+          "shear_N": 7.852973003185897,
+          "planarMoment_Nmm": 3.70865416749447e-8,
+          "transverseMoment_Nmm": 11232.312472687945,
+          "diameter_mm": 13.546262,
+          "area_mm2": 144.12151659239643,
+          "inertia_mm4": 1652.904580194225,
+          "axial_MPa": 5.441723050345638,
+          "bending_MPa": 46.02680924358611,
+          "shear_MPa": 0.07265140499823841,
+          "minNormal_MPa": -40.58508619324047,
+          "maxNormal_MPa": 51.468532293931744,
+          "peakNormal_MPa": 51.468532293931744,
+          "stress_MPa": 51.46868612245158,
+          "utilization": 0.3455973048951421,
+          "leg": "Left",
+          "element": [
+            0,
+            1
+          ],
+          "node": 0,
+          "section": "Equivalent threaded rod end",
+          "contactFraction": 0.03158570586633008,
+          "scope": "Conditional nominal biaxial bending at equivalent rod/seat cut; no resolved transverse stress along rod, thread notch, extra thread friction, torsion, or intervening load distribution."
+        },
+        {
+          "axial_N": 2668.758829793316,
+          "shear_N": -164.64605834490942,
+          "planarMoment_Nmm": -2.1772320100168208e-8,
+          "transverseMoment_Nmm": -34468.37903739443,
+          "diameter_mm": 13.546262,
+          "area_mm2": 144.12151659239643,
+          "inertia_mm4": 1652.904580194225,
+          "axial_MPa": 18.517421221295383,
+          "bending_MPa": 141.2415752096795,
+          "shear_MPa": 1.5232151519337707,
+          "minNormal_MPa": -122.72415398838412,
+          "maxNormal_MPa": 159.7589964309749,
+          "peakNormal_MPa": 159.7589964309749,
+          "stress_MPa": 159.78077948811455,
+          "utilization": 1.0728816087078916,
+          "leg": "Right",
+          "element": [
+            11,
+            12
+          ],
+          "node": 12,
+          "section": "Equivalent threaded rod end",
+          "contactFraction": 0.16698658667727923,
+          "scope": "Conditional nominal biaxial bending at equivalent rod/seat cut; no resolved transverse stress along rod, thread notch, extra thread friction, torsion, or intervening load distribution."
+        }
+      ],
+      "oldPlanar": 36.93083470827635,
+      "legacyExact": true,
+      "work": 0.0033532381183006433,
+      "screenObserved": true
+    },
+    {
+      "i": 3,
+      "L": 1,
+      "R": -1,
+      "angle": 0.05,
+      "status": "Completed selected path",
+      "oldStatus": "Completed selected path",
+      "steps": 155,
+      "count": 310,
+      "unassessed": 0,
+      "transfer": 0,
+      "bound": 0,
+      "nonzero": 310,
+      "open": 0,
+      "screen": 59,
+      "endpointDifference": 0.0000043769875901489286,
+      "final": [
+        {
+          "axial_N": 828.4889932975522,
+          "shear_N": 12.191425557961171,
+          "planarMoment_Nmm": -1.1857779125040828e-8,
+          "transverseMoment_Nmm": 11992.68376757182,
+          "diameter_mm": 13.546262,
+          "area_mm2": 144.12151659239643,
+          "inertia_mm4": 1652.904580194225,
+          "axial_MPa": 5.748544789746277,
+          "bending_MPa": 49.142593693940135,
+          "shear_MPa": 0.11278839177951834,
+          "minNormal_MPa": -43.39404890419386,
+          "maxNormal_MPa": 54.89113848368641,
+          "peakNormal_MPa": 54.89113848368641,
+          "stress_MPa": 54.891486113050355,
+          "utilization": 0.368580414452898,
+          "leg": "Left",
+          "element": [
+            0,
+            1
+          ],
+          "node": 0,
+          "section": "Equivalent threaded rod end",
+          "contactFraction": 0.021527682985356917,
+          "scope": "Conditional nominal biaxial bending at equivalent rod/seat cut; no resolved transverse stress along rod, thread notch, extra thread friction, torsion, or intervening load distribution."
+        },
+        {
+          "axial_N": 2598.506126238138,
+          "shear_N": -157.6062787210251,
+          "planarMoment_Nmm": 2.1840637066376103e-8,
+          "transverseMoment_Nmm": -36340.774673030435,
+          "diameter_mm": 13.546262,
+          "area_mm2": 144.12151659239643,
+          "inertia_mm4": 1652.904580194225,
+          "axial_MPa": 18.029966570413055,
+          "bending_MPa": 148.91411788150197,
+          "shear_MPa": 1.4580869666788774,
+          "minNormal_MPa": -130.8841513110889,
+          "maxNormal_MPa": 166.94408445191502,
+          "peakNormal_MPa": 166.94408445191502,
+          "stress_MPa": 166.96318572156954,
+          "utilization": 1.1211093841564148,
+          "leg": "Right",
+          "element": [
+            11,
+            12
+          ],
+          "node": 12,
+          "section": "Equivalent threaded rod end",
+          "contactFraction": 0.05769207108069172,
+          "scope": "Conditional nominal biaxial bending at equivalent rod/seat cut; no resolved transverse stress along rod, thread notch, extra thread friction, torsion, or intervening load distribution."
+        }
+      ],
+      "oldPlanar": 35.655263353689534,
+      "legacyExact": true,
+      "work": 0.004757085103806791,
+      "screenObserved": true
+    },
+    {
+      "i": 4,
+      "L": 0.5,
+      "R": 0.5,
+      "angle": 1,
+      "status": "Completed selected path",
+      "oldStatus": "Completed selected path",
+      "steps": 250,
+      "count": 500,
+      "unassessed": 0,
+      "transfer": 0,
+      "bound": 0,
+      "nonzero": 340,
+      "open": 160,
+      "screen": 198,
+      "endpointDifference": 0.0008513591892551631,
+      "final": [
+        {
+          "axial_N": 36.053087286330594,
+          "shear_N": -1975.4802527837548,
+          "planarMoment_Nmm": -2.451225948885392e-8,
+          "transverseMoment_Nmm": 0,
+          "diameter_mm": 13.546262,
+          "area_mm2": 144.12151659239643,
+          "inertia_mm4": 1652.904580194225,
+          "axial_MPa": 0.250157562442919,
+          "bending_MPa": 1.0044424016569176e-10,
+          "shear_MPa": 18.27606128950008,
+          "minNormal_MPa": 0.2501575623424747,
+          "maxNormal_MPa": 0.25015756254336324,
+          "peakNormal_MPa": 0.25015756254336324,
+          "stress_MPa": 31.656055148719773,
+          "utilization": 0.21256123222149254,
+          "leg": "Left",
+          "element": [
+            0,
+            1
+          ],
+          "node": 0,
+          "section": "Equivalent threaded rod end",
+          "contactFraction": 0,
+          "scope": "Conditional nominal biaxial bending at equivalent rod/seat cut; no resolved transverse stress along rod, thread notch, extra thread friction, torsion, or intervening load distribution."
+        },
+        {
+          "axial_N": 15501.455325962332,
+          "shear_N": -2485.9202552977467,
+          "planarMoment_Nmm": 1.2836988974020655e-8,
+          "transverseMoment_Nmm": 198200.3679195151,
+          "diameter_mm": 13.546262,
+          "area_mm2": 144.12151659239643,
+          "inertia_mm4": 1652.904580194225,
+          "axial_MPa": 107.55823066866171,
+          "bending_MPa": 812.1685136895984,
+          "shear_MPa": 22.99837261476518,
+          "minNormal_MPa": -704.6102830209367,
+          "maxNormal_MPa": 919.7267443582601,
+          "peakNormal_MPa": 919.7267443582601,
+          "stress_MPa": 920.5889743618632,
+          "utilization": 6.181488054672894,
+          "leg": "Right",
+          "element": [
+            11,
+            12
+          ],
+          "node": 12,
+          "section": "Equivalent threaded rod end",
+          "contactFraction": 0.17730970311051564,
+          "scope": "Conditional nominal biaxial bending at equivalent rod/seat cut; no resolved transverse stress along rod, thread notch, extra thread friction, torsion, or intervening load distribution."
+        }
+      ],
+      "oldPlanar": 386.3320507934966,
+      "legacyExact": true,
+      "work": 0.0045168651843775325,
+      "screenObserved": true
+    },
+    {
+      "i": 5,
+      "L": -0.5,
+      "R": 0.5,
+      "angle": 1,
+      "status": "Completed selected path",
+      "oldStatus": "Completed selected path",
+      "steps": 260,
+      "count": 520,
+      "unassessed": 0,
+      "transfer": 0,
+      "bound": 0,
+      "nonzero": 374,
+      "open": 146,
+      "screen": 147,
+      "endpointDifference": 1.9085928215645254e-7,
+      "final": [
+        {
+          "axial_N": 42.42904874327899,
+          "shear_N": -2137.76992346329,
+          "planarMoment_Nmm": 1.6364388659189638e-8,
+          "transverseMoment_Nmm": 0,
+          "diameter_mm": 13.546262,
+          "area_mm2": 144.12151659239643,
+          "inertia_mm4": 1652.904580194225,
+          "axial_MPa": 0.2943977398133865,
+          "bending_MPa": 6.705659204512683e-11,
+          "shear_MPa": 19.77747643339352,
+          "minNormal_MPa": 0.29439773974632993,
+          "maxNormal_MPa": 0.2943977398804431,
+          "peakNormal_MPa": 0.2943977398804431,
+          "stress_MPa": 34.25685905405741,
+          "utilization": 0.23002487638965716,
+          "leg": "Left",
+          "element": [
+            0,
+            1
+          ],
+          "node": 0,
+          "section": "Equivalent threaded rod end",
+          "contactFraction": 0,
+          "scope": "Conditional nominal biaxial bending at equivalent rod/seat cut; no resolved transverse stress along rod, thread notch, extra thread friction, torsion, or intervening load distribution."
+        },
+        {
+          "axial_N": 16774.787535379335,
+          "shear_N": -2683.626010334193,
+          "planarMoment_Nmm": 1.0244244594652435e-9,
+          "transverseMoment_Nmm": 213472.07726330723,
+          "diameter_mm": 13.546262,
+          "area_mm2": 144.12151659239643,
+          "inertia_mm4": 1652.904580194225,
+          "axial_MPa": 116.39335979804933,
+          "bending_MPa": 874.7476179033902,
+          "shear_MPa": 24.82743797304518,
+          "minNormal_MPa": -758.3542581053408,
+          "maxNormal_MPa": 991.1409777014395,
+          "peakNormal_MPa": 991.1409777014395,
+          "stress_MPa": 992.073405906983,
+          "utilization": 6.661485286876923,
+          "leg": "Right",
+          "element": [
+            11,
+            12
+          ],
+          "node": 12,
+          "section": "Equivalent threaded rod end",
+          "contactFraction": 0.1840809213306817,
+          "scope": "Conditional nominal biaxial bending at equivalent rod/seat cut; no resolved transverse stress along rod, thread notch, extra thread friction, torsion, or intervening load distribution."
+        }
+      ],
+      "oldPlanar": 417.3497420538047,
+      "legacyExact": true,
+      "work": 0.00788812973397003,
+      "screenObserved": true
+    }
+  ],
+  "passed": 7,
+  "total": 7
+}

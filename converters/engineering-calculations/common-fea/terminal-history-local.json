@@ -1,0 +1,35 @@
+[
+  {
+    "i": 0,
+    "completed": true,
+    "rgStatus": "Completed selected path",
+    "historyExceeded": false,
+    "flag": false,
+    "reason": false,
+    "replayed": true,
+    "exact": true,
+    "maxHistoricalStress": 138.92094104600164
+  },
+  {
+    "i": 1,
+    "completed": true,
+    "rgStatus": "Completed selected path",
+    "historyExceeded": false,
+    "flag": false,
+    "reason": false,
+    "replayed": true,
+    "exact": true,
+    "maxHistoricalStress": 17.44055401241173
+  },
+  {
+    "i": 2,
+    "completed": true,
+    "rgStatus": "Completed selected path",
+    "historyExceeded": true,
+    "flag": true,
+    "reason": true,
+    "replayed": true,
+    "exact": true,
+    "maxHistoricalStress": 138.92094104600164
+  }
+]

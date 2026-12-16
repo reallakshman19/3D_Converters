@@ -1,0 +1,527 @@
+{
+  "schema": "PU-A1-cast-steel-domain-receipt-1",
+  "source": {
+    "url": "https://www.govinfo.gov/content/pkg/SERIALSET-06627_00_00-002-0404-0000/pdf/SERIALSET-06627_00_00-002-0404-0000.pdf#page=105",
+    "locator": "Printed pp. 71–74, Ring A/B tables, Fig. 1, Marks 1/2 tensile coupons",
+    "status": "Extracted source text and tabulated measurements; page screenshot unavailable",
+    "scope": "Cast steel rings, not carrier pipe saddle. Thick sections outside reduced inextensional ring domain. Reported horizontal compression plus vertical extension is external diameter spread change; internal readings retained separately."
+  },
+  "couponE": [
+    {
+      "id": "1",
+      "E_psi": 23529411.76470588
+    },
+    {
+      "id": "2",
+      "E_psi": 25000000.000000004
+    }
+  ],
+  "meanE_MPa": 167299.25784893817,
+  "rows": [
+    {
+      "id": "CAST-A-10000",
+      "kind": "conditional domain investigation",
+      "source": "https://www.govinfo.gov/content/pkg/SERIALSET-06627_00_00-002-0404-0000/pdf/SERIALSET-06627_00_00-002-0404-0000.pdf#page=105",
+      "locator": "Printed pp. 71–74, Ring A/B tables, Fig. 1, Marks 1/2 tensile coupons",
+      "method": "carrierAudit",
+      "methodUrl": "https://github.com/reallakshman19/3D_Converters/blob/fe86cd0e9e64758dd0b927da21e2b62d3fba2840/converters/engineering-calculations/supports/pu-a1-r10.html#L1456-L1479",
+      "inputs": {
+        "specimen": "A",
+        "inside_in": 6.748,
+        "outside_in": 10.748,
+        "width_in": 3.998,
+        "baselineLoad_lbf": 1000,
+        "appliedLoad_lbf": 10000,
+        "incrementalForce_N": 40033.99453734449,
+        "E_MPa": 167299.25784893817,
+        "harmonics": 128
+      },
+      "quantity": "change in external diameter spread",
+      "unit": "mm",
+      "reference": 0.11430000000000001,
+      "app": 0.08441838122238604,
+      "error_pct": -26.143148536845118,
+      "internalReference_mm": 0.08636,
+      "internalError_pct": -2.2482848281773604,
+      "externalCompression_in": 0.002,
+      "externalExtension_in": 0.0025,
+      "internalCompression_in": 0.002,
+      "internalExtension_in": 0.0014,
+      "thinness_t_over_rm": 0.4572473708276176,
+      "couponSensitivity": [
+        {
+          "coupon": "1",
+          "E_MPa": 162229.5833686673,
+          "diameterSpread_mm": 0.08705645563558563
+        },
+        {
+          "coupon": "2",
+          "E_MPa": 172368.93232920906,
+          "diameterSpread_mm": 0.08193548765702173
+        }
+      ],
+      "analyticalReference_mm": 0.08441841114054169,
+      "warnings": [
+        "Enter design temperature and temperature-appropriate carrier study stress; no material properties inferred.",
+        "Ring thin-wall approximation questionable (t/rm > 0.1).",
+        "Global assessment requires explicit left/right spans, simply supported bending and selected torsional restraints.",
+        "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+      ],
+      "scope": "Selected ascending rows before first unloading. Thick ring; midline bending-only result compared with outer and inner diameter change, no physical acceptance."
+    },
+    {
+      "id": "CAST-A-20000",
+      "kind": "conditional domain investigation",
+      "source": "https://www.govinfo.gov/content/pkg/SERIALSET-06627_00_00-002-0404-0000/pdf/SERIALSET-06627_00_00-002-0404-0000.pdf#page=105",
+      "locator": "Printed pp. 71–74, Ring A/B tables, Fig. 1, Marks 1/2 tensile coupons",
+      "method": "carrierAudit",
+      "methodUrl": "https://github.com/reallakshman19/3D_Converters/blob/fe86cd0e9e64758dd0b927da21e2b62d3fba2840/converters/engineering-calculations/supports/pu-a1-r10.html#L1456-L1479",
+      "inputs": {
+        "specimen": "A",
+        "inside_in": 6.748,
+        "outside_in": 10.748,
+        "width_in": 3.998,
+        "baselineLoad_lbf": 1000,
+        "appliedLoad_lbf": 20000,
+        "incrementalForce_N": 84516.2106899495,
+        "E_MPa": 167299.25784893817,
+        "harmonics": 128
+      },
+      "quantity": "change in external diameter spread",
+      "unit": "mm",
+      "reference": 0.18542,
+      "app": 0.17821658258059273,
+      "error_pct": -3.8849193287710526,
+      "internalReference_mm": 0.17779999999999996,
+      "internalError_pct": 0.23429841428164178,
+      "externalCompression_in": 0.0043,
+      "externalExtension_in": 0.003,
+      "internalCompression_in": 0.0039,
+      "internalExtension_in": 0.0031,
+      "thinness_t_over_rm": 0.4572473708276176,
+      "couponSensitivity": [
+        {
+          "coupon": "1",
+          "E_MPa": 162229.5833686673,
+          "diameterSpread_mm": 0.18378585078623635
+        },
+        {
+          "coupon": "2",
+          "E_MPa": 172368.93232920906,
+          "diameterSpread_mm": 0.17297491838704582
+        }
+      ],
+      "analyticalReference_mm": 0.17821664574114357,
+      "warnings": [
+        "Enter design temperature and temperature-appropriate carrier study stress; no material properties inferred.",
+        "Ring thin-wall approximation questionable (t/rm > 0.1).",
+        "Global assessment requires explicit left/right spans, simply supported bending and selected torsional restraints.",
+        "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+      ],
+      "scope": "Selected ascending rows before first unloading. Thick ring; midline bending-only result compared with outer and inner diameter change, no physical acceptance."
+    },
+    {
+      "id": "CAST-A-30000",
+      "kind": "conditional domain investigation",
+      "source": "https://www.govinfo.gov/content/pkg/SERIALSET-06627_00_00-002-0404-0000/pdf/SERIALSET-06627_00_00-002-0404-0000.pdf#page=105",
+      "locator": "Printed pp. 71–74, Ring A/B tables, Fig. 1, Marks 1/2 tensile coupons",
+      "method": "carrierAudit",
+      "methodUrl": "https://github.com/reallakshman19/3D_Converters/blob/fe86cd0e9e64758dd0b927da21e2b62d3fba2840/converters/engineering-calculations/supports/pu-a1-r10.html#L1456-L1479",
+      "inputs": {
+        "specimen": "A",
+        "inside_in": 6.748,
+        "outside_in": 10.748,
+        "width_in": 3.998,
+        "baselineLoad_lbf": 1000,
+        "appliedLoad_lbf": 30000,
+        "incrementalForce_N": 128998.42684255449,
+        "E_MPa": 167299.25784893817,
+        "harmonics": 128
+      },
+      "quantity": "change in external diameter spread",
+      "unit": "mm",
+      "reference": 0.30988,
+      "app": 0.27201478393879963,
+      "error_pct": -12.219315883955195,
+      "internalReference_mm": 0.28447999999999996,
+      "internalError_pct": -4.381754802165472,
+      "externalCompression_in": 0.0082,
+      "externalExtension_in": 0.004,
+      "internalCompression_in": 0.0062,
+      "internalExtension_in": 0.005,
+      "thinness_t_over_rm": 0.4572473708276176,
+      "couponSensitivity": [
+        {
+          "coupon": "1",
+          "E_MPa": 162229.5833686673,
+          "diameterSpread_mm": 0.2805152459368869
+        },
+        {
+          "coupon": "2",
+          "E_MPa": 172368.93232920906,
+          "diameterSpread_mm": 0.26401434911707017
+        }
+      ],
+      "analyticalReference_mm": 0.2720148803417454,
+      "warnings": [
+        "Enter design temperature and temperature-appropriate carrier study stress; no material properties inferred.",
+        "Ring thin-wall approximation questionable (t/rm > 0.1).",
+        "Global assessment requires explicit left/right spans, simply supported bending and selected torsional restraints.",
+        "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+      ],
+      "scope": "Selected ascending rows before first unloading. Thick ring; midline bending-only result compared with outer and inner diameter change, no physical acceptance."
+    },
+    {
+      "id": "CAST-B-25000",
+      "kind": "conditional domain investigation",
+      "source": "https://www.govinfo.gov/content/pkg/SERIALSET-06627_00_00-002-0404-0000/pdf/SERIALSET-06627_00_00-002-0404-0000.pdf#page=105",
+      "locator": "Printed pp. 71–74, Ring A/B tables, Fig. 1, Marks 1/2 tensile coupons",
+      "method": "carrierAudit",
+      "methodUrl": "https://github.com/reallakshman19/3D_Converters/blob/fe86cd0e9e64758dd0b927da21e2b62d3fba2840/converters/engineering-calculations/supports/pu-a1-r10.html#L1456-L1479",
+      "inputs": {
+        "specimen": "B",
+        "inside_in": 5.749,
+        "outside_in": 10.748,
+        "width_in": 4,
+        "baselineLoad_lbf": 1000,
+        "appliedLoad_lbf": 25000,
+        "incrementalForce_N": 106757.31876625199,
+        "E_MPa": 167299.25784893817,
+        "harmonics": 128
+      },
+      "quantity": "change in external diameter spread",
+      "unit": "mm",
+      "reference": 0.18541999999999997,
+      "app": 0.09663127894197893,
+      "error_pct": -47.88519094920778,
+      "internalReference_mm": 0.10413999999999998,
+      "internalError_pct": -7.2102180315162805,
+      "externalCompression_in": 0.0048,
+      "externalExtension_in": 0.0025,
+      "internalCompression_in": 0.0023,
+      "internalExtension_in": 0.0018,
+      "thinness_t_over_rm": 0.606049584772989,
+      "couponSensitivity": [
+        {
+          "coupon": "1",
+          "E_MPa": 162229.5833686673,
+          "diameterSpread_mm": 0.09965100640891579
+        },
+        {
+          "coupon": "2",
+          "E_MPa": 172368.93232920906,
+          "diameterSpread_mm": 0.09378918250250894
+        }
+      ],
+      "analyticalReference_mm": 0.0966313131884262,
+      "warnings": [
+        "Enter design temperature and temperature-appropriate carrier study stress; no material properties inferred.",
+        "Ring thin-wall approximation questionable (t/rm > 0.1).",
+        "Global assessment requires explicit left/right spans, simply supported bending and selected torsional restraints.",
+        "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+      ],
+      "scope": "75,000 lbf follows unloading to 1,000 lbf; recorded external set compression 0.0002 in and extension 0.0015 in. Retain published values; alternate offset not assumed. Thick ring; midline bending-only result compared with outer and inner diameter change, no physical acceptance."
+    },
+    {
+      "id": "CAST-B-50000",
+      "kind": "conditional domain investigation",
+      "source": "https://www.govinfo.gov/content/pkg/SERIALSET-06627_00_00-002-0404-0000/pdf/SERIALSET-06627_00_00-002-0404-0000.pdf#page=105",
+      "locator": "Printed pp. 71–74, Ring A/B tables, Fig. 1, Marks 1/2 tensile coupons",
+      "method": "carrierAudit",
+      "methodUrl": "https://github.com/reallakshman19/3D_Converters/blob/fe86cd0e9e64758dd0b927da21e2b62d3fba2840/converters/engineering-calculations/supports/pu-a1-r10.html#L1456-L1479",
+      "inputs": {
+        "specimen": "B",
+        "inside_in": 5.749,
+        "outside_in": 10.748,
+        "width_in": 4,
+        "baselineLoad_lbf": 1000,
+        "appliedLoad_lbf": 50000,
+        "incrementalForce_N": 217962.85914776448,
+        "E_MPa": 167299.25784893817,
+        "harmonics": 128
+      },
+      "quantity": "change in external diameter spread",
+      "unit": "mm",
+      "reference": 0.36322,
+      "app": 0.19728886117320693,
+      "error_pct": -45.68337063674717,
+      "internalReference_mm": 0.22605999999999998,
+      "internalError_pct": -12.727213494998256,
+      "externalCompression_in": 0.0098,
+      "externalExtension_in": 0.0045,
+      "internalCompression_in": 0.0051,
+      "internalExtension_in": 0.0038,
+      "thinness_t_over_rm": 0.606049584772989,
+      "couponSensitivity": [
+        {
+          "coupon": "1",
+          "E_MPa": 162229.5833686673,
+          "diameterSpread_mm": 0.20345413808486965
+        },
+        {
+          "coupon": "2",
+          "E_MPa": 172368.93232920906,
+          "diameterSpread_mm": 0.1914862476092891
+        }
+      ],
+      "analyticalReference_mm": 0.19728893109303683,
+      "warnings": [
+        "Enter design temperature and temperature-appropriate carrier study stress; no material properties inferred.",
+        "Ring thin-wall approximation questionable (t/rm > 0.1).",
+        "Global assessment requires explicit left/right spans, simply supported bending and selected torsional restraints.",
+        "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+      ],
+      "scope": "75,000 lbf follows unloading to 1,000 lbf; recorded external set compression 0.0002 in and extension 0.0015 in. Retain published values; alternate offset not assumed. Thick ring; midline bending-only result compared with outer and inner diameter change, no physical acceptance."
+    },
+    {
+      "id": "CAST-B-75000",
+      "kind": "conditional domain investigation",
+      "source": "https://www.govinfo.gov/content/pkg/SERIALSET-06627_00_00-002-0404-0000/pdf/SERIALSET-06627_00_00-002-0404-0000.pdf#page=105",
+      "locator": "Printed pp. 71–74, Ring A/B tables, Fig. 1, Marks 1/2 tensile coupons",
+      "method": "carrierAudit",
+      "methodUrl": "https://github.com/reallakshman19/3D_Converters/blob/fe86cd0e9e64758dd0b927da21e2b62d3fba2840/converters/engineering-calculations/supports/pu-a1-r10.html#L1456-L1479",
+      "inputs": {
+        "specimen": "B",
+        "inside_in": 5.749,
+        "outside_in": 10.748,
+        "width_in": 4,
+        "baselineLoad_lbf": 1000,
+        "appliedLoad_lbf": 75000,
+        "incrementalForce_N": 329168.399529277,
+        "E_MPa": 167299.25784893817,
+        "harmonics": 128
+      },
+      "quantity": "change in external diameter spread",
+      "unit": "mm",
+      "reference": 0.5206999999999999,
+      "app": 0.2979464434044351,
+      "error_pct": -42.77963445276837,
+      "internalReference_mm": 0.33274,
+      "internalError_pct": -10.456679868835995,
+      "externalCompression_in": 0.014,
+      "externalExtension_in": 0.0065,
+      "internalCompression_in": 0.0077,
+      "internalExtension_in": 0.0054,
+      "thinness_t_over_rm": 0.606049584772989,
+      "couponSensitivity": [
+        {
+          "coupon": "1",
+          "E_MPa": 162229.5833686673,
+          "diameterSpread_mm": 0.30725726976082357
+        },
+        {
+          "coupon": "2",
+          "E_MPa": 172368.93232920906,
+          "diameterSpread_mm": 0.2891833127160693
+        }
+      ],
+      "analyticalReference_mm": 0.2979465489976475,
+      "warnings": [
+        "Enter design temperature and temperature-appropriate carrier study stress; no material properties inferred.",
+        "Ring thin-wall approximation questionable (t/rm > 0.1).",
+        "Global assessment requires explicit left/right spans, simply supported bending and selected torsional restraints.",
+        "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+      ],
+      "scope": "75,000 lbf follows unloading to 1,000 lbf; recorded external set compression 0.0002 in and extension 0.0015 in. Retain published values; alternate offset not assumed. Thick ring; midline bending-only result compared with outer and inner diameter change, no physical acceptance."
+    }
+  ],
+  "additionalSources": [
+    {
+      "id": "UB-FOREST-2007",
+      "method": "sectionChecks / RG.preload",
+      "url": "https://journals.lib.unb.ca/IJFE/en/article/download/30297/1882525670/1882526286#page=3",
+      "locator": "Fig. 2; pp. 34–38; Eq. 1",
+      "observed": "90 kN water payload removed; drive axle weight decreased 87 kN; two shank gauges changed by at most 5 microstrain; gauge resolution 1 microstrain.",
+      "limitation": "38.1 mm leaf-spring U-bolt, preload 231 kN estimated from 1760 N·m and K=0.2, not measured; different spring/trunnion load path. No direct PU-A1 strain replay."
+    },
+    {
+      "id": "UB-OFFSHORE-2024",
+      "method": "sectionChecks / evaluate",
+      "url": "https://doi.org/10.1016/j.ijnaoe.2023.100561",
+      "locator": "Abstract, IJNAOE 16, 100561",
+      "observed": "Full-scale round U-bolt vertical/horizontal tests using 2.5 MN actuator and uniaxial gauges.",
+      "limitation": "Accessible abstract only; actual specimen dimensions, strain curves and retained preload not recovered. Priority source acquisition, no assigned values."
+    },
+    {
+      "id": "UB-SAE-2005",
+      "method": "evaluate / sectionChecks",
+      "url": "https://doi.org/10.4271/2005-01-3568",
+      "locator": "Abstract, SAE 2005-01-3568",
+      "observed": "Pre-tension and twist tests compared with strain gauge and interface pressure measurements.",
+      "limitation": "Full numerical test data inaccessible; vehicle suspension differs from pickup."
+    },
+    {
+      "id": "SEAT-PITCH-2025",
+      "method": "transverseSeat",
+      "url": "https://doi.org/10.3390/lubricants13030129",
+      "locator": "§3.3–3.4; Fig. 16–17",
+      "observed": "At reported preload 13,636.4 N, plate interface peak 107.5 MPa vs source FEA 118.84 MPa; source differences at higher preloads 18.12%, 24.42%, 27.89%.",
+      "limitation": "Pressure sensor between blade and bearing inner ring, not nut/washer footprint. Reported preload values are torque-based, not independently measured. No annular-seat comparison."
+    },
+    {
+      "id": "SLIP-COUPLER-2024",
+      "method": "frictionReference / coulomb",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0143974X24000464",
+      "locator": "Mechanical property tests / load-slip abstract",
+      "observed": "Coupler tests at five tightening torques 20–60 N·m, ten slip and seven rotation specimens per torque.",
+      "limitation": "Scaffold swivel/right-angle coupler, not bare U-bolt pickup. Actual normal resultant and friction not recovered; no equivalent rotational-slip prediction."
+    }
+  ],
+  "checks": [
+    {
+      "id": "CAST-A-10000-force-balance",
+      "pass": true
+    },
+    {
+      "id": "CAST-A-10000-independent-closed-form",
+      "pass": true
+    },
+    {
+      "id": "CAST-A-10000-domain-warning",
+      "pass": true
+    },
+    {
+      "id": "CAST-A-10000-reference-zero-correction",
+      "pass": true
+    },
+    {
+      "id": "CAST-A-10000-coupon-independence",
+      "pass": true
+    },
+    {
+      "id": "CAST-A-10000-rotation",
+      "pass": true
+    },
+    {
+      "id": "CAST-A-20000-force-balance",
+      "pass": true
+    },
+    {
+      "id": "CAST-A-20000-independent-closed-form",
+      "pass": true
+    },
+    {
+      "id": "CAST-A-20000-domain-warning",
+      "pass": true
+    },
+    {
+      "id": "CAST-A-20000-reference-zero-correction",
+      "pass": true
+    },
+    {
+      "id": "CAST-A-20000-coupon-independence",
+      "pass": true
+    },
+    {
+      "id": "CAST-A-20000-rotation",
+      "pass": true
+    },
+    {
+      "id": "CAST-A-30000-force-balance",
+      "pass": true
+    },
+    {
+      "id": "CAST-A-30000-independent-closed-form",
+      "pass": true
+    },
+    {
+      "id": "CAST-A-30000-domain-warning",
+      "pass": true
+    },
+    {
+      "id": "CAST-A-30000-reference-zero-correction",
+      "pass": true
+    },
+    {
+      "id": "CAST-A-30000-coupon-independence",
+      "pass": true
+    },
+    {
+      "id": "CAST-A-30000-rotation",
+      "pass": true
+    },
+    {
+      "id": "CAST-B-25000-force-balance",
+      "pass": true
+    },
+    {
+      "id": "CAST-B-25000-independent-closed-form",
+      "pass": true
+    },
+    {
+      "id": "CAST-B-25000-domain-warning",
+      "pass": true
+    },
+    {
+      "id": "CAST-B-25000-reference-zero-correction",
+      "pass": true
+    },
+    {
+      "id": "CAST-B-25000-coupon-independence",
+      "pass": true
+    },
+    {
+      "id": "CAST-B-25000-rotation",
+      "pass": true
+    },
+    {
+      "id": "CAST-B-50000-force-balance",
+      "pass": true
+    },
+    {
+      "id": "CAST-B-50000-independent-closed-form",
+      "pass": true
+    },
+    {
+      "id": "CAST-B-50000-domain-warning",
+      "pass": true
+    },
+    {
+      "id": "CAST-B-50000-reference-zero-correction",
+      "pass": true
+    },
+    {
+      "id": "CAST-B-50000-coupon-independence",
+      "pass": true
+    },
+    {
+      "id": "CAST-B-50000-rotation",
+      "pass": true
+    },
+    {
+      "id": "CAST-B-75000-force-balance",
+      "pass": true
+    },
+    {
+      "id": "CAST-B-75000-independent-closed-form",
+      "pass": true
+    },
+    {
+      "id": "CAST-B-75000-domain-warning",
+      "pass": true
+    },
+    {
+      "id": "CAST-B-75000-reference-zero-correction",
+      "pass": true
+    },
+    {
+      "id": "CAST-B-75000-coupon-independence",
+      "pass": true
+    },
+    {
+      "id": "CAST-B-75000-rotation",
+      "pass": true
+    },
+    {
+      "id": "general-unique-and-finite",
+      "pass": true
+    },
+    {
+      "id": "general-provenance",
+      "pass": true
+    }
+  ],
+  "passed": 38,
+  "total": 38,
+  "scope": "Source-conditioned comparison outside thin-ring domain; no full-assembly validation."
+}
