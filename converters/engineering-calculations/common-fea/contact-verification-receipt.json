@@ -62,6 +62,215 @@
       "id": "G2-legacy-seat-parity",
       "pass": true,
       "detail": "exact baseline implementation"
+    },
+    {
+      "id": "D1-zero-friction-not-service-slip",
+      "pass": true,
+      "detail": {
+        "slip": {
+          "index": 0,
+          "stage": "Installation",
+          "angle_deg": null,
+          "payload_kN": null,
+          "contact": 0,
+          "mu": 0,
+          "normal_N": 100,
+          "tangent_N": 0
+        },
+        "zeroFrictionActivation": {
+          "index": 0,
+          "stage": "Installation",
+          "angle_deg": null,
+          "payload_kN": null,
+          "contact": 0,
+          "mu": 0,
+          "normal_N": 100,
+          "tangent_N": 0
+        },
+        "finiteFrictionSlip": {
+          "index": 1,
+          "stage": "Gravity",
+          "angle_deg": null,
+          "payload_kN": null,
+          "contact": 0,
+          "mu": 0.3,
+          "normal_N": 100,
+          "tangent_N": -30
+        },
+        "serviceFrictionSlip": {
+          "index": 2,
+          "stage": "Rotation",
+          "angle_deg": null,
+          "payload_kN": null,
+          "contact": 0,
+          "mu": 0.3,
+          "normal_N": 100,
+          "tangent_N": -30
+        },
+        "openSeat": null,
+        "partialAnnulus": {
+          "index": 2,
+          "stage": "Rotation",
+          "angle_deg": null,
+          "payload_kN": null,
+          "leg": "Left",
+          "contactFraction": 0.4
+        },
+        "openAnnulus": {
+          "index": 3,
+          "stage": "Reverse",
+          "angle_deg": null,
+          "payload_kN": null,
+          "leg": "Left",
+          "contactFraction": 0
+        }
+      }
+    },
+    {
+      "id": "D2-finite-friction-precursor-separated",
+      "pass": true,
+      "detail": {
+        "slip": {
+          "index": 0,
+          "stage": "Installation",
+          "angle_deg": null,
+          "payload_kN": null,
+          "contact": 0,
+          "mu": 0,
+          "normal_N": 100,
+          "tangent_N": 0
+        },
+        "zeroFrictionActivation": {
+          "index": 0,
+          "stage": "Installation",
+          "angle_deg": null,
+          "payload_kN": null,
+          "contact": 0,
+          "mu": 0,
+          "normal_N": 100,
+          "tangent_N": 0
+        },
+        "finiteFrictionSlip": {
+          "index": 1,
+          "stage": "Gravity",
+          "angle_deg": null,
+          "payload_kN": null,
+          "contact": 0,
+          "mu": 0.3,
+          "normal_N": 100,
+          "tangent_N": -30
+        },
+        "serviceFrictionSlip": {
+          "index": 2,
+          "stage": "Rotation",
+          "angle_deg": null,
+          "payload_kN": null,
+          "contact": 0,
+          "mu": 0.3,
+          "normal_N": 100,
+          "tangent_N": -30
+        },
+        "openSeat": null,
+        "partialAnnulus": {
+          "index": 2,
+          "stage": "Rotation",
+          "angle_deg": null,
+          "payload_kN": null,
+          "leg": "Left",
+          "contactFraction": 0.4
+        },
+        "openAnnulus": {
+          "index": 3,
+          "stage": "Reverse",
+          "angle_deg": null,
+          "payload_kN": null,
+          "leg": "Left",
+          "contactFraction": 0
+        }
+      }
+    },
+    {
+      "id": "D3-partial-and-open-seat-separated",
+      "pass": true,
+      "detail": {
+        "slip": {
+          "index": 0,
+          "stage": "Installation",
+          "angle_deg": null,
+          "payload_kN": null,
+          "contact": 0,
+          "mu": 0,
+          "normal_N": 100,
+          "tangent_N": 0
+        },
+        "zeroFrictionActivation": {
+          "index": 0,
+          "stage": "Installation",
+          "angle_deg": null,
+          "payload_kN": null,
+          "contact": 0,
+          "mu": 0,
+          "normal_N": 100,
+          "tangent_N": 0
+        },
+        "finiteFrictionSlip": {
+          "index": 1,
+          "stage": "Gravity",
+          "angle_deg": null,
+          "payload_kN": null,
+          "contact": 0,
+          "mu": 0.3,
+          "normal_N": 100,
+          "tangent_N": -30
+        },
+        "serviceFrictionSlip": {
+          "index": 2,
+          "stage": "Rotation",
+          "angle_deg": null,
+          "payload_kN": null,
+          "contact": 0,
+          "mu": 0.3,
+          "normal_N": 100,
+          "tangent_N": -30
+        },
+        "openSeat": null,
+        "partialAnnulus": {
+          "index": 2,
+          "stage": "Rotation",
+          "angle_deg": null,
+          "payload_kN": null,
+          "leg": "Left",
+          "contactFraction": 0.4
+        },
+        "openAnnulus": {
+          "index": 3,
+          "stage": "Reverse",
+          "angle_deg": null,
+          "payload_kN": null,
+          "leg": "Left",
+          "contactFraction": 0
+        }
+      }
+    },
+    {
+      "id": "D4-no-finite-friction-event-with-zero-mu",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "D5-open-contact-no-slip-event",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "DG1-audit-does-not-mutate-state",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "id": "DG2-missing-achieved-and-service-unknown",
+      "pass": true,
+      "detail": null
     }
   ],
   "cases": [
@@ -516,8 +725,8 @@
       }
     }
   ],
-  "passed": 7,
-  "total": 7,
+  "passed": 14,
+  "total": 14,
   "baseline": "a9ab2b0ea07b10eebfd46f796b298bdde94d11ec",
-  "execution": "Actual authored JS and exact baseline functions executed in isolated V8; not browser or complete assembly verification"
+  "execution": "Actual canonical JS versus baseline, component and diagnostic analytical fixtures; browser not yet run for delta."
 }

@@ -19,8 +19,8 @@ def configure(base):
 def fixtures(base):
     for i,(left,right) in enumerate([(2000,2000),(1500,2500),(2500,1500)]):
         q=configure(base);q["preload"].update(left_N=left,right_N=right);yield "preload-"+str(i),q
-    for i,x in enumerate([350,500,750]):
-        q=configure(base);q["loads"]["weights"]=[0,0,0];q["loads"]["weights"][i]=100;yield "eccentric-"+str(x),q
+    for i,x in enumerate([250,500,750]):
+        q=configure(base);q["loads"]["positions"][i]=x;q["loads"]["weights"]=[0,0,0];q["loads"]["weights"][i]=100;yield "eccentric-"+str(x),q
     for mu in [0,.3,.6]:
         q=configure(base);q["contact"].update(muUpper=mu,muLower=mu);q["loads"].update(mode="rotation",reverse="yes",vertical_kN=.05);yield "friction-"+str(mu),q
     for i,(model,K,k) in enumerate([("Rigid reference",100000,100),("Flexible beam",100000,100),("Flexible beam",200000,200)]):
@@ -35,7 +35,9 @@ with sync_playwright() as p:
     page.set_content(APP.read_text(encoding="utf-8"),wait_until="load")
     page.locator("#rg-main-tab").click();page.locator("#rg-new").click()
     base=page.evaluate("RGWorkspace.getCase()")
-    for label,q in fixtures(base):
+    matrix=list(fixtures(base))
+    check("distinct-fixtures",len(matrix)==12 and len({json.dumps(q,sort_keys=True) for _,q in matrix})==12)
+    for label,q in matrix:
         q["caseId"]="COMMON-FEA-"+label
         r=page.evaluate("""q=>new Promise(resolve=>{
           const url=URL.createObjectURL(new Blob([document.getElementById('rg-worker-source').textContent],{type:'text/javascript'}));
@@ -56,6 +58,15 @@ with sync_playwright() as p:
             check(label+"-contact-bound",all(abs(c["tangent"])<=c["mu"]*c["normal"]+1e-8 for s in steps for c in s["contacts"]))
             check(label+"-unilateral-seat",all(not open_ or abs(s["leg_N"][i])<=q["analysis"]["forceTol"] for s in steps for i,open_ in enumerate(s["seatOpen"])))
             check(label+"-range",all(a["legRange_N"][i]["min_N"]==min(s["leg_N"][i] for s in steps) and a["legRange_N"][i]["max_N"]==max(s["leg_N"][i] for s in steps) for i in range(2)))
+            service={"Payload","Torque","Rotation","Unload","Reverse"}
+            raw=[(i,p) for i,s in enumerate(steps) for p in s["contacts"] if p["slip"] and p["normal"]>0 and not p["open"]]
+            for key,expected in [("zeroFrictionActivation",[(i,p) for i,p in raw if p["mu"]==0]),("finiteFrictionSlip",[(i,p) for i,p in raw if p["mu"]>0]),("serviceFrictionSlip",[(i,p) for i,p in raw if p["mu"]>0 and steps[i]["stage"] in service])]:
+                actual=a["first"][key]
+                check(label+"-"+key,(actual is None if not expected else actual["index"]==expected[0][0] and actual["contact"]==expected[0][1]["i"]))
+            profiles=[(i,h["leg"],h["compatibility"]["contactFraction"]) for i,s in enumerate(steps) for h in (s.get("sectionAudit",{}).get("hardware") or []) if isinstance((h.get("compatibility") or {}).get("contactFraction"),(float,int))]
+            for key,expected in [("partialAnnulus",[(i,l,f) for i,l,f in profiles if 0<f<1]),("openAnnulus",[(i,l,f) for i,l,f in profiles if f==0])]:
+                actual=a["first"][key]
+                check(label+"-"+key,(actual is None if not expected else actual["index"]==expected[0][0] and actual["leg"]==expected[0][1]))
         save()
     b.close()
 receipt=save();print(json.dumps({k:v for k,v in receipt.items() if k!="cases"}))

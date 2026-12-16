@@ -23,14 +23,14 @@ function transverseSeat(P,theta,Kf,Kr,k,ri,ro){
 }
 /* COMMON-FEA:transverseSeat:END */
 /* COMMON-FEA:auditAcceptedPath:BEGIN */
-function auditAcceptedPath(steps,targets,installed,forceTolerance_N){
+function auditAcceptedPath(steps,targets,installed,forceTolerance_N,serviceStages){
  // Observe accepted states only. Do not change equilibrium or claim a measured installation.
  const finite=Number.isFinite,pair=v=>Array.isArray(v)&&v.length===2&&v.every(finite);
  const achieved=pair(installed?.leg_N)?installed.leg_N.slice():null;
  const installation=pair(targets)?{target_N:targets.slice(),achieved_N:achieved,error_N:achieved?achieved.map((v,i)=>v-targets[i]):null,stage:installed?.stage??null}:null;
  const limits={forceBalance_N:null,momentBalance_Nmm:null,residual_N:null,frictionExcess_N:null,openContactTraction_N:null,openSeatForce_N:null,closedSeatTension_N:null};
  const max=(key,v)=>{if(finite(v))limits[key]=Math.max(limits[key]??0,Math.abs(v));};
- const legs=[{min_N:null,max_N:null},{min_N:null,max_N:null}],stages={},first={slip:null,openSeat:null,partialAnnulus:null};
+ const legs=[{min_N:null,max_N:null},{min_N:null,max_N:null}],stages={},first={slip:null,zeroFrictionActivation:null,finiteFrictionSlip:null,serviceFrictionSlip:null,openSeat:null,partialAnnulus:null,openAnnulus:null};
  let contactSamples=0,unassessedContactSamples=0,seatProfiles=0,unassessedSeatProfiles=0;
  for(const [index,s] of steps.entries()){
   const event={index,stage:s.stage,angle_deg:s.theta_deg??null,payload_kN:s.payload_kN??null};
@@ -46,19 +46,28 @@ function auditAcceptedPath(steps,targets,installed,forceTolerance_N){
    if(![p.normal,p.tangent,p.mu].every(finite)||p.mu<0||p.normal<0){unassessedContactSamples++;continue;}
    contactSamples++;max('frictionExcess_N',Math.max(0,Math.abs(p.tangent)-p.mu*p.normal));
    if(p.open||p.normal===0)max('openContactTraction_N',p.tangent);
-   if(p.slip&&!first.slip)first.slip={...event,contact:p.i??null};
+   if(p.slip&&p.normal>0&&!p.open){
+    const observed={...event,contact:p.i??null,mu:p.mu,normal_N:p.normal,tangent_N:p.tangent};
+    if(!first.slip)first.slip=observed; // raw return-map activation, retained for export compatibility
+    if(p.mu===0&&!first.zeroFrictionActivation)first.zeroFrictionActivation=observed;
+    if(p.mu>0){
+     if(!first.finiteFrictionSlip)first.finiteFrictionSlip=observed;
+     if(Array.isArray(serviceStages)&&serviceStages.includes(s.stage)&&!first.serviceFrictionSlip)first.serviceFrictionSlip=observed;
+    }
+   }
   }
   for(const h of s.sectionAudit?.hardware??[]){
    const a=h.compatibility;
    if(!finite(a?.contactFraction)){unassessedSeatProfiles++;continue;}
    seatProfiles++;
-   if(a.contactFraction<1&&!first.partialAnnulus)first.partialAnnulus={...event,leg:h.leg,contactFraction:a.contactFraction};
+   if(a.contactFraction===0&&!first.openAnnulus)first.openAnnulus={...event,leg:h.leg,contactFraction:0};
+   if(a.contactFraction>0&&a.contactFraction<1&&!first.partialAnnulus)first.partialAnnulus={...event,leg:h.leg,contactFraction:a.contactFraction};
   }
  }
  const tol=finite(forceTolerance_N)&&forceTolerance_N>0?forceTolerance_N:null,warnings=[];
  if(tol!==null)for(const k of ['frictionExcess_N','openContactTraction_N','openSeatForce_N','closedSeatTension_N'])if(limits[k]!==null&&limits[k]>tol)warnings.push(k+' exceeds entered force tolerance');
  if(unassessedContactSamples)warnings.push('Some contact samples lack valid explicit traction or friction data.');
- return {schema:'accepted-contact-path-1',acceptedSteps:steps.length,installation,legRange_N:legs,stageCounts:stages,first,limits,contactSamples,unassessedContactSamples,seatProfiles,unassessedSeatProfiles,forceTolerance_N:tol,warnings,scope:'Accepted-state diagnostics only. Annular seat remains one-way recovery; no planar equilibrium feedback or capacity credit. Missing observations are not passes.'};
+ return {schema:'accepted-contact-path-2',acceptedSteps:steps.length,installation,legRange_N:legs,stageCounts:stages,first,limits,contactSamples,unassessedContactSamples,seatProfiles,unassessedSeatProfiles,forceTolerance_N:tol,warnings,scope:'Accepted-state diagnostics only. Raw slip flags include zero-friction return-map activation; finite-friction service slip is reported separately, not a capacity verdict. Annular seat remains one-way recovery; no planar equilibrium feedback or capacity credit. Missing observations are not passes.'};
 }
 /* COMMON-FEA:auditAcceptedPath:END */
 if(typeof module!=='undefined'&&module.exports)module.exports={coulomb,transverseSeat,auditAcceptedPath};

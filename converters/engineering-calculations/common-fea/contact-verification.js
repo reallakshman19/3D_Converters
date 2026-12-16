@@ -21,6 +21,17 @@ function verify(m,legacy){
  check('C5-seat-equilibrium-and-lift-off',seatCases.every(c=>close(c.quadrature.F,c.input.P,5e-5)&&close(c.quadrature.M,c.result.moment_Nmm,5e-5)&&c.result.minPressure_MPa>=0&&Math.abs(c.result.angleResidual_rad)<1e-10)&&seatCases[2].result.contactFraction<1&&seatCases[4].result.contactFraction===0,seatCases.map(c=>({fraction:c.result.contactFraction,forceError_N:c.quadrature.F-c.input.P,momentError_Nmm:c.quadrature.M-c.result.moment_Nmm})));
  check('G1-legacy-coulomb-parity',cases.every(c=>JSON.stringify(c.result)===JSON.stringify(legacy.coulomb(...Object.values(c.input)))),'exact baseline implementation');
  check('G2-legacy-seat-parity',seatCases.every(c=>JSON.stringify(c.result)===JSON.stringify(legacy.transverseSeat(...Object.values(c.input)))),'exact baseline implementation');
+ // Construct analytical accepted-state fixtures from the actual component operators, not experimental data.
+ const sample=(stage,g,ds,mu,fraction)=>{const z=m.coulomb(g,ds,0,1000,200,mu);return {stage,leg_N:[100,100],rawLeg_N:[100,100],seatOpen:[false,false],contacts:[{i:0,normal:z.p,tangent:z.t,mu,open:z.open,slip:z.slip}],sectionAudit:{hardware:[{leg:'Left',compatibility:{contactFraction:fraction}}]}};};
+ const path=[sample('Installation',-.1,.5,0,1),sample('Gravity',-.1,.5,.3,1),sample('Rotation',-.1,.5,.3,.4),sample('Reverse',.1,.5,.3,0)];
+ const original=JSON.stringify(path),a=m.auditAcceptedPath(path,[100,100],path[0],.001,['Rotation','Reverse']);
+ check('D1-zero-friction-not-service-slip',a.first.zeroFrictionActivation?.index===0&&a.first.serviceFrictionSlip?.index===2,a.first);
+ check('D2-finite-friction-precursor-separated',a.first.finiteFrictionSlip?.index===1&&a.first.slip?.index===0,a.first);
+ check('D3-partial-and-open-seat-separated',a.first.partialAnnulus?.index===2&&a.first.openAnnulus?.index===3,a.first);
+ check('D4-no-finite-friction-event-with-zero-mu',m.auditAcceptedPath([path[0]],[100,100],null,.001,['Installation']).first.serviceFrictionSlip===null,null);
+ check('D5-open-contact-no-slip-event',m.auditAcceptedPath([path[3]],[100,100],null,.001,['Reverse']).first.slip===null,null);
+ check('DG1-audit-does-not-mutate-state',JSON.stringify(path)===original,null);
+ check('DG2-missing-achieved-and-service-unknown',m.auditAcceptedPath(path,[100,100],null,.001,[]).installation.achieved_N===null&&m.auditAcceptedPath(path,[100,100],null,.001,[]).first.serviceFrictionSlip===null,null);
  return {schema:'common-fea-component-verification-1',scope:'Analytical contact/seat fixtures; no physical accuracy or full assembly claim.',checks,cases,seatCases,passed:checks.filter(c=>c.pass).length,total:checks.length};
 }
 if(typeof module!=='undefined'&&module.exports)module.exports={verify};
