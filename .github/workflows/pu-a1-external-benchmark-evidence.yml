@@ -8,6 +8,7 @@ on:
       - 'agents/pu-a1-external-benchmark-browser.py'
       - 'agents/pu-a1-common-fea-browser.py'
       - 'agents/pu-a1-checkpoint-ui.py'
+      - 'agents/pu-a1-progressive-interoperability-ui.py'
       - 'converters/engineering-calculations/common-fea/**'
       - '.github/workflows/pu-a1-external-benchmark-evidence.yml'
   workflow_dispatch:
@@ -52,6 +53,8 @@ jobs:
         run: node converters/engineering-calculations/common-fea/progressive-seat-verification.cjs > pu-a1-external-benchmark-evidence/progressive-seat-verification.json
       - name: Progressive seating displacement and open-contact paths
         run: node converters/engineering-calculations/common-fea/progressive-displacement-verification.cjs > pu-a1-external-benchmark-evidence/progressive-displacement-verification.json
+      - name: Terminal biaxial stress and actual inclined seating paths
+        run: node converters/engineering-calculations/common-fea/terminal-biaxial-verification.cjs > pu-a1-external-benchmark-evidence/terminal-biaxial-verification.json
       - name: Check standalone source bundle
         run: python converters/engineering-calculations/supports/pu-a1-external/bundle-external-benchmarks.py
       - name: Execute independent mechanism verification
@@ -75,6 +78,9 @@ jobs:
       - name: Coupled seating UI draws, transfers, and checkpoints
         if: always()
         run: python agents/pu-a1-seat-interoperability-ui.py
+      - name: Progressive seating UI draws transfers and checkpoints
+        if: always()
+        run: python agents/pu-a1-progressive-interoperability-ui.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

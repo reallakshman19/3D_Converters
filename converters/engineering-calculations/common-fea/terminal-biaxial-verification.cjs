@@ -1,0 +1,27 @@
+/* Actual worker and independent circular-fibre integration. */
+const fs=require('node:fs'),cp=require('node:child_process'),app="converters/engineering-calculations/supports/pu-a1-r10.html",base="beb1680b44bea500a52c25afdb248950a31b101b";
+const verify=function verify(current,baseline,fixture,source){
+ const clone=x=>JSON.parse(JSON.stringify(x)),ex=(h,id)=>h.match(new RegExp('<script[^>]*id="'+id+'"[^>]*>([\\s\\S]*?)<\\/script>'))[1],worker=h=>new Function("self","structuredClone",ex(h,"rg-worker-source")+"\nreturn RGSolver;")({},clone),a=worker(current),b=worker(baseline),kernel=new Function(source+"\nreturn terminalBiaxialStress;")(),checks=[],component=[],runs=[],test=(id,pass,detail)=>checks.push({id,pass:!!pass,detail});
+ for(const [i,[N,V,M,T,d]] of [[2000,0,0,0,16],[0,0,10000,0,16],[0,0,0,10000,16],[-2000,0,-6000,8000,14],[2000,300,-6000,-8000,14],[0,0,0,0,16]].entries()){
+  const A=Math.PI*d*d/4,I=Math.PI*d**4/64,q=kernel(N,V,M,T,d,A,I,140);let lo=Infinity,hi=-Infinity;for(let n=0;n<16384;n++){let t=2*Math.PI*n/16384,v=N/A+d/2/I*(M*Math.cos(t)+T*Math.sin(t));lo=Math.min(lo,v);hi=Math.max(hi,v);}
+  component.push({i,min:q.minNormal_MPa,max:q.maxNormal_MPa,refMin:lo,refMax:hi,absError:Math.max(Math.abs(lo-q.minNormal_MPa),Math.abs(hi-q.maxNormal_MPa)),stress:q.stress_MPa,combined:Math.hypot(Math.max(Math.abs(lo),Math.abs(hi)),Math.sqrt(3)*4*Math.abs(V)/(3*A))});
+ }
+ test("CF1-six independent circular fibre integrations",component.every(x=>x.absError<1e-5&&Math.abs(x.stress-x.combined)<1e-5)&&kernel(1,0,1,1,0,1,1,1)===null,component);
+ const input=(L,R,k,Kr,angle)=>{const c=clone(fixture);c.analysis.segments=8;c.materials.transverseK=Kr;c.materials.transverseSeatK=k;c.materials.seatCoupling="Progressive inclined seat";c.materials.seatTiltLeft_deg=L;c.materials.seatTiltRight_deg=R;c.loads.mode="rotation";c.loads.vertical_kN=.05;c.loads.reverse="yes";c.analysis.maxAngle_deg=angle;return c;};
+ for(const [i,[L,R,k,Kr,angle]] of [[0,0,100,1e5,.05],[.2,-.2,100,1e5,.05],[.5,-.5,10000,1e9,.05],[1,-1,10000,1e9,.05],[.5,.5,10000,1e9,1],[-.5,.5,10000,1e9,1]].entries()){
+  const c=input(L,R,k,Kr,angle),r=a.run(c),old=b.run(c),legacy=clone(c);legacy.materials.seatCoupling="Coupled axial compliance";delete legacy.materials.seatTiltLeft_deg;delete legacy.materials.seatTiltRight_deg;
+  let transfer=0,bound=0,screen=0,nonzero=0,open=0,count=0,unassessed=0;
+  for(const s of r.steps??[]){const profiles=s.sectionAudit?.seatFeedback?.profiles,rows=s.sectionAudit?.terminalBending;if(!profiles||rows?.length!==2){unassessed++;continue;}for(let j=0;j<2;j++){let q=rows[j],p=profiles[j];if(!q){unassessed++;continue;}count++;transfer=Math.max(transfer,Math.abs(q.transverseMoment_Nmm-p.moment_Nmm));bound=Math.max(bound,Math.abs(p.moment_Nmm)-Math.max(0,p.force_N)*s.sectionAudit.seatFeedback.ro_mm);if(Math.abs(q.transverseMoment_Nmm)>1e-8)nonzero++;if(s.seatOpen[j]){open++;transfer=Math.max(transfer,Math.abs(q.transverseMoment_Nmm));}if(q.utilization>1)screen++;}}
+  const oldEnd=old.steps?.at(-1),end=r.steps?.at(-1),endpointDifference=Math.max(...end.leg_N.map((v,j)=>Math.abs(v-oldEnd.leg_N[j])));const final=end.sectionAudit.terminalBending;
+  runs.push({i,L,R,angle,status:r.status,oldStatus:old.status,steps:r.steps.length,count,unassessed,transfer,bound,nonzero,open,screen,endpointDifference,final,oldPlanar:end.sectionAudit.thread?.stress_MPa,legacyExact:JSON.stringify(a.run(legacy))===JSON.stringify(b.run(legacy)),work:r.energy?.relative,screenObserved:r.steps.some(s=>s.sectionAudit?.terminalBending?.some(v=>v?.utilization>1))});
+ }
+ test("CF2-six full actual assembly paths with resolved terminal cuts",runs.every(r=>r.status==="Completed selected path"&&r.count===2*r.steps&&r.unassessed===0&&r.nonzero>0),runs.map(r=>[r.i,r.status,r.count,r.unassessed]));
+ test("CF3-transmitted moment and pressure footprint bounds / open seats",runs.every(r=>r.transfer<1e-8&&r.bound<1e-5)&&runs.slice(-2).every(r=>r.open>0),runs.map(r=>[r.i,r.transfer,r.bound,r.open]));
+ test("CF4-conditional warning and actual endpoint equilibrium",runs.every(r=>r.endpointDifference<.1&&r.work<.02)&&runs.some(r=>r.screen>0),runs.map(r=>[r.i,r.endpointDifference,r.screen,r.work]));
+ test("CF5-missing inclination warns and no fabricated terminal moment",(()=>{let c=input(null,.2,100,1e5,.05),r=a.run(c);return r.status==="Completed selected path"&&!r.final?.sectionAudit?.terminalBending&&r.warnings.some(w=>w.includes("Requested coupled seat unassessed"));})(),null);
+ test("GF1-six exact legacy result parities",runs.every(r=>r.legacyExact),runs.map(r=>r.legacyExact));
+ let q=input(.5,-.5,10000,1e9,.05),r=a.run(q),p=a.run(q,()=>{},{pauseAfter:"Gravity"}),z=a.run(q,()=>{},{resume:p.checkpoint}),norm=x=>{const {warnings,checkpointReplay,...rest}=x;return JSON.stringify(rest)};
+ test("GF2-exact progressive checkpoint replay",p.status==="Paused at accepted stage"&&z.checkpointReplay?.ok&&norm(r)===norm(z),z.checkpointReplay);
+ return {schema:"terminal-biaxial-verification-1",scope:"Conditional nominal equivalent section, numerical verification, not experimentally validated thread stress",checks,component,runs,passed:checks.filter(x=>x.pass).length,total:checks.length};
+};
+const r=verify(fs.readFileSync(app,'utf8'),cp.execFileSync('git',['show',base+':'+app],{encoding:'utf8',maxBuffer:5000000}),JSON.parse(fs.readFileSync(__dirname+'/history-fixture.json','utf8')),fs.readFileSync(__dirname+'/response-mechanics.js','utf8'));console.log(JSON.stringify(r,null,2));if(r.passed!==r.total)process.exitCode=1;
