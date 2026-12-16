@@ -42,14 +42,14 @@ export function loadWorker(html) {
 export function loadCases() {
   const spec = JSON.parse(readFileSync(CASES, 'utf8'));
   const base = JSON.parse(readFileSync(join(HERE, spec.base), 'utf8'));
-  return spec.cases.map(({ id, group, patch, expect }) => {
+  return spec.cases.map(({ id, group, patch, expect, note }) => {
     const c = structuredClone(base);
     for (const [path, value] of Object.entries(patch)) {
       const keys = path.split('.');
       const owner = keys.slice(0, -1).reduce((o, k) => o[k], c);
       owner[keys.at(-1)] = value;
     }
-    return { id, group, expect, case: c };
+    return { id, group, expect, note: note ?? null, case: c };
   });
 }
 
@@ -74,11 +74,20 @@ const FALSIFIERS = [
   ['one cutback more', (r) => { r.cutbacks += 1; }],
 ];
 
-function falsifierRecords(w, item) {
+/* Seat falsifiers, on a coupled seat case: the seat's own displacement and
+   force are compared too. */
+const SEAT_FALSIFIER_CASE = 'seat-coupled-balanced';
+const SEAT_FALSIFIERS = [
+  ['seat displacement 2e-6 mm off at step 5', (r) => { r.steps[5].seatFeedback.displacement_mm = r.steps[5].seatFeedback.displacement_mm.map((v, i) => (i ? v : v + 2e-6)); }],
+  ['seat force 2e-3 N off at step 5', (r) => { r.steps[5].seatFeedback.force_N = r.steps[5].seatFeedback.force_N.map((v, i) => (i ? v : v + 2e-3)); }],
+  ['seat reported inactive at step 5', (r) => { r.steps[5].seatFeedback = { active: false, reason: 'falsifier' }; }],
+];
+
+function falsifierRecords(w, item, falsifiers) {
   const r10 = w.RGSolver.run(structuredClone(item.case));
-  const fea = w.FeaCorePuA1.runUBolt(structuredClone(item.case), { screens: (v) => ({ sectionAudit: w.RGSolver.sectionChecks(item.case, v.mesh, v, v.ends, v.memberElements, v.elements, v.memberRest), carrierAudit: w.RGSolver.carrierAudit(item.case, v.contacts) }) });
+  const fea = w.FeaCorePuA1.runUBolt(structuredClone(item.case), { screens: w.RGFeaCoreParity.r10Screens(w.RGSolver, item.case) });
   const clean = w.RGFeaCoreParity.compareRuns(item.case, r10, fea).status;
-  return [{ change: 'none (control)', expected: 'PASS', status: clean }, ...FALSIFIERS.map(([change, edit]) => {
+  return [{ change: 'none (control)', expected: 'PASS', status: clean }, ...falsifiers.map(([change, edit]) => {
     const copy = structuredClone(fea);
     edit(copy);
     return { change, expected: 'FAIL', status: w.RGFeaCoreParity.compareRuns(item.case, r10, copy).status };
@@ -91,6 +100,7 @@ function caseRecord(item, run) {
     id: item.id,
     group: item.group,
     expected: item.expect,
+    note: item.note,
     status: p.status,
     reason: p.reason ?? null,
     r10ResultUnchangedByShadow: run.r10Unchanged,
@@ -100,10 +110,11 @@ function caseRecord(item, run) {
   };
 }
 
-function receiptOf(html, w, records, falsifiers) {
+function receiptOf(html, w, records, falsifiers, seatFalsifiers) {
   const manifest = JSON.parse(scriptText(html, 'fea-core-pu-a1-manifest'));
   const failed = records.filter((r) => r.status !== r.expected || !r.r10ResultUnchangedByShadow).map((r) => r.id);
   if (falsifiers.some((f) => f.status !== f.expected)) failed.push('falsifiers');
+  if (seatFalsifiers.results.some((f) => f.status !== f.expected)) failed.push('seat falsifiers');
   return {
     schema: 'PU-A1-fea-core-parity-receipt.v1',
     authority: 'R10 built-in solver is the reference and stays the result of record. Oracle class: implementation-coupled equivalence; not physical validation.',
@@ -115,6 +126,7 @@ function receiptOf(html, w, records, falsifiers) {
     failedCases: failed,
     cases: records,
     falsifiers: { case: 'history-base', results: falsifiers },
+    seatFalsifiers,
   };
 }
 
@@ -124,11 +136,14 @@ function main() {
   const w = loadWorker(html);
   const records = loadCases().map((item) => {
     const run = runCase(w, item);
-    console.log(`${item.id.padEnd(16)} ${run.parity.status.padEnd(14)} R10 ${run.ms.r10.toFixed(0)} ms, fea-core ${run.ms.feaCore.toFixed(0)} ms`);
+    console.log(`${item.id.padEnd(36)} ${run.parity.status.padEnd(14)} R10 ${run.ms.r10.toFixed(0)} ms, fea-core ${run.ms.feaCore.toFixed(0)} ms`);
     return caseRecord(item, run);
   });
-  const falsifiers = falsifierRecords(w, loadCases()[0]);
-  const receipt = receiptOf(html, w, records, falsifiers);
+  const cases = loadCases();
+  const falsifiers = falsifierRecords(w, cases[0], FALSIFIERS);
+  const seatCase = cases.find((c) => c.id === SEAT_FALSIFIER_CASE);
+  const seatFalsifiers = { case: SEAT_FALSIFIER_CASE, results: falsifierRecords(w, seatCase, SEAT_FALSIFIERS) };
+  const receipt = receiptOf(html, w, records, falsifiers, seatFalsifiers);
   const text = `${JSON.stringify(receipt, null, 2)}\n`;
   if (check) {
     if (readFileSync(RECEIPT, 'utf8') !== text) { console.error('parity-receipt.json differs from a fresh run.'); process.exit(1); }

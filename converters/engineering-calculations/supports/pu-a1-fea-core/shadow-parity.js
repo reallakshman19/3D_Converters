@@ -11,7 +11,7 @@
 const RGFeaCoreParity = (() => {
   const SCHEMA = 'PU-A1-fea-core-shadow-parity.v1';
   const AUTHORITY = 'R10 built-in solver remains the result of record; fea-core is a shadow comparison only.';
-  // Same fields and limits as fea-core's own full-model parity test (Advanced_Analysis PR 247).
+  // Same fields and limits as fea-core's own full-model and seat parity tests (Advanced_Analysis PRs 247 and 248).
   const STEP_FIELDS = ['stage', 'payload_kN', 'vertical_kN', 'commandTorque_Nmm', 'theta_deg', 'tx', 'ty', 'leg_N', 'rawLeg_N', 'guideForce_N', 'seatOpen', 'guideSide', 'seatGap_mm', 'guideOffset_mm', 'draw_mm', 'active', 'slipping', 'frictionSlipping', 'maxStress_MPa', 'memberStress_MPa', 'upper_Nmm', 'lower_Nmm', 'actuator_Nmm', 'work_Nmm', 'energy_Nmm', 'dissipation_Nmm', 'forceError_N', 'momentError_Nmm'];
   const EXACT = ['stage', 'seatOpen', 'guideSide', 'active', 'slipping', 'frictionSlipping'];
   const BASE_TOLERANCE = {
@@ -22,6 +22,8 @@ const RGFeaCoreParity = (() => {
     upper_Nmm: ['abs', 0.1, 'force'], lower_Nmm: ['abs', 0.1, 'force'], actuator_Nmm: ['abs', 0.1, 'force'], momentError_Nmm: ['abs', 0.1, 'force'],
     work_Nmm: ['abs', 1e-5, 'force'], energy_Nmm: ['abs', 1e-5, 'force'], dissipation_Nmm: ['abs', 1e-5, 'force'],
   };
+  // Coupled seat (fea-core 0.4.0): seat displacement and force per leg.
+  const SEAT_TOLERANCE = { 'seatFeedback.displacement_mm': ['abs', 1e-6, 'force'], 'seatFeedback.force_N': ['abs', 1e-3, 'force'] };
   const REFERENCE_FORCE_TOL = 1e-3;
   const MAX_LISTED = 10;
 
@@ -29,17 +31,12 @@ const RGFeaCoreParity = (() => {
      follow from residual size scale with forceTol above the 1e-3 N basis. */
   function tolerances(c) {
     const f = Math.max(1, (c?.analysis?.forceTol ?? REFERENCE_FORCE_TOL) / REFERENCE_FORCE_TOL);
-    return Object.fromEntries(Object.entries(BASE_TOLERANCE).map(([k, [kind, tol, scale]]) => [k, [kind, scale ? tol * f : tol]]));
+    return Object.fromEntries(Object.entries({ ...BASE_TOLERANCE, ...SEAT_TOLERANCE }).map(([k, [kind, tol, scale]]) => [k, [kind, scale ? tol * f : tol]]));
   }
-
-  /* R10 seat options that change the solved path; fea-core 0.3.0 has neither. */
-  const COUPLED_SEATS = { 'Coupled axial compliance': 'bee2239', 'Progressive inclined seat': '2514ebc' };
 
   /** Reason the case cannot be compared on this engine version, or null. */
   function notComparable(c, r10, historyOptions) {
     if (historyOptions?.pauseAfter || historyOptions?.resume) return 'Paused or resumed checkpoint paths are not compared in shadow mode; run without a pause.';
-    const seat = c?.materials?.seatCoupling;
-    if (COUPLED_SEATS[seat]) return seat + ' is selected; this fea-core version has no coupled seat (added to R10 in PR460 commit ' + COUPLED_SEATS[seat] + ').';
     if (r10?.installedReplay?.ok) return 'R10 used the installed-state replay receipt, which the fea-core adapter does not support.';
     return null;
   }
@@ -81,6 +78,16 @@ const RGFeaCoreParity = (() => {
     if (r10.steps.length !== fea.steps.length) acc.mismatch({ step: null, stage: null, field: 'acceptedSteps', r10: r10.steps.length, feaCore: fea.steps.length, difference: null, limit: 'exact' });
   }
 
+  /* Coupled seat: the seat's own displacement and force per leg, when either
+     side has an active seat (R10 keeps them in sectionAudit.seatFeedback). */
+  function compareSeat(acc, where, r10Step, feaStep, tol) {
+    const a = r10Step.sectionAudit?.seatFeedback;
+    const b = feaStep.seatFeedback;
+    if (!a?.active && !b?.active) return;
+    if (!a?.active || !b?.active) { acc.mismatch({ ...where, field: 'seatFeedback.active', r10: !!a?.active, feaCore: !!b?.active, difference: null, limit: 'exact' }); return; }
+    for (const k of ['displacement_mm', 'force_N']) compareValue(acc, where, `seatFeedback.${k}`, a[k], b[k], tol);
+  }
+
   function compareEnergy(acc, r10, fea, tol) {
     if (!r10.energy && !fea.energy) return;
     if (!r10.energy || !fea.energy) { acc.mismatch({ step: null, stage: 'service', field: 'energy', r10: r10.energy, feaCore: fea.energy, difference: null, limit: 'both present' }); return; }
@@ -96,6 +103,7 @@ const RGFeaCoreParity = (() => {
     for (let i = 0; i < n; i++) {
       const where = { step: i, stage: r10.steps[i].stage };
       for (const field of STEP_FIELDS) compareValue(acc, where, field, r10.steps[i][field], fea.steps[i][field], tol);
+      compareSeat(acc, where, r10.steps[i], fea.steps[i], tol);
     }
     compareEnergy(acc, r10, fea, tol);
     return {
@@ -112,9 +120,11 @@ const RGFeaCoreParity = (() => {
     return b ? { bundle: b.BUNDLE, adapter: b.UBOLT_ADAPTER ?? null } : null;
   }
 
-  /** Screens hook: R10's own section and carrier screens on fea-core states. */
+  /** Screens hook: R10's own section and carrier screens on fea-core states.
+      With a progressive seat, fea-core's seat profiles go in too, so R10's
+      terminal biaxial screen sees the same seat moments. */
   function r10Screens(solver, c) {
-    return (v) => ({ sectionAudit: solver.sectionChecks(c, v.mesh, v, v.ends, v.memberElements, v.elements, v.memberRest), carrierAudit: solver.carrierAudit(c, v.contacts) });
+    return (v) => ({ sectionAudit: solver.sectionChecks(c, v.mesh, v, v.ends, v.memberElements, v.elements, v.memberRest, v.seatProfiles ?? null), carrierAudit: solver.carrierAudit(c, v.contacts) });
   }
 
   /** Runs fea-core beside an R10 result. Never throws; never changes r10. */
@@ -132,7 +142,7 @@ const RGFeaCoreParity = (() => {
     }
   }
 
-  return Object.freeze({ SCHEMA, STEP_FIELDS, EXACT, tolerances, notComparable, compareRuns, shadow });
+  return Object.freeze({ SCHEMA, STEP_FIELDS, EXACT, tolerances, notComparable, compareRuns, r10Screens, shadow });
 })();
 
 /* Worker entry: same R10 call and messages as rg-worker-source, then the

@@ -1,12 +1,12 @@
 {
   "schema": "FeaCoreBundlePin.v1",
   "repository": "reallakshman19/Advanced_Analysis",
-  "pullRequest": 247,
-  "branch": "fea-core/phase3-pu-a1-adapter",
-  "commit": "157bf6f6c4a1e344aee69d723a2c7c2590a2e601",
+  "pullRequest": 248,
+  "branch": "fea-core/phase3b-coupled-seat",
+  "commit": "efbec85153442ea392b0e480d6dd83ba6eee9d82",
   "packagePath": "packages/fea-core",
   "entry": "adapters/pu-a1/run.js",
   "global": "FeaCorePuA1",
-  "bundleFolder": "converters/engineering-calculations/supports/fea-core/0.3.0-157bf6f",
-  "note": "Pinned to the newest fea-core draft (PR 247 head), which is not merged. To take a newer engine, change commit and bundleFolder and rebuild; keep older bundle folders for replay."
+  "bundleFolder": "converters/engineering-calculations/supports/fea-core/0.4.0-efbec85",
+  "note": "Pinned to the newest fea-core draft (PR 248 head, stacked on PR 247), which is not merged. To take a newer engine, change commit and bundleFolder and rebuild; keep older bundle folders for replay."
 }
