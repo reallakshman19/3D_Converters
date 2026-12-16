@@ -1,0 +1,14 @@
+/* Actual old/new worker source parity and paired complete solve profiling. */
+const fs=require('node:fs'),cp=require('node:child_process'),{performance}=require('node:perf_hooks');
+const app='converters/engineering-calculations/supports/pu-a1-r10.html',base='5de3aa5125129c6af44f343d9ae91c6535fb545a',cl='6dbf4988d572c6126d83c53edc06703991ca1721',get=(ref,p)=>cp.execFileSync('git',['show',ref+':'+p],{encoding:'utf8',maxBuffer:5000000});
+const worker=h=>new Function('self',h.match(/<script id="rg-worker-source"[^>]*>([\s\S]*?)<\/script>/)[1]+'\nreturn {RG,RGSolver};')({});
+const a=worker(get(base,app)),b=worker(fs.readFileSync(app,'utf8')),fixture=JSON.parse(fs.readFileSync(__dirname+'/history-fixture.json','utf8')),clone=x=>JSON.parse(JSON.stringify(x)),checks=[],timings=[],check=(id,pass,detail)=>checks.push({id,pass:!!pass,detail});
+for(const segments of [16,24,32]){const c=clone(fixture);c.analysis.segments=segments;const ref=a.RGSolver.run(c),expected=JSON.stringify(ref),oldMs=[],newMs=[];b.RGSolver.run(c);
+ for(let i=0;i<30;i++){for(const [w,list,name] of (i%2?[[b,newMs,'new'],[a,oldMs,'old']]:[[a,oldMs,'old'],[b,newMs,'new']])){const t=performance.now(),r=w.RGSolver.run(c);list.push(performance.now()-t);check(segments+'-'+i+'-'+name,r.status==='Completed selected path'&&JSON.stringify(r)===expected,r.steps.length);}}
+ timings.push({segments,rodNodes:b.RG.mesh(c).pts.length,steps:ref.steps.length,oldMs,newMs});}
+const s1=get(cl,'converters/engineering-calculations/supports/cl-a1/coupled-contact.mjs'),s2=get(cl,'converters/engineering-calculations/supports/cl-a1/vector-friction.mjs'),p=require('./contact-mechanics.js').coulomb;
+const f1=new Function('const finite=Number.isFinite,positive=x=>Number.isFinite(x)&&x>0;'+s1.slice(s1.indexOf('function frictionReturn('),s1.indexOf('\nfunction pipeSection('))+'\nreturn frictionReturn;')();
+const f2=new Function(s2.slice(s2.indexOf('export function vectorReturn('),s2.indexOf('\nfunction buildVector(')).replace('export function','function')+'\nreturn vectorReturn;')();
+const comparisons=[[-0.1,0.02,0,0.3],[-0.1,0.5,0,0.3],[-0.1,-0.5,0,0.3],[-0.1,-0.3,-30,0.3],[0.1,0.2,20,0.3],[-0.1,0,0,0]].map(([gap,ds,prev,mu],i)=>{const z=p(gap,ds,prev,1000,200,mu),rel=[ds-prev/200,0],cap=mu*z.p,x=f1(rel,200,cap),y=f2(rel,[0,0],200,cap),near=(a,b)=>Math.abs(a-b)<=1e-10;check('cross-'+i,near(z.t,-x.q[0])&&near(z.t,-y.force[0])&&near(z.plastic,x.plastic[0])&&near(z.plastic,y.slip[0]),null);return {gap,ds,prev,mu,cap,pu:z,clCoupled:x,clVector:y};});
+check('zero-cap-tangent-difference',comparisons.at(-1).clCoupled.tangent[0][0]===0&&comparisons.at(-1).clVector.tangent[0][0]===200,null);
+const out={scope:'Actual pinned PU-A1 and CL-A1 component source, not CL-A1 integration or physical measurements',base,cl,checks,comparisons,timings,passed:checks.filter(c=>c.pass).length,total:checks.length};console.log(JSON.stringify(out,null,2));if(out.passed!==out.total)process.exitCode=1;

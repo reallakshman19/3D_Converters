@@ -7,6 +7,7 @@ on:
       - 'converters/engineering-calculations/supports/pu-a1-external/**'
       - 'agents/pu-a1-external-benchmark-browser.py'
       - 'agents/pu-a1-common-fea-browser.py'
+      - 'agents/pu-a1-checkpoint-ui.py'
       - 'converters/engineering-calculations/common-fea/**'
       - '.github/workflows/pu-a1-external-benchmark-evidence.yml'
   workflow_dispatch:
@@ -37,6 +38,8 @@ jobs:
         run: node converters/engineering-calculations/common-fea/history-verification.cjs > pu-a1-external-benchmark-evidence/history-verification.json
       - name: Source-conditioned ring resolution sensitivity
         run: node converters/engineering-calculations/common-fea/ring-resolution.cjs > pu-a1-external-benchmark-evidence/ring-resolution.json
+      - name: Pinned cross-app scalar fixtures and extended full-solver timings
+        run: node converters/engineering-calculations/common-fea/scaling-cross-app.cjs > pu-a1-external-benchmark-evidence/scaling-cross-app.json
       - name: Check standalone source bundle
         run: python converters/engineering-calculations/supports/pu-a1-external/bundle-external-benchmarks.py
       - name: Execute independent mechanism verification
@@ -54,6 +57,9 @@ jobs:
       - name: Actual 12-case assembly sensitivity
         if: always()
         run: python agents/pu-a1-common-fea-browser.py
+      - name: Checkpoint UI export reopen resume
+        if: always()
+        run: python agents/pu-a1-checkpoint-ui.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
