@@ -3,6 +3,7 @@ import {createRunner} from './runner.mjs';
 import {filePicker,saveJson} from './ring-file-controls.mjs';
 import {fmt} from './dimension-canvas.mjs';
 import {checkRebuiltInstallation,installationSnapshot,newRotationCase,readRotationCase,rotationRequest,slipSummary,combinedFrictionUse} from './rotation-case.mjs';
+import {serviceComparison} from './operating-comparison.mjs';
 import {renderRotationOutput} from './rotation-output.mjs';
 
 const rotation={name:'Rotational Slip',label:'rotation',slug:'rotational-slip',motion:'pipe rotation'};
@@ -57,14 +58,14 @@ function stoppedMotion(history,mode){
   if(!rejected)return null;
   return mode===combinedSlip?{rotationRad:rejected.rotation,axialMm:rejected.axial}:rejected.rotation;
 }
-export function renderRotationAnalysis(root,openNormal,combined=false){
+export function renderRotationAnalysis(root,openNormal,combined=false,onResult){
   const mode=combined?combinedSlip:rotation;
   const doc=root.ownerDocument,view=layout(root,mode);
   let c=newRotationCase(null,combined),dirty=false,pending=null,result=null,stale=false;
   const say=msg=>{view.status.textContent=msg;};
   const runner=createRunner(data=>{
     const request=pending;pending=null;run.disabled=false;cancel.disabled=true;
-    if(data.error){say('Could not calculate: '+data.error);return;}
+    if(data.error){invalidate('Could not calculate: '+data.error);return;}
     if(!request)return;
     const verification=checkRebuiltInstallation(request.case.installation.reference,data);
     result={...request,data,verification};stale=false;
@@ -74,9 +75,11 @@ export function renderRotationAnalysis(root,openNormal,combined=false){
     say(!verification.matched?'Installation mismatch. No '+mode.name.toLowerCase()+' result accepted.':
       summary.stopped?'Incomplete '+(combined?'paired motion':'rotation')+' history. Only accepted steps are shown.':'Calculated with a matching rebuilt installation.');
     renderRotationOutput(view.output,result,{combined});
+    onResult?.(serviceComparison(result,combined));
   });
   function invalidate(message){
     runner.cancel();pending=null;run.disabled=false;cancel.disabled=true;exp.disabled=true;say(message);
+    onResult?.({status:'unavailable',message});
     if(result&&!stale){stale=true;renderRotationOutput(view.output,result,{stale,combined});}
   }
   const controls=fields(view.input,mode,(key,value)=>{
@@ -94,6 +97,12 @@ export function renderRotationAnalysis(root,openNormal,combined=false){
     replace(newRotationCase(installation,combined),'Installation inputs copied. Enter friction and '+mode.motion+'.',true);
     return true;
   }
+  function useTwist(next){
+    if(combined||!confirm())return false;
+    replace(readRotationCase({...newRotationCase(),...next}),
+      'Copied the installation, friction settings and signed twist from Combined Slip. Review, then run Rotational Slip.',true);
+    return true;
+  }
   action(view.files,'New '+mode.label+' case',()=>{if(confirm())replace(newRotationCase(null,combined),'New blank '+mode.label+' case.',false);});
   const file=filePicker(view.files,'Open saved '+mode.label+' case',raw=>{
     const next=readRotationCase(raw,combined);if(confirm())replace(next,'Opened editable '+mode.label+' case.',false);
@@ -108,11 +117,12 @@ export function renderRotationAnalysis(root,openNormal,combined=false){
     try{
       pending=rotationRequest(c,combined);
       exp.disabled=true;run.disabled=true;cancel.disabled=false;say('Rebuilding installation and calculating '+mode.motion+'…');
+      onResult?.({status:'pending',message:'Running '+mode.name+'…'});
       runner.run(pending.kind,pending.input,{analysis:true});
     }catch(e){invalidate('Cannot run: '+e.message);}
   });
   const cancel=action(view.actions,'Cancel '+mode.label+' run',()=>invalidate(mode.name+' run cancelled.'));cancel.disabled=true;
   const exp=action(view.actions,'Export '+mode.label+' result',()=>{if(result&&!stale&&result.verification.matched)exportRotation(doc,result,mode);});exp.disabled=true;
   formatSnapshot(view.installed,null,mode);renderRotationOutput(view.output,null,{combined});
-  return {useInstallation,close:()=>runner.cancel()};
+  return {useInstallation,useTwist,close:()=>runner.cancel()};
 }

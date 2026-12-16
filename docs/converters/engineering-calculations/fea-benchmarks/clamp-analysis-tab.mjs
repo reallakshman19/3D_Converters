@@ -6,6 +6,7 @@ import {clampNames,clampCatalog,clampDesign,clampFixture,clampIssues,clampReques
 import {bindClampDrawing} from './clamp-setup-drawing.mjs';
 import {addClampSources,refreshClampInputs,renderClampInputs} from './clamp-analysis-inputs.mjs';
 import {installationSnapshot} from './rotation-case.mjs';
+import {normalComparison} from './operating-comparison.mjs';
 import {renderClampOutput} from './clamp-analysis-output.mjs';
 
 function layout(root,module){
@@ -30,7 +31,7 @@ function clampReceipt(result){
     resolution:data.warning?'diagnostic-only':'calculated',...request,values:data.values,diagnostics:data.diagnostics,
     contactProfile:data.profile??null,independentPipe:data.independentPipe??null};
 }
-export function renderClampAnalysis(root,module,onSlip){
+export function renderClampAnalysis(root,module,onSlip,onResult){
   const doc=root.ownerDocument,view=layout(root,module);
   let transfer=null;
   let c=newClampCase(module),ui,selected='',pending=null,result=null,dirty=false,stale=false,submitted=false;
@@ -51,16 +52,18 @@ export function renderClampAnalysis(root,module,onSlip){
   }
   const runner=createRunner(data=>{
     const request=pending;pending=null;run.disabled=false;cancel.disabled=true;
-    if(data.error){say('Could not calculate: '+data.error);return;}
+    if(data.error){invalidate('Could not calculate: '+data.error);return;}
     if(!request)return;
     result={...request,data};stale=false;
     exportBtn.disabled=false;exportBtn.textContent=data.warning?'Export diagnostics':'Export results';
     say(data.warning?'Unresolved · diagnostic result only.':'Calculated · numerical result, not a physical validation.');
     renderClampOutput(view.values,result,stale);
     updateTransfer();
+    onResult?.(normalComparison(clampReceipt(result)));
   });
   function invalidate(message){
     runner.cancel();pending=null;run.disabled=false;cancel.disabled=true;exportBtn.disabled=true;say(message);
+    onResult?.({status:'unavailable',message});
     if(!result||!stale){stale=!!result;renderClampOutput(view.values,result,stale);}
     updateTransfer();
   }
@@ -87,6 +90,7 @@ export function renderClampAnalysis(root,module,onSlip){
     try{
       const req=clampRequest(c);pending={...req,case:readClampCase(c,module)};
       run.disabled=true;cancel.disabled=false;exportBtn.disabled=true;say('Running analysis…');
+      onResult?.({status:'pending',message:'Running Normal Contact…'});
       updateTransfer();runner.run(req.kind,req.input,{analysis:true});
     }catch(e){invalidate('Cannot run: '+e.message);const [key]=Object.keys(clampIssues(c));if(key)focus(key);}
   });

@@ -260,7 +260,7 @@ test('benchmark copy produces a normal editable case with no verdict or saved re
   }
 });
 test('editable analysis sources, UI and worker remain in Pages parity',async()=>{
-  for(const n of ['workbench.mjs','dimension-canvas.mjs','ring-setup-drawing.mjs','clamp-case.mjs','clamp-setup-drawing.mjs','clamp-analysis-tab.mjs','clamp-analysis-inputs.mjs','clamp-analysis-output.mjs','rotation-case.mjs','rotation-analysis-tab.mjs','rotation-output.mjs','slip-figure.mjs','installation-result.mjs','ring-case.mjs','ring-sources.mjs','ring-input-view.mjs','ring-file-controls.mjs','ring-analysis-tab.mjs','ring-output-view.mjs','ring-pressure-result.mjs','pressure-worker.mjs','platen-worker.js','runner.mjs','tab.css']){
+  for(const n of ['workbench.mjs','dimension-canvas.mjs','ring-setup-drawing.mjs','clamp-case.mjs','clamp-setup-drawing.mjs','clamp-analysis-tab.mjs','clamp-analysis-inputs.mjs','clamp-analysis-output.mjs','rotation-case.mjs','rotation-analysis-tab.mjs','rotation-output.mjs','operating-comparison.mjs','operating-comparison-view.mjs','slip-figure.mjs','installation-result.mjs','ring-case.mjs','ring-sources.mjs','ring-input-view.mjs','ring-file-controls.mjs','ring-analysis-tab.mjs','ring-output-view.mjs','ring-pressure-result.mjs','pressure-worker.mjs','platen-worker.js','runner.mjs','tab.css']){
     const p='converters/engineering-calculations/fea-benchmarks/'+n;assert.deepEqual(await asset(p),await asset('docs/'+p),n);
   }
   const nav=String(await asset('core/engineering-tabs-extension.js'));
@@ -360,4 +360,63 @@ test('Combined Slip measures the resultant against one local cap, including the 
   const pair=combinedFrictionUse([{traction:[{force:[4,4],cap:5}]}]);
   assert.ok(pair.peak>1&&pair.excess>0,'two individually under-cap components exceed one shared cap');
   assert.deepEqual(combinedFrictionUse([{traction:[{force:[0,0],cap:0}]}]),{peak:null,excess:0});
+});
+
+import {normalComparison,serviceComparison,compareOperatingCases,matchingTwistCase} from '../converters/engineering-calculations/fea-benchmarks/operating-comparison.mjs';
+function operatingState(){
+  const normal=normalComparison(rotationReceipt());
+  const build=(combined)=>{
+    const history=combined?'0,0\n.001,.02\n-.001,-.02':'0,.001,-.001';
+    const req=rotationRequest({...newRotationCase(normal.installation,combined),history,mu:.3,kt:100,capTolerance:1e-6},combined);
+    const data={history:[0,1,2].map(i=>({accepted:true,sliding:i===1?1:0,
+      rotation:[0,.001,-.001][i],torque:[0,-2500,2700][i],axialForce:combined?[0,-350,333][i]:undefined}))};
+    return {...req,data,verification:{matched:true}};
+  };
+  const r=build(false),c=build(true);
+  return {state:{normal,rotation:serviceComparison(r,false),combined:serviceComparison(c,true)},r,c};
+}
+test('one-joint comparison aligns signed motion in order and copies twist explicitly',()=>{
+  const {state}=operatingState();
+  const {rows}=compareOperatingCases(state);
+  assert.deepEqual(rows[1],{twist:.001,axial:.02,rotationTorque:-2.5,combinedTorque:-2.5,axialForce:-350});
+  assert.equal(rows[2].combinedTorque,2.7);
+  assert.equal(state.combined.torque,2.7);
+  assert.equal(state.combined.axial,350);
+  assert.equal(matchingTwistCase(state.combined).history,'0\n0.001\n-0.001');
+  assert.deepEqual(matchingTwistCase(state.combined).installation,state.normal.installation);
+});
+test('one-joint comparison rejects unrelated installation, friction, history, mismatch and partial results',()=>{
+  const {state,c,r}=operatingState();
+  const withCombined=combined=>compareOperatingCases({...state,combined});
+  for(const changes of [{input:{...r.case.installation.input,closeLeft:2}},
+    {reference:{...r.case.installation.reference,right:1}}]){
+    assert.match(withCombined({...state.combined,installation:{...c.case.installation,...changes}}).reason,/Different installations/);
+  }
+  for(const [key,value] of [['mu',.2],['kt',1],['capTolerance',1e-5]]){
+    assert.match(withCombined({...state.combined,settings:{...state.combined.settings,[key]:value}}).reason,/Different friction/);
+  }
+  assert.match(withCombined({...state.combined,motion:[c.input.path[0],c.input.path[2],c.input.path[1]]}).reason,/Different twist/);
+  const partial=serviceComparison({...c,data:{history:[c.data.history[0],{...c.data.history[1],accepted:false},c.data.history[2]]}},true);
+  assert.equal(partial.accepted,1);assert.equal(partial.torque,0);assert.equal(partial.firstSliding,null);
+  assert.match(withCombined(partial).reason,/completion/);
+  assert.equal(matchingTwistCase(partial),null);
+  assert.match(withCombined(serviceComparison({...c,verification:{matched:false}},true)).reason,/completion/);
+  assert.match(compareOperatingCases({...state,normal:normalComparison(rotationReceipt('segment'))}).reason,/completion/);
+  assert.match(compareOperatingCases({...state,rotation:{status:'unavailable'}}).reason,/completion/);
+});
+test('production solver control: with zero axial motion both service modes agree at each twist',()=>{
+  const {input}=rotationReceipt();
+  const params={...input,mu:.3,kt:100,capTolerance:1e-6};
+  const history=[0,.0002,.0006,0,-.0005,0];
+  const a=solveFriction({...params,history});
+  const b=solveVector({...params,path:history.map(twist=>[twist,0])});
+  assert.ok(a.converged&&b.converged);
+  assert.equal(a.steps.length,history.length);assert.equal(b.steps.length,history.length);
+  for(const [i,s] of a.steps.entries()){
+    const t=b.steps[i];
+    assert.ok(s.accepted&&t.accepted);
+    assert.equal(s.sliding,t.sliding);
+    assert.ok(Math.abs(t.torque-s.torque)<.1,'torque mismatch exceeds 0.0001 N·m');
+    assert.ok(Math.abs(t.axialForce)<1e-6,'zero axial motion produced an axial reaction');
+  }
 });

@@ -596,6 +596,97 @@ def combined_analysis(page):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
 
+def comparison_analysis(page):
+    def accept_replace(dialog):
+        dialog.accept()
+    page.on('dialog',accept_replace)
+    chooser=page.get_by_label('What do you want to check?')
+    compare=page.get_by_role('button',name='Compare checks')
+    analysis=page.get_by_role('button',name='Analysis',exact=True)
+    pane=page.locator('[data-operating-comparison]')
+    normal=page.locator('[data-editable-module=normal]')
+    rotation=page.locator('[data-editable-module=rotation]')
+    combined=page.locator('[data-editable-module=combined]')
+    like=pane.get_by_role('heading',name='Like-for-like service comparison')
+    copy_twist=pane.get_by_role('button',name='Copy Combined Slip twist into Rotational Slip')
+    compare.click()
+    expect(like).to_have_count(0)
+    if combined.count():
+        expect(pane.locator('.ring-canvas').filter(has=page.get_by_role('heading',name='Combined Slip',exact=True)).get_by_text('Incomplete history.',exact=False)).to_be_visible()
+        expect(copy_twist).to_have_count(0)
+    pane.get_by_role('button',name='Open Normal Contact',exact=True).click()
+    expect(chooser).to_have_value('normal')
+    normal.get_by_label('Example case inputs').select_option('CL-NORMAL-SYMMETRIC')
+    normal.get_by_role('button',name='Copy as editable inputs').click()
+    run_normal=normal.get_by_role('button',name='Run clamp analysis')
+    run_normal.click()
+    bridge=normal.get_by_role('button',name='Use in Combined Slip')
+    expect(bridge).to_be_enabled(timeout=25000)
+    bridge.click()
+    for label,value in [('Friction coefficient μ','0.3'),('Tangential stiffness (N/mm³)','100'),('Cap iteration tolerance','0.000001')]:
+        combined.get_by_label(label).fill(value)
+    motion='0,0\n0.0002,0.015\n0.0006,0.05\n0,0.02\n-0.0005,-0.04\n0,0'
+    combined.get_by_label('Pipe motion pairs (rad, mm)').fill(motion)
+    combined.get_by_role('button',name='Run Combined Slip').click()
+    expect(combined.get_by_role('status')).to_contain_text('matching rebuilt installation',timeout=25000)
+    with page.expect_download() as combined_json:
+        combined.get_by_role('button',name='Export combined slip result').click()
+    compare.click()
+    expect(like).to_have_count(0)
+    copy_twist.click()
+    expect(chooser).to_have_value('rotation')
+    history=rotation.get_by_label('Signed pipe rotations (rad)')
+    expect(history).to_have_value('0\n0.0002\n0.0006\n0\n-0.0005\n0')
+    expect(rotation.get_by_label('Friction coefficient μ')).to_have_value('0.3')
+    run_rotation=rotation.get_by_role('button',name='Run Rotational Slip')
+    run_rotation.click()
+    expect(rotation.get_by_role('status')).to_contain_text('matching rebuilt installation',timeout=25000)
+    with page.expect_download() as twist_json:
+        rotation.get_by_role('button',name='Export rotation result').click()
+    compare.click()
+    expect(like).to_be_visible()
+    expect(pane.get_by_text('Total normal contact:',exact=False)).to_be_visible()
+    pane.get_by_text('Show signed reactions at each tested step',exact=True).click()
+    t=json.loads(Path(twist_json.value.path()).read_text())['acceptedHistory']
+    c=json.loads(Path(combined_json.value.path()).read_text())['acceptedHistory']
+    assert len(t)==len(c)==6
+    for i,(a,b) in enumerate(zip(t,c)):
+        cells=pane.locator('tbody tr').nth(i).locator('td > span:last-child').all_text_contents()
+        ref=[i+1,a['rotation'],b['axial'],a['torque']/1000,b['torque']/1000,b['axialForce']]
+        assert len(cells)==6 and all(math.isclose(float(x),y,rel_tol=6e-7,abs_tol=1e-9) for x,y in zip(cells,ref)), (cells,ref)
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    if os.environ.get('FEA_SCREENSHOT_DIR'):
+        pane.get_by_text('Show signed reactions at each tested step',exact=True).click()
+        pane.screenshot(path=str(Path(os.environ['FEA_SCREENSHOT_DIR'])/f'compare-checks-{page.viewport_size["width"]}.png'))
+    print(f'comparison {page.viewport_size["width"]}px: first sampled sliding twist {next((i+1 for i,s in enumerate(t) if s["sliding"]),None)}, combined {next((i+1 for i,s in enumerate(c) if s["sliding"]),None)}; max combined |axial| {max(abs(s["axialForce"]) for s in c):.3f} N')
+    analysis.click()
+    friction=rotation.get_by_label('Friction coefficient μ')
+    friction.fill('0.2')
+    compare.click()
+    expect(pane.get_by_text('Inputs changed. Run again to calculate.',exact=True)).to_be_visible()
+    expect(like).to_have_count(0)
+    analysis.click()
+    run_rotation.click()
+    expect(rotation.get_by_role('status')).to_contain_text('matching rebuilt installation',timeout=25000)
+    compare.click()
+    expect(pane.get_by_text('Different friction inputs.',exact=False)).to_be_visible()
+    analysis.click()
+    friction.fill('0.3')
+    history.fill('0\n0.0002')
+    run_rotation.click()
+    expect(rotation.get_by_role('status')).to_contain_text('matching rebuilt installation',timeout=25000)
+    compare.click()
+    expect(pane.get_by_text('Different twist histories.',exact=False)).to_be_visible()
+    pane.get_by_role('button',name='Open Normal Contact',exact=True).click()
+    normal.get_by_label('Left bolt closure (mm)').fill('1.02')
+    run_normal.click()
+    expect(bridge).to_be_enabled(timeout=25000)
+    compare.click()
+    expect(pane.get_by_text('Different installations.',exact=False)).to_be_visible()
+    expect(like).to_have_count(0)
+    page.remove_listener('dialog',accept_replace)
+
+
 def main():
     launch = {}
     if os.environ.get('FEA_CHROME_EXECUTABLE'):
@@ -623,6 +714,7 @@ def main():
                     clamp_analysis(page)
                     rotation_analysis(page)
                     combined_analysis(page)
+                    comparison_analysis(page)
                     assert not errors, errors
                     print(f'{prefix or "root"}: editable Pipe Ring, Split Clamp, Normal Contact, Rotational Slip and Combined Slip workflows + 35 cases and falsifiers passed at {width}px')
                     page.close()

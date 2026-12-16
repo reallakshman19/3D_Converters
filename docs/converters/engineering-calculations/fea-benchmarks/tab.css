@@ -109,3 +109,16 @@
 :is([data-editable-module=rotation],[data-editable-module=combined]) .ring-inspector label{display:block;margin-top:.4rem}
 :is([data-editable-module=rotation],[data-editable-module=combined]) .ring-canvas>label{display:block;margin:.55rem 0}
 :is([data-editable-module=rotation],[data-editable-module=combined]) .ring-results p{margin:.45rem 0}
+
+[data-operating-comparison]>h3{margin:.85rem 0 .35rem}
+[data-operating-comparison] p{line-height:1.4}
+[data-operating-comparison]>p{margin:0 0 .85rem}
+.fea-operating-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.fea-operating-cards .ring-canvas{display:flex;flex-direction:column;gap:.3rem}
+.fea-operating-cards h4,.fea-operating-cards p{margin:0}
+.fea-operating-cards h4{margin-bottom:.25rem}
+.fea-operating-cards button{align-self:flex-start;margin-top:auto}
+.fea-operating-cards p:has(+button){margin-bottom:.45rem}
+[data-operating-comparison] .ring-results h4{margin:0 0 .35rem}
+[data-operating-comparison] .ring-results p+p{margin-top:.35rem}
+@media (max-width:760px){.fea-operating-cards{grid-template-columns:1fr}}
