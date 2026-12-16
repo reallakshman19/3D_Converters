@@ -1482,6 +1482,15 @@ function progressiveSeatProfile(P,s,j){
  return {force_N:P,moment_Nmm:M,relativeTilt_rad:beta,flangeSlope_rad:flange,rodSlope_rad:rod,contactFraction:a0/A,contactArea_mm2:a0,fullContact:a0===A,minPressure_MPa:Math.max(0,k*(delta-Math.abs(beta)*ro)),maxPressure_MPa:k*(delta+Math.abs(beta)*ro),displacement_mm:displacement,energy_Nmm:energy,tangent_mm_N:tangent,forceResidual_N:k*(delta*a0+beta*a1)-P,angleResidual_rad:flange-rod-beta,flangeK_Nmm_rad:Kf,enteredK_Nmm_rad:Kr,seatK_N_mm3:k};
 }
 /* COMMON-FEA:progressiveSeatProfile:END */
+/* COMMON-FEA:progressiveSeatDisplacement:BEGIN */
+function progressiveSeatDisplacement(d,s,j){
+ // Displacement-controlled equilibrium; tension continuation is numerical only.
+ if(d<=0){const q=progressiveSeatProfile(0,s,j);return {...q,force_N:d/s.compliance_mm_N,displacement_mm:d};}
+ const minC=s.lever_mm**3/(12*s.EI_Nmm2);let lo=0,hi=d/minC,p=Math.min(hi,d/s.compliance_mm_N),q=progressiveSeatProfile(p,s,j);
+ while(q.displacement_mm<d&&p===hi){hi*=2;p=hi;q=progressiveSeatProfile(p,s,j);}
+ for(let n=0;n<40;n++){const e=q.displacement_mm-d;if(Math.abs(e)<=1e-12*Math.max(1,d))return q;if(e>0)hi=p;else lo=p;const next=p-e/q.tangent_mm_N;p=Number.isFinite(next)&&next>lo&&next<hi?next:(lo+hi)/2;q=progressiveSeatProfile(p,s,j);}return q;
+}
+/* COMMON-FEA:progressiveSeatDisplacement:END */
 /* COMMON-FEA:seatAxialCompliance:BEGIN */
 function seatAxialCompliance(c){
  const g=c.geometry,mat=c.materials,s=g.sectionData;
@@ -1804,7 +1813,8 @@ function model(c){const m=mesh(c),mass=massData(c,m),R=m.R,N=m.pts.length,last=N
   const memberWeight=xs.map((_,i)=>((memberEls[i-1]?.L||0)+(memberEls[i]?.L||0))/2);
   const zero={ring:ring.modes.map(()=>0),member:rest.map(p=>p.slice()),nodes:m.pts.map(p=>p.slice()),tx:0,ty:0,theta:0,draw:[0,0],seatGap:[0,0],guideOffset:[0,0],seatOpen:[false,false],guideSide:[0,0],t:Array(N+1).fill(0),gravity:0,payload:0,torque:0,vertical:0,D:0,work:0,energy:0};
   // Exact unilateral axial seating; independent lateral guide at equivalent rod-end plane.
-  const clearance=ct.guideClearance_mm,seatCompliance=seatAxialCompliance(c);
+  const clearance=ct.guideClearance_mm,seatCompliance=seatAxialCompliance(c),seatCache=[null,null];
+  function seatFromDisplacement(d,j){const old=seatCache[j];if(old?.d===d)return old.profile;const profile=progressiveSeatDisplacement(d,seatCompliance,j);seatCache[j]={d,profile};return profile;}
   function layout(stage,active){let ids=[],count=0;for(let i=0;i<N;i++){
    if(i===0||i===last){const j=i===0?0:1;ids.push([clearance>0&&active.guide[j]===0?count++:-1,active.seat[j]?count++:-1,count++]);}
    else ids.push([count++,count++,count++]);}
@@ -1833,7 +1843,7 @@ function model(c){const m=mesh(c),mass=massData(c,m),R=m.R,N=m.pts.length,last=N
    br[2]-=stage.torque;
    const residual=Array(L.count).fill(0),rawLeg=[],guideForce=[];for(let i=0;i<N;i++)for(let j=0;j<3;j++){let k=L.ids[i][j];if(k>=0)residual[k]=f[i][j]/(j===2?R:1);}
    for(let j=0;j<2;j++){const i=j?last:0,p=s.nodes[i],v=f[i],a=[p[0]-s.tx,p[1]-s.ty];const axial=-dot(v,n),lateral=dot(v,t);rawLeg[j]=axial;guideForce[j]=lateral;const ids=L.ids[i];if(L.seatFlex[j]>=0){const d=s.seatFlex[j],C=seatCompliance.compliance_mm_N;
-    if(seatCompliance.progressive){const q=progressiveSeatProfile(Math.max(0,axial),seatCompliance,j);residual[L.seatFlex[j]]=(d-(axial>0?q.displacement_mm:axial*C))/C;elastic+=q.energy_Nmm;}
+    if(seatCompliance.progressive){const q=seatFromDisplacement(d,j);residual[L.seatFlex[j]]=q.force_N-axial;elastic+=q.energy_Nmm;}
     else{residual[L.seatFlex[j]]=d/C-axial;elastic+=.5*d*d/C;}}if(ids[0]>=0)residual[ids[0]]=lateral;if(ids[1]>=0)residual[ids[1]]=axial;
     const transmitted=[(ids[0]>=0?0:lateral)*t[0]-(ids[1]>=0?0:axial)*n[0],(ids[0]>=0?0:lateral)*t[1]-(ids[1]>=0?0:axial)*n[1]];br[0]+=transmitted[0];br[1]+=transmitted[1];br[2]+=cross(a,transmitted);if(flexible){const fLocal=rot(transmitted,-s.theta);mf[ends[j]][0]+=fLocal[0];mf[ends[j]][1]+=fLocal[1];if(full)memberLoads.push({node:ends[j],key:j?'seat-guide-right':'seat-guide-left',force_N:fLocal.map(x=>-x),moment_Nmm:0});}leg[j]=ids[1]>=0?0:axial;if(L.draw[j]>=0)residual[L.draw[j]]=axial-stage.targets[j];}
    for(let i=0;i<xs.length;i++)for(let j=0;j<3;j++){const k=L.memberIds[i][j];if(k>=0)residual[k]=mf[i][j]/(j===2?R:1);}if(L.tx>=0)residual[L.tx]=br[0];residual[L.ty]=br[1];if(L.theta>=0)residual[L.theta]=br[2]/R;
@@ -1844,8 +1854,8 @@ function model(c){const m=mesh(c),mass=massData(c,m),R=m.R,N=m.pts.length,last=N
    const memberPath=flexible?memberEquilibriumAudit(s.member,mf,memberLoads,memberElements,mid):null;
    const sectionAudit=sectionChecks(c,m,{...s,leg,guideForce},ends,memberElements,elements,rest),carrier=carrierAudit(c,tc);
    if(seatCompliance){sectionAudit.seatFeedback={...seatCompliance,...(seatCompliance.active?{displacement_mm:s.seatFlex.slice(),force_N:s.seatFlex.map(d=>d/seatCompliance.compliance_mm_N),energy_Nmm:s.seatFlex.reduce((v,d)=>v+.5*d*d/seatCompliance.compliance_mm_N,0)}:{})};if(seatCompliance.active&&seatCompliance.progressive){
-    const profiles=leg.map((P,j)=>progressiveSeatProfile(Math.max(0,P),seatCompliance,j));
-    Object.assign(sectionAudit.seatFeedback,{profiles,force_N:leg.slice(),energy_Nmm:profiles.reduce((v,p)=>v+p.energy_Nmm,0),compatibilityError_mm:profiles.map((p,j)=>s.seatFlex[j]-p.displacement_mm)});
+    const profiles=leg.map((P,j)=>s.seatOpen[j]?progressiveSeatProfile(0,seatCompliance,j):seatFromDisplacement(s.seatFlex[j],j));
+    Object.assign(sectionAudit.seatFeedback,{profiles,force_N:profiles.map(p=>p.force_N),energy_Nmm:profiles.reduce((v,p)=>v+p.energy_Nmm,0),compatibilityError_mm:leg.map((P,j)=>s.seatFlex[j]-progressiveSeatProfile(Math.max(0,P),seatCompliance,j).displacement_mm),forceError_N:profiles.map((p,j)=>p.force_N-leg[j])});
     for(let j=0;j<2;j++){const h=sectionAudit.hardware?.[j],f=sectionAudit.flange?.[j],p=profiles[j];if(h&&f)h.compatibility={...p,status:p.fullContact?'Progressive annular seat — full contact':p.contactFraction>0?'Progressive annular seat — partial contact':'Open seat',flangeRootMoment_Nmm:leg[j]*f.lever_mm-p.moment_Nmm,flangeRootStress_MPa:6*Math.abs(leg[j]*f.lever_mm-p.moment_Nmm)/(f.width_mm*c.geometry.sectionData[9]**2),scope:seatCompliance.scope};}
    }if(seatCompliance.active){sectionAudit.limitations=sectionAudit.limitations.map(v=>v.startsWith('One-way physical-bearing-width strip')?seatCompliance.scope:v);for(const h of sectionAudit.hardware??[])if(h.compatibility)h.compatibility.scope=seatCompliance.scope;}}
    if(ring.ok){carrier.scope[1]='Coupled small-displacement inextensional ring (n≥2) with nominal radial/tangent contact directions; effective axial width entered. Not a 3D shell or qualified capacity.';carrier.warnings=carrier.warnings.filter(v=>!v.includes('no coupled shell/contact feedback'));carrier.warnings.push('Reduced ring feedback includes positive differential-pressure stiffness, not axial load spread, local indentation, breathing, rigid modes or shell buckling. Nominal contact directions are linearized; pressure-stiffened local stress remains unqualified.');carrier.feedback={active:true,modeAmplitudes_mm:s.ring.slice(),harmonics:g.carrierHarmonics,maxModalResidual_N:Math.max(0,...ringResidual.map(Math.abs)),strainEnergy_Nmm:.5*ring.modes.reduce((z,v,i)=>z+v.k*s.ring[i]**2,0),peakContactRadial_mm:Math.max(0,...tc.map(v=>Math.abs(v.carrierRadial_mm)))};}
@@ -2358,6 +2368,15 @@ function progressiveSeatProfile(P,s,j){
  return {force_N:P,moment_Nmm:M,relativeTilt_rad:beta,flangeSlope_rad:flange,rodSlope_rad:rod,contactFraction:a0/A,contactArea_mm2:a0,fullContact:a0===A,minPressure_MPa:Math.max(0,k*(delta-Math.abs(beta)*ro)),maxPressure_MPa:k*(delta+Math.abs(beta)*ro),displacement_mm:displacement,energy_Nmm:energy,tangent_mm_N:tangent,forceResidual_N:k*(delta*a0+beta*a1)-P,angleResidual_rad:flange-rod-beta,flangeK_Nmm_rad:Kf,enteredK_Nmm_rad:Kr,seatK_N_mm3:k};
 }
 /* COMMON-FEA:progressiveSeatProfile:END */
+/* COMMON-FEA:progressiveSeatDisplacement:BEGIN */
+function progressiveSeatDisplacement(d,s,j){
+ // Displacement-controlled equilibrium; tension continuation is numerical only.
+ if(d<=0){const q=progressiveSeatProfile(0,s,j);return {...q,force_N:d/s.compliance_mm_N,displacement_mm:d};}
+ const minC=s.lever_mm**3/(12*s.EI_Nmm2);let lo=0,hi=d/minC,p=Math.min(hi,d/s.compliance_mm_N),q=progressiveSeatProfile(p,s,j);
+ while(q.displacement_mm<d&&p===hi){hi*=2;p=hi;q=progressiveSeatProfile(p,s,j);}
+ for(let n=0;n<40;n++){const e=q.displacement_mm-d;if(Math.abs(e)<=1e-12*Math.max(1,d))return q;if(e>0)hi=p;else lo=p;const next=p-e/q.tangent_mm_N;p=Number.isFinite(next)&&next>lo&&next<hi?next:(lo+hi)/2;q=progressiveSeatProfile(p,s,j);}return q;
+}
+/* COMMON-FEA:progressiveSeatDisplacement:END */
 /* COMMON-FEA:seatAxialCompliance:BEGIN */
 function seatAxialCompliance(c){
  const g=c.geometry,mat=c.materials,s=g.sectionData;
@@ -2680,7 +2699,8 @@ function model(c){const m=mesh(c),mass=massData(c,m),R=m.R,N=m.pts.length,last=N
   const memberWeight=xs.map((_,i)=>((memberEls[i-1]?.L||0)+(memberEls[i]?.L||0))/2);
   const zero={ring:ring.modes.map(()=>0),member:rest.map(p=>p.slice()),nodes:m.pts.map(p=>p.slice()),tx:0,ty:0,theta:0,draw:[0,0],seatGap:[0,0],guideOffset:[0,0],seatOpen:[false,false],guideSide:[0,0],t:Array(N+1).fill(0),gravity:0,payload:0,torque:0,vertical:0,D:0,work:0,energy:0};
   // Exact unilateral axial seating; independent lateral guide at equivalent rod-end plane.
-  const clearance=ct.guideClearance_mm,seatCompliance=seatAxialCompliance(c);
+  const clearance=ct.guideClearance_mm,seatCompliance=seatAxialCompliance(c),seatCache=[null,null];
+  function seatFromDisplacement(d,j){const old=seatCache[j];if(old?.d===d)return old.profile;const profile=progressiveSeatDisplacement(d,seatCompliance,j);seatCache[j]={d,profile};return profile;}
   function layout(stage,active){let ids=[],count=0;for(let i=0;i<N;i++){
    if(i===0||i===last){const j=i===0?0:1;ids.push([clearance>0&&active.guide[j]===0?count++:-1,active.seat[j]?count++:-1,count++]);}
    else ids.push([count++,count++,count++]);}
@@ -2709,7 +2729,7 @@ function model(c){const m=mesh(c),mass=massData(c,m),R=m.R,N=m.pts.length,last=N
    br[2]-=stage.torque;
    const residual=Array(L.count).fill(0),rawLeg=[],guideForce=[];for(let i=0;i<N;i++)for(let j=0;j<3;j++){let k=L.ids[i][j];if(k>=0)residual[k]=f[i][j]/(j===2?R:1);}
    for(let j=0;j<2;j++){const i=j?last:0,p=s.nodes[i],v=f[i],a=[p[0]-s.tx,p[1]-s.ty];const axial=-dot(v,n),lateral=dot(v,t);rawLeg[j]=axial;guideForce[j]=lateral;const ids=L.ids[i];if(L.seatFlex[j]>=0){const d=s.seatFlex[j],C=seatCompliance.compliance_mm_N;
-    if(seatCompliance.progressive){const q=progressiveSeatProfile(Math.max(0,axial),seatCompliance,j);residual[L.seatFlex[j]]=(d-(axial>0?q.displacement_mm:axial*C))/C;elastic+=q.energy_Nmm;}
+    if(seatCompliance.progressive){const q=seatFromDisplacement(d,j);residual[L.seatFlex[j]]=q.force_N-axial;elastic+=q.energy_Nmm;}
     else{residual[L.seatFlex[j]]=d/C-axial;elastic+=.5*d*d/C;}}if(ids[0]>=0)residual[ids[0]]=lateral;if(ids[1]>=0)residual[ids[1]]=axial;
     const transmitted=[(ids[0]>=0?0:lateral)*t[0]-(ids[1]>=0?0:axial)*n[0],(ids[0]>=0?0:lateral)*t[1]-(ids[1]>=0?0:axial)*n[1]];br[0]+=transmitted[0];br[1]+=transmitted[1];br[2]+=cross(a,transmitted);if(flexible){const fLocal=rot(transmitted,-s.theta);mf[ends[j]][0]+=fLocal[0];mf[ends[j]][1]+=fLocal[1];if(full)memberLoads.push({node:ends[j],key:j?'seat-guide-right':'seat-guide-left',force_N:fLocal.map(x=>-x),moment_Nmm:0});}leg[j]=ids[1]>=0?0:axial;if(L.draw[j]>=0)residual[L.draw[j]]=axial-stage.targets[j];}
    for(let i=0;i<xs.length;i++)for(let j=0;j<3;j++){const k=L.memberIds[i][j];if(k>=0)residual[k]=mf[i][j]/(j===2?R:1);}if(L.tx>=0)residual[L.tx]=br[0];residual[L.ty]=br[1];if(L.theta>=0)residual[L.theta]=br[2]/R;
@@ -2720,8 +2740,8 @@ function model(c){const m=mesh(c),mass=massData(c,m),R=m.R,N=m.pts.length,last=N
    const memberPath=flexible?memberEquilibriumAudit(s.member,mf,memberLoads,memberElements,mid):null;
    const sectionAudit=sectionChecks(c,m,{...s,leg,guideForce},ends,memberElements,elements,rest),carrier=carrierAudit(c,tc);
    if(seatCompliance){sectionAudit.seatFeedback={...seatCompliance,...(seatCompliance.active?{displacement_mm:s.seatFlex.slice(),force_N:s.seatFlex.map(d=>d/seatCompliance.compliance_mm_N),energy_Nmm:s.seatFlex.reduce((v,d)=>v+.5*d*d/seatCompliance.compliance_mm_N,0)}:{})};if(seatCompliance.active&&seatCompliance.progressive){
-    const profiles=leg.map((P,j)=>progressiveSeatProfile(Math.max(0,P),seatCompliance,j));
-    Object.assign(sectionAudit.seatFeedback,{profiles,force_N:leg.slice(),energy_Nmm:profiles.reduce((v,p)=>v+p.energy_Nmm,0),compatibilityError_mm:profiles.map((p,j)=>s.seatFlex[j]-p.displacement_mm)});
+    const profiles=leg.map((P,j)=>s.seatOpen[j]?progressiveSeatProfile(0,seatCompliance,j):seatFromDisplacement(s.seatFlex[j],j));
+    Object.assign(sectionAudit.seatFeedback,{profiles,force_N:profiles.map(p=>p.force_N),energy_Nmm:profiles.reduce((v,p)=>v+p.energy_Nmm,0),compatibilityError_mm:leg.map((P,j)=>s.seatFlex[j]-progressiveSeatProfile(Math.max(0,P),seatCompliance,j).displacement_mm),forceError_N:profiles.map((p,j)=>p.force_N-leg[j])});
     for(let j=0;j<2;j++){const h=sectionAudit.hardware?.[j],f=sectionAudit.flange?.[j],p=profiles[j];if(h&&f)h.compatibility={...p,status:p.fullContact?'Progressive annular seat — full contact':p.contactFraction>0?'Progressive annular seat — partial contact':'Open seat',flangeRootMoment_Nmm:leg[j]*f.lever_mm-p.moment_Nmm,flangeRootStress_MPa:6*Math.abs(leg[j]*f.lever_mm-p.moment_Nmm)/(f.width_mm*c.geometry.sectionData[9]**2),scope:seatCompliance.scope};}
    }if(seatCompliance.active){sectionAudit.limitations=sectionAudit.limitations.map(v=>v.startsWith('One-way physical-bearing-width strip')?seatCompliance.scope:v);for(const h of sectionAudit.hardware??[])if(h.compatibility)h.compatibility.scope=seatCompliance.scope;}}
    if(ring.ok){carrier.scope[1]='Coupled small-displacement inextensional ring (n≥2) with nominal radial/tangent contact directions; effective axial width entered. Not a 3D shell or qualified capacity.';carrier.warnings=carrier.warnings.filter(v=>!v.includes('no coupled shell/contact feedback'));carrier.warnings.push('Reduced ring feedback includes positive differential-pressure stiffness, not axial load spread, local indentation, breathing, rigid modes or shell buckling. Nominal contact directions are linearized; pressure-stiffened local stress remains unqualified.');carrier.feedback={active:true,modeAmplitudes_mm:s.ring.slice(),harmonics:g.carrierHarmonics,maxModalResidual_N:Math.max(0,...ringResidual.map(Math.abs)),strainEnergy_Nmm:.5*ring.modes.reduce((z,v,i)=>z+v.k*s.ring[i]**2,0),peakContactRadial_mm:Math.max(0,...tc.map(v=>Math.abs(v.carrierRadial_mm)))};}

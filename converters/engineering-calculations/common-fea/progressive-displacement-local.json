@@ -1,0 +1,2840 @@
+{
+  "regression": {
+    "schema": "progressive-seat-verification-1",
+    "scope": "Actual reduced elastic model and independent quadrature, not experimental validation",
+    "checks": [
+      {
+        "id": "CF1-six substructures / 24 independent pressure integrations",
+        "pass": true,
+        "detail": [
+          {
+            "i": 0,
+            "angle": 0,
+            "k": 100,
+            "Kr": 100000,
+            "P": 50,
+            "d": 0.002263887530900931,
+            "M": 6.334988218764642,
+            "area": 1,
+            "pressure": 0.11327003044084594,
+            "tangent": 0.00004527775061801861,
+            "energy": 0.05659718827252326,
+            "forceResidual": 0,
+            "angleResidual": -4.235164736271502e-22,
+            "quadratureRelative": 0.000007042659550698771,
+            "derivativeRelative": 7.587756872127463e-13,
+            "workRelative": 3.9060036322885424e-13
+          },
+          {
+            "i": 0,
+            "angle": 0,
+            "k": 100,
+            "Kr": 100000,
+            "P": 500,
+            "d": 0.022638875309009304,
+            "M": 63.34988218764642,
+            "area": 1,
+            "pressure": 1.1327003044084591,
+            "tangent": 0.00004527775061801861,
+            "energy": 5.659718827252326,
+            "forceResidual": 0,
+            "angleResidual": -3.049318610115481e-20,
+            "quadratureRelative": 0.000007042659550468892,
+            "derivativeRelative": 3.9061233602076294e-13,
+            "workRelative": 1.8221631461661902e-13
+          },
+          {
+            "i": 0,
+            "angle": 0,
+            "k": 100,
+            "Kr": 100000,
+            "P": 2000,
+            "d": 0.09055550123603721,
+            "M": 253.3995287505857,
+            "area": 1,
+            "pressure": 4.530801217633837,
+            "tangent": 0.00004527775061801861,
+            "energy": 90.55550123603722,
+            "forceResidual": 0,
+            "angleResidual": -1.2197274440461925e-19,
+            "quadratureRelative": 0.000007042659550468892,
+            "derivativeRelative": 3.9061233602076294e-13,
+            "workRelative": 1.8221631461661902e-13
+          },
+          {
+            "i": 0,
+            "angle": 0,
+            "k": 100,
+            "Kr": 100000,
+            "P": 5000,
+            "d": 0.22638875309009304,
+            "M": 633.4988218764641,
+            "area": 1,
+            "pressure": 11.327003044084593,
+            "tangent": 0.00004527775061801861,
+            "energy": 565.9718827252327,
+            "forceResidual": 0,
+            "angleResidual": 7.860465750519907e-19,
+            "quadratureRelative": 0.000007042659550744749,
+            "derivativeRelative": 8.410886315849378e-14,
+            "workRelative": 5.710772706369799e-13
+          },
+          {
+            "i": 1,
+            "angle": 0.2,
+            "k": 100,
+            "Kr": 100000,
+            "P": 50,
+            "d": 0.05415173477311774,
+            "M": 341.86729531365216,
+            "area": 0.8453305052002837,
+            "pressure": 0.2634255161979822,
+            "tangent": 0.00005123923475043102,
+            "energy": 0.6414674211432975,
+            "forceResidual": 0,
+            "angleResidual": 2.710505431213761e-19,
+            "quadratureRelative": 8.099829455602932e-7,
+            "derivativeRelative": 1.989053406960869e-8,
+            "workRelative": 1.6264488003241316e-8
+          },
+          {
+            "i": 1,
+            "angle": 0.2,
+            "k": 100,
+            "Kr": 100000,
+            "P": 500,
+            "d": 0.07455648725886922,
+            "M": 399.3807374082054,
+            "area": 1,
+            "pressure": 1.2783456520112615,
+            "tangent": 0.00004527775061801861,
+            "energy": 6.246203308441438,
+            "forceResidual": 0,
+            "angleResidual": 8.131516293641283e-20,
+            "quadratureRelative": 0.000006315828215355926,
+            "derivativeRelative": 1.1419050282905827e-12,
+            "workRelative": 2.101081306470855e-13
+          },
+          {
+            "i": 1,
+            "angle": 0.2,
+            "k": 100,
+            "Kr": 100000,
+            "P": 2000,
+            "d": 0.14247311318589712,
+            "M": 589.4303839711446,
+            "area": 1,
+            "pressure": 4.676446565236639,
+            "tangent": 0.00004527775061801861,
+            "energy": 91.14198571722632,
+            "forceResidual": 0,
+            "angleResidual": 1.1926223897340549e-18,
+            "quadratureRelative": 0.000006992847535040268,
+            "derivativeRelative": 3.9061233602076294e-13,
+            "workRelative": 1.8221631461661902e-13
+          },
+          {
+            "i": 1,
+            "angle": 0.2,
+            "k": 100,
+            "Kr": 100000,
+            "P": 5000,
+            "d": 0.278306365039953,
+            "M": 969.5296770970231,
+            "area": 1,
+            "pressure": 11.472648391687395,
+            "tangent": 0.00004527775061801861,
+            "energy": 566.5583672064217,
+            "forceResidual": 0,
+            "angleResidual": 8.131516293641283e-19,
+            "quadratureRelative": 0.000007034646782248898,
+            "derivativeRelative": 8.410886315849378e-14,
+            "workRelative": 5.710772706369799e-13
+          },
+          {
+            "i": 2,
+            "angle": -0.2,
+            "k": 100,
+            "Kr": 100000,
+            "P": 50,
+            "d": 0.055045962833876916,
+            "M": -329.3670953225477,
+            "area": 0.8766784457720512,
+            "pressure": 0.25644071093405907,
+            "tangent": 0.000049813989415242816,
+            "energy": 0.642006157962023,
+            "forceResidual": 1.4210854715202004e-14,
+            "angleResidual": 3.1170812458958252e-19,
+            "quadratureRelative": 7.722732548509911e-7,
+            "derivativeRelative": 1.461405247796784e-8,
+            "workRelative": 1.1699421056951135e-8
+          },
+          {
+            "i": 2,
+            "angle": -0.2,
+            "k": 100,
+            "Kr": 100000,
+            "P": 500,
+            "d": 0.07544101847880917,
+            "M": -272.68097303291256,
+            "area": 1,
+            "pressure": 1.2234303639151116,
+            "tangent": 0.00004527775061801861,
+            "energy": 6.246203308441439,
+            "forceResidual": 0,
+            "angleResidual": -3.5236570605778894e-19,
+            "quadratureRelative": 0.000006315829697472364,
+            "derivativeRelative": 1.1419050282905827e-12,
+            "workRelative": 2.101081306470855e-13
+          },
+          {
+            "i": 2,
+            "angle": -0.2,
+            "k": 100,
+            "Kr": 100000,
+            "P": 2000,
+            "d": 0.1433576444058371,
+            "M": -82.63132646997329,
+            "area": 1,
+            "pressure": 4.45678541285204,
+            "tangent": 0.00004527775061801861,
+            "energy": 91.14198571722632,
+            "forceResidual": 0,
+            "angleResidual": -1.2536087619363645e-19,
+            "quadratureRelative": 0.0000069928477533312645,
+            "derivativeRelative": 1.1419050282905827e-12,
+            "workRelative": 1.8221631461661902e-13
+          },
+          {
+            "i": 2,
+            "angle": -0.2,
+            "k": 100,
+            "Kr": 100000,
+            "P": 5000,
+            "d": 0.2791908962598929,
+            "M": 297.46796665590523,
+            "area": 1,
+            "pressure": 11.18135769648179,
+            "tangent": 0.00004527775061801861,
+            "energy": 566.5583672064217,
+            "forceResidual": 0,
+            "angleResidual": -5.149960319306146e-19,
+            "quadratureRelative": 0.000007034646285201682,
+            "derivativeRelative": 8.410886315849378e-14,
+            "workRelative": 6.89019806994381e-14
+          },
+          {
+            "i": 3,
+            "angle": 0.5,
+            "k": 10000,
+            "Kr": 1000000000,
+            "P": 50,
+            "d": 0.004868094899159958,
+            "M": 738.8224781029073,
+            "area": 0.006059830175061899,
+            "pressure": 45.528478082431654,
+            "tangent": 0.00004271865855400414,
+            "energy": 0.0729312326482483,
+            "forceResidual": 4.263256414560601e-14,
+            "angleResidual": 3.3653635433950058e-15,
+            "quadratureRelative": 0.00040924814261886607,
+            "derivativeRelative": 5.864760828070557e-8,
+            "workRelative": 4.273443168653642e-8
+          },
+          {
+            "i": 3,
+            "angle": 0.5,
+            "k": 10000,
+            "Kr": 1000000000,
+            "P": 500,
+            "d": 0.014540246836947407,
+            "M": 7218.354595771252,
+            "area": 0.024104511580853923,
+            "pressure": 114.18901100761047,
+            "tangent": 0.00001528931085763844,
+            "energy": 2.406151802508994,
+            "forceResidual": 4.547473508864641e-13,
+            "angleResidual": 6.539907504432563e-16,
+            "quadratureRelative": 0.00009013697233621373,
+            "derivativeRelative": 1.4605106173442157e-8,
+            "workRelative": 3.6239219390938948e-9
+          },
+          {
+            "i": 3,
+            "angle": 0.5,
+            "k": 10000,
+            "Kr": 1000000000,
+            "P": 2000,
+            "d": 0.03212368014200029,
+            "M": 28027.464392905087,
+            "area": 0.05545559422407951,
+            "pressure": 197.93300641953323,
+            "tangent": 0.000010016282730754275,
+            "energy": 23.51686990284267,
+            "forceResidual": -2.7284841053187847e-12,
+            "angleResidual": -1.734723475976807e-17,
+            "quadratureRelative": 0.000029874408239376907,
+            "derivativeRelative": 1.0643588635667113e-9,
+            "workRelative": 1.3173515871997378e-10
+          },
+          {
+            "i": 3,
+            "angle": 0.5,
+            "k": 10000,
+            "Kr": 1000000000,
+            "P": 5000,
+            "d": 0.05899936987684813,
+            "M": 67869.18067884138,
+            "area": 0.09571131517495989,
+            "pressure": 285.764300698253,
+            "tangent": 0.000008322195971141701,
+            "energy": 116.38435581235825,
+            "forceResidual": 0,
+            "angleResidual": 2.7755575615628914e-17,
+            "quadratureRelative": 0.000013847853907374126,
+            "derivativeRelative": 3.99201034091157e-10,
+            "workRelative": 8.342651971242889e-11
+          },
+          {
+            "i": 4,
+            "angle": -0.5,
+            "k": 10000,
+            "Kr": 1000000000,
+            "P": 50,
+            "d": 0.008745598609399746,
+            "M": -738.7542399236047,
+            "area": 0.006115272751651517,
+            "pressure": 45.115286422971465,
+            "tangent": 0.00011969416201284957,
+            "energy": 0.1695710801794985,
+            "forceResidual": 4.263256414560601e-14,
+            "angleResidual": 3.0010716134398763e-16,
+            "quadratureRelative": 0.0002322684369652631,
+            "derivativeRelative": 6.615379590956658e-8,
+            "workRelative": 8.895075558778201e-10
+          },
+          {
+            "i": 4,
+            "angle": -0.5,
+            "k": 10000,
+            "Kr": 1000000000,
+            "P": 500,
+            "d": 0.052158614722696006,
+            "M": -7199.176833109711,
+            "area": 0.026591194812755122,
+            "pressure": 103.48262227343739,
+            "tangent": 0.00008883197234877075,
+            "energy": 11.727064998547869,
+            "forceResidual": 4.547473508864641e-13,
+            "angleResidual": 5.134781488891349e-16,
+            "quadratureRelative": 0.000019425803057339178,
+            "derivativeRelative": 9.469776375127255e-11,
+            "workRelative": 5.715843769001393e-10
+          },
+          {
+            "i": 4,
+            "angle": -0.5,
+            "k": 10000,
+            "Kr": 1000000000,
+            "P": 2000,
+            "d": 0.17394745883061435,
+            "M": -27138.340975565923,
+            "area": 0.09617365865387853,
+            "pressure": 113.75213876248763,
+            "tangent": 0.00007448347245822076,
+            "energy": 161.46111581916801,
+            "forceResidual": -4.547473508864641e-13,
+            "angleResidual": -3.5561831257524545e-17,
+            "quadratureRelative": 0.00000975412156279749,
+            "derivativeRelative": 7.694394255573365e-10,
+            "workRelative": 1.7255460693846072e-9
+          },
+          {
+            "i": 4,
+            "angle": -0.5,
+            "k": 10000,
+            "Kr": 1000000000,
+            "P": 5000,
+            "d": 0.27616453930041474,
+            "M": -20864.96659875514,
+            "area": 1,
+            "pressure": 20.095897659266072,
+            "tangent": 0.0000067179598917221805,
+            "energy": 454.20270486883004,
+            "forceResidual": -9.094947017729282e-13,
+            "angleResidual": 4.472333961502706e-19,
+            "quadratureRelative": 7.051897064957865e-7,
+            "derivativeRelative": 1.6509549908170956e-12,
+            "workRelative": 8.577094223060972e-13
+          },
+          {
+            "i": 5,
+            "angle": 0.5,
+            "k": 100,
+            "Kr": 0,
+            "P": 50,
+            "d": 0.0022722252992492735,
+            "M": 0,
+            "area": 1,
+            "pressure": 0.11052426603603845,
+            "tangent": 0.00004544450598498547,
+            "energy": 0.05680563248123184,
+            "forceResidual": 0,
+            "angleResidual": 0,
+            "quadratureRelative": 0.00000701425475523919,
+            "derivativeRelative": 4.902760886417905e-13,
+            "workRelative": 5.284961516103622e-13
+          },
+          {
+            "i": 5,
+            "angle": 0.5,
+            "k": 100,
+            "Kr": 0,
+            "P": 500,
+            "d": 0.022722252992492732,
+            "M": 0,
+            "area": 1,
+            "pressure": 1.1052426603603842,
+            "tangent": 0.00004544450598498547,
+            "energy": 5.680563248123184,
+            "forceResidual": 0,
+            "angleResidual": 0,
+            "quadratureRelative": 0.000007014254755277364,
+            "derivativeRelative": 8.230912437051957e-14,
+            "workRelative": 3.08585257466101e-13
+          },
+          {
+            "i": 5,
+            "angle": 0.5,
+            "k": 100,
+            "Kr": 0,
+            "P": 2000,
+            "d": 0.09088901196997093,
+            "M": 0,
+            "area": 1,
+            "pressure": 4.420970641441537,
+            "tangent": 0.00004544450598498547,
+            "energy": 90.88901196997094,
+            "forceResidual": 0,
+            "angleResidual": 0,
+            "quadratureRelative": 0.000007014254755277364,
+            "derivativeRelative": 8.230912437051957e-14,
+            "workRelative": 3.08585257466101e-13
+          },
+          {
+            "i": 5,
+            "angle": 0.5,
+            "k": 100,
+            "Kr": 0,
+            "P": 5000,
+            "d": 0.22722252992492734,
+            "M": 0,
+            "area": 1,
+            "pressure": 11.052426603603843,
+            "tangent": 0.00004544450598498547,
+            "energy": 568.0563248123183,
+            "forceResidual": 0,
+            "angleResidual": 0,
+            "quadratureRelative": 0.00000701425475533844,
+            "derivativeRelative": 8.230912437051957e-14,
+            "workRelative": 5.10593320616844e-14
+          }
+        ]
+      },
+      {
+        "id": "CF2-local tangent and energy derivative",
+        "pass": true,
+        "detail": [
+          {
+            "i": 0,
+            "angle": 0,
+            "k": 100,
+            "Kr": 100000,
+            "P": 50,
+            "d": 0.002263887530900931,
+            "M": 6.334988218764642,
+            "area": 1,
+            "pressure": 0.11327003044084594,
+            "tangent": 0.00004527775061801861,
+            "energy": 0.05659718827252326,
+            "forceResidual": 0,
+            "angleResidual": -4.235164736271502e-22,
+            "quadratureRelative": 0.000007042659550698771,
+            "derivativeRelative": 7.587756872127463e-13,
+            "workRelative": 3.9060036322885424e-13
+          },
+          {
+            "i": 0,
+            "angle": 0,
+            "k": 100,
+            "Kr": 100000,
+            "P": 500,
+            "d": 0.022638875309009304,
+            "M": 63.34988218764642,
+            "area": 1,
+            "pressure": 1.1327003044084591,
+            "tangent": 0.00004527775061801861,
+            "energy": 5.659718827252326,
+            "forceResidual": 0,
+            "angleResidual": -3.049318610115481e-20,
+            "quadratureRelative": 0.000007042659550468892,
+            "derivativeRelative": 3.9061233602076294e-13,
+            "workRelative": 1.8221631461661902e-13
+          },
+          {
+            "i": 0,
+            "angle": 0,
+            "k": 100,
+            "Kr": 100000,
+            "P": 2000,
+            "d": 0.09055550123603721,
+            "M": 253.3995287505857,
+            "area": 1,
+            "pressure": 4.530801217633837,
+            "tangent": 0.00004527775061801861,
+            "energy": 90.55550123603722,
+            "forceResidual": 0,
+            "angleResidual": -1.2197274440461925e-19,
+            "quadratureRelative": 0.000007042659550468892,
+            "derivativeRelative": 3.9061233602076294e-13,
+            "workRelative": 1.8221631461661902e-13
+          },
+          {
+            "i": 0,
+            "angle": 0,
+            "k": 100,
+            "Kr": 100000,
+            "P": 5000,
+            "d": 0.22638875309009304,
+            "M": 633.4988218764641,
+            "area": 1,
+            "pressure": 11.327003044084593,
+            "tangent": 0.00004527775061801861,
+            "energy": 565.9718827252327,
+            "forceResidual": 0,
+            "angleResidual": 7.860465750519907e-19,
+            "quadratureRelative": 0.000007042659550744749,
+            "derivativeRelative": 8.410886315849378e-14,
+            "workRelative": 5.710772706369799e-13
+          },
+          {
+            "i": 1,
+            "angle": 0.2,
+            "k": 100,
+            "Kr": 100000,
+            "P": 50,
+            "d": 0.05415173477311774,
+            "M": 341.86729531365216,
+            "area": 0.8453305052002837,
+            "pressure": 0.2634255161979822,
+            "tangent": 0.00005123923475043102,
+            "energy": 0.6414674211432975,
+            "forceResidual": 0,
+            "angleResidual": 2.710505431213761e-19,
+            "quadratureRelative": 8.099829455602932e-7,
+            "derivativeRelative": 1.989053406960869e-8,
+            "workRelative": 1.6264488003241316e-8
+          },
+          {
+            "i": 1,
+            "angle": 0.2,
+            "k": 100,
+            "Kr": 100000,
+            "P": 500,
+            "d": 0.07455648725886922,
+            "M": 399.3807374082054,
+            "area": 1,
+            "pressure": 1.2783456520112615,
+            "tangent": 0.00004527775061801861,
+            "energy": 6.246203308441438,
+            "forceResidual": 0,
+            "angleResidual": 8.131516293641283e-20,
+            "quadratureRelative": 0.000006315828215355926,
+            "derivativeRelative": 1.1419050282905827e-12,
+            "workRelative": 2.101081306470855e-13
+          },
+          {
+            "i": 1,
+            "angle": 0.2,
+            "k": 100,
+            "Kr": 100000,
+            "P": 2000,
+            "d": 0.14247311318589712,
+            "M": 589.4303839711446,
+            "area": 1,
+            "pressure": 4.676446565236639,
+            "tangent": 0.00004527775061801861,
+            "energy": 91.14198571722632,
+            "forceResidual": 0,
+            "angleResidual": 1.1926223897340549e-18,
+            "quadratureRelative": 0.000006992847535040268,
+            "derivativeRelative": 3.9061233602076294e-13,
+            "workRelative": 1.8221631461661902e-13
+          },
+          {
+            "i": 1,
+            "angle": 0.2,
+            "k": 100,
+            "Kr": 100000,
+            "P": 5000,
+            "d": 0.278306365039953,
+            "M": 969.5296770970231,
+            "area": 1,
+            "pressure": 11.472648391687395,
+            "tangent": 0.00004527775061801861,
+            "energy": 566.5583672064217,
+            "forceResidual": 0,
+            "angleResidual": 8.131516293641283e-19,
+            "quadratureRelative": 0.000007034646782248898,
+            "derivativeRelative": 8.410886315849378e-14,
+            "workRelative": 5.710772706369799e-13
+          },
+          {
+            "i": 2,
+            "angle": -0.2,
+            "k": 100,
+            "Kr": 100000,
+            "P": 50,
+            "d": 0.055045962833876916,
+            "M": -329.3670953225477,
+            "area": 0.8766784457720512,
+            "pressure": 0.25644071093405907,
+            "tangent": 0.000049813989415242816,
+            "energy": 0.642006157962023,
+            "forceResidual": 1.4210854715202004e-14,
+            "angleResidual": 3.1170812458958252e-19,
+            "quadratureRelative": 7.722732548509911e-7,
+            "derivativeRelative": 1.461405247796784e-8,
+            "workRelative": 1.1699421056951135e-8
+          },
+          {
+            "i": 2,
+            "angle": -0.2,
+            "k": 100,
+            "Kr": 100000,
+            "P": 500,
+            "d": 0.07544101847880917,
+            "M": -272.68097303291256,
+            "area": 1,
+            "pressure": 1.2234303639151116,
+            "tangent": 0.00004527775061801861,
+            "energy": 6.246203308441439,
+            "forceResidual": 0,
+            "angleResidual": -3.5236570605778894e-19,
+            "quadratureRelative": 0.000006315829697472364,
+            "derivativeRelative": 1.1419050282905827e-12,
+            "workRelative": 2.101081306470855e-13
+          },
+          {
+            "i": 2,
+            "angle": -0.2,
+            "k": 100,
+            "Kr": 100000,
+            "P": 2000,
+            "d": 0.1433576444058371,
+            "M": -82.63132646997329,
+            "area": 1,
+            "pressure": 4.45678541285204,
+            "tangent": 0.00004527775061801861,
+            "energy": 91.14198571722632,
+            "forceResidual": 0,
+            "angleResidual": -1.2536087619363645e-19,
+            "quadratureRelative": 0.0000069928477533312645,
+            "derivativeRelative": 1.1419050282905827e-12,
+            "workRelative": 1.8221631461661902e-13
+          },
+          {
+            "i": 2,
+            "angle": -0.2,
+            "k": 100,
+            "Kr": 100000,
+            "P": 5000,
+            "d": 0.2791908962598929,
+            "M": 297.46796665590523,
+            "area": 1,
+            "pressure": 11.18135769648179,
+            "tangent": 0.00004527775061801861,
+            "energy": 566.5583672064217,
+            "forceResidual": 0,
+            "angleResidual": -5.149960319306146e-19,
+            "quadratureRelative": 0.000007034646285201682,
+            "derivativeRelative": 8.410886315849378e-14,
+            "workRelative": 6.89019806994381e-14
+          },
+          {
+            "i": 3,
+            "angle": 0.5,
+            "k": 10000,
+            "Kr": 1000000000,
+            "P": 50,
+            "d": 0.004868094899159958,
+            "M": 738.8224781029073,
+            "area": 0.006059830175061899,
+            "pressure": 45.528478082431654,
+            "tangent": 0.00004271865855400414,
+            "energy": 0.0729312326482483,
+            "forceResidual": 4.263256414560601e-14,
+            "angleResidual": 3.3653635433950058e-15,
+            "quadratureRelative": 0.00040924814261886607,
+            "derivativeRelative": 5.864760828070557e-8,
+            "workRelative": 4.273443168653642e-8
+          },
+          {
+            "i": 3,
+            "angle": 0.5,
+            "k": 10000,
+            "Kr": 1000000000,
+            "P": 500,
+            "d": 0.014540246836947407,
+            "M": 7218.354595771252,
+            "area": 0.024104511580853923,
+            "pressure": 114.18901100761047,
+            "tangent": 0.00001528931085763844,
+            "energy": 2.406151802508994,
+            "forceResidual": 4.547473508864641e-13,
+            "angleResidual": 6.539907504432563e-16,
+            "quadratureRelative": 0.00009013697233621373,
+            "derivativeRelative": 1.4605106173442157e-8,
+            "workRelative": 3.6239219390938948e-9
+          },
+          {
+            "i": 3,
+            "angle": 0.5,
+            "k": 10000,
+            "Kr": 1000000000,
+            "P": 2000,
+            "d": 0.03212368014200029,
+            "M": 28027.464392905087,
+            "area": 0.05545559422407951,
+            "pressure": 197.93300641953323,
+            "tangent": 0.000010016282730754275,
+            "energy": 23.51686990284267,
+            "forceResidual": -2.7284841053187847e-12,
+            "angleResidual": -1.734723475976807e-17,
+            "quadratureRelative": 0.000029874408239376907,
+            "derivativeRelative": 1.0643588635667113e-9,
+            "workRelative": 1.3173515871997378e-10
+          },
+          {
+            "i": 3,
+            "angle": 0.5,
+            "k": 10000,
+            "Kr": 1000000000,
+            "P": 5000,
+            "d": 0.05899936987684813,
+            "M": 67869.18067884138,
+            "area": 0.09571131517495989,
+            "pressure": 285.764300698253,
+            "tangent": 0.000008322195971141701,
+            "energy": 116.38435581235825,
+            "forceResidual": 0,
+            "angleResidual": 2.7755575615628914e-17,
+            "quadratureRelative": 0.000013847853907374126,
+            "derivativeRelative": 3.99201034091157e-10,
+            "workRelative": 8.342651971242889e-11
+          },
+          {
+            "i": 4,
+            "angle": -0.5,
+            "k": 10000,
+            "Kr": 1000000000,
+            "P": 50,
+            "d": 0.008745598609399746,
+            "M": -738.7542399236047,
+            "area": 0.006115272751651517,
+            "pressure": 45.115286422971465,
+            "tangent": 0.00011969416201284957,
+            "energy": 0.1695710801794985,
+            "forceResidual": 4.263256414560601e-14,
+            "angleResidual": 3.0010716134398763e-16,
+            "quadratureRelative": 0.0002322684369652631,
+            "derivativeRelative": 6.615379590956658e-8,
+            "workRelative": 8.895075558778201e-10
+          },
+          {
+            "i": 4,
+            "angle": -0.5,
+            "k": 10000,
+            "Kr": 1000000000,
+            "P": 500,
+            "d": 0.052158614722696006,
+            "M": -7199.176833109711,
+            "area": 0.026591194812755122,
+            "pressure": 103.48262227343739,
+            "tangent": 0.00008883197234877075,
+            "energy": 11.727064998547869,
+            "forceResidual": 4.547473508864641e-13,
+            "angleResidual": 5.134781488891349e-16,
+            "quadratureRelative": 0.000019425803057339178,
+            "derivativeRelative": 9.469776375127255e-11,
+            "workRelative": 5.715843769001393e-10
+          },
+          {
+            "i": 4,
+            "angle": -0.5,
+            "k": 10000,
+            "Kr": 1000000000,
+            "P": 2000,
+            "d": 0.17394745883061435,
+            "M": -27138.340975565923,
+            "area": 0.09617365865387853,
+            "pressure": 113.75213876248763,
+            "tangent": 0.00007448347245822076,
+            "energy": 161.46111581916801,
+            "forceResidual": -4.547473508864641e-13,
+            "angleResidual": -3.5561831257524545e-17,
+            "quadratureRelative": 0.00000975412156279749,
+            "derivativeRelative": 7.694394255573365e-10,
+            "workRelative": 1.7255460693846072e-9
+          },
+          {
+            "i": 4,
+            "angle": -0.5,
+            "k": 10000,
+            "Kr": 1000000000,
+            "P": 5000,
+            "d": 0.27616453930041474,
+            "M": -20864.96659875514,
+            "area": 1,
+            "pressure": 20.095897659266072,
+            "tangent": 0.0000067179598917221805,
+            "energy": 454.20270486883004,
+            "forceResidual": -9.094947017729282e-13,
+            "angleResidual": 4.472333961502706e-19,
+            "quadratureRelative": 7.051897064957865e-7,
+            "derivativeRelative": 1.6509549908170956e-12,
+            "workRelative": 8.577094223060972e-13
+          },
+          {
+            "i": 5,
+            "angle": 0.5,
+            "k": 100,
+            "Kr": 0,
+            "P": 50,
+            "d": 0.0022722252992492735,
+            "M": 0,
+            "area": 1,
+            "pressure": 0.11052426603603845,
+            "tangent": 0.00004544450598498547,
+            "energy": 0.05680563248123184,
+            "forceResidual": 0,
+            "angleResidual": 0,
+            "quadratureRelative": 0.00000701425475523919,
+            "derivativeRelative": 4.902760886417905e-13,
+            "workRelative": 5.284961516103622e-13
+          },
+          {
+            "i": 5,
+            "angle": 0.5,
+            "k": 100,
+            "Kr": 0,
+            "P": 500,
+            "d": 0.022722252992492732,
+            "M": 0,
+            "area": 1,
+            "pressure": 1.1052426603603842,
+            "tangent": 0.00004544450598498547,
+            "energy": 5.680563248123184,
+            "forceResidual": 0,
+            "angleResidual": 0,
+            "quadratureRelative": 0.000007014254755277364,
+            "derivativeRelative": 8.230912437051957e-14,
+            "workRelative": 3.08585257466101e-13
+          },
+          {
+            "i": 5,
+            "angle": 0.5,
+            "k": 100,
+            "Kr": 0,
+            "P": 2000,
+            "d": 0.09088901196997093,
+            "M": 0,
+            "area": 1,
+            "pressure": 4.420970641441537,
+            "tangent": 0.00004544450598498547,
+            "energy": 90.88901196997094,
+            "forceResidual": 0,
+            "angleResidual": 0,
+            "quadratureRelative": 0.000007014254755277364,
+            "derivativeRelative": 8.230912437051957e-14,
+            "workRelative": 3.08585257466101e-13
+          },
+          {
+            "i": 5,
+            "angle": 0.5,
+            "k": 100,
+            "Kr": 0,
+            "P": 5000,
+            "d": 0.22722252992492734,
+            "M": 0,
+            "area": 1,
+            "pressure": 11.052426603603843,
+            "tangent": 0.00004544450598498547,
+            "energy": 568.0563248123183,
+            "forceResidual": 0,
+            "angleResidual": 0,
+            "quadratureRelative": 0.00000701425475533844,
+            "derivativeRelative": 8.230912437051957e-14,
+            "workRelative": 5.10593320616844e-14
+          }
+        ]
+      },
+      {
+        "id": "CF3-zero inclination / partial and full contact",
+        "pass": true,
+        "detail": [
+          [
+            0,
+            50,
+            1
+          ],
+          [
+            0,
+            500,
+            1
+          ],
+          [
+            0,
+            2000,
+            1
+          ],
+          [
+            0,
+            5000,
+            1
+          ],
+          [
+            1,
+            50,
+            0.8453305052002837
+          ],
+          [
+            1,
+            500,
+            1
+          ],
+          [
+            1,
+            2000,
+            1
+          ],
+          [
+            1,
+            5000,
+            1
+          ],
+          [
+            2,
+            50,
+            0.8766784457720512
+          ],
+          [
+            2,
+            500,
+            1
+          ],
+          [
+            2,
+            2000,
+            1
+          ],
+          [
+            2,
+            5000,
+            1
+          ],
+          [
+            3,
+            50,
+            0.006059830175061899
+          ],
+          [
+            3,
+            500,
+            0.024104511580853923
+          ],
+          [
+            3,
+            2000,
+            0.05545559422407951
+          ],
+          [
+            3,
+            5000,
+            0.09571131517495989
+          ],
+          [
+            4,
+            50,
+            0.006115272751651517
+          ],
+          [
+            4,
+            500,
+            0.026591194812755122
+          ],
+          [
+            4,
+            2000,
+            0.09617365865387853
+          ],
+          [
+            4,
+            5000,
+            1
+          ],
+          [
+            5,
+            50,
+            1
+          ],
+          [
+            5,
+            500,
+            1
+          ],
+          [
+            5,
+            2000,
+            1
+          ],
+          [
+            5,
+            5000,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "CF4-six complete actual assembly paths",
+        "pass": true,
+        "detail": [
+          {
+            "i": 0,
+            "L": 0,
+            "R": 0,
+            "status": "Completed selected path",
+            "steps": 63,
+            "profiles": 126,
+            "maxCompat": 1.3642259863444473e-8,
+            "originalAbsoluteDisplacementCriterion": true,
+            "seatForce": 0.0003013016255408729,
+            "bracketViolation": 0,
+            "configuredForceTol": 0.001,
+            "maxForce": 0.0007535265088611337,
+            "maxOpen": 0,
+            "minEnergy": 11.319437654504652,
+            "work": 8.887627988912347e-8,
+            "legacyExact": true,
+            "oldLeg": [
+              1827.4107250646834,
+              2202.574196556547
+            ],
+            "newLeg": [
+              1827.4107250646834,
+              2202.574196556547
+            ],
+            "area": [
+              1,
+              1
+            ],
+            "stress": 27.70195383590818
+          },
+          {
+            "i": 1,
+            "L": 0.2,
+            "R": -0.2,
+            "status": "Completed selected path",
+            "steps": 72,
+            "profiles": 144,
+            "maxCompat": 1.364164853301375e-8,
+            "originalAbsoluteDisplacementCriterion": true,
+            "seatForce": 0.0003012881234099041,
+            "bracketViolation": 0,
+            "configuredForceTol": 0.001,
+            "maxForce": 0.0007127775435548167,
+            "maxOpen": 0,
+            "minEnergy": 1.133854657735586,
+            "work": 8.888202298403864e-8,
+            "legacyExact": true,
+            "oldLeg": [
+              1827.4107250646834,
+              2202.574196556547
+            ],
+            "newLeg": [
+              1827.4107250646832,
+              2202.5741965414613
+            ],
+            "area": [
+              1,
+              1
+            ],
+            "stress": 27.701953835649398
+          },
+          {
+            "i": 2,
+            "L": 0.1,
+            "R": 0.4,
+            "status": "Completed selected path",
+            "steps": 84,
+            "profiles": 168,
+            "maxCompat": 0.00000292618877701864,
+            "originalAbsoluteDisplacementCriterion": false,
+            "seatForce": 0.0008807133209352003,
+            "bracketViolation": 0,
+            "configuredForceTol": 0.001,
+            "maxForce": 0.0006291643003509081,
+            "maxOpen": 0,
+            "minEnergy": 0.0001459449335810914,
+            "work": 8.885797219434789e-8,
+            "legacyExact": true,
+            "oldLeg": [
+              1827.4107250646834,
+              2202.574196556547
+            ],
+            "newLeg": [
+              1827.4107250646834,
+              2202.5741965565476
+            ],
+            "area": [
+              1,
+              1
+            ],
+            "stress": 27.70195383582504
+          },
+          {
+            "i": 3,
+            "L": -0.3,
+            "R": 0.3,
+            "status": "Completed selected path",
+            "steps": 66,
+            "profiles": 132,
+            "maxCompat": 1.63886242771083e-8,
+            "originalAbsoluteDisplacementCriterion": true,
+            "seatForce": 0.0006504299506104871,
+            "bracketViolation": 0,
+            "configuredForceTol": 0.001,
+            "maxForce": 0.0006201756292110837,
+            "maxOpen": 0,
+            "minEnergy": 14.074528222954273,
+            "work": 3.6799536127744046e-8,
+            "legacyExact": true,
+            "oldLeg": [
+              1832.7959296299327,
+              2208.180851773718
+            ],
+            "newLeg": [
+              1832.7959001378413,
+              2208.180822285708
+            ],
+            "area": [
+              1,
+              1
+            ],
+            "stress": 27.78080837752367
+          },
+          {
+            "i": 4,
+            "L": 0.3,
+            "R": 0.3,
+            "status": "Completed selected path",
+            "steps": 63,
+            "profiles": 126,
+            "maxCompat": 1.3737218085285718e-8,
+            "originalAbsoluteDisplacementCriterion": true,
+            "seatForce": 0.000302285563066107,
+            "bracketViolation": 0,
+            "configuredForceTol": 0.001,
+            "maxForce": 0.0007540246164795927,
+            "maxOpen": 0,
+            "minEnergy": 11.361126496246367,
+            "work": 8.927477272612453e-8,
+            "legacyExact": true,
+            "oldLeg": [
+              1827.3801437613097,
+              2202.5418810298365
+            ],
+            "newLeg": [
+              1827.3801437613097,
+              2202.5418810298365
+            ],
+            "area": [
+              1,
+              1
+            ],
+            "stress": 27.701494890612555
+          },
+          {
+            "i": 5,
+            "L": 0.2,
+            "R": -0.2,
+            "status": "Completed selected path",
+            "steps": 133,
+            "profiles": 266,
+            "maxCompat": 1.7288716430696738e-8,
+            "originalAbsoluteDisplacementCriterion": true,
+            "seatForce": 0.00038183691162885225,
+            "bracketViolation": 0,
+            "configuredForceTol": 0.001,
+            "maxForce": 0.0007127775435548167,
+            "maxOpen": 0,
+            "minEnergy": 1.133854657735586,
+            "work": 0.00140699517559598,
+            "legacyExact": true,
+            "oldLeg": [
+              1181.7235274116192,
+              2890.583759900272
+            ],
+            "newLeg": [
+              1181.7235274153948,
+              2890.583759900276
+            ],
+            "area": [
+              1,
+              1
+            ],
+            "stress": 38.62523565924114
+          }
+        ]
+      },
+      {
+        "id": "CF5-explicit missing angle warning",
+        "pass": true,
+        "detail": [
+          "Requested coupled seat unassessed: Enter both signed initial bearing inclinations within the reduced small-angle domain (±5 degrees); zero must be explicit. Existing axial reference retained.",
+          "Crown fit: Fitted; radial clearance (negative = interference) 0.0000 mm; M1 guide centres 130.3000 mm (crown-linked reference, actual spacing unknown). Contact penalties are entered reference parameters, not measured compliance. Installation stress and capacity depend on actual free crown fit and contact stiffness; do not select a fit by minimizing stress.",
+          "Flexible corotational M1; lower carrier contact remains a single reference plane and nut guides use its normal. Rigid washer/carrier; no plate compatibility or 3D sharing. Elastic continuation beyond strength is hypothetical.",
+          "Elastic stress limit exceeded; subsequent points are hypothetical elastic continuation.",
+          "Local elastic flange strip exceeds M1 study stress; values retained as conditional screens.",
+          "Carrier local hoop screen exceeded at one or more accepted increments.",
+          "Carrier path: Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately. First observed: Installation / 0.0000 kN.",
+          "Carrier path: Carrier ring hoop stress screen exceeded. First observed: Installation / 0.0000 kN.",
+          "Lateral hole guide acts at equivalent rod-end plane; no resolved washer/flange thickness bearing distribution.",
+          "Peak is maximum demonstrated |contact torque|; sustained gross-sliding interval not established."
+        ]
+      },
+      {
+        "id": "GF1-six legacy mechanical results exactly preserved",
+        "pass": true,
+        "detail": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "id": "GF2-progressive accepted state checkpoint replay",
+        "pass": true,
+        "detail": {
+          "ok": true,
+          "reason": null,
+          "verification": {
+            "coordinates_mm": 0,
+            "force_N": 0,
+            "residual_N": 2.4708992896194104e-7
+          }
+        }
+      }
+    ],
+    "rows": [
+      {
+        "i": 0,
+        "angle": 0,
+        "k": 100,
+        "Kr": 100000,
+        "P": 50,
+        "d": 0.002263887530900931,
+        "M": 6.334988218764642,
+        "area": 1,
+        "pressure": 0.11327003044084594,
+        "tangent": 0.00004527775061801861,
+        "energy": 0.05659718827252326,
+        "forceResidual": 0,
+        "angleResidual": -4.235164736271502e-22,
+        "quadratureRelative": 0.000007042659550698771,
+        "derivativeRelative": 7.587756872127463e-13,
+        "workRelative": 3.9060036322885424e-13
+      },
+      {
+        "i": 0,
+        "angle": 0,
+        "k": 100,
+        "Kr": 100000,
+        "P": 500,
+        "d": 0.022638875309009304,
+        "M": 63.34988218764642,
+        "area": 1,
+        "pressure": 1.1327003044084591,
+        "tangent": 0.00004527775061801861,
+        "energy": 5.659718827252326,
+        "forceResidual": 0,
+        "angleResidual": -3.049318610115481e-20,
+        "quadratureRelative": 0.000007042659550468892,
+        "derivativeRelative": 3.9061233602076294e-13,
+        "workRelative": 1.8221631461661902e-13
+      },
+      {
+        "i": 0,
+        "angle": 0,
+        "k": 100,
+        "Kr": 100000,
+        "P": 2000,
+        "d": 0.09055550123603721,
+        "M": 253.3995287505857,
+        "area": 1,
+        "pressure": 4.530801217633837,
+        "tangent": 0.00004527775061801861,
+        "energy": 90.55550123603722,
+        "forceResidual": 0,
+        "angleResidual": -1.2197274440461925e-19,
+        "quadratureRelative": 0.000007042659550468892,
+        "derivativeRelative": 3.9061233602076294e-13,
+        "workRelative": 1.8221631461661902e-13
+      },
+      {
+        "i": 0,
+        "angle": 0,
+        "k": 100,
+        "Kr": 100000,
+        "P": 5000,
+        "d": 0.22638875309009304,
+        "M": 633.4988218764641,
+        "area": 1,
+        "pressure": 11.327003044084593,
+        "tangent": 0.00004527775061801861,
+        "energy": 565.9718827252327,
+        "forceResidual": 0,
+        "angleResidual": 7.860465750519907e-19,
+        "quadratureRelative": 0.000007042659550744749,
+        "derivativeRelative": 8.410886315849378e-14,
+        "workRelative": 5.710772706369799e-13
+      },
+      {
+        "i": 1,
+        "angle": 0.2,
+        "k": 100,
+        "Kr": 100000,
+        "P": 50,
+        "d": 0.05415173477311774,
+        "M": 341.86729531365216,
+        "area": 0.8453305052002837,
+        "pressure": 0.2634255161979822,
+        "tangent": 0.00005123923475043102,
+        "energy": 0.6414674211432975,
+        "forceResidual": 0,
+        "angleResidual": 2.710505431213761e-19,
+        "quadratureRelative": 8.099829455602932e-7,
+        "derivativeRelative": 1.989053406960869e-8,
+        "workRelative": 1.6264488003241316e-8
+      },
+      {
+        "i": 1,
+        "angle": 0.2,
+        "k": 100,
+        "Kr": 100000,
+        "P": 500,
+        "d": 0.07455648725886922,
+        "M": 399.3807374082054,
+        "area": 1,
+        "pressure": 1.2783456520112615,
+        "tangent": 0.00004527775061801861,
+        "energy": 6.246203308441438,
+        "forceResidual": 0,
+        "angleResidual": 8.131516293641283e-20,
+        "quadratureRelative": 0.000006315828215355926,
+        "derivativeRelative": 1.1419050282905827e-12,
+        "workRelative": 2.101081306470855e-13
+      },
+      {
+        "i": 1,
+        "angle": 0.2,
+        "k": 100,
+        "Kr": 100000,
+        "P": 2000,
+        "d": 0.14247311318589712,
+        "M": 589.4303839711446,
+        "area": 1,
+        "pressure": 4.676446565236639,
+        "tangent": 0.00004527775061801861,
+        "energy": 91.14198571722632,
+        "forceResidual": 0,
+        "angleResidual": 1.1926223897340549e-18,
+        "quadratureRelative": 0.000006992847535040268,
+        "derivativeRelative": 3.9061233602076294e-13,
+        "workRelative": 1.8221631461661902e-13
+      },
+      {
+        "i": 1,
+        "angle": 0.2,
+        "k": 100,
+        "Kr": 100000,
+        "P": 5000,
+        "d": 0.278306365039953,
+        "M": 969.5296770970231,
+        "area": 1,
+        "pressure": 11.472648391687395,
+        "tangent": 0.00004527775061801861,
+        "energy": 566.5583672064217,
+        "forceResidual": 0,
+        "angleResidual": 8.131516293641283e-19,
+        "quadratureRelative": 0.000007034646782248898,
+        "derivativeRelative": 8.410886315849378e-14,
+        "workRelative": 5.710772706369799e-13
+      },
+      {
+        "i": 2,
+        "angle": -0.2,
+        "k": 100,
+        "Kr": 100000,
+        "P": 50,
+        "d": 0.055045962833876916,
+        "M": -329.3670953225477,
+        "area": 0.8766784457720512,
+        "pressure": 0.25644071093405907,
+        "tangent": 0.000049813989415242816,
+        "energy": 0.642006157962023,
+        "forceResidual": 1.4210854715202004e-14,
+        "angleResidual": 3.1170812458958252e-19,
+        "quadratureRelative": 7.722732548509911e-7,
+        "derivativeRelative": 1.461405247796784e-8,
+        "workRelative": 1.1699421056951135e-8
+      },
+      {
+        "i": 2,
+        "angle": -0.2,
+        "k": 100,
+        "Kr": 100000,
+        "P": 500,
+        "d": 0.07544101847880917,
+        "M": -272.68097303291256,
+        "area": 1,
+        "pressure": 1.2234303639151116,
+        "tangent": 0.00004527775061801861,
+        "energy": 6.246203308441439,
+        "forceResidual": 0,
+        "angleResidual": -3.5236570605778894e-19,
+        "quadratureRelative": 0.000006315829697472364,
+        "derivativeRelative": 1.1419050282905827e-12,
+        "workRelative": 2.101081306470855e-13
+      },
+      {
+        "i": 2,
+        "angle": -0.2,
+        "k": 100,
+        "Kr": 100000,
+        "P": 2000,
+        "d": 0.1433576444058371,
+        "M": -82.63132646997329,
+        "area": 1,
+        "pressure": 4.45678541285204,
+        "tangent": 0.00004527775061801861,
+        "energy": 91.14198571722632,
+        "forceResidual": 0,
+        "angleResidual": -1.2536087619363645e-19,
+        "quadratureRelative": 0.0000069928477533312645,
+        "derivativeRelative": 1.1419050282905827e-12,
+        "workRelative": 1.8221631461661902e-13
+      },
+      {
+        "i": 2,
+        "angle": -0.2,
+        "k": 100,
+        "Kr": 100000,
+        "P": 5000,
+        "d": 0.2791908962598929,
+        "M": 297.46796665590523,
+        "area": 1,
+        "pressure": 11.18135769648179,
+        "tangent": 0.00004527775061801861,
+        "energy": 566.5583672064217,
+        "forceResidual": 0,
+        "angleResidual": -5.149960319306146e-19,
+        "quadratureRelative": 0.000007034646285201682,
+        "derivativeRelative": 8.410886315849378e-14,
+        "workRelative": 6.89019806994381e-14
+      },
+      {
+        "i": 3,
+        "angle": 0.5,
+        "k": 10000,
+        "Kr": 1000000000,
+        "P": 50,
+        "d": 0.004868094899159958,
+        "M": 738.8224781029073,
+        "area": 0.006059830175061899,
+        "pressure": 45.528478082431654,
+        "tangent": 0.00004271865855400414,
+        "energy": 0.0729312326482483,
+        "forceResidual": 4.263256414560601e-14,
+        "angleResidual": 3.3653635433950058e-15,
+        "quadratureRelative": 0.00040924814261886607,
+        "derivativeRelative": 5.864760828070557e-8,
+        "workRelative": 4.273443168653642e-8
+      },
+      {
+        "i": 3,
+        "angle": 0.5,
+        "k": 10000,
+        "Kr": 1000000000,
+        "P": 500,
+        "d": 0.014540246836947407,
+        "M": 7218.354595771252,
+        "area": 0.024104511580853923,
+        "pressure": 114.18901100761047,
+        "tangent": 0.00001528931085763844,
+        "energy": 2.406151802508994,
+        "forceResidual": 4.547473508864641e-13,
+        "angleResidual": 6.539907504432563e-16,
+        "quadratureRelative": 0.00009013697233621373,
+        "derivativeRelative": 1.4605106173442157e-8,
+        "workRelative": 3.6239219390938948e-9
+      },
+      {
+        "i": 3,
+        "angle": 0.5,
+        "k": 10000,
+        "Kr": 1000000000,
+        "P": 2000,
+        "d": 0.03212368014200029,
+        "M": 28027.464392905087,
+        "area": 0.05545559422407951,
+        "pressure": 197.93300641953323,
+        "tangent": 0.000010016282730754275,
+        "energy": 23.51686990284267,
+        "forceResidual": -2.7284841053187847e-12,
+        "angleResidual": -1.734723475976807e-17,
+        "quadratureRelative": 0.000029874408239376907,
+        "derivativeRelative": 1.0643588635667113e-9,
+        "workRelative": 1.3173515871997378e-10
+      },
+      {
+        "i": 3,
+        "angle": 0.5,
+        "k": 10000,
+        "Kr": 1000000000,
+        "P": 5000,
+        "d": 0.05899936987684813,
+        "M": 67869.18067884138,
+        "area": 0.09571131517495989,
+        "pressure": 285.764300698253,
+        "tangent": 0.000008322195971141701,
+        "energy": 116.38435581235825,
+        "forceResidual": 0,
+        "angleResidual": 2.7755575615628914e-17,
+        "quadratureRelative": 0.000013847853907374126,
+        "derivativeRelative": 3.99201034091157e-10,
+        "workRelative": 8.342651971242889e-11
+      },
+      {
+        "i": 4,
+        "angle": -0.5,
+        "k": 10000,
+        "Kr": 1000000000,
+        "P": 50,
+        "d": 0.008745598609399746,
+        "M": -738.7542399236047,
+        "area": 0.006115272751651517,
+        "pressure": 45.115286422971465,
+        "tangent": 0.00011969416201284957,
+        "energy": 0.1695710801794985,
+        "forceResidual": 4.263256414560601e-14,
+        "angleResidual": 3.0010716134398763e-16,
+        "quadratureRelative": 0.0002322684369652631,
+        "derivativeRelative": 6.615379590956658e-8,
+        "workRelative": 8.895075558778201e-10
+      },
+      {
+        "i": 4,
+        "angle": -0.5,
+        "k": 10000,
+        "Kr": 1000000000,
+        "P": 500,
+        "d": 0.052158614722696006,
+        "M": -7199.176833109711,
+        "area": 0.026591194812755122,
+        "pressure": 103.48262227343739,
+        "tangent": 0.00008883197234877075,
+        "energy": 11.727064998547869,
+        "forceResidual": 4.547473508864641e-13,
+        "angleResidual": 5.134781488891349e-16,
+        "quadratureRelative": 0.000019425803057339178,
+        "derivativeRelative": 9.469776375127255e-11,
+        "workRelative": 5.715843769001393e-10
+      },
+      {
+        "i": 4,
+        "angle": -0.5,
+        "k": 10000,
+        "Kr": 1000000000,
+        "P": 2000,
+        "d": 0.17394745883061435,
+        "M": -27138.340975565923,
+        "area": 0.09617365865387853,
+        "pressure": 113.75213876248763,
+        "tangent": 0.00007448347245822076,
+        "energy": 161.46111581916801,
+        "forceResidual": -4.547473508864641e-13,
+        "angleResidual": -3.5561831257524545e-17,
+        "quadratureRelative": 0.00000975412156279749,
+        "derivativeRelative": 7.694394255573365e-10,
+        "workRelative": 1.7255460693846072e-9
+      },
+      {
+        "i": 4,
+        "angle": -0.5,
+        "k": 10000,
+        "Kr": 1000000000,
+        "P": 5000,
+        "d": 0.27616453930041474,
+        "M": -20864.96659875514,
+        "area": 1,
+        "pressure": 20.095897659266072,
+        "tangent": 0.0000067179598917221805,
+        "energy": 454.20270486883004,
+        "forceResidual": -9.094947017729282e-13,
+        "angleResidual": 4.472333961502706e-19,
+        "quadratureRelative": 7.051897064957865e-7,
+        "derivativeRelative": 1.6509549908170956e-12,
+        "workRelative": 8.577094223060972e-13
+      },
+      {
+        "i": 5,
+        "angle": 0.5,
+        "k": 100,
+        "Kr": 0,
+        "P": 50,
+        "d": 0.0022722252992492735,
+        "M": 0,
+        "area": 1,
+        "pressure": 0.11052426603603845,
+        "tangent": 0.00004544450598498547,
+        "energy": 0.05680563248123184,
+        "forceResidual": 0,
+        "angleResidual": 0,
+        "quadratureRelative": 0.00000701425475523919,
+        "derivativeRelative": 4.902760886417905e-13,
+        "workRelative": 5.284961516103622e-13
+      },
+      {
+        "i": 5,
+        "angle": 0.5,
+        "k": 100,
+        "Kr": 0,
+        "P": 500,
+        "d": 0.022722252992492732,
+        "M": 0,
+        "area": 1,
+        "pressure": 1.1052426603603842,
+        "tangent": 0.00004544450598498547,
+        "energy": 5.680563248123184,
+        "forceResidual": 0,
+        "angleResidual": 0,
+        "quadratureRelative": 0.000007014254755277364,
+        "derivativeRelative": 8.230912437051957e-14,
+        "workRelative": 3.08585257466101e-13
+      },
+      {
+        "i": 5,
+        "angle": 0.5,
+        "k": 100,
+        "Kr": 0,
+        "P": 2000,
+        "d": 0.09088901196997093,
+        "M": 0,
+        "area": 1,
+        "pressure": 4.420970641441537,
+        "tangent": 0.00004544450598498547,
+        "energy": 90.88901196997094,
+        "forceResidual": 0,
+        "angleResidual": 0,
+        "quadratureRelative": 0.000007014254755277364,
+        "derivativeRelative": 8.230912437051957e-14,
+        "workRelative": 3.08585257466101e-13
+      },
+      {
+        "i": 5,
+        "angle": 0.5,
+        "k": 100,
+        "Kr": 0,
+        "P": 5000,
+        "d": 0.22722252992492734,
+        "M": 0,
+        "area": 1,
+        "pressure": 11.052426603603843,
+        "tangent": 0.00004544450598498547,
+        "energy": 568.0563248123183,
+        "forceResidual": 0,
+        "angleResidual": 0,
+        "quadratureRelative": 0.00000701425475533844,
+        "derivativeRelative": 8.230912437051957e-14,
+        "workRelative": 5.10593320616844e-14
+      }
+    ],
+    "assemblies": [
+      {
+        "i": 0,
+        "L": 0,
+        "R": 0,
+        "status": "Completed selected path",
+        "steps": 63,
+        "profiles": 126,
+        "maxCompat": 1.3642259863444473e-8,
+        "originalAbsoluteDisplacementCriterion": true,
+        "seatForce": 0.0003013016255408729,
+        "bracketViolation": 0,
+        "configuredForceTol": 0.001,
+        "maxForce": 0.0007535265088611337,
+        "maxOpen": 0,
+        "minEnergy": 11.319437654504652,
+        "work": 8.887627988912347e-8,
+        "legacyExact": true,
+        "oldLeg": [
+          1827.4107250646834,
+          2202.574196556547
+        ],
+        "newLeg": [
+          1827.4107250646834,
+          2202.574196556547
+        ],
+        "area": [
+          1,
+          1
+        ],
+        "stress": 27.70195383590818
+      },
+      {
+        "i": 1,
+        "L": 0.2,
+        "R": -0.2,
+        "status": "Completed selected path",
+        "steps": 72,
+        "profiles": 144,
+        "maxCompat": 1.364164853301375e-8,
+        "originalAbsoluteDisplacementCriterion": true,
+        "seatForce": 0.0003012881234099041,
+        "bracketViolation": 0,
+        "configuredForceTol": 0.001,
+        "maxForce": 0.0007127775435548167,
+        "maxOpen": 0,
+        "minEnergy": 1.133854657735586,
+        "work": 8.888202298403864e-8,
+        "legacyExact": true,
+        "oldLeg": [
+          1827.4107250646834,
+          2202.574196556547
+        ],
+        "newLeg": [
+          1827.4107250646832,
+          2202.5741965414613
+        ],
+        "area": [
+          1,
+          1
+        ],
+        "stress": 27.701953835649398
+      },
+      {
+        "i": 2,
+        "L": 0.1,
+        "R": 0.4,
+        "status": "Completed selected path",
+        "steps": 84,
+        "profiles": 168,
+        "maxCompat": 0.00000292618877701864,
+        "originalAbsoluteDisplacementCriterion": false,
+        "seatForce": 0.0008807133209352003,
+        "bracketViolation": 0,
+        "configuredForceTol": 0.001,
+        "maxForce": 0.0006291643003509081,
+        "maxOpen": 0,
+        "minEnergy": 0.0001459449335810914,
+        "work": 8.885797219434789e-8,
+        "legacyExact": true,
+        "oldLeg": [
+          1827.4107250646834,
+          2202.574196556547
+        ],
+        "newLeg": [
+          1827.4107250646834,
+          2202.5741965565476
+        ],
+        "area": [
+          1,
+          1
+        ],
+        "stress": 27.70195383582504
+      },
+      {
+        "i": 3,
+        "L": -0.3,
+        "R": 0.3,
+        "status": "Completed selected path",
+        "steps": 66,
+        "profiles": 132,
+        "maxCompat": 1.63886242771083e-8,
+        "originalAbsoluteDisplacementCriterion": true,
+        "seatForce": 0.0006504299506104871,
+        "bracketViolation": 0,
+        "configuredForceTol": 0.001,
+        "maxForce": 0.0006201756292110837,
+        "maxOpen": 0,
+        "minEnergy": 14.074528222954273,
+        "work": 3.6799536127744046e-8,
+        "legacyExact": true,
+        "oldLeg": [
+          1832.7959296299327,
+          2208.180851773718
+        ],
+        "newLeg": [
+          1832.7959001378413,
+          2208.180822285708
+        ],
+        "area": [
+          1,
+          1
+        ],
+        "stress": 27.78080837752367
+      },
+      {
+        "i": 4,
+        "L": 0.3,
+        "R": 0.3,
+        "status": "Completed selected path",
+        "steps": 63,
+        "profiles": 126,
+        "maxCompat": 1.3737218085285718e-8,
+        "originalAbsoluteDisplacementCriterion": true,
+        "seatForce": 0.000302285563066107,
+        "bracketViolation": 0,
+        "configuredForceTol": 0.001,
+        "maxForce": 0.0007540246164795927,
+        "maxOpen": 0,
+        "minEnergy": 11.361126496246367,
+        "work": 8.927477272612453e-8,
+        "legacyExact": true,
+        "oldLeg": [
+          1827.3801437613097,
+          2202.5418810298365
+        ],
+        "newLeg": [
+          1827.3801437613097,
+          2202.5418810298365
+        ],
+        "area": [
+          1,
+          1
+        ],
+        "stress": 27.701494890612555
+      },
+      {
+        "i": 5,
+        "L": 0.2,
+        "R": -0.2,
+        "status": "Completed selected path",
+        "steps": 133,
+        "profiles": 266,
+        "maxCompat": 1.7288716430696738e-8,
+        "originalAbsoluteDisplacementCriterion": true,
+        "seatForce": 0.00038183691162885225,
+        "bracketViolation": 0,
+        "configuredForceTol": 0.001,
+        "maxForce": 0.0007127775435548167,
+        "maxOpen": 0,
+        "minEnergy": 1.133854657735586,
+        "work": 0.00140699517559598,
+        "legacyExact": true,
+        "oldLeg": [
+          1181.7235274116192,
+          2890.583759900272
+        ],
+        "newLeg": [
+          1181.7235274153948,
+          2890.583759900276
+        ],
+        "area": [
+          1,
+          1
+        ],
+        "stress": 38.62523565924114
+      }
+    ],
+    "passed": 7,
+    "total": 7
+  },
+  "severe": {
+    "schema": "progressive-displacement-1",
+    "scope": "Actual worker analytical verification, not measured accuracy",
+    "cases": [
+      {
+        "i": 0,
+        "L": 0,
+        "R": 0,
+        "angle": 0.05,
+        "oldStatus": "Completed selected path",
+        "status": "Completed selected path",
+        "oldSteps": 124,
+        "steps": 124,
+        "force": 0.0003808005988048535,
+        "compat": 1.7241794547651068e-8,
+        "bracketViolation": 0,
+        "tol": 0.001,
+        "partial": 0,
+        "open": 0,
+        "minEnergy": 11.319437654504652,
+        "work": 0.0014070170978616328,
+        "oldLeg": [
+          1181.7235274191657,
+          2890.5837598927283
+        ],
+        "newLeg": [
+          1181.7235274116192,
+          2890.583759900272
+        ],
+        "area": [
+          1,
+          1
+        ],
+        "alignedOutputs": [
+          1181.7235274116192,
+          2890.583759900272,
+          36.22190644873001,
+          38.62523565942569,
+          38.085818287800464,
+          20.266559088682293,
+          8.615130132486895,
+          98.23076821609085,
+          240.27977504171014,
+          97.7628804270915,
+          239.13528666269005,
+          330.7053772157761
+        ],
+        "progressiveOutputs": [
+          1181.7235274116192,
+          2890.583759900272,
+          36.22190644873001,
+          38.62523565942569,
+          38.085818287800464,
+          20.266559088682293,
+          8.615130132486895,
+          98.23076821609085,
+          240.27977504171014,
+          97.76288042709415,
+          239.13528666269212,
+          330.7053772157761
+        ],
+        "strengthWarning": true
+      },
+      {
+        "i": 1,
+        "L": 0.2,
+        "R": -0.2,
+        "angle": 0.05,
+        "oldStatus": "Completed selected path",
+        "status": "Completed selected path",
+        "oldSteps": 124,
+        "steps": 133,
+        "force": 0.00038183691162885225,
+        "compat": 1.7288716430696738e-8,
+        "bracketViolation": 0,
+        "tol": 0.001,
+        "partial": 2,
+        "open": 0,
+        "minEnergy": 1.133854657735586,
+        "work": 0.00140699517559598,
+        "oldLeg": [
+          1181.7235274153907,
+          2890.5837599040415
+        ],
+        "newLeg": [
+          1181.7235274153948,
+          2890.583759900276
+        ],
+        "area": [
+          1,
+          1
+        ],
+        "alignedOutputs": [
+          1181.7235274116192,
+          2890.583759900272,
+          36.22190644873001,
+          38.62523565942569,
+          38.085818287800464,
+          20.266559088682293,
+          8.615130132486895,
+          98.23076821609085,
+          240.27977504171014,
+          97.7628804270915,
+          239.13528666269005,
+          330.7053772157761
+        ],
+        "progressiveOutputs": [
+          1181.7235274153948,
+          2890.583759900276,
+          36.22190644872086,
+          38.62523565924114,
+          38.08581828776822,
+          20.266559088680744,
+          8.615130132485296,
+          98.23076821640468,
+          240.27977504171048,
+          96.71278400484351,
+          240.1853830852567,
+          330.7053772158266
+        ],
+        "strengthWarning": true
+      },
+      {
+        "i": 2,
+        "L": 0.5,
+        "R": -0.5,
+        "angle": 0.05,
+        "oldStatus": "Completed selected path",
+        "status": "Completed selected path",
+        "oldSteps": 126,
+        "steps": 126,
+        "force": 0.0009368232008455379,
+        "compat": 4.3727095527801296e-8,
+        "bracketViolation": 0,
+        "tol": 0.001,
+        "partial": 252,
+        "open": 0,
+        "minEnergy": 14.133216818284454,
+        "work": 0.009546940750215421,
+        "oldLeg": [
+          784.1246458019805,
+          2668.408182225303
+        ],
+        "newLeg": [
+          784.1246527003287,
+          2668.408255522637
+        ],
+        "area": [
+          0.031585706195886125,
+          0.16698658833068245
+        ],
+        "alignedOutputs": [
+          702.8422458722093,
+          3738.0749385602776,
+          56.108574721701565,
+          53.7548517296072,
+          54.12565343261587,
+          26.443844537150188,
+          11.162422881680017,
+          58.423761688127406,
+          310.72747926782307,
+          33.199284928867165,
+          176.5707962200161,
+          357.3340918350679
+        ],
+        "progressiveOutputs": [
+          784.1246527003287,
+          2668.408255522637,
+          35.51322543278096,
+          36.93083215871472,
+          36.778274531119,
+          18.662309575896856,
+          7.949205133002498,
+          65.18036175571483,
+          221.8114362403192,
+          30.079384680794064,
+          329.5251210294363,
+          279.05052724689847
+        ],
+        "strengthWarning": true
+      },
+      {
+        "i": 3,
+        "L": 1,
+        "R": -1,
+        "angle": 0.05,
+        "oldStatus": "Completed selected path",
+        "status": "Completed selected path",
+        "oldSteps": 124,
+        "steps": 124,
+        "force": 0.0009188729688958119,
+        "compat": 2.380364053089501e-8,
+        "bracketViolation": 0,
+        "tol": 0.001,
+        "partial": 248,
+        "open": 0,
+        "minEnergy": 15.977215393078396,
+        "work": 0.010763753559244353,
+        "oldLeg": [
+          828.347583042694,
+          2598.1657772896247
+        ],
+        "newLeg": [
+          828.3475776335728,
+          2598.1657828181874
+        ],
+        "area": [
+          0.02152768347642853,
+          0.05769207099050878
+        ],
+        "alignedOutputs": [
+          702.8422458722093,
+          3738.0749385602776,
+          56.108574721701565,
+          53.7548517296072,
+          54.12565343261587,
+          26.443844537150188,
+          11.162422881680017,
+          58.423761688127406,
+          310.72747926782307,
+          33.199284928867165,
+          176.5707962200161,
+          357.3340918350679
+        ],
+        "progressiveOutputs": [
+          828.3475776335728,
+          2598.1657828181874,
+          33.86040597044955,
+          35.655263533680525,
+          35.422281326702546,
+          18.150200689539616,
+          7.738202637096826,
+          68.85639239079075,
+          215.97253069676182,
+          31.379254213550446,
+          329.53745137879326,
+          277.2258963278406
+        ],
+        "strengthWarning": true
+      },
+      {
+        "i": 4,
+        "L": 0.5,
+        "R": 0.5,
+        "angle": 1,
+        "oldStatus": "Warning — partial equilibrium path",
+        "status": "Completed selected path",
+        "oldSteps": 68,
+        "steps": 245,
+        "force": 0.0008923808547933731,
+        "compat": 5.008449400449447e-7,
+        "bracketViolation": 0,
+        "tol": 0.001,
+        "partial": 332,
+        "open": 158,
+        "minEnergy": 4.812303639492164,
+        "work": 0.004189078286984813,
+        "oldLeg": [
+          4410.427689967223,
+          15.148429947478986
+        ],
+        "newLeg": [
+          0,
+          15448.234199008668
+        ],
+        "area": [
+          0,
+          0.17730969839037314
+        ],
+        "alignedOutputs": [
+          0,
+          15986.69218332532,
+          488.5158368838719,
+          399.54107955269467,
+          451.17304004438597,
+          116.80040552373674,
+          48.07877225892984,
+          0,
+          1328.8937877389174,
+          0,
+          755.1434934103424,
+          1307.6700728281508
+        ],
+        "progressiveOutputs": [
+          0,
+          15448.234199008668,
+          472.2432171702177,
+          386.3320298684465,
+          436.1405855887214,
+          112.83712694851243,
+          46.45660937983147,
+          0,
+          1284.1344677925956,
+          0,
+          664.7583502699168,
+          1263.308857042624
+        ],
+        "strengthWarning": true
+      },
+      {
+        "i": 5,
+        "L": -0.5,
+        "R": 0.5,
+        "angle": 1,
+        "oldStatus": "Warning — partial equilibrium path",
+        "status": "Completed selected path",
+        "oldSteps": 75,
+        "steps": 249,
+        "force": 0.0009418714753337554,
+        "compat": 1.8756278189900784e-7,
+        "bracketViolation": 0,
+        "tol": 0.001,
+        "partial": 305,
+        "open": 142,
+        "minEnergy": 14.133216818285211,
+        "work": 0.008338464652382633,
+        "oldLeg": [
+          3198.937251705928,
+          14.713043090088007
+        ],
+        "newLeg": [
+          0,
+          16712.02514385205
+        ],
+        "area": [
+          0,
+          0.18408092132973938
+        ],
+        "alignedOutputs": [
+          0,
+          15986.69218332532,
+          488.5158368838719,
+          399.54107955269467,
+          451.17304004438597,
+          116.80040552373674,
+          48.07877225892984,
+          0,
+          1328.8937877389174,
+          0,
+          755.1434934103424,
+          1307.6700728281508
+        ],
+        "progressiveOutputs": [
+          0,
+          16712.02514385205,
+          510.4708266940179,
+          417.34974204910947,
+          471.45487679723635,
+          122.14476062490138,
+          50.26439770043418,
+          0,
+          1389.1870900827018,
+          0,
+          722.086848641716,
+          1367.6145763940112
+        ],
+        "strengthWarning": true
+      }
+    ],
+    "transfers": [
+      {
+        "i": 0,
+        "completed": true,
+        "force": [
+          2144.663724995454,
+          2156.0468110505662
+        ],
+        "rgStatus": "Completed selected path",
+        "replay": {
+          "ok": true,
+          "verification": {
+            "node_mm": 0,
+            "friction_N": 0,
+            "force_N": 0,
+            "stress_MPa": 0,
+            "contactDelta": 0,
+            "residual_N": 9.204923117067665e-7
+          }
+        },
+        "installed": [
+          2144.663724995454,
+          2156.0468110505662
+        ]
+      },
+      {
+        "i": 1,
+        "completed": true,
+        "force": [
+          2162.5938724102666,
+          2153.291036666608
+        ],
+        "rgStatus": "Completed selected path",
+        "replay": {
+          "ok": true,
+          "verification": {
+            "node_mm": 0,
+            "friction_N": 0,
+            "force_N": 0,
+            "stress_MPa": 0,
+            "contactDelta": 0,
+            "residual_N": 0.00000103072034107754
+          }
+        },
+        "installed": [
+          2162.5938724102666,
+          2153.291036666608
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "id": "C1-six paths including both previous unresolved",
+        "pass": true,
+        "detail": [
+          {
+            "i": 0,
+            "L": 0,
+            "R": 0,
+            "angle": 0.05,
+            "oldStatus": "Completed selected path",
+            "status": "Completed selected path",
+            "oldSteps": 124,
+            "steps": 124,
+            "force": 0.0003808005988048535,
+            "compat": 1.7241794547651068e-8,
+            "bracketViolation": 0,
+            "tol": 0.001,
+            "partial": 0,
+            "open": 0,
+            "minEnergy": 11.319437654504652,
+            "work": 0.0014070170978616328,
+            "oldLeg": [
+              1181.7235274191657,
+              2890.5837598927283
+            ],
+            "newLeg": [
+              1181.7235274116192,
+              2890.583759900272
+            ],
+            "area": [
+              1,
+              1
+            ],
+            "alignedOutputs": [
+              1181.7235274116192,
+              2890.583759900272,
+              36.22190644873001,
+              38.62523565942569,
+              38.085818287800464,
+              20.266559088682293,
+              8.615130132486895,
+              98.23076821609085,
+              240.27977504171014,
+              97.7628804270915,
+              239.13528666269005,
+              330.7053772157761
+            ],
+            "progressiveOutputs": [
+              1181.7235274116192,
+              2890.583759900272,
+              36.22190644873001,
+              38.62523565942569,
+              38.085818287800464,
+              20.266559088682293,
+              8.615130132486895,
+              98.23076821609085,
+              240.27977504171014,
+              97.76288042709415,
+              239.13528666269212,
+              330.7053772157761
+            ],
+            "strengthWarning": true
+          },
+          {
+            "i": 1,
+            "L": 0.2,
+            "R": -0.2,
+            "angle": 0.05,
+            "oldStatus": "Completed selected path",
+            "status": "Completed selected path",
+            "oldSteps": 124,
+            "steps": 133,
+            "force": 0.00038183691162885225,
+            "compat": 1.7288716430696738e-8,
+            "bracketViolation": 0,
+            "tol": 0.001,
+            "partial": 2,
+            "open": 0,
+            "minEnergy": 1.133854657735586,
+            "work": 0.00140699517559598,
+            "oldLeg": [
+              1181.7235274153907,
+              2890.5837599040415
+            ],
+            "newLeg": [
+              1181.7235274153948,
+              2890.583759900276
+            ],
+            "area": [
+              1,
+              1
+            ],
+            "alignedOutputs": [
+              1181.7235274116192,
+              2890.583759900272,
+              36.22190644873001,
+              38.62523565942569,
+              38.085818287800464,
+              20.266559088682293,
+              8.615130132486895,
+              98.23076821609085,
+              240.27977504171014,
+              97.7628804270915,
+              239.13528666269005,
+              330.7053772157761
+            ],
+            "progressiveOutputs": [
+              1181.7235274153948,
+              2890.583759900276,
+              36.22190644872086,
+              38.62523565924114,
+              38.08581828776822,
+              20.266559088680744,
+              8.615130132485296,
+              98.23076821640468,
+              240.27977504171048,
+              96.71278400484351,
+              240.1853830852567,
+              330.7053772158266
+            ],
+            "strengthWarning": true
+          },
+          {
+            "i": 2,
+            "L": 0.5,
+            "R": -0.5,
+            "angle": 0.05,
+            "oldStatus": "Completed selected path",
+            "status": "Completed selected path",
+            "oldSteps": 126,
+            "steps": 126,
+            "force": 0.0009368232008455379,
+            "compat": 4.3727095527801296e-8,
+            "bracketViolation": 0,
+            "tol": 0.001,
+            "partial": 252,
+            "open": 0,
+            "minEnergy": 14.133216818284454,
+            "work": 0.009546940750215421,
+            "oldLeg": [
+              784.1246458019805,
+              2668.408182225303
+            ],
+            "newLeg": [
+              784.1246527003287,
+              2668.408255522637
+            ],
+            "area": [
+              0.031585706195886125,
+              0.16698658833068245
+            ],
+            "alignedOutputs": [
+              702.8422458722093,
+              3738.0749385602776,
+              56.108574721701565,
+              53.7548517296072,
+              54.12565343261587,
+              26.443844537150188,
+              11.162422881680017,
+              58.423761688127406,
+              310.72747926782307,
+              33.199284928867165,
+              176.5707962200161,
+              357.3340918350679
+            ],
+            "progressiveOutputs": [
+              784.1246527003287,
+              2668.408255522637,
+              35.51322543278096,
+              36.93083215871472,
+              36.778274531119,
+              18.662309575896856,
+              7.949205133002498,
+              65.18036175571483,
+              221.8114362403192,
+              30.079384680794064,
+              329.5251210294363,
+              279.05052724689847
+            ],
+            "strengthWarning": true
+          },
+          {
+            "i": 3,
+            "L": 1,
+            "R": -1,
+            "angle": 0.05,
+            "oldStatus": "Completed selected path",
+            "status": "Completed selected path",
+            "oldSteps": 124,
+            "steps": 124,
+            "force": 0.0009188729688958119,
+            "compat": 2.380364053089501e-8,
+            "bracketViolation": 0,
+            "tol": 0.001,
+            "partial": 248,
+            "open": 0,
+            "minEnergy": 15.977215393078396,
+            "work": 0.010763753559244353,
+            "oldLeg": [
+              828.347583042694,
+              2598.1657772896247
+            ],
+            "newLeg": [
+              828.3475776335728,
+              2598.1657828181874
+            ],
+            "area": [
+              0.02152768347642853,
+              0.05769207099050878
+            ],
+            "alignedOutputs": [
+              702.8422458722093,
+              3738.0749385602776,
+              56.108574721701565,
+              53.7548517296072,
+              54.12565343261587,
+              26.443844537150188,
+              11.162422881680017,
+              58.423761688127406,
+              310.72747926782307,
+              33.199284928867165,
+              176.5707962200161,
+              357.3340918350679
+            ],
+            "progressiveOutputs": [
+              828.3475776335728,
+              2598.1657828181874,
+              33.86040597044955,
+              35.655263533680525,
+              35.422281326702546,
+              18.150200689539616,
+              7.738202637096826,
+              68.85639239079075,
+              215.97253069676182,
+              31.379254213550446,
+              329.53745137879326,
+              277.2258963278406
+            ],
+            "strengthWarning": true
+          },
+          {
+            "i": 4,
+            "L": 0.5,
+            "R": 0.5,
+            "angle": 1,
+            "oldStatus": "Warning — partial equilibrium path",
+            "status": "Completed selected path",
+            "oldSteps": 68,
+            "steps": 245,
+            "force": 0.0008923808547933731,
+            "compat": 5.008449400449447e-7,
+            "bracketViolation": 0,
+            "tol": 0.001,
+            "partial": 332,
+            "open": 158,
+            "minEnergy": 4.812303639492164,
+            "work": 0.004189078286984813,
+            "oldLeg": [
+              4410.427689967223,
+              15.148429947478986
+            ],
+            "newLeg": [
+              0,
+              15448.234199008668
+            ],
+            "area": [
+              0,
+              0.17730969839037314
+            ],
+            "alignedOutputs": [
+              0,
+              15986.69218332532,
+              488.5158368838719,
+              399.54107955269467,
+              451.17304004438597,
+              116.80040552373674,
+              48.07877225892984,
+              0,
+              1328.8937877389174,
+              0,
+              755.1434934103424,
+              1307.6700728281508
+            ],
+            "progressiveOutputs": [
+              0,
+              15448.234199008668,
+              472.2432171702177,
+              386.3320298684465,
+              436.1405855887214,
+              112.83712694851243,
+              46.45660937983147,
+              0,
+              1284.1344677925956,
+              0,
+              664.7583502699168,
+              1263.308857042624
+            ],
+            "strengthWarning": true
+          },
+          {
+            "i": 5,
+            "L": -0.5,
+            "R": 0.5,
+            "angle": 1,
+            "oldStatus": "Warning — partial equilibrium path",
+            "status": "Completed selected path",
+            "oldSteps": 75,
+            "steps": 249,
+            "force": 0.0009418714753337554,
+            "compat": 1.8756278189900784e-7,
+            "bracketViolation": 0,
+            "tol": 0.001,
+            "partial": 305,
+            "open": 142,
+            "minEnergy": 14.133216818285211,
+            "work": 0.008338464652382633,
+            "oldLeg": [
+              3198.937251705928,
+              14.713043090088007
+            ],
+            "newLeg": [
+              0,
+              16712.02514385205
+            ],
+            "area": [
+              0,
+              0.18408092132973938
+            ],
+            "alignedOutputs": [
+              0,
+              15986.69218332532,
+              488.5158368838719,
+              399.54107955269467,
+              451.17304004438597,
+              116.80040552373674,
+              48.07877225892984,
+              0,
+              1328.8937877389174,
+              0,
+              755.1434934103424,
+              1307.6700728281508
+            ],
+            "progressiveOutputs": [
+              0,
+              16712.02514385205,
+              510.4708266940179,
+              417.34974204910947,
+              471.45487679723635,
+              122.14476062490138,
+              50.26439770043418,
+              0,
+              1389.1870900827018,
+              0,
+              722.086848641716,
+              1367.6145763940112
+            ],
+            "strengthWarning": true
+          }
+        ]
+      },
+      {
+        "id": "C2-reaction within entered force tolerance and monotone displacement bracket",
+        "pass": true,
+        "detail": [
+          [
+            0,
+            0.0003808005988048535,
+            0
+          ],
+          [
+            1,
+            0.00038183691162885225,
+            0
+          ],
+          [
+            2,
+            0.0009368232008455379,
+            0
+          ],
+          [
+            3,
+            0.0009188729688958119,
+            0
+          ],
+          [
+            4,
+            0.0008923808547933731,
+            0
+          ],
+          [
+            5,
+            0.0009418714753337554,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "C3-partial and open annulus",
+        "pass": true,
+        "detail": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            0
+          ],
+          [
+            2,
+            252,
+            0
+          ],
+          [
+            3,
+            248,
+            0
+          ],
+          [
+            4,
+            332,
+            158
+          ],
+          [
+            5,
+            305,
+            142
+          ]
+        ]
+      },
+      {
+        "id": "C4-energy and work",
+        "pass": true,
+        "detail": [
+          [
+            0,
+            0.0014070170978616328
+          ],
+          [
+            1,
+            0.00140699517559598
+          ],
+          [
+            2,
+            0.009546940750215421
+          ],
+          [
+            3,
+            0.010763753559244353
+          ],
+          [
+            4,
+            0.004189078286984813
+          ],
+          [
+            5,
+            0.008338464652382633
+          ]
+        ]
+      },
+      {
+        "id": "C5-twelve finite mechanical outputs per path, retain strength warnings",
+        "pass": true,
+        "detail": [
+          [
+            0,
+            true
+          ],
+          [
+            1,
+            true
+          ],
+          [
+            2,
+            true
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            4,
+            true
+          ],
+          [
+            5,
+            true
+          ]
+        ]
+      },
+      {
+        "id": "G1-two full progressive PL to RG transfers",
+        "pass": true,
+        "detail": [
+          {
+            "i": 0,
+            "completed": true,
+            "force": [
+              2144.663724995454,
+              2156.0468110505662
+            ],
+            "rgStatus": "Completed selected path",
+            "replay": {
+              "ok": true,
+              "verification": {
+                "node_mm": 0,
+                "friction_N": 0,
+                "force_N": 0,
+                "stress_MPa": 0,
+                "contactDelta": 0,
+                "residual_N": 9.204923117067665e-7
+              }
+            },
+            "installed": [
+              2144.663724995454,
+              2156.0468110505662
+            ]
+          },
+          {
+            "i": 1,
+            "completed": true,
+            "force": [
+              2162.5938724102666,
+              2153.291036666608
+            ],
+            "rgStatus": "Completed selected path",
+            "replay": {
+              "ok": true,
+              "verification": {
+                "node_mm": 0,
+                "friction_N": 0,
+                "force_N": 0,
+                "stress_MPa": 0,
+                "contactDelta": 0,
+                "residual_N": 0.00000103072034107754
+              }
+            },
+            "installed": [
+              2162.5938724102666,
+              2153.291036666608
+            ]
+          }
+        ]
+      },
+      {
+        "id": "G2-partial-contact checkpoint replay",
+        "pass": true,
+        "detail": {
+          "ok": true,
+          "reason": null,
+          "verification": {
+            "coordinates_mm": 0,
+            "force_N": 0,
+            "residual_N": 2.610076990094967e-7
+          }
+        }
+      }
+    ],
+    "passed": 7,
+    "total": 7
+  }
+}
