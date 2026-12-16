@@ -5,6 +5,7 @@ import {installationCases} from './cl-installation-cases.mjs';
 import {clampNames,clampCatalog,clampDesign,clampFixture,clampIssues,clampRequest,newClampCase,readClampCase} from './clamp-case.mjs';
 import {bindClampDrawing} from './clamp-setup-drawing.mjs';
 import {addClampSources,refreshClampInputs,renderClampInputs} from './clamp-analysis-inputs.mjs';
+import {installationSnapshot} from './rotation-case.mjs';
 import {renderClampOutput} from './clamp-analysis-output.mjs';
 
 function layout(root,module){
@@ -23,14 +24,15 @@ function layout(root,module){
   const values=el(output,'div');
   return {files,controls,status,figure,form,sources,values};
 }
-function exportClamp(doc,result){
+function clampReceipt(result){
   const {data,...request}=result;
-  saveJson(doc,request.case.module+'.result.json',{schema:'fea-workbench.clamp-result/1',
+  return {schema:'fea-workbench.clamp-result/1',
     resolution:data.warning?'diagnostic-only':'calculated',...request,values:data.values,diagnostics:data.diagnostics,
-    contactProfile:data.profile??null,independentPipe:data.independentPipe??null});
+    contactProfile:data.profile??null,independentPipe:data.independentPipe??null};
 }
-export function renderClampAnalysis(root,module){
+export function renderClampAnalysis(root,module,onRotation){
   const doc=root.ownerDocument,view=layout(root,module);
+  let transfer=null;
   let c=newClampCase(module),ui,selected='',pending=null,result=null,dirty=false,stale=false,submitted=false;
   const say=s=>{view.status.textContent=s;};
   const redraw=()=>{refreshClampInputs(ui,c,selected,submitted);drawing.draw(c);};
@@ -55,10 +57,18 @@ export function renderClampAnalysis(root,module){
     exportBtn.disabled=false;exportBtn.textContent=data.warning?'Export diagnostics':'Export results';
     say(data.warning?'Unresolved · diagnostic result only.':'Calculated · numerical result, not a physical validation.');
     renderClampOutput(view.values,result,stale);
+    updateTransfer();
   });
   function invalidate(message){
     runner.cancel();pending=null;run.disabled=false;cancel.disabled=true;exportBtn.disabled=true;say(message);
     if(!result||!stale){stale=!!result;renderClampOutput(view.values,result,stale);}
+    updateTransfer();
+  }
+  function updateTransfer(){
+    if(!transfer)return;
+    if(!result||stale||pending){transfer.button.disabled=true;transfer.hint.textContent='Run a current nodal Normal Contact case to transfer its installation.';return;}
+    try{installationSnapshot(clampReceipt(result));transfer.button.disabled=false;transfer.hint.textContent='Continue with pipe rotation using this installation.';}
+    catch(e){transfer.button.disabled=true;transfer.hint.textContent=e.message;}
   }
   function replace(next,message,changed=false){
     c=next;result=null;submitted=false;selected='';dirty=changed;
@@ -77,11 +87,19 @@ export function renderClampAnalysis(root,module){
     try{
       const req=clampRequest(c);pending={...req,case:readClampCase(c,module)};
       run.disabled=true;cancel.disabled=false;exportBtn.disabled=true;say('Running analysis…');
-      runner.run(req.kind,req.input,{analysis:true});
+      updateTransfer();runner.run(req.kind,req.input,{analysis:true});
     }catch(e){invalidate('Cannot run: '+e.message);const [key]=Object.keys(clampIssues(c));if(key)focus(key);}
   });
   const cancel=action(view.controls,'Cancel clamp run',()=>invalidate('Run cancelled.'));cancel.disabled=true;
-  const exportBtn=action(view.controls,'Export results',()=>{if(result&&!stale)exportClamp(doc,result);});exportBtn.disabled=true;
+  const exportBtn=action(view.controls,'Export results',()=>{if(result&&!stale)saveJson(doc,module+'.result.json',clampReceipt(result));});exportBtn.disabled=true;
+  if(module==='normal'&&onRotation){
+    const follow=el(view.form.parentElement,'section');follow.className='rotation-followup';
+    const hint=el(follow,'p');
+    const button=action(follow,'Use in Rotational Slip',()=>{
+      if(result&&!stale&&!pending)onRotation(installationSnapshot(clampReceipt(result)));
+    });
+    transfer={button,hint};updateTransfer();
+  }
   addClampSources(view.sources,module,{
     fixtures:installationCases().filter(f=>f.module===module),
     applyCatalog:record=>{

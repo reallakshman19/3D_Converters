@@ -101,3 +101,11 @@
 .fea-analysis-purpose dt{font-weight:700}
 .fea-analysis-purpose dd{margin:0}
 .fea-analysis-purpose p{margin:.4rem 0 0;color:#caddeb;font-size:.82rem}
+.rotation-followup{margin-top:.8rem;padding-top:.55rem;border-top:1px solid #476078}
+.rotation-followup p{font-size:.87rem;margin:.1rem 0 .5rem}
+.rotation-source{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.35rem .65rem}
+.rotation-source dd{margin:0}
+[data-editable-module=rotation] textarea{display:block;width:100%;box-sizing:border-box}
+[data-editable-module=rotation] .ring-inspector label{display:block;margin-top:.4rem}
+[data-editable-module=rotation] .ring-canvas>label{display:block;margin:.55rem 0}
+[data-editable-module=rotation] .ring-results p{margin:.45rem 0}

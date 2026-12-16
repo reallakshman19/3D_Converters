@@ -32,17 +32,18 @@ function contactMap(doc,row){
   [['#98a2b3','Open'],['#75e0b3','No slip increment'],['#ff9f66','Sliding']].forEach(([fill,name],i)=>{const x=[30,92,236][i];e(doc,root,'circle',{cx:x,cy:136,r:3.7,fill});e(doc,root,'text',{x:x+7,y:140,fill:'#e4effe','font-size':10},name);});
   return root;
 }
-export function slipFigure(doc,result,vector){
+export function slipFigure(doc,result,vector,{torqueInNm=false,initialStep}={}){
   const wrap=doc.createElement('div');
   const rows=result?.history?.filter(r=>r.accepted)??[];
   if(!rows.length){wrap.textContent=result?.warning?'No service increment was accepted.':'Run the selected case to see its signed response history.';return wrap;}
-  wrap.append(plot(doc,rows,{x:'rotation',y:'torque',title:'Torque (N·mm) vs signed rotation',axis:'rad'}));
+  const torqueRows=torqueInNm?rows.map(s=>({...s,torque:s.torque/1000})):rows;
+  wrap.append(plot(doc,torqueRows,{x:'rotation',y:'torque',title:'Torque ('+(torqueInNm?'N·m':'N·mm')+') vs signed rotation',axis:'rad'}));
   if(vector)wrap.append(plot(doc,rows,{x:'axial',y:'axialForce',title:'Axial force (N) vs displacement',axis:'mm'}));
   const label=doc.createElement('label');label.textContent='Inspect accepted increment ';
   const select=doc.createElement('select');label.append(select);wrap.append(label);
   rows.forEach((r,i)=>{const option=doc.createElement('option');option.value=i;option.textContent=`${i+1}: ${num(r.rotation)} rad`+(vector?' · '+num(r.axial)+' mm':'');select.append(option);});
   const contact=doc.createElement('div');wrap.append(contact);
-  select.value=rows.length-1;
+  select.value=Number.isInteger(initialStep)&&initialStep>=0&&initialStep<rows.length?initialStep:rows.length-1;
   const draw=()=>contact.replaceChildren(contactMap(doc,rows[Number(select.value)]));
   select.onchange=draw;draw();return wrap;
 }

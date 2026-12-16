@@ -84,9 +84,18 @@ Owner clarified the workbench is for engineering analyses, not just benchmark re
 - [x] Optional versioned catalog pipe OD and explicit saved CL-A1 design-band import use the existing transfer. Catalog OD is converted to a radius and never invents bore, grade, or installation conditions. No torque-derived closure, empirical service-pressure substitution, material or mesh defaults are introduced.
 - [x] Tests cover exact prescribed-input parity for 8 split/contact fixtures, independent force and moment equilibrium through the live UI, independent pipe pressure result, signed unequal closure, SVG linkage, design import, save/reopen, stale export suppression and unresolved open contact. Root and Pages assets stay mirrored.
 - [x] Installed Google Chrome 159.0.8154.59 on Windows passed the purpose selector and both editable clamp workflows at 1120 and 390 px on exact application commit `329e2d99f55c08d20335846f6434d9cb9be6c107`. The preceding all-module Windows run did not complete: a structural benchmark receipt button timed out after the solve. The full cloud browser suite passed all 35 fixtures at both widths before the purpose-only layout change; the targeted purpose/clamp rerun passed both widths after it.
-- [ ] Next implementation: editable Rotational Slip with explicit transfer of compatible converged normal-contact inputs. The friction solver rebuilds its nodal installation from inputs; segment integration is not silently substituted.
+- [x] Added editable Rotational Slip and explicit handoff; see below.
 
 
 ### Purpose-first selector
 - [x] Describe each method as a user question before the diagram. Split Clamp starts with known pressures/forces and reports their reactions; Normal Contact starts with fit/bolt closure and reports seating/contact pressure and calculated bolt forces. Explicitly distinguish both from slip or proof of adequacy.
 - [x] Browser tests check that switching the method switches its purpose and limits.
+
+
+## Editable Rotational Slip
+- [x] A purpose-first entry explains that known or prescribed pipe twist is the input, reaction torque and first sampled sliding are outputs, and the result does not certify holding torque or address axial slip.
+- [x] Open Normal Contact from an empty rotation case. A current, resolved nodal installation with positive normal contact can be transferred directly or from its saved result. Stale, unresolved and segment-integrated results do not transfer. The existing solver rebuilds contact from the copied inputs; the original total contact and both bolt forces must match the rebuilt values before any rotation figures or export are accepted.
+- [x] No friction or history settings are assumed. Signed absolute rotation steps are explicitly entered. The existing solver worker is unchanged. An incomplete run shows and exports only accepted steps and diagnostics, and a zero-friction case is identified separately.
+- [x] Model and browser falsifiers cover missing/invalid input, segment and open installation, stale handoff, asymmetric handoff data, six-step signed reversal, zero friction, saving and reopening, and withholding both plot and export when a rebuilt bolt force differs from the reference. Root and Pages files remain mirrored.
+- [ ] Installed Windows Chrome verification of the focused rotation workflow.
+- [ ] Next: extend the same verified installation receipt to Combined Slip and check that simultaneous axial and circumferential demands share one friction limit.

@@ -1,5 +1,6 @@
 import {action,choice,el} from './ring-input-view.mjs';
 import {renderRingAnalysis} from './ring-analysis-tab.mjs';
+import {renderRotationAnalysis} from './rotation-analysis-tab.mjs';
 import {renderClampAnalysis} from './clamp-analysis-tab.mjs';
 import {renderFEABenchmarksTab} from './tab.mjs';
 
@@ -15,6 +16,12 @@ const purpose={
     input:'Enter the pressure on the clamp and the left/right forces you already know.',
     result:'See the guide reactions and moment, and check the balance of those imposed loads.',
     limit:'Does not predict bolt preload, whether the clamp seats, or whether the pipe slips.',
+  },
+  rotation:{
+    question:'At what tested twist does the pipe start to slip?',
+    input:'A resolved nodal Normal Contact case, friction inputs and a signed rotation history.',
+    result:'See the signed reaction torque, the first sampled sliding and where it occurs.',
+    limit:'This tests prescribed twist. It does not predict axial sliding or certify a torque capacity.',
   },
   normal:{
     question:'Does tightening the bolts seat the clamp against the pipe?',
@@ -55,15 +62,22 @@ export function renderFEAWorkbenchTab(container){
   const bench=action(tabs,'Benchmarks',()=>show('benchmark'));
   const panes=new Map();
   const controls=el(analysis,'div');controls.className='fea-analysis-chooser';
-  choice(controls,'What do you want to check?',[['ring','Pipe Ring · deformation'],['split','Split Clamp · known loads'],['normal','Normal Contact · bolt tightening']],'ring',module);
-  el(controls,'p','Know the loads? Choose Split Clamp. Want to see what tightening does? Choose Normal Contact.');
+  const selector=choice(controls,'What do you want to check?',[['ring','Pipe Ring · deformation'],['split','Split Clamp · known loads'],['normal','Normal Contact · bolt tightening'],['rotation','Rotational Slip · pipe twist']],'ring',module);
+  el(controls,'p','Know the loads? Choose Split Clamp. For bolt tightening choose Normal Contact; for pipe twist choose Rotational Slip.');
   const explain=purposeView(analysis);
-  function module(key){
+  function ensure(key){
     if(!panes.has(key)){
-      const pane=el(analysis,'div');pane.dataset.editableModule=key;
-      const close=key==='ring'?renderRingAnalysis(pane):renderClampAnalysis(pane,key);
-      panes.set(key,{pane,close});
+      const pane=el(analysis,'div');pane.dataset.editableModule=key;pane.hidden=true;
+      const controller=key==='rotation'?renderRotationAnalysis(pane,()=>module('normal')):{close:
+        key==='ring'?renderRingAnalysis(pane):renderClampAnalysis(pane,key,snapshot=>{
+          if(ensure('rotation').useInstallation(snapshot))module('rotation');
+        })};
+      panes.set(key,{pane,...controller});
     }
+    return panes.get(key);
+  }
+  function module(key){
+    ensure(key);selector.value=key;
     for(const [id,{pane}] of panes)pane.hidden=id!==key;
     explain(key);
   }

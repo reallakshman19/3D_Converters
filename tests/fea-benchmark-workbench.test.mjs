@@ -260,7 +260,7 @@ test('benchmark copy produces a normal editable case with no verdict or saved re
   }
 });
 test('editable analysis sources, UI and worker remain in Pages parity',async()=>{
-  for(const n of ['workbench.mjs','dimension-canvas.mjs','ring-setup-drawing.mjs','clamp-case.mjs','clamp-setup-drawing.mjs','clamp-analysis-tab.mjs','clamp-analysis-inputs.mjs','clamp-analysis-output.mjs','installation-result.mjs','ring-case.mjs','ring-sources.mjs','ring-input-view.mjs','ring-file-controls.mjs','ring-analysis-tab.mjs','ring-output-view.mjs','ring-pressure-result.mjs','pressure-worker.mjs','platen-worker.js','runner.mjs','tab.css']){
+  for(const n of ['workbench.mjs','dimension-canvas.mjs','ring-setup-drawing.mjs','clamp-case.mjs','clamp-setup-drawing.mjs','clamp-analysis-tab.mjs','clamp-analysis-inputs.mjs','clamp-analysis-output.mjs','rotation-case.mjs','rotation-analysis-tab.mjs','rotation-output.mjs','slip-figure.mjs','installation-result.mjs','ring-case.mjs','ring-sources.mjs','ring-input-view.mjs','ring-file-controls.mjs','ring-analysis-tab.mjs','ring-output-view.mjs','ring-pressure-result.mjs','pressure-worker.mjs','platen-worker.js','runner.mjs','tab.css']){
     const p='converters/engineering-calculations/fea-benchmarks/'+n;assert.deepEqual(await asset(p),await asset('docs/'+p),n);
   }
   const nav=String(await asset('core/engineering-tabs-extension.js'));
@@ -302,4 +302,40 @@ test('catalog does not invent pipe wall; CL-A1 transfer keeps missing installati
   assert.equal(x.kn,undefined);assert.equal(x.pipePi,undefined);assert.equal(x.kLeft,undefined);
   assert.ok(Math.abs(radialGap(applied.case)-.85)<1e-10);
   assert.ok(applied.warnings.some(s=>s.includes('disagree')));
+});
+
+
+import {installationSnapshot,newRotationCase,rotationRequest,readRotationCase,checkRebuiltInstallation,signedHistory,slipSummary} from '../converters/engineering-calculations/fea-benchmarks/rotation-case.mjs';
+function rotationReceipt(integration='nodal'){
+  const c=clampFixture('normal',clampFixtures().find(f=>f.id==='CL-NORMAL-SYMMETRIC'));
+  c.input.integration=integration;
+  const {kind,input}=clampRequest(c);
+  return {schema:'fea-workbench.clamp-result/1',resolution:'calculated',kind,case:c,input,diagnostics:{converged:true,integration},values:{normal:100,left:50,right:60}};
+}
+test('rotation accepts only resolved, positive nodal installation receipts with identical inputs',()=>{
+  const ref=rotationReceipt();
+  const snapshot=installationSnapshot(ref);
+  assert.deepEqual(snapshot.input,ref.input);
+  assert.throws(()=>installationSnapshot(rotationReceipt('segment')),/requires nodal/);
+  assert.throws(()=>installationSnapshot({...ref,resolution:'diagnostic-only'}),/resolved/);
+  assert.throws(()=>installationSnapshot({...ref,values:{...ref.values,normal:0}}),/positive contact/);
+  assert.throws(()=>installationSnapshot({...ref,input:{...ref.input,closeLeft:2}}),/does not match/);
+  const c=newRotationCase(snapshot);
+  assert.throws(()=>rotationRequest(c),/history/);
+  const req=rotationRequest({...c,mu:0,kt:100,capTolerance:1e-6,history:'0, .001, -0.001\n0'});
+  assert.deepEqual(req.input.history,[0,.001,-.001,0]);
+  assert.equal(req.input.mu,0);
+  assert.throws(()=>signedHistory('0,,0.01'),/signed numbers/);
+  assert.throws(()=>readRotationCase({...c,installation:{...snapshot,input:{...snapshot.input,kn:1}}}),/does not match/);
+});
+test('rebuilt normal must match total and both independent bolts; failed increments do not enter the prefix',()=>{
+  const values={normal:100,left:50,right:60};
+  const data={values:{installed:100},diagnostics:{installationConverged:true,installationSprings:[{name:'Left',force:50},{name:'Right',force:60}]}};
+  assert.equal(checkRebuiltInstallation(values,data).matched,true);
+  data.diagnostics.installationSprings[0].force+=1;
+  assert.equal(checkRebuiltInstallation(values,data).matched,false);
+  const history=[{accepted:true,sliding:0},{accepted:true,sliding:2},{accepted:false},{accepted:true,sliding:5}];
+  const result=slipSummary({history,warning:'incomplete'});
+  assert.deepEqual(result.accepted,history.slice(0,2));
+  assert.equal(result.firstSliding.index,1);assert.equal(result.stopped,true);
 });
