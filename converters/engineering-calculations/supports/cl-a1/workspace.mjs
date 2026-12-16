@@ -1,3 +1,4 @@
+import {setupEmpiricalFEABenchmarks} from './empirical-fea-benchmark-view.mjs';
 import {renderFEASharedInputs} from './fea-shared-inputs.mjs';
 import {makeBenchmarkDesign} from './benchmark-design-load.mjs';
 import {setupWorkbookBenchmarks} from './xlsx-benchmark-view.mjs';
@@ -243,6 +244,7 @@ setupWorkbookBenchmarks(document,{
  restoreDesign(){if(!previousBenchmarkDesign)return;state=previousBenchmarkDesign.state;library=previousBenchmarkDesign.library;previousBenchmarkDesign=null;refreshSourceReport();stale();render();document.querySelector('[data-workspace-tab="design"]').click();},
  canRestore:()=>!!previousBenchmarkDesign
 });
+setupEmpiricalFEABenchmarks(document);
 setupWorkspaceUI(document);
 document.addEventListener('fea-receipt-change',queueIllustrations);
 const included=$('embedded-source-library');
