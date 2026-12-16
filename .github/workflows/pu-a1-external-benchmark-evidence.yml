@@ -44,6 +44,8 @@ jobs:
         run: node converters/engineering-calculations/common-fea/friction-contract-verification.cjs > pu-a1-external-benchmark-evidence/friction-contract.json
       - name: Coupled derivatives, transverse seat compliance and actual deformation replay
         run: node converters/engineering-calculations/common-fea/coupled-mechanics-verification.cjs > pu-a1-external-benchmark-evidence/coupled-mechanics.json
+      - name: Coupled axial seating and assembled tangent verification
+        run: node converters/engineering-calculations/common-fea/seat-axial-verification.cjs > pu-a1-external-benchmark-evidence/seat-axial-verification.json
       - name: Check standalone source bundle
         run: python converters/engineering-calculations/supports/pu-a1-external/bundle-external-benchmarks.py
       - name: Execute independent mechanism verification

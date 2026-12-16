@@ -22,6 +22,24 @@ function transverseSeat(P,theta,Kf,Kr,k,ri,ro){
  return {...q,moment_Nmm:M,flangeSlope_rad:flange,rodSlope_rad:rod,relativeTilt_rad:sign*beta,angleResidual_rad:flange-rod-sign*beta,forceResidual_N:q.force_N-P,contactFraction:q.contactArea_mm2/A,flangeK_Nmm_rad:Kf,enteredK_Nmm_rad:Kr,seatK_N_mm3:k};
 }
 /* COMMON-FEA:transverseSeat:END */
+/* COMMON-FEA:seatAxialCompliance:BEGIN */
+function seatAxialCompliance(c){
+ const g=c.geometry,mat=c.materials,s=g.sectionData;
+ if(mat.seatCoupling!=='Coupled axial compliance')return null;
+ const fail=reason=>({active:false,reason});
+ if(g.memberModel!=='Flexible beam'||!s)return fail('Flexible M1 and section data are required for local seat compliance.');
+ const [, , , , ,b,tw,, ,tf,,r1]=s,dh=g.rod_d+g.hole_extra,washer=g.washers_per_leg>0,foot=washer?g.washer_od_mm:g.nut_face_mm,bore=washer?Math.max(dh,g.washer_id_mm):dh,nutEnvelope=2*Math.max(g.nut_af_mm,g.nuts_per_leg===2?g.locknut_af_mm:0)/Math.sqrt(3),lever=Math.max(g.root_allow,r1)+g.edge+Math.max(foot,nutEnvelope)/2,xc=tw+lever,width=Math.min(foot,b),ri=bore/2,ro=foot/2,Kr=mat.transverseK,k=mat.transverseSeatK;
+ if(![dh,foot,bore,tf,tw,lever,width,mat.memberE,k].every(x=>Number.isFinite(x)&&x>0)||!Number.isFinite(Kr)||Kr<0||ro<=ri||xc-ro<tw||xc+ro>b||xc-dh/2<tw||xc+dh/2>b)return fail('Explicit positive strip/seat properties and full supported annulus are required.');
+ const EI=mat.memberE*width*tf**3/12,Kf=EI/lever,Caa=lever**3/(3*EI),Cat=lever**2/(2*EI);
+ // Work-conjugate force-controlled condensation. Linear compression-only contact is homogeneous in P.
+ const unit=transverseSeat(1,Cat,Kf,Kr,k,ri,ro);
+ if(!unit)return fail('Unit-force annular contact solution unavailable.');
+ const M=unit.moment_Nmm,delta=unit.maxPressure_MPa/k-Math.abs(unit.relativeTilt_rad)*ro,C=Caa-M*Cat+delta;
+ if(!Number.isFinite(C)||C<=0)return fail('Nonpositive or invalid condensed axial compliance.');
+ const energy=.5*(Caa-2*M*Cat+M*M/Kf+(Kr>0?M*M/Kr:0)+delta+M*unit.relativeTilt_rad);
+ return {active:true,compliance_mm_N:C,unitEnergy_Nmm:energy,unitMoment_Nmm:M,unitApproach_mm:delta,unitStripDeflection_mm:Caa-M*Cat,unitContactFraction:unit.contactFraction,EI_Nmm2:EI,lever_mm:lever,ri_mm:ri,ro_mm:ro,rodRotationalK_Nmm_rad:Kr,seatK_N_mm3:k,scope:'Reduced transverse strip and compression-only annulus statically condensed to work-conjugate axial rod-end compliance; no resolved 3D bearing or capacity credit.'};
+}
+/* COMMON-FEA:seatAxialCompliance:END */
 /* COMMON-FEA:auditAcceptedPath:BEGIN */
 function auditAcceptedPath(steps,targets,installed,forceTolerance_N,serviceStages){
  // Observe accepted states only. Do not change equilibrium or claim a measured installation.
@@ -67,7 +85,7 @@ function auditAcceptedPath(steps,targets,installed,forceTolerance_N,serviceStage
  const tol=finite(forceTolerance_N)&&forceTolerance_N>0?forceTolerance_N:null,warnings=[];
  if(tol!==null)for(const k of ['frictionExcess_N','openContactTraction_N','openSeatForce_N','closedSeatTension_N'])if(limits[k]!==null&&limits[k]>tol)warnings.push(k+' exceeds entered force tolerance');
  if(unassessedContactSamples)warnings.push('Some contact samples lack valid explicit traction or friction data.');
- return {schema:'accepted-contact-path-2',acceptedSteps:steps.length,installation,legRange_N:legs,stageCounts:stages,first,limits,contactSamples,unassessedContactSamples,seatProfiles,unassessedSeatProfiles,forceTolerance_N:tol,warnings,scope:'Accepted-state diagnostics only. Raw slip flags include zero-friction return-map activation; finite-friction service slip is reported separately, not a capacity verdict. Annular seat remains one-way recovery; no planar equilibrium feedback or capacity credit. Missing observations are not passes.'};
+ return {schema:'accepted-contact-path-2',acceptedSteps:steps.length,installation,legRange_N:legs,stageCounts:stages,first,limits,contactSamples,unassessedContactSamples,seatProfiles,unassessedSeatProfiles,forceTolerance_N:tol,warnings,scope:'Accepted-state diagnostics only. Raw slip flags include zero-friction return-map activation; finite-friction service slip is reported separately, not a capacity verdict. '+(steps.some(s=>s.sectionAudit?.seatFeedback?.active)?'Selected condensed axial seating compliance participates in equilibrium; no 3D seating or capacity credit.':'Annular seat remains one-way recovery; no planar equilibrium feedback or capacity credit.')+' Missing observations are not passes.'};
 }
 /* COMMON-FEA:auditAcceptedPath:END */
 if(typeof module!=='undefined'&&module.exports)module.exports={coulomb,transverseSeat,auditAcceptedPath};
