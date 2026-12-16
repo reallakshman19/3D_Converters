@@ -1,9 +1,32 @@
+import {mountWorkspaceNavigation} from './workspace-navigation.mjs';
+import {mountDesignPath} from './design-path.mjs';
+
 // View-only workspace navigation and compact results. No calculation or source-data ownership.
-export function setupWorkspaceUI(doc){
+export function setupWorkspaceUI(doc,options={}){
  const tabs=[...doc.querySelectorAll('[data-workspace-tab]')],panels=[...doc.querySelectorAll('[data-workspace-panel]')];
- function select(name){for(const t of tabs){const yes=t.dataset.workspaceTab===name;t.setAttribute('aria-selected',String(yes));t.tabIndex=yes?0:-1;}for(const p of panels)p.hidden=p.dataset.workspacePanel!==name;}
- for(const [i,t] of tabs.entries()){t.onclick=()=>select(t.dataset.workspaceTab);t.onkeydown=e=>{const target=e.key==='ArrowRight'?(i+1)%tabs.length:e.key==='ArrowLeft'?(i+tabs.length-1)%tabs.length:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;if(target!==null){e.preventDefault();tabs[target].click();tabs[target].focus()}};}
- for(const b of doc.querySelectorAll('[data-open-workspace]'))b.onclick=()=>select(b.dataset.openWorkspace);
+ const tools=doc.querySelector('.sticky-tools');
+ const nav=mountWorkspaceNavigation(doc,select);
+ function select(name,focus=false){
+  if(!tabs.some(t=>t.dataset.workspaceTab===name))return;
+  nav(name);
+  for(const t of tabs){const yes=t.dataset.workspaceTab===name;t.setAttribute('aria-selected',String(yes));t.tabIndex=yes?0:-1;}
+  for(const p of panels)p.hidden=p.dataset.workspacePanel!==name;
+  if(tools)tools.hidden=!['design','results'].includes(name);
+  if(focus){
+   const p=panels.find(x=>!x.hidden);p?.setAttribute('tabindex','-1');p?.focus({preventScroll:true});
+  }
+ }
+ for(const t of tabs){
+  t.onclick=()=>select(t.dataset.workspaceTab);
+  t.onkeydown=e=>{
+   const group=tabs.filter(x=>!x.hidden),i=group.indexOf(t);
+   if(i<0)return;
+   const n=group.length,target=e.key==='ArrowRight'?(i+1)%n:e.key==='ArrowLeft'?(i+n-1)%n:e.key==='Home'?0:e.key==='End'?n-1:null;
+   if(target!==null){e.preventDefault();group[target].click();group[target].focus();}
+  };
+ }
+ for(const b of doc.querySelectorAll('[data-open-workspace]'))b.onclick=()=>select(b.dataset.openWorkspace,true);
+ mountDesignPath(doc,select,options);
  select('design');
 }
 // Distinguish calculated demand, criterion availability, and physical adequacy.

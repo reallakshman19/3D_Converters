@@ -249,7 +249,7 @@ setupWorkbookBenchmarks(document,{
  canRestore:()=>!!previousBenchmarkDesign,getDesign:()=>state,getResult:()=>result
 });
 setupEmpiricalFEABenchmarks(document);
-setupWorkspaceUI(document);
+setupWorkspaceUI(document,{getDesign:()=>state,getLibrary:()=>library});
 document.addEventListener('fea-receipt-change',queueIllustrations);
 const included=$('embedded-source-library');
 if(included){const attach=()=>{try{attachSourceEvidence(included.textContent)}catch(e){warning($('source-report'),e.message)}};$('restore-catalogue').hidden=false;$('restore-catalogue').onclick=attach;attach();}else refreshSourceReport();

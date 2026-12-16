@@ -35,11 +35,11 @@ export function registerEvidenceImporter(doc,family,accept,load,validate){caseAu
 export function mountCaseAuthority(doc){
  const a=caseAuthority(doc),nav=doc.querySelector('.workspace-tabs');if(!nav)return;
  const add=(parent,tag,t)=>{const e=doc.createElement(tag);if(t!==undefined)e.textContent=t;parent.append(e);return e};
- const root=doc.createElement('section');root.id='common-case-authority';root.className='catalogue-card';nav.before(root);
- add(root,'h3','Engineering case · benchmark linkage');
+ const root=doc.createElement('section');root.id='common-case-authority';root.className='catalogue-card';const slot=doc.getElementById('reference-case-authority');if(slot)slot.append(root);else nav.before(root);
+ add(root,'h3','Reference library · replay without replacing your design');
  const row=add(root,'div');row.className='bar';
  const lab=add(row,'label','Active benchmark selection');const sel=add(lab,'select');sel.setAttribute('aria-label','Active engineering benchmark');
- const btn=add(row,'button','Load selected case & calculate');btn.type='button';
+ const btn=add(row,'button','Replay selected reference');btn.type='button';
  const rel=add(row,'button','Show related cases');rel.type='button';
  const independent=add(row,'button','Clear benchmark selection');independent.type='button';independent.onclick=()=>a.clearSelection();
  const status=add(root,'p');status.setAttribute('role','status');
@@ -51,11 +51,22 @@ export function mountCaseAuthority(doc){
  function refresh(s){
   const sig=JSON.stringify(s.entries);if(sig!==signature){signature=sig;sel.replaceChildren();add(sel,'option','Select a source-bound case').value='';for(const family of families){const rows=s.entries.filter(x=>x.family===family);if(!rows.length)continue;const g=add(sel,'optgroup');g.label=family==='workbook'?'Original XLSX cases':'FEA / numerical evidence';for(const x of rows)add(g,'option',x.label).value=x.key}}
   sel.value=s.selected??'';btn.disabled=!s.selected;const links=a.related();rel.disabled=!links.length;status.textContent=s.state;
-  related.replaceChildren();for(const x of links){const v=add(related,'button',x.label);v.type='button';v.onclick=()=>{a.select(x.family,x.id,{preview:true});a.activate()}}
+  related.replaceChildren();for(const x of links){const v=add(related,'button',x.label);v.type='button';v.onclick=()=>replay(x)}
   evidence.textContent='Evidence in this session: catalogue '+(s.imports.catalogue??'not loaded')+' · XLSX '+s.entries.filter(x=>x.family==='workbook').length+' cases · FEA '+s.entries.filter(x=>x.family==='fea').length+' cases. Private files stay in the browser.';
  }
  sel.onchange=()=>{if(!sel.value){a.clearSelection();return}const x=a.snapshot().entries.find(x=>x.key===sel.value);if(x)a.select(x.family,x.id,{preview:true})};
- btn.onclick=()=>{try{a.activate()}catch(e){report.textContent=e.message}};rel.onclick=()=>{related.hidden=!related.hidden};
+ function replay(entry){
+  if(!entry)return;
+  try{
+   if(entry.family==='workbook'){
+    doc.querySelector('[data-workspace-tab="benchmark"]')?.click();
+    a.select('workbook',entry.id,{preview:true});
+    report.textContent='Original workbook replayed. The working design was not changed.';
+   }else{a.select('fea',entry.id,{preview:true});a.activate();}
+  }catch(e){report.textContent=e.message}
+ }
+ btn.onclick=()=>replay(a.snapshot().entries.find(x=>x.key===sel.value));
+ rel.onclick=()=>{related.hidden=!related.hidden};
  file.onchange=async()=>{
   const messages=[],importers=docs.get(doc).importers;
   for(const f of file.files){

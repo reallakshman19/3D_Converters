@@ -17,6 +17,7 @@ spec.loader.exec_module(host)
 def exercise(page,url,source,cases):
     page.goto(url,wait_until='domcontentloaded')
     frame=page.frame_locator('iframe[title="CL-A1 clamp shoe engineering"]')
+    frame.get_by_role('button',name='Reference & Data',exact=True).click()
     common=frame.locator('#common-case-authority')
     picker=common.get_by_label('Import engineering evidence files')
     options=common.get_by_label('Active engineering benchmark')
@@ -31,8 +32,9 @@ def exercise(page,url,source,cases):
     expect(common.get_by_text('catalogue loaded',exact=False)).to_be_visible()
     expect(common.get_by_text('catalogue, workbook and FEA evidence imported; no HTML executed',exact=False)).to_be_visible()
     for module,case_id in cases.items():
+        if not common.is_visible():frame.get_by_role('button',name='Reference & Data',exact=True).click()
         options.select_option(json.dumps(['fea',case_id],separators=(',',':')))
-        common.get_by_role('button',name='Load selected case & calculate').click()
+        common.get_by_role('button',name='Replay selected reference').click()
         view=frame.locator(f'[data-benchmark-template="{module}"]:visible')
         expect(view.locator('[role=status]').first).to_have_text(re.compile(r'^MATCH'),timeout=60000)
         expect(view.locator('[data-actual-result-fields]')).to_be_visible()
