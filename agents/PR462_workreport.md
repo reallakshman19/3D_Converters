@@ -23,6 +23,7 @@ Close RISK-001 of PR461: shadow runs with "Coupled axial compliance" or "Progres
 - RISK-004 No CI job (no workflow edits).
 - RISK-005 No browser receipt of the parity panel with a seat case.
 - DEC-001 Tolerances unchanged; the 1.4e-5 N·mm energy difference is reported, not absorbed.
+- DEC-002 Owner decision (Dec 16 2026): keep the three progressive cases as known failures.
 
 ## 4. Validation
 | Check | Class | Result |
@@ -52,7 +53,7 @@ The two small-tilt soft-seat progressive cases depend on how R10 solves the firs
 
 ## 7. Next five tasks
 1. Owner review of PR 248 and this draft.
-2. Owner decision on the three expected FAILs (keep, loosen the energy limit, or change R10's first-touch seat solve).
+2. Revisit the three known failures if R10's first-touch seat solve changes (owner kept them as known failures on Dec 16).
 3. Browser run of the parity panel with a seat case.
 4. If wanted, a CI job for the two checks (needs owner approval for a workflow change).
 5. Profile fea-core speed before any R10 solver retirement decision.
