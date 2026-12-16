@@ -1,0 +1,146 @@
+{
+  "schema": "PU-A1-cast-steel-domain-investigation-1",
+  "source": {
+    "url": "https://www.govinfo.gov/content/pkg/SERIALSET-06627_00_00-002-0404-0000/pdf/SERIALSET-06627_00_00-002-0404-0000.pdf#page=105",
+    "locator": "Printed pp. 71–74, Ring A/B tables, Fig. 1, Marks 1/2 tensile coupons",
+    "status": "Extracted source text and tabulated measurements; page screenshot unavailable",
+    "scope": "Cast steel rings, not carrier pipe saddle. Thick sections outside reduced inextensional ring domain. Reported horizontal compression plus vertical extension is external diameter spread change; internal readings retained separately."
+  },
+  "units": {
+    "length": "in",
+    "force": "lbf",
+    "stress": "psi",
+    "strain": "in/in"
+  },
+  "baselineLoad_lbf": 1000,
+  "couponStress_psi": [
+    10000,
+    30000
+  ],
+  "couponStrain": [
+    {
+      "id": "1",
+      "low": 0.00025,
+      "high": 0.0011
+    },
+    {
+      "id": "2",
+      "low": 0.00025,
+      "high": 0.00105
+    }
+  ],
+  "harmonics": 128,
+  "fixtures": [
+    {
+      "id": "A",
+      "inside_in": 6.748,
+      "outside_in": 10.748,
+      "width_in": 3.998,
+      "reportedElasticLimit_lbf": 90000,
+      "rows": [
+        [
+          10000,
+          0.002,
+          0.0025,
+          0.002,
+          0.0014
+        ],
+        [
+          20000,
+          0.0043,
+          0.003,
+          0.0039,
+          0.0031
+        ],
+        [
+          30000,
+          0.0082,
+          0.004,
+          0.0062,
+          0.005
+        ]
+      ],
+      "note": "Selected ascending rows before first unloading."
+    },
+    {
+      "id": "B",
+      "inside_in": 5.749,
+      "outside_in": 10.748,
+      "width_in": 4,
+      "reportedElasticLimit_lbf": 130000,
+      "rows": [
+        [
+          25000,
+          0.0048,
+          0.0025,
+          0.0023,
+          0.0018
+        ],
+        [
+          50000,
+          0.0098,
+          0.0045,
+          0.0051,
+          0.0038
+        ],
+        [
+          75000,
+          0.014,
+          0.0065,
+          0.0077,
+          0.0054
+        ]
+      ],
+      "note": "75,000 lbf follows unloading to 1,000 lbf; recorded external set compression 0.0002 in and extension 0.0015 in. Retain published values; alternate offset not assumed."
+    }
+  ],
+  "rowColumns": [
+    "applied_lbf",
+    "externalCompression_in",
+    "externalExtension_in",
+    "internalCompression_in",
+    "internalExtension_in"
+  ],
+  "additionalSources": [
+    {
+      "id": "UB-FOREST-2007",
+      "method": "sectionChecks / RG.preload",
+      "url": "https://journals.lib.unb.ca/IJFE/en/article/download/30297/1882525670/1882526286#page=3",
+      "locator": "Fig. 2; pp. 34–38; Eq. 1",
+      "observed": "90 kN water payload removed; drive axle weight decreased 87 kN; two shank gauges changed by at most 5 microstrain; gauge resolution 1 microstrain.",
+      "limitation": "38.1 mm leaf-spring U-bolt, preload 231 kN estimated from 1760 N·m and K=0.2, not measured; different spring/trunnion load path. No direct PU-A1 strain replay."
+    },
+    {
+      "id": "UB-OFFSHORE-2024",
+      "method": "sectionChecks / evaluate",
+      "url": "https://doi.org/10.1016/j.ijnaoe.2023.100561",
+      "locator": "Abstract, IJNAOE 16, 100561",
+      "observed": "Full-scale round U-bolt vertical/horizontal tests using 2.5 MN actuator and uniaxial gauges.",
+      "limitation": "Accessible abstract only; actual specimen dimensions, strain curves and retained preload not recovered. Priority source acquisition, no assigned values."
+    },
+    {
+      "id": "UB-SAE-2005",
+      "method": "evaluate / sectionChecks",
+      "url": "https://doi.org/10.4271/2005-01-3568",
+      "locator": "Abstract, SAE 2005-01-3568",
+      "observed": "Pre-tension and twist tests compared with strain gauge and interface pressure measurements.",
+      "limitation": "Full numerical test data inaccessible; vehicle suspension differs from pickup."
+    },
+    {
+      "id": "SEAT-PITCH-2025",
+      "method": "transverseSeat",
+      "url": "https://doi.org/10.3390/lubricants13030129",
+      "locator": "§3.3–3.4; Fig. 16–17",
+      "observed": "At reported preload 13,636.4 N, plate interface peak 107.5 MPa vs source FEA 118.84 MPa; source differences at higher preloads 18.12%, 24.42%, 27.89%.",
+      "limitation": "Pressure sensor between blade and bearing inner ring, not nut/washer footprint. Reported preload values are torque-based, not independently measured. No annular-seat comparison."
+    },
+    {
+      "id": "SLIP-COUPLER-2024",
+      "method": "frictionReference / coulomb",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0143974X24000464",
+      "locator": "Mechanical property tests / load-slip abstract",
+      "observed": "Coupler tests at five tightening torques 20–60 N·m, ten slip and seven rotation specimens per torque.",
+      "limitation": "Scaffold swivel/right-angle coupler, not bare U-bolt pickup. Actual normal resultant and friction not recovered; no equivalent rotational-slip prediction."
+    }
+  ]
+}

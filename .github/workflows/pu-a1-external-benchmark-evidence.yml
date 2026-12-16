@@ -26,6 +26,10 @@ jobs:
         run: python converters/engineering-calculations/supports/pu-a1-external/bundle-external-benchmarks.py
       - name: Execute independent mechanism verification
         run: node converters/engineering-calculations/supports/pu-a1-external/mechanism-verification.cjs
+      - name: Investigate cast-steel ring physical domain
+        run: |
+          mkdir -p pu-a1-external-benchmark-evidence
+          node converters/engineering-calculations/supports/pu-a1-external/cast-steel-domain-investigation.cjs > pu-a1-external-benchmark-evidence/cast-steel-domain-receipt.json
       - name: Replay actual external benchmark browser
         run: python agents/pu-a1-external-benchmark-browser.py
       - uses: actions/upload-artifact@v4
