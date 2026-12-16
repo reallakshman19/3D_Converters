@@ -12,11 +12,13 @@ MARKER = b'\n<script type="application/json" id="pu-ext-data">'
 
 def suffix():
     data = json.loads((HERE / 'external-benchmarks.json').read_text(encoding='utf-8'))
-    js = (HERE / 'mechanism-verification.js').read_text(encoding='utf-8') + '\n' + (HERE / 'external-benchmarks.js').read_text(encoding='utf-8')
+    js = '\n'.join((HERE / name).read_text(encoding='utf-8') for name in ('mechanism-verification.js', 'record-inspector.js', 'external-benchmarks.js'))
+    snapshot = json.loads((HERE / 'validated-records.json').read_text(encoding='utf-8'))
+    record_json = json.dumps(snapshot, ensure_ascii=False).replace('<', '\\u003c')
     packed = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
     if '</script' in js.lower():
         raise ValueError('Unsafe embedded script closing tag')
-    return MARKER + packed.encode('utf-8') + b'</script>\n<script>\n' + js.encode('utf-8') + b'\n</script>\n'
+    return MARKER + packed.encode('utf-8') + b'</script>\n<script type="application/json" id="pu-ext-records">' + record_json.encode('utf-8') + b'</script>\n<script>\n' + js.encode('utf-8') + b'\n</script>\n'
 
 
 def main():
