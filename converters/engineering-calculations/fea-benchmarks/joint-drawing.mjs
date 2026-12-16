@@ -31,11 +31,11 @@ function holeView(c,x,{l,mid,s},go){
   dimension(c,'holeY','Center Y',signed(x.holeY),244,413,null,go);
 }
 export function bindJointDrawing(host,focus){
-  const {highlight,redraw}=dimensionCanvas(host,{viewBox:'0 0 548 456',label:'Interactive joint geometry dimensions'});
+  const {highlight,redraw}=dimensionCanvas(host,{viewBox:'0 0 548 475',label:'Interactive joint geometry dimensions'});
   return {highlight,draw(x){redraw(c=>{
     const p=sketch(c,x,focus);
     if(x.model==='hole')holeView(c,x,p,focus);
     if(x.model==='gusset')dimension(c,'tipDepth','Tip depth',mm(x.tipDepth),416,349,p.s?`M ${p.r} ${p.mid+p.b} L 415 324`:null,focus);
-    svg(c,'text',{x:18,y:445,fill:'#c8d9eb','font-size':14},'Local +X right · +Y up · not an assembly drawing');
+    svg(c,'text',{x:18,y:466,fill:'#c8d9eb','font-size':14},'Local +X right · +Y up · not an assembly drawing');
   });}};
 }

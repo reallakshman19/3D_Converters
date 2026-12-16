@@ -905,7 +905,7 @@ def main():
                     local_structure_analysis(page)
                     joint_geometry_analysis(page)
                     assert not errors, errors
-                    print(f'{prefix or "root"}: editable Pipe Ring, Split Clamp, Normal Contact, Rotational Slip Combined Slip, Local Structure and Joint Geometry workflows + 35 cases and falsifiers passed at {width}px')
+                    print(f'{prefix or "root"}: editable Pipe Ring, Split Clamp, Normal Contact, Rotational Slip, Combined Slip, Local Structure and Joint Geometry workflows + 35 cases and falsifiers passed at {width}px')
                     page.close()
                 browser.close()
         finally:
