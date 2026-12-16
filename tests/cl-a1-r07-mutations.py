@@ -1,0 +1,7 @@
+from pathlib import Path
+import os,subprocess,shutil,tempfile
+R=Path(__file__).resolve().parents[1];P=Path('converters/engineering-calculations/supports/cl-a1');t='tests/cl-a1-r07-population.test.mjs'
+mutations=[('skip installation prefill','preliminary-inputs.mjs','if(install.some(Boolean))l.installTrial=true;','if(install.some(Boolean))l.installTrial=false;'),('overwrite existing actual inputs','preliminary-inputs.mjs',"if(!missing(linkedValue(b,p)))return false;","if(false)return false;"),('wrong midpoint','linked-inputs.mjs','(derived.clampMin+derived.clampMax)/2','derived.clampMin'),('omit workbook load case','preliminary-inputs.mjs',"refreshLoadTrial(state,db,'workbook');","refreshLoadTrial(state,db,'zero');"),('repeat automatic activation after manual choice','preliminary-inputs.mjs','(!force&&!b.sourcePopulationPending)','false'),('ignore actual OD in discrepancy','linked-inputs.mjs',"positive(g.radius)?2*g.radius:null,h.od","h.od,h.od"),('skip missing manual-mark reset','preliminary-inputs.mjs','delete l.manual[p];delete l.expected[p];return true;','delete l.expected[p];return true;')]
+for name,fn,a,b in mutations:
+ with tempfile.TemporaryDirectory() as d:
+  root=Path(d);shutil.copytree(R/P,root/P);(root/'tests').mkdir();shutil.copy(R/t,root/t);p=root/P/fn;s=p.read_text();assert a in s,name;p.write_text(s.replace(a,b,1));r=subprocess.run(['node','--test',str(root/t)],capture_output=True,text=True,env=os.environ);assert r.returncode!=0,name;print(name,'DETECTED',flush=True)
