@@ -1,0 +1,1815 @@
+{
+  "schema": "PU-A1-independent-annulus-research-1",
+  "baseline": "829fa45aca8aec19bbc5a1b26510a47f7f81d96f",
+  "scope": "2D annular continuum study only; no measured Poisson ratio, contact width or out-of-plane constraint. 5 degree half-patch and nu 0.3 illustrative sensitivity trial, not selected defaults or fit. Point loads mesh dependent. No production replacement.",
+  "results": [
+    {
+      "specimen": "A",
+      "mesh": [
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0014237732646673073,
+            "transverseDiameterChange_mm": 0.0010450344892910155,
+            "spread_mm": 0.002468807753958323,
+            "radialAtLoad_mm": -0.0007118866323336537,
+            "radialAtTransverse_mm": 0.0005225172446455077
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0013338109725424742,
+            "transverseDiameterChange_mm": 0.0010474824499171007,
+            "spread_mm": 0.0023812934224595747,
+            "radialAtLoad_mm": -0.0006669054862712371,
+            "radialAtTransverse_mm": 0.0005237412249585504
+          },
+          "nodes": 175,
+          "elements": 144,
+          "dofs": 336,
+          "iterations": 132,
+          "residualRelative": 7.721565565478353e-11,
+          "forceBalance_N": [
+            -1.684304606897058e-8,
+            -8.32881497103699e-9
+          ],
+          "quarterForce_N": [
+            -499.99999839947753,
+            -21.830471401573906
+          ],
+          "energy_Nmm": 0.1747520464172978,
+          "work_Nmm": 0.34950409283461364,
+          "inputs": {
+            "ri": 85.6996,
+            "ro": 136.4996,
+            "B": 101.5492,
+            "E": 167299.25784893817,
+            "nu": 0.3,
+            "nr": 6,
+            "nt": 24,
+            "mode": "plane-stress",
+            "P": 1000,
+            "patch_deg": 5,
+            "pressure": 0
+          }
+        },
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0014401501677762897,
+            "transverseDiameterChange_mm": 0.0010578927720366583,
+            "spread_mm": 0.0024980429398129477,
+            "radialAtLoad_mm": -0.0007200750838881448,
+            "radialAtTransverse_mm": 0.0005289463860183291
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0013511441492889138,
+            "transverseDiameterChange_mm": 0.0010611479954284009,
+            "spread_mm": 0.0024122921447173144,
+            "radialAtLoad_mm": -0.0006755720746444569,
+            "radialAtTransverse_mm": 0.0005305739977142004
+          },
+          "nodes": 637,
+          "elements": 576,
+          "dofs": 1248,
+          "iterations": 276,
+          "residualRelative": 9.061267978876558e-11,
+          "forceBalance_N": [
+            5.273193437460577e-9,
+            8.704947873638957e-9
+          ],
+          "quarterForce_N": [
+            -499.99999989384236,
+            -21.83047145049434
+          ],
+          "energy_Nmm": 0.17734147205144035,
+          "work_Nmm": 0.3546829441028789,
+          "inputs": {
+            "ri": 85.6996,
+            "ro": 136.4996,
+            "B": 101.5492,
+            "E": 167299.25784893817,
+            "nu": 0.3,
+            "nr": 12,
+            "nt": 48,
+            "mode": "plane-stress",
+            "P": 1000,
+            "patch_deg": 5,
+            "pressure": 0
+          }
+        },
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0014443468682914914,
+            "transverseDiameterChange_mm": 0.0010612286913133698,
+            "spread_mm": 0.002505575559604861,
+            "radialAtLoad_mm": -0.0007221734341457457,
+            "radialAtTransverse_mm": 0.0005306143456566849
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0013556944496355711,
+            "transverseDiameterChange_mm": 0.00106468930982302,
+            "spread_mm": 0.0024203837594585914,
+            "radialAtLoad_mm": -0.0006778472248177856,
+            "radialAtTransverse_mm": 0.00053234465491151
+          },
+          "nodes": 2425,
+          "elements": 2304,
+          "dofs": 4800,
+          "iterations": 570,
+          "residualRelative": 9.146781063783494e-11,
+          "forceBalance_N": [
+            5.828155735798646e-9,
+            3.246661606226553e-9
+          ],
+          "quarterForce_N": [
+            -499.9999999922146,
+            -21.8304714539371
+          ],
+          "energy_Nmm": 0.17806696001994277,
+          "work_Nmm": 0.35613392003990846,
+          "inputs": {
+            "ri": 85.6996,
+            "ro": 136.4996,
+            "B": 101.5492,
+            "E": 167299.25784893817,
+            "nu": 0.3,
+            "nr": 24,
+            "nt": 96,
+            "mode": "plane-stress",
+            "P": 1000,
+            "patch_deg": 5,
+            "pressure": 0
+          }
+        }
+      ],
+      "pointSensitivity": [
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0015979831065634584,
+            "transverseDiameterChange_mm": 0.0010620563126380672,
+            "spread_mm": 0.0026600394192015254,
+            "radialAtLoad_mm": -0.0007989915532817292,
+            "radialAtTransverse_mm": 0.0005310281563190336
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0013588868511301608,
+            "transverseDiameterChange_mm": 0.0010653638226722408,
+            "spread_mm": 0.0024242506738024017,
+            "radialAtLoad_mm": -0.0006794434255650804,
+            "radialAtTransverse_mm": 0.0005326819113361204
+          },
+          "nodes": 637,
+          "elements": 576,
+          "dofs": 1248,
+          "iterations": 277,
+          "residualRelative": 8.056234054592943e-11,
+          "forceBalance_N": [
+            2.3838993001845665e-9,
+            9.902521469484782e-9
+          ],
+          "quarterForce_N": [
+            -500,
+            0
+          ],
+          "energy_Nmm": 0.19974788832042786,
+          "work_Nmm": 0.3994957766408646,
+          "inputs": {
+            "ri": 85.6996,
+            "ro": 136.4996,
+            "B": 101.5492,
+            "E": 167299.25784893817,
+            "nu": 0.3,
+            "nr": 12,
+            "nt": 48,
+            "mode": "plane-stress",
+            "P": 1000,
+            "patch_deg": 0,
+            "pressure": 0
+          }
+        },
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.001653000196077674,
+            "transverseDiameterChange_mm": 0.0010651221767109965,
+            "spread_mm": 0.0027181223727886705,
+            "radialAtLoad_mm": -0.000826500098038837,
+            "radialAtTransverse_mm": 0.0005325610883554982
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0013629680260301442,
+            "transverseDiameterChange_mm": 0.001068631660176492,
+            "spread_mm": 0.0024315996862066362,
+            "radialAtLoad_mm": -0.0006814840130150721,
+            "radialAtTransverse_mm": 0.000534315830088246
+          },
+          "nodes": 2425,
+          "elements": 2304,
+          "dofs": 4800,
+          "iterations": 569,
+          "residualRelative": 9.434002595553451e-11,
+          "forceBalance_N": [
+            1.2436942142812768e-8,
+            1.613540234757238e-8
+          ],
+          "quarterForce_N": [
+            -500,
+            0
+          ],
+          "energy_Nmm": 0.20662502450969283,
+          "work_Nmm": 0.41325004901941853,
+          "inputs": {
+            "ri": 85.6996,
+            "ro": 136.4996,
+            "B": 101.5492,
+            "E": 167299.25784893817,
+            "nu": 0.3,
+            "nr": 24,
+            "nt": 96,
+            "mode": "plane-stress",
+            "P": 1000,
+            "patch_deg": 0,
+            "pressure": 0
+          }
+        }
+      ],
+      "pressureReference": {
+        "model": {
+          "outer": {
+            "loadedDiameterChange_mm": 0.02123205943017125,
+            "transverseDiameterChange_mm": 0.02123205943017089,
+            "spread_mm": -3.608224830031759e-16,
+            "radialAtLoad_mm": 0.010616029715085625,
+            "radialAtTransverse_mm": 0.010616029715085445
+          },
+          "inner": {
+            "loadedDiameterChange_mm": 0.026645843178927264,
+            "transverseDiameterChange_mm": 0.026645843178926962,
+            "spread_mm": -3.0184188481996443e-16,
+            "radialAtLoad_mm": 0.013322921589463632,
+            "radialAtTransverse_mm": 0.013322921589463481
+          },
+          "nodes": 1105,
+          "elements": 1024,
+          "dofs": 2176,
+          "iterations": 205,
+          "residualRelative": 9.668064294990465e-11,
+          "forceBalance_N": [
+            -4.2984902393072844e-7,
+            -4.317407729104161e-7
+          ],
+          "quarterForce_N": [
+            87027.25819588958,
+            87027.25819588963
+          ],
+          "energy_Nmm": 910.5899509464874,
+          "work_Nmm": 1821.1799018929926,
+          "inputs": {
+            "ri": 85.6996,
+            "ro": 136.4996,
+            "B": 101.5492,
+            "E": 167299.25784893817,
+            "nu": 0.3,
+            "nr": 16,
+            "nt": 64,
+            "mode": "plane-stress",
+            "P": 0,
+            "patch_deg": 0,
+            "pressure": 10
+          }
+        },
+        "exactInner_mm": 0.01332530623635756,
+        "exactOuter_mm": 0.010617413865944584,
+        "relativeError": 0.00017895625448527408
+      },
+      "sensitivity": [
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.00151094791931714,
+            "transverseDiameterChange_mm": 0.0010583273945316957,
+            "spread_mm": 0.002569275313848836,
+            "radialAtLoad_mm": -0.00075547395965857,
+            "radialAtTransverse_mm": 0.0005291636972658478
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0013572457991359898,
+            "transverseDiameterChange_mm": 0.0010645540013596052,
+            "spread_mm": 0.002421799800495595,
+            "radialAtLoad_mm": -0.0006786228995679949,
+            "radialAtTransverse_mm": 0.0005322770006798026
+          },
+          "nodes": 637,
+          "elements": 576,
+          "dofs": 1248,
+          "iterations": 269,
+          "residualRelative": 9.249192431202247e-11,
+          "forceBalance_N": [
+            2.5087103949772427e-8,
+            -2.217152861305749e-8
+          ],
+          "quarterForce_N": [
+            -499.999999875549,
+            -8.727532462072285
+          ],
+          "energy_Nmm": 0.18575076162656293,
+          "work_Nmm": 0.37150152325314245,
+          "inputs": {
+            "ri": 85.6996,
+            "ro": 136.4996,
+            "B": 101.5492,
+            "E": 167299.25784893817,
+            "nu": 0.25,
+            "nr": 12,
+            "nt": 48,
+            "mode": "plane-stress",
+            "P": 1000,
+            "patch_deg": 2,
+            "pressure": 0
+          }
+        },
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.001440439562119666,
+            "transverseDiameterChange_mm": 0.0010551119274263257,
+            "spread_mm": 0.002495551489545992,
+            "radialAtLoad_mm": -0.000720219781059833,
+            "radialAtTransverse_mm": 0.0005275559637131628
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0013512888462524541,
+            "transverseDiameterChange_mm": 0.0010612985127980213,
+            "spread_mm": 0.0024125873590504754,
+            "radialAtLoad_mm": -0.0006756444231262271,
+            "radialAtTransverse_mm": 0.0005306492563990106
+          },
+          "nodes": 637,
+          "elements": 576,
+          "dofs": 1248,
+          "iterations": 269,
+          "residualRelative": 8.881147641817065e-11,
+          "forceBalance_N": [
+            1.9071933365921723e-8,
+            -1.3414844346471e-8
+          ],
+          "quarterForce_N": [
+            -499.99999989384236,
+            -21.83047145049434
+          ],
+          "energy_Nmm": 0.17738090647483942,
+          "work_Nmm": 0.35476181294968734,
+          "inputs": {
+            "ri": 85.6996,
+            "ro": 136.4996,
+            "B": 101.5492,
+            "E": 167299.25784893817,
+            "nu": 0.25,
+            "nr": 12,
+            "nt": 48,
+            "mode": "plane-stress",
+            "P": 1000,
+            "patch_deg": 5,
+            "pressure": 0
+          }
+        },
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0013749186991566156,
+            "transverseDiameterChange_mm": 0.0010437461573672721,
+            "spread_mm": 0.0024186648565238875,
+            "radialAtLoad_mm": -0.0006874593495783078,
+            "radialAtTransverse_mm": 0.0005218730786836361
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.001330737798477832,
+            "transverseDiameterChange_mm": 0.0010497909244078234,
+            "spread_mm": 0.0023805287228856557,
+            "radialAtLoad_mm": -0.000665368899238916,
+            "radialAtTransverse_mm": 0.0005248954622039117
+          },
+          "nodes": 637,
+          "elements": 576,
+          "dofs": 1248,
+          "iterations": 269,
+          "residualRelative": 8.353692572803945e-11,
+          "forceBalance_N": [
+            9.422706170880701e-9,
+            -7.262904944127513e-9
+          ],
+          "quarterForce_N": [
+            -499.99999987537416,
+            -43.74433175273426
+          ],
+          "energy_Nmm": 0.1675600823017233,
+          "work_Nmm": 0.33512016460348315,
+          "inputs": {
+            "ri": 85.6996,
+            "ro": 136.4996,
+            "B": 101.5492,
+            "E": 167299.25784893817,
+            "nu": 0.25,
+            "nr": 12,
+            "nt": 48,
+            "mode": "plane-stress",
+            "P": 1000,
+            "patch_deg": 10,
+            "pressure": 0
+          }
+        },
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0015106881143990864,
+            "transverseDiameterChange_mm": 0.001063813254381884,
+            "spread_mm": 0.0025745013687809705,
+            "radialAtLoad_mm": -0.0007553440571995432,
+            "radialAtTransverse_mm": 0.000531906627190942
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0013568749074398547,
+            "transverseDiameterChange_mm": 0.001064177872571837,
+            "spread_mm": 0.0024210527800116914,
+            "radialAtLoad_mm": -0.0006784374537199273,
+            "radialAtTransverse_mm": 0.0005320889362859185
+          },
+          "nodes": 637,
+          "elements": 576,
+          "dofs": 1248,
+          "iterations": 281,
+          "residualRelative": 9.499499086466359e-11,
+          "forceBalance_N": [
+            -2.5971189643314574e-8,
+            1.1185843362682135e-9
+          ],
+          "quarterForce_N": [
+            -499.999999875549,
+            -8.727532462072285
+          ],
+          "energy_Nmm": 0.18569990346366688,
+          "work_Nmm": 0.3713998069273378,
+          "inputs": {
+            "ri": 85.6996,
+            "ro": 136.4996,
+            "B": 101.5492,
+            "E": 167299.25784893817,
+            "nu": 0.35,
+            "nr": 12,
+            "nt": 48,
+            "mode": "plane-stress",
+            "P": 1000,
+            "patch_deg": 2,
+            "pressure": 0
+          }
+        },
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0014397692747650348,
+            "transverseDiameterChange_mm": 0.001060598995275975,
+            "spread_mm": 0.0025003682700410097,
+            "radialAtLoad_mm": -0.0007198846373825174,
+            "radialAtTransverse_mm": 0.0005302994976379875
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.001350917132532718,
+            "transverseDiameterChange_mm": 0.0010609235456146644,
+            "spread_mm": 0.002411840678147382,
+            "radialAtLoad_mm": -0.000675458566266359,
+            "radialAtTransverse_mm": 0.0005304617728073322
+          },
+          "nodes": 637,
+          "elements": 576,
+          "dofs": 1248,
+          "iterations": 282,
+          "residualRelative": 8.20931944492806e-11,
+          "forceBalance_N": [
+            -7.428013759636087e-9,
+            -3.086366717752753e-9
+          ],
+          "quarterForce_N": [
+            -499.99999989384236,
+            -21.83047145049434
+          ],
+          "energy_Nmm": 0.17729042957562308,
+          "work_Nmm": 0.3545808591512478,
+          "inputs": {
+            "ri": 85.6996,
+            "ro": 136.4996,
+            "B": 101.5492,
+            "E": 167299.25784893817,
+            "nu": 0.35,
+            "nr": 12,
+            "nt": 48,
+            "mode": "plane-stress",
+            "P": 1000,
+            "patch_deg": 5,
+            "pressure": 0
+          }
+        },
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.001373996358900023,
+            "transverseDiameterChange_mm": 0.0010492374920571654,
+            "spread_mm": 0.0024232338509571883,
+            "radialAtLoad_mm": -0.0006869981794500115,
+            "radialAtTransverse_mm": 0.0005246187460285827
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0013303646625329412,
+            "transverseDiameterChange_mm": 0.001049420059656089,
+            "spread_mm": 0.00237978472218903,
+            "radialAtLoad_mm": -0.0006651823312664706,
+            "radialAtTransverse_mm": 0.0005247100298280445
+          },
+          "nodes": 637,
+          "elements": 576,
+          "dofs": 1248,
+          "iterations": 281,
+          "residualRelative": 7.885674784923767e-11,
+          "forceBalance_N": [
+            1.940861693583429e-9,
+            -3.4287026551282906e-9
+          ],
+          "quarterForce_N": [
+            -499.99999987537416,
+            -43.74433175273426
+          ],
+          "energy_Nmm": 0.1674249266367341,
+          "work_Nmm": 0.33484985327348393,
+          "inputs": {
+            "ri": 85.6996,
+            "ro": 136.4996,
+            "B": 101.5492,
+            "E": 167299.25784893817,
+            "nu": 0.35,
+            "nr": 12,
+            "nt": 48,
+            "mode": "plane-stress",
+            "P": 1000,
+            "patch_deg": 10,
+            "pressure": 0
+          }
+        },
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0014163513726619045,
+            "transverseDiameterChange_mm": 0.0009964878870983179,
+            "spread_mm": 0.0024128392597602224,
+            "radialAtLoad_mm": -0.0007081756863309523,
+            "radialAtTransverse_mm": 0.0004982439435491589
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0012721503702961892,
+            "transverseDiameterChange_mm": 0.000997745456600628,
+            "spread_mm": 0.002269895826896817,
+            "radialAtLoad_mm": -0.0006360751851480946,
+            "radialAtTransverse_mm": 0.000498872728300314
+          },
+          "nodes": 637,
+          "elements": 576,
+          "dofs": 1248,
+          "iterations": 278,
+          "residualRelative": 8.172821125393218e-11,
+          "forceBalance_N": [
+            -8.8696765487839e-9,
+            -6.704434341031629e-9
+          ],
+          "quarterForce_N": [
+            -499.999999875549,
+            -8.727532462072285
+          ],
+          "energy_Nmm": 0.1741058222143596,
+          "work_Nmm": 0.34821164442872343,
+          "inputs": {
+            "ri": 85.6996,
+            "ro": 136.4996,
+            "B": 101.5492,
+            "E": 167299.25784893817,
+            "nu": 0.25,
+            "nr": 12,
+            "nt": 48,
+            "mode": "plane-strain",
+            "P": 1000,
+            "patch_deg": 2,
+            "pressure": 0
+          }
+        },
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0013499129938865765,
+            "transverseDiameterChange_mm": 0.000993474273128237,
+            "spread_mm": 0.0023433872670148136,
+            "radialAtLoad_mm": -0.0006749564969432883,
+            "radialAtTransverse_mm": 0.0004967371365641185
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0012665649922985029,
+            "transverseDiameterChange_mm": 0.0009946942867467038,
+            "spread_mm": 0.002261259279045207,
+            "radialAtLoad_mm": -0.0006332824961492514,
+            "radialAtTransverse_mm": 0.0004973471433733519
+          },
+          "nodes": 637,
+          "elements": 576,
+          "dofs": 1248,
+          "iterations": 278,
+          "residualRelative": 8.811530424112975e-11,
+          "forceBalance_N": [
+            -1.4464660580415512e-8,
+            -6.191978485503569e-9
+          ],
+          "quarterForce_N": [
+            -499.99999989384236,
+            -21.83047145049434
+          ],
+          "energy_Nmm": 0.1662270288490895,
+          "work_Nmm": 0.3324540576981889,
+          "inputs": {
+            "ri": 85.6996,
+            "ro": 136.4996,
+            "B": 101.5492,
+            "E": 167299.25784893817,
+            "nu": 0.25,
+            "nr": 12,
+            "nt": 48,
+            "mode": "plane-strain",
+            "P": 1000,
+            "patch_deg": 5,
+            "pressure": 0
+          }
+        },
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0012882877900938377,
+            "transverseDiameterChange_mm": 0.0009828219947691725,
+            "spread_mm": 0.00227110978486301,
+            "radialAtLoad_mm": -0.0006441438950469189,
+            "radialAtTransverse_mm": 0.0004914109973845862
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0012472969446885476,
+            "transverseDiameterChange_mm": 0.0009839089269512203,
+            "spread_mm": 0.002231205871639768,
+            "radialAtLoad_mm": -0.0006236484723442738,
+            "radialAtTransverse_mm": 0.0004919544634756102
+          },
+          "nodes": 637,
+          "elements": 576,
+          "dofs": 1248,
+          "iterations": 278,
+          "residualRelative": 9.578191878763461e-11,
+          "forceBalance_N": [
+            -7.92914534031297e-9,
+            -5.400174529768265e-9
+          ],
+          "quarterForce_N": [
+            -499.99999987537416,
+            -43.74433175273426
+          ],
+          "energy_Nmm": 0.15698475213538146,
+          "work_Nmm": 0.313969504270782,
+          "inputs": {
+            "ri": 85.6996,
+            "ro": 136.4996,
+            "B": 101.5492,
+            "E": 167299.25784893817,
+            "nu": 0.25,
+            "nr": 12,
+            "nt": 48,
+            "mode": "plane-strain",
+            "P": 1000,
+            "patch_deg": 10,
+            "pressure": 0
+          }
+        },
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0013233483999717536,
+            "transverseDiameterChange_mm": 0.0009415968599764012,
+            "spread_mm": 0.002264945259948155,
+            "radialAtLoad_mm": -0.0006616741999858768,
+            "radialAtTransverse_mm": 0.0004707984299882006
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0011889848076177313,
+            "transverseDiameterChange_mm": 0.0009322347966430644,
+            "spread_mm": 0.0021212196042607956,
+            "radialAtLoad_mm": -0.0005944924038088656,
+            "radialAtTransverse_mm": 0.0004661173983215322
+          },
+          "nodes": 637,
+          "elements": 576,
+          "dofs": 1248,
+          "iterations": 322,
+          "residualRelative": 8.378706010950699e-11,
+          "forceBalance_N": [
+            2.7096689336758573e-9,
+            -6.5016738659551265e-9
+          ],
+          "quarterForce_N": [
+            -499.999999875549,
+            -8.727532462072285
+          ],
+          "energy_Nmm": 0.16267272665688112,
+          "work_Nmm": 0.3253454533137696,
+          "inputs": {
+            "ri": 85.6996,
+            "ro": 136.4996,
+            "B": 101.5492,
+            "E": 167299.25784893817,
+            "nu": 0.35,
+            "nr": 12,
+            "nt": 48,
+            "mode": "plane-strain",
+            "P": 1000,
+            "patch_deg": 2,
+            "pressure": 0
+          }
+        },
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0012611160422522007,
+            "transverseDiameterChange_mm": 0.0009387811234058437,
+            "spread_mm": 0.0021998971656580443,
+            "radialAtLoad_mm": -0.0006305580211261004,
+            "radialAtTransverse_mm": 0.00046939056170292184
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0011837594775004961,
+            "transverseDiameterChange_mm": 0.0009293837956002552,
+            "spread_mm": 0.0021131432731007513,
+            "radialAtLoad_mm": -0.0005918797387502481,
+            "radialAtTransverse_mm": 0.0004646918978001276
+          },
+          "nodes": 637,
+          "elements": 576,
+          "dofs": 1248,
+          "iterations": 321,
+          "residualRelative": 9.087172243928326e-11,
+          "forceBalance_N": [
+            9.701466296974104e-10,
+            -8.247091898283543e-10
+          ],
+          "quarterForce_N": [
+            -499.99999989384236,
+            -21.83047145049434
+          ],
+          "energy_Nmm": 0.15527480405494418,
+          "work_Nmm": 0.31054960810989757,
+          "inputs": {
+            "ri": 85.6996,
+            "ro": 136.4996,
+            "B": 101.5492,
+            "E": 167299.25784893817,
+            "nu": 0.35,
+            "nr": 12,
+            "nt": 48,
+            "mode": "plane-strain",
+            "P": 1000,
+            "patch_deg": 5,
+            "pressure": 0
+          }
+        },
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0012030960226793578,
+            "transverseDiameterChange_mm": 0.000928828272006859,
+            "spread_mm": 0.0021319242946862167,
+            "radialAtLoad_mm": -0.0006015480113396789,
+            "radialAtTransverse_mm": 0.0004644141360034295
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0011657367981748566,
+            "transverseDiameterChange_mm": 0.0009193059825335412,
+            "spread_mm": 0.0020850427807083977,
+            "radialAtLoad_mm": -0.0005828683990874283,
+            "radialAtTransverse_mm": 0.0004596529912667706
+          },
+          "nodes": 637,
+          "elements": 576,
+          "dofs": 1248,
+          "iterations": 319,
+          "residualRelative": 7.76228834964626e-11,
+          "forceBalance_N": [
+            2.0502852748904843e-9,
+            2.4252315711237316e-9
+          ],
+          "quarterForce_N": [
+            -499.99999987537416,
+            -43.74433175273426
+          ],
+          "energy_Nmm": 0.1465593676455503,
+          "work_Nmm": 0.2931187352911214,
+          "inputs": {
+            "ri": 85.6996,
+            "ro": 136.4996,
+            "B": 101.5492,
+            "E": 167299.25784893817,
+            "nu": 0.35,
+            "nr": 12,
+            "nt": 48,
+            "mode": "plane-strain",
+            "P": 1000,
+            "patch_deg": 10,
+            "pressure": 0
+          }
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "CAST-A-10000",
+          "outerMeasured_mm": 0.11430000000000001,
+          "innerMeasured_mm": 0.08636,
+          "thinRing_mm": 0.08441838122238604,
+          "trialPlaneStressOuter_mm": 0.10030819826612487,
+          "trialPlaneStressInner_mm": 0.09689763020444257,
+          "outerError_pct": -12.241296355096354,
+          "innerError_pct": 12.201980320104866,
+          "trialOuterRange_mm": [
+            0.0853494455675,
+            0.10306757373416328
+          ],
+          "trialInnerRange_mm": [
+            0.08347259129300956,
+            0.09695431998358262
+          ]
+        },
+        {
+          "id": "CAST-A-20000",
+          "outerMeasured_mm": 0.18542,
+          "innerMeasured_mm": 0.17779999999999996,
+          "thinRing_mm": 0.17821658258059273,
+          "trialPlaneStressOuter_mm": 0.21176175189515256,
+          "trialPlaneStressInner_mm": 0.20456166376493437,
+          "outerError_pct": 14.20653214062806,
+          "innerError_pct": 15.05155442347268,
+          "trialOuterRange_mm": [
+            0.18018216286472227,
+            0.21758710010545587
+          ],
+          "trialInnerRange_mm": [
+            0.1762199149519091,
+            0.20468134218756337
+          ]
+        },
+        {
+          "id": "CAST-A-30000",
+          "outerMeasured_mm": 0.30988,
+          "innerMeasured_mm": 0.28447999999999996,
+          "thinRing_mm": 0.27201478393879963,
+          "trialPlaneStressOuter_mm": 0.3232153055241802,
+          "trialPlaneStressInner_mm": 0.3122256973254261,
+          "outerError_pct": 4.303377282877308,
+          "innerError_pct": 9.753127575023246,
+          "trialOuterRange_mm": [
+            0.27501488016194453,
+            0.33210662647674843
+          ],
+          "trialInnerRange_mm": [
+            0.2689672386108086,
+            0.31240836439154407
+          ]
+        }
+      ]
+    },
+    {
+      "specimen": "B",
+      "mesh": [
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0007522133776939372,
+            "transverseDiameterChange_mm": 0.00046522481374878345,
+            "spread_mm": 0.0012174381914427206,
+            "radialAtLoad_mm": -0.0003761066888469686,
+            "radialAtTransverse_mm": 0.00023261240687439172
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0006430624142942723,
+            "transverseDiameterChange_mm": 0.0004679807786211783,
+            "spread_mm": 0.0011110431929154505,
+            "radialAtLoad_mm": -0.00032153120714713615,
+            "radialAtTransverse_mm": 0.00023399038931058914
+          },
+          "nodes": 175,
+          "elements": 144,
+          "dofs": 336,
+          "iterations": 138,
+          "residualRelative": 8.738421607815475e-11,
+          "forceBalance_N": [
+            6.69797373120673e-9,
+            1.1396750210224127e-10
+          ],
+          "quarterForce_N": [
+            -499.9999983994776,
+            -21.830471401573906
+          ],
+          "energy_Nmm": 0.09136480294696228,
+          "work_Nmm": 0.18272960589392548,
+          "inputs": {
+            "ri": 73.0123,
+            "ro": 136.4996,
+            "B": 101.6,
+            "E": 167299.25784893817,
+            "nu": 0.3,
+            "nr": 6,
+            "nt": 24,
+            "mode": "plane-stress",
+            "P": 1000,
+            "patch_deg": 5,
+            "pressure": 0
+          }
+        },
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0007611443619321218,
+            "transverseDiameterChange_mm": 0.0004706871253562958,
+            "spread_mm": 0.0012318314872884176,
+            "radialAtLoad_mm": -0.0003805721809660609,
+            "radialAtTransverse_mm": 0.0002353435626781479
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0006512901347229779,
+            "transverseDiameterChange_mm": 0.0004738648775506351,
+            "spread_mm": 0.001125155012273613,
+            "radialAtLoad_mm": -0.00032564506736148895,
+            "radialAtTransverse_mm": 0.00023693243877531754
+          },
+          "nodes": 637,
+          "elements": 576,
+          "dofs": 1248,
+          "iterations": 295,
+          "residualRelative": 7.862450612229052e-11,
+          "forceBalance_N": [
+            2.3632651391380932e-9,
+            -1.1412623734941008e-8
+          ],
+          "quarterForce_N": [
+            -499.99999989384236,
+            -21.830471450494343
+          ],
+          "energy_Nmm": 0.09289367993479311,
+          "work_Nmm": 0.18578735986958522,
+          "inputs": {
+            "ri": 73.0123,
+            "ro": 136.4996,
+            "B": 101.6,
+            "E": 167299.25784893817,
+            "nu": 0.3,
+            "nr": 12,
+            "nt": 48,
+            "mode": "plane-stress",
+            "P": 1000,
+            "patch_deg": 5,
+            "pressure": 0
+          }
+        },
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0007635098824351745,
+            "transverseDiameterChange_mm": 0.0004721332683200666,
+            "spread_mm": 0.001235643150755241,
+            "radialAtLoad_mm": -0.00038175494121758726,
+            "radialAtTransverse_mm": 0.0002360666341600333
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0006535036624503991,
+            "transverseDiameterChange_mm": 0.00047541870074382513,
+            "spread_mm": 0.0011289223631942241,
+            "radialAtLoad_mm": -0.00032675183122519953,
+            "radialAtTransverse_mm": 0.00023770935037191256
+          },
+          "nodes": 2425,
+          "elements": 2304,
+          "dofs": 4800,
+          "iterations": 610,
+          "residualRelative": 9.501651662542953e-11,
+          "forceBalance_N": [
+            6.203038083185675e-9,
+            -1.635289592627487e-8
+          ],
+          "quarterForce_N": [
+            -499.9999999922146,
+            -21.830471453937104
+          ],
+          "energy_Nmm": 0.0933569174804067,
+          "work_Nmm": 0.18671383496082603,
+          "inputs": {
+            "ri": 73.0123,
+            "ro": 136.4996,
+            "B": 101.6,
+            "E": 167299.25784893817,
+            "nu": 0.3,
+            "nr": 24,
+            "nt": 96,
+            "mode": "plane-stress",
+            "P": 1000,
+            "patch_deg": 5,
+            "pressure": 0
+          }
+        }
+      ],
+      "pointSensitivity": [
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0009098411026257792,
+            "transverseDiameterChange_mm": 0.00047260325809781036,
+            "spread_mm": 0.0013824443607235895,
+            "radialAtLoad_mm": -0.0004549205513128896,
+            "radialAtTransverse_mm": 0.00023630162904890518
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0006547540043082928,
+            "transverseDiameterChange_mm": 0.00047583440471063947,
+            "spread_mm": 0.0011305884090189323,
+            "radialAtLoad_mm": -0.0003273770021541464,
+            "radialAtTransverse_mm": 0.00023791720235531974
+          },
+          "nodes": 637,
+          "elements": 576,
+          "dofs": 1248,
+          "iterations": 292,
+          "residualRelative": 9.017287256130768e-11,
+          "forceBalance_N": [
+            -7.817561709089205e-9,
+            -1.2393854831316276e-8
+          ],
+          "quarterForce_N": [
+            -500,
+            0
+          ],
+          "energy_Nmm": 0.11373013782822242,
+          "work_Nmm": 0.2274602756564448,
+          "inputs": {
+            "ri": 73.0123,
+            "ro": 136.4996,
+            "B": 101.6,
+            "E": 167299.25784893817,
+            "nu": 0.3,
+            "nr": 12,
+            "nt": 48,
+            "mode": "plane-stress",
+            "P": 1000,
+            "patch_deg": 0,
+            "pressure": 0
+          }
+        },
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0009629366068383937,
+            "transverseDiameterChange_mm": 0.0004739200863771705,
+            "spread_mm": 0.0014368566932155642,
+            "radialAtLoad_mm": -0.00048146830341919686,
+            "radialAtTransverse_mm": 0.00023696004318858526
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0006567456450338934,
+            "transverseDiameterChange_mm": 0.00047725477267447847,
+            "spread_mm": 0.0011340004177083718,
+            "radialAtLoad_mm": -0.0003283728225169467,
+            "radialAtTransverse_mm": 0.00023862738633723924
+          },
+          "nodes": 2425,
+          "elements": 2304,
+          "dofs": 4800,
+          "iterations": 602,
+          "residualRelative": 9.42689475740353e-11,
+          "forceBalance_N": [
+            -1.7928414308698848e-9,
+            -1.3877638593839947e-8
+          ],
+          "quarterForce_N": [
+            -500,
+            0
+          ],
+          "energy_Nmm": 0.12036707585480005,
+          "work_Nmm": 0.24073415170959844,
+          "inputs": {
+            "ri": 73.0123,
+            "ro": 136.4996,
+            "B": 101.6,
+            "E": 167299.25784893817,
+            "nu": 0.3,
+            "nr": 24,
+            "nt": 96,
+            "mode": "plane-stress",
+            "P": 1000,
+            "patch_deg": 0,
+            "pressure": 0
+          }
+        }
+      ],
+      "pressureReference": {
+        "model": {
+          "outer": {
+            "loadedDiameterChange_mm": 0.013075974419087576,
+            "transverseDiameterChange_mm": 0.01307597441908748,
+            "spread_mm": -9.540979117872439e-17,
+            "radialAtLoad_mm": 0.006537987209543788,
+            "radialAtTransverse_mm": 0.00653798720954374
+          },
+          "inner": {
+            "loadedDiameterChange_mm": 0.018335940552716583,
+            "transverseDiameterChange_mm": 0.0183359405527167,
+            "spread_mm": 1.1796119636642288e-16,
+            "radialAtLoad_mm": 0.009167970276358291,
+            "radialAtTransverse_mm": 0.00916797027635835
+          },
+          "nodes": 1105,
+          "elements": 1024,
+          "dofs": 2176,
+          "iterations": 240,
+          "residualRelative": 8.13073307761671e-11,
+          "forceBalance_N": [
+            2.3981556296348572e-8,
+            5.691254045814276e-8
+          ],
+          "quarterForce_N": [
+            74180.49679376876,
+            74180.49679376873
+          ],
+          "energy_Nmm": 534.1103750473791,
+          "work_Nmm": 1068.220750094761,
+          "inputs": {
+            "ri": 73.0123,
+            "ro": 136.4996,
+            "B": 101.6,
+            "E": 167299.25784893817,
+            "nu": 0.3,
+            "nr": 16,
+            "nt": 64,
+            "mode": "plane-stress",
+            "P": 0,
+            "patch_deg": 0,
+            "pressure": 10
+          }
+        },
+        "exactInner_mm": 0.009171495815617301,
+        "exactOuter_mm": 0.0065397909524125015,
+        "relativeError": 0.00038440177370047124
+      },
+      "sensitivity": [
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0008274257776788264,
+            "transverseDiameterChange_mm": 0.0004693128245385236,
+            "spread_mm": 0.00129673860221735,
+            "radialAtLoad_mm": -0.0004137128888394132,
+            "radialAtTransverse_mm": 0.0002346564122692618
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0006540220976754515,
+            "transverseDiameterChange_mm": 0.0004754604283800741,
+            "spread_mm": 0.0011294825260555255,
+            "radialAtLoad_mm": -0.00032701104883772574,
+            "radialAtTransverse_mm": 0.00023773021419003706
+          },
+          "nodes": 637,
+          "elements": 576,
+          "dofs": 1248,
+          "iterations": 288,
+          "residualRelative": 9.266181020442425e-11,
+          "forceBalance_N": [
+            -6.237257821339881e-9,
+            -3.5225671268790393e-9
+          ],
+          "quarterForce_N": [
+            -499.999999875549,
+            -8.727532462072285
+          ],
+          "energy_Nmm": 0.10049858279043695,
+          "work_Nmm": 0.20099716558087555,
+          "inputs": {
+            "ri": 73.0123,
+            "ro": 136.4996,
+            "B": 101.6,
+            "E": 167299.25784893817,
+            "nu": 0.25,
+            "nr": 12,
+            "nt": 48,
+            "mode": "plane-stress",
+            "P": 1000,
+            "patch_deg": 2,
+            "pressure": 0
+          }
+        },
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0007613652184369487,
+            "transverseDiameterChange_mm": 0.00046783752399896697,
+            "spread_mm": 0.0012292027424359157,
+            "radialAtLoad_mm": -0.00038068260921847436,
+            "radialAtTransverse_mm": 0.00023391876199948348
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0006513703022214459,
+            "transverseDiameterChange_mm": 0.000473944675550808,
+            "spread_mm": 0.0011253149777722539,
+            "radialAtLoad_mm": -0.00032568515111072293,
+            "radialAtTransverse_mm": 0.000236972337775404
+          },
+          "nodes": 637,
+          "elements": 576,
+          "dofs": 1248,
+          "iterations": 287,
+          "residualRelative": 9.465489495486849e-11,
+          "forceBalance_N": [
+            -6.638572358497186e-9,
+            -8.634231107862433e-10
+          ],
+          "quarterForce_N": [
+            -499.99999989384236,
+            -21.830471450494343
+          ],
+          "energy_Nmm": 0.09292372839508127,
+          "work_Nmm": 0.18584745679016199,
+          "inputs": {
+            "ri": 73.0123,
+            "ro": 136.4996,
+            "B": 101.6,
+            "E": 167299.25784893817,
+            "nu": 0.25,
+            "nr": 12,
+            "nt": 48,
+            "mode": "plane-stress",
+            "P": 1000,
+            "patch_deg": 5,
+            "pressure": 0
+          }
+        },
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0007055410663720879,
+            "transverseDiameterChange_mm": 0.0004626239545146448,
+            "spread_mm": 0.0011681650208867328,
+            "radialAtLoad_mm": -0.00035277053318604395,
+            "radialAtTransverse_mm": 0.0002313119772573224
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0006421623541229859,
+            "transverseDiameterChange_mm": 0.0004685878466712795,
+            "spread_mm": 0.0011107502007942653,
+            "radialAtLoad_mm": -0.00032108117706149293,
+            "radialAtTransverse_mm": 0.00023429392333563975
+          },
+          "nodes": 637,
+          "elements": 576,
+          "dofs": 1248,
+          "iterations": 287,
+          "residualRelative": 9.391390942594154e-11,
+          "forceBalance_N": [
+            -6.365326044033282e-10,
+            1.9601742451413884e-10
+          ],
+          "quarterForce_N": [
+            -499.99999987537416,
+            -43.74433175273426
+          ],
+          "energy_Nmm": 0.08541065059293057,
+          "work_Nmm": 0.1708213011858646,
+          "inputs": {
+            "ri": 73.0123,
+            "ro": 136.4996,
+            "B": 101.6,
+            "E": 167299.25784893817,
+            "nu": 0.25,
+            "nr": 12,
+            "nt": 48,
+            "mode": "plane-stress",
+            "P": 1000,
+            "patch_deg": 10,
+            "pressure": 0
+          }
+        },
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0008274635143110837,
+            "transverseDiameterChange_mm": 0.00047497768211411597,
+            "spread_mm": 0.0013024411964251996,
+            "radialAtLoad_mm": -0.00041373175715554185,
+            "radialAtTransverse_mm": 0.00023748884105705798
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0006538234052960106,
+            "transverseDiameterChange_mm": 0.00047526730466614586,
+            "spread_mm": 0.0011290907099621565,
+            "radialAtLoad_mm": -0.0003269117026480053,
+            "radialAtTransverse_mm": 0.00023763365233307293
+          },
+          "nodes": 637,
+          "elements": 576,
+          "dofs": 1248,
+          "iterations": 300,
+          "residualRelative": 8.021102460082857e-11,
+          "forceBalance_N": [
+            -1.3204726201365702e-10,
+            -1.048716491425239e-8
+          ],
+          "quarterForce_N": [
+            -499.999999875549,
+            -8.727532462072285
+          ],
+          "energy_Nmm": 0.10047856473367099,
+          "work_Nmm": 0.20095712946734476,
+          "inputs": {
+            "ri": 73.0123,
+            "ro": 136.4996,
+            "B": 101.6,
+            "E": 167299.25784893817,
+            "nu": 0.35,
+            "nr": 12,
+            "nt": 48,
+            "mode": "plane-stress",
+            "P": 1000,
+            "patch_deg": 2,
+            "pressure": 0
+          }
+        },
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0007608737366219956,
+            "transverseDiameterChange_mm": 0.000473503059763836,
+            "spread_mm": 0.0012343767963858315,
+            "radialAtLoad_mm": -0.0003804368683109978,
+            "radialAtTransverse_mm": 0.000236751529881918
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0006511718958604454,
+            "transverseDiameterChange_mm": 0.0004737521793574432,
+            "spread_mm": 0.0011249240752178886,
+            "radialAtLoad_mm": -0.0003255859479302227,
+            "radialAtTransverse_mm": 0.0002368760896787216
+          },
+          "nodes": 637,
+          "elements": 576,
+          "dofs": 1248,
+          "iterations": 300,
+          "residualRelative": 8.82325892222421e-11,
+          "forceBalance_N": [
+            5.159733973414404e-9,
+            -1.1537252930793329e-8
+          ],
+          "quarterForce_N": [
+            -499.99999989384236,
+            -21.830471450494343
+          ],
+          "energy_Nmm": 0.09285730420980255,
+          "work_Nmm": 0.18571460841960474,
+          "inputs": {
+            "ri": 73.0123,
+            "ro": 136.4996,
+            "B": 101.6,
+            "E": 167299.25784893817,
+            "nu": 0.35,
+            "nr": 12,
+            "nt": 48,
+            "mode": "plane-stress",
+            "P": 1000,
+            "patch_deg": 5,
+            "pressure": 0
+          }
+        },
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0007048002122597796,
+            "transverseDiameterChange_mm": 0.0004682918841851599,
+            "spread_mm": 0.0011730920964449394,
+            "radialAtLoad_mm": -0.0003524001061298898,
+            "radialAtTransverse_mm": 0.00023414594209257995
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0006419649993946971,
+            "transverseDiameterChange_mm": 0.00046839756459220215,
+            "spread_mm": 0.0011103625639868992,
+            "radialAtLoad_mm": -0.00032098249969734853,
+            "radialAtTransverse_mm": 0.00023419878229610108
+          },
+          "nodes": 637,
+          "elements": 576,
+          "dofs": 1248,
+          "iterations": 300,
+          "residualRelative": 9.575796693414598e-11,
+          "forceBalance_N": [
+            7.207461294456152e-9,
+            -8.750710378535587e-9
+          ],
+          "quarterForce_N": [
+            -499.99999987537416,
+            -43.74433175273426
+          ],
+          "energy_Nmm": 0.08529831705146669,
+          "work_Nmm": 0.17059663410293543,
+          "inputs": {
+            "ri": 73.0123,
+            "ro": 136.4996,
+            "B": 101.6,
+            "E": 167299.25784893817,
+            "nu": 0.35,
+            "nr": 12,
+            "nt": 48,
+            "mode": "plane-stress",
+            "P": 1000,
+            "patch_deg": 10,
+            "pressure": 0
+          }
+        },
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0007757710521123524,
+            "transverseDiameterChange_mm": 0.0004444155373766801,
+            "spread_mm": 0.0012201865894890325,
+            "radialAtLoad_mm": -0.0003878855260561762,
+            "radialAtTransverse_mm": 0.00022220776868834004
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0006130007691931485,
+            "transverseDiameterChange_mm": 0.0004456021509329964,
+            "spread_mm": 0.0010586029201261448,
+            "radialAtLoad_mm": -0.00030650038459657423,
+            "radialAtTransverse_mm": 0.0002228010754664982
+          },
+          "nodes": 637,
+          "elements": 576,
+          "dofs": 1248,
+          "iterations": 297,
+          "residualRelative": 9.14507794980711e-11,
+          "forceBalance_N": [
+            -9.980624326999532e-9,
+            -1.3130867060340279e-8
+          ],
+          "quarterForce_N": [
+            -499.999999875549,
+            -8.727532462072285
+          ],
+          "energy_Nmm": 0.09420464521324678,
+          "work_Nmm": 0.18840929042649676,
+          "inputs": {
+            "ri": 73.0123,
+            "ro": 136.4996,
+            "B": 101.6,
+            "E": 167299.25784893817,
+            "nu": 0.25,
+            "nr": 12,
+            "nt": 48,
+            "mode": "plane-strain",
+            "P": 1000,
+            "patch_deg": 2,
+            "pressure": 0
+          }
+        },
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0007134092735104724,
+            "transverseDiameterChange_mm": 0.000443032946830464,
+            "spread_mm": 0.0011564422203409364,
+            "radialAtLoad_mm": -0.0003567046367552362,
+            "radialAtTransverse_mm": 0.000221516473415232
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0006105148806980227,
+            "transverseDiameterChange_mm": 0.0004441815974121547,
+            "spread_mm": 0.0010546964781101775,
+            "radialAtLoad_mm": -0.00030525744034901135,
+            "radialAtTransverse_mm": 0.00022209079870607736
+          },
+          "nodes": 637,
+          "elements": 576,
+          "dofs": 1248,
+          "iterations": 297,
+          "residualRelative": 9.922648239657363e-11,
+          "forceBalance_N": [
+            -6.028471943864133e-9,
+            -1.9516761540216976e-8
+          ],
+          "quarterForce_N": [
+            -499.99999989384236,
+            -21.830471450494343
+          ],
+          "energy_Nmm": 0.08706579677517859,
+          "work_Nmm": 0.17413159355035782,
+          "inputs": {
+            "ri": 73.0123,
+            "ro": 136.4996,
+            "B": 101.6,
+            "E": 167299.25784893817,
+            "nu": 0.25,
+            "nr": 12,
+            "nt": 48,
+            "mode": "plane-strain",
+            "P": 1000,
+            "patch_deg": 5,
+            "pressure": 0
+          }
+        },
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0006608764346813129,
+            "transverseDiameterChange_mm": 0.00043814700347399394,
+            "spread_mm": 0.001099023438155307,
+            "radialAtLoad_mm": -0.00033043821734065644,
+            "radialAtTransverse_mm": 0.00021907350173699697
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0006018830692826008,
+            "transverseDiameterChange_mm": 0.00043916121016506166,
+            "spread_mm": 0.0010410442794476626,
+            "radialAtLoad_mm": -0.0003009415346413004,
+            "radialAtTransverse_mm": 0.00021958060508253083
+          },
+          "nodes": 637,
+          "elements": 576,
+          "dofs": 1248,
+          "iterations": 298,
+          "residualRelative": 9.317799924085047e-11,
+          "forceBalance_N": [
+            4.54741666544578e-9,
+            -1.5315386292513722e-8
+          ],
+          "quarterForce_N": [
+            -499.99999987537416,
+            -43.74433175273426
+          ],
+          "energy_Nmm": 0.07998606603962513,
+          "work_Nmm": 0.15997213207925395,
+          "inputs": {
+            "ri": 73.0123,
+            "ro": 136.4996,
+            "B": 101.6,
+            "E": 167299.25784893817,
+            "nu": 0.25,
+            "nr": 12,
+            "nt": 48,
+            "mode": "plane-strain",
+            "P": 1000,
+            "patch_deg": 10,
+            "pressure": 0
+          }
+        },
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0007248391722347099,
+            "transverseDiameterChange_mm": 0.00042571852174571885,
+            "spread_mm": 0.0011505576939804286,
+            "radialAtLoad_mm": -0.00036241958611735495,
+            "radialAtTransverse_mm": 0.00021285926087285942
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0005729089457915499,
+            "transverseDiameterChange_mm": 0.0004162983896464259,
+            "spread_mm": 0.0009892073354379758,
+            "radialAtLoad_mm": -0.00028645447289577495,
+            "radialAtTransverse_mm": 0.00020814919482321296
+          },
+          "nodes": 637,
+          "elements": 576,
+          "dofs": 1248,
+          "iterations": 334,
+          "residualRelative": 9.271191870719733e-11,
+          "forceBalance_N": [
+            2.4759799543971894e-8,
+            1.7067511848267714e-8
+          ],
+          "quarterForce_N": [
+            -499.999999875549,
+            -8.727532462072285
+          ],
+          "energy_Nmm": 0.08800806469995631,
+          "work_Nmm": 0.17601612939991396,
+          "inputs": {
+            "ri": 73.0123,
+            "ro": 136.4996,
+            "B": 101.6,
+            "E": 167299.25784893817,
+            "nu": 0.35,
+            "nr": 12,
+            "nt": 48,
+            "mode": "plane-strain",
+            "P": 1000,
+            "patch_deg": 2,
+            "pressure": 0
+          }
+        },
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0006662203819962888,
+            "transverseDiameterChange_mm": 0.00042442694298542173,
+            "spread_mm": 0.0010906473249817105,
+            "radialAtLoad_mm": -0.0003331101909981444,
+            "radialAtTransverse_mm": 0.00021221347149271086
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0005705851526167417,
+            "transverseDiameterChange_mm": 0.0004149711497924644,
+            "spread_mm": 0.000985556302409206,
+            "radialAtLoad_mm": -0.00028529257630837085,
+            "radialAtTransverse_mm": 0.0002074855748962322
+          },
+          "nodes": 637,
+          "elements": 576,
+          "dofs": 1248,
+          "iterations": 333,
+          "residualRelative": 9.763511353767593e-11,
+          "forceBalance_N": [
+            2.285855771333445e-8,
+            1.622831291570037e-8
+          ],
+          "quarterForce_N": [
+            -499.99999989384236,
+            -21.830471450494343
+          ],
+          "energy_Nmm": 0.08129265577689263,
+          "work_Nmm": 0.16258531155378703,
+          "inputs": {
+            "ri": 73.0123,
+            "ro": 136.4996,
+            "B": 101.6,
+            "E": 167299.25784893817,
+            "nu": 0.35,
+            "nr": 12,
+            "nt": 48,
+            "mode": "plane-strain",
+            "P": 1000,
+            "patch_deg": 5,
+            "pressure": 0
+          }
+        },
+        {
+          "outer": {
+            "loadedDiameterChange_mm": -0.0006167311701766178,
+            "transverseDiameterChange_mm": 0.0004198626155940206,
+            "spread_mm": 0.0010365937857706384,
+            "radialAtLoad_mm": -0.0003083655850883089,
+            "radialAtTransverse_mm": 0.0002099313077970103
+          },
+          "inner": {
+            "loadedDiameterChange_mm": -0.0005625160868797677,
+            "transverseDiameterChange_mm": 0.000410280529035238,
+            "spread_mm": 0.0009727966159150057,
+            "radialAtLoad_mm": -0.00028125804343988385,
+            "radialAtTransverse_mm": 0.000205140264517619
+          },
+          "nodes": 637,
+          "elements": 576,
+          "dofs": 1248,
+          "iterations": 334,
+          "residualRelative": 9.258867057536674e-11,
+          "forceBalance_N": [
+            2.2776703190174885e-8,
+            -2.7254074552729435e-9
+          ],
+          "quarterForce_N": [
+            -499.99999987537416,
+            -43.74433175273426
+          ],
+          "energy_Nmm": 0.07459913731703265,
+          "work_Nmm": 0.1491982746340642,
+          "inputs": {
+            "ri": 73.0123,
+            "ro": 136.4996,
+            "B": 101.6,
+            "E": 167299.25784893817,
+            "nu": 0.35,
+            "nr": 12,
+            "nt": 48,
+            "mode": "plane-strain",
+            "P": 1000,
+            "patch_deg": 10,
+            "pressure": 0
+          }
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "CAST-B-25000",
+          "outerMeasured_mm": 0.18541999999999997,
+          "innerMeasured_mm": 0.10413999999999998,
+          "thinRing_mm": 0.09663127894197893,
+          "trialPlaneStressOuter_mm": 0.13191394972651324,
+          "trialPlaneStressInner_mm": 0.1205207245898763,
+          "outerError_pct": -28.856676881397224,
+          "innerError_pct": 15.729522364006442,
+          "trialOuterRange_mm": [
+            0.11066397321863197,
+            0.13904512998106366
+          ],
+          "trialInnerRange_mm": [
+            0.10385315841996948,
+            0.12058052607502127
+          ]
+        },
+        {
+          "id": "CAST-B-50000",
+          "outerMeasured_mm": 0.36322,
+          "innerMeasured_mm": 0.22605999999999998,
+          "thinRing_mm": 0.19728886117320693,
+          "trialPlaneStressOuter_mm": 0.2693243140249645,
+          "trialPlaneStressInner_mm": 0.24606314603766408,
+          "outerError_pct": -25.850912938449287,
+          "innerError_pct": 8.848600388243867,
+          "trialOuterRange_mm": [
+            0.2259389453213736,
+            0.28388380704467164
+          ],
+          "trialInnerRange_mm": [
+            0.21203353177410433,
+            0.24618524073650172
+          ]
+        },
+        {
+          "id": "CAST-B-75000",
+          "outerMeasured_mm": 0.5206999999999999,
+          "innerMeasured_mm": 0.33274,
+          "thinRing_mm": 0.2979464434044351,
+          "trialPlaneStressOuter_mm": 0.4067346783234158,
+          "trialPlaneStressInner_mm": 0.3716055674854519,
+          "outerError_pct": -21.88694481977802,
+          "innerError_pct": 11.680461467046932,
+          "trialOuterRange_mm": [
+            0.3412139174241153,
+            0.4287224841082796
+          ],
+          "trialInnerRange_mm": [
+            0.3202139051282392,
+            0.37178995539798226
+          ]
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "A-lame",
+      "pass": true,
+      "detail": 0.00017895625448527408
+    },
+    {
+      "id": "A-equilibrium",
+      "pass": true,
+      "detail": 6.671447434108151e-9
+    },
+    {
+      "id": "A-energy",
+      "pass": true,
+      "detail": -6.439293542825908e-14
+    },
+    {
+      "id": "A-linearity",
+      "pass": true,
+      "detail": 2
+    },
+    {
+      "id": "A-mesh-convergence-patch",
+      "pass": true,
+      "detail": 0.0033543261992527995
+    },
+    {
+      "id": "A-distinct-surfaces",
+      "pass": true,
+      "detail": 1.0351976416191646
+    },
+    {
+      "id": "A-point-load-mesh-dependence",
+      "pass": true,
+      "detail": 0.00005808295358714511
+    },
+    {
+      "id": "B-lame",
+      "pass": true,
+      "detail": 0.00038440177370047124
+    },
+    {
+      "id": "B-equilibrium",
+      "pass": true,
+      "detail": 1.7489850960972453e-8
+    },
+    {
+      "id": "B-energy",
+      "pass": true,
+      "detail": -6.761258219967203e-14
+    },
+    {
+      "id": "B-linearity",
+      "pass": true,
+      "detail": 2
+    },
+    {
+      "id": "B-mesh-convergence-patch",
+      "pass": true,
+      "detail": 0.003348295016700309
+    },
+    {
+      "id": "B-distinct-surfaces",
+      "pass": true,
+      "detail": 1.0945333275700697
+    },
+    {
+      "id": "B-point-load-mesh-dependence",
+      "pass": true,
+      "detail": 0.0000544123324919747
+    },
+    {
+      "id": "general-unique-ids",
+      "pass": true,
+      "detail": 6
+    },
+    {
+      "id": "general-explicit-domain",
+      "pass": true,
+      "detail": 24
+    }
+  ],
+  "passed": 16,
+  "total": 16
+}
