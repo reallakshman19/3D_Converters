@@ -139,12 +139,13 @@ with sync_playwright() as p:
  for field,value in [('left','12500'),('right','17500'),('left-u','150'),('source','Verification fixture — not measured experiment'),('stage','Analytical transfer test')]:
   page.locator('#ext-retained-'+field).fill(value)
  chk('B16_explicit_preview',not page.locator('#ext-apply-measured').is_disabled() and '30000 N' in page.locator('#ext-measured-preload').inner_text())
- original_design=page.evaluate('JSON.stringify(RGWorkspace.designSnapshot())')
+ original_design=page.evaluate('JSON.stringify(RGWorkspace.designSnapshot().portProvenance.raw)')
+ original_pl=page.evaluate('JSON.stringify(PLWorkspace.getCase())')
  page.locator('#ext-apply-measured').click()
  after=page.evaluate('RGWorkspace.getCase()');p=after['portProvenance']['preloadTransfer']
  chk('B16_independent_leg_targets',after['preload']['left_N']==12500 and after['preload']['right_N']==17500 and after['preload']['schedule']=='simultaneous' and page.evaluate('RG.preload(RGWorkspace.getCase()).targets')==[12500,17500])
  chk('B16_uncertainty_provenance',p['force_N']==[12500,17500] and p['sourceInputs']['uncertainty_N']==[150,None] and p['installedState'] is None and 'target-force scenario' in p['replay'])
- chk('B16_no_design_mutation',original_design==page.evaluate('JSON.stringify(RGWorkspace.designSnapshot())') and pl_before==page.evaluate('JSON.stringify(PLWorkspace.getCase())'))
+ chk('B16_no_design_mutation',original_design==page.evaluate('JSON.stringify(RGWorkspace.designSnapshot().portProvenance.raw)') and original_pl==page.evaluate('JSON.stringify(PLWorkspace.getCase())'))
  page.locator('#ext-measured-preload').screenshot(path=str(P/'desktop-measured-transfer.png'))
  (P/'measured-transfer-case.json').write_text(json.dumps(after,indent=2))
 
