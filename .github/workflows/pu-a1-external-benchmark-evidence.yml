@@ -46,6 +46,8 @@ jobs:
         run: node converters/engineering-calculations/common-fea/coupled-mechanics-verification.cjs > pu-a1-external-benchmark-evidence/coupled-mechanics.json
       - name: Coupled axial seating and assembled tangent verification
         run: node converters/engineering-calculations/common-fea/seat-axial-verification.cjs > pu-a1-external-benchmark-evidence/seat-axial-verification.json
+      - name: Full PL draw paths, RG transfer, and current CL-A1 contract
+        run: node converters/engineering-calculations/common-fea/seat-interoperability-verification.cjs > pu-a1-external-benchmark-evidence/seat-interoperability-verification.json
       - name: Check standalone source bundle
         run: python converters/engineering-calculations/supports/pu-a1-external/bundle-external-benchmarks.py
       - name: Execute independent mechanism verification
@@ -66,6 +68,9 @@ jobs:
       - name: Checkpoint UI export reopen resume
         if: always()
         run: python agents/pu-a1-checkpoint-ui.py
+      - name: Coupled seating UI draws, transfers, and checkpoints
+        if: always()
+        run: python agents/pu-a1-seat-interoperability-ui.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
