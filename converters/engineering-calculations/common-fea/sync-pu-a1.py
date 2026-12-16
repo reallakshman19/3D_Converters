@@ -5,7 +5,7 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 SOURCE=HERE/"contact-mechanics.js"
 APP=HERE.parent/"supports"/"pu-a1-r10.html"
-COUNTS={"coulomb":3,"transverseSeat":2,"auditAcceptedPath":2,"signedRodFibres":2,"externalIncrementWork":2,"ringSampleGrid":2,"historyCodec":1,"memberEquilibriumAudit":2,"tangentPlan":2}
+COUNTS={"coulomb":3,"transverseSeat":2,"auditAcceptedPath":2,"signedRodFibres":2,"externalIncrementWork":2,"ringSampleGrid":2,"historyCodec":1,"memberEquilibriumAudit":2,"tangentPlan":2,"fixedCapFriction":2,"auditFrictionHistory":2}
 
 def synchronize(current,source):
     for name,count in COUNTS.items():
@@ -20,7 +20,7 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--write",action="store_true")
     current=APP.read_bytes().decode("utf-8")
-    expected=synchronize(current,SOURCE.read_text(encoding="utf-8")+"\n"+(HERE/"response-mechanics.js").read_text(encoding="utf-8")+"\n"+(HERE/"history-mechanics.js").read_text(encoding="utf-8")+"\n"+(HERE/"tangent-plan.js").read_text(encoding="utf-8"))
+    expected=synchronize(current,SOURCE.read_text(encoding="utf-8")+"\n"+(HERE/"response-mechanics.js").read_text(encoding="utf-8")+"\n"+(HERE/"history-mechanics.js").read_text(encoding="utf-8")+"\n"+(HERE/"tangent-plan.js").read_text(encoding="utf-8")+"\n"+(HERE/"friction-contract.js").read_text(encoding="utf-8"))
     if p.parse_args().write:
         APP.write_bytes(expected.encode("utf-8"))
     elif current!=expected:

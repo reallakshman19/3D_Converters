@@ -40,6 +40,8 @@ jobs:
         run: node converters/engineering-calculations/common-fea/ring-resolution.cjs > pu-a1-external-benchmark-evidence/ring-resolution.json
       - name: Pinned cross-app scalar fixtures and extended full-solver timings
         run: node converters/engineering-calculations/common-fea/scaling-cross-app.cjs > pu-a1-external-benchmark-evidence/scaling-cross-app.json
+      - name: Fixed-cap friction energy and tangent cross-app replay
+        run: node converters/engineering-calculations/common-fea/friction-contract-verification.cjs > pu-a1-external-benchmark-evidence/friction-contract.json
       - name: Check standalone source bundle
         run: python converters/engineering-calculations/supports/pu-a1-external/bundle-external-benchmarks.py
       - name: Execute independent mechanism verification

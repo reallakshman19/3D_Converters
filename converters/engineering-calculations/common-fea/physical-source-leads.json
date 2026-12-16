@@ -21,6 +21,27 @@
       "basis": "Nonuniform bearing and thread contact with nut tilt.",
       "needed": "Exact measured pressure field and geometry/force/tilt data; no matched pressure profile recovered.",
       "status": "source lead only"
+    },
+    {
+      "id": "BSEE-273AC-TUBE-CLAMP",
+      "url": "https://www.bsee.gov/sites/bsee.gov/files/tap-technical-assessment-program/273ac.pdf",
+      "basis": "Section 9.3.2 indexed text reports upper/lower clamp half slip at about 180/240 kN and studbolt preload changes; neoprene liner and multi-stud clamp geometry differ.",
+      "needed": "Full report retrieval failed; actual initial per-stud forces and geometry, raw curves and source-equivalent load direction needed. Not PU-A1 rotational-slip validation.",
+      "status": "non-equivalent source lead"
+    },
+    {
+      "id": "FRETTING-2020",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0301679X20302681",
+      "basis": "Fretting apparatus measures friction force, preload with force washer, relative motion with laser vibrometer.",
+      "needed": "Full measured curves, material, contact geometry and normal force; flat bolted interface not full PU-A1.",
+      "status": "component measurement lead"
+    },
+    {
+      "id": "NUT-TAPER-2008",
+      "url": "https://doi.org/10.1299/jamdsm.2.313",
+      "basis": "Cone-form nut bearing pressure study; contact geometry different from planar annular seat.",
+      "needed": "Measured pressure profiles and compatible geometry; no matched data recovered.",
+      "status": "non-equivalent geometry lead"
     }
   ]
 }
