@@ -1,3 +1,4 @@
+import {pinForceEquilibrium} from './pin-force-control.mjs';
 import {ringFactor,pinElasticRows,contactPrincipal,solvePinContact} from './pin-contact.mjs';
 import {circularBearingEdge} from './bearing-load.mjs';
 import {material,shape,stress,solveCG} from './continuum-fea.mjs';
@@ -31,4 +32,4 @@ export function solveJoint(c){
  const peakVM=Math.max(...Object.values(peaks));
  return {schema:'CL-A1.FEA03.joint.v1',...mesh,u:Array.from(u),cellStress,samples,areas,peaks,peakVM,elasticRatio:c.limit!=null?peakVM/c.limit:null,maxDisp,tipMean,applied,bearingWrench,endWrench,reactions,balance,energy,work,residual:sol.residual,iterations:sol.iterations,...(pin?{pinContact:pin.contact}:{}),reference:{tipX,tipArea:A,tipInertia:I,netLigamentArea:c.model==='hole'?b*(c.depth-2*c.holeRadius):null,filletThroat:c.model==='fillet'?c.leg/Math.sqrt(2):null},limitation:pin?pin.contact.limitation+' '+(pin.contact.converged?'Equilibrium resolved.':'Unresolved contact; trial state only.'):'Explicit parametric planar elastic geometry. Prescribed forces/pressure; bonded fillets; no bolt contact, crack, plasticity, buckling, residual stress or actual CL-S1/S2 assembly rating.'};
 }
-export function jointWorkerProgram(){return [material,shape,stress,solveCG,validateJoint,meshJoint,circularBearingEdge,ringFactor,pinElasticRows,contactPrincipal,solvePinContact,solveJoint].map(fn=>fn.toString()).join('\n')+'\nself.onmessage=e=>{try{self.postMessage({result:solveJoint(e.data)})}catch(err){self.postMessage({error:err.message})}};';}
+export function jointWorkerProgram(){return [material,shape,stress,solveCG,validateJoint,meshJoint,circularBearingEdge,ringFactor,pinElasticRows,contactPrincipal,pinForceEquilibrium,solvePinContact,solveJoint].map(fn=>fn.toString()).join('\n')+'\nself.onmessage=e=>{try{self.postMessage({result:solveJoint(e.data)})}catch(err){self.postMessage({error:err.message})}};';}
