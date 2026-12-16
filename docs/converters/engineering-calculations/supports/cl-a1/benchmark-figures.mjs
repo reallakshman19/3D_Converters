@@ -2,6 +2,7 @@ import {tractionDifference} from './contact-path-analysis.mjs';
 // Figures use the immutable selected receipt, never an inferred stress field.
 export function benchmarkFigureData(f,r){
  const d=r.diagnostics??{},v=f.validation??{},c=f.input;
+ if(d.inverse)return {kind:'inverse',...d.inverse,radius:c.pipeRo};
  if(Array.isArray(d.endpoints)&&Array.isArray(v.originalPath??c.path)){
   const path=v.originalPath??c.path;
   if(!Number.isFinite(c.pipeRo)||!path.every(p=>p.length===2&&p.every(Number.isFinite)))return null;
@@ -33,6 +34,7 @@ export function renderBenchmarkFigures(doc,parent,f,r){
   series.forEach((q,j)=>{const col=colors[j%colors.length],points=q.points.filter(p=>p.every(Number.isFinite));node(s,'polyline',{points:points.map(p=>`${X(p[0])},${Y(p[1])}`).join(' '),fill:'none',stroke:col,'stroke-width':2.2,...(q.dash?{'stroke-dasharray':'5 3'}:{})});if(q.mark||numbered)points.forEach((p,k)=>{node(s,'circle',{cx:X(p[0]),cy:Y(p[1]),r:3.5,fill:col});if(numbered)txt(X(p[0])+5,Y(p[1])-5,String(k+1),'start',col);});});
   const legend=e('p',undefined,host);series.forEach((q,j)=>{const span=e('span',`${j?'  ·  ':''}${q.name}`,legend);span.style.color=colors[j%colors.length];span.style.fontWeight='600';});
  }
+ if(data.kind==='inverse'){const q=data.target,pts=data.trials.filter(t=>t.converged);e('p',`${data.matched?'Numerically matched':'Not matched'} · all trials start from the same installed configuration. No capacity verdict.`,section);plot(section,'Actual trial reaction vectors and target','Axial reaction (N)','Torque / radius (N)',[{name:'Target',points:[[0,0],[q[0],q[1]/data.radius]],mark:true},{name:'Actual reaction trials',points:pts.map(t=>t.reaction),mark:true}],{equal:true,numbered:true});plot(section,'Trial residual norm','Actual trial number','Error (N)',[{name:'Actual force-equivalent error',points:data.trials.map((t,i)=>[i+1,t.errorN]).filter(p=>p[1]!==null),mark:true},{name:'Entered match tolerance',points:[[1,data.limitN],[data.trials.length,data.limitN]],dash:true}]);return;}
  if(data.kind==='history'){
   const p=data.path;e('p',`Actual entered path: ${p.length} signed targets. Circumferential displacement is pipe radius × rotation; not local interface slip.`,section);
   plot(section,'Signed displacement path','Circumferential displacement (mm)','Axial (mm)',[{name:'Original targets in order',points:p,mark:true}],{equal:true,numbered:true});
