@@ -8,7 +8,7 @@ export function benchmarkFigureData(f,r){
   const limits=(d.adaptive?.decisions??[]).filter(p=>p.outcome.includes('unresolved')&&p.detail?.worst).map(p=>({leg:p.leg,point:p.detail.worst.point,error:p.error,dominant:p.detail.dominant,start:p.start,end:p.end,worst:p.detail.worst,trace:p.stateTrace??null,decomposition:tractionDifference(p.detail.worst.fullForce,p.detail.worst.fineForce)}));
   return {kind:'history',path:path.map(([a,x])=>[a*c.pipeRo,x]),endpoints:d.endpoints,limits};
  }
- if(d.recovery?.samples?.length)return {kind:'section',geometry:c,x:d.recovery.x,samples:d.recovery.samples.map(p=>({y:p.y,sx:p.sx,txy:p.txy,recoveredSx:p.recoveredSx,recoveredTxy:p.recoveredTxy})).sort((a,b)=>a.y-b.y),correction:d.recovery.correction};
+ if(d.recovery?.samples?.length)return {kind:'section',geometry:c,x:d.recovery.x,samples:d.recovery.samples.map((p,i)=>({y:p.y,sx:p.sx,txy:p.txy,recoveredSx:p.recoveredSx,recoveredTxy:p.recoveredTxy,p2sx:d.referenceP2?.samples[i]?.sx,p2txy:d.referenceP2?.samples[i]?.txy})).sort((a,b)=>a.y-b.y),correction:d.recovery.correction};
  return null;
 }
 export function renderBenchmarkFigures(doc,parent,f,r){
@@ -46,7 +46,7 @@ export function renderBenchmarkFigures(doc,parent,f,r){
   }
  }else{
   const {geometry:c,x,samples:p}=data;e('p',`Actual section x = ${num(x)} mm; ${p.length} sampled locations. Raw Q4 and equilibrium-projected tractions are shown separately. The projection is not an independent local-stress solution.`,section);
-  plot(section,'Section normal stress','Transverse section coordinate y (mm)','σxx (MPa)',[{name:'Raw Q4',points:p.map(v=>[v.y,v.sx]),mark:true},{name:'Equilibrium projection',points:p.map(v=>[v.y,v.recoveredSx]),mark:true}]);
-  plot(section,'Section shear stress','Transverse section coordinate y (mm)','τxy (MPa)',[{name:'Raw Q4',points:p.map(v=>[v.y,v.txy]),mark:true},{name:'Equilibrium projection',points:p.map(v=>[v.y,v.recoveredTxy]),mark:true}]);e('p','Cross-section sample locations are the actual integration points. Connections between points are visual guides, not continuous recovered fields.',section);
+  plot(section,'Section normal stress','Transverse section coordinate y (mm)','σxx (MPa)',[{name:'Raw Q4',points:p.map(v=>[v.y,v.sx]),mark:true},{name:'Equilibrium projection',points:p.map(v=>[v.y,v.recoveredSx]),mark:true},...(p.every(v=>Number.isFinite(v.p2sx))?[{name:'Independent P2',points:p.map(v=>[v.y,v.p2sx]),mark:true,dash:true}]:[])]);
+  plot(section,'Section shear stress','Transverse section coordinate y (mm)','τxy (MPa)',[{name:'Raw Q4',points:p.map(v=>[v.y,v.txy]),mark:true},{name:'Equilibrium projection',points:p.map(v=>[v.y,v.recoveredTxy]),mark:true},...(p.every(v=>Number.isFinite(v.p2txy))?[{name:'Independent P2',points:p.map(v=>[v.y,v.p2txy]),mark:true,dash:true}]:[])]);e('p','Cross-section sample locations are the actual integration points. Connections between points are visual guides, not continuous recovered fields.',section);
  }
 }
