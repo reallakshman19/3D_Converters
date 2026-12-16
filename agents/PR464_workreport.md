@@ -10,8 +10,8 @@
 | Current HEAD | See this commit/branch |
 | Stage | 2 — first production integration |
 | Last stage | 1 initialization |
-| Engineering status | IMPLEMENTED, validation pending |
-| Exact next action | Verify actual R50 evidence with linked case transitions, then common full-field viewer |
+| Engineering status | UI repair verified locally; physical validation pending |
+| Exact next action | Review exact-head CI and independently evaluate the remaining physical evidence |
 ### Handover in 60 seconds
 Public main exposes R34 title and R36 report label although PR457 merged and R50 private artifact exists (380 cases, 55 original). Never publish private inputs. Shared selector and multi-file import route exact source cases through existing adapters. Old stamped benchmark values release on source selection change; user edits retained. Highest risk: load/restore identity and late results; run real browser with private R50 and catalogue. No fabricated FEA contours or physical equivalence.
 ## 1. Mission and Engineering Intent
@@ -21,7 +21,7 @@ Preserve independent solver kernels and immutable originals. Link by exact recor
 |---|---|---|---|---|
 | Shared case selection / evidence intake | 1 | IMPLEMENTED | 2 | case-authority.mjs |
 | Catalogue stale source release | 1 | IMPLEMENTED | 2 | linked-inputs.mjs |
-| Actual R50 private replay | 1 | IN_PROGRESS | 2 | 380-case report found; execution pending |
+| Actual R50 private replay | 1 | SAMPLED AND VERIFIED | 2 | 380 loaded; 11 sampled paths plus revision transitions executed |
 | Common postprocessor | 2 | NOT_STARTED | 2 | Next |
 | Physical comparisons | 3 | NOT_STARTED | 2 | Reuse PU-A1 evidence conditionally |
 | Load-path intelligence | 4 | NOT_STARTED | 2 | Existing production kernels retained |
@@ -30,3 +30,9 @@ Preserve independent solver kernels and immutable originals. Link by exact recor
 C1 exact case identity; C2 stale source inputs; C3 source-family collision; C4 no unsupported related match; C5 changed FEA receipt identity; G1 restore and dataset replacement; G2 browser selection and private custody. Not yet executed.
 ## Roadmap
 INT-B1 case authority 55 original/380 R50 records, 30 selection transitions; INT-B2 seven modules, six result fields, 30 probes; INT-B3 33 candidate physical/analytical records, 36 strains and 12 deformation; INT-B4 12 histories and 20 load transfers; INT-B5 20 browser journeys and 7 falsifiers.
+
+## Integrated repair and verified host replay
+- Fixed the document-variable shadowing that suppressed a solved template's receipt and field plots. FEA report replacement now clears any old comparison and contours immediately; workbook replacement removes the old analytical check immediately. Neither operation overwrites current working inputs or destroys the existing Restore command.
+- Mirrored the nine CL-A1 integration files into the published Pages path. No solver kernel or default changed. Added a production-renderer contract regression with an explicit DOM test port plus a byte-for-byte mirror check.
+- Private R50 replay through the real CL-A1 iframe host renderer: loaded 380 FEA records and 34 workbook records locally. Eleven sampled FEA paths matched at 1120 px; annulus and joint passed at 390 px. Verified both evidence-replacement paths and preserved restore. This was exact local host/browser testing, not deployed service or a physical validation. Fifteen focused and existing CL-A1 Node tests passed.
+- Remaining: independent matched measurements for settlement, slip and strain, and the project-level review of exact-head CI. No private fixture was added to GitHub. No merge or deployment.
