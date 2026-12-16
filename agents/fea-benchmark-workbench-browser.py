@@ -266,8 +266,11 @@ def analysis_case(page):
 
 
 def clamp_analysis(page):
-    select=page.get_by_label('Editable analysis')
+    select=page.get_by_label('What do you want to check?')
     select.select_option('split')
+    purpose=page.get_by_role('complementary',name='What this analysis tells you')
+    expect(purpose.get_by_role('heading',name='What reactions do known pressures and split forces produce?')).to_be_visible()
+    expect(purpose).to_contain_text('Does not predict bolt preload')
     split=page.locator('[data-editable-module=split]')
     expect(split.get_by_role('heading',name='Split Clamp setup')).to_be_visible()
     split.get_by_role('button',name='Run clamp analysis').click()
@@ -301,6 +304,8 @@ def clamp_analysis(page):
     expect(split.get_by_role('heading',name='Independent pipe pressure trial')).to_be_visible(timeout=25000)
 
     select.select_option('normal')
+    expect(purpose.get_by_role('heading',name='Does tightening the bolts seat the clamp against the pipe?')).to_be_visible()
+    expect(purpose).to_contain_text('not slip resistance')
     normal=page.locator('[data-editable-module=normal]')
     view=normal.get_by_role('group',name='Interactive clamp dimensions')
     normal.get_by_text('Optional sources & example cases').click()

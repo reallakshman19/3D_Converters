@@ -3,6 +3,40 @@ import {renderRingAnalysis} from './ring-analysis-tab.mjs';
 import {renderClampAnalysis} from './clamp-analysis-tab.mjs';
 import {renderFEABenchmarksTab} from './tab.mjs';
 
+const purpose={
+  ring:{
+    question:'How does a pipe ring deform under pressure or a diametral load?',
+    input:'Pipe dimensions, material and pressure or diametral load.',
+    result:'Ring displacement and, for the pressure model, stress.',
+    limit:'Does not calculate clamp seating or slip.',
+  },
+  split:{
+    question:'What reactions do known pressures and split forces produce?',
+    input:'Enter the pressure on the clamp and the left/right forces you already know.',
+    result:'See the guide reactions and moment, and check the balance of those imposed loads.',
+    limit:'Does not predict bolt preload, whether the clamp seats, or whether the pipe slips.',
+  },
+  normal:{
+    question:'Does tightening the bolts seat the clamp against the pipe?',
+    input:'Enter the free fit, the left/right bolt closures and the bolt stiffnesses.',
+    result:'See where contact develops, the contact pressure around the pipe, and each bolt’s calculated force.',
+    limit:'Contact pressure is not slip resistance. This check does not tell you whether the pipe will slide or rotate.',
+  },
+};
+function purposeView(parent){
+  const panel=el(parent,'aside');panel.className='fea-analysis-purpose';
+  panel.setAttribute('aria-label','What this analysis tells you');
+  const question=el(panel,'h3'), answers=el(panel,'dl');
+  el(answers,'dt','You enter');const input=el(answers,'dd');
+  el(answers,'dt','You get');const result=el(answers,'dd');
+  const limit=el(panel,'p');
+  return key=>{
+    const p=purpose[key];
+    question.textContent=p.question;input.textContent=p.input;
+    result.textContent=p.result;limit.textContent=p.limit;
+  };
+}
+
 export function renderFEAWorkbenchTab(container){
   const root=el(container,'section');root.className='fea-benchmarks fea-workbench';
   const css=el(root,'link');css.rel='stylesheet';css.href=new URL('./tab.css',import.meta.url).href;
@@ -20,6 +54,10 @@ export function renderFEAWorkbenchTab(container){
   const live=action(tabs,'Analysis',()=>show('analysis'));
   const bench=action(tabs,'Benchmarks',()=>show('benchmark'));
   const panes=new Map();
+  const controls=el(analysis,'div');controls.className='fea-analysis-chooser';
+  choice(controls,'What do you want to check?',[['ring','Pipe Ring · deformation'],['split','Split Clamp · known loads'],['normal','Normal Contact · bolt tightening']],'ring',module);
+  el(controls,'p','Know the loads? Choose Split Clamp. Want to see what tightening does? Choose Normal Contact.');
+  const explain=purposeView(analysis);
   function module(key){
     if(!panes.has(key)){
       const pane=el(analysis,'div');pane.dataset.editableModule=key;
@@ -27,8 +65,8 @@ export function renderFEAWorkbenchTab(container){
       panes.set(key,{pane,close});
     }
     for(const [id,{pane}] of panes)pane.hidden=id!==key;
+    explain(key);
   }
-  choice(analysis,'Editable analysis',[['ring','Pipe Ring'],['split','Split Clamp'],['normal','Normal Contact']],'ring',module);
   module('ring');show('analysis');
   return ()=>{for(const {close} of panes.values())close();closeBench?.();root.remove();};
 }

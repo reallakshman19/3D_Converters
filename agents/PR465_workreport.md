@@ -85,3 +85,8 @@ Owner clarified the workbench is for engineering analyses, not just benchmark re
 - [x] Tests cover exact prescribed-input parity for 8 split/contact fixtures, independent force and moment equilibrium through the live UI, independent pipe pressure result, signed unequal closure, SVG linkage, design import, save/reopen, stale export suppression and unresolved open contact. Root and Pages assets stay mirrored.
 - [ ] Installed Windows Chrome acceptance for this application change.
 - [ ] Next implementation: editable Rotational Slip with explicit transfer of compatible converged normal-contact inputs. The friction solver rebuilds its nodal installation from inputs; segment integration is not silently substituted.
+
+
+### Purpose-first selector
+- [x] Describe each method as a user question before the diagram. Split Clamp starts with known pressures/forces and reports their reactions; Normal Contact starts with fit/bolt closure and reports seating/contact pressure and calculated bolt forces. Explicitly distinguish both from slip or proof of adequacy.
+- [x] Browser tests check that switching the method switches its purpose and limits.
