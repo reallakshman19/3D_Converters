@@ -1,4 +1,3 @@
-import {diagram} from './model-diagram.mjs';
 import {plotField} from './structure-figure.mjs';
 import {choice,el} from './ring-input-view.mjs';
 const fmt=v=>Number.isFinite(v)?String(Number(v.toPrecision(7))):'—';
@@ -20,22 +19,21 @@ function radial(host,data){
   const body=el(table,'tbody');
   for(const p of data.radialProfile){const row=el(body,'tr');for(const k of ['radius','hoop','radial'])el(row,'td',fmt(p[k]));}
 }
-export function ringOutput(host,model,c,result,stale){
+export function ringOutput(host,model,result,stale){
   host.replaceChildren();model.replaceChildren();
-  const doc=model.ownerDocument,x=c.input;
-  const ring=result?.input??{ri:x.od/2-x.wall,ro:x.od/2,pi:x.pi,po:x.po,patch_deg:x.patch,P:x.load,pressure:x.pi};
-  const kind=result?.kind??(x.loadType==='platen'?'pu-platen':'cl-pressure');
+  const doc=model.ownerDocument;
+  if(stale)el(model,'p','Previous run · these fields use the original inputs.');
   if(result?.data.shape){
     const field=el(model,'div');let mode='mesh';
     const controls=el(model,'div');model.prepend(controls);
     const draw=()=>{const {root,note}=plotField(doc,result.data.shape,mode);field.replaceChildren(root);el(field,'p',note);};
     choice(controls,'Field view',[['mesh','Solver mesh'],['displacement','Deformed shape'],['stress','von Mises stress']],mode,v=>{mode=v;draw();});draw();
-  }else model.append(diagram(doc,kind,ring));
+  }
   if(!result){el(host,'p','No result yet. Complete the required setup and run analysis.');return;}
-  if(stale)el(host,'p','Out of date: showing the previous run using its original inputs. Run again before exporting.');
+  if(stale)el(host,'p','Out of date: showing the previous run using its original inputs. Run again before exporting.').className='ring-stale';
   numbers(host,result);
   const d=result.data.diagnostics;
   el(host,'p','Elements: '+fmt(d.elements)+' · solver residual: '+fmt(d.residual));
   radial(host,result.data);
-  if(kind==='pu-platen')el(host,'p','Conditional 2D elastic research model. The current adapter reports diameter changes, not a stress field or a saddle capacity.');
+  if(result.kind==='pu-platen')el(host,'p','Conditional 2D elastic research model. The current adapter reports diameter changes, not a stress field or a saddle capacity.');
 }

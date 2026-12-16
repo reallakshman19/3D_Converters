@@ -13,33 +13,43 @@ export function choice(host,name,options,value,edit){
   i.value=value;i.onchange=()=>edit(i.value);return i;
 }
 function numeric(host,key,c,edit,markers){
-  const row=el(host,'div');row.className='ring-number';
+  const row=el(host,'div');row.className='ring-number';row.dataset.field=key;
   const label=el(row,'label',labels[key]+' ('+units[key]+')');const i=el(label,'input');
   i.setAttribute('aria-label',labels[key]+' ('+units[key]+')');i.type='number';i.step='any';
   i.value=c.input[key]??'';
-  const meta=el(row,'small');markers[key]={i,meta};
+  const meta=el(row,'small');markers[key]={i,meta,row};
   i.oninput=()=>edit(key,i.value===''?null:i.valueAsNumber);
   if(['pi','po','load'].includes(key))action(row,'Not applied: '+labels[key],()=>{i.value='0';edit(key,0);});
 }
 export function inputView(host,c,edit,onName){
+  const expanded=new Set([...host.querySelectorAll('details[open]')].map(n=>n.dataset.group));
   host.replaceChildren();
-  const name=el(el(host,'label','Case name (optional) '),'input');name.setAttribute('aria-label','Case name (optional)');
+  const markers={};
+  const geometry=el(host,'section');el(geometry,'h4','Geometry');
+  const grid=el(geometry,'div');grid.className='ring-geometry-grid';
+  for(const k of ['od','wall',...(c.input.loadType==='platen'?['width']:[])])numeric(grid,k,c,edit,markers);
+  const id=el(geometry,'p');id.className='ring-derived';
+  const group=(title,key)=>{
+    const d=el(host,'details');d.dataset.group=key;d.open=expanded.has(key);
+    el(d,'summary',title);return d;
+  };
+  const material=group('Material & loads','material');
+  const name=el(el(group('Case details (optional)','case'),'label','Case name (optional) '),'input');name.setAttribute('aria-label','Case name (optional)');
   name.maxLength=100;name.value=c.name;name.oninput=()=>onName(name.value);
-  choice(host,'Load model',[['','Choose a model'],['pressure','Uniform internal / external pressure'],['platen','Diametral load · conditional 2D research model']],c.input.loadType,v=>edit('loadType',v,true));
-  choice(host,'Plane model',[['','Choose a plane model'],['stress','Plane stress'],['strain','Plane strain']],c.input.mode,v=>edit('mode',v,true));
-  const grid=el(host,'div');grid.className='fea-benchmarks-inputs';const markers={};
-  for(const k of ['od','wall','E','nu','pi',...(c.input.loadType==='pressure'?['po']:c.input.loadType==='platen'?['width','load','patch']:[])])numeric(grid,k,c,edit,markers);
-  const meshHint=el(host,'p');
-  const mesh=choice(host,'Mesh basis',[['','Choose mesh basis'],['standard','Use displayed preset'],['manual','Enter mesh counts']],c.input.mesh,v=>edit('mesh',v,true));
-  if(c.input.mesh==='manual'){const m=el(host,'div');m.className='fea-benchmarks-inputs';for(const k of ['nt','nr'])numeric(m,k,c,edit,markers);}
-  const id=el(host,'p');
-  return {markers,mesh,meshHint,id};
+  choice(material,'Load model',[['','Choose a model'],['pressure','Uniform internal / external pressure'],['platen','Diametral load · conditional 2D research model']],c.input.loadType,v=>edit('loadType',v,true));
+  choice(material,'Plane model',[['','Choose a plane model'],['stress','Plane stress'],['strain','Plane strain']],c.input.mode,v=>edit('mode',v,true));
+  const values=el(material,'div');values.className='ring-geometry-grid';
+  for(const k of ['E','nu','pi',...(c.input.loadType==='pressure'?['po']:c.input.loadType==='platen'?['load','patch']:[])])numeric(values,k,c,edit,markers);
+  const advanced=group('Mesh & advanced','mesh');
+  const mesh=choice(advanced,'Mesh basis',[['','Choose mesh basis'],['standard','Use displayed preset'],['manual','Enter mesh counts']],c.input.mesh,v=>edit('mesh',v,true));
+  if(c.input.mesh==='manual'){const m=el(advanced,'div');m.className='ring-geometry-grid';for(const k of ['nt','nr'])numeric(m,k,c,edit,markers);}
+  const meshHint=el(advanced,'p');return {markers,mesh,meshHint,id,load:material.querySelector('select'),plane:material.querySelectorAll('select')[1]};
 }
 export function refreshInputView(ui,c){
   const missing=ringIssues(c);
   for(const [k,{i,meta}] of Object.entries(ui.markers)){
     i.setAttribute('aria-invalid',missing[k]?'true':'false');
-    meta.textContent='Required · '+ringFieldSource(c,k)+(missing[k]?' · '+missing[k]:'');
+    meta.textContent='Required · '+ringFieldSource(c,k)+(i.value&&missing[k]?' · '+missing[k]:'');
   }
   ui.mesh.setAttribute('aria-invalid',missing.mesh?'true':'false');
   const [nt,nr]=meshFor(c);

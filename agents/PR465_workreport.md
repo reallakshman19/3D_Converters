@@ -64,3 +64,13 @@ Owner clarified the workbench is for engineering analyses, not just benchmark re
 - Optional outside diameter from the existing screened PipeData database (one bundled NPS 4 record) or versioned CL-A1 source-library JSON. Only OD is applied, never wall, material, torque or preload. Optional saved CL-A1 R02 design and explicit band pull reuses the existing transfer. It applies actual geometry and entered elastic properties/bore pressure only. Fields copied from a replaced design clear if unavailable; independent overrides are not silently replaced by defaults.
 - New, save/open editable case JSON, editable benchmark copy, run/cancel, and separate results JSON. Stale results remain visible but cannot export as current. Case and result payloads are distinct. No solver default, workflow, merge or deployment change.
 - Exact local verification: 15 focused tests plus cloud Chromium root and Pages workbench journeys, including blank-input rejection, record-to-OD only, save/reopen, edit/rerun, stale export suppression, CL-A1 pull, pressure and platen, and all 35 benchmark cases. The new Analysis path covers Pipe Ring only; the other six modules remain available under Benchmarks and in their existing design tools.
+
+
+## Editable analysis: drawing-first Pipe Ring
+
+- [x] Desktop drawing and input inspector share one workspace; phone widths stack the drawing first. Geometry updates from the typed values without invoking the solver.
+- [x] Bidirectional linking: OD, actual wall and conditional loaded width select their input. Derived bore selects OD and links both OD and wall. SVG callouts support keyboard activation; missing or invalid values cannot fabricate a bore.
+- [x] Catalog OD, explicit design imports and manual entries still use their original rules and source labels. Solved fields are separate from setup; editing makes the previous results stale.
+- [x] Browser acceptance now covers callout focus, typing, invalid wall, measured SVG bore geometry, no callout overlap, resizing, side width, catalog import, and identical exported numerical fields before/after save/reopen for the same inputs. Regression suite covers all 35 existing benchmark fixtures in each static root. No solver or case-schema changes.
+- [ ] Installed Windows Chrome confirmation (separate from cloud Chromium evidence).
+- [ ] Next implementation: apply the same binding to editable Split Clamp / Normal Contact while keeping free split clearance, radial gap, and bolt closures separate.

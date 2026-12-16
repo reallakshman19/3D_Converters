@@ -183,11 +183,33 @@ def analysis_case(page):
     expect(wall).to_have_value('')
     page.get_by_label('Load model').select_option('pressure')
     page.get_by_label('Plane model').select_option('stress')
+    drawing=page.get_by_role('group',name='Interactive pipe ring dimensions')
+    od=page.get_by_label('Outside diameter (mm)')
+    expect(drawing.get_by_role('button',name='OD · 114.3 mm')).to_be_visible()
+    drawing.get_by_role('button',name='Wall · Enter value').click()
+    expect(wall).to_be_focused()
+    wall.press_sequentially('6')
+    expect(wall).to_be_focused()
+    expect(drawing.get_by_role('button',name='Wall · 6 mm')).to_have_class('ring-dimension is-linked')
+    expect(drawing.get_by_role('button',name='ID · 102.3 mm')).to_be_visible()
+    drawing.get_by_role('button',name='ID · 102.3 mm').press('Enter')
+    expect(od).to_be_focused()
+    expect(drawing.get_by_role('button',name='Wall · 6 mm')).to_have_class('ring-dimension is-linked')
+    wall.fill('60')
+    expect(drawing.get_by_role('button',name='Wall · Invalid')).to_be_visible()
+    expect(drawing.locator('[data-bore-radius]')).to_have_count(0)
     wall.fill('6')
+    assert float(drawing.locator('[data-bore-radius]').get_attribute('r')) == 94*(1-12/114.3)
+    boxes=[b.bounding_box() for b in drawing.locator('.ring-callout').all()]
+    for i,a in enumerate(boxes):
+        for b in boxes[i+1:]:
+            assert a['x']+a['width']<=b['x'] or b['x']+b['width']<=a['x'] or a['y']+a['height']<=b['y'] or b['y']+b['height']<=a['y']
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.get_by_label('Young’s modulus (MPa)').fill('210000')
     page.get_by_label('Poisson ratio (ratio)').fill('0.3')
     page.get_by_role('button', name='Not applied: Internal pressure',exact=True).click()
     page.get_by_label('External pressure (MPa)').fill('3')
+    page.get_by_text('Mesh & advanced',exact=True).click()
     page.get_by_label('Mesh basis').select_option('standard')
     expect(page.get_by_text('Derived inside diameter: 102.3 mm.', exact=True)).to_be_visible()
     page.get_by_role('button', name='Run Analysis', exact=True).click()
@@ -197,6 +219,12 @@ def analysis_case(page):
     receipt=json.loads(Path(result.value.path()).read_text())
     assert receipt['appliedInputs']['ri']==51.15 and receipt['values']['outer']<0
     assert len(receipt['radialProfile'])==12
+    page.get_by_role('button',name='Solved fields').click()
+    page.get_by_label('Field view').select_option('stress')
+    expect(page.get_by_role('img',name='Solved element-mean von Mises stress')).to_be_visible()
+    page.get_by_role('button',name='Cross-section').click()
+    if os.environ.get('FEA_SCREENSHOT_DIR'):
+        page.screenshot(path=str(Path(os.environ['FEA_SCREENSHOT_DIR'])/f'pipe-ring-{page.viewport_size["width"]}.png'))
     with page.expect_download() as saved:
         page.get_by_role('button', name='Save Case',exact=True).click()
     saved_path=saved.value.path()
@@ -206,6 +234,11 @@ def analysis_case(page):
     expect(wall).to_have_value('6')
     page.get_by_role('button', name='Run Analysis',exact=True).click()
     expect(page.get_by_role('status')).to_contain_text('Calculated',timeout=25000)
+    with page.expect_download() as rerun:
+        page.get_by_role('button', name='Export Results',exact=True).click()
+    again=json.loads(Path(rerun.value.path()).read_text())
+    for key in ('values','appliedInputs','radialProfile'):
+        assert receipt[key]==again[key]
     wall.fill('8')
     expect(page.get_by_text('Out of date:',exact=False)).to_be_visible()
     expect(page.get_by_role('button', name='Export Results',exact=True)).to_be_disabled()
@@ -217,10 +250,15 @@ def analysis_case(page):
     expect(wall).to_have_value('7')
     page.get_by_role('button',name='Run Analysis',exact=True).click()
     expect(page.get_by_role('status')).to_contain_text('Calculated',timeout=25000)
+    page.get_by_text('Copy benchmark inputs (optional)',exact=True).click()
     page.get_by_label('Copy a ring benchmark').select_option('CAST-A-10000')
     page.once('dialog',lambda d:d.accept())
     page.get_by_role('button',name='Copy to editable case').click()
     expect(page.get_by_label('Load model')).to_have_value('platen')
+    page.get_by_role('button',name='Side view').click()
+    drawing.get_by_role('button',name='Width ·',exact=False).click()
+    expect(page.get_by_label('Loaded axial width (mm)')).to_be_focused()
+    expect(drawing.get_by_role('button',name='Width ·',exact=False)).to_have_class('ring-dimension is-linked')
     page.get_by_role('button',name='Run Analysis',exact=True).click()
     expect(page.get_by_role('status')).to_contain_text('conditional 2D elastic',timeout=25000)
     expect(page.get_by_text('Outer transverse diameter change',exact=True)).to_be_visible()
