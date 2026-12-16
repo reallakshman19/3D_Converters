@@ -1,0 +1,52 @@
+import {tractionDifference} from './contact-path-analysis.mjs';
+// Figures use the immutable selected receipt, never an inferred stress field.
+export function benchmarkFigureData(f,r){
+ const d=r.diagnostics??{},v=f.validation??{},c=f.input;
+ if(Array.isArray(d.endpoints)&&Array.isArray(v.originalPath??c.path)){
+  const path=v.originalPath??c.path;
+  if(!Number.isFinite(c.pipeRo)||!path.every(p=>p.length===2&&p.every(Number.isFinite)))return null;
+  const limits=(d.adaptive?.decisions??[]).filter(p=>p.outcome.includes('unresolved')&&p.detail?.worst).map(p=>({leg:p.leg,point:p.detail.worst.point,error:p.error,dominant:p.detail.dominant,start:p.start,end:p.end,worst:p.detail.worst,trace:p.stateTrace??null,decomposition:tractionDifference(p.detail.worst.fullForce,p.detail.worst.fineForce)}));
+  return {kind:'history',path:path.map(([a,x])=>[a*c.pipeRo,x]),endpoints:d.endpoints,limits};
+ }
+ if(d.recovery?.samples?.length)return {kind:'section',geometry:c,x:d.recovery.x,samples:d.recovery.samples.map(p=>({y:p.y,sx:p.sx,txy:p.txy,recoveredSx:p.recoveredSx,recoveredTxy:p.recoveredTxy})).sort((a,b)=>a.y-b.y),correction:d.recovery.correction};
+ return null;
+}
+export function renderBenchmarkFigures(doc,parent,f,r){
+ const data=benchmarkFigureData(f,r);if(!data)return;
+ const e=(tag,text,p=parent)=>{const x=doc.createElement(tag);if(text!==undefined)x.textContent=text;p.append(x);return x};
+ const num=x=>Number.isFinite(x)?Number(x.toPrecision(5)).toString():'—';
+ const section=e('section');section.dataset.benchmarkFigures=data.kind;e('h4','Engineering figures — immutable stored receipt',section);
+ const ns='http://www.w3.org/2000/svg',colors=['#d97706','#167d86','#77859a','#8b5cf6'];
+ const node=(svg,tag,attrs,text)=>{const n=doc.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,String(v)));if(text!==undefined)n.textContent=text;svg.append(n);return n};
+ function canvas(host,label){const s=node(host,'svg',{viewBox:'0 0 560 260',role:'img','aria-label':label});s.style.cssText='width:100%;max-width:680px;height:auto;margin:8px 0';return s;}
+ function plot(host,title,xlab,ylab,series,{equal=false,circles=[],numbered=false}={}){
+  e('h4',title,host);const s=canvas(host,title),pts=series.flatMap(q=>q.points).filter(p=>p.every(Number.isFinite));if(!pts.length)return;
+  let x0=Math.min(0,...pts.map(p=>p[0])),x1=Math.max(0,...pts.map(p=>p[0])),y0=Math.min(0,...pts.map(p=>p[1])),y1=Math.max(0,...pts.map(p=>p[1]));
+  for(const r of circles){x0=Math.min(x0,-r);x1=Math.max(x1,r);y0=Math.min(y0,-r);y1=Math.max(y1,r);}
+  const dx=x1-x0||1,dy=y1-y0||1;let w=455,h=174,sx=w/(1.18*dx),sy=h/(1.18*dy);if(equal)sx=sy=Math.min(sx,sy);
+  const X=x=>298+(x-(x0+x1)/2)*sx,Y=y=>108-(y-(y0+y1)/2)*sy;
+  node(s,'rect',{x:65,y:12,width:466,height:192,fill:'none',stroke:'currentColor','stroke-opacity':.18});
+  node(s,'line',{x1:65,y1:Y(0),x2:531,y2:Y(0),stroke:'currentColor','stroke-opacity':.35});node(s,'line',{x1:X(0),y1:12,x2:X(0),y2:204,stroke:'currentColor','stroke-opacity':.35});
+  for(const rad of circles)node(s,'ellipse',{cx:X(0),cy:Y(0),rx:rad*sx,ry:rad*sy,fill:'none',stroke:'currentColor','stroke-dasharray':'4 4','stroke-opacity':.4});
+  const txt=(x,y,t,anchor='start',fill='currentColor')=>node(s,'text',{x,y,'font-size':11,fill,'text-anchor':anchor},t);
+  txt(298,251,xlab,'middle');txt(10,18,ylab);txt(X(x0),218,num(x0),'middle');txt(X(x1),218,num(x1),'middle');txt(61,Y(y0)+3,num(y0),'end');txt(61,Y(y1)+3,num(y1),'end');
+  series.forEach((q,j)=>{const col=colors[j%colors.length],points=q.points.filter(p=>p.every(Number.isFinite));node(s,'polyline',{points:points.map(p=>`${X(p[0])},${Y(p[1])}`).join(' '),fill:'none',stroke:col,'stroke-width':2.2,...(q.dash?{'stroke-dasharray':'5 3'}:{})});if(q.mark||numbered)points.forEach((p,k)=>{node(s,'circle',{cx:X(p[0]),cy:Y(p[1]),r:3.5,fill:col});if(numbered)txt(X(p[0])+5,Y(p[1])-5,String(k+1),'start',col);});});
+  const legend=e('p',undefined,host);series.forEach((q,j)=>{const span=e('span',`${j?'  ·  ':''}${q.name}`,legend);span.style.color=colors[j%colors.length];span.style.fontWeight='600';});
+ }
+ if(data.kind==='history'){
+  const p=data.path;e('p',`Actual entered path: ${p.length} signed targets. Circumferential displacement is pipe radius × rotation; not local interface slip.`,section);
+  plot(section,'Signed displacement path','Circumferential displacement (mm)','Axial (mm)',[{name:'Original targets in order',points:p,mark:true}],{equal:true,numbered:true});
+  const q=data.endpoints;plot(section,'Axial force at original targets','Target number','Force (N)',[{name:'Stored axial force',points:q.map((v,i)=>[i+1,v.axialForce]),mark:true}]);
+  plot(section,'Torque at original targets','Target number','Torque (N·mm)',[{name:'Stored torque',points:q.map((v,i)=>[i+1,v.torque]),mark:true}]);
+  if(!data.limits.length)e('p','No unresolved comparison with recorded traction vectors. Numerical endpoint reproduction is not a physical capacity verdict.',section);
+  for(const l of data.limits){const box=e('details',undefined,section);e('summary',`Leg ${l.leg+1} / contact point ${l.point} — error ratio ${num(l.error)} (${l.dominant})`,box);const {worst:w,decomposition:d,trace:t}=l;
+   e('p',`Full → fine: |Δq| = ${num(d.deltaN)} N; direction angle = ${num(d.angleDeg)}°; directional share of squared difference = ${num(d.directionFraction===null?null:100*d.directionFraction)}%. Force caps ${num(w.fullCap)} / ${num(w.fineCap)} N; regimes ${w.fullRegime} → ${w.fineRegime}.`,box);
+   const s=[{name:'Full step',points:[[0,0],w.fullForce],mark:true},{name:'Two halves',points:[[0,0],w.fineForce],mark:true}];if(t)s.push({name:'Accepted start → midpoint → fine',points:[t.start.force,t.mid.force,t.fine.force],mark:true,dash:true});const scale=Math.max(d.magnitudeA,d.magnitudeB,1),cap=Math.max(w.fullCap,w.fineCap);plot(box,'Local traction vectors','Circumferential traction (N)','Axial (N)',s,{equal:true,circles:cap<=scale*1.5?[cap]:[]});e('p',cap>scale*1.5?'Traction vectors enlarged relative to the friction limit; numerical caps are listed above.':'Dashed ellipse represents the larger recorded friction cap (equal x/y scales).',box);
+   if(t){plot(box,'Local relative motion: competing paths','Circumferential increment (mm)','Axial (mm)',[{name:'Full',points:[[0,0],t.fullMotion],mark:true},{name:'Two halves',points:[[0,0],t.firstHalfMotion,t.firstHalfMotion.map((v,i)=>v+t.secondHalfMotion[i])],mark:true}],{equal:true});e('p',`Half-step direction turn ${num(t.halfMotionTurn)}°; full / half raw work ${num(t.fullRawWork)} / ${num(t.halfRawWork)} N·mm. These are numerical raw works, not irreversible dissipation.`,box);}
+  }
+ }else{
+  const {geometry:c,x,samples:p}=data;e('p',`Actual section x = ${num(x)} mm; ${p.length} sampled locations. Raw Q4 and equilibrium-projected tractions are shown separately. The projection is not an independent local-stress solution.`,section);
+  plot(section,'Section normal stress','Transverse section coordinate y (mm)','σxx (MPa)',[{name:'Raw Q4',points:p.map(v=>[v.y,v.sx]),mark:true},{name:'Equilibrium projection',points:p.map(v=>[v.y,v.recoveredSx]),mark:true}]);
+  plot(section,'Section shear stress','Transverse section coordinate y (mm)','τxy (MPa)',[{name:'Raw Q4',points:p.map(v=>[v.y,v.txy]),mark:true},{name:'Equilibrium projection',points:p.map(v=>[v.y,v.recoveredTxy]),mark:true}]);e('p','Cross-section sample locations are the actual integration points. Connections between points are visual guides, not continuous recovered fields.',section);
+ }
+}
