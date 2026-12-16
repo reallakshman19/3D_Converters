@@ -8,8 +8,9 @@ export function validateJoint(c){
  if(!Number.isInteger(c.mesh)||c.mesh<2||c.mesh>16)e.push('Mesh subdivisions must be integer 2–16');
  if(c.model==='hole'){
   if(c.angularBlend!=null&&(!Number.isFinite(c.angularBlend)||c.angularBlend<0||c.angularBlend>1))e.push('Optional angular spacing blend must be between 0 and 1');
-  if(c.bearingIntegration!=null&&!['polygon','circular'].includes(c.bearingIntegration))e.push('Select polygon or circular bearing integration');
+  if(c.bearingIntegration!=null&&!['polygon','circular','elastic-pin'].includes(c.bearingIntegration))e.push('Select polygon, circular or elastic-pin bearing mode');
   if(c.radialMesh!=null&&(!Number.isInteger(c.radialMesh)||c.radialMesh<2||c.radialMesh>32))e.push('Optional radial subdivisions must be integer 2–32');
+  if(c.bearingIntegration==='elastic-pin'){for(const k of ['clearance','pinTravel','pinCoreFraction','pinE','pinNu','pinMesh','pinMaxUpdates','pinGapTol','pinWorkTol'])if(!Number.isFinite(c[k]))e.push(k+' required for elastic pin');if(!(c.clearance>=0&&c.clearance<c.holeRadius&&c.pinTravel>=0&&c.pinCoreFraction>0&&c.pinCoreFraction<1&&c.pinE>0&&c.pinNu>-1&&c.pinNu<.5&&Number.isInteger(c.pinMesh)&&c.pinMesh>=2&&c.pinMesh<=32&&Number.isInteger(c.pinMaxUpdates)&&c.pinMaxUpdates>0&&c.pinGapTol>0&&c.pinWorkTol>0))e.push('Invalid explicit elastic pin dimensions, material or solver controls');if(c.bearingPressure!==0)e.push('Set prescribed pressure to zero for solved pin contact (no double loading)');}
   for(const k of ['holeRadius','holeX','holeY','bearingPressure','bearingAngle'])if(!Number.isFinite(c[k]))e.push(k+' required');
   if(!(c.holeRadius>0&&c.holeX>c.holeRadius&&c.length-c.holeX>c.holeRadius&&c.depth/2-Math.abs(c.holeY)>c.holeRadius))e.push('Circular hole must be fully within plate');
   if(!(c.bearingPressure>=0))e.push('Nonnegative peak bearing pressure required (explicit zero = unloaded hole)');
@@ -19,6 +20,7 @@ export function validateJoint(c){
   for(const k of ['baseDepth','baseThickness','leg','weldE','weldNu'])if(!Number.isFinite(c[k]))e.push(k+' required');
   if(!(c.leg>0&&c.leg<c.length&&c.baseThickness>0&&c.baseDepth>c.depth+2*c.leg&&c.weldE>0&&c.weldNu>-1&&c.weldNu<.5))e.push('Require positive leg < free length, base deeper than web + 2 legs, valid weld elasticity');
  }
+ if(c.bearingIntegration==='elastic-pin'&&c.model!=='hole')e.push('Elastic pin requires a perforated ear');
  if(c.limit!=null&&!(Number.isFinite(c.limit)&&c.limit>0))e.push('Optional elastic VM criterion must be positive');return e;
 }
 export function meshJoint(c){

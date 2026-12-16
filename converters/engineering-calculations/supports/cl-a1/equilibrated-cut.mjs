@@ -15,7 +15,7 @@ export function equilibratedCut(c,r,x,band){
  if(!samples)throw Error('No transition elements intersect cut');
  // Tip forces always fully included. Bearing loads may be partly included;
  // no reference is assigned for a transition intersecting loaded hole edges.
- let reference=null;if(c.model!=='hole'||c.bearingPressure===0||a>=c.holeX+c.holeRadius)reference=[r.endWrench[0],r.endWrench[1],r.endWrench[2]-x*r.endWrench[1]];
+ let reference=null;if(c.model!=='hole'||(c.bearingPressure===0&&c.bearingIntegration!=='elastic-pin')||a>=c.holeX+c.holeRadius)reference=[r.endWrench[0],r.endWrench[1],r.endWrench[2]-x*r.endWrench[1]];
  else if(b<=c.holeX-c.holeRadius)reference=[r.applied[0],r.applied[1],r.applied[2]-x*r.applied[1]];
  return {x,band,transition:[a,b],wrench,reference,delta:reference?wrench.map((v,i)=>v-reference[i]):null,samples,limitation:'Discrete virtual-work equilibrium over an interpolated nodal transition, not an exact physical section stress or independent stress validation. Direct section integration and raw Gauss peaks remain separate. Reference withheld for transitions intersecting a loaded hole.'};
 }
