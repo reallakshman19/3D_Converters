@@ -154,6 +154,17 @@
         "materials.seatCoupling": "Coupled axial compliance"
       },
       "expect": "NOT_COMPARABLE"
+    },
+    {
+      "id": "progressive-seat",
+      "group": "refusal",
+      "patch": {
+        "analysis.segments": 8,
+        "materials.seatCoupling": "Progressive inclined seat",
+        "materials.seatTiltLeft_deg": 0,
+        "materials.seatTiltRight_deg": 0
+      },
+      "expect": "NOT_COMPARABLE"
     }
   ]
 }

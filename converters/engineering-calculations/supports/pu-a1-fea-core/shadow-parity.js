@@ -32,10 +32,14 @@ const RGFeaCoreParity = (() => {
     return Object.fromEntries(Object.entries(BASE_TOLERANCE).map(([k, [kind, tol, scale]]) => [k, [kind, scale ? tol * f : tol]]));
   }
 
+  /* R10 seat options that change the solved path; fea-core 0.3.0 has neither. */
+  const COUPLED_SEATS = { 'Coupled axial compliance': 'bee2239', 'Progressive inclined seat': '2514ebc' };
+
   /** Reason the case cannot be compared on this engine version, or null. */
   function notComparable(c, r10, historyOptions) {
     if (historyOptions?.pauseAfter || historyOptions?.resume) return 'Paused or resumed checkpoint paths are not compared in shadow mode; run without a pause.';
-    if (c?.materials?.seatCoupling === 'Coupled axial compliance') return 'Coupled axial seat compliance is selected; this fea-core version has no coupled seat (added to R10 in PR460 commit bee2239).';
+    const seat = c?.materials?.seatCoupling;
+    if (COUPLED_SEATS[seat]) return seat + ' is selected; this fea-core version has no coupled seat (added to R10 in PR460 commit ' + COUPLED_SEATS[seat] + ').';
     if (r10?.installedReplay?.ok) return 'R10 used the installed-state replay receipt, which the fea-core adapter does not support.';
     return null;
   }

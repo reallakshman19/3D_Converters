@@ -3,7 +3,7 @@
   "authority": "R10 built-in solver is the reference and stays the result of record. Oracle class: implementation-coupled equivalence; not physical validation.",
   "app": {
     "path": "converters/engineering-calculations/supports/pu-a1-r10.html",
-    "r10WorkerSha256": "980e32d4226353255e6610db92dbb8fc3f48488fa3c5fc587d618271fe4e3df0"
+    "r10WorkerSha256": "1e97e3e6eb9f5532821ab7dc64f027b75285da1a6fe280a772b7d61d7806a430"
   },
   "engine": {
     "bundle": {
@@ -724,7 +724,18 @@
       "group": "refusal",
       "expected": "NOT_COMPARABLE",
       "status": "NOT_COMPARABLE",
-      "reason": "Coupled axial seat compliance is selected; this fea-core version has no coupled seat (added to R10 in PR460 commit bee2239).",
+      "reason": "Coupled axial compliance is selected; this fea-core version has no coupled seat (added to R10 in PR460 commit bee2239).",
+      "r10ResultUnchangedByShadow": true,
+      "summary": null,
+      "maxDifference": null,
+      "firstMismatches": []
+    },
+    {
+      "id": "progressive-seat",
+      "group": "refusal",
+      "expected": "NOT_COMPARABLE",
+      "status": "NOT_COMPARABLE",
+      "reason": "Progressive inclined seat is selected; this fea-core version has no coupled seat (added to R10 in PR460 commit 2514ebc).",
       "r10ResultUnchangedByShadow": true,
       "summary": null,
       "maxDifference": null,
