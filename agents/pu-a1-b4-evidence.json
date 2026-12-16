@@ -1,0 +1,1338 @@
+{
+  "productionCommit": "824786ef036efa8cb677a06c08c311b02c4bdf42",
+  "productionBlob": "24898d07cf4eab759d0fc9d48b9084e248d16041",
+  "rows": [
+    {
+      "wall": 3,
+      "pressure": 0,
+      "bc": "Left restrained",
+      "steps": 67,
+      "forceResidual_N": 0.0005604118807008496,
+      "momentResidual_Nmm": 0.009636826798384845,
+      "forceTransferError_N": 7.037549383447307e-8,
+      "carrier": {
+        "force_N": [
+          -2.510093111141032e-8,
+          -201.03535256333907
+        ],
+        "torque_Nmm": -59479.00839620546,
+        "normalSum_N": 9864.103521664572,
+        "local": {
+          "width_mm": 40,
+          "harmonics": 32,
+          "membraneForce_N": -1569.9208346430894,
+          "peakRingMoment_Nmm": 55802.624259850345,
+          "peakContactHoop_MPa": 934.6980974661225,
+          "peakPressurePlusRingHoop_MPa": 934.6980974661225,
+          "peakAngle_deg": 270,
+          "radialMin_mm": -1.892473728908446,
+          "radialMax_mm": 1.6019077495705043,
+          "diameterSpread_mm": 6.326021536982047,
+          "ovalization_pct": 5.53457702273145,
+          "n2": {
+            "n": 2,
+            "mc": 27252.552289434665,
+            "ms": -2588.816730996611,
+            "nc": -497.20598316694213,
+            "ns": 74.41726397467686,
+            "wc": 1.5629452290291985,
+            "ws": -0.14846971819629357
+          },
+          "screenUtilization": 7.789150812217687
+        },
+        "global": {
+          "span_mm": 2500,
+          "leftReaction_N": [
+            1.5060558666846192e-8,
+            120.62121153800345
+          ],
+          "rightReaction_N": [
+            1.0040372444564128e-8,
+            80.41414102533564
+          ],
+          "incrementMx_Nmm": -120621.21153800344,
+          "incrementMy_Nmm": 0.000015060558666846191,
+          "incrementBending_MPa": 4.240898468973,
+          "incrementShear_N": 120.62121153800344,
+          "transverseShearNeutralAxis_MPa": 0.22986727143709113,
+          "leftTorqueReaction_Nmm": 59479.00839620546,
+          "rightTorqueReaction_Nmm": 0,
+          "incrementTorsion_MPa": 1.0456056295041718,
+          "deflectionAtPickup_mm": 0.18551611850275593,
+          "rotation_rad": -0.00023784555001844681,
+          "combined": {
+            "moment_Nmm": 91171.28923249005,
+            "axialMean_MPa": 0.47665451659747016,
+            "peakTorque_Nmm": 57479.00839620546,
+            "peakVonMises_MPa": 4.076895897767047,
+            "utilization": 0.033974132481392055
+          }
+        },
+        "pressure": {
+          "internal_MPa": 0,
+          "external_MPa": 0,
+          "ends": "Closed ends",
+          "axial_MPa": 0,
+          "surfaces": [
+            {
+              "radius_mm": 54.15,
+              "hoop_MPa": 0,
+              "radial_MPa": 0
+            },
+            {
+              "radius_mm": 57.15,
+              "hoop_MPa": 0,
+              "radial_MPa": 0
+            }
+          ]
+        },
+        "warnings": [
+          "Ring displacement exceeds half wall thickness; small-deformation result conditional.",
+          "Carrier ring hoop stress screen exceeded.",
+          "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+        ],
+        "scope": [
+          "Reactions on carrier are opposite the solved assembly contacts; installation fixtures are not carrier loads.",
+          "Rigid-carrier equilibrium unchanged. Ring is a one-way elastic, axially uniform effective-width strip, not 3D shell/contact capacity.",
+          "Global beam includes this one pickup plane; other piping loads must be explicitly supplied at the section. Baseline moments and torsion use internal actions on the positive axial cut face; carrier axis +z."
+        ],
+        "properties": {
+          "outsideRadius_mm": 57.15,
+          "insideRadius_mm": 54.15,
+          "area_mm2": 1048.9777870336322,
+          "I_mm4": 1625481.5553427448,
+          "J_mm4": 3250963.1106854896
+        }
+      },
+      "peakLocal": 7.856497208783748,
+      "peakGlobal": 0.033974132481392055
+    },
+    {
+      "wall": 3,
+      "pressure": 0,
+      "bc": "Both restrained",
+      "steps": 67,
+      "forceResidual_N": 0.0005604118807008496,
+      "momentResidual_Nmm": 0.009636826798384845,
+      "forceTransferError_N": 7.037549383447307e-8,
+      "carrier": {
+        "force_N": [
+          -2.510093111141032e-8,
+          -201.03535256333907
+        ],
+        "torque_Nmm": -59479.00839620546,
+        "normalSum_N": 9864.103521664572,
+        "local": {
+          "width_mm": 40,
+          "harmonics": 32,
+          "membraneForce_N": -1569.9208346430894,
+          "peakRingMoment_Nmm": 55802.624259850345,
+          "peakContactHoop_MPa": 934.6980974661225,
+          "peakPressurePlusRingHoop_MPa": 934.6980974661225,
+          "peakAngle_deg": 270,
+          "radialMin_mm": -1.892473728908446,
+          "radialMax_mm": 1.6019077495705043,
+          "diameterSpread_mm": 6.326021536982047,
+          "ovalization_pct": 5.53457702273145,
+          "n2": {
+            "n": 2,
+            "mc": 27252.552289434665,
+            "ms": -2588.816730996611,
+            "nc": -497.20598316694213,
+            "ns": 74.41726397467686,
+            "wc": 1.5629452290291985,
+            "ws": -0.14846971819629357
+          },
+          "screenUtilization": 7.789150812217687
+        },
+        "global": {
+          "span_mm": 2500,
+          "leftReaction_N": [
+            1.5060558666846192e-8,
+            120.62121153800345
+          ],
+          "rightReaction_N": [
+            1.0040372444564128e-8,
+            80.41414102533564
+          ],
+          "incrementMx_Nmm": -120621.21153800344,
+          "incrementMy_Nmm": 0.000015060558666846191,
+          "incrementBending_MPa": 4.240898468973,
+          "incrementShear_N": 120.62121153800344,
+          "transverseShearNeutralAxis_MPa": 0.22986727143709113,
+          "leftTorqueReaction_Nmm": 35687.40503772328,
+          "rightTorqueReaction_Nmm": 23791.603358482185,
+          "incrementTorsion_MPa": 0.6273633777025032,
+          "deflectionAtPickup_mm": 0.18551611850275593,
+          "rotation_rad": -0.0001427073300110681,
+          "combined": {
+            "moment_Nmm": 91171.28923249005,
+            "axialMean_MPa": 0.47665451659747016,
+            "peakTorque_Nmm": 33687.40503772328,
+            "peakVonMises_MPa": 3.8223279020113834,
+            "utilization": 0.03185273251676153
+          }
+        },
+        "pressure": {
+          "internal_MPa": 0,
+          "external_MPa": 0,
+          "ends": "Closed ends",
+          "axial_MPa": 0,
+          "surfaces": [
+            {
+              "radius_mm": 54.15,
+              "hoop_MPa": 0,
+              "radial_MPa": 0
+            },
+            {
+              "radius_mm": 57.15,
+              "hoop_MPa": 0,
+              "radial_MPa": 0
+            }
+          ]
+        },
+        "warnings": [
+          "Ring displacement exceeds half wall thickness; small-deformation result conditional.",
+          "Carrier ring hoop stress screen exceeded.",
+          "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+        ],
+        "scope": [
+          "Reactions on carrier are opposite the solved assembly contacts; installation fixtures are not carrier loads.",
+          "Rigid-carrier equilibrium unchanged. Ring is a one-way elastic, axially uniform effective-width strip, not 3D shell/contact capacity.",
+          "Global beam includes this one pickup plane; other piping loads must be explicitly supplied at the section. Baseline moments and torsion use internal actions on the positive axial cut face; carrier axis +z."
+        ],
+        "properties": {
+          "outsideRadius_mm": 57.15,
+          "insideRadius_mm": 54.15,
+          "area_mm2": 1048.9777870336322,
+          "I_mm4": 1625481.5553427448,
+          "J_mm4": 3250963.1106854896
+        }
+      },
+      "peakLocal": 7.856497208783748,
+      "peakGlobal": 0.03185273251676153
+    },
+    {
+      "wall": 3,
+      "pressure": 2,
+      "bc": "Left restrained",
+      "steps": 67,
+      "forceResidual_N": 0.0005604118807008496,
+      "momentResidual_Nmm": 0.009636826798384845,
+      "forceTransferError_N": 7.037549383447307e-8,
+      "carrier": {
+        "force_N": [
+          -2.510093111141032e-8,
+          -201.03535256333907
+        ],
+        "torque_Nmm": -59479.00839620546,
+        "normalSum_N": 9864.103521664572,
+        "local": {
+          "width_mm": 40,
+          "harmonics": 32,
+          "membraneForce_N": -1569.9208346430894,
+          "peakRingMoment_Nmm": 55802.624259850345,
+          "peakContactHoop_MPa": 934.6980974661225,
+          "peakPressurePlusRingHoop_MPa": 962.51633204012,
+          "peakAngle_deg": 270,
+          "radialMin_mm": -1.892473728908446,
+          "radialMax_mm": 1.6019077495705043,
+          "diameterSpread_mm": 6.326021536982047,
+          "ovalization_pct": 5.53457702273145,
+          "n2": {
+            "n": 2,
+            "mc": 27252.552289434665,
+            "ms": -2588.816730996611,
+            "nc": -497.20598316694213,
+            "ns": 74.41726397467686,
+            "wc": 1.5629452290291985,
+            "ws": -0.14846971819629357
+          },
+          "screenUtilization": 8.020969433667666
+        },
+        "global": {
+          "span_mm": 2500,
+          "leftReaction_N": [
+            1.5060558666846192e-8,
+            120.62121153800345
+          ],
+          "rightReaction_N": [
+            1.0040372444564128e-8,
+            80.41414102533564
+          ],
+          "incrementMx_Nmm": -120621.21153800344,
+          "incrementMy_Nmm": 0.000015060558666846191,
+          "incrementBending_MPa": 4.240898468973,
+          "incrementShear_N": 120.62121153800344,
+          "transverseShearNeutralAxis_MPa": 0.22986727143709113,
+          "leftTorqueReaction_Nmm": 59479.00839620546,
+          "rightTorqueReaction_Nmm": 0,
+          "incrementTorsion_MPa": 1.0456056295041718,
+          "deflectionAtPickup_mm": 0.18551611850275593,
+          "rotation_rad": -0.00023784555001844681,
+          "combined": {
+            "moment_Nmm": 91171.28923249005,
+            "axialMean_MPa": 18.04013160554625,
+            "peakTorque_Nmm": 57479.00839620546,
+            "peakVonMises_MPa": 34.106978889735245,
+            "utilization": 0.28422482408112704
+          }
+        },
+        "pressure": {
+          "internal_MPa": 2,
+          "external_MPa": 0,
+          "ends": "Closed ends",
+          "axial_MPa": 17.56347708894878,
+          "surfaces": [
+            {
+              "radius_mm": 54.15,
+              "hoop_MPa": 37.12695417789756,
+              "radial_MPa": -2
+            },
+            {
+              "radius_mm": 57.15,
+              "hoop_MPa": 35.12695417789756,
+              "radial_MPa": 0
+            }
+          ]
+        },
+        "warnings": [
+          "Ring displacement exceeds half wall thickness; small-deformation result conditional.",
+          "Carrier ring hoop stress screen exceeded.",
+          "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+        ],
+        "scope": [
+          "Reactions on carrier are opposite the solved assembly contacts; installation fixtures are not carrier loads.",
+          "Rigid-carrier equilibrium unchanged. Ring is a one-way elastic, axially uniform effective-width strip, not 3D shell/contact capacity.",
+          "Global beam includes this one pickup plane; other piping loads must be explicitly supplied at the section. Baseline moments and torsion use internal actions on the positive axial cut face; carrier axis +z."
+        ],
+        "properties": {
+          "outsideRadius_mm": 57.15,
+          "insideRadius_mm": 54.15,
+          "area_mm2": 1048.9777870336322,
+          "I_mm4": 1625481.5553427448,
+          "J_mm4": 3250963.1106854896
+        }
+      },
+      "peakLocal": 8.089627066483471,
+      "peakGlobal": 0.28422482408112704
+    },
+    {
+      "wall": 3,
+      "pressure": 2,
+      "bc": "Both restrained",
+      "steps": 67,
+      "forceResidual_N": 0.0005604118807008496,
+      "momentResidual_Nmm": 0.009636826798384845,
+      "forceTransferError_N": 7.037549383447307e-8,
+      "carrier": {
+        "force_N": [
+          -2.510093111141032e-8,
+          -201.03535256333907
+        ],
+        "torque_Nmm": -59479.00839620546,
+        "normalSum_N": 9864.103521664572,
+        "local": {
+          "width_mm": 40,
+          "harmonics": 32,
+          "membraneForce_N": -1569.9208346430894,
+          "peakRingMoment_Nmm": 55802.624259850345,
+          "peakContactHoop_MPa": 934.6980974661225,
+          "peakPressurePlusRingHoop_MPa": 962.51633204012,
+          "peakAngle_deg": 270,
+          "radialMin_mm": -1.892473728908446,
+          "radialMax_mm": 1.6019077495705043,
+          "diameterSpread_mm": 6.326021536982047,
+          "ovalization_pct": 5.53457702273145,
+          "n2": {
+            "n": 2,
+            "mc": 27252.552289434665,
+            "ms": -2588.816730996611,
+            "nc": -497.20598316694213,
+            "ns": 74.41726397467686,
+            "wc": 1.5629452290291985,
+            "ws": -0.14846971819629357
+          },
+          "screenUtilization": 8.020969433667666
+        },
+        "global": {
+          "span_mm": 2500,
+          "leftReaction_N": [
+            1.5060558666846192e-8,
+            120.62121153800345
+          ],
+          "rightReaction_N": [
+            1.0040372444564128e-8,
+            80.41414102533564
+          ],
+          "incrementMx_Nmm": -120621.21153800344,
+          "incrementMy_Nmm": 0.000015060558666846191,
+          "incrementBending_MPa": 4.240898468973,
+          "incrementShear_N": 120.62121153800344,
+          "transverseShearNeutralAxis_MPa": 0.22986727143709113,
+          "leftTorqueReaction_Nmm": 35687.40503772328,
+          "rightTorqueReaction_Nmm": 23791.603358482185,
+          "incrementTorsion_MPa": 0.6273633777025032,
+          "deflectionAtPickup_mm": 0.18551611850275593,
+          "rotation_rad": -0.0001427073300110681,
+          "combined": {
+            "moment_Nmm": 91171.28923249005,
+            "axialMean_MPa": 18.04013160554625,
+            "peakTorque_Nmm": 33687.40503772328,
+            "peakVonMises_MPa": 34.08050315503573,
+            "utilization": 0.28400419295863105
+          }
+        },
+        "pressure": {
+          "internal_MPa": 2,
+          "external_MPa": 0,
+          "ends": "Closed ends",
+          "axial_MPa": 17.56347708894878,
+          "surfaces": [
+            {
+              "radius_mm": 54.15,
+              "hoop_MPa": 37.12695417789756,
+              "radial_MPa": -2
+            },
+            {
+              "radius_mm": 57.15,
+              "hoop_MPa": 35.12695417789756,
+              "radial_MPa": 0
+            }
+          ]
+        },
+        "warnings": [
+          "Ring displacement exceeds half wall thickness; small-deformation result conditional.",
+          "Carrier ring hoop stress screen exceeded.",
+          "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+        ],
+        "scope": [
+          "Reactions on carrier are opposite the solved assembly contacts; installation fixtures are not carrier loads.",
+          "Rigid-carrier equilibrium unchanged. Ring is a one-way elastic, axially uniform effective-width strip, not 3D shell/contact capacity.",
+          "Global beam includes this one pickup plane; other piping loads must be explicitly supplied at the section. Baseline moments and torsion use internal actions on the positive axial cut face; carrier axis +z."
+        ],
+        "properties": {
+          "outsideRadius_mm": 57.15,
+          "insideRadius_mm": 54.15,
+          "area_mm2": 1048.9777870336322,
+          "I_mm4": 1625481.5553427448,
+          "J_mm4": 3250963.1106854896
+        }
+      },
+      "peakLocal": 8.089627066483471,
+      "peakGlobal": 0.28400419295863105
+    },
+    {
+      "wall": 5,
+      "pressure": 0,
+      "bc": "Left restrained",
+      "steps": 82,
+      "forceResidual_N": 0.000560073063119452,
+      "momentResidual_Nmm": 0.009638485226645344,
+      "forceTransferError_N": 7.100196826830636e-8,
+      "carrier": {
+        "force_N": [
+          -2.629516870911175e-8,
+          -201.03535256313262
+        ],
+        "torque_Nmm": -59479.008396283534,
+        "normalSum_N": 9864.103521660532,
+        "local": {
+          "width_mm": 40,
+          "harmonics": 32,
+          "membraneForce_N": -1569.9208346424464,
+          "peakRingMoment_Nmm": 54799.88168551094,
+          "peakContactHoop_MPa": 331.5919059942369,
+          "peakPressurePlusRingHoop_MPa": 331.5919059942369,
+          "peakAngle_deg": 270,
+          "radialMin_mm": -0.38713158297713696,
+          "radialMax_mm": 0.32769230737614247,
+          "diameterSpread_mm": 1.294074889468539,
+          "ovalization_pct": 1.132174006534155,
+          "n2": {
+            "n": 2,
+            "mc": 26762.838861035154,
+            "ms": -2542.2971131739105,
+            "nc": -497.20598316647647,
+            "ns": 74.41726397330306,
+            "wc": 0.31972198682496783,
+            "ws": -0.03037152703956099
+          },
+          "screenUtilization": 2.7632658832853076
+        },
+        "global": {
+          "span_mm": 2500,
+          "leftReaction_N": [
+            1.577710122546705e-8,
+            120.62121153787956
+          ],
+          "rightReaction_N": [
+            1.0518067483644699e-8,
+            80.41414102525304
+          ],
+          "incrementMx_Nmm": -120621.21153787956,
+          "incrementMy_Nmm": 0.00001577710122546705,
+          "incrementBending_MPa": 2.683129671323569,
+          "incrementShear_N": 120.62121153787956,
+          "transverseShearNeutralAxis_MPa": 0.14031645319815397,
+          "leftTorqueReaction_Nmm": 59479.008396283534,
+          "rightTorqueReaction_Nmm": 0,
+          "incrementTorsion_MPa": 0.6615332834675386,
+          "deflectionAtPickup_mm": 0.11737225158895752,
+          "rotation_rad": -0.00015048001198736662,
+          "combined": {
+            "moment_Nmm": 91171.28923228833,
+            "axialMean_MPa": 0.2912258793996255,
+            "peakTorque_Nmm": 57479.008396283534,
+            "peakVonMises_MPa": 2.5700303400835187,
+            "utilization": 0.021416919500695988
+          }
+        },
+        "pressure": {
+          "internal_MPa": 0,
+          "external_MPa": 0,
+          "ends": "Closed ends",
+          "axial_MPa": 0,
+          "surfaces": [
+            {
+              "radius_mm": 52.15,
+              "hoop_MPa": 0,
+              "radial_MPa": 0
+            },
+            {
+              "radius_mm": 57.15,
+              "hoop_MPa": 0,
+              "radial_MPa": 0
+            }
+          ]
+        },
+        "warnings": [
+          "Carrier ring hoop stress screen exceeded.",
+          "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+        ],
+        "scope": [
+          "Reactions on carrier are opposite the solved assembly contacts; installation fixtures are not carrier loads.",
+          "Rigid-carrier equilibrium unchanged. Ring is a one-way elastic, axially uniform effective-width strip, not 3D shell/contact capacity.",
+          "Global beam includes this one pickup plane; other piping loads must be explicitly supplied at the section. Baseline moments and torsion use internal actions on the positive axial cut face; carrier axis +z."
+        ],
+        "properties": {
+          "outsideRadius_mm": 57.15,
+          "insideRadius_mm": 52.15,
+          "area_mm2": 1716.880385186822,
+          "I_mm4": 2569202.0453075236,
+          "J_mm4": 5138404.090615047
+        }
+      },
+      "peakLocal": 2.786913332486222,
+      "peakGlobal": 0.021416919500695988
+    },
+    {
+      "wall": 5,
+      "pressure": 0,
+      "bc": "Both restrained",
+      "steps": 82,
+      "forceResidual_N": 0.000560073063119452,
+      "momentResidual_Nmm": 0.009638485226645344,
+      "forceTransferError_N": 7.100196826830636e-8,
+      "carrier": {
+        "force_N": [
+          -2.629516870911175e-8,
+          -201.03535256313262
+        ],
+        "torque_Nmm": -59479.008396283534,
+        "normalSum_N": 9864.103521660532,
+        "local": {
+          "width_mm": 40,
+          "harmonics": 32,
+          "membraneForce_N": -1569.9208346424464,
+          "peakRingMoment_Nmm": 54799.88168551094,
+          "peakContactHoop_MPa": 331.5919059942369,
+          "peakPressurePlusRingHoop_MPa": 331.5919059942369,
+          "peakAngle_deg": 270,
+          "radialMin_mm": -0.38713158297713696,
+          "radialMax_mm": 0.32769230737614247,
+          "diameterSpread_mm": 1.294074889468539,
+          "ovalization_pct": 1.132174006534155,
+          "n2": {
+            "n": 2,
+            "mc": 26762.838861035154,
+            "ms": -2542.2971131739105,
+            "nc": -497.20598316647647,
+            "ns": 74.41726397330306,
+            "wc": 0.31972198682496783,
+            "ws": -0.03037152703956099
+          },
+          "screenUtilization": 2.7632658832853076
+        },
+        "global": {
+          "span_mm": 2500,
+          "leftReaction_N": [
+            1.577710122546705e-8,
+            120.62121153787956
+          ],
+          "rightReaction_N": [
+            1.0518067483644699e-8,
+            80.41414102525304
+          ],
+          "incrementMx_Nmm": -120621.21153787956,
+          "incrementMy_Nmm": 0.00001577710122546705,
+          "incrementBending_MPa": 2.683129671323569,
+          "incrementShear_N": 120.62121153787956,
+          "transverseShearNeutralAxis_MPa": 0.14031645319815397,
+          "leftTorqueReaction_Nmm": 35687.40503777012,
+          "rightTorqueReaction_Nmm": 23791.603358513414,
+          "incrementTorsion_MPa": 0.39691997008052315,
+          "deflectionAtPickup_mm": 0.11737225158895752,
+          "rotation_rad": -0.00009028800719241997,
+          "combined": {
+            "moment_Nmm": 91171.28923228833,
+            "axialMean_MPa": 0.2912258793996255,
+            "peakTorque_Nmm": 33687.40503777012,
+            "peakVonMises_MPa": 2.408345956585628,
+            "utilization": 0.020069549638213564
+          }
+        },
+        "pressure": {
+          "internal_MPa": 0,
+          "external_MPa": 0,
+          "ends": "Closed ends",
+          "axial_MPa": 0,
+          "surfaces": [
+            {
+              "radius_mm": 52.15,
+              "hoop_MPa": 0,
+              "radial_MPa": 0
+            },
+            {
+              "radius_mm": 57.15,
+              "hoop_MPa": 0,
+              "radial_MPa": 0
+            }
+          ]
+        },
+        "warnings": [
+          "Carrier ring hoop stress screen exceeded.",
+          "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+        ],
+        "scope": [
+          "Reactions on carrier are opposite the solved assembly contacts; installation fixtures are not carrier loads.",
+          "Rigid-carrier equilibrium unchanged. Ring is a one-way elastic, axially uniform effective-width strip, not 3D shell/contact capacity.",
+          "Global beam includes this one pickup plane; other piping loads must be explicitly supplied at the section. Baseline moments and torsion use internal actions on the positive axial cut face; carrier axis +z."
+        ],
+        "properties": {
+          "outsideRadius_mm": 57.15,
+          "insideRadius_mm": 52.15,
+          "area_mm2": 1716.880385186822,
+          "I_mm4": 2569202.0453075236,
+          "J_mm4": 5138404.090615047
+        }
+      },
+      "peakLocal": 2.786913332486222,
+      "peakGlobal": 0.020069549638213564
+    },
+    {
+      "wall": 5,
+      "pressure": 2,
+      "bc": "Left restrained",
+      "steps": 83,
+      "forceResidual_N": 0.0005593652973846715,
+      "momentResidual_Nmm": 0.009638645153046355,
+      "forceTransferError_N": 7.154574551832201e-8,
+      "carrier": {
+        "force_N": [
+          -1.7245298522539088e-8,
+          -201.0353525596497
+        ],
+        "torque_Nmm": -59479.00839609187,
+        "normalSum_N": 9864.102835495527,
+        "local": {
+          "width_mm": 40,
+          "harmonics": 32,
+          "membraneForce_N": -1569.9207254358942,
+          "peakRingMoment_Nmm": 54799.877927551155,
+          "peakContactHoop_MPa": 331.5918832507187,
+          "peakPressurePlusRingHoop_MPa": 347.91239753405796,
+          "peakAngle_deg": 270,
+          "radialMin_mm": -0.38713155633881613,
+          "radialMax_mm": 0.3276922860905734,
+          "diameterSpread_mm": 1.2940748002350717,
+          "ovalization_pct": 1.1321739284646297,
+          "n2": {
+            "n": 2,
+            "mc": 26762.83701615731,
+            "ms": -2542.296938413789,
+            "nc": -497.20594265886393,
+            "ns": 74.41725379215056,
+            "wc": 0.31972196478515313,
+            "ws": -0.03037152495179094
+          },
+          "screenUtilization": 2.899269979450483
+        },
+        "global": {
+          "span_mm": 2500,
+          "leftReaction_N": [
+            1.0347179113523453e-8,
+            120.62121153578981
+          ],
+          "rightReaction_N": [
+            6.898119409015635e-9,
+            80.41414102385988
+          ],
+          "incrementMx_Nmm": -120621.21153578983,
+          "incrementMy_Nmm": 0.000010347179113523453,
+          "incrementBending_MPa": 2.6831296712770842,
+          "incrementShear_N": 120.62121153578983,
+          "transverseShearNeutralAxis_MPa": 0.14031645319572303,
+          "leftTorqueReaction_Nmm": 59479.00839609187,
+          "rightTorqueReaction_Nmm": 0,
+          "incrementTorsion_MPa": 0.6615332834654069,
+          "deflectionAtPickup_mm": 0.11737225158692406,
+          "rotation_rad": -0.0001504800119868817,
+          "combined": {
+            "moment_Nmm": 91171.28923080677,
+            "axialMean_MPa": 10.244098706481052,
+            "peakTorque_Nmm": 57479.00839609187,
+            "peakVonMises_MPa": 20.83799112371648,
+            "utilization": 0.17364992603097068
+          }
+        },
+        "pressure": {
+          "internal_MPa": 2,
+          "external_MPa": 0,
+          "ends": "Closed ends",
+          "axial_MPa": 9.952872827081427,
+          "surfaces": [
+            {
+              "radius_mm": 52.15,
+              "hoop_MPa": 21.905745654162853,
+              "radial_MPa": -2
+            },
+            {
+              "radius_mm": 57.15,
+              "hoop_MPa": 19.905745654162853,
+              "radial_MPa": 0
+            }
+          ]
+        },
+        "warnings": [
+          "Carrier ring hoop stress screen exceeded.",
+          "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+        ],
+        "scope": [
+          "Reactions on carrier are opposite the solved assembly contacts; installation fixtures are not carrier loads.",
+          "Rigid-carrier equilibrium unchanged. Ring is a one-way elastic, axially uniform effective-width strip, not 3D shell/contact capacity.",
+          "Global beam includes this one pickup plane; other piping loads must be explicitly supplied at the section. Baseline moments and torsion use internal actions on the positive axial cut face; carrier axis +z."
+        ],
+        "properties": {
+          "outsideRadius_mm": 57.15,
+          "insideRadius_mm": 52.15,
+          "area_mm2": 1716.880385186822,
+          "I_mm4": 2569202.0453075236,
+          "J_mm4": 5138404.090615047
+        }
+      },
+      "peakLocal": 2.9237044389088527,
+      "peakGlobal": 0.17364992603097068
+    },
+    {
+      "wall": 5,
+      "pressure": 2,
+      "bc": "Both restrained",
+      "steps": 83,
+      "forceResidual_N": 0.0005593652973846715,
+      "momentResidual_Nmm": 0.009638645153046355,
+      "forceTransferError_N": 7.154574551832201e-8,
+      "carrier": {
+        "force_N": [
+          -1.7245298522539088e-8,
+          -201.0353525596497
+        ],
+        "torque_Nmm": -59479.00839609187,
+        "normalSum_N": 9864.102835495527,
+        "local": {
+          "width_mm": 40,
+          "harmonics": 32,
+          "membraneForce_N": -1569.9207254358942,
+          "peakRingMoment_Nmm": 54799.877927551155,
+          "peakContactHoop_MPa": 331.5918832507187,
+          "peakPressurePlusRingHoop_MPa": 347.91239753405796,
+          "peakAngle_deg": 270,
+          "radialMin_mm": -0.38713155633881613,
+          "radialMax_mm": 0.3276922860905734,
+          "diameterSpread_mm": 1.2940748002350717,
+          "ovalization_pct": 1.1321739284646297,
+          "n2": {
+            "n": 2,
+            "mc": 26762.83701615731,
+            "ms": -2542.296938413789,
+            "nc": -497.20594265886393,
+            "ns": 74.41725379215056,
+            "wc": 0.31972196478515313,
+            "ws": -0.03037152495179094
+          },
+          "screenUtilization": 2.899269979450483
+        },
+        "global": {
+          "span_mm": 2500,
+          "leftReaction_N": [
+            1.0347179113523453e-8,
+            120.62121153578981
+          ],
+          "rightReaction_N": [
+            6.898119409015635e-9,
+            80.41414102385988
+          ],
+          "incrementMx_Nmm": -120621.21153578983,
+          "incrementMy_Nmm": 0.000010347179113523453,
+          "incrementBending_MPa": 2.6831296712770842,
+          "incrementShear_N": 120.62121153578983,
+          "transverseShearNeutralAxis_MPa": 0.14031645319572303,
+          "leftTorqueReaction_Nmm": 35687.405037655124,
+          "rightTorqueReaction_Nmm": 23791.603358436747,
+          "incrementTorsion_MPa": 0.3969199700792442,
+          "deflectionAtPickup_mm": 0.11737225158692406,
+          "rotation_rad": -0.00009028800719212903,
+          "combined": {
+            "moment_Nmm": 91171.28923080677,
+            "axialMean_MPa": 10.244098706481052,
+            "peakTorque_Nmm": 33687.405037655124,
+            "peakVonMises_MPa": 20.82190268899762,
+            "utilization": 0.17351585574164685
+          }
+        },
+        "pressure": {
+          "internal_MPa": 2,
+          "external_MPa": 0,
+          "ends": "Closed ends",
+          "axial_MPa": 9.952872827081427,
+          "surfaces": [
+            {
+              "radius_mm": 52.15,
+              "hoop_MPa": 21.905745654162853,
+              "radial_MPa": -2
+            },
+            {
+              "radius_mm": 57.15,
+              "hoop_MPa": 19.905745654162853,
+              "radial_MPa": 0
+            }
+          ]
+        },
+        "warnings": [
+          "Carrier ring hoop stress screen exceeded.",
+          "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+        ],
+        "scope": [
+          "Reactions on carrier are opposite the solved assembly contacts; installation fixtures are not carrier loads.",
+          "Rigid-carrier equilibrium unchanged. Ring is a one-way elastic, axially uniform effective-width strip, not 3D shell/contact capacity.",
+          "Global beam includes this one pickup plane; other piping loads must be explicitly supplied at the section. Baseline moments and torsion use internal actions on the positive axial cut face; carrier axis +z."
+        ],
+        "properties": {
+          "outsideRadius_mm": 57.15,
+          "insideRadius_mm": 52.15,
+          "area_mm2": 1716.880385186822,
+          "I_mm4": 2569202.0453075236,
+          "J_mm4": 5138404.090615047
+        }
+      },
+      "peakLocal": 2.9237044389088527,
+      "peakGlobal": 0.17351585574164685
+    },
+    {
+      "wall": 8,
+      "pressure": 0,
+      "bc": "Left restrained",
+      "steps": 77,
+      "forceResidual_N": 0.0005759023969900749,
+      "momentResidual_Nmm": 0.009637640950273862,
+      "forceTransferError_N": 6.944217254685917e-8,
+      "carrier": {
+        "force_N": [
+          -2.1090173163429426e-8,
+          -201.0353525629239
+        ],
+        "torque_Nmm": -59479.008396295605,
+        "normalSum_N": 9864.1025959313,
+        "local": {
+          "width_mm": 40,
+          "harmonics": 32,
+          "membraneForce_N": -1569.920687308063,
+          "peakRingMoment_Nmm": 53295.76308514617,
+          "peakContactHoop_MPa": 126.65732946636783,
+          "peakPressurePlusRingHoop_MPa": 126.65732946636783,
+          "peakAngle_deg": 270,
+          "radialMin_mm": -0.08694366117703221,
+          "radialMax_mm": 0.07359453563646136,
+          "diameterSpread_mm": 0.2906288549853883,
+          "ovalization_pct": 0.25426846455414553,
+          "n2": {
+            "n": 2,
+            "mc": 26028.266380378962,
+            "ms": -2472.5174737793504,
+            "nc": -497.2059363885853,
+            "ns": 74.41725127822117,
+            "wc": 0.07180452669328719,
+            "ws": -0.006820967034494575
+          },
+          "screenUtilization": 1.0554777455530653
+        },
+        "global": {
+          "span_mm": 2500,
+          "leftReaction_N": [
+            1.2654103898057656e-8,
+            120.62121153775432
+          ],
+          "rightReaction_N": [
+            8.43606926537177e-9,
+            80.41414102516956
+          ],
+          "incrementMx_Nmm": -120621.21153775432,
+          "incrementMy_Nmm": 0.000012654103898057656,
+          "incrementBending_MPa": 1.8165083815259029,
+          "incrementShear_N": 120.62121153775433,
+          "transverseShearNeutralAxis_MPa": 0.08995946532130498,
+          "leftTorqueReaction_Nmm": 59479.008396295605,
+          "rightTorqueReaction_Nmm": 0,
+          "incrementTorsion_MPa": 0.4478653294031242,
+          "deflectionAtPickup_mm": 0.07946230890314536,
+          "rotation_rad": -0.00010187662786072817,
+          "combined": {
+            "moment_Nmm": 91171.28923250639,
+            "axialMean_MPa": 0.18715303750222875,
+            "peakTorque_Nmm": 57479.008396295605,
+            "peakVonMises_MPa": 1.7309108835556513,
+            "utilization": 0.01442425736296376
+          }
+        },
+        "pressure": {
+          "internal_MPa": 0,
+          "external_MPa": 0,
+          "ends": "Closed ends",
+          "axial_MPa": 0,
+          "surfaces": [
+            {
+              "radius_mm": 49.15,
+              "hoop_MPa": 0,
+              "radial_MPa": 0
+            },
+            {
+              "radius_mm": 57.15,
+              "hoop_MPa": 0,
+              "radial_MPa": 0
+            }
+          ]
+        },
+        "warnings": [
+          "Ring thin-wall approximation questionable (t/rm > 0.1).",
+          "Carrier ring hoop stress screen exceeded.",
+          "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+        ],
+        "scope": [
+          "Reactions on carrier are opposite the solved assembly contacts; installation fixtures are not carrier loads.",
+          "Rigid-carrier equilibrium unchanged. Ring is a one-way elastic, axially uniform effective-width strip, not 3D shell/contact capacity.",
+          "Global beam includes this one pickup plane; other piping loads must be explicitly supplied at the section. Baseline moments and torsion use internal actions on the positive axial cut face; carrier axis +z."
+        ],
+        "properties": {
+          "outsideRadius_mm": 57.15,
+          "insideRadius_mm": 49.15,
+          "area_mm2": 2671.6103926127603,
+          "I_mm4": 3794919.0378037128,
+          "J_mm4": 7589838.0756074255
+        }
+      },
+      "peakLocal": 1.064365196781959,
+      "peakGlobal": 0.01442425736296376
+    },
+    {
+      "wall": 8,
+      "pressure": 0,
+      "bc": "Both restrained",
+      "steps": 77,
+      "forceResidual_N": 0.0005759023969900749,
+      "momentResidual_Nmm": 0.009637640950273862,
+      "forceTransferError_N": 6.944217254685917e-8,
+      "carrier": {
+        "force_N": [
+          -2.1090173163429426e-8,
+          -201.0353525629239
+        ],
+        "torque_Nmm": -59479.008396295605,
+        "normalSum_N": 9864.1025959313,
+        "local": {
+          "width_mm": 40,
+          "harmonics": 32,
+          "membraneForce_N": -1569.920687308063,
+          "peakRingMoment_Nmm": 53295.76308514617,
+          "peakContactHoop_MPa": 126.65732946636783,
+          "peakPressurePlusRingHoop_MPa": 126.65732946636783,
+          "peakAngle_deg": 270,
+          "radialMin_mm": -0.08694366117703221,
+          "radialMax_mm": 0.07359453563646136,
+          "diameterSpread_mm": 0.2906288549853883,
+          "ovalization_pct": 0.25426846455414553,
+          "n2": {
+            "n": 2,
+            "mc": 26028.266380378962,
+            "ms": -2472.5174737793504,
+            "nc": -497.2059363885853,
+            "ns": 74.41725127822117,
+            "wc": 0.07180452669328719,
+            "ws": -0.006820967034494575
+          },
+          "screenUtilization": 1.0554777455530653
+        },
+        "global": {
+          "span_mm": 2500,
+          "leftReaction_N": [
+            1.2654103898057656e-8,
+            120.62121153775432
+          ],
+          "rightReaction_N": [
+            8.43606926537177e-9,
+            80.41414102516956
+          ],
+          "incrementMx_Nmm": -120621.21153775432,
+          "incrementMy_Nmm": 0.000012654103898057656,
+          "incrementBending_MPa": 1.8165083815259029,
+          "incrementShear_N": 120.62121153775433,
+          "transverseShearNeutralAxis_MPa": 0.08995946532130498,
+          "leftTorqueReaction_Nmm": 35687.40503777737,
+          "rightTorqueReaction_Nmm": 23791.60335851824,
+          "incrementTorsion_MPa": 0.2687191976418746,
+          "deflectionAtPickup_mm": 0.07946230890314536,
+          "rotation_rad": -0.0000611259767164369,
+          "combined": {
+            "moment_Nmm": 91171.28923250639,
+            "axialMean_MPa": 0.18715303750222875,
+            "peakTorque_Nmm": 33687.40503777737,
+            "peakVonMises_MPa": 1.620839188068787,
+            "utilization": 0.013506993233906557
+          }
+        },
+        "pressure": {
+          "internal_MPa": 0,
+          "external_MPa": 0,
+          "ends": "Closed ends",
+          "axial_MPa": 0,
+          "surfaces": [
+            {
+              "radius_mm": 49.15,
+              "hoop_MPa": 0,
+              "radial_MPa": 0
+            },
+            {
+              "radius_mm": 57.15,
+              "hoop_MPa": 0,
+              "radial_MPa": 0
+            }
+          ]
+        },
+        "warnings": [
+          "Ring thin-wall approximation questionable (t/rm > 0.1).",
+          "Carrier ring hoop stress screen exceeded.",
+          "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+        ],
+        "scope": [
+          "Reactions on carrier are opposite the solved assembly contacts; installation fixtures are not carrier loads.",
+          "Rigid-carrier equilibrium unchanged. Ring is a one-way elastic, axially uniform effective-width strip, not 3D shell/contact capacity.",
+          "Global beam includes this one pickup plane; other piping loads must be explicitly supplied at the section. Baseline moments and torsion use internal actions on the positive axial cut face; carrier axis +z."
+        ],
+        "properties": {
+          "outsideRadius_mm": 57.15,
+          "insideRadius_mm": 49.15,
+          "area_mm2": 2671.6103926127603,
+          "I_mm4": 3794919.0378037128,
+          "J_mm4": 7589838.0756074255
+        }
+      },
+      "peakLocal": 1.064365196781959,
+      "peakGlobal": 0.013506993233906557
+    },
+    {
+      "wall": 8,
+      "pressure": 2,
+      "bc": "Left restrained",
+      "steps": 72,
+      "forceResidual_N": 0.000505074554481838,
+      "momentResidual_Nmm": 0.009687911916287642,
+      "forceTransferError_N": 7.423061924622997e-8,
+      "carrier": {
+        "force_N": [
+          -2.0225314756316948e-8,
+          -201.03535255766383
+        ],
+        "torque_Nmm": -59479.00839626167,
+        "normalSum_N": 9864.103521676949,
+        "local": {
+          "width_mm": 40,
+          "harmonics": 32,
+          "membraneForce_N": -1569.9208346450591,
+          "peakRingMoment_Nmm": 53295.76782424409,
+          "peakContactHoop_MPa": 126.65734076380014,
+          "peakPressurePlusRingHoop_MPa": 136.5293296141314,
+          "peakAngle_deg": 270,
+          "radialMin_mm": -0.086943668957162,
+          "radialMax_mm": 0.07359454186920197,
+          "diameterSpread_mm": 0.29062888109128104,
+          "ovalization_pct": 0.25426848739394664,
+          "n2": {
+            "n": 2,
+            "mc": 26028.268718560077,
+            "ms": -2472.517686475602,
+            "nc": -497.20598316865085,
+            "ns": 74.41726397507317,
+            "wc": 0.0718045331436587,
+            "ws": -0.006820967621262571
+          },
+          "screenUtilization": 1.137744413451095
+        },
+        "global": {
+          "span_mm": 2500,
+          "leftReaction_N": [
+            1.2135188853790169e-8,
+            120.6212115345983
+          ],
+          "rightReaction_N": [
+            8.090125902526779e-9,
+            80.41414102306554
+          ],
+          "incrementMx_Nmm": -120621.2115345983,
+          "incrementMy_Nmm": 0.000012135188853790169,
+          "incrementBending_MPa": 1.8165083814783745,
+          "incrementShear_N": 120.62121153459829,
+          "transverseShearNeutralAxis_MPa": 0.0899594653189512,
+          "leftTorqueReaction_Nmm": 59479.00839626167,
+          "rightTorqueReaction_Nmm": 0,
+          "incrementTorsion_MPa": 0.4478653294028686,
+          "deflectionAtPickup_mm": 0.07946230890106624,
+          "rotation_rad": -0.00010187662786067004,
+          "combined": {
+            "moment_Nmm": 91171.28922942633,
+            "axialMean_MPa": 5.868532388395924,
+            "peakTorque_Nmm": 57479.00839626167,
+            "peakVonMises_MPa": 13.390210099769378,
+            "utilization": 0.11158508416474482
+          }
+        },
+        "pressure": {
+          "internal_MPa": 2,
+          "external_MPa": 0,
+          "ends": "Closed ends",
+          "axial_MPa": 5.681379350893696,
+          "surfaces": [
+            {
+              "radius_mm": 49.15,
+              "hoop_MPa": 13.362758701787392,
+              "radial_MPa": -1.9999999999999991
+            },
+            {
+              "radius_mm": 57.15,
+              "hoop_MPa": 11.362758701787392,
+              "radial_MPa": 8.881784197001252e-16
+            }
+          ]
+        },
+        "warnings": [
+          "Ring thin-wall approximation questionable (t/rm > 0.1).",
+          "Carrier ring hoop stress screen exceeded.",
+          "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+        ],
+        "scope": [
+          "Reactions on carrier are opposite the solved assembly contacts; installation fixtures are not carrier loads.",
+          "Rigid-carrier equilibrium unchanged. Ring is a one-way elastic, axially uniform effective-width strip, not 3D shell/contact capacity.",
+          "Global beam includes this one pickup plane; other piping loads must be explicitly supplied at the section. Baseline moments and torsion use internal actions on the positive axial cut face; carrier axis +z."
+        ],
+        "properties": {
+          "outsideRadius_mm": 57.15,
+          "insideRadius_mm": 49.15,
+          "area_mm2": 2671.6103926127603,
+          "I_mm4": 3794919.0378037128,
+          "J_mm4": 7589838.0756074255
+        }
+      },
+      "peakLocal": 1.1471234586227272,
+      "peakGlobal": 0.11158508416474482
+    },
+    {
+      "wall": 8,
+      "pressure": 2,
+      "bc": "Both restrained",
+      "steps": 72,
+      "forceResidual_N": 0.000505074554481838,
+      "momentResidual_Nmm": 0.009687911916287642,
+      "forceTransferError_N": 7.423061924622997e-8,
+      "carrier": {
+        "force_N": [
+          -2.0225314756316948e-8,
+          -201.03535255766383
+        ],
+        "torque_Nmm": -59479.00839626167,
+        "normalSum_N": 9864.103521676949,
+        "local": {
+          "width_mm": 40,
+          "harmonics": 32,
+          "membraneForce_N": -1569.9208346450591,
+          "peakRingMoment_Nmm": 53295.76782424409,
+          "peakContactHoop_MPa": 126.65734076380014,
+          "peakPressurePlusRingHoop_MPa": 136.5293296141314,
+          "peakAngle_deg": 270,
+          "radialMin_mm": -0.086943668957162,
+          "radialMax_mm": 0.07359454186920197,
+          "diameterSpread_mm": 0.29062888109128104,
+          "ovalization_pct": 0.25426848739394664,
+          "n2": {
+            "n": 2,
+            "mc": 26028.268718560077,
+            "ms": -2472.517686475602,
+            "nc": -497.20598316865085,
+            "ns": 74.41726397507317,
+            "wc": 0.0718045331436587,
+            "ws": -0.006820967621262571
+          },
+          "screenUtilization": 1.137744413451095
+        },
+        "global": {
+          "span_mm": 2500,
+          "leftReaction_N": [
+            1.2135188853790169e-8,
+            120.6212115345983
+          ],
+          "rightReaction_N": [
+            8.090125902526779e-9,
+            80.41414102306554
+          ],
+          "incrementMx_Nmm": -120621.2115345983,
+          "incrementMy_Nmm": 0.000012135188853790169,
+          "incrementBending_MPa": 1.8165083814783745,
+          "incrementShear_N": 120.62121153459829,
+          "transverseShearNeutralAxis_MPa": 0.0899594653189512,
+          "leftTorqueReaction_Nmm": 35687.405037757,
+          "rightTorqueReaction_Nmm": 23791.603358504668,
+          "incrementTorsion_MPa": 0.2687191976417212,
+          "deflectionAtPickup_mm": 0.07946230890106624,
+          "rotation_rad": -0.00006112597671640203,
+          "combined": {
+            "moment_Nmm": 91171.28922942633,
+            "axialMean_MPa": 5.868532388395924,
+            "peakTorque_Nmm": 33687.405037757,
+            "peakVonMises_MPa": 13.380016917167824,
+            "utilization": 0.11150014097639853
+          }
+        },
+        "pressure": {
+          "internal_MPa": 2,
+          "external_MPa": 0,
+          "ends": "Closed ends",
+          "axial_MPa": 5.681379350893696,
+          "surfaces": [
+            {
+              "radius_mm": 49.15,
+              "hoop_MPa": 13.362758701787392,
+              "radial_MPa": -1.9999999999999991
+            },
+            {
+              "radius_mm": 57.15,
+              "hoop_MPa": 11.362758701787392,
+              "radial_MPa": 8.881784197001252e-16
+            }
+          ]
+        },
+        "warnings": [
+          "Ring thin-wall approximation questionable (t/rm > 0.1).",
+          "Carrier ring hoop stress screen exceeded.",
+          "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+        ],
+        "scope": [
+          "Reactions on carrier are opposite the solved assembly contacts; installation fixtures are not carrier loads.",
+          "Rigid-carrier equilibrium unchanged. Ring is a one-way elastic, axially uniform effective-width strip, not 3D shell/contact capacity.",
+          "Global beam includes this one pickup plane; other piping loads must be explicitly supplied at the section. Baseline moments and torsion use internal actions on the positive axial cut face; carrier axis +z."
+        ],
+        "properties": {
+          "outsideRadius_mm": 57.15,
+          "insideRadius_mm": 49.15,
+          "area_mm2": 2671.6103926127603,
+          "I_mm4": 3794919.0378037128,
+          "J_mm4": 7589838.0756074255
+        }
+      },
+      "peakLocal": 1.1471234586227272,
+      "peakGlobal": 0.11150014097639853
+    }
+  ],
+  "checks": [
+    {
+      "id": "CF01",
+      "description": "Actual carrier contact force and torque transfer",
+      "cases": 12
+    },
+    {
+      "id": "CF02",
+      "description": "Lamé radial boundary and axial/hoop stress",
+      "cases": 12
+    },
+    {
+      "id": "CF03",
+      "description": "Simply supported beam equilibrium, moment and deflection",
+      "cases": 12
+    },
+    {
+      "id": "CF04",
+      "description": "Torsion reaction balance, stress and twist",
+      "cases": 12
+    },
+    {
+      "id": "CF05",
+      "description": "Diametral ring closed-form moment and vertical closure",
+      "handMoment_Nmm": 17395.63527994416,
+      "computedMoment_Nmm": 17260.785394053124,
+      "handClosure_mm": 0.2914013789692879,
+      "computedClosure_mm": 0.291401185362488,
+      "momentError_pct": 0.775193798449585,
+      "closureError_pct": 0.00006643990519540766
+    },
+    {
+      "id": "GF01",
+      "description": "Ring stress and ovalization inversely proportional to explicit effective width"
+    },
+    {
+      "id": "GF02",
+      "description": "Ring orientation invariance for symmetric load"
+    },
+    {
+      "id": "GF03",
+      "description": "Missing wall or unrestrained nonzero torque remains unassessed"
+    },
+    {
+      "id": "GF04",
+      "description": "Equal internal/external closed-end pressure produces hydrostatic stress"
+    }
+  ],
+  "ringHarmonics": [
+    {
+      "harmonics": 16,
+      "peakMoment_Nmm": 16372.362616418031,
+      "ovalization_pct": 0.4889673261596911
+    },
+    {
+      "harmonics": 32,
+      "peakMoment_Nmm": 16868.494816915547,
+      "ovalization_pct": 0.48904283268288323
+    },
+    {
+      "harmonics": 64,
+      "peakMoment_Nmm": 17128.010121791172,
+      "ovalization_pct": 0.4890524722833556
+    },
+    {
+      "harmonics": 128,
+      "peakMoment_Nmm": 17260.785394053124,
+      "ovalization_pct": 0.48905368381885456
+    }
+  ],
+  "limitations": [
+    "Rigid carrier contact reactions, one-way ring with user width; pressure stiffness omitted",
+    "Ring n=1 force modes and mean tangential torque omitted; global span separate",
+    "Nominal global stress at pickup only, not full piping stress/code or stability assessment",
+    "No external shell FE benchmark or browser replay"
+  ]
+}

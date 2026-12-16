@@ -1,0 +1,204 @@
+{
+  "productionCommit": "7505a638640919c168b2ffb5333933b46c40604f",
+  "productionBlob": "93ee07778b91b8c122499751e2ed1925542933e7",
+  "paths": [
+    {
+      "fit_mode": "Nominal",
+      "mu": 0.3,
+      "mesh": 24,
+      "states": 13,
+      "open": 5,
+      "termination": "completed"
+    },
+    {
+      "fit_mode": "Nominal",
+      "mu": 0.3,
+      "mesh": 48,
+      "states": 13,
+      "open": 5,
+      "termination": "completed"
+    },
+    {
+      "fit_mode": "Nominal",
+      "mu": 0.6,
+      "mesh": 24,
+      "states": 13,
+      "open": 4,
+      "termination": "completed"
+    },
+    {
+      "fit_mode": "Nominal",
+      "mu": 0.6,
+      "mesh": 48,
+      "states": 13,
+      "open": 4,
+      "termination": "completed"
+    },
+    {
+      "fit_mode": "Nominal",
+      "mu": 1,
+      "mesh": 24,
+      "states": 13,
+      "open": 4,
+      "termination": "completed"
+    },
+    {
+      "fit_mode": "Nominal",
+      "mu": 1,
+      "mesh": 48,
+      "states": 13,
+      "open": 4,
+      "termination": "completed"
+    },
+    {
+      "fit_mode": "Fitted",
+      "mu": 0.3,
+      "mesh": 24,
+      "states": 5,
+      "open": 0,
+      "termination": "numerical unresolved at 250 N"
+    },
+    {
+      "fit_mode": "Fitted",
+      "mu": 0.3,
+      "mesh": 48,
+      "states": 5,
+      "open": 0,
+      "termination": "numerical unresolved at 250 N"
+    },
+    {
+      "fit_mode": "Fitted",
+      "mu": 0.6,
+      "mesh": 24,
+      "states": 13,
+      "open": 4,
+      "termination": "completed"
+    },
+    {
+      "fit_mode": "Fitted",
+      "mu": 0.6,
+      "mesh": 48,
+      "states": 13,
+      "open": 4,
+      "termination": "completed"
+    },
+    {
+      "fit_mode": "Fitted",
+      "mu": 1,
+      "mesh": 24,
+      "states": 13,
+      "open": 2,
+      "termination": "completed"
+    },
+    {
+      "fit_mode": "Fitted",
+      "mu": 1,
+      "mesh": 48,
+      "states": 13,
+      "open": 2,
+      "termination": "completed"
+    }
+  ],
+  "checks": [
+    {
+      "id": "CF01",
+      "engine": "existing rigid RG",
+      "fixture_Nmm": 34999.99994182853,
+      "contact_Nmm": 1.1368683772161603e-13
+    },
+    {
+      "id": "CF02",
+      "engine": "existing rigid RG",
+      "fixture_Nmm": -0.00005817147621201002,
+      "leg_N": [
+        50.00000197271412,
+        50.00000285152846
+      ]
+    },
+    {
+      "id": "CF03",
+      "engine": "existing rigid RG",
+      "lower_N": 0,
+      "gap_mm": 0.011923226189317404,
+      "leg_N": [
+        499.99999999614226,
+        499.99999999599356
+      ]
+    },
+    {
+      "id": "CF04",
+      "engine": "revised flexible",
+      "at600": {
+        "gap_mm": [
+          0.006626195010016848,
+          0
+        ],
+        "leg_N": [
+          0,
+          3439.6723222600995
+        ]
+      },
+      "reclosed": true
+    },
+    {
+      "id": "CF05",
+      "engine": "revised flexible",
+      "installationStripUtil": [
+        0.5731330811801602,
+        0.5731330811802974
+      ]
+    },
+    {
+      "id": "GF01",
+      "engine": "existing rigid RG",
+      "mirror": [
+        {
+          "leg_N": [
+            1760.716247584046,
+            2297.7707798445513
+          ],
+          "theta_rad": -0.00007390594859192798,
+          "moment_Nmm": -34999.955855561464
+        },
+        {
+          "leg_N": [
+            2297.770779870955,
+            1760.7162475765006
+          ],
+          "theta_rad": 0.00007390594859302785,
+          "moment_Nmm": 34999.95585556147
+        }
+      ]
+    },
+    {
+      "id": "GF02",
+      "engine": "revised flexible",
+      "results": [
+        [
+          722.261419043527,
+          1368.094814292126,
+          46623.384856791905,
+          0.15418391374706927,
+          1937.7614139013294
+        ],
+        [
+          722.261419043527,
+          1368.094814292126,
+          46623.384856791905,
+          0.15418391374706927,
+          1937.7614139013294
+        ]
+      ]
+    }
+  ],
+  "openStates": 38,
+  "closedStates": 102,
+  "maxForceResidual": 3.552486305125058e-8,
+  "maxMomentResidual": 0.0000021813029889017344,
+  "limitations": [
+    "Actual source kernels, not browser replay",
+    "Rigid RG reference cases do not validate flexible finite rotation",
+    "Unresolved paths retained",
+    "No complete carrier shell or multi-bolt coupling"
+  ]
+}

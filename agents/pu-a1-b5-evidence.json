@@ -1,0 +1,1085 @@
+{
+  "productionCommit": "4e2bef861743790290bb089d80b489baa8ec81a4",
+  "productionBlob": "000d46a9323147662d7b57cb046c96f9ac531280",
+  "b4Replay": {
+    "paths": 12,
+    "steps": 896,
+    "checks": 9,
+    "maxForceResidual_N": 0.0005759023969900749,
+    "productionCommit": "824786ef036efa8cb677a06c08c311b02c4bdf42"
+  },
+  "rows": [
+    {
+      "label": "Nominal / Rigid reference / baseline",
+      "status": "Completed selected path",
+      "termination": "Completed",
+      "steps": 36,
+      "forceResidual_N": 0.00008752165405188542,
+      "momentResidual_Nmm": 0.0023694212561053973,
+      "localOver": true,
+      "globalOver": false,
+      "warnings": [
+        "Nominal crown interference: elastic seating conditional.",
+        "Rigid M1 reference model. Rigid washer/carrier; no plate compatibility or 3D sharing. Elastic continuation beyond strength is hypothetical.",
+        "Local elastic flange strip exceeds M1 study stress; values retained as conditional screens.",
+        "Carrier local hoop screen exceeded at one or more accepted increments.",
+        "Carrier path: Carrier ring hoop stress screen exceeded. First observed: Installation / 0.0000 kN.",
+        "Carrier path: Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately. First observed: Installation / 0.0000 kN.",
+        "Hardware stack, engagement or assessment incomplete; unavailable checks are not passes.",
+        "Lateral hole guide acts at equivalent rod-end plane; no resolved washer/flange thickness bearing distribution.",
+        "Peak is maximum demonstrated |contact torque|; sustained gross-sliding interval not established."
+      ],
+      "carrierWarnings": [
+        "Carrier ring hoop stress screen exceeded.",
+        "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+      ],
+      "finalPayload": 0.05
+    },
+    {
+      "label": "Nominal / Rigid reference / blank wall",
+      "status": "Completed selected path",
+      "termination": "Completed",
+      "steps": 12,
+      "forceResidual_N": 0.00008765624007659169,
+      "momentResidual_Nmm": 0.0023755884459717436,
+      "localOver": false,
+      "globalOver": false,
+      "warnings": [
+        "Nominal crown interference: elastic seating conditional.",
+        "Rigid M1 reference model. Rigid washer/carrier; no plate compatibility or 3D sharing. Elastic continuation beyond strength is hypothetical.",
+        "Local elastic flange strip exceeds M1 study stress; values retained as conditional screens.",
+        "Carrier path: Enter positive effective carrier wall thickness below outside radius; pipe integrity not assessed. First observed: Installation / 0.0000 kN.",
+        "Hardware stack, engagement or assessment incomplete; unavailable checks are not passes.",
+        "Lateral hole guide acts at equivalent rod-end plane; no resolved washer/flange thickness bearing distribution.",
+        "Peak is maximum demonstrated |contact torque|; sustained gross-sliding interval not established.",
+        "Service work/energy diagnostic mismatch exceeds 1%; refine steps/contact discretization. No result suppressed."
+      ],
+      "carrierWarnings": [
+        "Enter positive effective carrier wall thickness below outside radius; pipe integrity not assessed."
+      ],
+      "finalPayload": 0.05
+    },
+    {
+      "label": "Nominal / Rigid reference / unrestrained",
+      "status": "Completed selected path",
+      "termination": "Completed",
+      "steps": 36,
+      "forceResidual_N": 0.00008752165405188542,
+      "momentResidual_Nmm": 0.0023694212561053973,
+      "localOver": true,
+      "globalOver": false,
+      "warnings": [
+        "Nominal crown interference: elastic seating conditional.",
+        "Rigid M1 reference model. Rigid washer/carrier; no plate compatibility or 3D sharing. Elastic continuation beyond strength is hypothetical.",
+        "Local elastic flange strip exceeds M1 study stress; values retained as conditional screens.",
+        "Carrier local hoop screen exceeded at one or more accepted increments.",
+        "Carrier path: Carrier ring hoop stress screen exceeded. First observed: Installation / 0.0000 kN.",
+        "Carrier path: Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately. First observed: Installation / 0.0000 kN.",
+        "Carrier path: Unrestrained carrier torque is nonzero; no static torsional equilibrium or combined global screen. First observed: Gravity / 0.0000 kN.",
+        "Hardware stack, engagement or assessment incomplete; unavailable checks are not passes.",
+        "Lateral hole guide acts at equivalent rod-end plane; no resolved washer/flange thickness bearing distribution.",
+        "Peak is maximum demonstrated |contact torque|; sustained gross-sliding interval not established."
+      ],
+      "carrierWarnings": [
+        "Carrier ring hoop stress screen exceeded.",
+        "Unrestrained carrier torque is nonzero; no static torsional equilibrium or combined global screen.",
+        "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+      ],
+      "finalPayload": 0.05
+    },
+    {
+      "label": "Nominal / Rigid reference / thin wall",
+      "status": "Completed selected path",
+      "termination": "Completed",
+      "steps": 36,
+      "forceResidual_N": 0.00008752165405188542,
+      "momentResidual_Nmm": 0.0023694212561053973,
+      "localOver": true,
+      "globalOver": false,
+      "warnings": [
+        "Nominal crown interference: elastic seating conditional.",
+        "Rigid M1 reference model. Rigid washer/carrier; no plate compatibility or 3D sharing. Elastic continuation beyond strength is hypothetical.",
+        "Local elastic flange strip exceeds M1 study stress; values retained as conditional screens.",
+        "Carrier local hoop screen exceeded at one or more accepted increments.",
+        "Carrier path: Carrier ring hoop stress screen exceeded. First observed: Installation / 0.0000 kN.",
+        "Carrier path: Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately. First observed: Installation / 0.0000 kN.",
+        "Hardware stack, engagement or assessment incomplete; unavailable checks are not passes.",
+        "Lateral hole guide acts at equivalent rod-end plane; no resolved washer/flange thickness bearing distribution.",
+        "Peak is maximum demonstrated |contact torque|; sustained gross-sliding interval not established."
+      ],
+      "carrierWarnings": [
+        "Carrier ring hoop stress screen exceeded.",
+        "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+      ],
+      "finalPayload": 0.05
+    },
+    {
+      "label": "Nominal / Flexible beam / baseline",
+      "status": "Completed selected path",
+      "termination": "Completed",
+      "steps": 51,
+      "forceResidual_N": 0.0005680479212476319,
+      "momentResidual_Nmm": 0.0022975941002982836,
+      "localOver": true,
+      "globalOver": false,
+      "warnings": [
+        "Nominal crown interference: elastic seating conditional.",
+        "Flexible corotational M1; lower carrier contact remains a single reference plane and nut guides use its normal. Rigid washer/carrier; no plate compatibility or 3D sharing. Elastic continuation beyond strength is hypothetical.",
+        "Local elastic flange strip exceeds M1 study stress; values retained as conditional screens.",
+        "Carrier local hoop screen exceeded at one or more accepted increments.",
+        "Carrier path: Carrier ring hoop stress screen exceeded. First observed: Installation / 0.0000 kN.",
+        "Carrier path: Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately. First observed: Installation / 0.0000 kN.",
+        "Lateral hole guide acts at equivalent rod-end plane; no resolved washer/flange thickness bearing distribution.",
+        "Peak is maximum demonstrated |contact torque|; sustained gross-sliding interval not established."
+      ],
+      "carrierWarnings": [
+        "Carrier ring hoop stress screen exceeded.",
+        "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+      ],
+      "finalPayload": 0.05
+    },
+    {
+      "label": "Nominal / Flexible beam / blank wall",
+      "status": "Completed selected path",
+      "termination": "Completed",
+      "steps": 51,
+      "forceResidual_N": 0.0005680479212476319,
+      "momentResidual_Nmm": 0.0022975941002982836,
+      "localOver": false,
+      "globalOver": false,
+      "warnings": [
+        "Nominal crown interference: elastic seating conditional.",
+        "Flexible corotational M1; lower carrier contact remains a single reference plane and nut guides use its normal. Rigid washer/carrier; no plate compatibility or 3D sharing. Elastic continuation beyond strength is hypothetical.",
+        "Local elastic flange strip exceeds M1 study stress; values retained as conditional screens.",
+        "Carrier path: Enter positive effective carrier wall thickness below outside radius; pipe integrity not assessed. First observed: Installation / 0.0000 kN.",
+        "Lateral hole guide acts at equivalent rod-end plane; no resolved washer/flange thickness bearing distribution.",
+        "Peak is maximum demonstrated |contact torque|; sustained gross-sliding interval not established."
+      ],
+      "carrierWarnings": [
+        "Enter positive effective carrier wall thickness below outside radius; pipe integrity not assessed."
+      ],
+      "finalPayload": 0.05
+    },
+    {
+      "label": "Nominal / Flexible beam / unrestrained",
+      "status": "Completed selected path",
+      "termination": "Completed",
+      "steps": 51,
+      "forceResidual_N": 0.0005680479212476319,
+      "momentResidual_Nmm": 0.0022975941002982836,
+      "localOver": true,
+      "globalOver": false,
+      "warnings": [
+        "Nominal crown interference: elastic seating conditional.",
+        "Flexible corotational M1; lower carrier contact remains a single reference plane and nut guides use its normal. Rigid washer/carrier; no plate compatibility or 3D sharing. Elastic continuation beyond strength is hypothetical.",
+        "Local elastic flange strip exceeds M1 study stress; values retained as conditional screens.",
+        "Carrier local hoop screen exceeded at one or more accepted increments.",
+        "Carrier path: Carrier ring hoop stress screen exceeded. First observed: Installation / 0.0000 kN.",
+        "Carrier path: Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately. First observed: Installation / 0.0000 kN.",
+        "Carrier path: Unrestrained carrier torque is nonzero; no static torsional equilibrium or combined global screen. First observed: Gravity / 0.0000 kN.",
+        "Lateral hole guide acts at equivalent rod-end plane; no resolved washer/flange thickness bearing distribution.",
+        "Peak is maximum demonstrated |contact torque|; sustained gross-sliding interval not established."
+      ],
+      "carrierWarnings": [
+        "Carrier ring hoop stress screen exceeded.",
+        "Unrestrained carrier torque is nonzero; no static torsional equilibrium or combined global screen.",
+        "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+      ],
+      "finalPayload": 0.05
+    },
+    {
+      "label": "Nominal / Flexible beam / thin wall",
+      "status": "Completed selected path",
+      "termination": "Completed",
+      "steps": 51,
+      "forceResidual_N": 0.0005680479212476319,
+      "momentResidual_Nmm": 0.0022975941002982836,
+      "localOver": true,
+      "globalOver": false,
+      "warnings": [
+        "Nominal crown interference: elastic seating conditional.",
+        "Flexible corotational M1; lower carrier contact remains a single reference plane and nut guides use its normal. Rigid washer/carrier; no plate compatibility or 3D sharing. Elastic continuation beyond strength is hypothetical.",
+        "Local elastic flange strip exceeds M1 study stress; values retained as conditional screens.",
+        "Carrier local hoop screen exceeded at one or more accepted increments.",
+        "Carrier path: Carrier ring hoop stress screen exceeded. First observed: Installation / 0.0000 kN.",
+        "Carrier path: Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately. First observed: Installation / 0.0000 kN.",
+        "Lateral hole guide acts at equivalent rod-end plane; no resolved washer/flange thickness bearing distribution.",
+        "Peak is maximum demonstrated |contact torque|; sustained gross-sliding interval not established."
+      ],
+      "carrierWarnings": [
+        "Carrier ring hoop stress screen exceeded.",
+        "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+      ],
+      "finalPayload": 0.05
+    },
+    {
+      "label": "Nominal / Flexible beam / short thread",
+      "status": "Completed selected path",
+      "termination": "Completed",
+      "steps": 51,
+      "forceResidual_N": 0.0005680479212476319,
+      "momentResidual_Nmm": 0.0022975941002982836,
+      "localOver": true,
+      "globalOver": false,
+      "warnings": [
+        "Nominal crown interference: elastic seating conditional.",
+        "Flexible corotational M1; lower carrier contact remains a single reference plane and nut guides use its normal. Rigid washer/carrier; no plate compatibility or 3D sharing. Elastic continuation beyond strength is hypothetical.",
+        "Local elastic flange strip exceeds M1 study stress; values retained as conditional screens.",
+        "Carrier local hoop screen exceeded at one or more accepted increments.",
+        "Carrier path: Carrier ring hoop stress screen exceeded. First observed: Installation / 0.0000 kN.",
+        "Carrier path: Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately. First observed: Installation / 0.0000 kN.",
+        "Lateral hole guide acts at equivalent rod-end plane; no resolved washer/flange thickness bearing distribution.",
+        "Peak is maximum demonstrated |contact torque|; sustained gross-sliding interval not established."
+      ],
+      "carrierWarnings": [
+        "Carrier ring hoop stress screen exceeded.",
+        "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+      ],
+      "finalPayload": 0.05
+    },
+    {
+      "label": "Fitted / Rigid reference / baseline",
+      "status": "Completed selected path",
+      "termination": "Completed",
+      "steps": 53,
+      "forceResidual_N": 0.0005662920187331667,
+      "momentResidual_Nmm": 0.002333624233415321,
+      "localOver": true,
+      "globalOver": false,
+      "warnings": [
+        "Rigid M1 reference model. Rigid washer/carrier; no plate compatibility or 3D sharing. Elastic continuation beyond strength is hypothetical.",
+        "Local elastic flange strip exceeds M1 study stress; values retained as conditional screens.",
+        "Carrier local hoop screen exceeded at one or more accepted increments.",
+        "Carrier path: Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately. First observed: Installation / 0.0000 kN.",
+        "Carrier path: Carrier ring hoop stress screen exceeded. First observed: Installation / 0.0000 kN.",
+        "Hardware stack, engagement or assessment incomplete; unavailable checks are not passes.",
+        "Lateral hole guide acts at equivalent rod-end plane; no resolved washer/flange thickness bearing distribution.",
+        "Peak is maximum demonstrated |contact torque|; sustained gross-sliding interval not established."
+      ],
+      "carrierWarnings": [
+        "Carrier ring hoop stress screen exceeded.",
+        "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+      ],
+      "finalPayload": 0.05
+    },
+    {
+      "label": "Fitted / Rigid reference / blank wall",
+      "status": "Completed selected path",
+      "termination": "Completed",
+      "steps": 12,
+      "forceResidual_N": 0.00008644739774010095,
+      "momentResidual_Nmm": 0.002341502430908804,
+      "localOver": false,
+      "globalOver": false,
+      "warnings": [
+        "Rigid M1 reference model. Rigid washer/carrier; no plate compatibility or 3D sharing. Elastic continuation beyond strength is hypothetical.",
+        "Local elastic flange strip exceeds M1 study stress; values retained as conditional screens.",
+        "Carrier path: Enter positive effective carrier wall thickness below outside radius; pipe integrity not assessed. First observed: Installation / 0.0000 kN.",
+        "Hardware stack, engagement or assessment incomplete; unavailable checks are not passes.",
+        "Lateral hole guide acts at equivalent rod-end plane; no resolved washer/flange thickness bearing distribution.",
+        "Peak is maximum demonstrated |contact torque|; sustained gross-sliding interval not established.",
+        "Service work/energy diagnostic mismatch exceeds 1%; refine steps/contact discretization. No result suppressed."
+      ],
+      "carrierWarnings": [
+        "Enter positive effective carrier wall thickness below outside radius; pipe integrity not assessed."
+      ],
+      "finalPayload": 0.05
+    },
+    {
+      "label": "Fitted / Rigid reference / unrestrained",
+      "status": "Completed selected path",
+      "termination": "Completed",
+      "steps": 53,
+      "forceResidual_N": 0.0005662920187331667,
+      "momentResidual_Nmm": 0.002333624233415321,
+      "localOver": true,
+      "globalOver": false,
+      "warnings": [
+        "Rigid M1 reference model. Rigid washer/carrier; no plate compatibility or 3D sharing. Elastic continuation beyond strength is hypothetical.",
+        "Local elastic flange strip exceeds M1 study stress; values retained as conditional screens.",
+        "Carrier local hoop screen exceeded at one or more accepted increments.",
+        "Carrier path: Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately. First observed: Installation / 0.0000 kN.",
+        "Carrier path: Carrier ring hoop stress screen exceeded. First observed: Installation / 0.0000 kN.",
+        "Carrier path: Unrestrained carrier torque is nonzero; no static torsional equilibrium or combined global screen. First observed: Gravity / 0.0000 kN.",
+        "Hardware stack, engagement or assessment incomplete; unavailable checks are not passes.",
+        "Lateral hole guide acts at equivalent rod-end plane; no resolved washer/flange thickness bearing distribution.",
+        "Peak is maximum demonstrated |contact torque|; sustained gross-sliding interval not established."
+      ],
+      "carrierWarnings": [
+        "Carrier ring hoop stress screen exceeded.",
+        "Unrestrained carrier torque is nonzero; no static torsional equilibrium or combined global screen.",
+        "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+      ],
+      "finalPayload": 0.05
+    },
+    {
+      "label": "Fitted / Rigid reference / thin wall",
+      "status": "Completed selected path",
+      "termination": "Completed",
+      "steps": 36,
+      "forceResidual_N": 0.00008652194848499753,
+      "momentResidual_Nmm": 0.002337651892219128,
+      "localOver": true,
+      "globalOver": false,
+      "warnings": [
+        "Rigid M1 reference model. Rigid washer/carrier; no plate compatibility or 3D sharing. Elastic continuation beyond strength is hypothetical.",
+        "Local elastic flange strip exceeds M1 study stress; values retained as conditional screens.",
+        "Carrier local hoop screen exceeded at one or more accepted increments.",
+        "Carrier path: Carrier ring hoop stress screen exceeded. First observed: Installation / 0.0000 kN.",
+        "Carrier path: Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately. First observed: Installation / 0.0000 kN.",
+        "Carrier path: Ring displacement exceeds half wall thickness; small-deformation result conditional. First observed: Installation / 0.0000 kN.",
+        "Hardware stack, engagement or assessment incomplete; unavailable checks are not passes.",
+        "Lateral hole guide acts at equivalent rod-end plane; no resolved washer/flange thickness bearing distribution.",
+        "Peak is maximum demonstrated |contact torque|; sustained gross-sliding interval not established."
+      ],
+      "carrierWarnings": [
+        "Ring displacement exceeds half wall thickness; small-deformation result conditional.",
+        "Carrier ring hoop stress screen exceeded.",
+        "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+      ],
+      "finalPayload": 0.05
+    },
+    {
+      "label": "Fitted / Flexible beam / baseline",
+      "status": "Completed selected path",
+      "termination": "Completed",
+      "steps": 67,
+      "forceResidual_N": 0.0005662126260111395,
+      "momentResidual_Nmm": 0.0022831754984053987,
+      "localOver": true,
+      "globalOver": false,
+      "warnings": [
+        "Flexible corotational M1; lower carrier contact remains a single reference plane and nut guides use its normal. Rigid washer/carrier; no plate compatibility or 3D sharing. Elastic continuation beyond strength is hypothetical.",
+        "Local elastic flange strip exceeds M1 study stress; values retained as conditional screens.",
+        "Carrier local hoop screen exceeded at one or more accepted increments.",
+        "Carrier path: Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately. First observed: Installation / 0.0000 kN.",
+        "Carrier path: Carrier ring hoop stress screen exceeded. First observed: Installation / 0.0000 kN.",
+        "Lateral hole guide acts at equivalent rod-end plane; no resolved washer/flange thickness bearing distribution.",
+        "Peak is maximum demonstrated |contact torque|; sustained gross-sliding interval not established."
+      ],
+      "carrierWarnings": [
+        "Carrier ring hoop stress screen exceeded.",
+        "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+      ],
+      "finalPayload": 0.05
+    },
+    {
+      "label": "Fitted / Flexible beam / blank wall",
+      "status": "Completed selected path",
+      "termination": "Completed",
+      "steps": 51,
+      "forceResidual_N": 0.0005673177751837993,
+      "momentResidual_Nmm": 0.0022836735587361545,
+      "localOver": false,
+      "globalOver": false,
+      "warnings": [
+        "Flexible corotational M1; lower carrier contact remains a single reference plane and nut guides use its normal. Rigid washer/carrier; no plate compatibility or 3D sharing. Elastic continuation beyond strength is hypothetical.",
+        "Local elastic flange strip exceeds M1 study stress; values retained as conditional screens.",
+        "Carrier path: Enter positive effective carrier wall thickness below outside radius; pipe integrity not assessed. First observed: Installation / 0.0000 kN.",
+        "Lateral hole guide acts at equivalent rod-end plane; no resolved washer/flange thickness bearing distribution.",
+        "Peak is maximum demonstrated |contact torque|; sustained gross-sliding interval not established."
+      ],
+      "carrierWarnings": [
+        "Enter positive effective carrier wall thickness below outside radius; pipe integrity not assessed."
+      ],
+      "finalPayload": 0.05
+    },
+    {
+      "label": "Fitted / Flexible beam / unrestrained",
+      "status": "Completed selected path",
+      "termination": "Completed",
+      "steps": 67,
+      "forceResidual_N": 0.0005662126260111395,
+      "momentResidual_Nmm": 0.0022831754984053987,
+      "localOver": true,
+      "globalOver": false,
+      "warnings": [
+        "Flexible corotational M1; lower carrier contact remains a single reference plane and nut guides use its normal. Rigid washer/carrier; no plate compatibility or 3D sharing. Elastic continuation beyond strength is hypothetical.",
+        "Local elastic flange strip exceeds M1 study stress; values retained as conditional screens.",
+        "Carrier local hoop screen exceeded at one or more accepted increments.",
+        "Carrier path: Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately. First observed: Installation / 0.0000 kN.",
+        "Carrier path: Carrier ring hoop stress screen exceeded. First observed: Installation / 0.0000 kN.",
+        "Carrier path: Unrestrained carrier torque is nonzero; no static torsional equilibrium or combined global screen. First observed: Gravity / 0.0000 kN.",
+        "Lateral hole guide acts at equivalent rod-end plane; no resolved washer/flange thickness bearing distribution.",
+        "Peak is maximum demonstrated |contact torque|; sustained gross-sliding interval not established."
+      ],
+      "carrierWarnings": [
+        "Carrier ring hoop stress screen exceeded.",
+        "Unrestrained carrier torque is nonzero; no static torsional equilibrium or combined global screen.",
+        "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+      ],
+      "finalPayload": 0.05
+    },
+    {
+      "label": "Fitted / Flexible beam / thin wall",
+      "status": "Completed selected path",
+      "termination": "Completed",
+      "steps": 51,
+      "forceResidual_N": 0.0005673177751837993,
+      "momentResidual_Nmm": 0.0022836735587361545,
+      "localOver": true,
+      "globalOver": false,
+      "warnings": [
+        "Flexible corotational M1; lower carrier contact remains a single reference plane and nut guides use its normal. Rigid washer/carrier; no plate compatibility or 3D sharing. Elastic continuation beyond strength is hypothetical.",
+        "Local elastic flange strip exceeds M1 study stress; values retained as conditional screens.",
+        "Carrier local hoop screen exceeded at one or more accepted increments.",
+        "Carrier path: Carrier ring hoop stress screen exceeded. First observed: Installation / 0.0000 kN.",
+        "Carrier path: Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately. First observed: Installation / 0.0000 kN.",
+        "Carrier path: Ring displacement exceeds half wall thickness; small-deformation result conditional. First observed: Installation / 0.0000 kN.",
+        "Lateral hole guide acts at equivalent rod-end plane; no resolved washer/flange thickness bearing distribution.",
+        "Peak is maximum demonstrated |contact torque|; sustained gross-sliding interval not established."
+      ],
+      "carrierWarnings": [
+        "Ring displacement exceeds half wall thickness; small-deformation result conditional.",
+        "Carrier ring hoop stress screen exceeded.",
+        "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+      ],
+      "finalPayload": 0.05
+    },
+    {
+      "label": "Fitted / Flexible beam / short thread",
+      "status": "Completed selected path",
+      "termination": "Completed",
+      "steps": 67,
+      "forceResidual_N": 0.0005662126260111395,
+      "momentResidual_Nmm": 0.0022831754984053987,
+      "localOver": true,
+      "globalOver": false,
+      "warnings": [
+        "Flexible corotational M1; lower carrier contact remains a single reference plane and nut guides use its normal. Rigid washer/carrier; no plate compatibility or 3D sharing. Elastic continuation beyond strength is hypothetical.",
+        "Local elastic flange strip exceeds M1 study stress; values retained as conditional screens.",
+        "Carrier local hoop screen exceeded at one or more accepted increments.",
+        "Carrier path: Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately. First observed: Installation / 0.0000 kN.",
+        "Carrier path: Carrier ring hoop stress screen exceeded. First observed: Installation / 0.0000 kN.",
+        "Lateral hole guide acts at equivalent rod-end plane; no resolved washer/flange thickness bearing distribution.",
+        "Peak is maximum demonstrated |contact torque|; sustained gross-sliding interval not established."
+      ],
+      "carrierWarnings": [
+        "Carrier ring hoop stress screen exceeded.",
+        "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+      ],
+      "finalPayload": 0.05
+    }
+  ],
+  "checks": {
+    "CF01": [
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / short thread"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / short thread"
+      }
+    ],
+    "CF02": [
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / short thread"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / short thread"
+      }
+    ],
+    "CF03": [
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / short thread"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / short thread"
+      }
+    ],
+    "CF04": [
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / short thread"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / short thread"
+      }
+    ],
+    "CF05": [
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / short thread"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / short thread"
+      }
+    ],
+    "GF01": [
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / short thread"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / short thread"
+      }
+    ],
+    "GF02": [
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / short thread"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / short thread"
+      }
+    ],
+    "GF03": [
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Rigid reference / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Nominal / Flexible beam / short thread"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Rigid reference / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / baseline"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / blank wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / unrestrained"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / thin wall"
+      },
+      {
+        "ok": true,
+        "label": "Fitted / Flexible beam / short thread"
+      }
+    ]
+  },
+  "eq": [
+    "EQ-01",
+    "EQ-02",
+    "EQ-03",
+    "EQ-04",
+    "EQ-05",
+    "EQ-06",
+    "EQ-07",
+    "EQ-08",
+    "EQ-09",
+    "EQ-10",
+    "EQ-11",
+    "EQ-12",
+    "EQ-13",
+    "EQ-14",
+    "EQ-15",
+    "EQ-16",
+    "EQ-17",
+    "EQ-18",
+    "EQ-19",
+    "EQ-20",
+    "EQ-21",
+    "EQ-22",
+    "EQ-23",
+    "EQ-24"
+  ],
+  "scope": "Actual RG kernel; JSON serialization and CSV field schema only, not browser/export UI. B4 12 separate exact-path replay plus these 18 configurations."
+}
