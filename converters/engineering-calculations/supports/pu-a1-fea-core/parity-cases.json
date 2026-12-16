@@ -1,0 +1,159 @@
+{
+  "schema": "PU-A1-fea-core-parity-cases.v1",
+  "base": "../../common-fea/history-fixture.json",
+  "note": "The 14 PASS cases are fea-core's full-model parity cases (Advanced_Analysis PR 247, parity/pu-a1/full-model/cases.json), applied to PR460's own common-fea/history-fixture.json (byte-identical to the fea-core copy). 'saved' cases are configurations PR460 itself ran; 'extra' cases cover left-right tightening, torque mode, the coupled ring and guide clearance. The refusal case selects R10's coupled axial seat compliance, which this fea-core version does not model, and must be reported NOT_COMPARABLE, never PASS.",
+  "cases": [
+    {
+      "id": "history-base",
+      "group": "saved",
+      "patch": {},
+      "expect": "PASS"
+    },
+    {
+      "id": "balanced",
+      "group": "saved",
+      "patch": {
+        "caseId": "balanced",
+        "analysis.segments": 8
+      },
+      "expect": "PASS"
+    },
+    {
+      "id": "unequal",
+      "group": "saved",
+      "patch": {
+        "caseId": "unequal",
+        "analysis.segments": 8,
+        "preload.left_N": 1500,
+        "preload.right_N": 2500
+      },
+      "expect": "PASS"
+    },
+    {
+      "id": "exchanged",
+      "group": "saved",
+      "patch": {
+        "caseId": "exchanged",
+        "analysis.segments": 8,
+        "preload.left_N": 2500,
+        "preload.right_N": 1500
+      },
+      "expect": "PASS"
+    },
+    {
+      "id": "frictionless",
+      "group": "saved",
+      "patch": {
+        "caseId": "frictionless",
+        "analysis.segments": 8,
+        "contact.muUpper": 0,
+        "contact.muLower": 0,
+        "loads.mode": "rotation",
+        "loads.vertical_kN": 0.05,
+        "loads.reverse": "yes",
+        "analysis.maxAngle_deg": 0.05
+      },
+      "expect": "PASS"
+    },
+    {
+      "id": "reversal",
+      "group": "saved",
+      "patch": {
+        "caseId": "reversal",
+        "analysis.segments": 8,
+        "contact.muUpper": 0.3,
+        "contact.muLower": 0.3,
+        "loads.mode": "rotation",
+        "loads.vertical_kN": 0.05,
+        "loads.reverse": "yes",
+        "analysis.maxAngle_deg": 0.05
+      },
+      "expect": "PASS"
+    },
+    {
+      "id": "rigid",
+      "group": "saved",
+      "patch": {
+        "caseId": "rigid",
+        "analysis.segments": 8,
+        "geometry.memberModel": "Rigid reference"
+      },
+      "expect": "PASS"
+    },
+    {
+      "id": "segments-16",
+      "group": "saved",
+      "patch": {
+        "analysis.segments": 16
+      },
+      "expect": "PASS"
+    },
+    {
+      "id": "segments-24",
+      "group": "saved",
+      "patch": {
+        "analysis.segments": 24
+      },
+      "expect": "PASS"
+    },
+    {
+      "id": "segments-32",
+      "group": "saved",
+      "patch": {
+        "analysis.segments": 32
+      },
+      "expect": "PASS"
+    },
+    {
+      "id": "left-right",
+      "group": "extra",
+      "patch": {
+        "analysis.segments": 8,
+        "preload.schedule": "left-right"
+      },
+      "expect": "PASS"
+    },
+    {
+      "id": "torque",
+      "group": "extra",
+      "patch": {
+        "analysis.segments": 8,
+        "loads.mode": "torque",
+        "loads.vertical_kN": 0.05,
+        "loads.torque_kNm": 0.02
+      },
+      "expect": "PASS"
+    },
+    {
+      "id": "coupled-ring",
+      "group": "extra",
+      "patch": {
+        "analysis.segments": 8,
+        "geometry.carrierModel": "Coupled ring reference",
+        "geometry.carrierHarmonics": 8
+      },
+      "expect": "PASS"
+    },
+    {
+      "id": "guide-clearance",
+      "group": "extra",
+      "patch": {
+        "analysis.segments": 8,
+        "contact.guideClearance_mm": 0.5,
+        "loads.mode": "rotation",
+        "loads.vertical_kN": 0.05,
+        "analysis.maxAngle_deg": 0.2
+      },
+      "expect": "PASS"
+    },
+    {
+      "id": "coupled-seat",
+      "group": "refusal",
+      "patch": {
+        "analysis.segments": 8,
+        "materials.seatCoupling": "Coupled axial compliance"
+      },
+      "expect": "NOT_COMPARABLE"
+    }
+  ]
+}
