@@ -1,3 +1,4 @@
+import {caseAuthority,mountCaseAuthority,registerEvidenceImporter} from './case-authority.mjs';
 import {refreshDesignBenchmark} from './analytical-benchmark-check.mjs';
 import {setupEmpiricalFEABenchmarks} from './empirical-fea-benchmark-view.mjs';
 import {renderFEASharedInputs} from './fea-shared-inputs.mjs';
@@ -101,7 +102,7 @@ function renderBand(host,b,i){
  action(d,'Remove band',()=>state.bands.splice(i,1));
 }
 function render(){
- const badge=$('benchmark-design-origin');if(badge){badge.hidden=!state.benchmarkOrigin;badge.textContent=state.benchmarkOrigin?`Loaded benchmark ${state.benchmarkOrigin.kind} · NPS ${state.benchmarkOrigin.nps}. ${state.benchmarkOrigin.notes.join(' ')}`:'';}
+ const badge=$('benchmark-design-origin');if(badge){badge.hidden=!state.benchmarkOrigin;badge.textContent=state.benchmarkOrigin?`${state.bands?.some(b=>b.benchmarkDerivation)?'Benchmark-derived design — source-specific values released; review retained structural loads and geometry.':'Loaded historical benchmark'} ${state.benchmarkOrigin.kind} · source NPS ${state.benchmarkOrigin.nps}. ${state.benchmarkOrigin.notes.join(' ')}`:'';}
  for(const id of ['source','project-material','bands','loads','offset','service-model','coupled-settings','section','web','weld-allow','welds','shoe-cuts','structural-template'])$(id).replaceChildren();
  textField($('source'),state.source,'drawing','Drawing number / revision');textField($('source'),state.source,'variant','Shoe type / configuration');textField($('source'),state.source,'material','Material / interface basis');textField($('source'),state.source,'reference','Source or calculation reference');const family=field($('project-material'),state.source,'pipeMaterial','Actual pipe material family',[['','Unspecified'],['CS','CS'],['LTCS','LTCS'],['SS','SS'],['DSS','DSS'],['CuNi','CuNi'],['other','Other / specified separately']]);family.addEventListener('change',()=>{if(state.serviceModel==='empirical')state.bands.forEach(b=>followMaterialSeries(b,library,state.source.pipeMaterial));render()});field($('source'),state.source,'designTemperatureC','Actual design temperature (°C)');textField($('source'),state.source,'interface','Actual liner / foil / interface basis');field($('source'),state.source,'foilMaterial','Actual interface foil material',[['','Unspecified'],['SS','Stainless steel'],['none','No foil'],['other','Other']]);fields($('source'),state.source,[['foilThicknessMm','Actual foil thickness (mm)'],['foilProjectionLeftMm','Foil projection left (mm)'],['foilProjectionRightMm','Foil projection right (mm)']]);
  $('source').onchange=render;
@@ -219,7 +220,9 @@ function refreshSourceReport(){const host=$('source-report');const status=$('dat
 function download(name,payload){const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=el('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),0)}
 function isObject(v){return v&&typeof v==='object'&&!Array.isArray(v)}
 function validCase(v){return isObject(v)&&v.schema==='CL-A1.R02'&&(!v.serviceModel||['independent','coupled','empirical'].includes(v.serviceModel))&&(!v.coupled||isObject(v.coupled))&&isObject(v.source)&&isObject(v.loads)&&isObject(v.section)&&(!v.web||isObject(v.web))&&Array.isArray(v.offset)&&v.offset.length===3&&Array.isArray(v.bands)&&v.bands.every(b=>isObject(b)&&isObject(b.geometry)&&isObject(b.installation)&&Object.hasOwn(modeFields,b.installation.mode)&&(!b.contactModel||['membrane','local'].includes(b.contactModel))&&(!b.local||isObject(b.local))&&(!b.lugs||(Array.isArray(b.lugs)&&b.lugs.length===2&&b.lugs.every(isObject)))&&Array.isArray(b.splits)&&b.splits.length===2&&b.splits.every(s=>Array.isArray(s)&&s.every(isObject)))&&(!v.structuralCriterion||isObject(v.structuralCriterion))&&Array.isArray(v.welds)&&v.welds.every(isObject)}
-$('source-import').onchange=async e=>{try{const next=parseSource(await e.target.files[0].text());library=next;state.sourceLibrary=next;refreshSourceReport();stale();render()}catch(err){warning($('source-report'),err.message)}finally{e.target.value=''}};
+function attachSourceEvidence(raw){const next=parseSource(raw);library=next;state.sourceLibrary=next;refreshSourceReport();stale();render();caseAuthority(document).imported('catalogue','loaded');}
+registerEvidenceImporter(document,'catalogue',(data,raw)=>data?.schema==='CL-A1.source.v1'||data?.schema==='CL-A1.source.legacy-r01'||(!data&&raw.includes('const CL_DATA = '))||(!data?.schema&&Array.isArray(data?.drawing)),(_,raw)=>attachSourceEvidence(raw));
+$('source-import').onchange=async e=>{try{attachSourceEvidence(await e.target.files[0].text())}catch(err){warning($('source-report'),err.message)}finally{e.target.value=''}};
 $('distribute').onclick=()=>{try{if(state.bands.some(b=>b.contactModel!=='local'||b.local?.serviceMode!=='force'))throw Error('Choose local contact and absolute band force for both bands.');const d=distributeTwoBands(state.loads,state.bands.map(b=>b.local.stationX));d.forEach((v,j)=>Object.assign(state.bands[j].local,v));stale();render()}catch(e){warning($('output'),e.message)}};
 $('add-band').onclick=()=>{state.assemblyBasis='independent';state.bands.push(blankBand());stale();render()};
 $('add-weld').onclick=()=>{state.welds.push({});stale();render()};
@@ -249,5 +252,6 @@ setupEmpiricalFEABenchmarks(document);
 setupWorkspaceUI(document);
 document.addEventListener('fea-receipt-change',queueIllustrations);
 const included=$('embedded-source-library');
-if(included){const attach=()=>{try{library=parseSource(included.textContent);state.sourceLibrary=library;refreshSourceReport();stale();render()}catch(e){warning($('source-report'),e.message)}};$('restore-catalogue').hidden=false;$('restore-catalogue').onclick=attach;attach();}else refreshSourceReport();
+if(included){const attach=()=>{try{attachSourceEvidence(included.textContent)}catch(e){warning($('source-report'),e.message)}};$('restore-catalogue').hidden=false;$('restore-catalogue').onclick=attach;attach();}else refreshSourceReport();
+mountCaseAuthority(document);
 showQuickResults($('quick-results'),null,fmt);render();
