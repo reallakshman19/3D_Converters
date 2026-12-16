@@ -63,6 +63,11 @@ with sync_playwright() as p:
             check(label+"-accepted-work-endpoints",all(not s.get("workUnmatchedKeys") for s in steps))
             check(label+"-signed-section-recovery",all(isinstance(v.get("signedNormalFibres",{}).get("peakAbsNormal_MPa"),(float,int)) for s in steps for k in ["crown","shank","thread"] if (v:=(s.get("sectionAudit") or {}).get(k))))
             row["finalSection"]={k:steps[-1]["sectionAudit"].get(k) for k in ["crown","shank","thread","net"]}
+            m=(r.get("final") or {}).get("memberPath")
+            row["memberPath"]=m
+            if q["geometry"]["memberModel"]=="Flexible beam":
+                check(label+"-M1-free-node-balance",bool(m and m["maxFreeForce_N"]<=q["analysis"]["forceTol"] and m["maxFreeMoment_Nmm"]<=q["analysis"]["forceTol"]*q["geometry"]["carrier_od"]/2))
+            check(label+"-physical-cut-moment",all(v["cutMoment_Nmm"]==-v["moment_Nmm"] for v in row["finalSection"].values() if v and v.get("signedNormalFibres")))
             row["finalFlange"]=steps[-1]["sectionAudit"].get("flange")
             row["finalHardware"]=steps[-1]["sectionAudit"].get("hardware")
             raw=[(i,p) for i,s in enumerate(steps) for p in s["contacts"] if p["slip"] and p["normal"]>0 and not p["open"]]

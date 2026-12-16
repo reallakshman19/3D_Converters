@@ -33,6 +33,10 @@ jobs:
           node converters/engineering-calculations/common-fea/contact-verification.cjs > pu-a1-external-benchmark-evidence/common-fea-component.json
       - name: Verify shared response and profile actual ring recovery
         run: node converters/engineering-calculations/common-fea/response-verification.cjs > pu-a1-external-benchmark-evidence/response-replay.json
+      - name: Actual stage restart and whole-solver profiling
+        run: node converters/engineering-calculations/common-fea/history-verification.cjs > pu-a1-external-benchmark-evidence/history-verification.json
+      - name: Source-conditioned ring resolution sensitivity
+        run: node converters/engineering-calculations/common-fea/ring-resolution.cjs > pu-a1-external-benchmark-evidence/ring-resolution.json
       - name: Check standalone source bundle
         run: python converters/engineering-calculations/supports/pu-a1-external/bundle-external-benchmarks.py
       - name: Execute independent mechanism verification
