@@ -3,6 +3,7 @@ on:
   push:
     branches: [feat/pu-a1-integrated-failure-audit-b1]
     paths:
+      - 'converters/engineering-calculations/supports/pu-a1-r10.html'
       - 'agents/pu-a1-b5b-browser.py'
       - '.github/workflows/pu-a1-pr458-browser-evidence.yml'
   workflow_dispatch:

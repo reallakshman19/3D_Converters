@@ -9,17 +9,17 @@
 | PR | 458 — draft, unmerged |
 | Branch | feat/pu-a1-integrated-failure-audit-b1 |
 | Base | 187a28d137196b2aef28cafa04f327964729ea3f |
-| Production checkpoint | IR2-D consolidated commit containing this report (parent 6e6a00334b2f53b6a6d0f6c47cbea52257feb821) |
+| Production checkpoint | 21235b9d763906f1a734ad379a32fa6a21be7235 (unchanged by release-evidence commit) |
 | Production blob | 771b0174b9383e0c0ab6169dd349f70515a99ac6 |
-| Evidence checkpoint | https://drive.google.com/file/d/1eK4L4iT7zKjlA6PkZZV--Vf9oH-Wv2KU/view |
-| Current HEAD | Resolve live branch; IR2-D production and report in one commit |
-| Current stage | Stage 11 — IR2-D transverse and longitudinal reduced references |
-| Last completed stage | Stage 10 — IR2-C |
-| Engineering status | Six joint and 12 assembly references verified, 47 source and 15 Chromium checks; coupled 3D joint/sharing remains unqualified |
-| Exact next action | IR2-E consolidated browser and engineering regression; retain open physical scope and no capacity credit from reference models |
+| Evidence checkpoint | https://drive.google.com/file/d/18bTrm96qlIF7vHafCFUyDgyBjqZyIVoh/view |
+| Current HEAD | Resolve live branch; IR2-E evidence/workflow-only commit after 21235b9d763906f1a734ad379a32fa6a21be7235 |
+| Current stage | Stage 12 — IR2-E final integrated regression and merge preparation |
+| Last completed stage | Stage 11 — IR2-D |
+| Engineering status | Exact production: 31/31 browser paths, 279/279 assertions, 18/18 dimensions, 48/48 figures, 168/168 targeted source checks, 14/14 original IR families. Conditional engineering release; 19 historical CI failures disclosed |
+| Exact next action | Reconcile newly triggered PU-A1 workflow receipts and present exact-head recommendation; owner Approved required for merge |
 
 ### Handover in 60 seconds
-IR2-D adds optional compression-only annular seat recovery to actual planar axial actions in both workers, and explicit signed linear multi-plane reference with editable fields/JSON, export and no automatic plane-load transfer. Six independent joint integration references and 12 independent assembly matrix references, 47/47 source and 15/15 Chromium checks; actual 40 N service path completed in 12 increments. No capacity credit or equilibrium feedback from transverse reference; signed multi-plane sharing is conditional rigid longitudinal distributor, not coupled 3D contact. Highest risks: measured stiffness, retention, actual plane geometry and local/3D compatibility. Next IR2-E consolidated regression. No merge.
+IR2-E exact production 21235b9d763906f1a734ad379a32fa6a21be7235, blob 771b0174b9383e0c0ab6169dd349f70515a99ac6. Fresh actual Chromium: 31 paths/279 assertions, 1808 increments, 18 dimensions, 48 equation views; 3 other modes; 36 targeted UI checks; 168 targeted source assertions and original independent 14 families pass. Partial low-preload remains partial. Five original IR findings corrected; fit/compliance and shell/3D qualification remain open with explicit reduced references and warnings. 19 existing workflow failures inspected; environment, historical scope, and other subsystem assertions, not a green repository claim. Two PU-A1 workflow triggers now include production HTML. No solver changes. Highest remaining release risk: scope interpretation or a changed main/head. Present exact-head result, no merge/deployment until Approved.
 
 ## 1. Mission and engineering intent
 Preserve actual carrier/supported roles and upward nut reaction path; no small-pipe restraint or automatic second-nut load capacity. Distinguish contact event, strength crossing, displacement, and numerical termination. Reuse the existing corotational beam/contact law, no third independent solver. Keep legacy empirical mode labeled historical. Source/concept note: https://docs.google.com/document/d/1yfOklOXZ0MHeP9NAMWXCVHBj31Qh1V1Wb4iHgBgc-hM/edit
@@ -29,22 +29,22 @@ Preserve actual carrier/supported roles and upward nut reaction path; no small-p
 |---|---|---|---|---|
 | Axial nut seating | Critical | VALIDATED | B1/B1-R | Open and reclose in both kernels |
 | Installation strip independence | Critical | VALIDATED | B1 | Physical bearing width; CF05 |
-| EQ01–03/06 illustrations | High | IMPLEMENTED | B1 | Source correction; browser pending |
+| EQ01–03/06 illustrations | High | VALIDATED | IR2-E | 48 fresh views across all 24 topics; no SVG text overflow |
 | Coupled finite rotation + flexible M1 | Critical | VALIDATED | B1-R | 12 paths at 2 kN/leg, 277 increments, 7 required falsifiers and extra checks; conditional planar model |
 | Original fitted μ=.30 low preload | High | INVESTIGATING | B1-R | Small displacement nearly saturates at 247.49/247.55 N; coupled residual termination at 206.38/205.06 N |
 | Actual section stress and flange/rod compatibility | Critical | IMPLEMENTED | B2 | 18 paths, hand screens and offset moment validated; true plate/washer compatibility pending B3 |
 | Rod stress mesh convergence | High | VALIDATED | B3 | Three selected cases at 24/48/96; 48/96 crown max .76%, thread 1.64%; broader configurations pending |
 | Hardware nominal checks | High | VALIDATED | B3 | 18 paths, 36 leg checks for each critical mechanism |
-| EQ08–12 | High | IMPLEMENTED | B3 | Source diagrams; browser pending |
+| EQ08–12 | High | VALIDATED | IR2-E | Actual views |
 | Transverse plate/washer contact | Critical | IN_PROGRESS | B3 | Optional condensed stiffness sensitivity only; true feedback unresolved |
-| EQ04/05/07/13/14 | High | IMPLEMENTED | B2 | Source SVG revised, browser pending |
+| EQ04/05/07/13/14 | High | VALIDATED | IR2-E | Actual views |
 | Carrier shell and global piping | Critical | IMPLEMENTED | B4 | 12 paths, analytical ring/span screens; shell width and feedback not validated |
-| EQ23–24 | High | IMPLEMENTED | B4 | Source diagrams and navigation added |
+| EQ23–24 | High | VALIDATED | IR2-E | Actual views |
 | Local carrier shell qualification | Critical | IN_PROGRESS | B4/B5/IR | One-way ring approximation; external shell benchmark and effective width pending |
 | B5 source-kernel integration | Critical | VALIDATED | B5-A | 18 post-fix paths, 832 increments, 144 checks; prior B4 12 paths, 896 increments, 9 assertions |
 | Pickup worker kernel replay | High | VALIDATED | B5-B | 8 paths, 333 increments, 64 checks |
-| Browser visual replay and full mechanism figure register | High | VALIDATED | B5-B | 31/31, 279/279, 48 captures, 3 mode exports; ISS-010/011 open |
-| Coupled preload and installed state transfer | High | VALIDATED | B5-B | 4 coupled paths, 4 transfer paths, 2 unknown cases and 2 scalar probes; actual source |
+| Browser visual replay and full mechanism figure register | High | VALIDATED | IR2-E | 31/31, 279/279, 48 views, 3 modes; zero page errors |
+| Coupled preload and installed state transfer | High | VALIDATED | IR2-E | Actual Chromium matched receipt, 1500N/leg target, stale changed-wall rejection |
 
 | IR2 correctness fixes | Critical | VALIDATED | IR2-A | 36 targeted, 53 browser, 279 regression assertions |
 | Crown fit and stiffness sensitivity | High | INVESTIGATING | IR2-B | 12 paths and five load points; measured fit/compliance unknown |
@@ -59,6 +59,9 @@ Preserve actual carrier/supported roles and upward nut reaction path; no small-p
 | IR2-D reduced transverse annular seat | High | VALIDATED | IR2-D | 6 independent quadrature references; explicit stiffness, no capacity credit |
 | IR2-D longitudinal elastic sharing | High | VALIDATED | IR2-D | 12 independent matrix cases; signed uplift warnings |
 | Physical three-dimensional connection and sharing | Critical | INVESTIGATING | IR2-D | Explicit reference only, actual stiffness/retention unknown |
+
+| Final integrated regression | Critical | VALIDATED | IR2-E | Fresh 31/279/18/48 plus 168 source/36 targeted UI and 14 IR families |
+| Release workflow trigger reconciliation | High | IMPLEMENTED | IR2-E | Include production path in two PU-A1 workflows; fresh CI artifact not yet retrieved |
 
 ## 3. Engineering Item Register
 | ID | Priority | Status | Summary | Current PR? |
@@ -97,7 +100,7 @@ Preserve actual carrier/supported roles and upward nut reaction path; no small-p
 
 | IR2-ISS-001 | Critical | VALIDATED | Rigid crown false PASS; all RG copies and exported event | Yes |
 | IR2-ISS-002 | High | INVESTIGATING | Fit/penalty sensitivity; 12 paths, physical source not established | Yes |
-| IR2-ISS-003 | High | IN_PROGRESS | Pressure ring displacement validated; coupled shell/pressure stress not qualified | Yes |
+| IR2-ISS-003 | High | IN_PROGRESS | Pressure-sensitive reduced ring feedback verified; full shell/contact stress and effective width remain unqualified | Yes |
 | IR2-ISS-004 | High | VALIDATED | Owner reopened residual preload uncertainty; five unload angles in both scalar copies | Yes |
 | IR2-ISS-005 | Medium | VALIDATED | Missing engagement stays null; explicit zero distinct, neither gives capacity | Yes |
 | IR2-ISS-006 | Medium | VALIDATED | Flexible preload scope and warning/history persistence, receipt audits | Yes |
@@ -116,6 +119,10 @@ Preserve actual carrier/supported roles and upward nut reaction path; no small-p
 | IR2D-ISS-001 | Medium | VALIDATED | Existing Loads table overflow 523px at 390px viewport corrected with scroll wrapper; new panel responsive | Yes |
 | IR2D-RISK-001 | High | INVESTIGATING | Explicit rod and seat stiffness not measured; no plate/shell axial feedback or actual 3D sharing | Yes |
 | IR2D-DEC-001 | High | ACCEPTED | Preserve primary planar criteria and historical blank seat reference; no stress/capacity credit or unsupported stiffness/default | Yes |
+
+| IR2E-ISS-001 | High | IMPLEMENTED | PU-A1 evidence workflows did not trigger on production HTML edits; scoped path triggers corrected | Yes |
+| IR2E-RISK-001 | High | INVESTIGATING | 19 failing prior exact-head workflows; logs show unsupported Chromium, historical scope checks and other subsystem assertions; no full main failure baseline | Yes |
+| IR2E-DEC-001 | High | ACCEPTED | Release conditional engineering study; no optional solver expansion or physical capacity claim | Yes |
 
 ## 4. Validation
 B1 evidence retained in agents/pu-a1-b1-falsifiers.mjs and agents/pu-a1-b1-evidence.json (140 states, 38 open, 10/12 paths). B1-R exact production evidence: agents/pu-a1-b1r-falsifiers.mjs and agents/pu-a1-b1r-evidence.json. All 12 new coupled paths at 2 kN initial force/leg, 0.3 kN payload, nominal/fitted, μ=.3/.6/1, 12/24 crown divisions and gravity converge; 277 accepted increments. Max independent force residual 0.000772257 N; max moment residual 0.031146631 Nmm. Five critical and three general assertions use coupled flexible kernel, plus HB01 independent actual deformed overhang section moment 28484.999928694 Nmm vs FE 28484.999928707 Nmm. CF05 compares installation gross M1 and rod stresses; earlier B1 CF05 verifies local strip. Two actual nut opening/reseating cycles at 1 and 2 kN preload. Installed state signature equivalent coincident load positions invariant, changed location invalidates. Original low-preload coupled paths remain unresolved, last states 206.375 and 205.057 N. Do not conflate 2 kN benchmark with original 0.97217 kN case. Small-displacement saturation receipt 99.9987/99.9995% at 247.489/247.551 N. Actual browser source not accessible from local runtime (GitHub DNS resolution failure); source scripts parsed and real kernels executed. No installed allowable or external validation asserted.
@@ -155,11 +162,11 @@ Exact coupled preload and transfer source checks: agents/pu-a1-b5b-preload-falsi
 Run 49565230185 job 152615486878 checked out 41687959e12ea3b7efd9f6b9e5190e34acfcb4ed; production blob 000d46a9323147662d7b57cb046c96f9ac531280 unchanged. Actual artifact 16892133184 downloaded and independently ZIP-inspected: 152 files, 27,657,792 bytes, SHA256 75c9c4b8d4ebd8bbc657681fb26db39817f644f9b4fb377a88c86f86fa0dcb55 matches CI. Shared Drive https://drive.google.com/file/d/1EoihHwAGNSlqe-DQ7qd2Zp0INFh1dNoo/view . Receipt: 31/31 browser cases, 1808 accepted increments, 30 completed selected paths and one retained partial diagnostic; 9 assertion families x31 =279/279; 48/48 desktop/mobile equation navigation/captures; 31 JSON result, 31 CSV, 31 saved cases and reopen verified; 3/3 additional mode JSON exports; zero page errors; 54 screenshots total. Low-preload last accepted payload 206.367183856 N, 80 increments, termination residual .0059390 N; not physical limit. ISS-009 harness correction validated, no production solver change. ISS-010/011 remain documented figure and PL scope/history corrections for consolidated review. Full coupled preload UI not replayed, source/transfer only. B5 integrated scope complete with stated limitations, next IR onboarding subject to owner confirmation, no capacity or merge claim.
 
 ## 5. Next five tasks
-1. IR2-E — 31 actual browser cases, 18 dimensional checks, 48 equation views and 14 falsifier families; include IR2-B/C/D regressions.
-2. IR delta — reconcile seven findings, 20 WPs and 14 mechanisms against independent review and current exact source.
-3. Physical evidence reconciliation — measured fit, contact/seat stiffness and preload retention; disposition of actual 3D shell/joint/load sharing, 6 references and 12 assembly cases already available as conditional benchmarks.
-4. Release reconciliation — exact-head standalone/evidence and applicable CI; owner approval only.
-5. Deployment verification — only following explicit Approved merge; 31-path and UI regression receipt.
+1. Review exact-head PU-A1 CI job steps and two artifact receipts; verify unchanged production blob and base.
+2. Present final approval recommendation and disposition for seven findings/20 WPs/14 mechanisms.
+3. Only after explicit Approved, merge PR458 into main at verified current head, not PR457.
+4. Verify deployment run, published source hash, 3 calculation modes plus RG/PL, desktop/mobile and exports.
+5. Record merged SHA, deployment evidence, rollback reference and residual physical scope; stop PR458 scheduler.
 
 
 ### Owner UI request — failure mechanism illustration and technical writeup audit
@@ -183,3 +190,9 @@ Parent cdd20fe772a4bab9d914a6d01c46bac47c91143c; production blob 8153aa1cb875df5
 
 ## IR2-D — Transverse and longitudinal reduced references, 15 December 2026
 Parent 6e6a00334b2f53b6a6d0f6c47cbea52257feb821; production blob 771b0174b9383e0c0ab6169dd349f70515a99ac6; HTML SHA256 fd2d8f3d9b4da6a9560992ed4e6cc750bafb1105e32131f2094b03eb6d6d2a2b (1,286,883 bytes). HTML https://drive.google.com/file/d/1PaDR1JGe0ZTE3qy029xN_DkbTrJmCzeq/view ; evidence https://drive.google.com/file/d/1eK4L4iT7zKjlA6PkZZV--Vf9oH-Wv2KU/view (23 files, SHA256 cdb9eae4952c9551c24d95359f9670119ae0549abde52969a55ec69efcfc5c46). Existing one-way full-contact sensitivity cannot resolve partial seating. Added explicitly entered transverseSeatK N/mm³ in both worker hardware audits; transverseK is rod-only rotational stiffness when new seat field entered, otherwise historical combined stiffness; blank preserves legacy calculation and receipt identity. Exact circular-segment annular pressure integrals with compression-only max(0,k(delta+beta*x)), P and M equilibrium and theta0=M/Kf+M/Kr+beta. No tensile pressure or capacity credit, actual accepted axial forces feed recovery only; primary flange/rod decisions and equilibrium unchanged. Independent SciPy strip quadrature+root solve 6 cases: full M535.634 Nmm; partial M10845.859 Nmm, contact fraction .3599297962, peak12.511670487 MPa vs mean2.148971056; reversal -10845.859; soft61.842587; free0; open0. Max axial residual 2.274e-13 N; angle residual 1.041e-17 rad. Actual flexible M1 .04kN payload 12 steps, left/right axial837.120894/1156.822462 N, added recovery M296.076575/409.150022 Nmm, primary flange69.585674/96.160867 MPa vs conditional68.660435/94.882273 (<1.33% reduction, no benefit credit). No full plate/washer or 3D rod compatibility. New explicit longitudinal common rigid distributor reference in Loads, signed incremental vertical and torsional stiffness plus position/offset and load arrays; 12 matrix reference cases, e.g. two eccentric250/750N; three uneven200/600/200N (80% increase vs equal); offset416.667/166.667/416.667N; out-of-span -666.667/333.333/1333.333N flagged uplift. Max force residual2.274e-13N and moment1.456e-11Nmm. Independent torque distribution and signed elastic reaction, no unilateral plane contact or inferred retention; no automatic transfer to FEA. User-editable structured rows plus JSON, export, case persistence. Blank input not invented. 47/47 source assertions (eight critical and six general families), 15/15 actual Chromium checks including case reopen, exports, worker parity, legacy invariance, mobile width390/390. Initial mobile test found legacy Loads table overflow (baseline523px on390px); corrected localized wrapper, structured rows responsive, final actual browser no page errors. Initial JSON/structured blur reflow corrected before final replay. Earlier 31 browser regression and 48 equation views not rerun here. Actual physical fit/compliance, retained preload, axial shell feedback, coupled 3D load sharing and local plate stress remain open. No merge/deployment. Next IR2-E consolidated regression.
+
+
+## IR2-E — Final integrated regression and merge preparation, 16 December 2026
+Exact tested production 21235b9d763906f1a734ad379a32fa6a21be7235; blob 771b0174b9383e0c0ab6169dd349f70515a99ac6; SHA256 fd2d8f3d9b4da6a9560992ed4e6cc750bafb1105e32131f2094b03eb6d6d2a2b, 1286883 bytes. Base/main 187a28d137196b2aef28cafa04f327964729ea3f; rollback blob 817c8b94685616885f1a1b276258ecca777f9b25. Evidence https://drive.google.com/file/d/18bTrm96qlIF7vHafCFUyDgyBjqZyIVoh/view (294 members, 38625346 bytes, SHA256 d17d8ab30b25f00eaf7ed98e6aa669cbfbd326d593752767c56054d4c57986b6, ZIP CRC and manifest verified; Drive checksum matches). Exact standalone Linux Chromium set_content and Node worker, not D: or deployed candidate. 31/31 archived RG browser cases, 279/279 assertions, 1808 increments; status/count/endpoint match 31/31, force <=0.000575937 N, moment <=0.00964282 Nmm, zero page errors; 30 completed + 1 partial at 0.20636718385649147 kN (80 increments), no physical capacity interpretation. Importer adds blank guide_B_mm; harness explicitly verifies only this additive normalization, all original case values preserved. 18/18 dimension checks, 48/48 views (zero SVG text overflow), empirical/present/scalar actual exports 3/3; targeted actual UI B/C/D 10+11+15=36/36. Fresh 36+30+55+47=168/168 source assertions, eight guide/12 ring/six seat/12 assembly cases. Original IR 14/14 (9 critical/5 general) replayed: 1240 accepted noninstallation states, max force .000730712 N, moment .097995628 Nmm, zero Coulomb excess; max penalty penetration .7340132 mm, not calibrated. CF07 actual WARNING crown criterion, CF08 pressure-ring reduced limit, CF09 five original scalar unloading intervals corrected. GF04 actual preload 1499.999999988/1500.000000003 N, matched state exact node/friction/force/stress/contact parity, residual 1.044e-7 N; changed wall rejects receipt. GF05 null engagement no credit. No fresh independent agent review implied: original independent benchmarks and postprocessing replayed by producer.
+Seven IR finding disposition: 001/004/005/006 validated, 007 done; 002 physical crown fit/penalty unresolved though independent input and reference validated; 003 reduced modal feedback validated, actual 3D local stress/effective width unresolved. 20 WP reconciliation (not 20 physical qualifications): WP01 rotation conditional; 02 lower separation and 03 unilateral nut seating validated; 04 M1 gross bending verified for tested boundary; 05 rotation/sag conditional; 06 crown criterion corrected; 07 root conditional section screen; 08 reduced annular seat recovery (no equilibrium feedback); 09/10 nominal male/female stripping arithmetic; 11 mean bearing and conditional partial seat; 12 hole tearout projection screen; 13 punching footprint screen; 14 flange-width assumption not plate-derived; 15 net-section screening, no rupture reference; 16 pressure ring feedback conditional, 3D shell/local indentation open; 17 global carrier span analytical reference; 18 signed longitudinal sharing reference, no automatic FEA allocation; 19 second nut no capacity credit, retained preload unknown; 20 actual torsion/lateral/spatial connection open. Fourteen mechanism figures all represented in 24 equation topics; no claim all mechanisms physically qualified. No measured actual geometry/contact/preload data; no further optional solver expansion. Original owner load path maintained.
+CI: prior exact head 32 pull_request runs, 13 success/19 failure. Examined job steps for all failed runs and representative failure logs for each; unsupported ubuntu26.04 Chromium, XML-CII source/docs mirrors and existing runtime/cache assertions, historical qualification-only scope checks (835 explicitly lists PU-A1 files, 884/905 compare historical stacks). Main push run 49528858343 successful deployment; no complete comparable main PR-event failure baseline. Do not claim all failures pre-existing/green or modify unrelated CI. Two branch-specific evidence workflows monitor only script/workflow paths; add actual production HTML path to each in this evidence-only commit. Non-gating browser workflow requires actual job receipt, not workflow conclusion alone. Main deployment .github/workflows/deploy-app-on-main.yml publishes root after main push; intended URL https://reallakshman19.github.io/3D_Converters/converters/engineering-calculations/supports/pu-a1-r10.html ; candidate not deployed. PR457 separate. No new production change or merge. Approval requested only after exact candidate evidence and honest CI disposition. No additional scheduler cycles unless needed to inspect actual outstanding CI receipts.
