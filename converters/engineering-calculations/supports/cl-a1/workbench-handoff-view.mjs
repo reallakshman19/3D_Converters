@@ -1,19 +1,21 @@
 import {liveDesignTransfer} from './fea-live-design.mjs';
-import {designHash,handoffKey,handoffReply,handoffRequest,loadHandoff,resultContext} from '../../fea-benchmarks/clamp-handoff.mjs';
+import {createHandoff,designHash,handoffKey,loadHandoff,resultContext,saveHandoff} from '../../fea-benchmarks/clamp-handoff.mjs';
 
 export function mountWorkbenchHandoff(doc,getDesign){
-  const win=doc.defaultView,host=doc.getElementById('design-panel');
+  const win=doc.defaultView,host=doc.getElementById('fea-guide-panel');
   if(!host)return;
   const add=(p,t,v)=>{const x=doc.createElement(t);if(v!==undefined)x.textContent=v;p.append(x);return x;};
-  const panel=doc.createElement('section');panel.className='catalogue-card';panel.dataset.workbenchHandoff='';host.prepend(panel);
-  add(panel,'h3','Open a band in FEA Workbench');
-  if(win.parent===win||!win.crypto?.randomUUID||!win.crypto.subtle){add(panel,'p','From this standalone view, save your CL-A1 case, then use the design file importer in Workbench → Normal Contact.');return;}
+  const panel=doc.createElement('details');panel.className='catalogue-card';panel.dataset.workbenchHandoff='';host.append(panel);
+  add(panel,'summary','Send a band to FEA Workbench');
+  add(panel,'p','Make a separate copy for detailed FEA. Your clamp design is not modified.');
+  if(!win.crypto?.randomUUID||!win.crypto.subtle){add(panel,'p','From this standalone view, save your CL-A1 case, then use the design file importer in Workbench → Normal Contact.');return;}
   const select=add(add(panel,'label','Band for Workbench'),'select');select.setAttribute('aria-label','Band for Workbench');
   const btn=add(panel,'button','Prepare selected band');btn.type='button';
+  const link=add(panel,'a');link.hidden=true;link.target='_blank';link.rel='noopener';link.dataset.workbenchCopyLink='';
   const status=add(panel,'p');status.setAttribute('role','status');
   const card=add(panel,'p');card.dataset.linkedWorkbenchResult='';card.setAttribute('aria-live','polite');
   const sourceId=win.crypto.randomUUID();
-  const drafts=new Set();let requestId=null,lastResult=null,revision=0;
+  const drafts=new Set();let lastResult=null,revision=0,copyRevision=0;
   const band=()=>select.value===''?-1:Number(select.value);
   function options(){
     const bands=getDesign().bands??[],prev=select.value;
@@ -35,33 +37,33 @@ export function mountWorkbenchHandoff(doc,getDesign){
       ' · Band '+(r.band+1)+' · '+r.accepted+' accepted steps · peak absolute torque '+Number(r.peakAbsTorqueNm.toPrecision(6))+
       ' N·m · peak absolute axial force '+Number(r.peakAbsAxialForceN.toPrecision(6))+' N'+(r.overrides.length?' · Workbench overrides: '+r.overrides.join(', '):'')+'. Numerical result, not a capacity rating.';
   }
-  select.onfocus=options;select.onchange=()=>{btn.disabled=band()<0;void renderResult();};
+  select.onfocus=options;select.onchange=()=>{copyRevision++;btn.disabled=band()<0;link.hidden=true;status.textContent='';void renderResult();};
   btn.onclick=async()=>{
-    options();const selected=band();
+    options();const selected=band(),request=++copyRevision;link.hidden=true;btn.disabled=true;
     try{
       if(selected<0)throw Error('Select the band explicitly.');
       const state=getDesign();
       const mapped=liveDesignTransfer(state,'fea-contact',{band:selected});
       const snapshot={sourceId,band:selected,input:mapped.patch,rows:mapped.receipt.rows,mu:state.bands[selected].mu};
       snapshot.sourceHash=await designHash(state,win.crypto);
-      requestId=win.crypto.randomUUID();
-      status.textContent='Preparing a read-only snapshot of Band '+(selected+1)+'…';
-      win.parent.postMessage({type:handoffRequest,requestId,snapshot},win.location.origin);
+      if(request!==copyRevision||selected!==band())return;
+      const record=createHandoff(win.crypto.randomUUID(),snapshot);
+      saveHandoff(win.localStorage,record);drafts.add(record.id);
+      const url=new URL('../../../../index.html',import.meta.url);url.searchParams.set('feaDraft',record.id);
+      link.href=url.href;link.textContent='Open Band '+(selected+1)+' copy in FEA Workbench';link.hidden=false;
+      status.textContent='Copy ready. Open the link to keep this design open.';
     }catch(error){status.textContent=error.message;}
+    finally{btn.disabled=band()<0;}
   };
-  win.addEventListener('message',e=>{
-    if(e.origin!==win.location.origin||e.source!==win.parent||e.data?.type!==handoffReply||e.data.requestId!==requestId)return;
-    if(e.data.error){status.textContent=e.data.error;return;}
-    drafts.add(e.data.id);
-    status.textContent='Copy ready. Open the Band copy link above this workspace. The original stays open.';
-  });
   win.addEventListener('storage',e=>{
     for(const id of drafts)if(e.key===handoffKey(id)){
       const r=loadHandoff(win.localStorage,id);
       if(r?.result){lastResult=r;void renderResult();}break;
     }
   });
-  host.addEventListener('input',()=>{options();void renderResult();});
-  new win.MutationObserver(()=>{options();void renderResult();}).observe(doc.getElementById('bands')??host,{childList:true});
+  const design=doc.getElementById('design-panel');
+  const invalidateCopy=()=>{copyRevision++;link.hidden=true;if(status.textContent.startsWith('Copy ready'))status.textContent='Design changed. Prepare a new copy to include edits.';options();void renderResult();};
+  design?.addEventListener('input',invalidateCopy);
+  new win.MutationObserver(invalidateCopy).observe(doc.getElementById('bands')??host,{childList:true});
   options();
 }

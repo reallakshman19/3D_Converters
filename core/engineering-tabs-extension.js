@@ -1,4 +1,3 @@
-import {mountClA1HandoffHost} from './cl-a1-handoff-host.mjs';
 import { RuntimeEvents } from '../contracts/runtime-events.js';
 import { emit, on } from './event-bus.js';
 import { setActiveTab } from './state.js';
@@ -44,7 +43,6 @@ export function installEngineeringTabs(root,{draftId=null}={}) {
   const content = root?.querySelector('.app-content');
   if (!nav || !content || nav.querySelector('[data-engineering-tabs="true"]')) return () => {};
 
-  const unmountHandoff=mountClA1HandoffHost(content);
   let activeId = null;
   let activeDestroy = null;
   let renderToken = 0;
@@ -158,7 +156,6 @@ export function installEngineeringTabs(root,{draftId=null}={}) {
     cleanupActive();
     offChanged?.();
     offRendered?.();
-    unmountHandoff();
     window.removeEventListener('app:switch-tab', onWindowSwitch);
     section.remove();
   };

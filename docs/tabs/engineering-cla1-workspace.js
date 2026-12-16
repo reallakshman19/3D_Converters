@@ -11,6 +11,7 @@ export function includeClA1Workspace(definitions,families){return {
 }}
 export const CL_A1_ASSET_URL=new URL('../converters/engineering-calculations/supports/cl-a1/index.html',import.meta.url).href;
 export function renderClA1Workspace(){return `<section class="engineering-console-card engineering-console-product-card" data-cl-a1-workspace>
- <div class="engineering-console-actions"><a href="${CL_A1_ASSET_URL}" target="_blank" rel="noopener" class="engineering-console-btn">Open full workspace</a><span>R02 · Coupled membrane contact and structural screening</span></div>
- <p>Independent conditional clamp calculation. Save the case before leaving. No field-approved capacity or torque is claimed.</p>
- <iframe title="CL-A1 clamp shoe engineering" src="${CL_A1_ASSET_URL}" sandbox="allow-scripts allow-downloads allow-same-origin" loading="eager" style="display:block;width:100%;height:78vh;min-height:560px;border:1px solid #526579;border-radius:6px;"></iframe></section>`}
+ <h2>CL-A1 Clamp Shoe</h2>
+ <p>Open the full clamp workspace in a separate tab. Your current engineering workspace stays open.</p>
+ <div class="engineering-console-actions"><a href="${CL_A1_ASSET_URL}" target="_blank" rel="noopener" class="engineering-console-btn">Open CL-A1 workspace</a></div>
+ </section>`}

@@ -1,4 +1,4 @@
-"""Live app: real CL-A1 iframe to Workbench copies, no source overwrite."""
+"""Live app: direct CL-A1 to Workbench copies, no source overwrite."""
 import functools
 import http.server
 import importlib.util
@@ -26,7 +26,6 @@ def band(r,width,mu):
 
 def load_case(frame,design):
     frame.locator('#open').set_input_files({'name':'controlled-case.json','mimeType':'application/json','buffer':json.dumps(design).encode()})
-    expect(frame.get_by_label('Band for Workbench').locator('option')).to_have_count(3)
 
 
 def set_number(pane,label,value):
@@ -35,8 +34,7 @@ def set_number(pane,label,value):
 
 HOST=b"""<!doctype html><meta name="viewport" content="width=device-width"><main></main>
 <script type="module">import {renderClA1Workspace} from './tabs/engineering-cla1-workspace.js';
-import {mountClA1HandoffHost} from './core/cl-a1-handoff-host.mjs';
-const main=document.querySelector('main');main.innerHTML=renderClA1Workspace();mountClA1HandoffHost(main);</script>"""
+const main=document.querySelector('main');main.innerHTML=renderClA1Workspace();</script>"""
 def exercise(context,base,prefix,width):
     source=context.new_page()
     source.add_init_script("if (!location.search) localStorage.setItem('format-converters.activeTabId','engineering-calculations');")
@@ -48,14 +46,28 @@ def exercise(context,base,prefix,width):
     if not fallback:
         expect(source.get_by_role('button',name='Engineering Calculations',exact=True)).to_be_visible(timeout=90000)
         source.evaluate("""window.dispatchEvent(new CustomEvent('app:switch-tab',{detail:{tabId:'engineering-calculations',context:{calculationId:'SUPPORT.CL_A1.WORKSPACE'}}}))""")
-    frame=source.frame_locator('iframe[title="CL-A1 clamp shoe engineering"]')
+    launch=source.get_by_role('link',name='Open CL-A1 workspace',exact=True)
+    source.goto(launch.get_attribute('href',timeout=90000))
+    assert len(source.frames)==1
+    frame=source
     pane=frame.locator('[data-workbench-handoff]')
-    expect(pane).to_be_visible(timeout=90000)
+    expect(frame.locator('#design-panel')).to_be_visible(timeout=90000)
     original={'schema':'CL-A1.R02','serviceModel':'independent','assemblyBasis':'independent','source':{},'bands':[band(60,53,.24),band(84.15,65,.3)],'loads':load,'offset':[0,0,0],'section':{},'welds':[]}
     load_case(frame,original)
     frame.get_by_label('Interface friction coefficient',exact=True).last.fill('0.3')
     before=h.download(source,frame,'Save input case')
     assert before['bands'][1]['mu']==.3
+    def show_handoff():
+        guide=frame.locator('[data-workspace-tab="fea-guide"]')
+        if guide.is_visible(): guide.click()
+        else: frame.get_by_role('button',name='FEA Checks',exact=True).click()
+        if not pane.evaluate('(e)=>e.open'): pane.locator('summary').click()
+    def show_design():
+        tab=frame.locator('[data-workspace-tab="design"]')
+        if tab.is_visible():tab.click()
+        else:frame.get_by_role('button',name='Design',exact=True).click()
+    show_handoff()
+    expect(pane.get_by_label('Band for Workbench').locator('option')).to_have_count(3)
     expect(pane.get_by_role('button',name='Prepare selected band')).to_be_disabled()
     pane.get_by_label('Band for Workbench').select_option('1')
     pane.get_by_role('button',name='Prepare selected band').click()
@@ -107,13 +119,17 @@ def exercise(context,base,prefix,width):
     for actual,ref in zip(stored['result']['steps'],receipt['acceptedHistory']):
         assert math.isclose(actual['torque'],ref['torque']/1000,abs_tol=1e-9)
         assert math.isclose(actual['axial'],ref['axialForce'],abs_tol=1e-9)
+    show_design()
     assert h.download(source,frame,'Save input case')==before
+    show_handoff()
     # Selected band and source revision are both relevant to the original result's status.
     pane.get_by_label('Band for Workbench').select_option('0')
     expect(card).to_contain_text('earlier design or different band')
     pane.get_by_label('Band for Workbench').select_option('1')
     expect(card).to_contain_text('Linked Combined Slip result')
+    show_design()
     frame.locator('#bands').get_by_label('Band width (mm)',exact=True).last.fill('66')
+    show_handoff()
     expect(card).to_contain_text('earlier design or different band')
     path.fill('0,0')
     top.get_by_role('button',name='Link completed result to CL-A1').click()
