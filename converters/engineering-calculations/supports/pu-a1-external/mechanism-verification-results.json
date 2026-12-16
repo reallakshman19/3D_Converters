@@ -391,6 +391,354 @@
         "unitWidthSensitivity": 187.62017206973348,
         "scope": "Nonuniform composite wall, reported supplier modulus; source Eq 1 omits specimen width. Explicit 2 inch physical width, 1 inch sensitivity only. Not steel shell or fitted modulus; no accuracy pass."
       }
+    },
+    {
+      "id": "STEEL-A-MP1-12",
+      "method": "carrierAudit",
+      "quantity": "inner hoop strain at load axis",
+      "unit": "µε",
+      "inputs": {
+        "ring": "A",
+        "mp": "MP1",
+        "P_N": 12000,
+        "outerRadius_mm": 600,
+        "innerRadius_mm": 545,
+        "width_mm": 200,
+        "E_MPa": 200000,
+        "harmonics": 128
+      },
+      "reference": 88,
+      "app": 107.58176722164058,
+      "error_pct": 22.252008206409734,
+      "basis": "Conditional physical — steel ring, nominal modulus and bridge assumption",
+      "source": "https://dirros.openscience.si/Dokument.php?id=27112&lang=eng",
+      "locator": "§2.3, Table 2, Eq. 10–12",
+      "detail": {
+        "signedInnerHoop_MPa": 21.516353444328114,
+        "sourceNominalE_GPa": 200,
+        "sourceFEAAt16kN_microstrain": 144,
+        "sourceAnalyticalAt16kN_microstrain": 152,
+        "scope": "Two actual rings, three gauges rotated to load axis at two loads. E=200 GPa is source trial, not measured tensile modulus. Source bridge conversion assumes uniaxial hoop strain with transverse Poisson strain. No fit, no saddle or 3D shell capacity."
+      }
+    },
+    {
+      "id": "STEEL-A-MP2-12",
+      "method": "carrierAudit",
+      "quantity": "inner hoop strain at load axis",
+      "unit": "µε",
+      "inputs": {
+        "ring": "A",
+        "mp": "MP2",
+        "P_N": 12000,
+        "outerRadius_mm": 600,
+        "innerRadius_mm": 545,
+        "width_mm": 200,
+        "E_MPa": 200000,
+        "harmonics": 128
+      },
+      "reference": 88,
+      "app": 107.58176722164058,
+      "error_pct": 22.252008206409734,
+      "basis": "Conditional physical — steel ring, nominal modulus and bridge assumption",
+      "source": "https://dirros.openscience.si/Dokument.php?id=27112&lang=eng",
+      "locator": "§2.3, Table 2, Eq. 10–12",
+      "detail": {
+        "signedInnerHoop_MPa": 21.516353444328114,
+        "sourceNominalE_GPa": 200,
+        "sourceFEAAt16kN_microstrain": 144,
+        "sourceAnalyticalAt16kN_microstrain": 152,
+        "scope": "Two actual rings, three gauges rotated to load axis at two loads. E=200 GPa is source trial, not measured tensile modulus. Source bridge conversion assumes uniaxial hoop strain with transverse Poisson strain. No fit, no saddle or 3D shell capacity."
+      }
+    },
+    {
+      "id": "STEEL-A-MP3-12",
+      "method": "carrierAudit",
+      "quantity": "inner hoop strain at load axis",
+      "unit": "µε",
+      "inputs": {
+        "ring": "A",
+        "mp": "MP3",
+        "P_N": 12000,
+        "outerRadius_mm": 600,
+        "innerRadius_mm": 545,
+        "width_mm": 200,
+        "E_MPa": 200000,
+        "harmonics": 128
+      },
+      "reference": 93.8,
+      "app": 107.58176722164058,
+      "error_pct": 14.692715588102967,
+      "basis": "Conditional physical — steel ring, nominal modulus and bridge assumption",
+      "source": "https://dirros.openscience.si/Dokument.php?id=27112&lang=eng",
+      "locator": "§2.3, Table 2, Eq. 10–12",
+      "detail": {
+        "signedInnerHoop_MPa": 21.516353444328114,
+        "sourceNominalE_GPa": 200,
+        "sourceFEAAt16kN_microstrain": 144,
+        "sourceAnalyticalAt16kN_microstrain": 152,
+        "scope": "Two actual rings, three gauges rotated to load axis at two loads. E=200 GPa is source trial, not measured tensile modulus. Source bridge conversion assumes uniaxial hoop strain with transverse Poisson strain. No fit, no saddle or 3D shell capacity."
+      }
+    },
+    {
+      "id": "STEEL-B-MP1-12",
+      "method": "carrierAudit",
+      "quantity": "inner hoop strain at load axis",
+      "unit": "µε",
+      "inputs": {
+        "ring": "B",
+        "mp": "MP1",
+        "P_N": 12000,
+        "outerRadius_mm": 600,
+        "innerRadius_mm": 545,
+        "width_mm": 200,
+        "E_MPa": 200000,
+        "harmonics": 128
+      },
+      "reference": 94,
+      "app": 107.58176722164058,
+      "error_pct": 14.448688533660192,
+      "basis": "Conditional physical — steel ring, nominal modulus and bridge assumption",
+      "source": "https://dirros.openscience.si/Dokument.php?id=27112&lang=eng",
+      "locator": "§2.3, Table 2, Eq. 10–12",
+      "detail": {
+        "signedInnerHoop_MPa": 21.516353444328114,
+        "sourceNominalE_GPa": 200,
+        "sourceFEAAt16kN_microstrain": 144,
+        "sourceAnalyticalAt16kN_microstrain": 152,
+        "scope": "Two actual rings, three gauges rotated to load axis at two loads. E=200 GPa is source trial, not measured tensile modulus. Source bridge conversion assumes uniaxial hoop strain with transverse Poisson strain. No fit, no saddle or 3D shell capacity."
+      }
+    },
+    {
+      "id": "STEEL-B-MP2-12",
+      "method": "carrierAudit",
+      "quantity": "inner hoop strain at load axis",
+      "unit": "µε",
+      "inputs": {
+        "ring": "B",
+        "mp": "MP2",
+        "P_N": 12000,
+        "outerRadius_mm": 600,
+        "innerRadius_mm": 545,
+        "width_mm": 200,
+        "E_MPa": 200000,
+        "harmonics": 128
+      },
+      "reference": 96,
+      "app": 107.58176722164058,
+      "error_pct": 12.0643408558756,
+      "basis": "Conditional physical — steel ring, nominal modulus and bridge assumption",
+      "source": "https://dirros.openscience.si/Dokument.php?id=27112&lang=eng",
+      "locator": "§2.3, Table 2, Eq. 10–12",
+      "detail": {
+        "signedInnerHoop_MPa": 21.516353444328114,
+        "sourceNominalE_GPa": 200,
+        "sourceFEAAt16kN_microstrain": 144,
+        "sourceAnalyticalAt16kN_microstrain": 152,
+        "scope": "Two actual rings, three gauges rotated to load axis at two loads. E=200 GPa is source trial, not measured tensile modulus. Source bridge conversion assumes uniaxial hoop strain with transverse Poisson strain. No fit, no saddle or 3D shell capacity."
+      }
+    },
+    {
+      "id": "STEEL-B-MP3-12",
+      "method": "carrierAudit",
+      "quantity": "inner hoop strain at load axis",
+      "unit": "µε",
+      "inputs": {
+        "ring": "B",
+        "mp": "MP3",
+        "P_N": 12000,
+        "outerRadius_mm": 600,
+        "innerRadius_mm": 545,
+        "width_mm": 200,
+        "E_MPa": 200000,
+        "harmonics": 128
+      },
+      "reference": 92,
+      "app": 107.58176722164058,
+      "error_pct": 16.936703501783224,
+      "basis": "Conditional physical — steel ring, nominal modulus and bridge assumption",
+      "source": "https://dirros.openscience.si/Dokument.php?id=27112&lang=eng",
+      "locator": "§2.3, Table 2, Eq. 10–12",
+      "detail": {
+        "signedInnerHoop_MPa": 21.516353444328114,
+        "sourceNominalE_GPa": 200,
+        "sourceFEAAt16kN_microstrain": 144,
+        "sourceAnalyticalAt16kN_microstrain": 152,
+        "scope": "Two actual rings, three gauges rotated to load axis at two loads. E=200 GPa is source trial, not measured tensile modulus. Source bridge conversion assumes uniaxial hoop strain with transverse Poisson strain. No fit, no saddle or 3D shell capacity."
+      }
+    },
+    {
+      "id": "STEEL-A-MP1-16",
+      "method": "carrierAudit",
+      "quantity": "inner hoop strain at load axis",
+      "unit": "µε",
+      "inputs": {
+        "ring": "A",
+        "mp": "MP1",
+        "P_N": 16000,
+        "outerRadius_mm": 600,
+        "innerRadius_mm": 545,
+        "width_mm": 200,
+        "E_MPa": 200000,
+        "harmonics": 128
+      },
+      "reference": 119,
+      "app": 143.4423562955208,
+      "error_pct": 20.539795206319987,
+      "basis": "Conditional physical — steel ring, nominal modulus and bridge assumption",
+      "source": "https://dirros.openscience.si/Dokument.php?id=27112&lang=eng",
+      "locator": "§2.3, Table 2, Eq. 10–12",
+      "detail": {
+        "signedInnerHoop_MPa": 28.68847125910416,
+        "sourceNominalE_GPa": 200,
+        "sourceFEAAt16kN_microstrain": 144,
+        "sourceAnalyticalAt16kN_microstrain": 152,
+        "scope": "Two actual rings, three gauges rotated to load axis at two loads. E=200 GPa is source trial, not measured tensile modulus. Source bridge conversion assumes uniaxial hoop strain with transverse Poisson strain. No fit, no saddle or 3D shell capacity."
+      }
+    },
+    {
+      "id": "STEEL-A-MP2-16",
+      "method": "carrierAudit",
+      "quantity": "inner hoop strain at load axis",
+      "unit": "µε",
+      "inputs": {
+        "ring": "A",
+        "mp": "MP2",
+        "P_N": 16000,
+        "outerRadius_mm": 600,
+        "innerRadius_mm": 545,
+        "width_mm": 200,
+        "E_MPa": 200000,
+        "harmonics": 128
+      },
+      "reference": 118,
+      "app": 143.4423562955208,
+      "error_pct": 21.561318894509142,
+      "basis": "Conditional physical — steel ring, nominal modulus and bridge assumption",
+      "source": "https://dirros.openscience.si/Dokument.php?id=27112&lang=eng",
+      "locator": "§2.3, Table 2, Eq. 10–12",
+      "detail": {
+        "signedInnerHoop_MPa": 28.68847125910416,
+        "sourceNominalE_GPa": 200,
+        "sourceFEAAt16kN_microstrain": 144,
+        "sourceAnalyticalAt16kN_microstrain": 152,
+        "scope": "Two actual rings, three gauges rotated to load axis at two loads. E=200 GPa is source trial, not measured tensile modulus. Source bridge conversion assumes uniaxial hoop strain with transverse Poisson strain. No fit, no saddle or 3D shell capacity."
+      }
+    },
+    {
+      "id": "STEEL-A-MP3-16",
+      "method": "carrierAudit",
+      "quantity": "inner hoop strain at load axis",
+      "unit": "µε",
+      "inputs": {
+        "ring": "A",
+        "mp": "MP3",
+        "P_N": 16000,
+        "outerRadius_mm": 600,
+        "innerRadius_mm": 545,
+        "width_mm": 200,
+        "E_MPa": 200000,
+        "harmonics": 128
+      },
+      "reference": 127,
+      "app": 143.4423562955208,
+      "error_pct": 12.946737240567563,
+      "basis": "Conditional physical — steel ring, nominal modulus and bridge assumption",
+      "source": "https://dirros.openscience.si/Dokument.php?id=27112&lang=eng",
+      "locator": "§2.3, Table 2, Eq. 10–12",
+      "detail": {
+        "signedInnerHoop_MPa": 28.68847125910416,
+        "sourceNominalE_GPa": 200,
+        "sourceFEAAt16kN_microstrain": 144,
+        "sourceAnalyticalAt16kN_microstrain": 152,
+        "scope": "Two actual rings, three gauges rotated to load axis at two loads. E=200 GPa is source trial, not measured tensile modulus. Source bridge conversion assumes uniaxial hoop strain with transverse Poisson strain. No fit, no saddle or 3D shell capacity."
+      }
+    },
+    {
+      "id": "STEEL-B-MP1-16",
+      "method": "carrierAudit",
+      "quantity": "inner hoop strain at load axis",
+      "unit": "µε",
+      "inputs": {
+        "ring": "B",
+        "mp": "MP1",
+        "P_N": 16000,
+        "outerRadius_mm": 600,
+        "innerRadius_mm": 545,
+        "width_mm": 200,
+        "E_MPa": 200000,
+        "harmonics": 128
+      },
+      "reference": 125,
+      "app": 143.4423562955208,
+      "error_pct": 14.753885036416637,
+      "basis": "Conditional physical — steel ring, nominal modulus and bridge assumption",
+      "source": "https://dirros.openscience.si/Dokument.php?id=27112&lang=eng",
+      "locator": "§2.3, Table 2, Eq. 10–12",
+      "detail": {
+        "signedInnerHoop_MPa": 28.68847125910416,
+        "sourceNominalE_GPa": 200,
+        "sourceFEAAt16kN_microstrain": 144,
+        "sourceAnalyticalAt16kN_microstrain": 152,
+        "scope": "Two actual rings, three gauges rotated to load axis at two loads. E=200 GPa is source trial, not measured tensile modulus. Source bridge conversion assumes uniaxial hoop strain with transverse Poisson strain. No fit, no saddle or 3D shell capacity."
+      }
+    },
+    {
+      "id": "STEEL-B-MP2-16",
+      "method": "carrierAudit",
+      "quantity": "inner hoop strain at load axis",
+      "unit": "µε",
+      "inputs": {
+        "ring": "B",
+        "mp": "MP2",
+        "P_N": 16000,
+        "outerRadius_mm": 600,
+        "innerRadius_mm": 545,
+        "width_mm": 200,
+        "E_MPa": 200000,
+        "harmonics": 128
+      },
+      "reference": 128,
+      "app": 143.4423562955208,
+      "error_pct": 12.06434085587562,
+      "basis": "Conditional physical — steel ring, nominal modulus and bridge assumption",
+      "source": "https://dirros.openscience.si/Dokument.php?id=27112&lang=eng",
+      "locator": "§2.3, Table 2, Eq. 10–12",
+      "detail": {
+        "signedInnerHoop_MPa": 28.68847125910416,
+        "sourceNominalE_GPa": 200,
+        "sourceFEAAt16kN_microstrain": 144,
+        "sourceAnalyticalAt16kN_microstrain": 152,
+        "scope": "Two actual rings, three gauges rotated to load axis at two loads. E=200 GPa is source trial, not measured tensile modulus. Source bridge conversion assumes uniaxial hoop strain with transverse Poisson strain. No fit, no saddle or 3D shell capacity."
+      }
+    },
+    {
+      "id": "STEEL-B-MP3-16",
+      "method": "carrierAudit",
+      "quantity": "inner hoop strain at load axis",
+      "unit": "µε",
+      "inputs": {
+        "ring": "B",
+        "mp": "MP3",
+        "P_N": 16000,
+        "outerRadius_mm": 600,
+        "innerRadius_mm": 545,
+        "width_mm": 200,
+        "E_MPa": 200000,
+        "harmonics": 128
+      },
+      "reference": 122,
+      "app": 143.4423562955208,
+      "error_pct": 17.575701881574425,
+      "basis": "Conditional physical — steel ring, nominal modulus and bridge assumption",
+      "source": "https://dirros.openscience.si/Dokument.php?id=27112&lang=eng",
+      "locator": "§2.3, Table 2, Eq. 10–12",
+      "detail": {
+        "signedInnerHoop_MPa": 28.68847125910416,
+        "sourceNominalE_GPa": 200,
+        "sourceFEAAt16kN_microstrain": 144,
+        "sourceAnalyticalAt16kN_microstrain": 152,
+        "scope": "Two actual rings, three gauges rotated to load axis at two loads. E=200 GPa is source trial, not measured tensile modulus. Source bridge conversion assumes uniaxial hoop strain with transverse Poisson strain. No fit, no saddle or 3D shell capacity."
+      }
     }
   ],
   "checks": [
@@ -599,6 +947,30 @@
       "pass": true
     },
     {
+      "id": "steel-read-only-12000",
+      "pass": true
+    },
+    {
+      "id": "steel-inner-surface-12000",
+      "pass": true
+    },
+    {
+      "id": "steel-read-only-16000",
+      "pass": true
+    },
+    {
+      "id": "steel-inner-surface-16000",
+      "pass": true
+    },
+    {
+      "id": "steel-linear-load",
+      "pass": true
+    },
+    {
+      "id": "steel-source-no-fit",
+      "pass": true
+    },
+    {
       "id": "general-finite",
       "pass": true
     },
@@ -607,8 +979,8 @@
       "pass": true
     }
   ],
-  "passed": 53,
-  "total": 53,
+  "passed": 59,
+  "total": 59,
   "methods": [
     {
       "mechanism": "C01 analytical slip",
@@ -620,7 +992,7 @@
       "mechanism": "C01 nonlinear slip / seat opening",
       "method": "evaluate / coulomb",
       "url": "https://github.com/reallakshman19/3D_Converters/blob/fe86cd0e9e64758dd0b927da21e2b62d3fba2840/converters/engineering-calculations/supports/pu-a1-r10.html#L1545-L1570",
-      "scope": "No source-matched assembly; axial grouted clamp and BSEE are different load paths"
+      "scope": "Four measured band-clamp torque-slip configurations; no independently measured normal force/friction or equivalent PU-A1 fixture"
     },
     {
       "mechanism": "C02 M1 bending",
@@ -644,7 +1016,7 @@
       "mechanism": "Carrier local ring",
       "method": "carrierAudit",
       "url": "https://github.com/reallakshman19/3D_Converters/blob/fe86cd0e9e64758dd0b927da21e2b62d3fba2840/converters/engineering-calculations/supports/pu-a1-r10.html#L1456-L1479",
-      "scope": "Three closed-form and three conditional composite ring experiment comparisons"
+      "scope": "Three closed-form, three composite and twelve conditional steel-ring strain comparisons; no coupled 3D saddle"
     },
     {
       "mechanism": "Carrier pressure",
@@ -658,7 +1030,7 @@
       "id": "IOWA-AH",
       "mechanism": "C03 crown",
       "method": "sectionChecks",
-      "source": "https://www.intrans.iastate.edu/wp-content/uploads/2019/06/U-bolt_connection_loads_in_overhead_sign_supports_w_cvr.pdf",
+      "source": "https://cdn-wordpress.webspec.cloud/intrans.iastate.edu/uploads/2019/06/U-bolt_connection_loads_in_overhead_sign_supports_w_cvr.pdf",
       "locator": "Fig 12, §3.1.4",
       "observed": "1250–1750 µε installation tension, crown",
       "reason": "Approximate source narrative; retained leg forces not measured; saddle/beam fixture differs.",
@@ -668,7 +1040,7 @@
       "id": "IOWA-AV",
       "mechanism": "C03 crown",
       "method": "sectionChecks",
-      "source": "https://www.intrans.iastate.edu/wp-content/uploads/2019/06/U-bolt_connection_loads_in_overhead_sign_supports_w_cvr.pdf",
+      "source": "https://cdn-wordpress.webspec.cloud/intrans.iastate.edu/uploads/2019/06/U-bolt_connection_loads_in_overhead_sign_supports_w_cvr.pdf",
       "locator": "Fig 17, §3.1.4",
       "observed": "≈1750 µε installation tension, crown",
       "reason": "Different vertical fixture; no measured retained leg force.",
@@ -678,7 +1050,7 @@
       "id": "IOWA-BH",
       "mechanism": "C03 crown",
       "method": "sectionChecks",
-      "source": "https://www.intrans.iastate.edu/wp-content/uploads/2019/06/U-bolt_connection_loads_in_overhead_sign_supports_w_cvr.pdf",
+      "source": "https://cdn-wordpress.webspec.cloud/intrans.iastate.edu/uploads/2019/06/U-bolt_connection_loads_in_overhead_sign_supports_w_cvr.pdf",
       "locator": "Fig 27, §3.2.4",
       "observed": "≈1250 µε installation tension, crown",
       "reason": "Angle fixture; no measured retained leg force.",
@@ -688,7 +1060,7 @@
       "id": "IOWA-BH5",
       "mechanism": "C03 thread/shank",
       "method": "sectionChecks",
-      "source": "https://www.intrans.iastate.edu/wp-content/uploads/2019/06/U-bolt_connection_loads_in_overhead_sign_supports_w_cvr.pdf",
+      "source": "https://cdn-wordpress.webspec.cloud/intrans.iastate.edu/uploads/2019/06/U-bolt_connection_loads_in_overhead_sign_supports_w_cvr.pdf",
       "locator": "Fig 30, §3.2.4",
       "observed": "Significant plastic deformation near 10 kip; ultimate ≈35 kip",
       "reason": "Gauge lost function at range limit; elastic section screen cannot predict plastic fracture.",
@@ -753,8 +1125,98 @@
       "observed": "Axial shell discontinuity stresses near supports",
       "reason": "No matched numerical shell stress or contact footprint extracted; reduced ring not 3D shell.",
       "status": "Source lead"
+    },
+    {
+      "id": "TORSION-A",
+      "mechanism": "C01 rotational slip",
+      "method": "frictionReference / coulomb",
+      "source": "https://t2r2.star.titech.ac.jp/rrws/file/CTT100928923/ATD100000413/SII2025_ito_v10_revised_second.pdf",
+      "locator": "§III, Table I; Fig. 6, 7, 9",
+      "observed": "Untreated SUS304 shaft; 9.39 ± 0.1 N·m slip torque; 3.4 µm surface depth",
+      "reason": "22 mm shaft; 7 N·m clamp screw tightening, unlined untreated band. No measured normal resultant or independent friction coefficient. Band contact is not a U-bolt pickup; no inferred app prediction.",
+      "status": "Observation only"
+    },
+    {
+      "id": "TORSION-B",
+      "mechanism": "C01 rotational slip",
+      "method": "frictionReference / coulomb",
+      "source": "https://t2r2.star.titech.ac.jp/rrws/file/CTT100928923/ATD100000413/SII2025_ito_v10_revised_second.pdf",
+      "locator": "§III, Table I; Fig. 6, 7, 9",
+      "observed": "A80 blasted SUS304 shaft; 7.65 ± 0.3 N·m slip torque; 13.6 µm surface depth",
+      "reason": "22 mm shaft; 7 N·m clamp screw tightening, unlined untreated band. No measured normal resultant or independent friction coefficient. Band contact is not a U-bolt pickup; no inferred app prediction.",
+      "status": "Observation only"
+    },
+    {
+      "id": "TORSION-C",
+      "mechanism": "C01 rotational slip",
+      "method": "frictionReference / coulomb",
+      "source": "https://t2r2.star.titech.ac.jp/rrws/file/CTT100928923/ATD100000413/SII2025_ito_v10_revised_second.pdf",
+      "locator": "§III, Table I; Fig. 6, 7, 9",
+      "observed": "WA46 blasted SUS304 shaft; 5.7 ± 0.18 N·m slip torque; 24.27 µm surface depth",
+      "reason": "22 mm shaft; 7 N·m clamp screw tightening, unlined untreated band. No measured normal resultant or independent friction coefficient. Band contact is not a U-bolt pickup; no inferred app prediction.",
+      "status": "Observation only"
+    },
+    {
+      "id": "TORSION-D",
+      "mechanism": "C01 rotational slip",
+      "method": "frictionReference / coulomb",
+      "source": "https://t2r2.star.titech.ac.jp/rrws/file/CTT100928923/ATD100000413/SII2025_ito_v10_revised_second.pdf",
+      "locator": "§III, Table I; Fig. 6, 7, 9",
+      "observed": "A24 blasted SUS304 shaft; 8.33 ± 0.46 N·m slip torque; 29.74 µm surface depth",
+      "reason": "22 mm shaft; 7 N·m clamp screw tightening, unlined untreated band. No measured normal resultant or independent friction coefficient. Band contact is not a U-bolt pickup; no inferred app prediction.",
+      "status": "Observation only"
+    },
+    {
+      "id": "SMIRT21-STUD",
+      "mechanism": "Installation / C03",
+      "method": "RG.preload / sectionChecks",
+      "source": "https://repository.lib.ncsu.edu/server/api/core/bitstreams/f974b92c-7c52-4521-a81c-d7ffeb1a712a/content",
+      "locator": "Paper 696, p.4, Table 1/Fig.5",
+      "observed": "Eight straight studs calibrated in tension; target preload controlled within 1% between studs",
+      "reason": "Strain-gauge direct tension measurement; chart/table values not recovered by screenshot; not a curved U-bolt.",
+      "status": "Source lead"
+    },
+    {
+      "id": "DOE-FEA-200",
+      "mechanism": "Carrier global and local shell",
+      "method": "carrierAudit",
+      "source": "https://digital.library.unt.edu/ark:/67531/metadc1207460/m2/1/high_res_d/6441473.pdf",
+      "locator": "Fig. 4 and Results, p.4",
+      "observed": "At D/t=200, shell global stress 44% above beam theory",
+      "reason": "60-in pipe, 80-ft span, welded saddle and gravity/hydrostatic loading; no corresponding local contact force field; not same physical output.",
+      "status": "Published FEA scope comparison"
+    },
+    {
+      "id": "DOE-FEA-400",
+      "mechanism": "Carrier global and local shell",
+      "method": "carrierAudit",
+      "source": "https://digital.library.unt.edu/ark:/67531/metadc1207460/m2/1/high_res_d/6441473.pdf",
+      "locator": "Fig. 4 and Results, p.4",
+      "observed": "At D/t=400, shell global stress 119% above beam theory",
+      "reason": "Geometry distortion beyond ordinary beam approximation; no corresponding PU-A1 contact load.",
+      "status": "Published FEA scope comparison"
+    },
+    {
+      "id": "DOE-FEA-WIDTH",
+      "mechanism": "Carrier local shell",
+      "method": "carrierAudit",
+      "source": "https://digital.library.unt.edu/ark:/67531/metadc1207460/m2/1/high_res_d/6441473.pdf",
+      "locator": "Fig. 7, p.5",
+      "observed": "D/t=200: stress intensity increases by factor 1.6 from b/D=0.1 to line contact",
+      "reason": "Welded saddle wrap 120°, not bare pickup; measured quantity is source FEA stress intensity, not ring hoop stress.",
+      "status": "Published FEA scope comparison"
+    },
+    {
+      "id": "SEAT-ARCHER",
+      "mechanism": "Nut-seat contact",
+      "method": "transverseSeat",
+      "source": "https://irep.ntu.ac.uk/id/eprint/53830/1/Michael%20Welch%202024.pdf",
+      "locator": "p.73, secondary discussion of Archer 2010",
+      "observed": "Reported underhead/under-nut pressure concentration near hole edge",
+      "reason": "Secondary source only; original three numeric pressure profiles, axial force, tilt and geometry unavailable.",
+      "status": "Source lead"
     }
   ],
-  "baseline": "a4192b1e9ef8142cef5600e41b181ebe04e17c20",
+  "baseline": "072b6038f625e6f7149f9b4c15ffc3a2639f7434",
   "source": "converters/engineering-calculations/supports/pu-a1-r10.html"
 }

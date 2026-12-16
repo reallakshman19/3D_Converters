@@ -1,7 +1,9 @@
 # PU-A1 — EXT-B7–B9 mechanism benchmark
 
-## 0. Mission control
-Base fe86cd0e9e64758dd0b927da21e2b62d3fba2840; branch feat/pu-a1-mechanism-benchmark-b7-b9; PR460 — draft, unmerged. Verification-only, production HTML unchanged. PR459 already merged. Production verification checkpoint aff77372aa4018a8ac94b4df3b2887bdf02e8d4c. Current stage: analytical mechanism verification; physical specimen replay incomplete. Next action: match actual experimental fixtures, not more arithmetic identities.
+## 0. PR Mission Control
+- PR460 draft, unmerged; branch feat/pu-a1-mechanism-benchmark-b7-b9; base fe86cd0e9e64758dd0b927da21e2b62d3fba2840; previous tested head 072b6038f625e6f7149f9b4c15ffc3a2639f7434.
+- Current stage: consolidated physical source replay / three-level internal review; actual 55/55 prior CI, new candidate CI pending. Solver prefix unchanged. Next: verify new CI, obtain equivalent bare U-bolt preload/slip and nut-seat data; external independent review remains open.
+- Handover: new conditional steel-ring strain comparisons with explicit nominal E, four genuine torque-slip observations, source limitations and three FEA domain comparisons. Highest risk: no equivalent full assembly experiment. Do not merge without Approved.
 
 ## 1. Engineering intent
 Connect source observations to the actual production method. Three Castigliano thin-ring comparisons, three independent 4096-strip annular pressure integrations, three nominal straight/curved beam section action comparisons. All explicit analytical fixtures, not experimental cases or application defaults. Source reference: Roark circular-ring formulas, table 9.2; https://theorems.fr/en/tools/strength-of-materials-handbook/frames-arches-and-rings . Diameter spread = (pi/4-1/2) P Rm^3/EI. Iowa DOT original https://cdn-wordpress.webspec.cloud/intrans.iastate.edu/uploads/2019/06/U-bolt_connection_loads_in_overhead_sign_supports_w_cvr.pdf Figs 12–20, 27–30 and Table 1: Type A horizontal shear 36 kip (38 alternate), vertical one nut pull-out 25 kip, two nuts thread-region fracture 24 kip, Type B shear 35 kip. Approximate applied torque 30 lbf-ft per shank; retained force not measured. Crown strain 1250–1750 microstrain vs nominal yield strain 1241 microstrain (36 ksi / 29000 ksi). Elastic limit is not ultimate fracture. No curve digitization or inferred friction.
@@ -33,3 +35,26 @@ EXT-B7: three measured elastic curves and measured retained load. EXT-B8: four t
 - Cornell: CORNELL-1 measured 172 vs model 291.792 lbf/in (69.65%); CORNELL-2 measured 220 vs model 341.081 lbf/in (55.04%); CORNELL-3 measured 237 vs model 375.240 lbf/in (58.33%).
 - RISK-005 source width and radius ambiguity, composite thickness nonuniform; conditional physical comparison, no transfer to steel shell. RISK-006 axial clamp slip not rotational. RISK-007 no browser receipt until actual workflow job verified. DEC-002 retain source mismatch instead of calibrating. DEC-003 shared worker and no production solver edits.
 - Next five: (1) exact-head desktop/mobile CI, 55 expected assertions; (2) source matched elastic U-bolt 3 curves, independently measured retained force; (3) 4 true torque-slip configurations; (4) 3 local steel shell cases and 3 same-interface nut-seat profiles; (5) independent three-level review and closure. No merge without Approved.
+
+## 7. Next-five consolidation — source and exact-head review
+1. Exact prior browser run 49716229977 job 153148512285 succeeded: 55/55, 40 CSV records, no page errors, desktop/mobile numerical identity. Downloaded archive CRC and SHA-256 d7ff0a2c79caf8c7b3b8d26f2acfba5544521354b2e7506e8f0a9dcaf78afed5 verified, JSON exports equal; screenshots 1440×4050 and 390×9406. Drive copy https://drive.google.com/file/d/1D97w8HO1SNzyMOM4ta4rre30eLXVYhZQ/view.
+2. Iowa direct source confirms 10 uniaxial gauges per Type A, 5 Type B; shank gauges 1.5 in above saddle; ~30 lbf-ft manually estimated torque, no retained leg load. Both vertical-test curves are only single-nut first test; second double-nut has ultimate result only. NCSU SMiRT21 paper 696 has 8 calibrated straight studs and direct preload, not U-bolt strain; numeric table images not available. No synthetic curves.
+3. Four real torsional slip observations for 22 mm SUS304 shaft with 7 Nm screw tightening: untreated 9.39±0.10, A80 7.65±0.30, WA46 5.70±0.18, A24 8.33±0.46 Nm. Surface roughness depths 3.40,13.60,24.27,29.74 µm. Band clamp normal force/friction not independently measured; no mapped PU-A1 prediction.
+4. Twelve actual steel-ring readings from two rings, three measurement points at 12/16 kN. Source 545 mm inside radius, 55 mm wall, 200 mm width, nominal E=200 GPa. Actual kernel read-only instrumentation captures signed inner hoop at load axis; equality of all original outputs proved. Predicted 107.581767/143.442356 µε; measured range 88–96/118–128. Source reports FEA 144 µε vs analytical 152 at 16 kN using same nominal E; source later fits effective moduli, not reused. Conditional discrepancy retained, no 3D saddle or fracture validation. DOE shell FEA source now records 44/119% beam stress discrepancy and 1.6 width factor, not comparable app output. No actual nut-seat pressure profiles found; Archer 2010 secondary lead retained.
+5. Three-level internal review: UI visual desktop evidence and mobile assertions/export; data source links and exact specimen/loads; computation read-only instrument output equivalence, no inferred friction or fitted E. Independent reviewer not completed. Numerical checks 59/59, 42 comparisons, 19 physical observations/leads. New candidate browser assertions expected 57; actual receipt pending. No new defaults. Solver prefix byte-equivalent in source construction. Screenshot tool failed for external PDFs; no digitized chart claims.
+
+### Engineering item register additions
+- ISS-005: stale mission-control wording corrected. 
+- RISK-008: band clamp torque cannot be translated from screw torque to PU-A1 normal resultant.
+- RISK-009: steel-ring gauge bridge and nominal modulus cause conditional mismatch; preserve raw readings.
+- RISK-010: global shell distortion and axial/local discontinuity stress outside ring screen.
+- RISK-011: measured same-interface nut-seat profiles and U-bolt retained force missing.
+- DEC-004: observe production inner hoop at load axis only inside benchmark copy; demonstrate exact original output equivalence.
+- DEC-005: separate independent source comparison, scope comparison, and observation-only.
+
+### Next five tasks
+1. Verify exact new CI (57 expected browser assertions, 61 CSV rows) and archive receipts.
+2. Obtain three bare U-bolt elastic curves with retained leg force; independently measured friction and four applicable torque-slip fixtures.
+3. Investigate signed strain vs source three-dimensional gauge response and coupon E; no fit; three steel shell cases.
+4. Recover three actual nut-seat profiles or commission instrumented test with explicit load and tilt; source gaps remain transparent.
+5. Independent three-level review with min five critical and two general falsifiers; candidate closure without merge.

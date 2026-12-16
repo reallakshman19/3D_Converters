@@ -2819,6 +2819,29 @@ for(const [i,[specimen,D,t,measured]] of [["1st 2",6.004,.250,172],["1N",5.996,.
  check("cornell-finite-"+i,Number.isFinite(app)&&app>0&&alternate>app);check("cornell-no-fit-"+i,rows.at(-1).inputs.supplier_E_ksi===451);
 }
 
+// Steel-ring physical strain: 2024 calibration experiment, Table 2; use source's
+// independently declared nominal E trial (200 GPa), not E inferred from these gauges.
+// Read-only instrumentation in this benchmark copy captures the existing signed inner
+// surface expression at theta=0. Production worker and its original outputs are unchanged.
+const orig=get("carrierAudit","sectionChecks");
+const start="function carrierAudit(c,contacts){",anchor="if(out.pressure){const si=",end="return out;\n}";
+if(!orig.includes(start)||!orig.includes(anchor)||!orig.includes(end))throw Error("Ring observation anchors changed");
+const observed=new Function(orig.replace(start,start+"let gaugeAtLoadAxis=null;").replace(anchor,"if(i===0)gaugeAtLoadAxis=N/ar-M/z;"+anchor).replace(end,"return {...out,gaugeAtLoadAxis};\n}")+";return carrierAudit")();
+const steelCases=[["A","MP1",88,119],["A","MP2",88,118],["A","MP3",93.8,127],["B","MP1",94,125],["B","MP2",96,128],["B","MP3",92,122]];
+for(const P of [12000,16000]){
+ const E=200000,R=600,t=55,B=200,g={geometry:{carrier_od:2*R,carrierWall:t,carrierWidth:B,carrierHarmonics:128,carrierPi:0,carrierPo:0,carrierPressureEnds:"Open ends"},materials:{carrierE:E}};
+ const contacts=[{x:R,y:0,normal:P,tangent:0},{x:-R,y:0,normal:P,tangent:0}],raw=carrierAudit(g,contacts),{gaugeAtLoadAxis,...rest}=observed(g,contacts);
+ check("steel-read-only-"+P,JSON.stringify(raw)===JSON.stringify(rest));
+ const app=gaugeAtLoadAxis/E*1e6;
+ check("steel-inner-surface-"+P,app>0&&raw.local.peakAngle_deg===0&&gaugeAtLoadAxis<=raw.local.peakContactHoop_MPa);
+ for(const [ring,mp,m12,m16] of steelCases){
+  const ref=P===12000?m12:m16;
+  rows.push({id:"STEEL-"+ring+"-"+mp+"-"+P/1000,method:"carrierAudit",quantity:"inner hoop strain at load axis",unit:"µε",inputs:{ring,mp,P_N:P,outerRadius_mm:R,innerRadius_mm:R-t,width_mm:B,E_MPa:E,harmonics:128},reference:ref,app,error_pct:100*(app/ref-1),basis:"Conditional physical — steel ring, nominal modulus and bridge assumption",source:"https://dirros.openscience.si/Dokument.php?id=27112&lang=eng",locator:"§2.3, Table 2, Eq. 10–12",detail:{signedInnerHoop_MPa:gaugeAtLoadAxis,sourceNominalE_GPa:200,sourceFEAAt16kN_microstrain:144,sourceAnalyticalAt16kN_microstrain:152,scope:"Two actual rings, three gauges rotated to load axis at two loads. E=200 GPa is source trial, not measured tensile modulus. Source bridge conversion assumes uniaxial hoop strain with transverse Poisson strain. No fit, no saddle or 3D shell capacity."}});
+ }
+}
+check("steel-linear-load",rel(rows.find(r=>r.id==="STEEL-A-MP1-16").app/rows.find(r=>r.id==="STEEL-A-MP1-12").app,16/12)<1e-10);
+check("steel-source-no-fit",rows.filter(r=>r.id.startsWith("STEEL-")).every(r=>r.inputs.E_MPa===200000&&r.basis.startsWith("Conditional physical")));
+
 check("general-finite",rows.every(r=>Number.isFinite(r.error_pct)));check("general-unique-ids",new Set(rows.map(r=>r.id)).size===rows.length);
 return {schema:"PU-A1-mechanism-verification-1",scope:"Independent component verification plus conditional composite ring comparisons; no physical assembly or fracture validation",rows,checks,passed:checks.filter(c=>c.pass).length,total:checks.length};
 }
@@ -2835,7 +2858,7 @@ const evidenceRegister={
       "mechanism": "C01 nonlinear slip / seat opening",
       "method": "evaluate / coulomb",
       "url": "https://github.com/reallakshman19/3D_Converters/blob/fe86cd0e9e64758dd0b927da21e2b62d3fba2840/converters/engineering-calculations/supports/pu-a1-r10.html#L1545-L1570",
-      "scope": "No source-matched assembly; axial grouted clamp and BSEE are different load paths"
+      "scope": "Four measured band-clamp torque-slip configurations; no independently measured normal force/friction or equivalent PU-A1 fixture"
     },
     {
       "mechanism": "C02 M1 bending",
@@ -2859,7 +2882,7 @@ const evidenceRegister={
       "mechanism": "Carrier local ring",
       "method": "carrierAudit",
       "url": "https://github.com/reallakshman19/3D_Converters/blob/fe86cd0e9e64758dd0b927da21e2b62d3fba2840/converters/engineering-calculations/supports/pu-a1-r10.html#L1456-L1479",
-      "scope": "Three closed-form and three conditional composite ring experiment comparisons"
+      "scope": "Three closed-form, three composite and twelve conditional steel-ring strain comparisons; no coupled 3D saddle"
     },
     {
       "mechanism": "Carrier pressure",
@@ -2873,7 +2896,7 @@ const evidenceRegister={
       "id": "IOWA-AH",
       "mechanism": "C03 crown",
       "method": "sectionChecks",
-      "source": "https://www.intrans.iastate.edu/wp-content/uploads/2019/06/U-bolt_connection_loads_in_overhead_sign_supports_w_cvr.pdf",
+      "source": "https://cdn-wordpress.webspec.cloud/intrans.iastate.edu/uploads/2019/06/U-bolt_connection_loads_in_overhead_sign_supports_w_cvr.pdf",
       "locator": "Fig 12, §3.1.4",
       "observed": "1250–1750 µε installation tension, crown",
       "reason": "Approximate source narrative; retained leg forces not measured; saddle/beam fixture differs.",
@@ -2883,7 +2906,7 @@ const evidenceRegister={
       "id": "IOWA-AV",
       "mechanism": "C03 crown",
       "method": "sectionChecks",
-      "source": "https://www.intrans.iastate.edu/wp-content/uploads/2019/06/U-bolt_connection_loads_in_overhead_sign_supports_w_cvr.pdf",
+      "source": "https://cdn-wordpress.webspec.cloud/intrans.iastate.edu/uploads/2019/06/U-bolt_connection_loads_in_overhead_sign_supports_w_cvr.pdf",
       "locator": "Fig 17, §3.1.4",
       "observed": "≈1750 µε installation tension, crown",
       "reason": "Different vertical fixture; no measured retained leg force.",
@@ -2893,7 +2916,7 @@ const evidenceRegister={
       "id": "IOWA-BH",
       "mechanism": "C03 crown",
       "method": "sectionChecks",
-      "source": "https://www.intrans.iastate.edu/wp-content/uploads/2019/06/U-bolt_connection_loads_in_overhead_sign_supports_w_cvr.pdf",
+      "source": "https://cdn-wordpress.webspec.cloud/intrans.iastate.edu/uploads/2019/06/U-bolt_connection_loads_in_overhead_sign_supports_w_cvr.pdf",
       "locator": "Fig 27, §3.2.4",
       "observed": "≈1250 µε installation tension, crown",
       "reason": "Angle fixture; no measured retained leg force.",
@@ -2903,7 +2926,7 @@ const evidenceRegister={
       "id": "IOWA-BH5",
       "mechanism": "C03 thread/shank",
       "method": "sectionChecks",
-      "source": "https://www.intrans.iastate.edu/wp-content/uploads/2019/06/U-bolt_connection_loads_in_overhead_sign_supports_w_cvr.pdf",
+      "source": "https://cdn-wordpress.webspec.cloud/intrans.iastate.edu/uploads/2019/06/U-bolt_connection_loads_in_overhead_sign_supports_w_cvr.pdf",
       "locator": "Fig 30, §3.2.4",
       "observed": "Significant plastic deformation near 10 kip; ultimate ≈35 kip",
       "reason": "Gauge lost function at range limit; elastic section screen cannot predict plastic fracture.",
@@ -2968,6 +2991,96 @@ const evidenceRegister={
       "observed": "Axial shell discontinuity stresses near supports",
       "reason": "No matched numerical shell stress or contact footprint extracted; reduced ring not 3D shell.",
       "status": "Source lead"
+    },
+    {
+      "id": "TORSION-A",
+      "mechanism": "C01 rotational slip",
+      "method": "frictionReference / coulomb",
+      "source": "https://t2r2.star.titech.ac.jp/rrws/file/CTT100928923/ATD100000413/SII2025_ito_v10_revised_second.pdf",
+      "locator": "§III, Table I; Fig. 6, 7, 9",
+      "observed": "Untreated SUS304 shaft; 9.39 ± 0.1 N·m slip torque; 3.4 µm surface depth",
+      "reason": "22 mm shaft; 7 N·m clamp screw tightening, unlined untreated band. No measured normal resultant or independent friction coefficient. Band contact is not a U-bolt pickup; no inferred app prediction.",
+      "status": "Observation only"
+    },
+    {
+      "id": "TORSION-B",
+      "mechanism": "C01 rotational slip",
+      "method": "frictionReference / coulomb",
+      "source": "https://t2r2.star.titech.ac.jp/rrws/file/CTT100928923/ATD100000413/SII2025_ito_v10_revised_second.pdf",
+      "locator": "§III, Table I; Fig. 6, 7, 9",
+      "observed": "A80 blasted SUS304 shaft; 7.65 ± 0.3 N·m slip torque; 13.6 µm surface depth",
+      "reason": "22 mm shaft; 7 N·m clamp screw tightening, unlined untreated band. No measured normal resultant or independent friction coefficient. Band contact is not a U-bolt pickup; no inferred app prediction.",
+      "status": "Observation only"
+    },
+    {
+      "id": "TORSION-C",
+      "mechanism": "C01 rotational slip",
+      "method": "frictionReference / coulomb",
+      "source": "https://t2r2.star.titech.ac.jp/rrws/file/CTT100928923/ATD100000413/SII2025_ito_v10_revised_second.pdf",
+      "locator": "§III, Table I; Fig. 6, 7, 9",
+      "observed": "WA46 blasted SUS304 shaft; 5.7 ± 0.18 N·m slip torque; 24.27 µm surface depth",
+      "reason": "22 mm shaft; 7 N·m clamp screw tightening, unlined untreated band. No measured normal resultant or independent friction coefficient. Band contact is not a U-bolt pickup; no inferred app prediction.",
+      "status": "Observation only"
+    },
+    {
+      "id": "TORSION-D",
+      "mechanism": "C01 rotational slip",
+      "method": "frictionReference / coulomb",
+      "source": "https://t2r2.star.titech.ac.jp/rrws/file/CTT100928923/ATD100000413/SII2025_ito_v10_revised_second.pdf",
+      "locator": "§III, Table I; Fig. 6, 7, 9",
+      "observed": "A24 blasted SUS304 shaft; 8.33 ± 0.46 N·m slip torque; 29.74 µm surface depth",
+      "reason": "22 mm shaft; 7 N·m clamp screw tightening, unlined untreated band. No measured normal resultant or independent friction coefficient. Band contact is not a U-bolt pickup; no inferred app prediction.",
+      "status": "Observation only"
+    },
+    {
+      "id": "SMIRT21-STUD",
+      "mechanism": "Installation / C03",
+      "method": "RG.preload / sectionChecks",
+      "source": "https://repository.lib.ncsu.edu/server/api/core/bitstreams/f974b92c-7c52-4521-a81c-d7ffeb1a712a/content",
+      "locator": "Paper 696, p.4, Table 1/Fig.5",
+      "observed": "Eight straight studs calibrated in tension; target preload controlled within 1% between studs",
+      "reason": "Strain-gauge direct tension measurement; chart/table values not recovered by screenshot; not a curved U-bolt.",
+      "status": "Source lead"
+    },
+    {
+      "id": "DOE-FEA-200",
+      "mechanism": "Carrier global and local shell",
+      "method": "carrierAudit",
+      "source": "https://digital.library.unt.edu/ark:/67531/metadc1207460/m2/1/high_res_d/6441473.pdf",
+      "locator": "Fig. 4 and Results, p.4",
+      "observed": "At D/t=200, shell global stress 44% above beam theory",
+      "reason": "60-in pipe, 80-ft span, welded saddle and gravity/hydrostatic loading; no corresponding local contact force field; not same physical output.",
+      "status": "Published FEA scope comparison"
+    },
+    {
+      "id": "DOE-FEA-400",
+      "mechanism": "Carrier global and local shell",
+      "method": "carrierAudit",
+      "source": "https://digital.library.unt.edu/ark:/67531/metadc1207460/m2/1/high_res_d/6441473.pdf",
+      "locator": "Fig. 4 and Results, p.4",
+      "observed": "At D/t=400, shell global stress 119% above beam theory",
+      "reason": "Geometry distortion beyond ordinary beam approximation; no corresponding PU-A1 contact load.",
+      "status": "Published FEA scope comparison"
+    },
+    {
+      "id": "DOE-FEA-WIDTH",
+      "mechanism": "Carrier local shell",
+      "method": "carrierAudit",
+      "source": "https://digital.library.unt.edu/ark:/67531/metadc1207460/m2/1/high_res_d/6441473.pdf",
+      "locator": "Fig. 7, p.5",
+      "observed": "D/t=200: stress intensity increases by factor 1.6 from b/D=0.1 to line contact",
+      "reason": "Welded saddle wrap 120°, not bare pickup; measured quantity is source FEA stress intensity, not ring hoop stress.",
+      "status": "Published FEA scope comparison"
+    },
+    {
+      "id": "SEAT-ARCHER",
+      "mechanism": "Nut-seat contact",
+      "method": "transverseSeat",
+      "source": "https://irep.ntu.ac.uk/id/eprint/53830/1/Michael%20Welch%202024.pdf",
+      "locator": "p.73, secondary discussion of Archer 2010",
+      "observed": "Reported underhead/under-nut pressure concentration near hole edge",
+      "reason": "Secondary source only; original three numeric pressure profiles, axial force, tilt and geometry unavailable.",
+      "status": "Source lead"
     }
   ]
 };
@@ -3029,9 +3142,9 @@ async function runMechanisms(){
 function link(label,url){const a=el('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
 function mechanismTable(m){
  const d=el('section');d.id='ext-mechanisms';
- d.append(el('h3','Failure mechanisms — repository methods and evidence'),el('p','Component checks are not full-assembly capacity. Conditional composite ring results retain actual discrepancy; observations without comparable inputs have no invented prediction.'),table(['Mechanism','Production method','Evidence scope'],m.methods.map(r=>[r.mechanism,link(r.method,r.url),r.scope])));
- d.append(el('h3','Independent and conditional physical comparisons'),table(['Case','Quantity','Unit','Reference','App','Error %','Basis'],m.rows.map(r=>[r.source?link(r.id,r.source):r.id,r.quantity,r.unit,fmt(r.reference,5),fmt(r.app,5),fmt(r.error_pct,4),r.basis])));
- d.append(el('h3','Physical observations — not matched predictions'),table(['Case','Mechanism','Observation','Applicability'],m.physical.map(r=>[link(r.id,r.source),r.mechanism,r.observed,r.status+' — '+r.reason])));
+ d.append(el('h3','Failure mechanisms — repository methods and evidence'),el('p','Component checks are not full-assembly capacity. Conditional composite and steel ring results retain actual discrepancy; observations without comparable inputs have no invented prediction.'),table(['Mechanism','Production method','Evidence scope'],m.methods.map(r=>[r.mechanism,link(r.method,r.url),r.scope])));
+ d.append(el('h3','Independent and conditional physical comparisons'),table(['Case','Quantity','Unit','Reference','App','Error %','Basis'],m.rows.map(r=>[r.source?link(r.id,r.source):r.id,r.quantity,r.unit,fmt(r.reference,5),fmt(r.app,5),fmt(r.error_pct,6),r.basis])));
+ d.append(el('h3','Physical observations — not matched predictions'),table(['Case','Mechanism','Observation','Applicability'],m.physical.map(r=>[link(r.id,r.source),r.mechanism,r.observed,r.status+' — '+r.reason+' ('+r.locator+')'])));
  d.append(el('p',m.passed+'/'+m.total+' verification checks passed. Conditional physical comparison discrepancies are not accuracy passes.'));
  return d;
 }

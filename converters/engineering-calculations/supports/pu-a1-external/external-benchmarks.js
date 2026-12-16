@@ -54,9 +54,9 @@ async function runMechanisms(){
 function link(label,url){const a=el('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a;}
 function mechanismTable(m){
  const d=el('section');d.id='ext-mechanisms';
- d.append(el('h3','Failure mechanisms — repository methods and evidence'),el('p','Component checks are not full-assembly capacity. Conditional composite ring results retain actual discrepancy; observations without comparable inputs have no invented prediction.'),table(['Mechanism','Production method','Evidence scope'],m.methods.map(r=>[r.mechanism,link(r.method,r.url),r.scope])));
- d.append(el('h3','Independent and conditional physical comparisons'),table(['Case','Quantity','Unit','Reference','App','Error %','Basis'],m.rows.map(r=>[r.source?link(r.id,r.source):r.id,r.quantity,r.unit,fmt(r.reference,5),fmt(r.app,5),fmt(r.error_pct,4),r.basis])));
- d.append(el('h3','Physical observations — not matched predictions'),table(['Case','Mechanism','Observation','Applicability'],m.physical.map(r=>[link(r.id,r.source),r.mechanism,r.observed,r.status+' — '+r.reason])));
+ d.append(el('h3','Failure mechanisms — repository methods and evidence'),el('p','Component checks are not full-assembly capacity. Conditional composite and steel ring results retain actual discrepancy; observations without comparable inputs have no invented prediction.'),table(['Mechanism','Production method','Evidence scope'],m.methods.map(r=>[r.mechanism,link(r.method,r.url),r.scope])));
+ d.append(el('h3','Independent and conditional physical comparisons'),table(['Case','Quantity','Unit','Reference','App','Error %','Basis'],m.rows.map(r=>[r.source?link(r.id,r.source):r.id,r.quantity,r.unit,fmt(r.reference,5),fmt(r.app,5),fmt(r.error_pct,6),r.basis])));
+ d.append(el('h3','Physical observations — not matched predictions'),table(['Case','Mechanism','Observation','Applicability'],m.physical.map(r=>[link(r.id,r.source),r.mechanism,r.observed,r.status+' — '+r.reason+' ('+r.locator+')'])));
  d.append(el('p',m.passed+'/'+m.total+' verification checks passed. Conditional physical comparison discrepancies are not accuracy passes.'));
  return d;
 }
