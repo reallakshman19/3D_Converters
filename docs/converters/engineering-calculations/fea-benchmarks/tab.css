@@ -21,3 +21,5 @@
   .fea-benchmarks td:not(:first-child)>span:last-child{text-align:right}
   .fea-benchmarks .fea-mobile-value-label{display:inline;font-weight:600}
 }
+
+.fea-benchmarks .analysis-module{margin:0 .7rem .4rem 0}

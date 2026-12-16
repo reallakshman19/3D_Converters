@@ -5,14 +5,15 @@ export function createRunner(onResult) {
   function run(kind,input) {
     cancel();
     checkInputs(kind,input);
-    const w=kind==='cl-pressure'
+    const install=['cl-split','cl-normal'].includes(kind);
+    const w=install ? new Worker(new URL('./installation-worker.mjs',import.meta.url),{type:'module'}) : kind==='cl-pressure'
       ? new Worker(new URL('./pressure-worker.mjs',import.meta.url),{type:'module'})
       : new Worker(new URL('./platen-worker.js',import.meta.url));
     worker=w;
     const finish=data=>{if(worker===w){cancel();onResult(data);}};
     w.onmessage=e=>finish(e.data);
     w.onerror=()=>finish({error:'Benchmark worker could not execute the selected case.'});
-    w.postMessage(input);
+    w.postMessage(install?{kind,input}:input);
   }
   return {cancel,run};
 }

@@ -73,6 +73,38 @@ def run_falsifiers(page):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
 
+def installation_cases(page):
+    module = page.get_by_label('Analysis module')
+    select = page.get_by_label('Benchmark case')
+    module.select_option('split')
+    expect(select.locator('option')).to_have_count(2)
+    for case in ['CL-SPLIT-BALANCED', 'CL-SPLIT-UNEQUAL']:
+        select.select_option(case)
+        page.get_by_role('button', name='Run benchmark', exact=True).click()
+        expect(page.get_by_role('status')).to_contain_text('Controlled numerical verification', timeout=15000)
+        expect(page.get_by_role('img', name='Undeformed finite-element mesh from the solver')).to_be_visible()
+    expect(page.locator('table')).to_contain_text('-3287.7')
+    module.select_option('normal')
+    expect(select.locator('option')).to_have_count(4)
+    for case in ['CL-NORMAL-SYMMETRIC', 'CL-NORMAL-UNEQUAL', 'CL-NORMAL-OPEN', 'CL-NORMAL-SEGMENT']:
+        select.select_option(case)
+        page.get_by_role('button', name='Run benchmark', exact=True).click()
+        if case == 'CL-NORMAL-OPEN':
+            expect(page.get_by_role('status')).to_contain_text('indeterminate', timeout=15000)
+            expect(page.get_by_role('img', name='Undeformed finite-element mesh from the solver')).to_have_count(0)
+        else:
+            expect(page.get_by_role('status')).to_contain_text('Controlled numerical verification', timeout=15000)
+            expect(page.get_by_role('img', name='Interface pressure by angle, including zero pressure points')).to_be_visible()
+    with page.expect_download() as exported:
+        page.get_by_role('button', name='Export JSON receipt').click()
+    receipt = json.loads(Path(exported.value.path()).read_text())
+    assert receipt['diagnostics']['integration'] == 'segment' and receipt['contactProfile']
+    module.select_option('annulus')
+    expect(select.locator('option')).to_have_count(7)
+    expect(page.get_by_role('button', name='Export JSON receipt')).to_be_disabled()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+
 def main():
     launch = {}
     if os.environ.get('FEA_CHROME_EXECUTABLE'):
@@ -92,8 +124,9 @@ def main():
                     page.goto(f'http://127.0.0.1:{server.server_port}/{prefix}__fea_browser_test__.html')
                     run_cases(page)
                     run_falsifiers(page)
+                    installation_cases(page)
                     assert not errors, errors
-                    print(f'{prefix or "root"}: seven cases + browser falsifiers passed at {width}px')
+                    print(f'{prefix or "root"}: 13 cases + browser falsifiers passed at {width}px')
                     page.close()
                 browser.close()
         finally:
