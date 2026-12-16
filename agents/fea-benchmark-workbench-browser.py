@@ -783,6 +783,96 @@ def local_structure_analysis(page):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
 
+def joint_geometry_analysis(page):
+    page.get_by_label('What do you want to check?').select_option('joint')
+    joint=page.locator('[data-editable-module=joint]')
+    status=joint.get_by_role('status')
+    run=joint.get_by_role('button',name='Run joint geometry')
+    purpose=page.get_by_role('complementary',name='What this analysis tells you')
+    expect(purpose).to_contain_text('bolt hole or tapered gusset')
+    run.click()
+    expect(status).to_contain_text('Cannot run')
+    joint.get_by_text('Optional sources & example cases').click()
+    fixtures=joint.get_by_label('Joint example case')
+    copy=joint.get_by_role('button',name='Copy joint example inputs')
+    fixtures.select_option('CL-JOINT-2')
+    copy.click()
+    drawing=joint.get_by_role('group',name='Interactive joint geometry dimensions')
+    drawing.get_by_role('button',name='Center X · 35 mm').press('Enter')
+    x=joint.get_by_label('Hole center X (mm)')
+    expect(x).to_be_focused()
+    expect(x.locator('../..')).to_have_class('ring-number is-linked')
+    x.fill('34')
+    expect(drawing.get_by_role('button',name='Center X · 34 mm')).to_be_visible()
+    x.fill('35')
+    run.click()
+    expect(status).to_contain_text('Calculated',timeout=25000)
+    def result(button='Export joint results'):
+        with page.expect_download() as out:
+            joint.get_by_role('button',name=button).click()
+        return json.loads(Path(out.value.path()).read_text())
+    bearing=result()
+    assert bearing['diagnostics'].get('pinContact') is None
+    assert math.isclose(bearing['values']['bearingY'],600*math.pi/2,rel_tol=1e-7)
+    ideal=35*bearing['reference']['bearingY']-3*bearing['reference']['bearingX']
+    assert math.isclose(bearing['values']['mz'],-ideal,abs_tol=.02)
+    expect(joint.get_by_text('No pin contact.',exact=False)).to_be_visible()
+    joint.get_by_label('Hole load model').select_option('elastic-pin')
+    expect(joint.get_by_label('Peak bearing pressure (MPa)')).to_have_count(0)
+    for label,value in [('Hole center X (mm)','50'),('Hole center Y (mm)','0'),('Mesh subdivisions (count)','4'),
+                        ('Radial pin clearance (mm)','.05'),('Pin-core travel (mm)','.02'),('Pin travel direction (deg)','0'),
+                        ('Pin Young’s modulus (MPa)','210000'),('Pin Poisson ratio','.3'),
+                        ('Constrained core radius fraction','.3'),('Pin radial elements (count)','3'),
+                        ('Maximum contact updates (count)','64'),('Gap tolerance (mm)','.0000001'),
+                        ('Complementarity tolerance (N·mm)','.0001')]:
+        joint.get_by_label(label,exact=True).fill(value)
+    run.click()
+    expect(status).to_contain_text('Calculated',timeout=25000)
+    expect(joint.get_by_text('No active contact points.',exact=False)).to_be_visible()
+    assert result()['values']['bearingX']==0
+    joint.get_by_label('Pin-core travel (mm)').fill('.15')
+    run.click()
+    expect(status).to_contain_text('Calculated',timeout=25000)
+    pin=result()
+    assert pin['input']['bearingPressure']==0 and pin['reference'] is None
+    assert pin['diagnostics']['pinContact']['active']>0 and pin['values']['bearingX']>0
+    assert abs(pin['values']['bearingY'])<1e-5
+    joint.get_by_label('Maximum contact updates (count)').fill('1')
+    expect(joint.get_by_role('button',name='Export joint results')).to_be_disabled()
+    run.click()
+    expect(status).to_contain_text('Unresolved contact',timeout=25000)
+    expect(joint.get_by_label('Field view')).to_have_count(0)
+    assert result('Export joint diagnostics')['values'] is None
+    fixtures.select_option('CL-JOINT-4')
+    page.once('dialog',lambda d:d.accept())
+    copy.click()
+    expect(joint.get_by_label('Hole load model')).to_have_count(0)
+    expect(drawing.get_by_role('button',name='Tip depth · 20 mm')).to_be_visible()
+    run.click()
+    expect(status).to_contain_text('Calculated',timeout=25000)
+    g=result()
+    assert g['input']['model']=='gusset' and g['values']['uy']<0
+    assert abs(g['values']['mz']+g['input']['M']+g['input']['length']*g['input']['Fy'])<.02
+    with page.expect_download() as saved:
+        joint.get_by_role('button',name='Save joint case').click()
+    joint.get_by_role('button',name='New joint case').click()
+    joint.get_by_label('Open editable Joint Geometry case').set_input_files(saved.value.path())
+    expect(joint.get_by_label('Free-end depth (mm)')).to_have_value('20')
+    design={'schema':'CL-A1.R02','bands':[{'geometry':{}}],'empiricalPlate':{'plates':[{'width':88,'depth':11}]},
+            'loads':{'Fy':99999}}
+    joint.get_by_label('Open CL-A1 design for joint geometry').set_input_files(
+        {'name':'joint-source.json','mimeType':'application/json','buffer':json.dumps(design).encode()})
+    joint.get_by_label('Joint design band').select_option('0')
+    joint.get_by_label('Joint shoe plate').select_option('0')
+    joint.get_by_role('button',name='Apply selected joint geometry').click()
+    expect(joint.get_by_label('Root depth (mm)')).to_have_value('88')
+    expect(joint.get_by_label('Out-of-plane thickness (mm)')).to_have_value('11')
+    expect(joint.get_by_label('Free-end depth (mm)')).to_have_value('20')
+    expect(joint.get_by_label('End Fy (N)')).to_have_value('-500')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    print(f'joint {page.viewport_size["width"]}px: eccentric root moment {bearing["values"]["mz"]:.3f} N-mm; pin {pin["values"]["bearingX"]:.3f} N')
+
+
 def main():
     launch = {}
     if os.environ.get('FEA_CHROME_EXECUTABLE'):
@@ -813,8 +903,9 @@ def main():
                     comparison_analysis(page)
                     page.get_by_role('button',name='Analysis',exact=True).click()
                     local_structure_analysis(page)
+                    joint_geometry_analysis(page)
                     assert not errors, errors
-                    print(f'{prefix or "root"}: editable Pipe Ring, Split Clamp, Normal Contact, Rotational Slip and Combined Slip and Local Structure workflows + 35 cases and falsifiers passed at {width}px')
+                    print(f'{prefix or "root"}: editable Pipe Ring, Split Clamp, Normal Contact, Rotational Slip Combined Slip, Local Structure and Joint Geometry workflows + 35 cases and falsifiers passed at {width}px')
                     page.close()
                 browser.close()
         finally:

@@ -260,7 +260,7 @@ test('benchmark copy produces a normal editable case with no verdict or saved re
   }
 });
 test('editable analysis sources, UI and worker remain in Pages parity',async()=>{
-  for(const n of ['workbench.mjs','dimension-canvas.mjs','ring-setup-drawing.mjs','clamp-case.mjs','clamp-setup-drawing.mjs','clamp-analysis-tab.mjs','clamp-analysis-inputs.mjs','clamp-analysis-output.mjs','rotation-case.mjs','rotation-analysis-tab.mjs','rotation-output.mjs','operating-comparison.mjs','operating-comparison-view.mjs','local-case.mjs','local-drawing.mjs','local-analysis-tab.mjs','local-inputs.mjs','local-output.mjs','slip-figure.mjs','installation-result.mjs','ring-case.mjs','ring-sources.mjs','ring-input-view.mjs','ring-file-controls.mjs','ring-analysis-tab.mjs','ring-output-view.mjs','ring-pressure-result.mjs','pressure-worker.mjs','platen-worker.js','runner.mjs','tab.css']){
+  for(const n of ['workbench.mjs','dimension-canvas.mjs','ring-setup-drawing.mjs','clamp-case.mjs','clamp-setup-drawing.mjs','clamp-analysis-tab.mjs','clamp-analysis-inputs.mjs','clamp-analysis-output.mjs','rotation-case.mjs','rotation-analysis-tab.mjs','rotation-output.mjs','operating-comparison.mjs','operating-comparison-view.mjs','local-case.mjs','local-drawing.mjs','local-analysis-tab.mjs','local-inputs.mjs','local-output.mjs','joint-case.mjs','joint-drawing.mjs','joint-view.mjs','joint-analysis-tab.mjs','structure-figure.mjs','structure-result.mjs','slip-figure.mjs','installation-result.mjs','ring-case.mjs','ring-sources.mjs','ring-input-view.mjs','ring-file-controls.mjs','ring-analysis-tab.mjs','ring-output-view.mjs','ring-pressure-result.mjs','pressure-worker.mjs','platen-worker.js','runner.mjs','tab.css']){
     const p='converters/engineering-calculations/fea-benchmarks/'+n;assert.deepEqual(await asset(p),await asset('docs/'+p),n);
   }
   const nav=String(await asset('core/engineering-tabs-extension.js'));
@@ -484,4 +484,60 @@ test('local strip falsifiers: reverse end wrench, double width, zero load and re
   assert.ok(Math.abs(a.peakVM-r.peakVM)<1e-6);
   assert.ok(Math.abs(a.peakVM-2*w.peakVM)<1e-6);
   assert.equal(z.peakVM,0);
+});
+
+import {jointDesign,jointExample,jointExamples,jointReference,jointRequest,newJointCase,readJointCase} from '../converters/engineering-calculations/fea-benchmarks/joint-case.mjs';
+test('joint modes preserve only active inputs and do not apply pressure to an elastic pin',()=>{
+  assert.throws(()=>jointRequest(newJointCase('hole')),/Choose geometry/);
+  const hole=jointExample('CL-JOINT-2');
+  assert.deepEqual(readJointCase(JSON.parse(JSON.stringify(hole))),hole);
+  assert.throws(()=>jointRequest({...hole,input:{...hole.input,holeX:1}}),/fully within/);
+  assert.equal(jointExamples().length,4);
+  const pin=jointPin(.15,64);
+  assert.equal(pin.bearingPressure,0);assert.equal(pin.pinControl,'travel');
+  assert.equal(jointReference(pin),null);
+  const gusset=jointRequest(jointExample('CL-JOINT-3')).input;
+  assert.equal(gusset.bearingIntegration,undefined);assert.equal(gusset.holeRadius,undefined);
+});
+function jointPin(pinTravel,pinMaxUpdates){
+  const c=jointExample('CL-JOINT-1');
+  return jointRequest({...c,input:{...c.input,mesh:4,bearingIntegration:'elastic-pin',
+    clearance:.05,pinTravel,pinCoreFraction:.3,pinE:210000,pinNu:.3,pinMesh:3,pinMaxUpdates,
+    pinGapTol:1e-7,pinWorkTol:1e-4}}).input;
+}
+test('eccentric circular bearing matches an independent integrated wrench; gusset tip response follows the load sign',()=>{
+  const c=jointRequest(jointExample('CL-JOINT-2')).input;
+  const f=Math.PI*20*5*12/2,fx=f*Math.sqrt(3)/2,fy=f/2;
+  const expected=[-fx,-fy,-(35*fy-3*fx)];
+  const a=solveJoint(c);
+  for(const [i,actual] of a.reactions.entries())assert.ok(Math.abs(actual-expected[i])<.02);
+  assert.ok(Math.abs(jointReference(c).mz-expected[2])<.001);
+  assert.equal(a.pinContact,undefined);
+  for(const [id,sign] of [['CL-JOINT-3',1],['CL-JOINT-4',-1]]){
+    const f=jointExamples().find(f=>f.id===id),input=jointRequest(jointExample(id)).input;
+    const r=solveJoint(input),hand=f.references.find(x=>x.key==='uy').value;
+    assert.equal(Math.sign(r.tipMean[1]),sign);
+    assert.ok(Math.abs(r.tipMean[1]-hand)<Math.abs(hand)*.1);
+    assert.ok(r.balance.every(x=>Math.abs(x)<.02));
+  }
+});
+test('elastic pin gap controls contact and an unresolved solve never returns an accepted plate field',()=>{
+  const separated=solveJoint(jointPin(.02,64));
+  assert.ok(separated.pinContact.converged);assert.equal(separated.pinContact.active,0);
+  assert.deepEqual(separated.bearingWrench,[0,0,0]);
+  const p=jointPin(.15,64),seated=solveJoint(p),result=structureResult(seated,'cl-joint',p);
+  assert.ok(result.diagnostics.pinContact.active>0);assert.ok(result.values.bearingX>0);
+  assert.ok(Math.abs(result.values.bearingY)<1e-5);assert.ok(seated.balance.every(x=>Math.abs(x)<.02));
+  const q=jointPin(.15,1),unresolved=structureResult(solveJoint(q),'cl-joint',q);
+  assert.equal(unresolved.diagnostics.pinContact.converged,false);assert.equal(unresolved.shape,null);
+  assert.match(unresolved.warning,/unresolved/i);
+});
+test('joint design transfer preserves traceable hole and web dimensions without receiving assembly loads',()=>{
+  const design={bands:[{geometry:{},lugs:[{lever:40,rootWidth:35,thickness:12,earE:205000,holeDiameter:16}]}],
+    empiricalPlate:{plates:[{width:88,depth:11}]},loads:{Fx:9000,Fy:8000}};
+  const h=jointDesign(newJointCase('hole'),design,{band:0,split:0}).case;
+  assert.deepEqual([h.input.depth,h.input.width,h.input.holeX,h.input.holeRadius,h.input.E],[35,12,40,8,205000]);
+  assert.deepEqual([h.input.length,h.input.holeY,h.input.Fx,h.input.Fy],[null,null,null,null]);
+  const g=jointDesign(newJointCase('gusset'),design,{band:0,plate:0}).case;
+  assert.deepEqual([g.input.depth,g.input.width,g.input.length,g.input.tipDepth],[88,11,null,null]);
 });

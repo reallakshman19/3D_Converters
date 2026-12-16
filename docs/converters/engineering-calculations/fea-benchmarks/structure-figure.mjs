@@ -33,7 +33,8 @@ export function plotField(doc,shape,mode){
 export function structureFigure(doc,input,result){
   const wrap=doc.createElement('div');
   textNode(wrap,'p',`Prescribed end actions: Fx ${input.Fx??'—'} N · Fy ${input.Fy??'—'} N · Mz ${input.M??'—'} N·mm.`);
-  if(input.model==='hole')textNode(wrap,'p',`Prescribed hole bearing pressure: ${input.bearingPressure??'—'} MPa at ${input.bearingAngle??'—'}°. No pin contact.`);
+  if(input.model==='hole'&&input.bearingIntegration==='elastic-pin')textNode(wrap,'p','Prescribed pin-core travel; plate fields only. No pressure was prescribed.');
+  else if(input.model==='hole')textNode(wrap,'p',`Prescribed hole bearing pressure: ${input.bearingPressure??'—'} MPa at ${input.bearingAngle??'—'}°. No pin contact.`);
   if(!result?.shape){textNode(wrap,'p',result?.warning?'No accepted field is available.':'Run to inspect the mesh, deformation or stress field.');return wrap;}
   const label=textNode(wrap,'label','Field view ');
   const selector=textNode(label,'select','');
