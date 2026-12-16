@@ -31,6 +31,8 @@ jobs:
           mkdir -p pu-a1-external-benchmark-evidence
           python converters/engineering-calculations/common-fea/sync-pu-a1.py
           node converters/engineering-calculations/common-fea/contact-verification.cjs > pu-a1-external-benchmark-evidence/common-fea-component.json
+      - name: Verify shared response and profile actual ring recovery
+        run: node converters/engineering-calculations/common-fea/response-verification.cjs > pu-a1-external-benchmark-evidence/response-replay.json
       - name: Check standalone source bundle
         run: python converters/engineering-calculations/supports/pu-a1-external/bundle-external-benchmarks.py
       - name: Execute independent mechanism verification

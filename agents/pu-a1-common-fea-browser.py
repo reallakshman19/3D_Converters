@@ -48,7 +48,7 @@ with sync_playwright() as p:
           w.postMessage({case:q,inputHash:'common-fea',revision:q.revision});
         })""",q)
         a=r.get("pathAudit");steps=r.get("steps",[])
-        row={"id":label,"input":q,"status":r.get("status"),"termination":r.get("termination"),"acceptedSteps":len(steps),"audit":a}
+        row={"id":label,"input":q,"status":r.get("status"),"termination":r.get("termination"),"acceptedSteps":len(steps),"audit":a,"energy":r.get("energy"),"firstSlip":r.get("firstSlip") and {k:r["firstSlip"].get(k) for k in ["stage","theta_deg","payload_kN","frictionSlipping"]}}
         if steps: row["last"]={k:steps[-1].get(k) for k in ["stage","leg_N","theta_deg","payload_kN","forceError_N","momentError_Nmm","seatOpen","maxStress_MPa","memberStress_MPa"]}
         cases.append(row)
         check(label+"-actual-path",bool(a and steps and a["acceptedSteps"]==len(steps)),r.get("status"))
@@ -59,6 +59,12 @@ with sync_playwright() as p:
             check(label+"-unilateral-seat",all(not open_ or abs(s["leg_N"][i])<=q["analysis"]["forceTol"] for s in steps for i,open_ in enumerate(s["seatOpen"])))
             check(label+"-range",all(a["legRange_N"][i]["min_N"]==min(s["leg_N"][i] for s in steps) and a["legRange_N"][i]["max_N"]==max(s["leg_N"][i] for s in steps) for i in range(2)))
             service={"Payload","Torque","Rotation","Unload","Reverse"}
+            check(label+"-frictionless-not-finite-slip",all(s["frictionSlipping"]==sum(p["slip"] and p["mu"]>0 for p in s["contacts"] if p["normal"]>1e-8) for s in steps))
+            check(label+"-accepted-work-endpoints",all(not s.get("workUnmatchedKeys") for s in steps))
+            check(label+"-signed-section-recovery",all(isinstance(v.get("signedNormalFibres",{}).get("peakAbsNormal_MPa"),(float,int)) for s in steps for k in ["crown","shank","thread"] if (v:=(s.get("sectionAudit") or {}).get(k))))
+            row["finalSection"]={k:steps[-1]["sectionAudit"].get(k) for k in ["crown","shank","thread","net"]}
+            row["finalFlange"]=steps[-1]["sectionAudit"].get("flange")
+            row["finalHardware"]=steps[-1]["sectionAudit"].get("hardware")
             raw=[(i,p) for i,s in enumerate(steps) for p in s["contacts"] if p["slip"] and p["normal"]>0 and not p["open"]]
             for key,expected in [("zeroFrictionActivation",[(i,p) for i,p in raw if p["mu"]==0]),("finiteFrictionSlip",[(i,p) for i,p in raw if p["mu"]>0]),("serviceFrictionSlip",[(i,p) for i,p in raw if p["mu"]>0 and steps[i]["stage"] in service])]:
                 actual=a["first"][key]

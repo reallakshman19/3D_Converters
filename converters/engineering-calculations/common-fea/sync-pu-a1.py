@@ -5,7 +5,7 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 SOURCE=HERE/"contact-mechanics.js"
 APP=HERE.parent/"supports"/"pu-a1-r10.html"
-COUNTS={"coulomb":3,"transverseSeat":2,"auditAcceptedPath":2}
+COUNTS={"coulomb":3,"transverseSeat":2,"auditAcceptedPath":2,"signedRodFibres":2,"externalIncrementWork":2,"ringSampleGrid":2}
 
 def synchronize(current,source):
     for name,count in COUNTS.items():
@@ -20,9 +20,9 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--write",action="store_true")
     current=APP.read_bytes().decode("utf-8")
-    expected=synchronize(current,SOURCE.read_text(encoding="utf-8"))
+    expected=synchronize(current,SOURCE.read_text(encoding="utf-8")+"\n"+(HERE/"response-mechanics.js").read_text(encoding="utf-8"))
     if p.parse_args().write:
         APP.write_bytes(expected.encode("utf-8"))
     elif current!=expected:
         raise SystemExit("Common FEA embedded mechanics differ from canonical source")
-    print("Common FEA source parity: 3 friction, 2 seat, 2 path audit blocks.")
+    print("Common FEA source parity: all contact, response and history blocks.")
