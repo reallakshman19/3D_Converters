@@ -4,6 +4,8 @@ on:
     paths:
       - 'converters/engineering-calculations/supports/cl-a1/**'
       - 'tests/cl-a1-integrated-case.test.mjs'
+      - 'tests/cl-a1-standalone-evidence.test.mjs'
+      - 'docs/converters/engineering-calculations/supports/cl-a1/**'
       - '.github/workflows/cl-a1-integrated-case.yml'
   workflow_dispatch:
 jobs:
@@ -20,7 +22,7 @@ jobs:
         run: |
           git rev-parse HEAD
           find converters/engineering-calculations/supports/cl-a1 -name '*.mjs' -exec node --check {} \;
-          node --test tests/cl-a1-integrated-case.test.mjs
+          node --test tests/cl-a1-integrated-case.test.mjs tests/cl-a1-standalone-evidence.test.mjs
       - name: Archive exact production source for private local browser verification
         if: always()
         uses: actions/upload-artifact@v4

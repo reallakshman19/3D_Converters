@@ -1,3 +1,4 @@
+import {MAX_EVIDENCE_BYTES,prepareStandaloneEvidence} from './standalone-evidence.mjs';
 // Shared case identity, not a shared physical solver. Evidence remains private in the browser.
 const families=['workbook','fea'];
 export function createCaseAuthority(){
@@ -30,7 +31,7 @@ export function createCaseAuthority(){
 }
 const docs=new WeakMap();
 export function caseAuthority(doc){if(!docs.has(doc))docs.set(doc,{authority:createCaseAuthority(),importers:new Map()});return docs.get(doc).authority}
-export function registerEvidenceImporter(doc,family,accept,load){caseAuthority(doc);docs.get(doc).importers.set(family,{accept,load})}
+export function registerEvidenceImporter(doc,family,accept,load,validate){caseAuthority(doc);docs.get(doc).importers.set(family,{accept,load,validate})}
 export function mountCaseAuthority(doc){
  const a=caseAuthority(doc),nav=doc.querySelector('.workspace-tabs');if(!nav)return;
  const add=(parent,tag,t)=>{const e=doc.createElement(tag);if(t!==undefined)e.textContent=t;parent.append(e);return e};
@@ -43,7 +44,7 @@ export function mountCaseAuthority(doc){
  const independent=add(row,'button','Clear benchmark selection');independent.type='button';independent.onclick=()=>a.clearSelection();
  const status=add(root,'p');status.setAttribute('role','status');
  const related=add(root,'div');related.className='bar';related.hidden=true;
- const lab2=add(root,'label','Import engineering evidence (source catalogue, XLSX benchmark, FEA report)');const file=add(lab2,'input');file.type='file';file.multiple=true;file.accept='.json,.html';file.setAttribute('aria-label','Import engineering evidence files');
+ const lab2=add(root,'label','Import R50 standalone HTML or engineering evidence JSON');const file=add(lab2,'input');file.type='file';file.multiple=true;file.accept='.json,.html';file.setAttribute('aria-label','Import engineering evidence files');
  const evidence=add(root,'p');const report=add(root,'p');report.setAttribute('role','status');
  add(root,'p','Exact source cases load through existing production adapters. Related cases require explicit source identity; independent submodels are not a coupled assembly. Clearing selection does not delete working inputs.');
  let signature='';
@@ -55,6 +56,25 @@ export function mountCaseAuthority(doc){
  }
  sel.onchange=()=>{if(!sel.value){a.clearSelection();return}const x=a.snapshot().entries.find(x=>x.key===sel.value);if(x)a.select(x.family,x.id,{preview:true})};
  btn.onclick=()=>{try{a.activate()}catch(e){report.textContent=e.message}};rel.onclick=()=>{related.hidden=!related.hidden};
- file.onchange=async()=>{const messages=[];for(const f of file.files){try{const raw=await f.text();let data=null;try{data=JSON.parse(raw)}catch{}const entry=[...docs.get(doc).importers.entries()].find(([,x])=>x.accept(data,raw));if(!entry)throw Error('Unsupported evidence schema');entry[1].load(data,raw);messages.push(f.name+' — imported')}catch(e){messages.push(f.name+' — '+e.message)}}report.textContent=messages.join(' · ');file.value=''};
+ file.onchange=async()=>{
+  const messages=[],importers=docs.get(doc).importers;
+  for(const f of file.files){
+   try{
+    if(f.size>MAX_EVIDENCE_BYTES)throw Error('Choose a CL-A1 evidence file up to 16 MB.');
+    const raw=await f.text();
+    let data=null;try{data=JSON.parse(raw)}catch{}
+    const bundle=data===null?prepareStandaloneEvidence(raw,importers):null;
+    if(bundle){
+     for(const entry of bundle)entry.load(entry.data,entry.raw);
+     messages.push(f.name+' — catalogue, workbook and FEA evidence imported; no HTML executed');
+     continue;
+    }
+    const entry=[...importers.values()].find(x=>x.accept(data,raw));
+    if(!entry)throw Error('Unsupported evidence schema');
+    entry.load(data,raw);messages.push(f.name+' — imported');
+   }catch(e){messages.push(f.name+' — '+e.message)}
+  }
+  report.textContent=messages.join(' · ');file.value='';
+ };
  a.subscribe(refresh);refresh(a.snapshot());return root;
 }
