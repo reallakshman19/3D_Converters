@@ -1,0 +1,37 @@
+{
+  "scope": "Source observations only, not equivalent PU-A1 benchmarks or capacity. Do not infer geometry/stiffness or treat high-load intervals as elastic.",
+  "source": "https://stax.strath.ac.uk/downloads/xk81jk698",
+  "locator": "Tables 3-2 and 3-3, pages 53 and 55 printed; text retrieved, PDF screenshots unavailable",
+  "specimen": "Semi-round M20 grade 8.8, actual shank 19 mm, fine thread; tensile test with machined crown block. Different support and fixture.",
+  "rows": [
+    {
+      "loadRange_kN": [
+        50,
+        250
+      ],
+      "strain1": 0.002,
+      "strain2": 0.00276,
+      "extension_mm": 0.602
+    },
+    {
+      "loadRange_kN": [
+        50,
+        350
+      ],
+      "strain1": 0.00331,
+      "strain2": 0.004588,
+      "extension_mm": 0.903
+    },
+    {
+      "loadRange_kN": [
+        50,
+        410
+      ],
+      "strain1": 0.00473,
+      "strain2": 0.005918,
+      "extension_mm": 1.136
+    }
+  ],
+  "limitations": "Only 50–250 kN interval below reported approximate 300 kN onset of shank yielding; measured fixture extension differs from rod chord extension. Exact drawing, gauge coordinates, independent E, fixture compliance and preload not recovered. No equivalent curve claim.",
+  "other": "Chun DOI 10.1016/j.ijnaoe.2023.100561 abstract only."
+}

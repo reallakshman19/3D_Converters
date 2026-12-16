@@ -2,7 +2,7 @@
 const fs=require('node:fs'),cp=require('node:child_process'),{performance}=require('node:perf_hooks');
 const app='converters/engineering-calculations/supports/pu-a1-r10.html',base='5de3aa5125129c6af44f343d9ae91c6535fb545a',cl='6dbf4988d572c6126d83c53edc06703991ca1721',get=(ref,p)=>cp.execFileSync('git',['show',ref+':'+p],{encoding:'utf8',maxBuffer:5000000});
 const worker=h=>new Function('self',h.match(/<script id="rg-worker-source"[^>]*>([\s\S]*?)<\/script>/)[1]+'\nreturn {RG,RGSolver};')({});
-const normalize=r=>{const {frictionEnergyAudit,...mechanics}=r;return JSON.stringify(mechanics)};
+const normalize=r=>{const {frictionEnergyAudit,couplingAudit,...mechanics}=r;return JSON.stringify(mechanics)};
 const a=worker(get(base,app)),b=worker(fs.readFileSync(app,'utf8')),fixture=JSON.parse(fs.readFileSync(__dirname+'/history-fixture.json','utf8')),clone=x=>JSON.parse(JSON.stringify(x)),checks=[],timings=[],check=(id,pass,detail)=>checks.push({id,pass:!!pass,detail});
 for(const segments of [16,24,32]){const c=clone(fixture);c.analysis.segments=segments;const ref=a.RGSolver.run(c),expected=normalize(ref),oldMs=[],newMs=[];b.RGSolver.run(c);
  for(let i=0;i<30;i++){for(const [w,list,name] of (i%2?[[b,newMs,'new'],[a,oldMs,'old']]:[[a,oldMs,'old'],[b,newMs,'new']])){const t=performance.now(),r=w.RGSolver.run(c);list.push(performance.now()-t);check(segments+'-'+i+'-'+name,r.status==='Completed selected path'&&normalize(r)===expected,r.steps.length);}}
