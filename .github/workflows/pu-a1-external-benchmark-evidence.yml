@@ -30,6 +30,8 @@ jobs:
         run: |
           mkdir -p pu-a1-external-benchmark-evidence
           node converters/engineering-calculations/supports/pu-a1-external/cast-steel-domain-investigation.cjs > pu-a1-external-benchmark-evidence/cast-steel-domain-receipt.json
+      - name: Independent annulus continuum replay
+        run: node converters/engineering-calculations/supports/pu-a1-external/annulus-research.cjs > pu-a1-external-benchmark-evidence/annulus-replay.json
       - name: Replay actual external benchmark browser
         run: python agents/pu-a1-external-benchmark-browser.py
       - uses: actions/upload-artifact@v4

@@ -60,21 +60,22 @@ function diagram(r,receipt){
   dim(cx,cy,cx-R,cy,'b',cx-R/2,cy-8);
   footer('Open ends; pressure arrows only for nonzero source pressure.');
   caption='Internal pressure acts outward on the bore; external pressure acts inward on the outside. The marked inner fibre is the Lamé hoop-stress comparison location. No contact or buckling load is represented.';
- }else if(['ring','cornell','steel'].includes(f)){
-  heading(f==='steel'?'Steel ring — measured inner hoop strain':f==='cornell'?'Composite ring — loaded diameter stiffness':'Elastic ring — diametral displacement');
-  const R=f==='steel'?i.outerRadius_mm:f==='cornell'?(i.D_in+i.wall_in)/2:i.R;
-  const wall=f==='steel'?i.outerRadius_mm-i.innerRadius_mm:f==='cornell'?i.wall_in:i.t;
-  const width=f==='steel'?i.width_mm:f==='cornell'?i.width_in:i.B;
-  const unit=f==='cornell'?'in':'mm',P=f==='steel'?i.P_N:f==='cornell'?i.force_lbf:i.P,pu=f==='cornell'?'lbf':'N';
+ }else if(['ring','cornell','steel','cast'].includes(f)){
+  heading(f==='cast'?'Cast-steel ring — thick section':f==='steel'?'Steel ring — measured inner hoop strain':f==='cornell'?'Composite ring — loaded diameter stiffness':'Elastic ring — diametral displacement');
+  const R=f==='cast'?i.outside_in/2:f==='steel'?i.outerRadius_mm:f==='cornell'?(i.D_in+i.wall_in)/2:i.R;
+  const wall=f==='cast'?(i.outside_in-i.inside_in)/2:f==='steel'?i.outerRadius_mm-i.innerRadius_mm:f==='cornell'?i.wall_in:i.t;
+  const width=f==='cast'?i.width_in:f==='steel'?i.width_mm:f==='cornell'?i.width_in:i.B;
+  const unit=['cornell','cast'].includes(f)?'in':'mm',P=f==='cast'?i.incrementalForce_N:f==='steel'?i.P_N:f==='cornell'?i.force_lbf:i.P,pu=f==='cornell'?'lbf':'N';
   const cx=168,cy=177,rad=100,inner=rad*(1-wall/R);
   circle(cx,cy,rad,C.steel);circle(cx,cy,inner,C.paper);
   arrow(cx,39,cx,cy-rad);arrow(cx,315,cx,cy+rad);loadText(cx+13,49,'P = '+num(P)+' '+pu);loadText(cx+13,313,'P');
   dim(cx-rad,cy,cx+rad,cy,'OD = '+num(2*R)+' '+unit,cx,cy-7);
   line(cx+inner,cy+10,cx+rad,cy+10,C.measure);small(296,102,'Wall = '+num(wall)+' '+unit);small(296,120,'Width = '+num(width)+' '+unit);
-  if(f==='steel'){circle(cx,cy-inner,4,C.measure,{stroke:C.measure});path('M '+(cx+4)+' '+(cy-inner)+' L 285 73 L 294 73',C.measure);metric(296,76,'Inner hoop gauge');small(296,149,'Ring '+i.ring+' · '+i.mp);small(296,168,'E = '+num(i.E_MPa/1000)+' GPa');}
+  if(f==='cast'){circle(cx,cy-inner,3,C.measure,{stroke:C.measure});circle(cx,cy-rad,3,C.load,{stroke:C.load});line(cx+rad,cy,290,cy,C.measure);small(296,151,'Outer / inner distinct');small(296,169,'t/Rm = '+num(r.recordedDetails.thinness_t_over_rm));small(296,190,'E = '+num(i.E_MPa/1000)+' GPa');small(296,211,'Thick-ring warning');}
+  else if(f==='steel'){circle(cx,cy-inner,4,C.measure,{stroke:C.measure});path('M '+(cx+4)+' '+(cy-inner)+' L 285 73 L 294 73',C.measure);metric(296,76,'Inner hoop gauge');small(296,149,'Ring '+i.ring+' · '+i.mp);small(296,168,'E = '+num(i.E_MPa/1000)+' GPa');}
   else{put('ellipse',{cx,cy,rx:rad+9,ry:rad-9,fill:'none',stroke:C.measure,'stroke-width':1.6,'stroke-dasharray':'6 4'});small(296,76,'Dashed: illustrative');small(296,91,'deformation, exaggerated');if(f==='cornell'){small(296,151,'Mean-D assumption');small(296,169,'E = '+num(i.supplier_E_ksi)+' ksi');}else{small(296,151,'E = '+num(i.E/1000)+' GPa');small(296,169,'Harmonics = '+i.harmonics);}}
-  footer(f==='cornell'?'Uniform equivalent ring; actual composite wall is nonuniform.':'Section view; diametral loads and zero pressure.');
-  caption=f==='steel'?'Two equal opposed forces compress the ring; the gauge is rotated onto the load axis for each reading. The highlighted point is the inner hoop fibre used by the benchmark.':f==='cornell'?'The model uses the explicit mean-diameter interpretation and supplier modulus. The dashed shape is only a qualitative illustration; measured stiffness is not fitted.':'The vertical diameter contracts and the transverse diameter expands. The dashed ellipse is exaggerated, not a numerical deformed shape.';
+  footer(f==='cast'?'Incremental compression from 1,000 lbf baseline; outer / inner measured.':f==='cornell'?'Uniform equivalent ring; actual composite wall is nonuniform.':'Section view; diametral loads and zero pressure.');
+  caption=f==='cast'?'Actual dimensions and independent coupon E. Red/teal points identify outer and inner load-axis fibres; separate surface measurements are retained. The reduced ring gives a midline spread, not distinct surface displacement.':f==='steel'?'Two equal opposed forces compress the ring; the gauge is rotated onto the load axis for each reading. The highlighted point is the inner hoop fibre used by the benchmark.':f==='cornell'?'The model uses the explicit mean-diameter interpretation and supplier modulus. The dashed shape is only a qualitative illustration; measured stiffness is not fitted.':'The vertical diameter contracts and the transverse diameter expands. The dashed ellipse is exaggerated, not a numerical deformed shape.';
  }else if(f==='seat'){
   heading('Nut-seat — unilateral pressure');
   const d=receipt?.calculation?.detail?.production||r.recordedDetails?.production;

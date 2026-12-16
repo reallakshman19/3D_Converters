@@ -35,9 +35,20 @@ function build(data,s){
   add({id:r.id,kind:'mechanism',source:{name:r.source?'Published reference':'Independent derivation / executable reference',url:r.source||referenceCode,locator:r.locator||'Executable benchmark: '+r.id+'; independent calculation'},basis:r.basis,quantity:r.quantity,unit:r.unit,inputs:copy(r.inputs),reference:r.reference,recordedDetails:r.detail??null,...d});
  }
  for(const r of s.observations)add({id:r.id,kind:'observation',source:{name:'Published observation / source lead',url:r.source,locator:r.locator},method:{name:r.method,url:r.method.includes('sectionChecks')?sourceBase+'#L1504-L1509':r.method.includes('frictionReference')?sourceBase+'#L1145-L1148':r.method.includes('transverseSeat')?sourceBase+'#L1385-L1401':r.method.includes('carrierAudit')?sourceBase+'#L1442-L1479':null},basis:r.status,quantity:r.observed,unit:null,inputs:null,reference:null,explanation:r.reason,formula:null,referenceNote:'Observation only: no complete comparable input set or calculated result.'});
- if(records.length!==Object.keys(s.values).length+s.observations.length)throw Error('Snapshot count mismatch');return records;
+ if(records.length!==Object.keys(s.values).length+s.observations.length)throw Error('Snapshot count mismatch');
+ if(s.castResearch){
+  const cast=s.castResearch;
+  for(const c of cast.rows){const trial=cast.trials.find(t=>t.id===c.id);if(!trial)throw Error('Missing independent trial '+c.id);
+   if(records.some(x=>x.id===c.id))throw Error('Duplicate cast record');
+   records.push({id:c.id,kind:'cast',source:{name:'US government cast-steel experiment',url:c.source,locator:c.locator},method:{name:'carrierAudit',url:c.methodUrl},basis:'Conditional physical domain study — thick ring',quantity:c.quantity,unit:'mm',inputs:copy(c.inputs),reference:c.reference,recordedApp:c.app,explanation:c.scope+' Actual t/rm = '+c.thinness_t_over_rm.toFixed(3)+'; production thin-ring warning threshold is 0.1.',formula:'P = (test force − 1,000 lbf baseline) × 4.4482216152605; Rm = (Do + Di)/4; I = B t³/12; midline spread = (π/4 − 1/2) P Rm³/(EI).',referenceNote:'Outer and inner diameter readings are distinct. Coupon secant E is independent of ring measurements. No contact width or Poisson ratio measured. Source table text recovered; original page screenshot not available.',recordedDetails:copy(c),trial:copy(trial),evidence:copy(cast.evidence)});
+  }
+  for(const c of cast.observations){if(records.some(x=>x.id===c.id))throw Error('Duplicate observation');
+   records.push({id:c.id,kind:'observation',source:{name:'Published observation / source lead',url:c.url,locator:c.locator},method:{name:c.method,url:c.method.includes('transverseSeat')?sourceBase+'#L1385-L1401':c.method.includes('frictionReference')?sourceBase+'#L1145-L1148':sourceBase+'#L1504-L1509'},basis:'Observation / source lead only',quantity:c.observed,unit:null,inputs:null,reference:null,recordedApp:null,explanation:c.limitation,formula:null,referenceNote:'No complete comparable physical fixture or calculated prediction.',evidence:copy(cast.evidence)});
+  }
+ }
+ return records;
 }
-function mount({panel,data,snapshot,el,table,calculate,slip,pressure,runMechanisms,download}){
+function mount({panel,data,snapshot,el,table,calculate,slip,pressure,runMechanisms,runCast,download}){
  const records=build(data,snapshot),byId=new Map(records.map(r=>[r.id,r])),metadata=pick(snapshot,['schema','productionCommit','solverCommit','run','artifact','artifactSha256','evidenceUrl','ciUrl','referenceCodeUrl','sourceDataUrl']);
  let loaded=null,receipt=null,revision=0;
  const box=el('section');box.id='ext-record-inspector';box.className='notice';box.style.cssText='margin:12px 0;max-width:100%;overflow-wrap:anywhere';
@@ -63,7 +74,7 @@ function mount({panel,data,snapshot,el,table,calculate,slip,pressure,runMechanis
  const label=el('label','Benchmark record');label.htmlFor='ext-record-select';
  const select=el('select');select.id='ext-record-select';select.style.cssText='width:100%;max-width:100%';
  const empty=el('option','Select a benchmark record');empty.value='';select.append(empty);
- for(const group of [['preload','Measured preload'],['slip','Analytical slip'],['pressure','Published FEA'],['mechanism','Mechanism comparisons'],['observation','Observation only']]){const g=el('optgroup');g.label=group[1];for(const r of records.filter(r=>r.kind===group[0])){const o=el('option',r.id+' — '+r.quantity);o.value=r.id;g.append(o);}select.append(g);}
+ for(const group of [['preload','Measured preload'],['slip','Analytical slip'],['pressure','Published FEA'],['mechanism','Mechanism comparisons'],['cast','Thick-ring physical research'],['observation','Observation only']]){const g=el('optgroup');g.label=group[1];for(const r of records.filter(r=>r.kind===group[0])){const o=el('option',r.id+' — '+r.quantity);o.value=r.id;g.append(o);}select.append(g);}
  const controls=el('div');controls.className='actions';controls.style.flexWrap='wrap';
  const load=el('button','Load record'),check=el('button','Check loaded record'),save=el('button','Export loaded record JSON');
  for(const b of [load,check,save])b.type='button';load.id='ext-load-record';check.id='ext-check-record';save.id='ext-export-record';load.disabled=check.disabled=save.disabled=true;
@@ -74,12 +85,12 @@ function mount({panel,data,snapshot,el,table,calculate,slip,pressure,runMechanis
  const wrap=t=>{const w=el('div');w.style.cssText='overflow-x:auto;max-width:100%';w.append(t);return w;};
  const line=(title,body)=>{const p=el('p'),b=el('strong',title+': ');p.append(b,document.createTextNode(body));return p;};
  function render(){
-  details.replaceChildren();if(!loaded)return;const r=loaded;
+  details.replaceChildren();if(!loaded)return;const r=loaded,recordEvidence=r.evidence||metadata;
   details.append(el('h4',r.id+' — '+r.quantity),line('Evidence class',r.basis),line('What this checks',r.explanation));
   const prov=el('p');prov.append(a('Original source / derivation',r.source.url),document.createTextNode(' · '+r.source.name+' · '+r.source.locator));details.append(prov);
   const ml=el('p');ml.append(document.createTextNode('Production method: '),r.method.url?a(r.method.name,r.method.url):document.createTextNode(r.method.name+' — applicability only'));details.append(ml);
-  const ev=el('p');ev.append(a('Exact tested commit','https://github.com/reallakshman19/3D_Converters/commit/'+metadata.productionCommit),document.createTextNode(' · '+metadata.productionCommit.slice(0,12)+' · '),a('CI run',metadata.ciUrl),document.createTextNode(' · '),a('Archived evidence ZIP',metadata.evidenceUrl),document.createTextNode(' · '),a('Reference implementation',metadata.referenceCodeUrl));details.append(ev);
-  const audit=el('details');audit.append(el('summary','Evidence identity / artifact digest'),line('Full tested commit',metadata.productionCommit),line('Solver commit',metadata.solverCommit),line('CI run / artifact',metadata.run+' / '+metadata.artifact),line('Archive SHA-256',metadata.artifactSha256),a('Original source input file',metadata.sourceDataUrl));details.append(audit);
+  const ev=el('p');ev.append(a('Exact tested commit','https://github.com/reallakshman19/3D_Converters/commit/'+recordEvidence.productionCommit),document.createTextNode(' · '+recordEvidence.productionCommit.slice(0,12)+' · '),a('CI run',recordEvidence.ciUrl),document.createTextNode(' · '),a('Archived evidence ZIP',recordEvidence.evidenceUrl),document.createTextNode(' · '),a('Reference implementation',recordEvidence.referenceCodeUrl));details.append(ev);
+  const audit=el('details');audit.append(el('summary','Evidence identity / artifact digest'),line('Full tested commit',recordEvidence.productionCommit),line('Solver commit',recordEvidence.solverCommit),line('CI run / artifact',recordEvidence.run+' / '+recordEvidence.artifact),line('Archive SHA-256',recordEvidence.artifactSha256),a('Original source input file',recordEvidence.sourceDataUrl));details.append(audit);
   const grid=el('div');grid.className='pu-record-grid';const visual=el('div'),body=el('div');visual.append(PURecordDiagram.mount(r,receipt));grid.append(visual,body);details.append(grid);
   if(r.kind!=='observation'){const strip=el('div');strip.className='pu-record-result-strip';const compact=v=>Number.isFinite(v)?Number(v.toPrecision(6)).toString():'Not run';for(const [k,v] of [['Reference',compact(r.reference)+' '+r.unit],['Recorded app',compact(r.recordedApp)+' '+r.unit],['Signed discrepancy',r.reference===0?'Undefined':compact(signed(r.recordedApp,r.reference))+' %']]){const item=el('div');item.append(el('small',k),el('strong',v));strip.append(item);}visual.append(strip);}
   if(r.inputs){body.append(el('h4','Exact loaded inputs'),wrap(table(['Parameter','Value'],Object.entries(r.inputs).map(([k,v])=>[keys[k]||k,textNum(v)]))),line('Calculation method',r.formula),line('Reference basis',r.referenceNote));const raw=el('details');raw.append(el('summary','Exact machine-readable loaded fixture'),el('pre',JSON.stringify(r.fixture||r.inputs,null,2)));raw.lastChild.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere';body.append(raw);}
@@ -87,6 +98,7 @@ function mount({panel,data,snapshot,el,table,calculate,slip,pressure,runMechanis
   const observed=receipt?.app,err=receipt?.externalError_pct;
   body.append(el('h4','Reference, recorded result and live check'),wrap(table(['Quantity','Value'],[['Reference / published '+r.quantity,textNum(r.reference)+' '+r.unit],['Recorded app result (tested checkpoint)',textNum(r.recordedApp)+' '+r.unit],['Recorded signed error vs reference',r.reference===0?'Undefined for zero reference':textNum(signed(r.recordedApp,r.reference))+' %'],['Live rerun',receipt?textNum(observed)+' '+r.unit:'Not run'],['Signed error vs reference',receipt?(err===null?'Undefined for zero reference':textNum(err)+' %'):'Not run'],['Difference vs recorded app',receipt?textNum(receipt.deltaFromRecorded)+' '+r.unit:'Not run']])));
   if(receipt){body.append(line('Replay interpretation',receipt.reproduced?'Exact recorded numerical result reproduced; source applicability and external discrepancy are unchanged.':'Recorded value or fixture differs from this rerun. Inspect before treating as reproduced.'),line('Physical interpretation',r.basis.startsWith('Conditional')?'Conditional comparison only; a reproduced calculation is not an experimental acceptance.':'Component-level calculation check only; no complete PU-A1 capacity validation.'));const d=el('details');d.append(el('summary','Live calculation output / intermediate values'),el('pre',JSON.stringify(receipt.calculation,null,2)));d.lastChild.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere';body.append(d);}
+  if(r.trial){const t=r.trial,d=el('div');d.className='notice';d.append(el('h4','Independent continuum research — not production capacity'),line('Trial inputs','Plane stress; ν = '+t.inputs.nu+'; contact half-angle '+t.inputs.patch_deg+'°; '+t.inputs.nr+' × '+t.inputs.nt+' Q4 mesh. These are explicit unmeasured sensitivity trials, not fitted defaults.'),wrap(table(['Surface / model','Measured (mm)','Trial (mm)','Signed discrepancy'],[['Outer',textNum(t.outerMeasured_mm),textNum(t.trialPlaneStressOuter_mm),textNum(t.outerError_pct)+' %'],['Inner',textNum(t.innerMeasured_mm),textNum(t.trialPlaneStressInner_mm),textNum(t.innerError_pct)+' %']])),line('24 sensitivity configurations across two rings','This ring outer range '+t.trialOuterRange_mm.map(textNum).join(' – ')+' mm; inner range '+t.trialInnerRange_mm.map(textNum).join(' – ')+' mm.'),line('Research scope',t.model.scope),a('Independent continuum source',t.model.methodUrl),document.createTextNode(' · '),a('Research receipt',t.model.receiptUrl));if(receipt?.calculation?.continuumTrial)d.append(line('Live trial outer / inner',textNum(receipt.calculation.continuumTrial.outer_mm)+' / '+textNum(receipt.calculation.continuumTrial.inner_mm)+' mm'));body.append(d);}
   if(r.recordedDetails){const d=el('details');d.append(el('summary','Original benchmark intermediate values and assumptions'),el('pre',JSON.stringify(r.recordedDetails,null,2)));d.lastChild.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere';body.append(d);}
  }
  function loadId(id){const r=byId.get(id);if(!r)return;revision++;loaded=copy(r);receipt=null;select.value=id;load.disabled=false;save.disabled=false;check.disabled=r.kind==='observation';status.textContent=r.kind==='observation'?'Loaded observation '+id+' — no comparable calculation.':'Loaded '+id+' — exact source fixture, ready to check.';render();}
@@ -98,6 +110,7 @@ function mount({panel,data,snapshot,el,table,calculate,slip,pressure,runMechanis
    if(r.kind==='preload'){actual=calculate(r.fixture,r.inputs.torque_Nm);app=actual.app_kN;}
    else if(r.kind==='slip'){actual=slip(r.fixture);app=actual.sourceFactored_lbft;}
    else if(r.kind==='pressure'){[actual]=await pressure([r.fixture]);app=actual.app_psi;}
+   else if(r.kind==='cast'){const run=await runCast(r.id,r.trial);actual=run.row;app=actual.app;inputsMatch=exact(actual.inputs,r.inputs)&&actual.reference===r.reference;actual={...actual,continuumTrial:run.continuumTrial};}
    else {const suite=await runMechanisms();actual=suite.rows.find(x=>x.id===r.id);if(!actual)throw Error('Record missing in current mechanism run');app=actual.app;inputsMatch=exact(actual.inputs,r.inputs)&&actual.reference===r.reference;actual={...actual,suiteChecks:{passed:suite.passed,total:suite.total}};}
    if(!Number.isFinite(app))throw Error('Non-finite live calculation');
    if(token!==revision)return;receipt={schema:'PU-A1-record-check-1',recordId:r.id,app,reference:r.reference,externalError_pct:signed(app,r.reference),recordedApp:r.recordedApp,deltaFromRecorded:app-r.recordedApp,inputsMatch,reproduced:inputsMatch&&app===r.recordedApp,calculation:actual,checkedAt:new Date().toISOString()};
@@ -106,10 +119,10 @@ function mount({panel,data,snapshot,el,table,calculate,slip,pressure,runMechanis
   finally{if(token===revision){check.disabled=false;save.disabled=false;}}
  }
  check.onclick=replay;
- const exportValue=()=>loaded?{schema:'PU-A1-traceable-record-1',evidence:metadata,record:copy(loaded),check:receipt?copy(receipt):null}:null;
+ const exportValue=()=>loaded?{schema:'PU-A1-traceable-record-1',evidence:copy(loaded.evidence||metadata),record:copy(loaded),check:receipt?copy(receipt):null}:null;
  save.onclick=()=>{const v=exportValue();if(v)download('PU-A1-'+loaded.id+'-record.json',JSON.stringify(v,null,2),'application/json');};
  function action(id,label='Load / check'){const b=el('button',label);b.type='button';b.dataset.recordId=id;b.onclick=()=>{loadId(id);box.scrollIntoView({block:'start'});check.disabled?save.focus():check.focus();};return b;}
- return {action,getRecords:()=>copy(records),getRecord:exportValue,metadata:copy(metadata),find:id=>byId.get(id)};
+ return {action,getRecords:()=>copy(records),getRecord:exportValue,metadata:copy(metadata),find:id=>byId.get(id),evidenceFor:id=>copy(byId.get(id)?.evidence||metadata)};
 }
 return {build,mount};
 })();

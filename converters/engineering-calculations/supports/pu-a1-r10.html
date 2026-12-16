@@ -3877,7 +3877,741 @@ const PLDesignScreen=(()=>{
       "reason": "Secondary source only; original three numeric pressure profiles, axial force, tilt and geometry unavailable.",
       "status": "Source lead"
     }
-  ]
+  ],
+  "castResearch": {
+    "evidence": {
+      "schema": "PU-A1-cast-steel-verified-1",
+      "productionCommit": "829fa45aca8aec19bbc5a1b26510a47f7f81d96f",
+      "solverCommit": "fe86cd0e9e64758dd0b927da21e2b62d3fba2840",
+      "run": 49721954660,
+      "artifact": 16964671305,
+      "artifactSha256": "20c1ae48efad0d1b466945f58f3629332bd2201b805568aadc895f7cab7b4af3",
+      "evidenceUrl": "https://drive.google.com/file/d/1yyZ9z2zzu6XVEQOGZWyEoF5ZqnQsW5lS/view",
+      "ciUrl": "https://github.com/reallakshman19/3D_Converters/actions/runs/49721954660",
+      "referenceCodeUrl": "https://github.com/reallakshman19/3D_Converters/blob/829fa45aca8aec19bbc5a1b26510a47f7f81d96f/converters/engineering-calculations/supports/pu-a1-external/cast-steel-domain-investigation.cjs",
+      "sourceDataUrl": "https://github.com/reallakshman19/3D_Converters/blob/829fa45aca8aec19bbc5a1b26510a47f7f81d96f/converters/engineering-calculations/supports/pu-a1-external/cast-steel-domain-inputs.json"
+    },
+    "inputs": {
+      "schema": "PU-A1-cast-steel-domain-investigation-1",
+      "source": {
+        "url": "https://www.govinfo.gov/content/pkg/SERIALSET-06627_00_00-002-0404-0000/pdf/SERIALSET-06627_00_00-002-0404-0000.pdf#page=105",
+        "locator": "Printed pp. 71–74, Ring A/B tables, Fig. 1, Marks 1/2 tensile coupons",
+        "status": "Extracted source text and tabulated measurements; page screenshot unavailable",
+        "scope": "Cast steel rings, not carrier pipe saddle. Thick sections outside reduced inextensional ring domain. Reported horizontal compression plus vertical extension is external diameter spread change; internal readings retained separately."
+      },
+      "units": {
+        "length": "in",
+        "force": "lbf",
+        "stress": "psi",
+        "strain": "in/in"
+      },
+      "baselineLoad_lbf": 1000,
+      "couponStress_psi": [
+        10000,
+        30000
+      ],
+      "couponStrain": [
+        {
+          "id": "1",
+          "low": 0.00025,
+          "high": 0.0011
+        },
+        {
+          "id": "2",
+          "low": 0.00025,
+          "high": 0.00105
+        }
+      ],
+      "harmonics": 128,
+      "fixtures": [
+        {
+          "id": "A",
+          "inside_in": 6.748,
+          "outside_in": 10.748,
+          "width_in": 3.998,
+          "reportedElasticLimit_lbf": 90000,
+          "rows": [
+            [
+              10000,
+              0.002,
+              0.0025,
+              0.002,
+              0.0014
+            ],
+            [
+              20000,
+              0.0043,
+              0.003,
+              0.0039,
+              0.0031
+            ],
+            [
+              30000,
+              0.0082,
+              0.004,
+              0.0062,
+              0.005
+            ]
+          ],
+          "note": "Selected ascending rows before first unloading."
+        },
+        {
+          "id": "B",
+          "inside_in": 5.749,
+          "outside_in": 10.748,
+          "width_in": 4,
+          "reportedElasticLimit_lbf": 130000,
+          "rows": [
+            [
+              25000,
+              0.0048,
+              0.0025,
+              0.0023,
+              0.0018
+            ],
+            [
+              50000,
+              0.0098,
+              0.0045,
+              0.0051,
+              0.0038
+            ],
+            [
+              75000,
+              0.014,
+              0.0065,
+              0.0077,
+              0.0054
+            ]
+          ],
+          "note": "75,000 lbf follows unloading to 1,000 lbf; recorded external set compression 0.0002 in and extension 0.0015 in. Retain published values; alternate offset not assumed."
+        }
+      ],
+      "rowColumns": [
+        "applied_lbf",
+        "externalCompression_in",
+        "externalExtension_in",
+        "internalCompression_in",
+        "internalExtension_in"
+      ],
+      "additionalSources": [
+        {
+          "id": "UB-FOREST-2007",
+          "method": "sectionChecks / RG.preload",
+          "url": "https://journals.lib.unb.ca/IJFE/en/article/download/30297/1882525670/1882526286#page=3",
+          "locator": "Fig. 2; pp. 34–38; Eq. 1",
+          "observed": "90 kN water payload removed; drive axle weight decreased 87 kN; two shank gauges changed by at most 5 microstrain; gauge resolution 1 microstrain.",
+          "limitation": "38.1 mm leaf-spring U-bolt, preload 231 kN estimated from 1760 N·m and K=0.2, not measured; different spring/trunnion load path. No direct PU-A1 strain replay."
+        },
+        {
+          "id": "UB-OFFSHORE-2024",
+          "method": "sectionChecks / evaluate",
+          "url": "https://doi.org/10.1016/j.ijnaoe.2023.100561",
+          "locator": "Abstract, IJNAOE 16, 100561",
+          "observed": "Full-scale round U-bolt vertical/horizontal tests using 2.5 MN actuator and uniaxial gauges.",
+          "limitation": "Accessible abstract only; actual specimen dimensions, strain curves and retained preload not recovered. Priority source acquisition, no assigned values."
+        },
+        {
+          "id": "UB-SAE-2005",
+          "method": "evaluate / sectionChecks",
+          "url": "https://doi.org/10.4271/2005-01-3568",
+          "locator": "Abstract, SAE 2005-01-3568",
+          "observed": "Pre-tension and twist tests compared with strain gauge and interface pressure measurements.",
+          "limitation": "Full numerical test data inaccessible; vehicle suspension differs from pickup."
+        },
+        {
+          "id": "SEAT-PITCH-2025",
+          "method": "transverseSeat",
+          "url": "https://doi.org/10.3390/lubricants13030129",
+          "locator": "§3.3–3.4; Fig. 16–17",
+          "observed": "At reported preload 13,636.4 N, plate interface peak 107.5 MPa vs source FEA 118.84 MPa; source differences at higher preloads 18.12%, 24.42%, 27.89%.",
+          "limitation": "Pressure sensor between blade and bearing inner ring, not nut/washer footprint. Reported preload values are torque-based, not independently measured. No annular-seat comparison."
+        },
+        {
+          "id": "SLIP-COUPLER-2024",
+          "method": "frictionReference / coulomb",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0143974X24000464",
+          "locator": "Mechanical property tests / load-slip abstract",
+          "observed": "Coupler tests at five tightening torques 20–60 N·m, ten slip and seven rotation specimens per torque.",
+          "limitation": "Scaffold swivel/right-angle coupler, not bare U-bolt pickup. Actual normal resultant and friction not recovered; no equivalent rotational-slip prediction."
+        }
+      ]
+    },
+    "rows": [
+      {
+        "id": "CAST-A-10000",
+        "kind": "conditional domain investigation",
+        "source": "https://www.govinfo.gov/content/pkg/SERIALSET-06627_00_00-002-0404-0000/pdf/SERIALSET-06627_00_00-002-0404-0000.pdf#page=105",
+        "locator": "Printed pp. 71–74, Ring A/B tables, Fig. 1, Marks 1/2 tensile coupons",
+        "method": "carrierAudit",
+        "methodUrl": "https://github.com/reallakshman19/3D_Converters/blob/fe86cd0e9e64758dd0b927da21e2b62d3fba2840/converters/engineering-calculations/supports/pu-a1-r10.html#L1456-L1479",
+        "inputs": {
+          "specimen": "A",
+          "inside_in": 6.748,
+          "outside_in": 10.748,
+          "width_in": 3.998,
+          "baselineLoad_lbf": 1000,
+          "appliedLoad_lbf": 10000,
+          "incrementalForce_N": 40033.99453734449,
+          "E_MPa": 167299.25784893817,
+          "harmonics": 128
+        },
+        "quantity": "change in external diameter spread",
+        "unit": "mm",
+        "reference": 0.11430000000000001,
+        "app": 0.08441838122238604,
+        "error_pct": -26.143148536845118,
+        "internalReference_mm": 0.08636,
+        "internalError_pct": -2.2482848281773604,
+        "externalCompression_in": 0.002,
+        "externalExtension_in": 0.0025,
+        "internalCompression_in": 0.002,
+        "internalExtension_in": 0.0014,
+        "thinness_t_over_rm": 0.4572473708276176,
+        "couponSensitivity": [
+          {
+            "coupon": "1",
+            "E_MPa": 162229.5833686673,
+            "diameterSpread_mm": 0.08705645563558563
+          },
+          {
+            "coupon": "2",
+            "E_MPa": 172368.93232920906,
+            "diameterSpread_mm": 0.08193548765702173
+          }
+        ],
+        "analyticalReference_mm": 0.08441841114054169,
+        "warnings": [
+          "Enter design temperature and temperature-appropriate carrier study stress; no material properties inferred.",
+          "Ring thin-wall approximation questionable (t/rm > 0.1).",
+          "Global assessment requires explicit left/right spans, simply supported bending and selected torsional restraints.",
+          "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+        ],
+        "scope": "Selected ascending rows before first unloading. Thick ring; midline bending-only result compared with outer and inner diameter change, no physical acceptance."
+      },
+      {
+        "id": "CAST-A-20000",
+        "kind": "conditional domain investigation",
+        "source": "https://www.govinfo.gov/content/pkg/SERIALSET-06627_00_00-002-0404-0000/pdf/SERIALSET-06627_00_00-002-0404-0000.pdf#page=105",
+        "locator": "Printed pp. 71–74, Ring A/B tables, Fig. 1, Marks 1/2 tensile coupons",
+        "method": "carrierAudit",
+        "methodUrl": "https://github.com/reallakshman19/3D_Converters/blob/fe86cd0e9e64758dd0b927da21e2b62d3fba2840/converters/engineering-calculations/supports/pu-a1-r10.html#L1456-L1479",
+        "inputs": {
+          "specimen": "A",
+          "inside_in": 6.748,
+          "outside_in": 10.748,
+          "width_in": 3.998,
+          "baselineLoad_lbf": 1000,
+          "appliedLoad_lbf": 20000,
+          "incrementalForce_N": 84516.2106899495,
+          "E_MPa": 167299.25784893817,
+          "harmonics": 128
+        },
+        "quantity": "change in external diameter spread",
+        "unit": "mm",
+        "reference": 0.18542,
+        "app": 0.17821658258059273,
+        "error_pct": -3.8849193287710526,
+        "internalReference_mm": 0.17779999999999996,
+        "internalError_pct": 0.23429841428164178,
+        "externalCompression_in": 0.0043,
+        "externalExtension_in": 0.003,
+        "internalCompression_in": 0.0039,
+        "internalExtension_in": 0.0031,
+        "thinness_t_over_rm": 0.4572473708276176,
+        "couponSensitivity": [
+          {
+            "coupon": "1",
+            "E_MPa": 162229.5833686673,
+            "diameterSpread_mm": 0.18378585078623635
+          },
+          {
+            "coupon": "2",
+            "E_MPa": 172368.93232920906,
+            "diameterSpread_mm": 0.17297491838704582
+          }
+        ],
+        "analyticalReference_mm": 0.17821664574114357,
+        "warnings": [
+          "Enter design temperature and temperature-appropriate carrier study stress; no material properties inferred.",
+          "Ring thin-wall approximation questionable (t/rm > 0.1).",
+          "Global assessment requires explicit left/right spans, simply supported bending and selected torsional restraints.",
+          "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+        ],
+        "scope": "Selected ascending rows before first unloading. Thick ring; midline bending-only result compared with outer and inner diameter change, no physical acceptance."
+      },
+      {
+        "id": "CAST-A-30000",
+        "kind": "conditional domain investigation",
+        "source": "https://www.govinfo.gov/content/pkg/SERIALSET-06627_00_00-002-0404-0000/pdf/SERIALSET-06627_00_00-002-0404-0000.pdf#page=105",
+        "locator": "Printed pp. 71–74, Ring A/B tables, Fig. 1, Marks 1/2 tensile coupons",
+        "method": "carrierAudit",
+        "methodUrl": "https://github.com/reallakshman19/3D_Converters/blob/fe86cd0e9e64758dd0b927da21e2b62d3fba2840/converters/engineering-calculations/supports/pu-a1-r10.html#L1456-L1479",
+        "inputs": {
+          "specimen": "A",
+          "inside_in": 6.748,
+          "outside_in": 10.748,
+          "width_in": 3.998,
+          "baselineLoad_lbf": 1000,
+          "appliedLoad_lbf": 30000,
+          "incrementalForce_N": 128998.42684255449,
+          "E_MPa": 167299.25784893817,
+          "harmonics": 128
+        },
+        "quantity": "change in external diameter spread",
+        "unit": "mm",
+        "reference": 0.30988,
+        "app": 0.27201478393879963,
+        "error_pct": -12.219315883955195,
+        "internalReference_mm": 0.28447999999999996,
+        "internalError_pct": -4.381754802165472,
+        "externalCompression_in": 0.0082,
+        "externalExtension_in": 0.004,
+        "internalCompression_in": 0.0062,
+        "internalExtension_in": 0.005,
+        "thinness_t_over_rm": 0.4572473708276176,
+        "couponSensitivity": [
+          {
+            "coupon": "1",
+            "E_MPa": 162229.5833686673,
+            "diameterSpread_mm": 0.2805152459368869
+          },
+          {
+            "coupon": "2",
+            "E_MPa": 172368.93232920906,
+            "diameterSpread_mm": 0.26401434911707017
+          }
+        ],
+        "analyticalReference_mm": 0.2720148803417454,
+        "warnings": [
+          "Enter design temperature and temperature-appropriate carrier study stress; no material properties inferred.",
+          "Ring thin-wall approximation questionable (t/rm > 0.1).",
+          "Global assessment requires explicit left/right spans, simply supported bending and selected torsional restraints.",
+          "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+        ],
+        "scope": "Selected ascending rows before first unloading. Thick ring; midline bending-only result compared with outer and inner diameter change, no physical acceptance."
+      },
+      {
+        "id": "CAST-B-25000",
+        "kind": "conditional domain investigation",
+        "source": "https://www.govinfo.gov/content/pkg/SERIALSET-06627_00_00-002-0404-0000/pdf/SERIALSET-06627_00_00-002-0404-0000.pdf#page=105",
+        "locator": "Printed pp. 71–74, Ring A/B tables, Fig. 1, Marks 1/2 tensile coupons",
+        "method": "carrierAudit",
+        "methodUrl": "https://github.com/reallakshman19/3D_Converters/blob/fe86cd0e9e64758dd0b927da21e2b62d3fba2840/converters/engineering-calculations/supports/pu-a1-r10.html#L1456-L1479",
+        "inputs": {
+          "specimen": "B",
+          "inside_in": 5.749,
+          "outside_in": 10.748,
+          "width_in": 4,
+          "baselineLoad_lbf": 1000,
+          "appliedLoad_lbf": 25000,
+          "incrementalForce_N": 106757.31876625199,
+          "E_MPa": 167299.25784893817,
+          "harmonics": 128
+        },
+        "quantity": "change in external diameter spread",
+        "unit": "mm",
+        "reference": 0.18541999999999997,
+        "app": 0.09663127894197893,
+        "error_pct": -47.88519094920778,
+        "internalReference_mm": 0.10413999999999998,
+        "internalError_pct": -7.2102180315162805,
+        "externalCompression_in": 0.0048,
+        "externalExtension_in": 0.0025,
+        "internalCompression_in": 0.0023,
+        "internalExtension_in": 0.0018,
+        "thinness_t_over_rm": 0.606049584772989,
+        "couponSensitivity": [
+          {
+            "coupon": "1",
+            "E_MPa": 162229.5833686673,
+            "diameterSpread_mm": 0.09965100640891579
+          },
+          {
+            "coupon": "2",
+            "E_MPa": 172368.93232920906,
+            "diameterSpread_mm": 0.09378918250250894
+          }
+        ],
+        "analyticalReference_mm": 0.0966313131884262,
+        "warnings": [
+          "Enter design temperature and temperature-appropriate carrier study stress; no material properties inferred.",
+          "Ring thin-wall approximation questionable (t/rm > 0.1).",
+          "Global assessment requires explicit left/right spans, simply supported bending and selected torsional restraints.",
+          "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+        ],
+        "scope": "75,000 lbf follows unloading to 1,000 lbf; recorded external set compression 0.0002 in and extension 0.0015 in. Retain published values; alternate offset not assumed. Thick ring; midline bending-only result compared with outer and inner diameter change, no physical acceptance."
+      },
+      {
+        "id": "CAST-B-50000",
+        "kind": "conditional domain investigation",
+        "source": "https://www.govinfo.gov/content/pkg/SERIALSET-06627_00_00-002-0404-0000/pdf/SERIALSET-06627_00_00-002-0404-0000.pdf#page=105",
+        "locator": "Printed pp. 71–74, Ring A/B tables, Fig. 1, Marks 1/2 tensile coupons",
+        "method": "carrierAudit",
+        "methodUrl": "https://github.com/reallakshman19/3D_Converters/blob/fe86cd0e9e64758dd0b927da21e2b62d3fba2840/converters/engineering-calculations/supports/pu-a1-r10.html#L1456-L1479",
+        "inputs": {
+          "specimen": "B",
+          "inside_in": 5.749,
+          "outside_in": 10.748,
+          "width_in": 4,
+          "baselineLoad_lbf": 1000,
+          "appliedLoad_lbf": 50000,
+          "incrementalForce_N": 217962.85914776448,
+          "E_MPa": 167299.25784893817,
+          "harmonics": 128
+        },
+        "quantity": "change in external diameter spread",
+        "unit": "mm",
+        "reference": 0.36322,
+        "app": 0.19728886117320693,
+        "error_pct": -45.68337063674717,
+        "internalReference_mm": 0.22605999999999998,
+        "internalError_pct": -12.727213494998256,
+        "externalCompression_in": 0.0098,
+        "externalExtension_in": 0.0045,
+        "internalCompression_in": 0.0051,
+        "internalExtension_in": 0.0038,
+        "thinness_t_over_rm": 0.606049584772989,
+        "couponSensitivity": [
+          {
+            "coupon": "1",
+            "E_MPa": 162229.5833686673,
+            "diameterSpread_mm": 0.20345413808486965
+          },
+          {
+            "coupon": "2",
+            "E_MPa": 172368.93232920906,
+            "diameterSpread_mm": 0.1914862476092891
+          }
+        ],
+        "analyticalReference_mm": 0.19728893109303683,
+        "warnings": [
+          "Enter design temperature and temperature-appropriate carrier study stress; no material properties inferred.",
+          "Ring thin-wall approximation questionable (t/rm > 0.1).",
+          "Global assessment requires explicit left/right spans, simply supported bending and selected torsional restraints.",
+          "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+        ],
+        "scope": "75,000 lbf follows unloading to 1,000 lbf; recorded external set compression 0.0002 in and extension 0.0015 in. Retain published values; alternate offset not assumed. Thick ring; midline bending-only result compared with outer and inner diameter change, no physical acceptance."
+      },
+      {
+        "id": "CAST-B-75000",
+        "kind": "conditional domain investigation",
+        "source": "https://www.govinfo.gov/content/pkg/SERIALSET-06627_00_00-002-0404-0000/pdf/SERIALSET-06627_00_00-002-0404-0000.pdf#page=105",
+        "locator": "Printed pp. 71–74, Ring A/B tables, Fig. 1, Marks 1/2 tensile coupons",
+        "method": "carrierAudit",
+        "methodUrl": "https://github.com/reallakshman19/3D_Converters/blob/fe86cd0e9e64758dd0b927da21e2b62d3fba2840/converters/engineering-calculations/supports/pu-a1-r10.html#L1456-L1479",
+        "inputs": {
+          "specimen": "B",
+          "inside_in": 5.749,
+          "outside_in": 10.748,
+          "width_in": 4,
+          "baselineLoad_lbf": 1000,
+          "appliedLoad_lbf": 75000,
+          "incrementalForce_N": 329168.399529277,
+          "E_MPa": 167299.25784893817,
+          "harmonics": 128
+        },
+        "quantity": "change in external diameter spread",
+        "unit": "mm",
+        "reference": 0.5206999999999999,
+        "app": 0.2979464434044351,
+        "error_pct": -42.77963445276837,
+        "internalReference_mm": 0.33274,
+        "internalError_pct": -10.456679868835995,
+        "externalCompression_in": 0.014,
+        "externalExtension_in": 0.0065,
+        "internalCompression_in": 0.0077,
+        "internalExtension_in": 0.0054,
+        "thinness_t_over_rm": 0.606049584772989,
+        "couponSensitivity": [
+          {
+            "coupon": "1",
+            "E_MPa": 162229.5833686673,
+            "diameterSpread_mm": 0.30725726976082357
+          },
+          {
+            "coupon": "2",
+            "E_MPa": 172368.93232920906,
+            "diameterSpread_mm": 0.2891833127160693
+          }
+        ],
+        "analyticalReference_mm": 0.2979465489976475,
+        "warnings": [
+          "Enter design temperature and temperature-appropriate carrier study stress; no material properties inferred.",
+          "Ring thin-wall approximation questionable (t/rm > 0.1).",
+          "Global assessment requires explicit left/right spans, simply supported bending and selected torsional restraints.",
+          "Local hoop screen is not combined local shell von Mises, buckling, indentation, fatigue or code stress intensification. Global VM omits transverse shear at bending extremes; neutral-axis shear is reported separately."
+        ],
+        "scope": "75,000 lbf follows unloading to 1,000 lbf; recorded external set compression 0.0002 in and extension 0.0015 in. Retain published values; alternate offset not assumed. Thick ring; midline bending-only result compared with outer and inner diameter change, no physical acceptance."
+      }
+    ],
+    "observations": [
+      {
+        "id": "UB-FOREST-2007",
+        "method": "sectionChecks / RG.preload",
+        "url": "https://journals.lib.unb.ca/IJFE/en/article/download/30297/1882525670/1882526286#page=3",
+        "locator": "Fig. 2; pp. 34–38; Eq. 1",
+        "observed": "90 kN water payload removed; drive axle weight decreased 87 kN; two shank gauges changed by at most 5 microstrain; gauge resolution 1 microstrain.",
+        "limitation": "38.1 mm leaf-spring U-bolt, preload 231 kN estimated from 1760 N·m and K=0.2, not measured; different spring/trunnion load path. No direct PU-A1 strain replay."
+      },
+      {
+        "id": "UB-OFFSHORE-2024",
+        "method": "sectionChecks / evaluate",
+        "url": "https://doi.org/10.1016/j.ijnaoe.2023.100561",
+        "locator": "Abstract, IJNAOE 16, 100561",
+        "observed": "Full-scale round U-bolt vertical/horizontal tests using 2.5 MN actuator and uniaxial gauges.",
+        "limitation": "Accessible abstract only; actual specimen dimensions, strain curves and retained preload not recovered. Priority source acquisition, no assigned values."
+      },
+      {
+        "id": "UB-SAE-2005",
+        "method": "evaluate / sectionChecks",
+        "url": "https://doi.org/10.4271/2005-01-3568",
+        "locator": "Abstract, SAE 2005-01-3568",
+        "observed": "Pre-tension and twist tests compared with strain gauge and interface pressure measurements.",
+        "limitation": "Full numerical test data inaccessible; vehicle suspension differs from pickup."
+      },
+      {
+        "id": "SEAT-PITCH-2025",
+        "method": "transverseSeat",
+        "url": "https://doi.org/10.3390/lubricants13030129",
+        "locator": "§3.3–3.4; Fig. 16–17",
+        "observed": "At reported preload 13,636.4 N, plate interface peak 107.5 MPa vs source FEA 118.84 MPa; source differences at higher preloads 18.12%, 24.42%, 27.89%.",
+        "limitation": "Pressure sensor between blade and bearing inner ring, not nut/washer footprint. Reported preload values are torque-based, not independently measured. No annular-seat comparison."
+      },
+      {
+        "id": "SLIP-COUPLER-2024",
+        "method": "frictionReference / coulomb",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0143974X24000464",
+        "locator": "Mechanical property tests / load-slip abstract",
+        "observed": "Coupler tests at five tightening torques 20–60 N·m, ten slip and seven rotation specimens per torque.",
+        "limitation": "Scaffold swivel/right-angle coupler, not bare U-bolt pickup. Actual normal resultant and friction not recovered; no equivalent rotational-slip prediction."
+      }
+    ],
+    "trials": [
+      {
+        "id": "CAST-A-10000",
+        "outerMeasured_mm": 0.11430000000000001,
+        "innerMeasured_mm": 0.08636,
+        "thinRing_mm": 0.08441838122238604,
+        "trialPlaneStressOuter_mm": 0.10030819826612487,
+        "trialPlaneStressInner_mm": 0.09689763020444257,
+        "outerError_pct": -12.241296355096354,
+        "innerError_pct": 12.201980320104866,
+        "trialOuterRange_mm": [
+          0.0853494455675,
+          0.10306757373416328
+        ],
+        "trialInnerRange_mm": [
+          0.08347259129300956,
+          0.09695431998358262
+        ],
+        "inputs": {
+          "ri": 85.6996,
+          "ro": 136.4996,
+          "B": 101.5492,
+          "E": 167299.25784893817,
+          "nu": 0.3,
+          "nr": 24,
+          "nt": 96,
+          "mode": "plane-stress",
+          "P": 1000,
+          "patch_deg": 5,
+          "pressure": 0
+        },
+        "model": {
+          "commit": "4a4755c1bf0dddb77b3868b7baa8161deca3ebb6",
+          "methodUrl": "https://github.com/reallakshman19/3D_Converters/blob/4a4755c1bf0dddb77b3868b7baa8161deca3ebb6/converters/engineering-calculations/supports/pu-a1-external/annulus-elasticity.js",
+          "receiptUrl": "https://github.com/reallakshman19/3D_Converters/blob/4a4755c1bf0dddb77b3868b7baa8161deca3ebb6/converters/engineering-calculations/supports/pu-a1-external/annulus-research-receipt.json",
+          "scope": "2D annular continuum study only; no measured Poisson ratio, contact width or out-of-plane constraint. 5 degree half-patch and nu 0.3 illustrative sensitivity trial, not selected defaults or fit. Point loads mesh dependent. No production replacement."
+        }
+      },
+      {
+        "id": "CAST-A-20000",
+        "outerMeasured_mm": 0.18542,
+        "innerMeasured_mm": 0.17779999999999996,
+        "thinRing_mm": 0.17821658258059273,
+        "trialPlaneStressOuter_mm": 0.21176175189515256,
+        "trialPlaneStressInner_mm": 0.20456166376493437,
+        "outerError_pct": 14.20653214062806,
+        "innerError_pct": 15.05155442347268,
+        "trialOuterRange_mm": [
+          0.18018216286472227,
+          0.21758710010545587
+        ],
+        "trialInnerRange_mm": [
+          0.1762199149519091,
+          0.20468134218756337
+        ],
+        "inputs": {
+          "ri": 85.6996,
+          "ro": 136.4996,
+          "B": 101.5492,
+          "E": 167299.25784893817,
+          "nu": 0.3,
+          "nr": 24,
+          "nt": 96,
+          "mode": "plane-stress",
+          "P": 1000,
+          "patch_deg": 5,
+          "pressure": 0
+        },
+        "model": {
+          "commit": "4a4755c1bf0dddb77b3868b7baa8161deca3ebb6",
+          "methodUrl": "https://github.com/reallakshman19/3D_Converters/blob/4a4755c1bf0dddb77b3868b7baa8161deca3ebb6/converters/engineering-calculations/supports/pu-a1-external/annulus-elasticity.js",
+          "receiptUrl": "https://github.com/reallakshman19/3D_Converters/blob/4a4755c1bf0dddb77b3868b7baa8161deca3ebb6/converters/engineering-calculations/supports/pu-a1-external/annulus-research-receipt.json",
+          "scope": "2D annular continuum study only; no measured Poisson ratio, contact width or out-of-plane constraint. 5 degree half-patch and nu 0.3 illustrative sensitivity trial, not selected defaults or fit. Point loads mesh dependent. No production replacement."
+        }
+      },
+      {
+        "id": "CAST-A-30000",
+        "outerMeasured_mm": 0.30988,
+        "innerMeasured_mm": 0.28447999999999996,
+        "thinRing_mm": 0.27201478393879963,
+        "trialPlaneStressOuter_mm": 0.3232153055241802,
+        "trialPlaneStressInner_mm": 0.3122256973254261,
+        "outerError_pct": 4.303377282877308,
+        "innerError_pct": 9.753127575023246,
+        "trialOuterRange_mm": [
+          0.27501488016194453,
+          0.33210662647674843
+        ],
+        "trialInnerRange_mm": [
+          0.2689672386108086,
+          0.31240836439154407
+        ],
+        "inputs": {
+          "ri": 85.6996,
+          "ro": 136.4996,
+          "B": 101.5492,
+          "E": 167299.25784893817,
+          "nu": 0.3,
+          "nr": 24,
+          "nt": 96,
+          "mode": "plane-stress",
+          "P": 1000,
+          "patch_deg": 5,
+          "pressure": 0
+        },
+        "model": {
+          "commit": "4a4755c1bf0dddb77b3868b7baa8161deca3ebb6",
+          "methodUrl": "https://github.com/reallakshman19/3D_Converters/blob/4a4755c1bf0dddb77b3868b7baa8161deca3ebb6/converters/engineering-calculations/supports/pu-a1-external/annulus-elasticity.js",
+          "receiptUrl": "https://github.com/reallakshman19/3D_Converters/blob/4a4755c1bf0dddb77b3868b7baa8161deca3ebb6/converters/engineering-calculations/supports/pu-a1-external/annulus-research-receipt.json",
+          "scope": "2D annular continuum study only; no measured Poisson ratio, contact width or out-of-plane constraint. 5 degree half-patch and nu 0.3 illustrative sensitivity trial, not selected defaults or fit. Point loads mesh dependent. No production replacement."
+        }
+      },
+      {
+        "id": "CAST-B-25000",
+        "outerMeasured_mm": 0.18541999999999997,
+        "innerMeasured_mm": 0.10413999999999998,
+        "thinRing_mm": 0.09663127894197893,
+        "trialPlaneStressOuter_mm": 0.13191394972651324,
+        "trialPlaneStressInner_mm": 0.1205207245898763,
+        "outerError_pct": -28.856676881397224,
+        "innerError_pct": 15.729522364006442,
+        "trialOuterRange_mm": [
+          0.11066397321863197,
+          0.13904512998106366
+        ],
+        "trialInnerRange_mm": [
+          0.10385315841996948,
+          0.12058052607502127
+        ],
+        "inputs": {
+          "ri": 73.0123,
+          "ro": 136.4996,
+          "B": 101.6,
+          "E": 167299.25784893817,
+          "nu": 0.3,
+          "nr": 24,
+          "nt": 96,
+          "mode": "plane-stress",
+          "P": 1000,
+          "patch_deg": 5,
+          "pressure": 0
+        },
+        "model": {
+          "commit": "4a4755c1bf0dddb77b3868b7baa8161deca3ebb6",
+          "methodUrl": "https://github.com/reallakshman19/3D_Converters/blob/4a4755c1bf0dddb77b3868b7baa8161deca3ebb6/converters/engineering-calculations/supports/pu-a1-external/annulus-elasticity.js",
+          "receiptUrl": "https://github.com/reallakshman19/3D_Converters/blob/4a4755c1bf0dddb77b3868b7baa8161deca3ebb6/converters/engineering-calculations/supports/pu-a1-external/annulus-research-receipt.json",
+          "scope": "2D annular continuum study only; no measured Poisson ratio, contact width or out-of-plane constraint. 5 degree half-patch and nu 0.3 illustrative sensitivity trial, not selected defaults or fit. Point loads mesh dependent. No production replacement."
+        }
+      },
+      {
+        "id": "CAST-B-50000",
+        "outerMeasured_mm": 0.36322,
+        "innerMeasured_mm": 0.22605999999999998,
+        "thinRing_mm": 0.19728886117320693,
+        "trialPlaneStressOuter_mm": 0.2693243140249645,
+        "trialPlaneStressInner_mm": 0.24606314603766408,
+        "outerError_pct": -25.850912938449287,
+        "innerError_pct": 8.848600388243867,
+        "trialOuterRange_mm": [
+          0.2259389453213736,
+          0.28388380704467164
+        ],
+        "trialInnerRange_mm": [
+          0.21203353177410433,
+          0.24618524073650172
+        ],
+        "inputs": {
+          "ri": 73.0123,
+          "ro": 136.4996,
+          "B": 101.6,
+          "E": 167299.25784893817,
+          "nu": 0.3,
+          "nr": 24,
+          "nt": 96,
+          "mode": "plane-stress",
+          "P": 1000,
+          "patch_deg": 5,
+          "pressure": 0
+        },
+        "model": {
+          "commit": "4a4755c1bf0dddb77b3868b7baa8161deca3ebb6",
+          "methodUrl": "https://github.com/reallakshman19/3D_Converters/blob/4a4755c1bf0dddb77b3868b7baa8161deca3ebb6/converters/engineering-calculations/supports/pu-a1-external/annulus-elasticity.js",
+          "receiptUrl": "https://github.com/reallakshman19/3D_Converters/blob/4a4755c1bf0dddb77b3868b7baa8161deca3ebb6/converters/engineering-calculations/supports/pu-a1-external/annulus-research-receipt.json",
+          "scope": "2D annular continuum study only; no measured Poisson ratio, contact width or out-of-plane constraint. 5 degree half-patch and nu 0.3 illustrative sensitivity trial, not selected defaults or fit. Point loads mesh dependent. No production replacement."
+        }
+      },
+      {
+        "id": "CAST-B-75000",
+        "outerMeasured_mm": 0.5206999999999999,
+        "innerMeasured_mm": 0.33274,
+        "thinRing_mm": 0.2979464434044351,
+        "trialPlaneStressOuter_mm": 0.4067346783234158,
+        "trialPlaneStressInner_mm": 0.3716055674854519,
+        "outerError_pct": -21.88694481977802,
+        "innerError_pct": 11.680461467046932,
+        "trialOuterRange_mm": [
+          0.3412139174241153,
+          0.4287224841082796
+        ],
+        "trialInnerRange_mm": [
+          0.3202139051282392,
+          0.37178995539798226
+        ],
+        "inputs": {
+          "ri": 73.0123,
+          "ro": 136.4996,
+          "B": 101.6,
+          "E": 167299.25784893817,
+          "nu": 0.3,
+          "nr": 24,
+          "nt": 96,
+          "mode": "plane-stress",
+          "P": 1000,
+          "patch_deg": 5,
+          "pressure": 0
+        },
+        "model": {
+          "commit": "4a4755c1bf0dddb77b3868b7baa8161deca3ebb6",
+          "methodUrl": "https://github.com/reallakshman19/3D_Converters/blob/4a4755c1bf0dddb77b3868b7baa8161deca3ebb6/converters/engineering-calculations/supports/pu-a1-external/annulus-elasticity.js",
+          "receiptUrl": "https://github.com/reallakshman19/3D_Converters/blob/4a4755c1bf0dddb77b3868b7baa8161deca3ebb6/converters/engineering-calculations/supports/pu-a1-external/annulus-research-receipt.json",
+          "scope": "2D annular continuum study only; no measured Poisson ratio, contact width or out-of-plane constraint. 5 degree half-patch and nu 0.3 illustrative sensitivity trial, not selected defaults or fit. Point loads mesh dependent. No production replacement."
+        }
+      }
+    ]
+  }
 }</script>
 <script>
 function benchmark(w){
@@ -4200,6 +4934,92 @@ const evidenceRegister={
 };
 if(typeof module!=='undefined'&&module.exports)module.exports={benchmark,evidenceRegister};else globalThis.PUMechanismVerification={benchmark,evidenceRegister};
 
+/* Shared source-conditioned comparison; no design workspace mutation. */
+const PUCastDomain=(()=>{
+function investigateWorker(w,data){
+ if(typeof w!=='string'||!w.includes('function carrierAudit('))throw Error('Missing production worker');
+ const a=w.indexOf('function carrierAudit('),b=w.indexOf('function sectionChecks(',a);
+ if(a<0||b<=a)throw Error('Production function boundaries changed');
+ const carrierAudit=new Function(w.slice(a,b)+';return carrierAudit')();
+ const IN=25.4,LBF=4.4482216152605,PSI=LBF/IN**2;
+ const [lo,hi]=data.couponStress_psi;
+ const couponE=data.couponStrain.map(c=>({id:c.id,E_psi:(hi-lo)/(c.high-c.low)}));
+ const E_psi=couponE.reduce((s,c)=>s+c.E_psi,0)/couponE.length,E=E_psi*PSI,checks=[],rows=[];
+ const check=(id,pass)=>checks.push({id,pass:!!pass});
+ for(const f of data.fixtures){
+  const R=f.outside_in*IN/2,t=(f.outside_in-f.inside_in)*IN/2,B=f.width_in*IN,rm=R-t/2;
+  const run=(P,modulus=E,angle=0,harmonics=data.harmonics)=>carrierAudit({geometry:{carrier_od:2*R,carrierWall:t,carrierWidth:B,carrierHarmonics:harmonics,carrierPi:0,carrierPo:0,carrierPressureEnds:'Open ends'},materials:{carrierE:modulus}},[angle,angle+Math.PI].map(a=>({x:R*Math.cos(a),y:R*Math.sin(a),normal:P,tangent:0})));
+  for(const [load,ec,ee,ic,ie] of f.rows){
+   const id='CAST-'+f.id+'-'+load,P=(load-data.baselineLoad_lbf)*LBF,ref=(ec+ee)*IN,internalRef=(ic+ie)*IN,out=run(P),app=out.local.diameterSpread_mm;
+   const analytical=(Math.PI/4-.5)*P*rm**3/(E*B*t**3/12);
+   const sensitivity=couponE.map(c=>({coupon:c.id,E_MPa:c.E_psi*PSI,diameterSpread_mm:run(P,c.E_psi*PSI).local.diameterSpread_mm}));
+   rows.push({id,kind:'conditional domain investigation',source:data.source.url,locator:data.source.locator,method:'carrierAudit',methodUrl:'https://github.com/reallakshman19/3D_Converters/blob/fe86cd0e9e64758dd0b927da21e2b62d3fba2840/converters/engineering-calculations/supports/pu-a1-r10.html#L1456-L1479',inputs:{specimen:f.id,inside_in:f.inside_in,outside_in:f.outside_in,width_in:f.width_in,baselineLoad_lbf:data.baselineLoad_lbf,appliedLoad_lbf:load,incrementalForce_N:P,E_MPa:E,harmonics:data.harmonics},quantity:'change in external diameter spread',unit:'mm',reference:ref,app,error_pct:100*(app/ref-1),internalReference_mm:internalRef,internalError_pct:100*(app/internalRef-1),externalCompression_in:ec,externalExtension_in:ee,internalCompression_in:ic,internalExtension_in:ie,thinness_t_over_rm:t/rm,couponSensitivity:sensitivity,analyticalReference_mm:analytical,warnings:out.warnings,scope:f.note+' Thick ring; midline bending-only result compared with outer and inner diameter change, no physical acceptance.'});
+   check(id+'-force-balance',Math.hypot(...out.force_N)<1e-8&&out.torque_Nmm===0);
+   check(id+'-independent-closed-form',Math.abs(app/analytical-1)<1e-5);
+   check(id+'-domain-warning',t/rm>.1&&out.warnings.some(x=>x.includes('thin-wall approximation questionable')));
+   check(id+'-reference-zero-correction',P>0&&load<f.reportedElasticLimit_lbf&&Math.abs(P/LBF-(load-data.baselineLoad_lbf))<1e-8);
+   check(id+'-coupon-independence',Math.abs(app*E-sensitivity[0].diameterSpread_mm*sensitivity[0].E_MPa)<1e-6&&Math.abs(app*E-sensitivity[1].diameterSpread_mm*sensitivity[1].E_MPa)<1e-6);
+   check(id+'-rotation',Math.abs(run(P,E,Math.PI/2).local.diameterSpread_mm/app-1)<1e-10);
+  }
+ }
+ check('general-unique-and-finite',new Set(rows.map(r=>r.id)).size===rows.length&&rows.every(r=>Number.isFinite(r.error_pct)&&Number.isFinite(r.internalError_pct)));
+ check('general-provenance',rows.every(r=>r.source.startsWith('https://')&&r.locator&&r.methodUrl&&r.scope.includes('no physical acceptance'))&&data.additionalSources.every(s=>s.url.startsWith('https://')&&s.limitation));
+ return {schema:'PU-A1-cast-steel-domain-receipt-1',source:data.source,couponE,meanE_MPa:E,rows,additionalSources:data.additionalSources,checks,passed:checks.filter(c=>c.pass).length,total:checks.length,scope:'Source-conditioned comparison outside thin-ring domain; no full-assembly validation.'};
+}
+return {investigateWorker};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=PUCastDomain;
+
+/* Independent 2D small-strain annular elasticity research, Q4 isoparametric elements.
+ * Quarter symmetry; explicit material law, mesh and contact patch; no production defaults.
+ * N, mm, MPa. Not a three-dimensional contact/strength model. */
+function solveAnnulus(o){
+ const {ri,ro,B,E,nu,nr,nt,mode,P,patch_deg,pressure}=o;
+ if(!(ri>0&&ro>ri&&B>0&&E>0&&nu>-1&&nu<.5&&Number.isInteger(nr)&&nr>=2&&Number.isInteger(nt)&&nt>=4&&['plane-stress','plane-strain'].includes(mode)&&Number.isFinite(P)&&P>=0&&Number.isFinite(pressure)&&pressure>=0&&Number.isFinite(patch_deg)&&patch_deg>=0&&patch_deg<=90))throw Error('Explicit admissible inputs required');
+ const n=(nr+1)*(nt+1),id=(j,k)=>j*(nt+1)+k,xy=[],dof=new Int32Array(2*n).fill(-1);let nd=0;
+ for(let j=0;j<=nr;j++)for(let k=0;k<=nt;k++){const r=ri+(ro-ri)*j/nr,a=Math.PI*k/(2*nt);xy.push([r*Math.cos(a),r*Math.sin(a)]);const m=id(j,k);if(k!==nt)dof[2*m]=nd++;if(k!==0)dof[2*m+1]=nd++;}
+ const K=Array.from({length:nd},()=>new Map()),F=new Float64Array(nd),force=new Float64Array(2*n);
+ const fac=mode==='plane-stress'?E/(1-nu*nu):E/((1+nu)*(1-2*nu));
+ const D=mode==='plane-stress'?[[fac,fac*nu,0],[fac*nu,fac,0],[0,0,fac*(1-nu)/2]]:[[fac*(1-nu),fac*nu,0],[fac*nu,fac*(1-nu),0],[0,0,fac*(1-2*nu)/2]];
+ const ga=[-1/Math.sqrt(3),1/Math.sqrt(3)],sg=[[-1,-1],[1,-1],[1,1],[-1,1]];
+ const elements=[];
+ for(let j=0;j<nr;j++)for(let k=0;k<nt;k++){
+  const ix=[id(j,k),id(j+1,k),id(j+1,k+1),id(j,k+1)],ke=new Float64Array(64);
+  for(const a of ga)for(const b of ga){
+   const da=sg.map(([u,v])=>u*(1+v*b)/4),db=sg.map(([u,v])=>v*(1+u*a)/4);
+   let xa=0,xb=0,ya=0,yb=0;ix.forEach((m,l)=>{xa+=xy[m][0]*da[l];xb+=xy[m][0]*db[l];ya+=xy[m][1]*da[l];yb+=xy[m][1]*db[l];});
+   const det=xa*yb-xb*ya;if(det<=0)throw Error('Nonpositive Jacobian');
+   const Q=[new Float64Array(8),new Float64Array(8),new Float64Array(8)];
+   for(let l=0;l<4;l++){const dx=(yb*da[l]-ya*db[l])/det,dy=(-xb*da[l]+xa*db[l])/det;Q[0][2*l]=dx;Q[1][2*l+1]=dy;Q[2][2*l]=dy;Q[2][2*l+1]=dx;}
+   for(let x=0;x<8;x++)for(let y=0;y<8;y++){let v=0;for(let l=0;l<3;l++)for(let m=0;m<3;m++)v+=Q[l][x]*D[l][m]*Q[m][y];ke[8*x+y]+=v*det*B;}
+  }
+  const g=ix.flatMap(m=>[2*m,2*m+1]);elements.push([g,ke]);
+  for(let x=0;x<8;x++){const a=dof[g[x]];if(a<0)continue;for(let y=0;y<8;y++){const b=dof[g[y]];if(b<0)continue;K[a].set(b,(K[a].get(b)||0)+ke[8*x+y]);}}
+ }
+ const add=(j,k,x,y)=>{const m=id(j,k);force[2*m]+=x;force[2*m+1]+=y;};
+ // Integrate radial traction with linear boundary shape functions on the circular parameter.
+ function traction(j,angleEnd,scale){
+  const step=Math.PI/(2*nt),r=j===0?ri:ro;
+  for(let k=0;k<nt;k++){const a=k*step,b=Math.min((k+1)*step,angleEnd);if(b<=a)break;
+   for(const g of ga){const q=(a+b)/2+g*(b-a)/2,w=(b-a)/2*r*B*scale,N=(q-a)/step;const fx=w*Math.cos(q),fy=w*Math.sin(q);add(j,k,fx*(1-N),fy*(1-N));add(j,k+1,fx*N,fy*N);}
+  }
+ }
+ if(P>0){if(patch_deg===0)add(nr,0,-P/2,0);else{const angle=patch_deg*Math.PI/180;traction(nr,angle,-P/(2*ro*B*Math.sin(angle)));}}
+ if(pressure>0)traction(0,Math.PI/2,pressure);
+ for(let j=0;j<2*n;j++)if(dof[j]>=0)F[dof[j]]=force[j];
+ const rows=K.map(m=>[Int32Array.from(m.keys()),Float64Array.from(m.values())]),diag=Float64Array.from(K.map((m,j)=>m.get(j)));
+ const dot=(a,b)=>{let s=0;for(let j=0;j<a.length;j++)s+=a[j]*b[j];return s;},mul=(x,y)=>{for(let j=0;j<nd;j++){const [c,v]=rows[j];let s=0;for(let k=0;k<c.length;k++)s+=v[k]*x[c[k]];y[j]=s;}};
+ const x=new Float64Array(nd),rr=F.slice(),z=Float64Array.from(rr,(v,j)=>v/diag[j]),d=z.slice(),q=new Float64Array(nd),norm=Math.sqrt(dot(F,F));let rz=dot(rr,z),res=norm,iter=0;
+ for(;iter<Math.max(1000,nd*6)&&res>Math.max(1e-10,norm*1e-10);iter++){mul(d,q);const alpha=rz/dot(d,q);if(!Number.isFinite(alpha))throw Error('Nonfinite PCG');for(let j=0;j<nd;j++){x[j]+=alpha*d[j];rr[j]-=alpha*q[j];z[j]=rr[j]/diag[j];}res=Math.sqrt(dot(rr,rr));const rz2=dot(rr,z),beta=rz2/rz;for(let j=0;j<nd;j++)d[j]=z[j]+beta*d[j];rz=rz2;}
+ if(res>Math.max(1e-9,norm*1e-8))throw Error('PCG did not converge');
+ const U=Float64Array.from(dof,j=>j>=0?x[j]:0),reaction=new Float64Array(2*n);
+ for(const [g,ke] of elements)for(let j=0;j<8;j++)for(let k=0;k<8;k++)reaction[g[j]]+=ke[8*j+k]*U[g[k]];
+ let rx=0,ry=0,fx=0,fy=0,energy=0;for(let j=0;j<2*n;j++){energy+=U[j]*reaction[j]/2;if(j%2===0){fx+=force[j];if(dof[j]<0)rx+=reaction[j]-force[j];}else{fy+=force[j];if(dof[j]<0)ry+=reaction[j]-force[j];}}
+ const surface=j=>{const ux=U[2*id(j,0)],uy=U[2*id(j,nt)+1];return {loadedDiameterChange_mm:2*ux,transverseDiameterChange_mm:2*uy,spread_mm:2*(uy-ux),radialAtLoad_mm:ux,radialAtTransverse_mm:uy};};
+ return {outer:surface(nr),inner:surface(0),nodes:n,elements:nr*nt,dofs:nd,iterations:iter,residualRelative:norm?res/norm:0,forceBalance_N:[fx+rx,fy+ry],quarterForce_N:[fx,fy],energy_Nmm:energy,work_Nmm:dot(F,x),inputs:{...o}};
+}
+if(typeof module!=='undefined')module.exports={solveAnnulus};
+
 /* Desktop-first SVG explanations. Geometry and labels are read from immutable benchmark records.
  * No solver, inferred fixture dimensions, or physical acceptance decision in this module. */
 const PURecordDiagram=(()=>{
@@ -4262,21 +5082,22 @@ function diagram(r,receipt){
   dim(cx,cy,cx-R,cy,'b',cx-R/2,cy-8);
   footer('Open ends; pressure arrows only for nonzero source pressure.');
   caption='Internal pressure acts outward on the bore; external pressure acts inward on the outside. The marked inner fibre is the Lamé hoop-stress comparison location. No contact or buckling load is represented.';
- }else if(['ring','cornell','steel'].includes(f)){
-  heading(f==='steel'?'Steel ring — measured inner hoop strain':f==='cornell'?'Composite ring — loaded diameter stiffness':'Elastic ring — diametral displacement');
-  const R=f==='steel'?i.outerRadius_mm:f==='cornell'?(i.D_in+i.wall_in)/2:i.R;
-  const wall=f==='steel'?i.outerRadius_mm-i.innerRadius_mm:f==='cornell'?i.wall_in:i.t;
-  const width=f==='steel'?i.width_mm:f==='cornell'?i.width_in:i.B;
-  const unit=f==='cornell'?'in':'mm',P=f==='steel'?i.P_N:f==='cornell'?i.force_lbf:i.P,pu=f==='cornell'?'lbf':'N';
+ }else if(['ring','cornell','steel','cast'].includes(f)){
+  heading(f==='cast'?'Cast-steel ring — thick section':f==='steel'?'Steel ring — measured inner hoop strain':f==='cornell'?'Composite ring — loaded diameter stiffness':'Elastic ring — diametral displacement');
+  const R=f==='cast'?i.outside_in/2:f==='steel'?i.outerRadius_mm:f==='cornell'?(i.D_in+i.wall_in)/2:i.R;
+  const wall=f==='cast'?(i.outside_in-i.inside_in)/2:f==='steel'?i.outerRadius_mm-i.innerRadius_mm:f==='cornell'?i.wall_in:i.t;
+  const width=f==='cast'?i.width_in:f==='steel'?i.width_mm:f==='cornell'?i.width_in:i.B;
+  const unit=['cornell','cast'].includes(f)?'in':'mm',P=f==='cast'?i.incrementalForce_N:f==='steel'?i.P_N:f==='cornell'?i.force_lbf:i.P,pu=f==='cornell'?'lbf':'N';
   const cx=168,cy=177,rad=100,inner=rad*(1-wall/R);
   circle(cx,cy,rad,C.steel);circle(cx,cy,inner,C.paper);
   arrow(cx,39,cx,cy-rad);arrow(cx,315,cx,cy+rad);loadText(cx+13,49,'P = '+num(P)+' '+pu);loadText(cx+13,313,'P');
   dim(cx-rad,cy,cx+rad,cy,'OD = '+num(2*R)+' '+unit,cx,cy-7);
   line(cx+inner,cy+10,cx+rad,cy+10,C.measure);small(296,102,'Wall = '+num(wall)+' '+unit);small(296,120,'Width = '+num(width)+' '+unit);
-  if(f==='steel'){circle(cx,cy-inner,4,C.measure,{stroke:C.measure});path('M '+(cx+4)+' '+(cy-inner)+' L 285 73 L 294 73',C.measure);metric(296,76,'Inner hoop gauge');small(296,149,'Ring '+i.ring+' · '+i.mp);small(296,168,'E = '+num(i.E_MPa/1000)+' GPa');}
+  if(f==='cast'){circle(cx,cy-inner,3,C.measure,{stroke:C.measure});circle(cx,cy-rad,3,C.load,{stroke:C.load});line(cx+rad,cy,290,cy,C.measure);small(296,151,'Outer / inner distinct');small(296,169,'t/Rm = '+num(r.recordedDetails.thinness_t_over_rm));small(296,190,'E = '+num(i.E_MPa/1000)+' GPa');small(296,211,'Thick-ring warning');}
+  else if(f==='steel'){circle(cx,cy-inner,4,C.measure,{stroke:C.measure});path('M '+(cx+4)+' '+(cy-inner)+' L 285 73 L 294 73',C.measure);metric(296,76,'Inner hoop gauge');small(296,149,'Ring '+i.ring+' · '+i.mp);small(296,168,'E = '+num(i.E_MPa/1000)+' GPa');}
   else{put('ellipse',{cx,cy,rx:rad+9,ry:rad-9,fill:'none',stroke:C.measure,'stroke-width':1.6,'stroke-dasharray':'6 4'});small(296,76,'Dashed: illustrative');small(296,91,'deformation, exaggerated');if(f==='cornell'){small(296,151,'Mean-D assumption');small(296,169,'E = '+num(i.supplier_E_ksi)+' ksi');}else{small(296,151,'E = '+num(i.E/1000)+' GPa');small(296,169,'Harmonics = '+i.harmonics);}}
-  footer(f==='cornell'?'Uniform equivalent ring; actual composite wall is nonuniform.':'Section view; diametral loads and zero pressure.');
-  caption=f==='steel'?'Two equal opposed forces compress the ring; the gauge is rotated onto the load axis for each reading. The highlighted point is the inner hoop fibre used by the benchmark.':f==='cornell'?'The model uses the explicit mean-diameter interpretation and supplier modulus. The dashed shape is only a qualitative illustration; measured stiffness is not fitted.':'The vertical diameter contracts and the transverse diameter expands. The dashed ellipse is exaggerated, not a numerical deformed shape.';
+  footer(f==='cast'?'Incremental compression from 1,000 lbf baseline; outer / inner measured.':f==='cornell'?'Uniform equivalent ring; actual composite wall is nonuniform.':'Section view; diametral loads and zero pressure.');
+  caption=f==='cast'?'Actual dimensions and independent coupon E. Red/teal points identify outer and inner load-axis fibres; separate surface measurements are retained. The reduced ring gives a midline spread, not distinct surface displacement.':f==='steel'?'Two equal opposed forces compress the ring; the gauge is rotated onto the load axis for each reading. The highlighted point is the inner hoop fibre used by the benchmark.':f==='cornell'?'The model uses the explicit mean-diameter interpretation and supplier modulus. The dashed shape is only a qualitative illustration; measured stiffness is not fitted.':'The vertical diameter contracts and the transverse diameter expands. The dashed ellipse is exaggerated, not a numerical deformed shape.';
  }else if(f==='seat'){
   heading('Nut-seat — unilateral pressure');
   const d=receipt?.calculation?.detail?.production||r.recordedDetails?.production;
@@ -4372,9 +5193,20 @@ function build(data,s){
   add({id:r.id,kind:'mechanism',source:{name:r.source?'Published reference':'Independent derivation / executable reference',url:r.source||referenceCode,locator:r.locator||'Executable benchmark: '+r.id+'; independent calculation'},basis:r.basis,quantity:r.quantity,unit:r.unit,inputs:copy(r.inputs),reference:r.reference,recordedDetails:r.detail??null,...d});
  }
  for(const r of s.observations)add({id:r.id,kind:'observation',source:{name:'Published observation / source lead',url:r.source,locator:r.locator},method:{name:r.method,url:r.method.includes('sectionChecks')?sourceBase+'#L1504-L1509':r.method.includes('frictionReference')?sourceBase+'#L1145-L1148':r.method.includes('transverseSeat')?sourceBase+'#L1385-L1401':r.method.includes('carrierAudit')?sourceBase+'#L1442-L1479':null},basis:r.status,quantity:r.observed,unit:null,inputs:null,reference:null,explanation:r.reason,formula:null,referenceNote:'Observation only: no complete comparable input set or calculated result.'});
- if(records.length!==Object.keys(s.values).length+s.observations.length)throw Error('Snapshot count mismatch');return records;
+ if(records.length!==Object.keys(s.values).length+s.observations.length)throw Error('Snapshot count mismatch');
+ if(s.castResearch){
+  const cast=s.castResearch;
+  for(const c of cast.rows){const trial=cast.trials.find(t=>t.id===c.id);if(!trial)throw Error('Missing independent trial '+c.id);
+   if(records.some(x=>x.id===c.id))throw Error('Duplicate cast record');
+   records.push({id:c.id,kind:'cast',source:{name:'US government cast-steel experiment',url:c.source,locator:c.locator},method:{name:'carrierAudit',url:c.methodUrl},basis:'Conditional physical domain study — thick ring',quantity:c.quantity,unit:'mm',inputs:copy(c.inputs),reference:c.reference,recordedApp:c.app,explanation:c.scope+' Actual t/rm = '+c.thinness_t_over_rm.toFixed(3)+'; production thin-ring warning threshold is 0.1.',formula:'P = (test force − 1,000 lbf baseline) × 4.4482216152605; Rm = (Do + Di)/4; I = B t³/12; midline spread = (π/4 − 1/2) P Rm³/(EI).',referenceNote:'Outer and inner diameter readings are distinct. Coupon secant E is independent of ring measurements. No contact width or Poisson ratio measured. Source table text recovered; original page screenshot not available.',recordedDetails:copy(c),trial:copy(trial),evidence:copy(cast.evidence)});
+  }
+  for(const c of cast.observations){if(records.some(x=>x.id===c.id))throw Error('Duplicate observation');
+   records.push({id:c.id,kind:'observation',source:{name:'Published observation / source lead',url:c.url,locator:c.locator},method:{name:c.method,url:c.method.includes('transverseSeat')?sourceBase+'#L1385-L1401':c.method.includes('frictionReference')?sourceBase+'#L1145-L1148':sourceBase+'#L1504-L1509'},basis:'Observation / source lead only',quantity:c.observed,unit:null,inputs:null,reference:null,recordedApp:null,explanation:c.limitation,formula:null,referenceNote:'No complete comparable physical fixture or calculated prediction.',evidence:copy(cast.evidence)});
+  }
+ }
+ return records;
 }
-function mount({panel,data,snapshot,el,table,calculate,slip,pressure,runMechanisms,download}){
+function mount({panel,data,snapshot,el,table,calculate,slip,pressure,runMechanisms,runCast,download}){
  const records=build(data,snapshot),byId=new Map(records.map(r=>[r.id,r])),metadata=pick(snapshot,['schema','productionCommit','solverCommit','run','artifact','artifactSha256','evidenceUrl','ciUrl','referenceCodeUrl','sourceDataUrl']);
  let loaded=null,receipt=null,revision=0;
  const box=el('section');box.id='ext-record-inspector';box.className='notice';box.style.cssText='margin:12px 0;max-width:100%;overflow-wrap:anywhere';
@@ -4400,7 +5232,7 @@ function mount({panel,data,snapshot,el,table,calculate,slip,pressure,runMechanis
  const label=el('label','Benchmark record');label.htmlFor='ext-record-select';
  const select=el('select');select.id='ext-record-select';select.style.cssText='width:100%;max-width:100%';
  const empty=el('option','Select a benchmark record');empty.value='';select.append(empty);
- for(const group of [['preload','Measured preload'],['slip','Analytical slip'],['pressure','Published FEA'],['mechanism','Mechanism comparisons'],['observation','Observation only']]){const g=el('optgroup');g.label=group[1];for(const r of records.filter(r=>r.kind===group[0])){const o=el('option',r.id+' — '+r.quantity);o.value=r.id;g.append(o);}select.append(g);}
+ for(const group of [['preload','Measured preload'],['slip','Analytical slip'],['pressure','Published FEA'],['mechanism','Mechanism comparisons'],['cast','Thick-ring physical research'],['observation','Observation only']]){const g=el('optgroup');g.label=group[1];for(const r of records.filter(r=>r.kind===group[0])){const o=el('option',r.id+' — '+r.quantity);o.value=r.id;g.append(o);}select.append(g);}
  const controls=el('div');controls.className='actions';controls.style.flexWrap='wrap';
  const load=el('button','Load record'),check=el('button','Check loaded record'),save=el('button','Export loaded record JSON');
  for(const b of [load,check,save])b.type='button';load.id='ext-load-record';check.id='ext-check-record';save.id='ext-export-record';load.disabled=check.disabled=save.disabled=true;
@@ -4411,12 +5243,12 @@ function mount({panel,data,snapshot,el,table,calculate,slip,pressure,runMechanis
  const wrap=t=>{const w=el('div');w.style.cssText='overflow-x:auto;max-width:100%';w.append(t);return w;};
  const line=(title,body)=>{const p=el('p'),b=el('strong',title+': ');p.append(b,document.createTextNode(body));return p;};
  function render(){
-  details.replaceChildren();if(!loaded)return;const r=loaded;
+  details.replaceChildren();if(!loaded)return;const r=loaded,recordEvidence=r.evidence||metadata;
   details.append(el('h4',r.id+' — '+r.quantity),line('Evidence class',r.basis),line('What this checks',r.explanation));
   const prov=el('p');prov.append(a('Original source / derivation',r.source.url),document.createTextNode(' · '+r.source.name+' · '+r.source.locator));details.append(prov);
   const ml=el('p');ml.append(document.createTextNode('Production method: '),r.method.url?a(r.method.name,r.method.url):document.createTextNode(r.method.name+' — applicability only'));details.append(ml);
-  const ev=el('p');ev.append(a('Exact tested commit','https://github.com/reallakshman19/3D_Converters/commit/'+metadata.productionCommit),document.createTextNode(' · '+metadata.productionCommit.slice(0,12)+' · '),a('CI run',metadata.ciUrl),document.createTextNode(' · '),a('Archived evidence ZIP',metadata.evidenceUrl),document.createTextNode(' · '),a('Reference implementation',metadata.referenceCodeUrl));details.append(ev);
-  const audit=el('details');audit.append(el('summary','Evidence identity / artifact digest'),line('Full tested commit',metadata.productionCommit),line('Solver commit',metadata.solverCommit),line('CI run / artifact',metadata.run+' / '+metadata.artifact),line('Archive SHA-256',metadata.artifactSha256),a('Original source input file',metadata.sourceDataUrl));details.append(audit);
+  const ev=el('p');ev.append(a('Exact tested commit','https://github.com/reallakshman19/3D_Converters/commit/'+recordEvidence.productionCommit),document.createTextNode(' · '+recordEvidence.productionCommit.slice(0,12)+' · '),a('CI run',recordEvidence.ciUrl),document.createTextNode(' · '),a('Archived evidence ZIP',recordEvidence.evidenceUrl),document.createTextNode(' · '),a('Reference implementation',recordEvidence.referenceCodeUrl));details.append(ev);
+  const audit=el('details');audit.append(el('summary','Evidence identity / artifact digest'),line('Full tested commit',recordEvidence.productionCommit),line('Solver commit',recordEvidence.solverCommit),line('CI run / artifact',recordEvidence.run+' / '+recordEvidence.artifact),line('Archive SHA-256',recordEvidence.artifactSha256),a('Original source input file',recordEvidence.sourceDataUrl));details.append(audit);
   const grid=el('div');grid.className='pu-record-grid';const visual=el('div'),body=el('div');visual.append(PURecordDiagram.mount(r,receipt));grid.append(visual,body);details.append(grid);
   if(r.kind!=='observation'){const strip=el('div');strip.className='pu-record-result-strip';const compact=v=>Number.isFinite(v)?Number(v.toPrecision(6)).toString():'Not run';for(const [k,v] of [['Reference',compact(r.reference)+' '+r.unit],['Recorded app',compact(r.recordedApp)+' '+r.unit],['Signed discrepancy',r.reference===0?'Undefined':compact(signed(r.recordedApp,r.reference))+' %']]){const item=el('div');item.append(el('small',k),el('strong',v));strip.append(item);}visual.append(strip);}
   if(r.inputs){body.append(el('h4','Exact loaded inputs'),wrap(table(['Parameter','Value'],Object.entries(r.inputs).map(([k,v])=>[keys[k]||k,textNum(v)]))),line('Calculation method',r.formula),line('Reference basis',r.referenceNote));const raw=el('details');raw.append(el('summary','Exact machine-readable loaded fixture'),el('pre',JSON.stringify(r.fixture||r.inputs,null,2)));raw.lastChild.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere';body.append(raw);}
@@ -4424,6 +5256,7 @@ function mount({panel,data,snapshot,el,table,calculate,slip,pressure,runMechanis
   const observed=receipt?.app,err=receipt?.externalError_pct;
   body.append(el('h4','Reference, recorded result and live check'),wrap(table(['Quantity','Value'],[['Reference / published '+r.quantity,textNum(r.reference)+' '+r.unit],['Recorded app result (tested checkpoint)',textNum(r.recordedApp)+' '+r.unit],['Recorded signed error vs reference',r.reference===0?'Undefined for zero reference':textNum(signed(r.recordedApp,r.reference))+' %'],['Live rerun',receipt?textNum(observed)+' '+r.unit:'Not run'],['Signed error vs reference',receipt?(err===null?'Undefined for zero reference':textNum(err)+' %'):'Not run'],['Difference vs recorded app',receipt?textNum(receipt.deltaFromRecorded)+' '+r.unit:'Not run']])));
   if(receipt){body.append(line('Replay interpretation',receipt.reproduced?'Exact recorded numerical result reproduced; source applicability and external discrepancy are unchanged.':'Recorded value or fixture differs from this rerun. Inspect before treating as reproduced.'),line('Physical interpretation',r.basis.startsWith('Conditional')?'Conditional comparison only; a reproduced calculation is not an experimental acceptance.':'Component-level calculation check only; no complete PU-A1 capacity validation.'));const d=el('details');d.append(el('summary','Live calculation output / intermediate values'),el('pre',JSON.stringify(receipt.calculation,null,2)));d.lastChild.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere';body.append(d);}
+  if(r.trial){const t=r.trial,d=el('div');d.className='notice';d.append(el('h4','Independent continuum research — not production capacity'),line('Trial inputs','Plane stress; ν = '+t.inputs.nu+'; contact half-angle '+t.inputs.patch_deg+'°; '+t.inputs.nr+' × '+t.inputs.nt+' Q4 mesh. These are explicit unmeasured sensitivity trials, not fitted defaults.'),wrap(table(['Surface / model','Measured (mm)','Trial (mm)','Signed discrepancy'],[['Outer',textNum(t.outerMeasured_mm),textNum(t.trialPlaneStressOuter_mm),textNum(t.outerError_pct)+' %'],['Inner',textNum(t.innerMeasured_mm),textNum(t.trialPlaneStressInner_mm),textNum(t.innerError_pct)+' %']])),line('24 sensitivity configurations across two rings','This ring outer range '+t.trialOuterRange_mm.map(textNum).join(' – ')+' mm; inner range '+t.trialInnerRange_mm.map(textNum).join(' – ')+' mm.'),line('Research scope',t.model.scope),a('Independent continuum source',t.model.methodUrl),document.createTextNode(' · '),a('Research receipt',t.model.receiptUrl));if(receipt?.calculation?.continuumTrial)d.append(line('Live trial outer / inner',textNum(receipt.calculation.continuumTrial.outer_mm)+' / '+textNum(receipt.calculation.continuumTrial.inner_mm)+' mm'));body.append(d);}
   if(r.recordedDetails){const d=el('details');d.append(el('summary','Original benchmark intermediate values and assumptions'),el('pre',JSON.stringify(r.recordedDetails,null,2)));d.lastChild.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere';body.append(d);}
  }
  function loadId(id){const r=byId.get(id);if(!r)return;revision++;loaded=copy(r);receipt=null;select.value=id;load.disabled=false;save.disabled=false;check.disabled=r.kind==='observation';status.textContent=r.kind==='observation'?'Loaded observation '+id+' — no comparable calculation.':'Loaded '+id+' — exact source fixture, ready to check.';render();}
@@ -4435,6 +5268,7 @@ function mount({panel,data,snapshot,el,table,calculate,slip,pressure,runMechanis
    if(r.kind==='preload'){actual=calculate(r.fixture,r.inputs.torque_Nm);app=actual.app_kN;}
    else if(r.kind==='slip'){actual=slip(r.fixture);app=actual.sourceFactored_lbft;}
    else if(r.kind==='pressure'){[actual]=await pressure([r.fixture]);app=actual.app_psi;}
+   else if(r.kind==='cast'){const run=await runCast(r.id,r.trial);actual=run.row;app=actual.app;inputsMatch=exact(actual.inputs,r.inputs)&&actual.reference===r.reference;actual={...actual,continuumTrial:run.continuumTrial};}
    else {const suite=await runMechanisms();actual=suite.rows.find(x=>x.id===r.id);if(!actual)throw Error('Record missing in current mechanism run');app=actual.app;inputsMatch=exact(actual.inputs,r.inputs)&&actual.reference===r.reference;actual={...actual,suiteChecks:{passed:suite.passed,total:suite.total}};}
    if(!Number.isFinite(app))throw Error('Non-finite live calculation');
    if(token!==revision)return;receipt={schema:'PU-A1-record-check-1',recordId:r.id,app,reference:r.reference,externalError_pct:signed(app,r.reference),recordedApp:r.recordedApp,deltaFromRecorded:app-r.recordedApp,inputsMatch,reproduced:inputsMatch&&app===r.recordedApp,calculation:actual,checkedAt:new Date().toISOString()};
@@ -4443,10 +5277,10 @@ function mount({panel,data,snapshot,el,table,calculate,slip,pressure,runMechanis
   finally{if(token===revision){check.disabled=false;save.disabled=false;}}
  }
  check.onclick=replay;
- const exportValue=()=>loaded?{schema:'PU-A1-traceable-record-1',evidence:metadata,record:copy(loaded),check:receipt?copy(receipt):null}:null;
+ const exportValue=()=>loaded?{schema:'PU-A1-traceable-record-1',evidence:copy(loaded.evidence||metadata),record:copy(loaded),check:receipt?copy(receipt):null}:null;
  save.onclick=()=>{const v=exportValue();if(v)download('PU-A1-'+loaded.id+'-record.json',JSON.stringify(v,null,2),'application/json');};
  function action(id,label='Load / check'){const b=el('button',label);b.type='button';b.dataset.recordId=id;b.onclick=()=>{loadId(id);box.scrollIntoView({block:'start'});check.disabled?save.focus():check.focus();};return b;}
- return {action,getRecords:()=>copy(records),getRecord:exportValue,metadata:copy(metadata),find:id=>byId.get(id)};
+ return {action,getRecords:()=>copy(records),getRecord:exportValue,metadata:copy(metadata),find:id=>byId.get(id),evidenceFor:id=>copy(byId.get(id)?.evidence||metadata)};
 }
 return {build,mount};
 })();
@@ -4469,7 +5303,7 @@ const scope=el('div');scope.id='ext-register';panel.append(el('h3','Source and a
 function table(headers,rows){const t=el('table'),h=t.createTHead().insertRow();headers.forEach(x=>h.append(el('th',x)));const body=t.createTBody();rows.forEach(r=>{const tr=body.insertRow();r.forEach(x=>{const td=el('td');if(x instanceof Node)td.append(x);else td.textContent=String(x);tr.append(td);});});return t;}
 for(const src of data.sources){const card=el('details');card.dataset.source=src.id;card.append(el('summary',src.id+' — '+src.name),el('p',src.kind+' · '+src.locator));const a=el('a','Open original source');a.href=src.url;a.target='_blank';a.rel='noopener noreferrer';card.append(a,el('p',src.scope));if(src.observations.length){const box=el('div');box.style.cssText='overflow-x:auto;max-width:100%';box.append(table(['Reported quantity','Value','Unit','Basis'],src.observations));card.append(box);}scope.append(card);}
 const snapshot=JSON.parse(document.getElementById('pu-ext-records').textContent);
-const inspector=PURecordInspector.mount({panel,data,snapshot,el,table,calculate,slip,pressure,runMechanisms,download});
+const inspector=PURecordInspector.mount({panel,data,snapshot,el,table,calculate,slip,pressure,runMechanisms,runCast,download});
 // Keep the compact inspector ahead of the long comparison tables.
 panel.insertBefore(document.getElementById('ext-record-inspector'),scroll);
 function caseLink(c){const a=el('a',c.id);a.href=c.url||data.sources.find(s=>s.id===c.source).url;a.target='_blank';a.rel='noopener noreferrer';a.title=c.locator||data.sources.find(s=>s.id===c.source).locator;return a;}
@@ -4518,11 +5352,25 @@ function mechanismTable(m){
  return d;
 }
 
-async function execute(){const rows=data.cases.map(c=>({...c,table:calculate(c,c.tableTorque_Nm),prose:calculate(c,c.proseTorque_Nm),status:'Conditional — source torque conflict'}));const slipRows=data.slipCases.map(slip),pressureRows=await pressure(data.pressureCases);const mechanism=await runMechanisms();return {schema:data.schema,baseline:data.baseline,engine:'RG.preload; frictionReference; embedded RGSolver.carrierAudit (production)',sources:data.sources,rows,slipRows,pressureRows,mechanism,traceability:inspector.metadata,fullAssemblyValidated:false,conclusion:'Measured preload, conditional source-lever friction arithmetic and pressure-only FEA verification are separate. No full-system experimental accuracy claim.'};}
-run.onclick=async()=>{run.disabled=true;save.disabled=csv.disabled=true;try{result=await execute();scroll.replaceChildren(el('h3','Measured preload — ambiguous source torque'),table(['Case','Table torque Nm','App kN','Measured kN','Error %','Prose torque Nm','App kN','Error %','Status','Table record','Prose record'],result.rows.map(r=>[r.id,r.table.torque_Nm,fmt(r.table.app_kN),fmt(r.measured_kN),fmt(r.table.error_pct,2),r.prose.torque_Nm,fmt(r.prose.app_kN),fmt(r.prose.error_pct,2),r.status,inspector.action(r.id+'-table'),inspector.action(r.id+'-prose')])),el('h3','Published analytical rotational slip — source lever only'),table(['Case','App preload lbf','Raw moment lb-ft','Source-factored lb-ft','Published lb-ft','Usage','Error %','Record'],result.slipRows.map(r=>[caseLink(r),fmt(r.appForce_lbf,2),fmt(r.unfactored_lbft,2),fmt(r.sourceFactored_lbft,2),fmt(r.publishedMoment_lbft,2),fmt(r.usage,3),fmt(r.error_pct,3),inspector.action(r.id)])),el('p','Source leg width is the effective lever for this algebraic comparison, not a verified carrier radius. Design factor is applied only in the benchmark adapter.'),el('h3','Published FEA — carrier internal/external pressure'),table(['Case','App hoop psi','Theory psi','FEA psi','App vs FEA %','Scope','Record'],result.pressureRows.map(r=>[caseLink(r),fmt(r.app_psi,3),r.theory_psi,r.fea_psi,fmt(r.fea_error_pct,3),r.status,inspector.action(r.id)])),el('p','Pressure stress only. External-pressure buckling, ring ovalization and saddle stress are not assessed.'));scroll.append(mechanismTable(result.mechanism));summary.textContent=`${result.rows.length} measured component rows, ${result.rows.length*2} torque interpretations; ${result.slipRows.length} analytical filing comparisons (2 distinct configurations); ${result.pressureRows.length} FEA stress comparisons (3 distinct configurations). ${result.mechanism.rows.length} additional mechanism comparisons; 0 full-assembly validations.`;save.disabled=csv.disabled=false;}catch(e){result=null;scroll.replaceChildren();summary.textContent='Calculation unavailable: '+e.message;}finally{run.disabled=false;}};
+
+async function runCast(id,trial){
+ const source=document.getElementById('rg-worker-source').textContent,cast=snapshot.castResearch;
+ const script='const investigate='+PUCastDomain.investigateWorker.toString()+';const solveAnnulus='+solveAnnulus.toString()+';self.onmessage=e=>{try{const result=investigate(e.data.source,e.data.inputs);let continuumTrial=null;if(e.data.trial){const t=e.data.trial,z=solveAnnulus(t.inputs),mult=e.data.force/t.inputs.P;continuumTrial={outer_mm:z.outer.spread_mm*mult,inner_mm:z.inner.spread_mm*mult,model:z};}postMessage({result,continuumTrial});}catch(err){postMessage({error:String(err)})}}';
+ const url=URL.createObjectURL(new Blob([script],{type:'text/javascript'}));let worker;
+ try{worker=new Worker(url);const force=id?cast.rows.find(r=>r.id===id).inputs.incrementalForce_N:null;
+ const a=await new Promise((resolve,reject)=>{worker.onmessage=e=>e.data.error?reject(Error(e.data.error)):resolve(e.data);worker.onerror=e=>reject(Error(e.message));worker.postMessage({source,inputs:cast.inputs,trial:trial||null,force});});
+ return id?{row:a.result.rows.find(x=>x.id===id),continuumTrial:a.continuumTrial}:{...a.result,evidence:cast.evidence};
+ }finally{worker?.terminate();URL.revokeObjectURL(url);}
+}
+function castTable(m){
+ const d=el('section');d.id='ext-cast-research';d.append(el('h3','Thick-ring physical research — conditional comparisons'),el('p','Separate inner and outer diameter measurements; all six cases exceed the thin-ring model domain. The continuum alternative is a research trial, not a production replacement.'),table(['Case','Outer measured mm','Current app mm','Outer error %','Inner measured mm','Record'],m.rows.map(r=>[link(r.id,r.source),fmt(r.reference,5),fmt(r.app,5),fmt(r.error_pct,2),fmt(r.internalReference_mm,5),inspector.action(r.id)])),el('h3','Additional physical source investigations'),table(['Case','Observation','Limitations','Record'],m.additionalSources.map(r=>[link(r.id,r.url),r.observed,r.limitation,inspector.action(r.id,'Load evidence')])));return d;
+}
+
+async function execute(){const rows=data.cases.map(c=>({...c,table:calculate(c,c.tableTorque_Nm),prose:calculate(c,c.proseTorque_Nm),status:'Conditional — source torque conflict'}));const slipRows=data.slipCases.map(slip),pressureRows=await pressure(data.pressureCases);const mechanism=await runMechanisms(),castResearch=await runCast();return {schema:data.schema,baseline:data.baseline,engine:'RG.preload; frictionReference; embedded RGSolver.carrierAudit (production)',sources:data.sources,rows,slipRows,pressureRows,mechanism,castResearch,traceability:inspector.metadata,fullAssemblyValidated:false,conclusion:'Measured preload, conditional source-lever friction arithmetic and pressure-only FEA verification are separate. No full-system experimental accuracy claim.'};}
+run.onclick=async()=>{run.disabled=true;save.disabled=csv.disabled=true;try{result=await execute();scroll.replaceChildren(el('h3','Measured preload — ambiguous source torque'),table(['Case','Table torque Nm','App kN','Measured kN','Error %','Prose torque Nm','App kN','Error %','Status','Table record','Prose record'],result.rows.map(r=>[r.id,r.table.torque_Nm,fmt(r.table.app_kN),fmt(r.measured_kN),fmt(r.table.error_pct,2),r.prose.torque_Nm,fmt(r.prose.app_kN),fmt(r.prose.error_pct,2),r.status,inspector.action(r.id+'-table'),inspector.action(r.id+'-prose')])),el('h3','Published analytical rotational slip — source lever only'),table(['Case','App preload lbf','Raw moment lb-ft','Source-factored lb-ft','Published lb-ft','Usage','Error %','Record'],result.slipRows.map(r=>[caseLink(r),fmt(r.appForce_lbf,2),fmt(r.unfactored_lbft,2),fmt(r.sourceFactored_lbft,2),fmt(r.publishedMoment_lbft,2),fmt(r.usage,3),fmt(r.error_pct,3),inspector.action(r.id)])),el('p','Source leg width is the effective lever for this algebraic comparison, not a verified carrier radius. Design factor is applied only in the benchmark adapter.'),el('h3','Published FEA — carrier internal/external pressure'),table(['Case','App hoop psi','Theory psi','FEA psi','App vs FEA %','Scope','Record'],result.pressureRows.map(r=>[caseLink(r),fmt(r.app_psi,3),r.theory_psi,r.fea_psi,fmt(r.fea_error_pct,3),r.status,inspector.action(r.id)])),el('p','Pressure stress only. External-pressure buckling, ring ovalization and saddle stress are not assessed.'));scroll.append(mechanismTable(result.mechanism),castTable(result.castResearch));summary.textContent=`${result.rows.length} measured component rows, ${result.rows.length*2} torque interpretations; ${result.slipRows.length} analytical filing comparisons (2 distinct configurations); ${result.pressureRows.length} FEA stress comparisons (3 distinct configurations). ${result.mechanism.rows.length} additional mechanism comparisons; ${result.castResearch.rows.length} conditional thick-ring comparisons; 0 full-assembly validations.`;save.disabled=csv.disabled=false;}catch(e){result=null;scroll.replaceChildren();summary.textContent='Calculation unavailable: '+e.message;}finally{run.disabled=false;}};
 function download(name,text,type){const u=URL.createObjectURL(new Blob([text],{type}));const a=el('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 save.onclick=()=>{if(result)download('PU-A1-external-benchmarks.json',JSON.stringify(result,null,2),'application/json');};
-csv.onclick=()=>{if(!result)return;const records=[['case','source','interpretation','quantity','unit','app','reference','error_pct','status']];for(const r of result.rows)for(const k of ['table','prose'])records.push([r.id,r.source,k,'preload','kN',r[k].app_kN,r.measured_kN,r[k].error_pct,r.status]);for(const r of result.slipRows)records.push([r.id,r.source,'source factored','moment','lbf-ft',r.sourceFactored_lbft,r.publishedMoment_lbft,r.error_pct,r.status]);for(const r of result.pressureRows)records.push([r.id,r.source,'published FEA','inner hoop stress','psi',r.app_psi,r.fea_psi,r.fea_error_pct,r.status]);for(const r of result.mechanism.rows)records.push([r.id,r.source||'Independent calculation',r.method,r.quantity,r.unit,r.app,r.reference,r.error_pct,r.basis]);for(const r of result.mechanism.physical)records.push([r.id,r.source,r.method,r.observed,'','','','',r.status+' — '+r.reason]);records[0].push('record_id','source_url','source_locator','production_method_url','recorded_app','tested_commit');for(const row of records.slice(1)){const id=row[0].startsWith('SH-')?row[0]+'-'+row[2]:row[0],r=inspector.find(id);if(!r)throw Error('Missing traceable record '+id);row.push(id,r.source.url,r.source.locator,r.method.url||'',r.recordedApp??'',inspector.metadata.productionCommit);}download('PU-A1-external-benchmarks.csv',records.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\n'),'text/csv');};
+csv.onclick=()=>{if(!result)return;const records=[['case','source','interpretation','quantity','unit','app','reference','error_pct','status']];for(const r of result.rows)for(const k of ['table','prose'])records.push([r.id,r.source,k,'preload','kN',r[k].app_kN,r.measured_kN,r[k].error_pct,r.status]);for(const r of result.slipRows)records.push([r.id,r.source,'source factored','moment','lbf-ft',r.sourceFactored_lbft,r.publishedMoment_lbft,r.error_pct,r.status]);for(const r of result.pressureRows)records.push([r.id,r.source,'published FEA','inner hoop stress','psi',r.app_psi,r.fea_psi,r.fea_error_pct,r.status]);for(const r of result.mechanism.rows)records.push([r.id,r.source||'Independent calculation',r.method,r.quantity,r.unit,r.app,r.reference,r.error_pct,r.basis]);for(const r of result.mechanism.physical)records.push([r.id,r.source,r.method,r.observed,'','','','',r.status+' — '+r.reason]);for(const r of result.castResearch.rows)records.push([r.id,r.source,r.method,r.quantity,r.unit,r.app,r.reference,r.error_pct,r.scope]);for(const r of result.castResearch.additionalSources)records.push([r.id,r.url,r.method,r.observed,'','','','',r.limitation]);records[0].push('record_id','source_url','source_locator','production_method_url','recorded_app','tested_commit');for(const row of records.slice(1)){const id=row[0].startsWith('SH-')?row[0]+'-'+row[2]:row[0],r=inspector.find(id);if(!r)throw Error('Missing traceable record '+id);row.push(id,r.source.url,r.source.locator,r.method.url||'',r.recordedApp??'',inspector.evidenceFor(id).productionCommit);}download('PU-A1-external-benchmarks.csv',records.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\n'),'text/csv');};
 const tabs=()=>[...nav.querySelectorAll('[role=tab]')];
 function activate(){for(const b of tabs()){b.setAttribute('aria-selected',String(b===tab));b.tabIndex=b===tab?0:-1;const p=document.getElementById(b.getAttribute('aria-controls'));if(p)p.hidden=b!==tab;}panel.hidden=false;}
 tab.onclick=activate;
