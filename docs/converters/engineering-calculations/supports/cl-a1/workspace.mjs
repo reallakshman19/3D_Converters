@@ -1,3 +1,4 @@
+import {renderFEASharedInputs} from './fea-shared-inputs.mjs';
 import {makeBenchmarkDesign} from './benchmark-design-load.mjs';
 import {setupWorkbookBenchmarks} from './xlsx-benchmark-view.mjs';
 import {setupVectorFriction} from './vector-friction-view.mjs';
@@ -60,9 +61,10 @@ function renderBolt(host,b,mode,index,remove,local){
  fields(grid(d),b,[...boltFields,...modeFields[mode],...(local?[['eccentricity','Bolt radial eccentricity beyond band OD (mm)']]:[])]);action(d,'Remove bolt',remove);
 }
 function renderBand(host,b,i){
- if(state.serviceModel==='empirical'){renderEmpiricalBand(host,b,i,library,{source:state.source,assemblyLinked:state.assemblyBasis==='drawing'&&b.assemblyCompanion,download,el,field,fields,grid,action,warning,stale,render,textField,table,replaceBand:v=>{state.bands[i]=v},remove:()=>{state.assemblyBasis='independent';state.bands.splice(i,1)}});return;}
+ if(state.serviceModel==='empirical'){renderEmpiricalBand(host,b,i,library,{renderFEAShared:container=>renderFEASharedInputs(container,b,{el,grid,field,stale},{empirical:true}),source:state.source,assemblyLinked:state.assemblyBasis==='drawing'&&b.assemblyCompanion,download,el,field,fields,grid,action,warning,stale,render,textField,table,replaceBand:v=>{state.bands[i]=v},remove:()=>{state.assemblyBasis='independent';state.bands.splice(i,1)}});return;}
  const d=el('details');d.open=true;d.append(el('summary','Clamp band '+(i+1)));host.append(d);
  fields(grid(d),b.geometry,geometryFields);
+ renderFEASharedInputs(d,b,{el,grid,field,stale});
  if(!b.contactModel)b.contactModel='membrane';
  const model=field(grid(d),b,'contactModel','Contact calculation',[['membrane','Membrane reference'],['local','Local curved-frame contact']]);model.addEventListener('change',render);
  if(b.contactModel==='local'){
@@ -226,10 +228,10 @@ $('open').onchange=async e=>{try{const v=JSON.parse(await e.target.files[0].text
 setupContinuumFEA(document,()=>state);
 setupSplitContinuum(document,()=>state);
 setupContactContinuum(document,()=>state);
-setupFrictionContinuum(document);
-setupVectorFriction(document);
-setupLocalContinuum(document);
-setupJointContinuum(document);
+setupFrictionContinuum(document,()=>state);
+setupVectorFriction(document,()=>state);
+setupLocalContinuum(document,()=>state);
+setupJointContinuum(document,()=>state);
 setupFEAGuide(document);
 let previousBenchmarkDesign=null;
 setupWorkbookBenchmarks(document,{

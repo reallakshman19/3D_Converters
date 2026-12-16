@@ -3,7 +3,7 @@ import {renderLinkedBand} from './linked-input-view.mjs';
 import {showEmpiricalEnvelope} from './empirical-envelope-view.mjs';
 export function renderEmpiricalBand(host,b,i,library,ui){
  const {el,action}=ui,d=el('details');d.open=!ui.assemblyLinked;d.append(el('summary','Empirical band '+(i+1)+(ui.assemblyLinked?' — drawing-linked companion':'')));host.append(d);
- renderLinkedBand(d,b,library,ui);action(d,'Remove band',ui.remove);
+ renderLinkedBand(d,b,library,ui);ui.renderFEAShared?.(d);action(d,'Remove band',ui.remove);
 }
 export function renderLegacyEmpirical(host,state,library,ui){
  const {el,field,fields,grid,action}=ui;const d=el('details');d.append(el('summary','Optional legacy shoe directional capacity'));host.append(d);
