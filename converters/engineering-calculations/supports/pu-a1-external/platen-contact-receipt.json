@@ -1,0 +1,1399 @@
+{
+  "schema": "PU-A1-rigid-platen-research-1",
+  "baseline": "6f2ccde6e60dd6975f906c07acff35d55d501f21",
+  "targetError_pct": 10,
+  "targetMeaning": "Absolute signed discrepancy <=10% individually for equivalent measured quantity; no acceptance gate; unmeasured nu and fixture equivalence remain conditional.",
+  "scope": "Explicit assumed rigid frictionless flat platen, nominal nu=0.30, plane stress; actual contact patch is solved not fitted. Source report fixture not reverified; conditional research, no production replacement.",
+  "studies": [
+    {
+      "specimen": "A",
+      "meshes": [
+        {
+          "inputs": {
+            "ri": 85.6996,
+            "ro": 136.4996,
+            "B": 101.5492,
+            "E": 167299.25784893817,
+            "nu": 0.3,
+            "nr": 6,
+            "nt": 24,
+            "angularPower": 1.5,
+            "mode": "plane-stress",
+            "P": 0,
+            "patch_deg": 0,
+            "pressure": 0
+          },
+          "states": [
+            {
+              "force_N": 4448.2216152605,
+              "approach_mm": 0.0034874448128373236,
+              "activeNodes": [
+                {
+                  "k": 0,
+                  "y_mm": 0,
+                  "force_N": 2224.11080763025,
+                  "gap_mm": -2.7755575615628914e-17
+                }
+              ],
+              "iterations": 1,
+              "contactHalfSpan_mm": 0,
+              "halfSpanResolution_mm": 1.823565947608344,
+              "hertzHalfWidth_mm": 0.2034929616124419,
+              "minimumGap_mm": -2.7755575615628914e-17,
+              "maxActiveGap_mm": 2.7755575615628914e-17,
+              "quarterForce_N": 2224.11080763025,
+              "minContactForce_N": 2224.11080763025,
+              "outer": {
+                "loadedDiameterChange_mm": -0.006974889625674592,
+                "transverseDiameterChange_mm": 0.004658837565800866,
+                "spread_mm": 0.011633727191475457,
+                "radialAtLoad_mm": -0.003487444812837296,
+                "radialAtTransverse_mm": 0.002329418782900433
+              },
+              "inner": {
+                "loadedDiameterChange_mm": -0.0059636627077946334,
+                "transverseDiameterChange_mm": 0.004663802275418024,
+                "spread_mm": 0.010627464983212657,
+                "radialAtLoad_mm": -0.0029818313538973167,
+                "radialAtTransverse_mm": 0.002331901137709012
+              },
+              "forceBalance_N": [
+                1.453918230254203e-8,
+                -2.471233528922312e-8
+              ],
+              "energy_Nmm": 3.8782318496225447,
+              "work_Nmm": 7.756463699245484,
+              "residualRelative": 7.41255641085655e-11,
+              "scope": "Frictionless rigid flat; small strain, 2D; nodal force distribution not a measured pressure map."
+            },
+            {
+              "force_N": 44482.216152605,
+              "approach_mm": 0.03487444812837324,
+              "activeNodes": [
+                {
+                  "k": 0,
+                  "y_mm": 0,
+                  "force_N": 22241.1080763025,
+                  "gap_mm": -1.5959455978986625e-16
+                }
+              ],
+              "iterations": 1,
+              "contactHalfSpan_mm": 0,
+              "halfSpanResolution_mm": 1.823565947608344,
+              "hertzHalfWidth_mm": 0.6435012465085266,
+              "minimumGap_mm": -1.5959455978986625e-16,
+              "maxActiveGap_mm": 1.5959455978986625e-16,
+              "quarterForce_N": 22241.1080763025,
+              "minContactForce_N": 22241.1080763025,
+              "outer": {
+                "loadedDiameterChange_mm": -0.06974889625674616,
+                "transverseDiameterChange_mm": 0.04658837565800844,
+                "spread_mm": 0.1163372719147546,
+                "radialAtLoad_mm": -0.03487444812837308,
+                "radialAtTransverse_mm": 0.02329418782900422
+              },
+              "inner": {
+                "loadedDiameterChange_mm": -0.05963662707794644,
+                "transverseDiameterChange_mm": 0.04663802275417881,
+                "spread_mm": 0.10627464983212526,
+                "radialAtLoad_mm": -0.02981831353897322,
+                "radialAtTransverse_mm": 0.023319011377089405
+              },
+              "forceBalance_N": [
+                1.4580655260942876e-7,
+                -2.4551263777539134e-7
+              ],
+              "energy_Nmm": 387.8231849622635,
+              "work_Nmm": 775.646369924551,
+              "residualRelative": 7.502469470458565e-11,
+              "scope": "Frictionless rigid flat; small strain, 2D; nodal force distribution not a measured pressure map."
+            },
+            {
+              "force_N": 88964.43230521,
+              "approach_mm": 0.06974889625674648,
+              "activeNodes": [
+                {
+                  "k": 0,
+                  "y_mm": 0,
+                  "force_N": 44482.216152605,
+                  "gap_mm": -3.191891195797325e-16
+                }
+              ],
+              "iterations": 1,
+              "contactHalfSpan_mm": 0,
+              "halfSpanResolution_mm": 1.823565947608344,
+              "hertzHalfWidth_mm": 0.9100481902163505,
+              "minimumGap_mm": -3.191891195797325e-16,
+              "maxActiveGap_mm": 3.191891195797325e-16,
+              "quarterForce_N": 44482.216152605,
+              "minContactForce_N": 44482.216152605,
+              "outer": {
+                "loadedDiameterChange_mm": -0.1394977925134923,
+                "transverseDiameterChange_mm": 0.09317675131601688,
+                "spread_mm": 0.2326745438295092,
+                "radialAtLoad_mm": -0.06974889625674616,
+                "radialAtTransverse_mm": 0.04658837565800844
+              },
+              "inner": {
+                "loadedDiameterChange_mm": -0.11927325415589288,
+                "transverseDiameterChange_mm": 0.09327604550835762,
+                "spread_mm": 0.2125492996642505,
+                "radialAtLoad_mm": -0.05963662707794644,
+                "radialAtTransverse_mm": 0.04663802275417881
+              },
+              "forceBalance_N": [
+                2.9161310521885753e-7,
+                -4.910252755507827e-7
+              ],
+              "energy_Nmm": 1551.292739849054,
+              "work_Nmm": 3102.585479698204,
+              "residualRelative": 7.502469470458565e-11,
+              "scope": "Frictionless rigid flat; small strain, 2D; nodal force distribution not a measured pressure map."
+            },
+            {
+              "force_N": 133446.648457815,
+              "approach_mm": 0.10462334438511971,
+              "activeNodes": [
+                {
+                  "k": 0,
+                  "y_mm": 0,
+                  "force_N": 66723.3242289075,
+                  "gap_mm": -2.0816681711721685e-15
+                }
+              ],
+              "iterations": 1,
+              "contactHalfSpan_mm": 0,
+              "halfSpanResolution_mm": 1.823565947608344,
+              "hertzHalfWidth_mm": 1.1145768536866727,
+              "minimumGap_mm": -2.0816681711721685e-15,
+              "maxActiveGap_mm": 2.0816681711721685e-15,
+              "quarterForce_N": 66723.3242289075,
+              "minContactForce_N": 66723.3242289075,
+              "outer": {
+                "loadedDiameterChange_mm": -0.20924668877023525,
+                "transverseDiameterChange_mm": 0.13976512697398638,
+                "spread_mm": 0.34901181574422163,
+                "radialAtLoad_mm": -0.10462334438511763,
+                "radialAtTransverse_mm": 0.06988256348699319
+              },
+              "inner": {
+                "loadedDiameterChange_mm": -0.17890988123383364,
+                "transverseDiameterChange_mm": 0.13991406826254996,
+                "spread_mm": 0.3188239494963836,
+                "radialAtLoad_mm": -0.08945494061691682,
+                "radialAtTransverse_mm": 0.06995703413127498
+              },
+              "forceBalance_N": [
+                2.442247932776809e-7,
+                -1.9029539544135332e-7
+              ],
+              "energy_Nmm": 3490.4086646603228,
+              "work_Nmm": 6980.817329320852,
+              "residualRelative": 9.82186084767945e-11,
+              "scope": "Frictionless rigid flat; small strain, 2D; nodal force distribution not a measured pressure map."
+            }
+          ],
+          "unitSolves": 1
+        },
+        {
+          "inputs": {
+            "ri": 85.6996,
+            "ro": 136.4996,
+            "B": 101.5492,
+            "E": 167299.25784893817,
+            "nu": 0.3,
+            "nr": 12,
+            "nt": 48,
+            "angularPower": 1.5,
+            "mode": "plane-stress",
+            "P": 0,
+            "patch_deg": 0,
+            "pressure": 0
+          },
+          "states": [
+            {
+              "force_N": 4448.2216152605,
+              "approach_mm": 0.003644812321867036,
+              "activeNodes": [
+                {
+                  "k": 0,
+                  "y_mm": 0,
+                  "force_N": 2224.11080763025,
+                  "gap_mm": -4.85722573273506e-17
+                }
+              ],
+              "iterations": 1,
+              "contactHalfSpan_mm": 0,
+              "halfSpanResolution_mm": 0.6447447059078945,
+              "hertzHalfWidth_mm": 0.2034929616124419,
+              "minimumGap_mm": -4.85722573273506e-17,
+              "maxActiveGap_mm": 4.85722573273506e-17,
+              "quarterForce_N": 2224.11080763025,
+              "minContactForce_N": 2224.11080763025,
+              "outer": {
+                "loadedDiameterChange_mm": -0.007289624643733975,
+                "transverseDiameterChange_mm": 0.004721082648916425,
+                "spread_mm": 0.0120107072926504,
+                "radialAtLoad_mm": -0.0036448123218669874,
+                "radialAtTransverse_mm": 0.0023605413244582123
+              },
+              "inner": {
+                "loadedDiameterChange_mm": -0.006041932337122519,
+                "transverseDiameterChange_mm": 0.004734195940694512,
+                "spread_mm": 0.010776128277817031,
+                "radialAtLoad_mm": -0.0030209661685612595,
+                "radialAtTransverse_mm": 0.002367097970347256
+              },
+              "forceBalance_N": [
+                -1.3116732588969171e-8,
+                -4.558660293696448e-8
+              ],
+              "energy_Nmm": 4.053233238423992,
+              "work_Nmm": 8.106466476848272,
+              "residualRelative": 8.005283508301718e-11,
+              "scope": "Frictionless rigid flat; small strain, 2D; nodal force distribution not a measured pressure map."
+            },
+            {
+              "force_N": 44482.216152605,
+              "approach_mm": 0.03644812321867036,
+              "activeNodes": [
+                {
+                  "k": 0,
+                  "y_mm": 0,
+                  "force_N": 22241.1080763025,
+                  "gap_mm": 1.0408340855860843e-15
+                }
+              ],
+              "iterations": 1,
+              "contactHalfSpan_mm": 0,
+              "halfSpanResolution_mm": 0.6447447059078945,
+              "hertzHalfWidth_mm": 0.6435012465085266,
+              "minimumGap_mm": 1.0408340855860843e-15,
+              "maxActiveGap_mm": 1.0408340855860843e-15,
+              "quarterForce_N": 22241.1080763025,
+              "minContactForce_N": 22241.1080763025,
+              "outer": {
+                "loadedDiameterChange_mm": -0.0728962464373428,
+                "transverseDiameterChange_mm": 0.047210826489167634,
+                "spread_mm": 0.12010707292651043,
+                "radialAtLoad_mm": -0.0364481232186714,
+                "radialAtTransverse_mm": 0.023605413244583817
+              },
+              "inner": {
+                "loadedDiameterChange_mm": -0.060419323371222924,
+                "transverseDiameterChange_mm": 0.04734195940694128,
+                "spread_mm": 0.10776128277816421,
+                "radialAtLoad_mm": -0.030209661685611462,
+                "radialAtTransverse_mm": 0.02367097970347064
+              },
+              "forceBalance_N": [
+                -1.6324702301062644e-7,
+                -4.100620571989566e-7
+              ],
+              "energy_Nmm": 405.3233238424399,
+              "work_Nmm": 810.646647684861,
+              "residualRelative": 8.386200027570889e-11,
+              "scope": "Frictionless rigid flat; small strain, 2D; nodal force distribution not a measured pressure map."
+            },
+            {
+              "force_N": 88964.43230521,
+              "approach_mm": 0.07179663963860801,
+              "activeNodes": [
+                {
+                  "k": 0,
+                  "y_mm": 0,
+                  "force_N": 27082.257796905425,
+                  "gap_mm": -1.8318679906315083e-15
+                },
+                {
+                  "k": 1,
+                  "y_mm": 0.6447447059078945,
+                  "force_N": 17399.95835569957,
+                  "gap_mm": 2.3314683517128287e-15
+                }
+              ],
+              "iterations": 2,
+              "contactHalfSpan_mm": 0.6447447059078945,
+              "halfSpanResolution_mm": 1.1788212417004496,
+              "hertzHalfWidth_mm": 0.9100481902163505,
+              "minimumGap_mm": -1.8318679906315083e-15,
+              "maxActiveGap_mm": 2.3314683517128287e-15,
+              "quarterForce_N": 44482.216152605,
+              "minContactForce_N": 17399.95835569957,
+              "outer": {
+                "loadedDiameterChange_mm": -0.14359327927721235,
+                "transverseDiameterChange_mm": 0.094420087916707,
+                "spread_mm": 0.23801336719391936,
+                "radialAtLoad_mm": -0.07179663963860618,
+                "radialAtTransverse_mm": 0.0472100439583535
+              },
+              "inner": {
+                "loadedDiameterChange_mm": -0.12083565774632947,
+                "transverseDiameterChange_mm": 0.09468233258964484,
+                "spread_mm": 0.2155179903359743,
+                "radialAtLoad_mm": -0.060417828873164735,
+                "radialAtTransverse_mm": 0.04734116629482242
+              },
+              "forceBalance_N": [
+                -5.299298209138215e-7,
+                -0.0000020482330000959337
+              ],
+              "energy_Nmm": 1583.5892941868963,
+              "work_Nmm": 3167.1785883738594,
+              "residualRelative": 6.992060216013315e-11,
+              "scope": "Frictionless rigid flat; small strain, 2D; nodal force distribution not a measured pressure map."
+            },
+            {
+              "force_N": 133446.648457815,
+              "approach_mm": 0.10704516280524755,
+              "activeNodes": [
+                {
+                  "k": 0,
+                  "y_mm": 0,
+                  "force_N": 30341.134249242652,
+                  "gap_mm": 2.886579864025407e-15
+                },
+                {
+                  "k": 1,
+                  "y_mm": 0.6447447059078945,
+                  "force_N": 36382.18997966484,
+                  "gap_mm": -1.429412144204889e-15
+                }
+              ],
+              "iterations": 2,
+              "contactHalfSpan_mm": 0.6447447059078945,
+              "halfSpanResolution_mm": 1.1788212417004496,
+              "hertzHalfWidth_mm": 1.1145768536866727,
+              "minimumGap_mm": -1.429412144204889e-15,
+              "maxActiveGap_mm": 2.886579864025407e-15,
+              "quarterForce_N": 66723.3242289075,
+              "minContactForce_N": 30341.134249242652,
+              "outer": {
+                "loadedDiameterChange_mm": -0.21409032561050087,
+                "transverseDiameterChange_mm": 0.1416292070246029,
+                "spread_mm": 0.3557195326351038,
+                "radialAtLoad_mm": -0.10704516280525044,
+                "radialAtTransverse_mm": 0.07081460351230146
+              },
+              "inner": {
+                "loadedDiameterChange_mm": -0.1812517203156923,
+                "transverseDiameterChange_mm": 0.14202256152835835,
+                "spread_mm": 0.32327428184405066,
+                "radialAtLoad_mm": -0.09062586015784616,
+                "radialAtTransverse_mm": 0.07101128076417917
+              },
+              "forceBalance_N": [
+                -7.917114999145269e-7,
+                -0.0000020140432752668858
+              ],
+              "energy_Nmm": 3543.504827384886,
+              "work_Nmm": 7087.009654770286,
+              "residualRelative": 8.283038156019531e-11,
+              "scope": "Frictionless rigid flat; small strain, 2D; nodal force distribution not a measured pressure map."
+            }
+          ],
+          "unitSolves": 2
+        },
+        {
+          "inputs": {
+            "ri": 85.6996,
+            "ro": 136.4996,
+            "B": 101.5492,
+            "E": 167299.25784893817,
+            "nu": 0.3,
+            "nr": 18,
+            "nt": 72,
+            "angularPower": 1.5,
+            "mode": "plane-stress",
+            "P": 0,
+            "patch_deg": 0,
+            "pressure": 0
+          },
+          "states": [
+            {
+              "force_N": 4448.2216152605,
+              "approach_mm": 0.00372153182269867,
+              "activeNodes": [
+                {
+                  "k": 0,
+                  "y_mm": 0,
+                  "force_N": 2224.11080763025,
+                  "gap_mm": -1.6436504934880247e-16
+                }
+              ],
+              "iterations": 1,
+              "contactHalfSpan_mm": 0,
+              "halfSpanResolution_mm": 0.35095548364306395,
+              "hertzHalfWidth_mm": 0.2034929616124419,
+              "minimumGap_mm": -1.6436504934880247e-16,
+              "maxActiveGap_mm": 1.6436504934880247e-16,
+              "quarterForce_N": 2224.11080763025,
+              "minContactForce_N": 2224.11080763025,
+              "outer": {
+                "loadedDiameterChange_mm": -0.007443063645397012,
+                "transverseDiameterChange_mm": 0.004732929882327976,
+                "spread_mm": 0.012175993527724988,
+                "radialAtLoad_mm": -0.003721531822698506,
+                "radialAtTransverse_mm": 0.002366464941163988
+              },
+              "inner": {
+                "loadedDiameterChange_mm": -0.006056863438607055,
+                "transverseDiameterChange_mm": 0.0047475920188600725,
+                "spread_mm": 0.010804455457467128,
+                "radialAtLoad_mm": -0.0030284317193035276,
+                "radialAtTransverse_mm": 0.0023737960094300362
+              },
+              "forceBalance_N": [
+                -3.852983354590833e-8,
+                8.206234269891866e-8
+              ],
+              "energy_Nmm": 4.138549573902581,
+              "work_Nmm": 8.27709914780365,
+              "residualRelative": 9.698628128846329e-11,
+              "scope": "Frictionless rigid flat; small strain, 2D; nodal force distribution not a measured pressure map."
+            },
+            {
+              "force_N": 44482.216152605,
+              "approach_mm": 0.03656685313467203,
+              "activeNodes": [
+                {
+                  "k": 0,
+                  "y_mm": 0,
+                  "force_N": 10198.655140395222,
+                  "gap_mm": 2.2898349882893854e-16
+                },
+                {
+                  "k": 1,
+                  "y_mm": 0.35095548364306395,
+                  "force_N": 12042.452935907277,
+                  "gap_mm": 1.3739009929736312e-15
+                }
+              ],
+              "iterations": 2,
+              "contactHalfSpan_mm": 0.35095548364306395,
+              "halfSpanResolution_mm": 0.6416888701650422,
+              "hertzHalfWidth_mm": 0.6435012465085266,
+              "minimumGap_mm": 2.2898349882893854e-16,
+              "maxActiveGap_mm": 1.3739009929736312e-15,
+              "quarterForce_N": 22241.1080763025,
+              "minContactForce_N": 10198.655140395222,
+              "outer": {
+                "loadedDiameterChange_mm": -0.07313370626934451,
+                "transverseDiameterChange_mm": 0.047328977059080075,
+                "spread_mm": 0.12046268332842458,
+                "radialAtLoad_mm": -0.036566853134672256,
+                "radialAtTransverse_mm": 0.023664488529540038
+              },
+              "inner": {
+                "loadedDiameterChange_mm": -0.060568017977154165,
+                "transverseDiameterChange_mm": 0.04747559401191382,
+                "spread_mm": 0.10804361198906798,
+                "radialAtLoad_mm": -0.030284008988577082,
+                "radialAtTransverse_mm": 0.02373779700595691
+              },
+              "forceBalance_N": [
+                -9.238647180609405e-8,
+                8.436909411102533e-7
+              ],
+              "energy_Nmm": 403.9270495613472,
+              "work_Nmm": 807.8540991225847,
+              "residualRelative": 8.748516988757798e-11,
+              "scope": "Frictionless rigid flat; small strain, 2D; nodal force distribution not a measured pressure map."
+            },
+            {
+              "force_N": 88964.43230521,
+              "approach_mm": 0.07274176884048623,
+              "activeNodes": [
+                {
+                  "k": 0,
+                  "y_mm": 0,
+                  "force_N": 13118.756513164648,
+                  "gap_mm": 1.7208456881689926e-15
+                },
+                {
+                  "k": 1,
+                  "y_mm": 0.35095548364306395,
+                  "force_N": 31363.45963944035,
+                  "gap_mm": 4.163336342344337e-15
+                }
+              ],
+              "iterations": 2,
+              "contactHalfSpan_mm": 0.35095548364306395,
+              "halfSpanResolution_mm": 0.6416888701650422,
+              "hertzHalfWidth_mm": 0.9100481902163505,
+              "minimumGap_mm": 1.7208456881689926e-15,
+              "maxActiveGap_mm": 4.163336342344337e-15,
+              "quarterForce_N": 44482.216152605,
+              "minContactForce_N": 13118.756513164648,
+              "outer": {
+                "loadedDiameterChange_mm": -0.1454835376809759,
+                "transverseDiameterChange_mm": 0.09465775964129551,
+                "spread_mm": 0.2401412973222714,
+                "radialAtLoad_mm": -0.07274176884048796,
+                "radialAtTransverse_mm": 0.047328879820647755
+              },
+              "inner": {
+                "loadedDiameterChange_mm": -0.12113566339190338,
+                "transverseDiameterChange_mm": 0.09495099088008228,
+                "spread_mm": 0.21608665427198565,
+                "radialAtLoad_mm": -0.06056783169595169,
+                "radialAtTransverse_mm": 0.04747549544004114
+              },
+              "forceBalance_N": [
+                -1.7365528037771583e-7,
+                0.000002187152858823538
+              ],
+              "energy_Nmm": 1610.7823643578329,
+              "work_Nmm": 3221.5647287151596,
+              "residualRelative": 8.364613463758538e-11,
+              "scope": "Frictionless rigid flat; small strain, 2D; nodal force distribution not a measured pressure map."
+            },
+            {
+              "force_N": 133446.648457815,
+              "approach_mm": 0.10814815056143869,
+              "activeNodes": [
+                {
+                  "k": 0,
+                  "y_mm": 0,
+                  "force_N": 15080.169316245914,
+                  "gap_mm": 7.244205235679146e-15
+                },
+                {
+                  "k": 1,
+                  "y_mm": 0.35095548364306395,
+                  "force_N": 39688.55474128195,
+                  "gap_mm": 1.6792123247455493e-15
+                },
+                {
+                  "k": 2,
+                  "y_mm": 0.9926443538081061,
+                  "force_N": 11954.600171380107,
+                  "gap_mm": 8.187894806610529e-16
+                }
+              ],
+              "iterations": 3,
+              "contactHalfSpan_mm": 0.9926443538081061,
+              "halfSpanResolution_mm": 0.8309215938002378,
+              "hertzHalfWidth_mm": 1.1145768536866727,
+              "minimumGap_mm": 8.187894806610529e-16,
+              "maxActiveGap_mm": 7.244205235679146e-15,
+              "quarterForce_N": 66723.32422890796,
+              "minContactForce_N": 11954.600171380107,
+              "outer": {
+                "loadedDiameterChange_mm": -0.21629630112289186,
+                "transverseDiameterChange_mm": 0.14198428061315035,
+                "spread_mm": 0.3582805817360422,
+                "radialAtLoad_mm": -0.10814815056144593,
+                "radialAtTransverse_mm": 0.07099214030657518
+              },
+              "inner": {
+                "loadedDiameterChange_mm": -0.18169897615703,
+                "transverseDiameterChange_mm": 0.1424240951233958,
+                "spread_mm": 0.32412307128042583,
+                "radialAtLoad_mm": -0.090849488078515,
+                "radialAtTransverse_mm": 0.0712120475616979
+              },
+              "forceBalance_N": [
+                -1.406151568517089e-7,
+                0.000003160595952067524
+              ],
+              "energy_Nmm": 3577.474545520903,
+              "work_Nmm": 7154.949091041057,
+              "residualRelative": 9.290070293180825e-11,
+              "scope": "Frictionless rigid flat; small strain, 2D; nodal force distribution not a measured pressure map."
+            }
+          ],
+          "unitSolves": 3
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "CAST-A-10000",
+          "referenceOuter_mm": 0.11430000000000001,
+          "referenceInner_mm": 0.08636,
+          "current_mm": 0.08441838122238604,
+          "contactOuter_mm": 0.1082866898006996,
+          "contactInner_mm": 0.09723915653160085,
+          "errorOuter_pct": -5.26098880078777,
+          "errorInner_pct": 12.597448508106579,
+          "meshOuterChange_pct": 0.1760689785669678,
+          "contactHalfSpan_mm": 0.35095548364306395,
+          "activeNodes": 2
+        },
+        {
+          "id": "CAST-A-20000",
+          "referenceOuter_mm": 0.18542,
+          "referenceInner_mm": 0.17779999999999996,
+          "current_mm": 0.17821658258059273,
+          "contactOuter_mm": 0.2279653037945464,
+          "contactInner_mm": 0.2052821988145185,
+          "errorOuter_pct": 22.94536932075635,
+          "errorInner_pct": 15.456804732575113,
+          "meshOuterChange_pct": 0.8684162806468221,
+          "contactHalfSpan_mm": 0.35095548364306395,
+          "activeNodes": 2
+        },
+        {
+          "id": "CAST-A-30000",
+          "referenceOuter_mm": 0.30988,
+          "referenceInner_mm": 0.28447999999999996,
+          "current_mm": 0.27201478393879963,
+          "contactOuter_mm": 0.34610458820831724,
+          "contactInner_mm": 0.3133186158229587,
+          "errorOuter_pct": 11.68987614828878,
+          "errorInner_pct": 10.137308711669979,
+          "meshOuterChange_pct": 0.6970326884905731,
+          "contactHalfSpan_mm": 0.9926443538081061,
+          "activeNodes": 3
+        }
+      ]
+    },
+    {
+      "specimen": "B",
+      "meshes": [
+        {
+          "inputs": {
+            "ri": 73.0123,
+            "ro": 136.4996,
+            "B": 101.6,
+            "E": 167299.25784893817,
+            "nu": 0.3,
+            "nr": 6,
+            "nt": 24,
+            "angularPower": 1.5,
+            "mode": "plane-stress",
+            "P": 0,
+            "patch_deg": 0,
+            "pressure": 0
+          },
+          "states": [
+            {
+              "force_N": 4448.2216152605,
+              "approach_mm": 0.001958152187092723,
+              "activeNodes": [
+                {
+                  "k": 0,
+                  "y_mm": 0,
+                  "force_N": 2224.11080763025,
+                  "gap_mm": 5.637851296924623e-18
+                }
+              ],
+              "iterations": 1,
+              "contactHalfSpan_mm": 0,
+              "halfSpanResolution_mm": 1.823565947608344,
+              "hertzHalfWidth_mm": 0.20344208201129346,
+              "minimumGap_mm": 5.637851296924623e-18,
+              "maxActiveGap_mm": 5.637851296924623e-18,
+              "quarterForce_N": 2224.11080763025,
+              "minContactForce_N": 2224.11080763025,
+              "outer": {
+                "loadedDiameterChange_mm": -0.003916304374185458,
+                "transverseDiameterChange_mm": 0.0020766898744325763,
+                "spread_mm": 0.005992994248618034,
+                "radialAtLoad_mm": -0.001958152187092729,
+                "radialAtTransverse_mm": 0.0010383449372162882
+              },
+              "inner": {
+                "loadedDiameterChange_mm": -0.0028748056395846086,
+                "transverseDiameterChange_mm": 0.0020857471004171835,
+                "spread_mm": 0.0049605527400017925,
+                "radialAtLoad_mm": -0.0014374028197923043,
+                "radialAtTransverse_mm": 0.0010428735502085917
+              },
+              "forceBalance_N": [
+                9.641553333494812e-9,
+                -1.0497751645743847e-7
+              ],
+              "energy_Nmm": 2.177573721148888,
+              "work_Nmm": 4.355147442297749,
+              "residualRelative": 9.222135091829118e-11,
+              "scope": "Frictionless rigid flat; small strain, 2D; nodal force distribution not a measured pressure map."
+            },
+            {
+              "force_N": 111205.54038151249,
+              "approach_mm": 0.04895380467731808,
+              "activeNodes": [
+                {
+                  "k": 0,
+                  "y_mm": 0,
+                  "force_N": 55602.770190756244,
+                  "gap_mm": -1.4502288259166107e-15
+                }
+              ],
+              "iterations": 1,
+              "contactHalfSpan_mm": 0,
+              "halfSpanResolution_mm": 1.823565947608344,
+              "hertzHalfWidth_mm": 1.0172104100564672,
+              "minimumGap_mm": -1.4502288259166107e-15,
+              "maxActiveGap_mm": 1.4502288259166107e-15,
+              "quarterForce_N": 55602.770190756244,
+              "minContactForce_N": 55602.770190756244,
+              "outer": {
+                "loadedDiameterChange_mm": -0.09790760935463326,
+                "transverseDiameterChange_mm": 0.05191724686081024,
+                "spread_mm": 0.1498248562154435,
+                "radialAtLoad_mm": -0.04895380467731663,
+                "radialAtTransverse_mm": 0.02595862343040512
+              },
+              "inner": {
+                "loadedDiameterChange_mm": -0.07187014098960572,
+                "transverseDiameterChange_mm": 0.052143677510436644,
+                "spread_mm": 0.12401381850004237,
+                "radialAtLoad_mm": -0.03593507049480286,
+                "radialAtTransverse_mm": 0.026071838755218322
+              },
+              "forceBalance_N": [
+                5.400579539127648e-7,
+                -0.0000012668169802054763
+              ],
+              "energy_Nmm": 1360.9835757179558,
+              "work_Nmm": 2721.9671514360048,
+              "residualRelative": 9.969772261877139e-11,
+              "scope": "Frictionless rigid flat; small strain, 2D; nodal force distribution not a measured pressure map."
+            },
+            {
+              "force_N": 222411.08076302498,
+              "approach_mm": 0.09790760935463616,
+              "activeNodes": [
+                {
+                  "k": 0,
+                  "y_mm": 0,
+                  "force_N": 111205.54038151249,
+                  "gap_mm": -2.9004576518332215e-15
+                }
+              ],
+              "iterations": 1,
+              "contactHalfSpan_mm": 0,
+              "halfSpanResolution_mm": 1.823565947608344,
+              "hertzHalfWidth_mm": 1.4385527576889534,
+              "minimumGap_mm": -2.9004576518332215e-15,
+              "maxActiveGap_mm": 2.9004576518332215e-15,
+              "quarterForce_N": 111205.54038151249,
+              "minContactForce_N": 111205.54038151249,
+              "outer": {
+                "loadedDiameterChange_mm": -0.19581521870926652,
+                "transverseDiameterChange_mm": 0.10383449372162049,
+                "spread_mm": 0.299649712430887,
+                "radialAtLoad_mm": -0.09790760935463326,
+                "radialAtTransverse_mm": 0.05191724686081024
+              },
+              "inner": {
+                "loadedDiameterChange_mm": -0.14374028197921143,
+                "transverseDiameterChange_mm": 0.10428735502087329,
+                "spread_mm": 0.24802763700008473,
+                "radialAtLoad_mm": -0.07187014098960572,
+                "radialAtTransverse_mm": 0.052143677510436644
+              },
+              "forceBalance_N": [
+                0.0000010801159078255296,
+                -0.0000025336339604109526
+              ],
+              "energy_Nmm": 5443.934302871823,
+              "work_Nmm": 10887.868605744019,
+              "residualRelative": 9.969772261877139e-11,
+              "scope": "Frictionless rigid flat; small strain, 2D; nodal force distribution not a measured pressure map."
+            },
+            {
+              "force_N": 333616.62114453746,
+              "approach_mm": 0.14686141403195424,
+              "activeNodes": [
+                {
+                  "k": 0,
+                  "y_mm": 0,
+                  "force_N": 166808.31057226873,
+                  "gap_mm": -1.915134717478395e-15
+                }
+              ],
+              "iterations": 1,
+              "contactHalfSpan_mm": 0,
+              "halfSpanResolution_mm": 1.823565947608344,
+              "hertzHalfWidth_mm": 1.7618601122057729,
+              "minimumGap_mm": -1.915134717478395e-15,
+              "maxActiveGap_mm": 1.915134717478395e-15,
+              "quarterForce_N": 166808.31057226873,
+              "minContactForce_N": 166808.31057226873,
+              "outer": {
+                "loadedDiameterChange_mm": -0.29372282806390465,
+                "transverseDiameterChange_mm": 0.15575174058242983,
+                "spread_mm": 0.4494745686463345,
+                "radialAtLoad_mm": -0.14686141403195233,
+                "radialAtTransverse_mm": 0.07787587029121491
+              },
+              "inner": {
+                "loadedDiameterChange_mm": -0.21561042296880784,
+                "transverseDiameterChange_mm": 0.15643103253131238,
+                "spread_mm": 0.37204145550012024,
+                "radialAtLoad_mm": -0.10780521148440392,
+                "radialAtTransverse_mm": 0.07821551626565619
+              },
+              "forceBalance_N": [
+                0.000001622975105419755,
+                -0.0000030681840144097805
+              ],
+              "energy_Nmm": 12248.852181462344,
+              "work_Nmm": 24497.704362924447,
+              "residualRelative": 9.843869006107779e-11,
+              "scope": "Frictionless rigid flat; small strain, 2D; nodal force distribution not a measured pressure map."
+            }
+          ],
+          "unitSolves": 1
+        },
+        {
+          "inputs": {
+            "ri": 73.0123,
+            "ro": 136.4996,
+            "B": 101.6,
+            "E": 167299.25784893817,
+            "nu": 0.3,
+            "nr": 12,
+            "nt": 48,
+            "angularPower": 1.5,
+            "mode": "plane-stress",
+            "P": 0,
+            "patch_deg": 0,
+            "pressure": 0
+          },
+          "states": [
+            {
+              "force_N": 4448.2216152605,
+              "approach_mm": 0.002093701657163639,
+              "activeNodes": [
+                {
+                  "k": 0,
+                  "y_mm": 0,
+                  "force_N": 2224.11080763025,
+                  "gap_mm": -5.681219383824043e-17
+                }
+              ],
+              "iterations": 1,
+              "contactHalfSpan_mm": 0,
+              "halfSpanResolution_mm": 0.6447447059078945,
+              "hertzHalfWidth_mm": 0.20344208201129346,
+              "minimumGap_mm": -5.681219383824043e-17,
+              "maxActiveGap_mm": 5.681219383824043e-17,
+              "quarterForce_N": 2224.11080763025,
+              "minContactForce_N": 2224.11080763025,
+              "outer": {
+                "loadedDiameterChange_mm": -0.004187403314327164,
+                "transverseDiameterChange_mm": 0.002101414061822278,
+                "spread_mm": 0.006288817376149442,
+                "radialAtLoad_mm": -0.002093701657163582,
+                "radialAtTransverse_mm": 0.001050707030911139
+              },
+              "inner": {
+                "loadedDiameterChange_mm": -0.0029114154532767036,
+                "transverseDiameterChange_mm": 0.0021148867878677327,
+                "spread_mm": 0.005026302241144436,
+                "radialAtLoad_mm": -0.0014557077266383518,
+                "radialAtTransverse_mm": 0.0010574433939338664
+              },
+              "forceBalance_N": [
+                -6.773461791453883e-8,
+                1.1785232345573604e-8
+              ],
+              "energy_Nmm": 2.3283122418255107,
+              "work_Nmm": 4.656624483650887,
+              "residualRelative": 8.704662196223457e-11,
+              "scope": "Frictionless rigid flat; small strain, 2D; nodal force distribution not a measured pressure map."
+            },
+            {
+              "force_N": 111205.54038151249,
+              "approach_mm": 0.05111507719927295,
+              "activeNodes": [
+                {
+                  "k": 0,
+                  "y_mm": 0,
+                  "force_N": 32326.55726069666,
+                  "gap_mm": 2.949029909160572e-15
+                },
+                {
+                  "k": 1,
+                  "y_mm": 0.6447447059078945,
+                  "force_N": 23276.212930059584,
+                  "gap_mm": -3.2959746043559335e-15
+                }
+              ],
+              "iterations": 2,
+              "contactHalfSpan_mm": 0.6447447059078945,
+              "halfSpanResolution_mm": 1.1788212417004496,
+              "hertzHalfWidth_mm": 1.0172104100564672,
+              "minimumGap_mm": -3.2959746043559335e-15,
+              "maxActiveGap_mm": 3.2959746043559335e-15,
+              "quarterForce_N": 55602.770190756244,
+              "minContactForce_N": 23276.212930059584,
+              "outer": {
+                "loadedDiameterChange_mm": -0.10223015439855179,
+                "transverseDiameterChange_mm": 0.05253435511802871,
+                "spread_mm": 0.1547645095165805,
+                "radialAtLoad_mm": -0.051115077199275896,
+                "radialAtTransverse_mm": 0.026267177559014355
+              },
+              "inner": {
+                "loadedDiameterChange_mm": -0.07278349246505285,
+                "transverseDiameterChange_mm": 0.05287114112678453,
+                "spread_mm": 0.12565463359183737,
+                "radialAtLoad_mm": -0.036391746232526424,
+                "radialAtTransverse_mm": 0.026435570563392265
+              },
+              "forceBalance_N": [
+                -0.0000015318510122597218,
+                -6.228947313502431e-8
+              ],
+              "energy_Nmm": 1403.3485080637577,
+              "work_Nmm": 2806.6970161275153,
+              "residualRelative": 9.760007166325886e-11,
+              "scope": "Frictionless rigid flat; small strain, 2D; nodal force distribution not a measured pressure map."
+            },
+            {
+              "force_N": 222411.08076302498,
+              "approach_mm": 0.1009040913938202,
+              "activeNodes": [
+                {
+                  "k": 0,
+                  "y_mm": 0,
+                  "force_N": 39507.1883861396,
+                  "gap_mm": 5.898059818321144e-15
+                },
+                {
+                  "k": 1,
+                  "y_mm": 0.6447447059078945,
+                  "force_N": 71698.35199537288,
+                  "gap_mm": -4.829470157119431e-15
+                }
+              ],
+              "iterations": 2,
+              "contactHalfSpan_mm": 0.6447447059078945,
+              "halfSpanResolution_mm": 1.1788212417004496,
+              "hertzHalfWidth_mm": 1.4385527576889534,
+              "minimumGap_mm": -4.829470157119431e-15,
+              "maxActiveGap_mm": 5.898059818321144e-15,
+              "quarterForce_N": 111205.54038151249,
+              "minContactForce_N": 39507.1883861396,
+              "outer": {
+                "loadedDiameterChange_mm": -0.2018081827876522,
+                "transverseDiameterChange_mm": 0.10506763376831488,
+                "spread_mm": 0.3068758165559671,
+                "radialAtLoad_mm": -0.1009040913938261,
+                "radialAtTransverse_mm": 0.05253381688415744
+              },
+              "inner": {
+                "loadedDiameterChange_mm": -0.1455649389342198,
+                "transverseDiameterChange_mm": 0.10574117106146318,
+                "spread_mm": 0.251306109995683,
+                "radialAtLoad_mm": -0.0727824694671099,
+                "radialAtTransverse_mm": 0.05287058553073159
+              },
+              "forceBalance_N": [
+                -0.0000032302923500537872,
+                9.969662642106414e-7
+              ],
+              "energy_Nmm": 5555.959179489274,
+              "work_Nmm": 11111.918358978673,
+              "residualRelative": 9.822067617929067e-11,
+              "scope": "Frictionless rigid flat; small strain, 2D; nodal force distribution not a measured pressure map."
+            },
+            {
+              "force_N": 333616.62114453746,
+              "approach_mm": 0.15069310558836746,
+              "activeNodes": [
+                {
+                  "k": 0,
+                  "y_mm": 0,
+                  "force_N": 46687.81951158274,
+                  "gap_mm": 9.880984919163893e-15
+                },
+                {
+                  "k": 1,
+                  "y_mm": 0.6447447059078945,
+                  "force_N": 120120.49106068599,
+                  "gap_mm": -1.0547118733938987e-14
+                }
+              ],
+              "iterations": 2,
+              "contactHalfSpan_mm": 0.6447447059078945,
+              "halfSpanResolution_mm": 1.1788212417004496,
+              "hertzHalfWidth_mm": 1.7618601122057729,
+              "minimumGap_mm": -1.0547118733938987e-14,
+              "maxActiveGap_mm": 1.0547118733938987e-14,
+              "quarterForce_N": 166808.31057226873,
+              "minContactForce_N": 46687.81951158274,
+              "outer": {
+                "loadedDiameterChange_mm": -0.3013862111767547,
+                "transverseDiameterChange_mm": 0.15760091241860003,
+                "spread_mm": 0.4589871235953547,
+                "radialAtLoad_mm": -0.15069310558837734,
+                "radialAtTransverse_mm": 0.07880045620930001
+              },
+              "inner": {
+                "loadedDiameterChange_mm": -0.21834638540340226,
+                "transverseDiameterChange_mm": 0.15861120099613585,
+                "spread_mm": 0.37695758639953814,
+                "radialAtLoad_mm": -0.10917319270170113,
+                "radialAtTransverse_mm": 0.07930560049806792
+              },
+              "forceBalance_N": [
+                -0.000004923524102196097,
+                7.661001291126013e-7
+              ],
+              "energy_Nmm": 12476.97696519808,
+              "work_Nmm": 24953.9539303967,
+              "residualRelative": 9.233428720148083e-11,
+              "scope": "Frictionless rigid flat; small strain, 2D; nodal force distribution not a measured pressure map."
+            }
+          ],
+          "unitSolves": 2
+        },
+        {
+          "inputs": {
+            "ri": 73.0123,
+            "ro": 136.4996,
+            "B": 101.6,
+            "E": 167299.25784893817,
+            "nu": 0.3,
+            "nr": 18,
+            "nt": 72,
+            "angularPower": 1.5,
+            "mode": "plane-stress",
+            "P": 0,
+            "patch_deg": 0,
+            "pressure": 0
+          },
+          "states": [
+            {
+              "force_N": 4448.2216152605,
+              "approach_mm": 0.0021660798978218833,
+              "activeNodes": [
+                {
+                  "k": 0,
+                  "y_mm": 0,
+                  "force_N": 2224.11080763025,
+                  "gap_mm": -1.3010426069826053e-17
+                }
+              ],
+              "iterations": 1,
+              "contactHalfSpan_mm": 0,
+              "halfSpanResolution_mm": 0.35095548364306395,
+              "hertzHalfWidth_mm": 0.20344208201129346,
+              "minimumGap_mm": -1.3010426069826053e-17,
+              "maxActiveGap_mm": 1.3010426069826053e-17,
+              "quarterForce_N": 2224.11080763025,
+              "minContactForce_N": 2224.11080763025,
+              "outer": {
+                "loadedDiameterChange_mm": -0.0043321597956437405,
+                "transverseDiameterChange_mm": 0.0021062017466292014,
+                "spread_mm": 0.006438361542272942,
+                "radialAtLoad_mm": -0.0021660798978218702,
+                "radialAtTransverse_mm": 0.0010531008733146007
+              },
+              "inner": {
+                "loadedDiameterChange_mm": -0.0029185591890123317,
+                "transverseDiameterChange_mm": 0.0021205129406281216,
+                "spread_mm": 0.005039072129640453,
+                "radialAtLoad_mm": -0.0014592795945061658,
+                "radialAtTransverse_mm": 0.0010602564703140608
+              },
+              "forceBalance_N": [
+                -1.596363290445879e-7,
+                1.8396622181171551e-7
+              ],
+              "energy_Nmm": 2.4088008554678924,
+              "work_Nmm": 4.817601710936249,
+              "residualRelative": 9.482350257368727e-11,
+              "scope": "Frictionless rigid flat; small strain, 2D; nodal force distribution not a measured pressure map."
+            },
+            {
+              "force_N": 111205.54038151249,
+              "approach_mm": 0.05235266995733898,
+              "activeNodes": [
+                {
+                  "k": 0,
+                  "y_mm": 0,
+                  "force_N": 15298.036954207766,
+                  "gap_mm": -2.275957200481571e-15
+                },
+                {
+                  "k": 1,
+                  "y_mm": 0.35095548364306395,
+                  "force_N": 40304.733236548476,
+                  "gap_mm": 1.7832957333041577e-15
+                }
+              ],
+              "iterations": 2,
+              "contactHalfSpan_mm": 0.35095548364306395,
+              "halfSpanResolution_mm": 0.6416888701650422,
+              "hertzHalfWidth_mm": 1.0172104100564672,
+              "minimumGap_mm": -2.275957200481571e-15,
+              "maxActiveGap_mm": 2.275957200481571e-15,
+              "quarterForce_N": 55602.770190756244,
+              "minContactForce_N": 15298.036954207766,
+              "outer": {
+                "loadedDiameterChange_mm": -0.10470533991467341,
+                "transverseDiameterChange_mm": 0.05265453107885153,
+                "spread_mm": 0.15735987099352494,
+                "radialAtLoad_mm": -0.05235266995733671,
+                "radialAtTransverse_mm": 0.026327265539425763
+              },
+              "inner": {
+                "loadedDiameterChange_mm": -0.07296300170828526,
+                "transverseDiameterChange_mm": 0.053012294283332095,
+                "spread_mm": 0.12597529599161736,
+                "radialAtLoad_mm": -0.03648150085414263,
+                "radialAtTransverse_mm": 0.026506147141666048
+              },
+              "forceBalance_N": [
+                -0.0000022120802896097302,
+                0.0000020827355911023915
+              ],
+              "energy_Nmm": 1446.3845281290655,
+              "work_Nmm": 2892.76905625824,
+              "residualRelative": 8.65588247137283e-11,
+              "scope": "Frictionless rigid flat; small strain, 2D; nodal force distribution not a measured pressure map."
+            },
+            {
+              "force_N": 222411.08076302498,
+              "approach_mm": 0.10203512211208439,
+              "activeNodes": [
+                {
+                  "k": 0,
+                  "y_mm": 0,
+                  "force_N": 19213.205297142806,
+                  "gap_mm": 2.7200464103316335e-15
+                },
+                {
+                  "k": 1,
+                  "y_mm": 0.35095548364306395,
+                  "force_N": 52040.65541429057,
+                  "gap_mm": 2.4702462297909733e-15
+                },
+                {
+                  "k": 2,
+                  "y_mm": 0.9926443538081061,
+                  "force_N": 39951.679670079175,
+                  "gap_mm": 1.5404344466674047e-15
+                }
+              ],
+              "iterations": 3,
+              "contactHalfSpan_mm": 0.9926443538081061,
+              "halfSpanResolution_mm": 0.8309215938002378,
+              "hertzHalfWidth_mm": 1.4385527576889534,
+              "minimumGap_mm": 1.5404344466674047e-15,
+              "maxActiveGap_mm": 2.7200464103316335e-15,
+              "quarterForce_N": 111205.54038151255,
+              "minContactForce_N": 19213.205297142806,
+              "outer": {
+                "loadedDiameterChange_mm": -0.20407024422417422,
+                "transverseDiameterChange_mm": 0.10530536023095484,
+                "spread_mm": 0.30937560445512907,
+                "radialAtLoad_mm": -0.10203512211208711,
+                "radialAtTransverse_mm": 0.05265268011547742
+              },
+              "inner": {
+                "loadedDiameterChange_mm": -0.14591894007192246,
+                "transverseDiameterChange_mm": 0.10602076642232319,
+                "spread_mm": 0.2519397064942457,
+                "radialAtLoad_mm": -0.07295947003596123,
+                "radialAtTransverse_mm": 0.053010383211161596
+              },
+              "forceBalance_N": [
+                -0.000003940760507248342,
+                0.0000025059853214770555
+              ],
+              "energy_Nmm": 5589.595519001445,
+              "work_Nmm": 11179.191038002467,
+              "residualRelative": 9.75374499596195e-11,
+              "scope": "Frictionless rigid flat; small strain, 2D; nodal force distribution not a measured pressure map."
+            },
+            {
+              "force_N": 333616.62114453746,
+              "approach_mm": 0.15169900865043626,
+              "activeNodes": [
+                {
+                  "k": 0,
+                  "y_mm": 0,
+                  "force_N": 23108.504868447024,
+                  "gap_mm": -1.915134717478395e-15
+                },
+                {
+                  "k": 1,
+                  "y_mm": 0.35095548364306395,
+                  "force_N": 63469.77037985454,
+                  "gap_mm": 4.718447854656915e-16
+                },
+                {
+                  "k": 2,
+                  "y_mm": 0.9926443538081061,
+                  "force_N": 80230.03532396667,
+                  "gap_mm": -4.690692279041286e-15
+                }
+              ],
+              "iterations": 3,
+              "contactHalfSpan_mm": 0.9926443538081061,
+              "halfSpanResolution_mm": 0.8309215938002378,
+              "hertzHalfWidth_mm": 1.7618601122057729,
+              "minimumGap_mm": -4.690692279041286e-15,
+              "maxActiveGap_mm": 4.690692279041286e-15,
+              "quarterForce_N": 166808.31057226824,
+              "minContactForce_N": 23108.504868447024,
+              "outer": {
+                "loadedDiameterChange_mm": -0.3033980173008687,
+                "transverseDiameterChange_mm": 0.15795616004426064,
+                "spread_mm": 0.4613541773451293,
+                "radialAtLoad_mm": -0.15169900865043434,
+                "radialAtTransverse_mm": 0.07897808002213032
+              },
+              "inner": {
+                "loadedDiameterChange_mm": -0.2188748224565223,
+                "transverseDiameterChange_mm": 0.1590292082697022,
+                "spread_mm": 0.37790403072622447,
+                "radialAtLoad_mm": -0.10943741122826114,
+                "radialAtTransverse_mm": 0.0795146041348511
+              },
+              "forceBalance_N": [
+                -0.000006305082933977246,
+                0.000004728935891762376
+              ],
+              "energy_Nmm": 12493.219693929888,
+              "work_Nmm": 24986.439387860533,
+              "residualRelative": 9.86161203199133e-11,
+              "scope": "Frictionless rigid flat; small strain, 2D; nodal force distribution not a measured pressure map."
+            }
+          ],
+          "unitSolves": 3
+        }
+      ],
+      "comparisons": [
+        {
+          "id": "CAST-B-25000",
+          "referenceOuter_mm": 0.18541999999999997,
+          "referenceInner_mm": 0.10413999999999998,
+          "current_mm": 0.09663127894197893,
+          "contactOuter_mm": 0.150921509451252,
+          "contactInner_mm": 0.1209362238619769,
+          "errorOuter_pct": -18.60559300439434,
+          "errorInner_pct": 16.128503804471794,
+          "meshOuterChange_pct": 1.6472846669794539,
+          "contactHalfSpan_mm": 0.35095548364306395,
+          "activeNodes": 2
+        },
+        {
+          "id": "CAST-B-50000",
+          "referenceOuter_mm": 0.36322,
+          "referenceInner_mm": 0.22605999999999998,
+          "current_mm": 0.19728886117320693,
+          "contactOuter_mm": 0.3029372429128561,
+          "contactInner_mm": 0.24690063436460524,
+          "errorOuter_pct": -16.596761490871614,
+          "errorInner_pct": 9.219072089093716,
+          "meshOuterChange_pct": 0.7818846921029188,
+          "contactHalfSpan_mm": 0.9926443538081061,
+          "activeNodes": 3
+        },
+        {
+          "id": "CAST-B-75000",
+          "referenceOuter_mm": 0.5206999999999999,
+          "referenceInner_mm": 0.33274,
+          "current_mm": 0.2979464434044351,
+          "contactOuter_mm": 0.45491581580285634,
+          "contactInner_mm": 0.37286495859658403,
+          "errorOuter_pct": -12.633797618041786,
+          "errorInner_pct": 12.058952514450926,
+          "meshOuterChange_pct": 0.4898426950546986,
+          "contactHalfSpan_mm": 0.9926443538081061,
+          "activeNodes": 3
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "A-equilibrium",
+      "pass": true,
+      "detail": 0.0000031637223953062082
+    },
+    {
+      "id": "A-complementarity",
+      "pass": true,
+      "detail": -2.0816681711721685e-15
+    },
+    {
+      "id": "A-energy",
+      "pass": true,
+      "detail": 1.8274270985330077e-13
+    },
+    {
+      "id": "A-contact-growth",
+      "pass": true,
+      "detail": [
+        0,
+        0.35095548364306395,
+        0.35095548364306395,
+        0.9926443538081061
+      ]
+    },
+    {
+      "id": "A-baseline",
+      "pass": true,
+      "detail": 4448.2216152605
+    },
+    {
+      "id": "A-mesh-diagnostic",
+      "pass": true,
+      "detail": [
+        0.1760689785669678,
+        0.8684162806468221,
+        0.6970326884905731
+      ]
+    },
+    {
+      "id": "B-equilibrium",
+      "pass": true,
+      "detail": 0.00000788142788286041
+    },
+    {
+      "id": "B-complementarity",
+      "pass": true,
+      "detail": -1.0547118733938987e-14
+    },
+    {
+      "id": "B-energy",
+      "pass": true,
+      "detail": 9.636735853746359e-14
+    },
+    {
+      "id": "B-contact-growth",
+      "pass": true,
+      "detail": [
+        0,
+        0.35095548364306395,
+        0.9926443538081061,
+        0.9926443538081061
+      ]
+    },
+    {
+      "id": "B-baseline",
+      "pass": true,
+      "detail": 4448.2216152605
+    },
+    {
+      "id": "B-mesh-diagnostic",
+      "pass": true,
+      "detail": [
+        1.6472846669794539,
+        0.7818846921029188,
+        0.4898426950546986
+      ]
+    },
+    {
+      "id": "general-unique",
+      "pass": true,
+      "detail": 6
+    },
+    {
+      "id": "general-target-no-fit",
+      "pass": true,
+      "detail": 10
+    }
+  ],
+  "passed": 14,
+  "total": 14
+}

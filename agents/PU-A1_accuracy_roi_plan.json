@@ -1,0 +1,698 @@
+{
+  "schema": "PU-A1-ROI-accuracy-plan-1",
+  "ownerTarget_pct": 10,
+  "baseline": "6f2ccde6e60dd6975f906c07acff35d55d501f21",
+  "targetMeaning": "Individual absolute discrepancy against source-equivalent measured quantity; informative warning, not a gate. Analytic/FEA identity separate from physical evidence. Conditional rows remain conditional; no calibration or cherry-picking.",
+  "summary": [
+    {
+      "family": "SH",
+      "records": [
+        {
+          "id": "SH-1-table",
+          "basis": "Conditional measured preload — source torque conflict",
+          "reference": 17.3,
+          "app": 12.499999999999998,
+          "error_pct": 27.745664739884404,
+          "withinTarget": false
+        },
+        {
+          "id": "SH-1-prose",
+          "basis": "Conditional measured preload — source torque conflict",
+          "reference": 17.3,
+          "app": 16.666666666666664,
+          "error_pct": 3.660886319845875,
+          "withinTarget": true
+        },
+        {
+          "id": "SH-2-table",
+          "basis": "Conditional measured preload — source torque conflict",
+          "reference": 20,
+          "app": 16.666666666666664,
+          "error_pct": 16.66666666666668,
+          "withinTarget": false
+        },
+        {
+          "id": "SH-2-prose",
+          "basis": "Conditional measured preload — source torque conflict",
+          "reference": 20,
+          "app": 20.83333333333333,
+          "error_pct": 4.166666666666643,
+          "withinTarget": true
+        },
+        {
+          "id": "SH-3-table",
+          "basis": "Conditional measured preload — source torque conflict",
+          "reference": 21.2,
+          "app": 20.83333333333333,
+          "error_pct": 1.7295597484276921,
+          "withinTarget": true
+        },
+        {
+          "id": "SH-3-prose",
+          "basis": "Conditional measured preload — source torque conflict",
+          "reference": 21.2,
+          "app": 24.999999999999996,
+          "error_pct": 17.92452830188678,
+          "withinTarget": false
+        }
+      ],
+      "count": 6,
+      "within10": 3,
+      "meanAbsError_pct": 11.982328740563013,
+      "worstAbsError_pct": 27.745664739884404
+    },
+    {
+      "family": "CT",
+      "records": [
+        {
+          "id": "CT-SH",
+          "basis": "Published analytical identity — source lever only",
+          "reference": 1220.4,
+          "app": 1220.3999999999996,
+          "error_pct": 3.726215592317798e-14,
+          "withinTarget": true
+        },
+        {
+          "id": "CT-OS",
+          "basis": "Published analytical identity — source lever only",
+          "reference": 1220.4,
+          "app": 1220.3999999999996,
+          "error_pct": 3.726215592317798e-14,
+          "withinTarget": true
+        },
+        {
+          "id": "CT-OL",
+          "basis": "Published analytical identity — source lever only",
+          "reference": 2373,
+          "app": 2372.9999999999995,
+          "error_pct": 1.916339447477725e-14,
+          "withinTarget": true
+        },
+        {
+          "id": "CT-WA",
+          "basis": "Published analytical identity — source lever only",
+          "reference": 2373,
+          "app": 2372.9999999999995,
+          "error_pct": 1.916339447477725e-14,
+          "withinTarget": true
+        }
+      ],
+      "count": 4,
+      "within10": 4,
+      "meanAbsError_pct": 2.8212775198977614e-14,
+      "worstAbsError_pct": 3.726215592317798e-14
+    },
+    {
+      "family": "AVE",
+      "records": [
+        {
+          "id": "AVE-4",
+          "basis": "Published FEA verification — pressure only",
+          "reference": 1697,
+          "app": 1666.6666666666667,
+          "error_pct": 1.7874680809271217,
+          "withinTarget": true
+        },
+        {
+          "id": "AVE-11",
+          "basis": "Published FEA verification — pressure only",
+          "reference": 29254,
+          "app": 29215.686274509808,
+          "error_pct": 0.13096918537701563,
+          "withinTarget": true
+        },
+        {
+          "id": "AVE-17",
+          "basis": "Published FEA verification — pressure only",
+          "reference": -133.11,
+          "app": -133.33333333333334,
+          "error_pct": 0.1677810332306582,
+          "withinTarget": true
+        },
+        {
+          "id": "AVE-18",
+          "basis": "Published FEA verification — pressure only",
+          "reference": -132.24,
+          "app": -133.33333333333334,
+          "error_pct": 0.8267795926598107,
+          "withinTarget": true
+        },
+        {
+          "id": "AVE-29",
+          "basis": "Published FEA verification — pressure only",
+          "reference": 29198,
+          "app": 29215.686274509808,
+          "error_pct": 0.06057358212825483,
+          "withinTarget": true
+        }
+      ],
+      "count": 5,
+      "within10": 5,
+      "meanAbsError_pct": 0.5947142948645723,
+      "worstAbsError_pct": 1.7874680809271217
+    },
+    {
+      "family": "RING",
+      "records": [
+        {
+          "id": "RING-1",
+          "basis": "Castigliano analytical",
+          "reference": 0.5036521278831959,
+          "app": 0.5036519493872669,
+          "error_pct": 0.00003544032064107531,
+          "withinTarget": true
+        },
+        {
+          "id": "RING-2",
+          "basis": "Castigliano analytical",
+          "reference": 0.9785986940735671,
+          "app": 0.9785983472550518,
+          "error_pct": 0.00003544032068010691,
+          "withinTarget": true
+        },
+        {
+          "id": "RING-3",
+          "basis": "Castigliano analytical",
+          "reference": 1.1991717330552283,
+          "app": 1.1991713080649198,
+          "error_pct": 0.00003544032074688387,
+          "withinTarget": true
+        }
+      ],
+      "count": 3,
+      "within10": 3,
+      "meanAbsError_pct": 0.00003544032068935537,
+      "worstAbsError_pct": 0.00003544032074688387
+    },
+    {
+      "family": "SEAT",
+      "records": [
+        {
+          "id": "SEAT-1",
+          "basis": "independent strip quadrature",
+          "reference": 16.578632246226043,
+          "app": 16.578639905405765,
+          "error_pct": 0.00004619910502083711,
+          "withinTarget": true
+        },
+        {
+          "id": "SEAT-2",
+          "basis": "independent strip quadrature",
+          "reference": 25.860311734381597,
+          "app": 25.86033558317375,
+          "error_pct": 0.0000922215957739237,
+          "withinTarget": true
+        },
+        {
+          "id": "SEAT-3",
+          "basis": "independent strip quadrature",
+          "reference": 149.04018035279165,
+          "app": 149.0406373493185,
+          "error_pct": 0.0003066263914659856,
+          "withinTarget": true
+        }
+      ],
+      "count": 3,
+      "within10": 3,
+      "meanAbsError_pct": 0.00014834903075358215,
+      "worstAbsError_pct": 0.0003066263914659856
+    },
+    {
+      "family": "SECTION",
+      "records": [
+        {
+          "id": "SECTION-1",
+          "basis": "independent nominal section action",
+          "reference": 80.90588588139933,
+          "app": 80.90591115459112,
+          "error_pct": 0.000031237766597597,
+          "withinTarget": true
+        },
+        {
+          "id": "SECTION-2",
+          "basis": "independent nominal section action",
+          "reference": 102.08996688318213,
+          "app": 102.08996688318213,
+          "error_pct": 0,
+          "withinTarget": true
+        },
+        {
+          "id": "SECTION-3",
+          "basis": "independent nominal section action",
+          "reference": 224.78943913156965,
+          "app": 224.78943913156965,
+          "error_pct": 0,
+          "withinTarget": true
+        }
+      ],
+      "count": 3,
+      "within10": 3,
+      "meanAbsError_pct": 0.000010412588865865666,
+      "worstAbsError_pct": 0.000031237766597597
+    },
+    {
+      "family": "M1",
+      "records": [
+        {
+          "id": "M1-1",
+          "basis": "Euler–Bernoulli small-displacement comparison",
+          "reference": 100,
+          "app": 100.00004573217987,
+          "error_pct": 0.00004573217987058342,
+          "withinTarget": true
+        },
+        {
+          "id": "M1-2",
+          "basis": "Euler–Bernoulli small-displacement comparison",
+          "reference": 200,
+          "app": 200.00028775942235,
+          "error_pct": 0.0001438797111745771,
+          "withinTarget": true
+        },
+        {
+          "id": "M1-3",
+          "basis": "Euler–Bernoulli small-displacement comparison",
+          "reference": 300,
+          "app": 300.00053786847377,
+          "error_pct": 0.00017928949125689542,
+          "withinTarget": true
+        }
+      ],
+      "count": 3,
+      "within10": 3,
+      "meanAbsError_pct": 0.00012296712743401864,
+      "worstAbsError_pct": 0.00017928949125689542
+    },
+    {
+      "family": "CORNELL",
+      "records": [
+        {
+          "id": "CORNELL-1",
+          "basis": "Conditional physical comparison — composite, mean-D interpretation",
+          "reference": 172,
+          "app": 291.7922041641082,
+          "error_pct": 69.6466303279699,
+          "withinTarget": false
+        },
+        {
+          "id": "CORNELL-2",
+          "basis": "Conditional physical comparison — composite, mean-D interpretation",
+          "reference": 220,
+          "app": 341.0814356190048,
+          "error_pct": 55.03701619045674,
+          "withinTarget": false
+        },
+        {
+          "id": "CORNELL-3",
+          "basis": "Conditional physical comparison — composite, mean-D interpretation",
+          "reference": 237,
+          "app": 375.24034413946697,
+          "error_pct": 58.32925913057679,
+          "withinTarget": false
+        }
+      ],
+      "count": 3,
+      "within10": 0,
+      "meanAbsError_pct": 61.00430188300114,
+      "worstAbsError_pct": 69.6466303279699
+    },
+    {
+      "family": "STEEL",
+      "records": [
+        {
+          "id": "STEEL-A-MP1-12",
+          "basis": "Conditional physical — steel ring, nominal modulus and bridge assumption",
+          "reference": 88,
+          "app": 107.58176722164058,
+          "error_pct": 22.252008206409744,
+          "withinTarget": false
+        },
+        {
+          "id": "STEEL-A-MP2-12",
+          "basis": "Conditional physical — steel ring, nominal modulus and bridge assumption",
+          "reference": 88,
+          "app": 107.58176722164058,
+          "error_pct": 22.252008206409744,
+          "withinTarget": false
+        },
+        {
+          "id": "STEEL-A-MP3-12",
+          "basis": "Conditional physical — steel ring, nominal modulus and bridge assumption",
+          "reference": 93.8,
+          "app": 107.58176722164058,
+          "error_pct": 14.692715588102962,
+          "withinTarget": false
+        },
+        {
+          "id": "STEEL-B-MP1-12",
+          "basis": "Conditional physical — steel ring, nominal modulus and bridge assumption",
+          "reference": 94,
+          "app": 107.58176722164058,
+          "error_pct": 14.448688533660187,
+          "withinTarget": false
+        },
+        {
+          "id": "STEEL-B-MP2-12",
+          "basis": "Conditional physical — steel ring, nominal modulus and bridge assumption",
+          "reference": 96,
+          "app": 107.58176722164058,
+          "error_pct": 12.0643408558756,
+          "withinTarget": false
+        },
+        {
+          "id": "STEEL-B-MP3-12",
+          "basis": "Conditional physical — steel ring, nominal modulus and bridge assumption",
+          "reference": 92,
+          "app": 107.58176722164058,
+          "error_pct": 16.936703501783235,
+          "withinTarget": false
+        },
+        {
+          "id": "STEEL-A-MP1-16",
+          "basis": "Conditional physical — steel ring, nominal modulus and bridge assumption",
+          "reference": 119,
+          "app": 143.4423562955208,
+          "error_pct": 20.539795206319994,
+          "withinTarget": false
+        },
+        {
+          "id": "STEEL-A-MP2-16",
+          "basis": "Conditional physical — steel ring, nominal modulus and bridge assumption",
+          "reference": 118,
+          "app": 143.4423562955208,
+          "error_pct": 21.56131889450915,
+          "withinTarget": false
+        },
+        {
+          "id": "STEEL-A-MP3-16",
+          "basis": "Conditional physical — steel ring, nominal modulus and bridge assumption",
+          "reference": 127,
+          "app": 143.4423562955208,
+          "error_pct": 12.946737240567554,
+          "withinTarget": false
+        },
+        {
+          "id": "STEEL-B-MP1-16",
+          "basis": "Conditional physical — steel ring, nominal modulus and bridge assumption",
+          "reference": 125,
+          "app": 143.4423562955208,
+          "error_pct": 14.753885036416635,
+          "withinTarget": false
+        },
+        {
+          "id": "STEEL-B-MP2-16",
+          "basis": "Conditional physical — steel ring, nominal modulus and bridge assumption",
+          "reference": 128,
+          "app": 143.4423562955208,
+          "error_pct": 12.06434085587562,
+          "withinTarget": false
+        },
+        {
+          "id": "STEEL-B-MP3-16",
+          "basis": "Conditional physical — steel ring, nominal modulus and bridge assumption",
+          "reference": 122,
+          "app": 143.4423562955208,
+          "error_pct": 17.57570188157442,
+          "withinTarget": false
+        }
+      ],
+      "count": 12,
+      "within10": 0,
+      "meanAbsError_pct": 16.840687000625405,
+      "worstAbsError_pct": 22.252008206409744
+    },
+    {
+      "family": "CAST",
+      "records": [
+        {
+          "id": "CAST-A-10000",
+          "basis": "Conditional physical domain study — thick ring",
+          "reference": 0.11430000000000001,
+          "app": 0.08441838122238604,
+          "error_pct": 26.143148536845118,
+          "withinTarget": false
+        },
+        {
+          "id": "CAST-A-20000",
+          "basis": "Conditional physical domain study — thick ring",
+          "reference": 0.18542,
+          "app": 0.17821658258059273,
+          "error_pct": 3.8849193287710477,
+          "withinTarget": true
+        },
+        {
+          "id": "CAST-A-30000",
+          "basis": "Conditional physical domain study — thick ring",
+          "reference": 0.30988,
+          "app": 0.27201478393879963,
+          "error_pct": 12.219315883955195,
+          "withinTarget": false
+        },
+        {
+          "id": "CAST-B-25000",
+          "basis": "Conditional physical domain study — thick ring",
+          "reference": 0.18541999999999997,
+          "app": 0.09663127894197893,
+          "error_pct": 47.885190949207775,
+          "withinTarget": false
+        },
+        {
+          "id": "CAST-B-50000",
+          "basis": "Conditional physical domain study — thick ring",
+          "reference": 0.36322,
+          "app": 0.19728886117320693,
+          "error_pct": 45.68337063674716,
+          "withinTarget": false
+        },
+        {
+          "id": "CAST-B-75000",
+          "basis": "Conditional physical domain study — thick ring",
+          "reference": 0.5206999999999999,
+          "app": 0.2979464434044351,
+          "error_pct": 42.77963445276836,
+          "withinTarget": false
+        }
+      ],
+      "count": 6,
+      "within10": 1,
+      "meanAbsError_pct": 29.765929964715777,
+      "worstAbsError_pct": 47.885190949207775
+    }
+  ],
+  "totals": {
+    "numerical": 48,
+    "within10": 25,
+    "conditionalPhysicalCount": 27,
+    "conditionalWithin10": 4
+  },
+  "contactResearch": {
+    "preparedCommit": "fdee9d7dfa8e0786c93282ee2392438b667f1bc5",
+    "status": "RESEARCH_ONLY_NOT_PROMOTED",
+    "checks": [
+      {
+        "id": "A-equilibrium",
+        "pass": true,
+        "detail": 0.0000031637223953062082
+      },
+      {
+        "id": "A-complementarity",
+        "pass": true,
+        "detail": -2.0816681711721685e-15
+      },
+      {
+        "id": "A-energy",
+        "pass": true,
+        "detail": 1.8274270985330077e-13
+      },
+      {
+        "id": "A-contact-growth",
+        "pass": true,
+        "detail": [
+          0,
+          0.35095548364306395,
+          0.35095548364306395,
+          0.9926443538081061
+        ]
+      },
+      {
+        "id": "A-baseline",
+        "pass": true,
+        "detail": 4448.2216152605
+      },
+      {
+        "id": "A-mesh-diagnostic",
+        "pass": true,
+        "detail": [
+          0.1760689785669678,
+          0.8684162806468221,
+          0.6970326884905731
+        ]
+      },
+      {
+        "id": "B-equilibrium",
+        "pass": true,
+        "detail": 0.00000788142788286041
+      },
+      {
+        "id": "B-complementarity",
+        "pass": true,
+        "detail": -1.0547118733938987e-14
+      },
+      {
+        "id": "B-energy",
+        "pass": true,
+        "detail": 9.636735853746359e-14
+      },
+      {
+        "id": "B-contact-growth",
+        "pass": true,
+        "detail": [
+          0,
+          0.35095548364306395,
+          0.9926443538081061,
+          0.9926443538081061
+        ]
+      },
+      {
+        "id": "B-baseline",
+        "pass": true,
+        "detail": 4448.2216152605
+      },
+      {
+        "id": "B-mesh-diagnostic",
+        "pass": true,
+        "detail": [
+          1.6472846669794539,
+          0.7818846921029188,
+          0.4898426950546986
+        ]
+      },
+      {
+        "id": "general-unique",
+        "pass": true,
+        "detail": 6
+      },
+      {
+        "id": "general-target-no-fit",
+        "pass": true,
+        "detail": 10
+      }
+    ],
+    "scope": "Explicit assumed rigid frictionless flat platen, nominal nu=0.30, plane stress; actual contact patch is solved not fitted. Source report fixture not reverified; conditional research, no production replacement.",
+    "outerMAE_pct": 14.622064397190107,
+    "innerMAE_pct": 12.599681726728017,
+    "within10": 2,
+    "comparisons": [
+      {
+        "id": "CAST-A-10000",
+        "referenceOuter_mm": 0.11430000000000001,
+        "referenceInner_mm": 0.08636,
+        "current_mm": 0.08441838122238604,
+        "contactOuter_mm": 0.1082866898006996,
+        "contactInner_mm": 0.09723915653160085,
+        "errorOuter_pct": -5.26098880078777,
+        "errorInner_pct": 12.597448508106579,
+        "meshOuterChange_pct": 0.1760689785669678,
+        "contactHalfSpan_mm": 0.35095548364306395,
+        "activeNodes": 2
+      },
+      {
+        "id": "CAST-A-20000",
+        "referenceOuter_mm": 0.18542,
+        "referenceInner_mm": 0.17779999999999996,
+        "current_mm": 0.17821658258059273,
+        "contactOuter_mm": 0.2279653037945464,
+        "contactInner_mm": 0.2052821988145185,
+        "errorOuter_pct": 22.94536932075635,
+        "errorInner_pct": 15.456804732575113,
+        "meshOuterChange_pct": 0.8684162806468221,
+        "contactHalfSpan_mm": 0.35095548364306395,
+        "activeNodes": 2
+      },
+      {
+        "id": "CAST-A-30000",
+        "referenceOuter_mm": 0.30988,
+        "referenceInner_mm": 0.28447999999999996,
+        "current_mm": 0.27201478393879963,
+        "contactOuter_mm": 0.34610458820831724,
+        "contactInner_mm": 0.3133186158229587,
+        "errorOuter_pct": 11.68987614828878,
+        "errorInner_pct": 10.137308711669979,
+        "meshOuterChange_pct": 0.6970326884905731,
+        "contactHalfSpan_mm": 0.9926443538081061,
+        "activeNodes": 3
+      },
+      {
+        "id": "CAST-B-25000",
+        "referenceOuter_mm": 0.18541999999999997,
+        "referenceInner_mm": 0.10413999999999998,
+        "current_mm": 0.09663127894197893,
+        "contactOuter_mm": 0.150921509451252,
+        "contactInner_mm": 0.1209362238619769,
+        "errorOuter_pct": -18.60559300439434,
+        "errorInner_pct": 16.128503804471794,
+        "meshOuterChange_pct": 1.6472846669794539,
+        "contactHalfSpan_mm": 0.35095548364306395,
+        "activeNodes": 2
+      },
+      {
+        "id": "CAST-B-50000",
+        "referenceOuter_mm": 0.36322,
+        "referenceInner_mm": 0.22605999999999998,
+        "current_mm": 0.19728886117320693,
+        "contactOuter_mm": 0.3029372429128561,
+        "contactInner_mm": 0.24690063436460524,
+        "errorOuter_pct": -16.596761490871614,
+        "errorInner_pct": 9.219072089093716,
+        "meshOuterChange_pct": 0.7818846921029188,
+        "contactHalfSpan_mm": 0.9926443538081061,
+        "activeNodes": 3
+      },
+      {
+        "id": "CAST-B-75000",
+        "referenceOuter_mm": 0.5206999999999999,
+        "referenceInner_mm": 0.33274,
+        "current_mm": 0.2979464434044351,
+        "contactOuter_mm": 0.45491581580285634,
+        "contactInner_mm": 0.37286495859658403,
+        "errorOuter_pct": -12.633797618041786,
+        "errorInner_pct": 12.058952514450926,
+        "meshOuterChange_pct": 0.4898426950546986,
+        "contactHalfSpan_mm": 0.9926443538081061,
+        "activeNodes": 3
+      }
+    ]
+  },
+  "plan": [
+    {
+      "id": "ROI-1",
+      "priority": "HIGH",
+      "scope": "Source-consistent steel-ring signed gauge projection and measurement provenance; inspect reported bridge and independently known material constraints, no target-derived calibration. Extend existing carrierAudit observation adapter only if independent basis proves a discrepancy.",
+      "target": "12 measured readings, two independent load levels; retain raw and projected values."
+    },
+    {
+      "id": "ROI-2",
+      "priority": "HIGH",
+      "scope": "Reconcile conflicting source torque interpretations; inspect existing installation retained force inputs, expose independently measured per-leg force and documented uncertainty where absent; preserve torque estimation path.",
+      "target": "6 existing preload comparisons plus 3 matched U-bolt elastic curves where sources available."
+    },
+    {
+      "id": "ROI-3",
+      "priority": "HIGH",
+      "scope": "Use existing nonlinear contact / seat / beam routines for source-matched physical load path with independently measured force, footprint, friction and tilt; correct only demonstrable equation or input-mapping defects.",
+      "target": "4 applicable rotational-slip and 3 nut-seat physical records."
+    },
+    {
+      "id": "ROI-4",
+      "priority": "MEDIUM",
+      "scope": "Investigate small surface-specific correction or existing continuum observation only with actual contact and material evidence; retain thin-ring warnings and conditional cast/composite results; no new general 3D solver or fitted correction.",
+      "target": "6 cast observations, 12 distinct surface outputs, three mesh levels already computed."
+    },
+    {
+      "id": "ROI-5",
+      "priority": "HIGH",
+      "scope": "One consolidated regression / independent review of changed engineering paths and desktop records; no UI revamp.",
+      "target": "5 critical and 2 general falsifiers; 10% individual target tally with uncertainty and provenance."
+    }
+  ]
+}
