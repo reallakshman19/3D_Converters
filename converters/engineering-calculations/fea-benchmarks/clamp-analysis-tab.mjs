@@ -1,3 +1,5 @@
+import {mountEmpiricalComparison} from './empirical-comparison-view.mjs';
+import {pressureComparable} from './empirical-comparison.mjs';
 import {action,el} from './ring-input-view.mjs';
 import {filePicker,saveJson} from './ring-file-controls.mjs';
 import {createRunner} from './runner.mjs';
@@ -33,6 +35,7 @@ function clampReceipt(result){
 }
 export function renderClampAnalysis(root,module,onSlip,onResult){
   const doc=root.ownerDocument,view=layout(root,module);
+  const compare=module==='normal'?mountEmpiricalComparison(root):null;
   let transfer=null;
   let c=newClampCase(module),ui,selected='',pending=null,result=null,dirty=false,stale=false,submitted=false;
   const say=s=>{view.status.textContent=s;};
@@ -59,9 +62,11 @@ export function renderClampAnalysis(root,module,onSlip,onResult){
     say(data.warning?'Unresolved · diagnostic result only.':'Calculated · numerical result, not a physical validation.');
     renderClampOutput(view.values,result,stale);
     updateTransfer();
+    compare?.(pressureComparable(result));
     onResult?.(normalComparison(clampReceipt(result)));
   });
   function invalidate(message){
+    compare?.(null);
     runner.cancel();pending=null;run.disabled=false;cancel.disabled=true;exportBtn.disabled=true;say(message);
     onResult?.({status:'unavailable',message});
     if(!result||!stale){stale=!!result;renderClampOutput(view.values,result,stale);}
@@ -90,6 +95,7 @@ export function renderClampAnalysis(root,module,onSlip,onResult){
     try{
       const req=clampRequest(c);pending={...req,case:readClampCase(c,module)};
       run.disabled=true;cancel.disabled=false;exportBtn.disabled=true;say('Running analysis…');
+      compare?.(null);
       onResult?.({status:'pending',message:'Running Normal Contact…'});
       updateTransfer();runner.run(req.kind,req.input,{analysis:true});
     }catch(e){invalidate('Cannot run: '+e.message);const [key]=Object.keys(clampIssues(c));if(key)focus(key);}

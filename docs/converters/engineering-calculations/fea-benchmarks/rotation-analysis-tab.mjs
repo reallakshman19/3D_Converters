@@ -1,3 +1,5 @@
+import {mountEmpiricalComparison} from './empirical-comparison-view.mjs';
+import {rotationComparable} from './empirical-comparison.mjs';
 import {action,el} from './ring-input-view.mjs';
 import {createRunner} from './runner.mjs';
 import {filePicker,saveJson} from './ring-file-controls.mjs';
@@ -61,6 +63,7 @@ function stoppedMotion(history,mode){
 export function renderRotationAnalysis(root,openNormal,combined=false,onResult){
   const mode=combined?combinedSlip:rotation;
   const doc=root.ownerDocument,view=layout(root,mode);
+  const compare=combined?null:mountEmpiricalComparison(root);
   let c=newRotationCase(null,combined),dirty=false,pending=null,result=null,stale=false;
   const say=msg=>{view.status.textContent=msg;};
   const runner=createRunner(data=>{
@@ -75,9 +78,12 @@ export function renderRotationAnalysis(root,openNormal,combined=false,onResult){
     say(!verification.matched?'Installation mismatch. No '+mode.name.toLowerCase()+' result accepted.':
       summary.stopped?'Incomplete '+(combined?'paired motion':'rotation')+' history. Only accepted steps are shown.':'Calculated with a matching rebuilt installation.');
     renderRotationOutput(view.output,result,{combined});
+    compare?.(rotationComparable(result),
+      'No scored onset for this result. Use a complete monotonic twist-only history starting at zero, with positive friction and a sampled sticking point before first sliding.');
     onResult?.(serviceComparison(result,combined));
   });
   function invalidate(message){
+    compare?.(null);
     runner.cancel();pending=null;run.disabled=false;cancel.disabled=true;exp.disabled=true;say(message);
     onResult?.({status:'unavailable',message});
     if(result&&!stale){stale=true;renderRotationOutput(view.output,result,{stale,combined});}
@@ -117,6 +123,7 @@ export function renderRotationAnalysis(root,openNormal,combined=false,onResult){
     try{
       pending=rotationRequest(c,combined);
       exp.disabled=true;run.disabled=true;cancel.disabled=false;say('Rebuilding installation and calculating '+mode.motion+'…');
+      compare?.(null);
       onResult?.({status:'pending',message:'Running '+mode.name+'…'});
       runner.run(pending.kind,pending.input,{analysis:true});
     }catch(e){invalidate('Cannot run: '+e.message);}
