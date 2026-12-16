@@ -54,7 +54,7 @@ def run_cases(page):
 
 def run_falsifiers(page):
     page.get_by_text('Case inputs and settings', exact=True).click()
-    field = page.get_by_label('Outer radius (mm)')
+    field = page.locator('section.fea-benchmarks:not(.fea-workbench)').get_by_label('Outer radius (mm)')
     expect(field).to_have_value('136.4996')
     field.fill('140')
     expect(page.get_by_role('button', name='Export JSON receipt')).to_be_disabled()
@@ -264,6 +264,103 @@ def analysis_case(page):
     expect(page.get_by_text('Outer transverse diameter change',exact=True)).to_be_visible()
 
 
+
+def clamp_analysis(page):
+    select=page.get_by_label('Editable analysis')
+    select.select_option('split')
+    split=page.locator('[data-editable-module=split]')
+    expect(split.get_by_role('heading',name='Split Clamp setup')).to_be_visible()
+    split.get_by_role('button',name='Run clamp analysis').click()
+    expect(split.get_by_role('status')).to_contain_text('Cannot run')
+    split.get_by_text('Optional sources & example cases').click()
+    split.get_by_label('Example case inputs').select_option('CL-SPLIT-UNEQUAL')
+    split.get_by_role('button',name='Copy as editable inputs').click()
+    split.get_by_role('group',name='Interactive clamp dimensions').get_by_role('button',name='Left cut ·',exact=False).locator('.ring-callout').click()
+    expect(split.get_by_label('Left cut-face force (N)')).to_be_focused()
+    split.get_by_role('button',name='Run clamp analysis').click()
+    expect(split.get_by_role('status')).to_contain_text('Calculated',timeout=25000)
+    with page.expect_download() as exported:
+        split.get_by_role('button',name='Export results').click()
+    r=json.loads(Path(exported.value.path()).read_text())
+    x=r['input']
+    assert abs(r['values']['fy']-(x['fLeft']+x['fRight']-2*x['pi']*x['ri']*x['width'])) < .01
+    assert abs(r['values']['moment']-(x['fRight']-x['fLeft'])*(x['ri']+x['ro'])/2) < .05
+    assert r['resolution']=='calculated' and r['independentPipe'] is None
+    split.get_by_label('Pipe representation').select_option('explicit-pipe')
+    cat=split.get_by_label('Pipe OD catalog')
+    cat.select_option(index=1)
+    split.get_by_role('button',name='Apply catalog pipe OD').click()
+    expect(split.get_by_label('Pipe outer radius (mm)')).to_have_value('57.15')
+    expect(split.get_by_label('Pipe inner radius (mm)')).to_have_value('')
+    for name,value in [('Pipe inner radius (mm)','51'),('Pipe modulus (MPa)','200000'),('Pipe Poisson ratio (ratio)','0.3'),
+                       ('Pipe bore pressure (MPa)','1'),('Pipe external pressure (MPa)','0')]:
+        split.get_by_label(name).fill(value)
+    split.get_by_text('Mesh & advanced',exact=True).click()
+    split.get_by_label('Pipe radial elements (count)').fill('3')
+    split.get_by_role('button',name='Run clamp analysis').click()
+    expect(split.get_by_role('heading',name='Independent pipe pressure trial')).to_be_visible(timeout=25000)
+
+    select.select_option('normal')
+    normal=page.locator('[data-editable-module=normal]')
+    view=normal.get_by_role('group',name='Interactive clamp dimensions')
+    normal.get_by_text('Optional sources & example cases').click()
+    normal.get_by_label('Example case inputs').select_option('CL-NORMAL-UNEQUAL')
+    normal.get_by_role('button',name='Copy as editable inputs').click()
+    for caption,field in [('Left closure','Left bolt closure'),('Right closure','Right bolt closure'),('Free split','Free split clearance')]:
+        view.get_by_role('button',name=caption+' ·',exact=False).locator('.ring-callout').click()
+        expect(normal.get_by_label(field+' (mm)')).to_be_focused()
+    view.get_by_role('button',name='Radial gap · 0.15 mm').press('Enter')
+    expect(normal.get_by_label('Free clamp inner radius (mm)')).to_be_focused()
+    for key in ('ri','pipeRo','radial'):
+        expect(view.locator('[data-dimension='+key+']')).to_have_class('ring-dimension is-linked')
+    view.get_by_role('button',name='Left closure ·',exact=False).locator('.ring-callout').click()
+    left=normal.get_by_label('Left bolt closure (mm)')
+    left.fill('1.2')
+    expect(left).to_be_focused()
+    expect(view.get_by_role('button',name='Left closure · 1.2 mm')).to_be_visible()
+    expect(view.get_by_role('button',name='Right closure · 0.9 mm')).to_be_visible()
+    expect(view.get_by_role('button',name='Free split · 3 mm')).to_be_visible()
+    expect(view.get_by_role('button',name='Radial gap · 0.15 mm')).to_be_visible()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    normal.get_by_role('button',name='Run clamp analysis').click()
+    expect(normal.get_by_role('img',name='Interface pressure by angle, including zero pressure points')).to_be_visible(timeout=25000)
+    with page.expect_download() as result:
+        normal.get_by_role('button',name='Export results').click()
+    current=json.loads(Path(result.value.path()).read_text())
+    assert current['input']['closeLeft']==1.2 and current['input']['closeRight']==.9
+    assert current['values']['openForce']==0 and current['values']['left']!=current['values']['right']
+    with page.expect_download() as saved:
+        normal.get_by_role('button',name='Save clamp case').click()
+    left.fill('1.3')
+    expect(normal.get_by_role('button',name='Export results')).to_be_disabled()
+    expect(normal.get_by_text('Out of date:',exact=False)).to_be_visible()
+    page.once('dialog',lambda d:d.accept())
+    normal.get_by_label('Open Normal Contact case').set_input_files(saved.value.path())
+    expect(left).to_have_value('1.2')
+    normal.get_by_role('button',name='Run clamp analysis').click()
+    expect(normal.get_by_role('status')).to_contain_text('Calculated',timeout=25000)
+    if os.environ.get('FEA_SCREENSHOT_DIR'):
+        page.screenshot(path=str(Path(os.environ['FEA_SCREENSHOT_DIR'])/f'normal-contact-{page.viewport_size["width"]}.png'))
+    normal.get_by_label('Example case inputs').select_option('CL-NORMAL-OPEN')
+    normal.get_by_role('button',name='Copy as editable inputs').click()
+    normal.get_by_role('button',name='Run clamp analysis').click()
+    expect(normal.get_by_role('status')).to_contain_text('Unresolved',timeout=25000)
+    expect(normal.get_by_role('img',name='Interface pressure by angle, including zero pressure points')).to_have_count(0)
+    with page.expect_download() as result:
+        normal.get_by_role('button',name='Export diagnostics').click()
+    assert json.loads(Path(result.value.path()).read_text())['resolution']=='diagnostic-only'
+    design={'schema':'CL-A1.R02','bands':[{'geometry':{'radius':70,'pipeThickness':6,'bandThickness':10,'width':60},
+            'actualFit':{'clampID':142},'feaShared':{'splitGap':4,'closeLeft':.7,'closeRight':.5}}]}
+    normal.get_by_label('Open CL-A1 design for normal').set_input_files({'name':'clamp.json','mimeType':'application/json','buffer':json.dumps(design).encode()})
+    normal.get_by_label('Design band').select_option('0')
+    normal.get_by_role('button',name='Apply selected clamp band').click()
+    expect(view.get_by_role('button',name='Radial gap · 1 mm')).to_be_visible()
+    expect(view.get_by_role('button',name='Free split · 4 mm')).to_be_visible()
+    expect(view.get_by_role('button',name='Left closure · 0.7 mm')).to_be_visible()
+    expect(view.get_by_role('button',name='Right closure · 0.5 mm')).to_be_visible()
+    expect(normal.get_by_role('button',name='Export diagnostics')).to_be_disabled()
+
+
 def main():
     launch = {}
     if os.environ.get('FEA_CHROME_EXECUTABLE'):
@@ -287,8 +384,10 @@ def main():
                     installation_cases(page)
                     slip_cases(page)
                     structure_cases(page)
+                    page.get_by_role('button',name='Analysis',exact=True).click()
+                    clamp_analysis(page)
                     assert not errors, errors
-                    print(f'{prefix or "root"}: editable Pipe Ring workflow + 35 cases and falsifiers passed at {width}px')
+                    print(f'{prefix or "root"}: editable Pipe Ring, Split Clamp and Normal Contact workflows + 35 cases and falsifiers passed at {width}px')
                     page.close()
                 browser.close()
         finally:

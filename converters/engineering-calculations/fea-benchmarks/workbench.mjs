@@ -1,12 +1,13 @@
-import {action,el} from './ring-input-view.mjs';
+import {action,choice,el} from './ring-input-view.mjs';
 import {renderRingAnalysis} from './ring-analysis-tab.mjs';
+import {renderClampAnalysis} from './clamp-analysis-tab.mjs';
 import {renderFEABenchmarksTab} from './tab.mjs';
 
 export function renderFEAWorkbenchTab(container){
   const root=el(container,'section');root.className='fea-benchmarks fea-workbench';
   const css=el(root,'link');css.rel='stylesheet';css.href=new URL('./tab.css',import.meta.url).href;
   el(root,'h2','FEA Workbench');
-  el(root,'p','Run an editable Pipe Ring analysis. Reference cases for all seven modules remain available under Benchmarks.');
+  el(root,'p','Run an editable engineering case or open Benchmarks to compare a reference case.');
   const tabs=el(root,'div');tabs.className='fea-benchmarks-actions';
   const analysis=el(root,'div');const benchmarks=el(root,'div');benchmarks.hidden=true;
   let closeBench=null;
@@ -18,6 +19,16 @@ export function renderFEAWorkbenchTab(container){
   };
   const live=action(tabs,'Analysis',()=>show('analysis'));
   const bench=action(tabs,'Benchmarks',()=>show('benchmark'));
-  const closeAnalysis=renderRingAnalysis(analysis);show('analysis');
-  return ()=>{closeAnalysis();closeBench?.();root.remove();};
+  const panes=new Map();
+  function module(key){
+    if(!panes.has(key)){
+      const pane=el(analysis,'div');pane.dataset.editableModule=key;
+      const close=key==='ring'?renderRingAnalysis(pane):renderClampAnalysis(pane,key);
+      panes.set(key,{pane,close});
+    }
+    for(const [id,{pane}] of panes)pane.hidden=id!==key;
+  }
+  choice(analysis,'Editable analysis',[['ring','Pipe Ring'],['split','Split Clamp'],['normal','Normal Contact']],'ring',module);
+  module('ring');show('analysis');
+  return ()=>{for(const {close} of panes.values())close();closeBench?.();root.remove();};
 }

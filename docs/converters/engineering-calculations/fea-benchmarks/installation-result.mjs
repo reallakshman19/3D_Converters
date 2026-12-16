@@ -4,6 +4,7 @@ export function splitResult(r){
   const [,,moment]=top.reaction;
   return {
     values:{left:face('Left'),right:face('Right'),fy:top.reaction[1],moment},
+    ...(r.pipe?{independentPipe:{inner:r.pipe.innerDisplacement,outer:r.pipe.outerDisplacement,peak:r.pipe.peakVM,initialGap:r.initialGap,warnings:r.warnings}}:{}),
     diagnostics:{halves:r.halves.map(h=>({applied:h.applied,reaction:h.reaction,residual:h.residual})),scope:r.scope},
     mesh:r.halves.map((h,i)=>({nodes:h.nodes,elements:h.elements,region:i})),
   };

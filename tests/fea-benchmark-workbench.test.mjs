@@ -260,10 +260,46 @@ test('benchmark copy produces a normal editable case with no verdict or saved re
   }
 });
 test('editable analysis sources, UI and worker remain in Pages parity',async()=>{
-  for(const n of ['workbench.mjs','ring-case.mjs','ring-sources.mjs','ring-input-view.mjs','ring-file-controls.mjs','ring-analysis-tab.mjs','ring-output-view.mjs','ring-pressure-result.mjs','pressure-worker.mjs','platen-worker.js','runner.mjs','tab.css']){
+  for(const n of ['workbench.mjs','dimension-canvas.mjs','ring-setup-drawing.mjs','clamp-case.mjs','clamp-setup-drawing.mjs','clamp-analysis-tab.mjs','clamp-analysis-inputs.mjs','clamp-analysis-output.mjs','installation-result.mjs','ring-case.mjs','ring-sources.mjs','ring-input-view.mjs','ring-file-controls.mjs','ring-analysis-tab.mjs','ring-output-view.mjs','ring-pressure-result.mjs','pressure-worker.mjs','platen-worker.js','runner.mjs','tab.css']){
     const p='converters/engineering-calculations/fea-benchmarks/'+n;assert.deepEqual(await asset(p),await asset('docs/'+p),n);
   }
   const nav=String(await asset('core/engineering-tabs-extension.js'));
   assert.match(nav,/label: 'FEA Workbench'/);
   assert.match(nav,/renderFEAWorkbenchTab/);
+});
+
+
+import {newClampCase,readClampCase,clampFixture,clampRequest,radialGap,clampCatalog,clampDesign} from '../converters/engineering-calculations/fea-benchmarks/clamp-case.mjs';
+import {installationCases as clampFixtures} from '../converters/engineering-calculations/fea-benchmarks/cl-installation-cases.mjs';
+
+test('editable clamp cases use the exact prescribed inputs of all eight installation fixtures',()=>{
+  for(const fixture of clampFixtures()){
+    const c=readClampCase(clampFixture(fixture.module,fixture),fixture.module);
+    assert.deepEqual(clampRequest(c),{kind:fixture.solver,input:fixture.input},fixture.id);
+  }
+  for(const module of ['split','normal'])assert.throws(()=>clampRequest(newClampCase(module)),/Required/);
+});
+test('radial gap, free split and closures have independent semantics',()=>{
+  const c=clampFixture('normal',clampFixtures().find(f=>f.id==='CL-NORMAL-UNEQUAL'));
+  assert.ok(Math.abs(radialGap(c)-.15)<1e-10);
+  c.input.closeLeft=-.4;
+  c.input.splitGap=1;
+  assert.ok(Math.abs(radialGap(c)-.15)<1e-10);assert.equal(clampRequest(c).input.closeLeft,-.4);
+  c.input.pipeRo=85;
+  assert.ok(Math.abs(radialGap(c)+.7)<1e-10);
+  c.input.splitGap=0;
+  assert.throws(()=>clampRequest(c),/Free split clearance/);
+});
+test('catalog does not invent pipe wall; CL-A1 transfer keeps missing installation properties missing',()=>{
+  const c=newClampCase('normal');
+  c.input.pipeRi=50;
+  const fromDb=clampCatalog(c,{record:'NPS 4',revision:'validated',value:114.3});
+  assert.equal(fromDb.input.pipeRo,57.15);assert.equal(fromDb.input.pipeRi,undefined);
+  const d={bands:[{geometry:{radius:57.15,pipeThickness:5,bandThickness:12,width:65,bandE:210000},actualFit:{clampID:116},installation:{gap:2},feaShared:{splitGap:3,closeLeft:1.1,closeRight:.8}}]};
+  const applied=clampDesign(fromDb,d,0);
+  const x=applied.case.input;
+  assert.equal(x.ri,58);assert.equal(x.splitGap,3);assert.equal(x.closeLeft,1.1);assert.equal(x.closeRight,.8);
+  assert.equal(x.kn,undefined);assert.equal(x.pipePi,undefined);assert.equal(x.kLeft,undefined);
+  assert.ok(Math.abs(radialGap(applied.case)-.85)<1e-10);
+  assert.ok(applied.warnings.some(s=>s.includes('disagree')));
 });

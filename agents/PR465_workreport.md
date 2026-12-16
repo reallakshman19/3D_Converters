@@ -73,4 +73,15 @@ Owner clarified the workbench is for engineering analyses, not just benchmark re
 - [x] Catalog OD, explicit design imports and manual entries still use their original rules and source labels. Solved fields are separate from setup; editing makes the previous results stale.
 - [x] Browser acceptance now covers callout focus, typing, invalid wall, measured SVG bore geometry, no callout overlap, resizing, side width, catalog import, and identical exported numerical fields before/after save/reopen for the same inputs. Regression suite covers all 35 existing benchmark fixtures in each static root. No solver or case-schema changes.
 - [x] Installed Google Chrome 159.0.8154.59 on Windows: exact application commit `92ea9c9329153589e4a50a0c08398f872824404d` passed the editable path, 35 fixtures and falsifiers at 1120 px (root) and 390 px (`docs/`). Used the real Engineering registrar with a local harness and isolated test files on D:. Separately, 15/15 Node tests and both cloud Chromium browser runs passed.
-- [ ] Next implementation: apply the same binding to editable Split Clamp / Normal Contact while keeping free split clearance, radial gap, and bolt closures separate.
+- [x] Applied linked drawing controls to editable Split Clamp and Normal Contact; see below.
+
+
+## Editable Split Clamp and Normal Contact
+
+- [x] Three real analysis choices in the Workbench. Both additions start blank, run on existing production workers, and save editable cases separately from numeric results. Printing a benchmark comparison is not a substitute for running the selected case.
+- [x] Shared SVG textbox binding. The radial gap is calculated from clamp free inner radius minus pipe outer radius (negative means interference); the explicit free split clearance and independent signed left/right closure inputs are separate. Line leaders cannot cover textboxes or other callouts.
+- [x] Split Clamp: prescribed inner/outer clamp pressure and signed cut-face forces. An optional independent pipe pressure trial runs the existing pipe kernel, not installed contact. Normal Contact: explicit fit, closure, material, stiffness and integration settings, then calculate the mesh, pressure profile and installed bolt reactions. An unresolved open case exports diagnostics only and never shows solved contact pressure. Neither module asserts physical capacity.
+- [x] Optional versioned catalog pipe OD and explicit saved CL-A1 design-band import use the existing transfer. Catalog OD is converted to a radius and never invents bore, grade, or installation conditions. No torque-derived closure, empirical service-pressure substitution, material or mesh defaults are introduced.
+- [x] Tests cover exact prescribed-input parity for 8 split/contact fixtures, independent force and moment equilibrium through the live UI, independent pipe pressure result, signed unequal closure, SVG linkage, design import, save/reopen, stale export suppression and unresolved open contact. Root and Pages assets stay mirrored.
+- [ ] Installed Windows Chrome acceptance for this application change.
+- [ ] Next implementation: editable Rotational Slip with explicit transfer of compatible converged normal-contact inputs. The friction solver rebuilds its nodal installation from inputs; segment integration is not silently substituted.
