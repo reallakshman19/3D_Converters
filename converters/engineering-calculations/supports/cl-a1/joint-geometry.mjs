@@ -7,6 +7,7 @@ export function validateJoint(c){
  if(!['stress','strain'].includes(c.mode))e.push('Select constitutive model');
  if(!Number.isInteger(c.mesh)||c.mesh<2||c.mesh>16)e.push('Mesh subdivisions must be integer 2–16');
  if(c.model==='hole'){
+  if(c.radialMesh!=null&&(!Number.isInteger(c.radialMesh)||c.radialMesh<2||c.radialMesh>32))e.push('Optional radial subdivisions must be integer 2–32');
   for(const k of ['holeRadius','holeX','holeY','bearingPressure','bearingAngle'])if(!Number.isFinite(c[k]))e.push(k+' required');
   if(!(c.holeRadius>0&&c.holeX>c.holeRadius&&c.length-c.holeX>c.holeRadius&&c.depth/2-Math.abs(c.holeY)>c.holeRadius))e.push('Circular hole must be fully within plate');
   if(!(c.bearingPressure>=0))e.push('Nonnegative peak bearing pressure required (explicit zero = unloaded hole)');
@@ -26,11 +27,11 @@ export function meshJoint(c){
   // sampled along the corresponding rays. Corners are shared, not cut off.
   const corners=[[0,-h/2],[L,-h/2],[L,h/2],[0,h/2]],outer=[];
   for(let k=0;k<4;k++)for(let j=0;j<2*n;j++){const a=corners[k],b=corners[(k+1)%4],t=j/(2*n);outer.push(a.map((v,i)=>v+(b[i]-v)*t));}
-  const nt=outer.length,id=(i,j)=>i*nt+(j+nt)%nt;
-  for(let i=0;i<=n;i++)for(const [x,y] of outer){const dx=x-c.holeX,dy=y-c.holeY,r=Math.hypot(dx,dy),t=i/n,s=c.holeRadius+(r-c.holeRadius)*t;nodes.push([c.holeX+s*dx/r,c.holeY+s*dy/r]);}
-  for(let i=0;i<n;i++)for(let j=0;j<nt;j++){elements.push([id(i,j),id(i+1,j),id(i+1,j+1),id(i,j+1)]);regions.push('ear');}
-  for(let j=0;j<nt;j++){holeEdges.push([id(0,j),id(0,j+1)]);if(j>=2*n&&j<4*n)tipEdges.push([id(n,j),id(n,j+1)]);if(j>=6*n)fixedNodes.push(id(n,j));}
-  fixedNodes.push(id(n,0));
+  const nt=outer.length,nr=c.radialMesh??n,id=(i,j)=>i*nt+(j+nt)%nt;
+  for(let i=0;i<=nr;i++)for(const [x,y] of outer){const dx=x-c.holeX,dy=y-c.holeY,r=Math.hypot(dx,dy),t=i/nr,s=c.holeRadius+(r-c.holeRadius)*t;nodes.push([c.holeX+s*dx/r,c.holeY+s*dy/r]);}
+  for(let i=0;i<nr;i++)for(let j=0;j<nt;j++){elements.push([id(i,j),id(i+1,j),id(i+1,j+1),id(i,j+1)]);regions.push('ear');}
+  for(let j=0;j<nt;j++){holeEdges.push([id(0,j),id(0,j+1)]);if(j>=2*n&&j<4*n)tipEdges.push([id(nr,j),id(nr,j+1)]);if(j>=6*n)fixedNodes.push(id(nr,j));}
+  fixedNodes.push(id(nr,0));
  }else if(c.model==='gusset'){
   const nx=4*n,ny=2*n,id=(i,j)=>i*(ny+1)+j;
   for(let i=0;i<=nx;i++){const t=i/nx,d=h+(c.tipDepth-h)*t;for(let j=0;j<=ny;j++)nodes.push([L*t,d*(j/ny-.5)]);}
