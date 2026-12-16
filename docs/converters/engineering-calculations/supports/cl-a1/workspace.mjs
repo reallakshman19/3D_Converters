@@ -1,3 +1,4 @@
+import {refreshDesignBenchmark} from './analytical-benchmark-check.mjs';
 import {setupEmpiricalFEABenchmarks} from './empirical-fea-benchmark-view.mjs';
 import {renderFEASharedInputs} from './fea-shared-inputs.mjs';
 import {makeBenchmarkDesign} from './benchmark-design-load.mjs';
@@ -40,7 +41,7 @@ let state=empty(), result=null, library=null;
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
 let illustrationFrame;
 function queueIllustrations(){cancelAnimationFrame(illustrationFrame);illustrationFrame=requestAnimationFrame(()=>{renderEngineeringIllustrations(document,state);renderMethodology(document,state,result)});}
-function stale(){queueIllustrations();result=null;showQuickResults($('quick-results'),null,fmt);$('output').textContent='Inputs changed; calculate to refresh.'}
+function stale(){queueIllustrations();result=null;showQuickResults($('quick-results'),null,fmt);$('output').textContent='Inputs changed; calculate to refresh.';refreshDesignBenchmark(document,state,null)}
 function field(host,obj,key,label,options){
  const l=el('label',label),i=el(options?'select':'input');i.setAttribute('aria-label',label);
  if(options){for(const [v,t] of options){const o=el('option',t);o.value=v;i.append(o)}}else{i.type='number';i.step='any'}
@@ -195,7 +196,7 @@ function installationEvidence(host,b){
  if(b.installed?.failedStep)warning(host,'Unresolved installation step '+b.installed.failedStep+': '+b.installed.reason);
 }
 function renderResult(){
- const templateWarnings=state.serviceModel==='empirical'?refreshTemplate(state):[];queueIllustrations();result=calculate(state);result.warnings.push(...templateWarnings);showQuickResults($('quick-results'),result,fmt,state);const host=$('output');host.replaceChildren();warning(host,result.authority);if(result.mode==='empirical'){renderTorqueReconciliation(host,result,{el,table,warning});const seen=new Set();showEmpiricalDesign(host,result,{el,table,warning:(h,w)=>{if(w&&!seen.has(w)){seen.add(w);warning(h,w)}},fmt});return result;}coupledResults(host,result.coupled);for(const w of result.sourceAuthority?.warnings??[])warning(host,w);for(const [j,v] of (result.sourceAuthority?.bands??[]).entries())for(const w of v.warnings)warning(host,'Band '+(j+1)+': '+w);
+ const templateWarnings=state.serviceModel==='empirical'?refreshTemplate(state):[];queueIllustrations();result=calculate(state);refreshDesignBenchmark(document,state,result);result.warnings.push(...templateWarnings);showQuickResults($('quick-results'),result,fmt,state);const host=$('output');host.replaceChildren();warning(host,result.authority);if(result.mode==='empirical'){renderTorqueReconciliation(host,result,{el,table,warning});const seen=new Set();showEmpiricalDesign(host,result,{el,table,warning:(h,w)=>{if(w&&!seen.has(w)){seen.add(w);warning(h,w)}},fmt});return result;}coupledResults(host,result.coupled);for(const w of result.sourceAuthority?.warnings??[])warning(host,w);for(const [j,v] of (result.sourceAuthority?.bands??[]).entries())for(const w of v.warnings)warning(host,'Band '+(j+1)+': '+w);
  result.bands.forEach((b,i)=>{const d=el('section');host.append(d);d.append(el('h3','Band '+(i+1)));table(d,[['Installed hoop force (N)',b.installed?.H],['Retained hoop force (N)',b.service?.H],['Integrated contact normal (N)',b.normal],[state.bands[i].contactModel==='local'?'Mean contact pressure (MPa)':'Uniform pressure (MPa)',b.pressure],['Band membrane stress (MPa)',b.bandMembrane],['Pipe inner hoop stress (MPa)',b.pipeHoopInner],['Contact state',b.service?.contact]]);
  if(state.bands[i].contactModel==='local'){if(b.service?.converged)localPlot(d,b,state.bands[i].geometry);const s=b.service;if(s)table(d,[['Equilibrium residual (N equivalent)',s.residual],['Peak contact pressure (MPa)',s.converged?s.peakPressure:null],['Active contact area (mm²)',s.converged?s.activeArea:null],['Pipe Y displacement (mm)',s.pipeDisplacement[0]],['Pipe Z displacement (mm)',s.pipeDisplacement[1]],['Band reaction Y (N)',s.pipeReaction[0]],['Band reaction Z (N)',s.pipeReaction[1]]]);if(b.installed?.prescribedTargets)table(d,b.installed.prescribedTargets.map((v,j)=>['Prescribed target '+(j+1)+' (N)',v]));if(b.installed?.imbalances)table(d,b.installed.imbalances.map(v=>['Unbalanced half '+v.half+' moment (N·mm)',v.moment]));}else circlePlot(d,b,state.bands[i].geometry);if(b.bolts)table(d,b.bolts.flatMap((s,j)=>s.map((v,k)=>['Split '+(j+1)+' bolt '+(k+1)+' · N / MPa',fmt(v.force)+' / '+fmt(v.stress)])));
  if(state.bands[i].contactModel==='local')installationEvidence(d,b);
@@ -242,7 +243,7 @@ setupWorkbookBenchmarks(document,{
   state=next;stale();render();document.querySelector('[data-workspace-tab="design"]').click();
  },
  restoreDesign(){if(!previousBenchmarkDesign)return;state=previousBenchmarkDesign.state;library=previousBenchmarkDesign.library;previousBenchmarkDesign=null;refreshSourceReport();stale();render();document.querySelector('[data-workspace-tab="design"]').click();},
- canRestore:()=>!!previousBenchmarkDesign
+ canRestore:()=>!!previousBenchmarkDesign,getDesign:()=>state,getResult:()=>result
 });
 setupEmpiricalFEABenchmarks(document);
 setupWorkspaceUI(document);
