@@ -88,13 +88,14 @@ function renderBand(host,b,i){
  renderAppliedSource(d,b,{el,table});
  if(library)field(grid(d),b,'empiricalReferenceId','Historical pressure reference (comparison only)',[['','No reference selected'],...library.historical.map(r=>[r.id,`DN ${r.dn} / OD ${r.od} / ${r.locator??r.id}`])]);
 
- const g=grid(d);field(g,b,'mu','Interface friction coefficient');
+ const grip=el('section');grip.dataset.designGrip='';grip.append(el('h3','Interface grip inputs'));d.append(grip);field(grid(grip),b,'mu','Interface friction coefficient');
+ const install=el('section');install.dataset.designInstallation='';install.append(el('h3','Installation and split fasteners'));d.append(install);const g=grid(install);
  const mode=field(g,b.installation,'mode','Installation basis',[['closure','Locked shortening'],['force','Measured force'],['torque','Torque estimate']]);
  mode.addEventListener('change',render);
  fields(g,b.installation,installFields);
  if(b.contactModel==='local')textField(g,b.installation,'tighteningOrder','Tightening order (comma-separated bolt numbers, split 1 then 2; blank = simultaneous reference)');
  b.splits.forEach((s,j)=>{
-  const h=el('section');h.append(el('h3','Split '+(j+1)+' · parallel fasteners'));d.append(h);
+  const h=el('section');h.append(el('h3','Split '+(j+1)+' · parallel fasteners'));install.append(h);
   s.forEach((v,k)=>renderBolt(h,v,b.installation.mode,k,()=>s.splice(k,1),b.contactModel==='local'));
   action(h,'Add fastener',()=>s.push(blankBolt()));
   b.lugs??=[{},{}];const lug=el('details');lug.append(el('summary','Optional actual lug-root properties'));h.append(lug);fields(grid(lug),b.lugs[j],[['rootWidth','Root width (mm)'],['thickness','Ear thickness (mm)'],['lever','Bolt axis to root (mm)'],['allow','Ear stress limit (MPa)'],['boltAllow','Bolt tensile stress limit (MPa)'],['toeLever','Toe distance from root (mm; optional)'],['earE','Ear Young modulus (MPa)'],['toeGap','Initial signed toe gap (mm)'],['toeStiffness','Toe spring stiffness (N/mm)'],['holeDiameter','Hole diameter (mm; optional)'],['netHoles','Holes on net failure plane'],['edgeDistance','Loaded edge distance from hole centre (mm)'],['shearForce','In-plane shear per hole (N)'],['tensionForce','Net-section tensile demand (N)'],['netAllow','Net tensile stress limit (MPa)'],['bearingAllow','Bearing stress limit (MPa)'],['shearAllow','Tear-out shear limit (MPa)']]);

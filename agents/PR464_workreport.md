@@ -48,3 +48,10 @@ INT-B1 case authority 55 original/380 R50 records, 30 selection transitions; INT
 - The Design path now offers manual entry, catalogue use or saved-case reopen; then geometry, installation, signed service loads, shoe/welds and Calculate. The active band, catalogue availability and marked unfilled inputs stay visible; Go to next blank input uses existing input descriptors, handles explicit zero, and never blocks a calculation or invents a value. Workbench handoff stays separate.
 - Common reference replay no longer loads a historical workbook into the working design by default. It shows the original workbook replay, or runs the FEA reference in its own template. Explicitly loading a historical case into the design and restoring the previous design both remain available.
 - The real embedded workspace passed the three design journeys at 1120 and 390 px: select actual OD after R50 intake, reopen a saved design, and replay both workbook and FEA cases without modifying the saved working design. Regression passes retained single-file intake, eleven desktop/two phone FEA template replays, and stale-evidence invalidation. All 16 focused Node tests passed. Pages mirror, private-data custody and solver/defaults unchanged.
+
+
+### Design input subtabs
+- [x] Keep one case and one set of input nodes across Pipe & clamp, Installation, Loads & grip and Shoe & welds.
+- [x] Route cross-tab SVG callouts, missing input jumps, and methodology/criterion links to the actual field.
+- [x] Track marked blank inputs for the selected band without changing validation, save schema, catalogue or solver defaults.
+- [x] Add grouped navigation and source mirror assertions plus an installed-Chrome preview replay. The private R50 dataset is supplied by the local preview, never committed.

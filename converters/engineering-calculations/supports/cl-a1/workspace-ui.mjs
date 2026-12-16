@@ -1,5 +1,5 @@
 import {mountWorkspaceNavigation} from './workspace-navigation.mjs';
-import {mountDesignPath} from './design-path.mjs';
+import {mountDesignPath,revealDesignInput} from './design-path.mjs';
 
 // View-only workspace navigation and compact results. No calculation or source-data ownership.
 export function setupWorkspaceUI(doc,options={}){
@@ -68,7 +68,7 @@ export function showQuickResults(host,result,fmt,state){
   add('Weld assessment',`${w.text}${nonnegative(result.weld?.utilization)?' · '+util(result.weld.utilization):''}`);
   add('Section assessment',`${s.text}${nonnegative(e.combined?.utilization)?' · '+util(e.combined.utilization):''}`);
   const h=historicalSectionScreen(result,state);if(h)add('Historical section normal-stress comparison',`${util(h.ratio)} of ${fmt(h.limit)} MPa (reference only)`);
-  const b=doc.createElement('button');b.type='button';b.textContent='Edit project strength criteria';b.onclick=()=>{doc.querySelector('[data-workspace-tab="design"]')?.click();doc.getElementById('project-strength-criteria')?.scrollIntoView({block:'center'});};host.append(b);
+  const b=doc.createElement('button');b.type='button';b.textContent='Edit project strength criteria';b.onclick=()=>{doc.querySelector('[data-workspace-tab="design"]')?.click();revealDesignInput(doc,doc.getElementById('project-strength-criteria')?.querySelector('input')??doc.getElementById('project-strength-criteria'));};host.append(b);
   if(e.envelope){add('Min pressure — largest known screen',util(e.envelope.summary.min.governing?.utilization));add('Max pressure — largest known screen',util(e.envelope.summary.max.governing?.utilization));}
   const gripExceeded=[g?.minUtilization,g?.maxUtilization].some(v=>v==='unbounded'||nonnegative(v)&&v>1);
   const boltExceeded=e.bands?.some(b=>b.result?.installation?.bolts?.some(v=>nonnegative(v.utilization)&&v.utilization>1));

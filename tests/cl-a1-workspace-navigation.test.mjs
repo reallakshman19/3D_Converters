@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFile} from 'node:fs/promises';
 import {areaFor,feaQuestions,workspaceAreas} from '../converters/engineering-calculations/supports/cl-a1/workspace-navigation.mjs';
-import {missingDesignFields} from '../converters/engineering-calculations/supports/cl-a1/design-path.mjs';
+import {DESIGN_INPUT_TABS,designInputTab,missingDesignFields} from '../converters/engineering-calculations/supports/cl-a1/design-path.mjs';
 import {bindEngineeringInput} from '../converters/engineering-calculations/supports/cl-a1/input-readiness.mjs';
 
 test('all existing calculation and reference panels retain a unique route',async()=>{
@@ -19,7 +19,7 @@ test('all existing calculation and reference panels retain a unique route',async
 });
 test('missing-input cues use existing classification, respect selected band, and never count explicit zero as missing',()=>{
  const state={serviceModel:'empirical',loads:{Fx:0},bands:[{geometry:{radius:85,width:null}},{geometry:{radius:null}}]};
- const field=(value,label)=>({value,getAttribute:()=>label});
+ const field=(value,label)=>({value,getAttribute:()=>label,closest:()=>null});
  const first=field('','Band width');
  const duplicate=field('','Band width');
  const other=field('','Other band radius');
@@ -34,8 +34,18 @@ test('missing-input cues use existing classification, respect selected band, and
  assert.equal(state.bands[0].geometry.width,null);
 });
 test('root and Pages navigation, design path and safe replay are synchronized',async()=>{
- for(const f of ['index.html','workspace-ui.mjs','workspace-navigation.mjs','design-path.mjs','workspace.mjs','linked-input-view.mjs','case-authority.mjs']){
+ for(const f of ['index.html','workspace-ui.mjs','workspace-navigation.mjs','design-path.mjs','workspace.mjs','linked-input-view.mjs','case-authority.mjs','diagram-interaction.mjs','methodology-view.mjs']){
   const path='converters/engineering-calculations/supports/cl-a1/'+f;
   assert.deepEqual(await readFile(new URL('../'+path,import.meta.url)),await readFile(new URL('../docs/'+path,import.meta.url)));
  }
+});
+
+test('group routing follows physical ownership, not where the shared band DOM is mounted',()=>{
+ const inGroup=(...selectors)=>({closest:s=>selectors.includes(s)?{}:null});
+ assert.deepEqual(DESIGN_INPUT_TABS.map(([k])=>k),['geometry','installation','service','structure']);
+ assert.equal(designInputTab(inGroup('[data-design-installation]','#bands')),'installation');
+ assert.equal(designInputTab(inGroup('[data-design-grip]','#bands')),'service');
+ assert.equal(designInputTab(inGroup('#bands')),'geometry');
+ const shoe={closest:s=>s==='[data-design-page]'?{dataset:{designPage:'structure'}}:null};
+ assert.equal(designInputTab(shoe),'structure');
 });
