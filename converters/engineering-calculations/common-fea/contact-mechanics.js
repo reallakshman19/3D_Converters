@@ -22,11 +22,36 @@ function transverseSeat(P,theta,Kf,Kr,k,ri,ro){
  return {...q,moment_Nmm:M,flangeSlope_rad:flange,rodSlope_rad:rod,relativeTilt_rad:sign*beta,angleResidual_rad:flange-rod-sign*beta,forceResidual_N:q.force_N-P,contactFraction:q.contactArea_mm2/A,flangeK_Nmm_rad:Kf,enteredK_Nmm_rad:Kr,seatK_N_mm3:k};
 }
 /* COMMON-FEA:transverseSeat:END */
+/* COMMON-FEA:progressiveSeatProfile:BEGIN */
+function progressiveSeatProfile(P,s,j){
+ // Elastic reduced strip and unilateral annulus. Reference axial draw to first touch.
+ const {ri_mm:ri,ro_mm:ro,seatK_N_mm3:k,rodRotationalK_Nmm_rad:Kr,EI_Nmm2:EI,lever_mm:L}=s;
+ const theta0=s.initialTilt_rad[j],Kf=EI/L,Caa=L**3/(3*EI),Cat=L**2/(2*EI),A=Math.PI*(ro*ro-ri*ri),I=Math.PI*(ro**4-ri**4)/4,theta=theta0+P*Cat,sign=Math.sign(theta),ang=Math.abs(theta),offset=Kr>0?Math.abs(theta0)*ro:0;
+ if(P<=0)return {force_N:0,moment_Nmm:0,relativeTilt_rad:Kr>0?theta0:0,flangeSlope_rad:theta0,rodSlope_rad:Kr>0?0:theta0,contactFraction:0,contactArea_mm2:0,fullContact:false,minPressure_MPa:0,maxPressure_MPa:0,displacement_mm:0,energy_Nmm:0,tangent_mm_N:null,forceResidual_N:0,angleResidual_rad:0,flangeK_Nmm_rad:Kf,enteredK_Nmm_rad:Kr,seatK_N_mm3:k};
+ let beta=0,M=0,delta=P/(k*A),a0=A,a1=0,a2=I;const S=Kr>0?1/Kf+1/Kr:0;
+ if(Kr>0){
+  beta=theta/(1+k*I*S);
+  if(delta<Math.abs(beta)*ro){
+   const disk=(r,a)=>{if(r===0||a>=r)return [0,0,0];if(a<=-r)return [Math.PI*r*r,0,Math.PI*r**4/4];const y=Math.sqrt(Math.max(0,r*r-a*a)),q=Math.acos(a/r);return [r*r*q-a*y,2*y**3/3,(r**4*q+a*y*(r*r-2*a*a))/4];};
+   const moments=a=>{const o=disk(ro,a),i=disk(ri,a);return o.map((v,j)=>v-i[j]);};
+   // Eliminate pressure slope by force equilibrium, then solve the signed rotation condition.
+   let lo=-ro,hi=ro;for(let n=0;n<52;n++){const a=(lo+hi)/2,[B0,B1,B2]=moments(a),F=B1-a*B0,G=B2-a*B1;if(!(F>0)||P*(1/k+S*G)/F>ang)hi=a;else lo=a;}
+   const a=(lo+hi)/2,[B0,B1,B2]=moments(a);a0=B0;a1=sign*B1;a2=B2;beta=sign*P/(k*(B1-a*B0));delta=-Math.abs(beta)*a;
+  }
+  M=k*(delta*a1+beta*a2);
+ }
+ const flange=theta-M/Kf,rod=Kr>0?M/Kr:flange,displacement=P*Caa-M*Cat+delta+offset;
+ const energy=.5*(P*P*Caa-2*P*M*Cat+M*M/Kf+(Kr>0?M*M/Kr:0)+P*delta+M*beta);
+ const betaRate=Kr>0?(Cat-S*a1/a0)/(1+S*k*(a2-a1*a1/a0)):0,deltaRate=(1/k-a1*betaRate)/a0,MRate=Kr>0?k*(a1*deltaRate+a2*betaRate):0,tangent=Caa-MRate*Cat+deltaRate;
+ return {force_N:P,moment_Nmm:M,relativeTilt_rad:beta,flangeSlope_rad:flange,rodSlope_rad:rod,contactFraction:a0/A,contactArea_mm2:a0,fullContact:a0===A,minPressure_MPa:Math.max(0,k*(delta-Math.abs(beta)*ro)),maxPressure_MPa:k*(delta+Math.abs(beta)*ro),displacement_mm:displacement,energy_Nmm:energy,tangent_mm_N:tangent,forceResidual_N:k*(delta*a0+beta*a1)-P,angleResidual_rad:flange-rod-beta,flangeK_Nmm_rad:Kf,enteredK_Nmm_rad:Kr,seatK_N_mm3:k};
+}
+/* COMMON-FEA:progressiveSeatProfile:END */
 /* COMMON-FEA:seatAxialCompliance:BEGIN */
 function seatAxialCompliance(c){
  const g=c.geometry,mat=c.materials,s=g.sectionData;
- if(mat.seatCoupling!=='Coupled axial compliance')return null;
+ const progressive=mat.seatCoupling==='Progressive inclined seat';if(mat.seatCoupling!=='Coupled axial compliance'&&!progressive)return null;
  const fail=reason=>({active:false,reason});
+ const tilt=[mat.seatTiltLeft_deg,mat.seatTiltRight_deg];if(progressive&&!tilt.every(v=>Number.isFinite(v)&&Math.abs(v)<=5))return fail('Enter both signed initial bearing inclinations within the reduced small-angle domain (±5 degrees); zero must be explicit.');
  if(g.memberModel!=='Flexible beam'||!s)return fail('Flexible M1 and section data are required for local seat compliance.');
  const [, , , , ,b,tw,, ,tf,,r1]=s,dh=g.rod_d+g.hole_extra,washer=g.washers_per_leg>0,foot=washer?g.washer_od_mm:g.nut_face_mm,bore=washer?Math.max(dh,g.washer_id_mm):dh,nutEnvelope=2*Math.max(g.nut_af_mm,g.nuts_per_leg===2?g.locknut_af_mm:0)/Math.sqrt(3),lever=Math.max(g.root_allow,r1)+g.edge+Math.max(foot,nutEnvelope)/2,xc=tw+lever,width=Math.min(foot,b),ri=bore/2,ro=foot/2,Kr=mat.transverseK,k=mat.transverseSeatK;
  if(![dh,foot,bore,tf,tw,lever,width,mat.memberE,k].every(x=>Number.isFinite(x)&&x>0)||!Number.isFinite(Kr)||Kr<0||ro<=ri||xc-ro<tw||xc+ro>b||xc-dh/2<tw||xc+dh/2>b)return fail('Explicit positive strip/seat properties and full supported annulus are required.');
@@ -37,7 +62,7 @@ function seatAxialCompliance(c){
  const M=unit.moment_Nmm,delta=unit.maxPressure_MPa/k-Math.abs(unit.relativeTilt_rad)*ro,C=Caa-M*Cat+delta;
  if(!Number.isFinite(C)||C<=0)return fail('Nonpositive or invalid condensed axial compliance.');
  const energy=.5*(Caa-2*M*Cat+M*M/Kf+(Kr>0?M*M/Kr:0)+delta+M*unit.relativeTilt_rad);
- return {active:true,compliance_mm_N:C,unitEnergy_Nmm:energy,unitMoment_Nmm:M,unitApproach_mm:delta,unitStripDeflection_mm:Caa-M*Cat,unitContactFraction:unit.contactFraction,EI_Nmm2:EI,lever_mm:lever,ri_mm:ri,ro_mm:ro,rodRotationalK_Nmm_rad:Kr,seatK_N_mm3:k,scope:'Reduced transverse strip and compression-only annulus statically condensed to work-conjugate axial rod-end compliance; no resolved 3D bearing or capacity credit.'};
+ return {active:true,...(progressive?{progressive:true,initialTilt_rad:tilt.map(v=>v*Math.PI/180)}:{}),compliance_mm_N:C,unitEnergy_Nmm:energy,unitMoment_Nmm:M,unitApproach_mm:delta,unitStripDeflection_mm:Caa-M*Cat,unitContactFraction:unit.contactFraction,EI_Nmm2:EI,lever_mm:lever,ri_mm:ri,ro_mm:ro,rodRotationalK_Nmm_rad:Kr,seatK_N_mm3:k,scope:progressive?'Progressive elastic annular seating with explicit signed initial inclination, first-touch axial reference, and load-dependent axial displacement; small-angle reduced strip only; no 3D bearing or capacity credit.':'Reduced transverse strip and compression-only annulus statically condensed to work-conjugate axial rod-end compliance; no resolved 3D bearing or capacity credit.'};
 }
 /* COMMON-FEA:seatAxialCompliance:END */
 /* COMMON-FEA:auditAcceptedPath:BEGIN */
@@ -88,4 +113,4 @@ function auditAcceptedPath(steps,targets,installed,forceTolerance_N,serviceStage
  return {schema:'accepted-contact-path-2',acceptedSteps:steps.length,installation,legRange_N:legs,stageCounts:stages,first,limits,contactSamples,unassessedContactSamples,seatProfiles,unassessedSeatProfiles,forceTolerance_N:tol,warnings,scope:'Accepted-state diagnostics only. Raw slip flags include zero-friction return-map activation; finite-friction service slip is reported separately, not a capacity verdict. '+(steps.some(s=>s.sectionAudit?.seatFeedback?.active)?'Selected condensed axial seating compliance participates in equilibrium; no 3D seating or capacity credit.':'Annular seat remains one-way recovery; no planar equilibrium feedback or capacity credit.')+' Missing observations are not passes.'};
 }
 /* COMMON-FEA:auditAcceptedPath:END */
-if(typeof module!=='undefined'&&module.exports)module.exports={coulomb,transverseSeat,auditAcceptedPath};
+if(typeof module!=='undefined'&&module.exports)module.exports={coulomb,transverseSeat,seatAxialCompliance,progressiveSeatProfile,auditAcceptedPath};

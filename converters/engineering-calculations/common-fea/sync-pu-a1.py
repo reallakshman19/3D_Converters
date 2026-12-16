@@ -5,7 +5,7 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 SOURCE=HERE/"contact-mechanics.js"
 APP=HERE.parent/"supports"/"pu-a1-r10.html"
-COUNTS={"coulomb":3,"transverseSeat":2,"seatAxialCompliance":2,"auditAcceptedPath":2,"signedRodFibres":2,"externalIncrementWork":2,"ringSampleGrid":2,"historyCodec":1,"memberEquilibriumAudit":2,"tangentPlan":2,"fixedCapFriction":2,"auditFrictionHistory":2,"coupledFrictionDirection":2,"condensedSeatTangent":2,"auditCoupling":2}
+COUNTS={"coulomb":3,"transverseSeat":2,"progressiveSeatProfile":2,"seatAxialCompliance":2,"auditAcceptedPath":2,"signedRodFibres":2,"externalIncrementWork":2,"ringSampleGrid":2,"historyCodec":1,"memberEquilibriumAudit":2,"tangentPlan":2,"fixedCapFriction":2,"auditFrictionHistory":2,"coupledFrictionDirection":2,"condensedSeatTangent":2,"auditCoupling":2}
 
 def synchronize(current,source):
     for name,count in COUNTS.items():
