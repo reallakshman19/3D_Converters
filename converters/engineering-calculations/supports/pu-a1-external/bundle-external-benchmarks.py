@@ -12,7 +12,7 @@ MARKER = b'\n<script type="application/json" id="pu-ext-data">'
 
 def suffix():
     data = json.loads((HERE / 'external-benchmarks.json').read_text(encoding='utf-8'))
-    js = (HERE / 'external-benchmarks.js').read_text(encoding='utf-8')
+    js = (HERE / 'mechanism-verification.js').read_text(encoding='utf-8') + '\n' + (HERE / 'external-benchmarks.js').read_text(encoding='utf-8')
     packed = json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')
     if '</script' in js.lower():
         raise ValueError('Unsafe embedded script closing tag')

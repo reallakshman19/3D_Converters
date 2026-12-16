@@ -1,6 +1,6 @@
 {
   "schema": "PU-A1-mechanism-verification-1",
-  "scope": "Analytical component verification; no physical assembly or fracture validation",
+  "scope": "Independent component verification plus conditional composite ring comparisons; no physical assembly or fracture validation",
   "rows": [
     {
       "id": "RING-1",
@@ -244,6 +244,153 @@
       "app": 224.78943913156965,
       "error_pct": 0,
       "basis": "independent nominal section action"
+    },
+    {
+      "id": "M1-1",
+      "method": "RG.beam",
+      "quantity": "cantilever tip reaction",
+      "unit": "N",
+      "inputs": {
+        "L": 500,
+        "E": 200000,
+        "b": 40,
+        "h": 60,
+        "F": 100,
+        "delta": 0.028935185185185185,
+        "theta": 0.00008680555555555556
+      },
+      "reference": 100,
+      "app": 100.00004573217987,
+      "error_pct": 0.00004573217986525435,
+      "basis": "Euler–Bernoulli small-displacement comparison",
+      "detail": {
+        "rootMoment_Nmm": 49999.99988836734,
+        "referenceMoment_Nmm": 50000,
+        "tipMoment_Nmm": 0.00011163266014704853
+      }
+    },
+    {
+      "id": "M1-2",
+      "method": "RG.beam",
+      "quantity": "cantilever tip reaction",
+      "unit": "N",
+      "inputs": {
+        "L": 750,
+        "E": 193000,
+        "b": 50,
+        "h": 80,
+        "F": 200,
+        "delta": 0.06830877590673576,
+        "theta": 0.0001366175518134715
+      },
+      "reference": 200,
+      "app": 200.00028775942235,
+      "error_pct": 0.00014387971116747167,
+      "basis": "Euler–Bernoulli small-displacement comparison",
+      "detail": {
+        "rootMoment_Nmm": 149999.9991704731,
+        "referenceMoment_Nmm": 150000,
+        "tipMoment_Nmm": 0.0008295268853764082
+      }
+    },
+    {
+      "id": "M1-3",
+      "method": "RG.beam",
+      "quantity": "cantilever tip reaction",
+      "unit": "N",
+      "inputs": {
+        "L": 1000,
+        "E": 210000,
+        "b": 60,
+        "h": 100,
+        "F": 300,
+        "delta": 0.09523809523809523,
+        "theta": 0.00014285714285714287
+      },
+      "reference": 300,
+      "app": 300.00053786847377,
+      "error_pct": 0.0001792894912533427,
+      "basis": "Euler–Bernoulli small-displacement comparison",
+      "detail": {
+        "rootMoment_Nmm": 299999.998185941,
+        "referenceMoment_Nmm": 300000,
+        "tipMoment_Nmm": 0.001814059002297995
+      }
+    },
+    {
+      "id": "CORNELL-1",
+      "method": "carrierAudit",
+      "quantity": "loaded diameter stiffness",
+      "unit": "lbf/in",
+      "inputs": {
+        "specimen": "1st 2",
+        "D_in": 6.004,
+        "wall_in": 0.25,
+        "width_in": 2,
+        "supplier_E_ksi": 451,
+        "force_lbf": 1
+      },
+      "reference": 172,
+      "app": 291.7922041641082,
+      "error_pct": 69.64663032796989,
+      "basis": "Conditional physical comparison — composite, mean-D interpretation",
+      "source": "https://bpb-us-w2.wpmucdn.com/sites.coecis.cornell.edu/dist/a/38/files/2019/07/Ring-Comp-Test-9-2-11.pdf",
+      "locator": "§1, §5, Tables 6–7",
+      "detail": {
+        "outerDiameterInterpretation": 331.5020074588446,
+        "unitWidthSensitivity": 145.8961020820541,
+        "scope": "Nonuniform composite wall, reported supplier modulus; source Eq 1 omits specimen width. Explicit 2 inch physical width, 1 inch sensitivity only. Not steel shell or fitted modulus; no accuracy pass."
+      }
+    },
+    {
+      "id": "CORNELL-2",
+      "method": "carrierAudit",
+      "quantity": "loaded diameter stiffness",
+      "unit": "lbf/in",
+      "inputs": {
+        "specimen": "1N",
+        "D_in": 5.996,
+        "wall_in": 0.263,
+        "width_in": 2,
+        "supplier_E_ksi": 451,
+        "force_lbf": 1
+      },
+      "reference": 220,
+      "app": 341.0814356190048,
+      "error_pct": 55.03701619045673,
+      "basis": "Conditional physical comparison — composite, mean-D interpretation",
+      "source": "https://bpb-us-w2.wpmucdn.com/sites.coecis.cornell.edu/dist/a/38/files/2019/07/Ring-Comp-Test-9-2-11.pdf",
+      "locator": "§1, §5, Tables 6–7",
+      "detail": {
+        "outerDiameterInterpretation": 390.2088629697123,
+        "unitWidthSensitivity": 170.5407178095024,
+        "scope": "Nonuniform composite wall, reported supplier modulus; source Eq 1 omits specimen width. Explicit 2 inch physical width, 1 inch sensitivity only. Not steel shell or fitted modulus; no accuracy pass."
+      }
+    },
+    {
+      "id": "CORNELL-3",
+      "method": "carrierAudit",
+      "quantity": "loaded diameter stiffness",
+      "unit": "lbf/in",
+      "inputs": {
+        "specimen": "1S",
+        "D_in": 6.007,
+        "wall_in": 0.272,
+        "width_in": 2,
+        "supplier_E_ksi": 451,
+        "force_lbf": 1
+      },
+      "reference": 237,
+      "app": 375.24034413946697,
+      "error_pct": 58.32925913057678,
+      "basis": "Conditional physical comparison — composite, mean-D interpretation",
+      "source": "https://bpb-us-w2.wpmucdn.com/sites.coecis.cornell.edu/dist/a/38/files/2019/07/Ring-Comp-Test-9-2-11.pdf",
+      "locator": "§1, §5, Tables 6–7",
+      "detail": {
+        "outerDiameterInterpretation": 431.2033783103913,
+        "unitWidthSensitivity": 187.62017206973348,
+        "scope": "Nonuniform composite wall, reported supplier modulus; source Eq 1 omits specimen width. Explicit 2 inch physical width, 1 inch sensitivity only. Not steel shell or fitted modulus; no accuracy pass."
+      }
     }
   ],
   "checks": [
@@ -392,6 +539,66 @@
       "pass": true
     },
     {
+      "id": "m1-reaction-0",
+      "pass": true
+    },
+    {
+      "id": "m1-moment-0",
+      "pass": true
+    },
+    {
+      "id": "m1-tip-moment-0",
+      "pass": true
+    },
+    {
+      "id": "m1-reaction-1",
+      "pass": true
+    },
+    {
+      "id": "m1-moment-1",
+      "pass": true
+    },
+    {
+      "id": "m1-tip-moment-1",
+      "pass": true
+    },
+    {
+      "id": "m1-reaction-2",
+      "pass": true
+    },
+    {
+      "id": "m1-moment-2",
+      "pass": true
+    },
+    {
+      "id": "m1-tip-moment-2",
+      "pass": true
+    },
+    {
+      "id": "cornell-finite-0",
+      "pass": true
+    },
+    {
+      "id": "cornell-no-fit-0",
+      "pass": true
+    },
+    {
+      "id": "cornell-finite-1",
+      "pass": true
+    },
+    {
+      "id": "cornell-no-fit-1",
+      "pass": true
+    },
+    {
+      "id": "cornell-finite-2",
+      "pass": true
+    },
+    {
+      "id": "cornell-no-fit-2",
+      "pass": true
+    },
+    {
       "id": "general-finite",
       "pass": true
     },
@@ -400,8 +607,154 @@
       "pass": true
     }
   ],
-  "passed": 38,
-  "total": 38,
-  "baseline": "fe86cd0e9e64758dd0b927da21e2b62d3fba2840",
+  "passed": 53,
+  "total": 53,
+  "methods": [
+    {
+      "mechanism": "C01 analytical slip",
+      "method": "frictionReference / empiricalCase",
+      "url": "https://github.com/reallakshman19/3D_Converters/blob/fe86cd0e9e64758dd0b927da21e2b62d3fba2840/converters/engineering-calculations/supports/pu-a1-r10.html#L1145-L1182",
+      "scope": "Four filed calculations; two configurations; no physical rotational-slip test"
+    },
+    {
+      "mechanism": "C01 nonlinear slip / seat opening",
+      "method": "evaluate / coulomb",
+      "url": "https://github.com/reallakshman19/3D_Converters/blob/fe86cd0e9e64758dd0b927da21e2b62d3fba2840/converters/engineering-calculations/supports/pu-a1-r10.html#L1545-L1570",
+      "scope": "No source-matched assembly; axial grouted clamp and BSEE are different load paths"
+    },
+    {
+      "mechanism": "C02 M1 bending",
+      "method": "RG.beam / empiricalCase",
+      "url": "https://github.com/reallakshman19/3D_Converters/blob/fe86cd0e9e64758dd0b927da21e2b62d3fba2840/converters/engineering-calculations/supports/pu-a1-r10.html#L1325-L1330",
+      "scope": "Three prescribed elastic cantilever action checks; no matched M1 measurement"
+    },
+    {
+      "mechanism": "C03 crown / shank / thread",
+      "method": "sectionChecks",
+      "url": "https://github.com/reallakshman19/3D_Converters/blob/fe86cd0e9e64758dd0b927da21e2b62d3fba2840/converters/engineering-calculations/supports/pu-a1-r10.html#L1504-L1509",
+      "scope": "Three nominal section action checks; Iowa observed location, not fracture prediction"
+    },
+    {
+      "mechanism": "Hardware and seat",
+      "method": "hardwareAudit / transverseSeat",
+      "url": "https://github.com/reallakshman19/3D_Converters/blob/fe86cd0e9e64758dd0b927da21e2b62d3fba2840/converters/engineering-calculations/supports/pu-a1-r10.html#L1385-L1441",
+      "scope": "Three pressure integrations; no matched annular seat experiment"
+    },
+    {
+      "mechanism": "Carrier local ring",
+      "method": "carrierAudit",
+      "url": "https://github.com/reallakshman19/3D_Converters/blob/fe86cd0e9e64758dd0b927da21e2b62d3fba2840/converters/engineering-calculations/supports/pu-a1-r10.html#L1456-L1479",
+      "scope": "Three closed-form and three conditional composite ring experiment comparisons"
+    },
+    {
+      "mechanism": "Carrier pressure",
+      "method": "carrierAudit",
+      "url": "https://github.com/reallakshman19/3D_Converters/blob/fe86cd0e9e64758dd0b927da21e2b62d3fba2840/converters/engineering-calculations/supports/pu-a1-r10.html#L1442-L1455",
+      "scope": "Five published pressure-only FEA rows; no buckling claim"
+    }
+  ],
+  "physical": [
+    {
+      "id": "IOWA-AH",
+      "mechanism": "C03 crown",
+      "method": "sectionChecks",
+      "source": "https://www.intrans.iastate.edu/wp-content/uploads/2019/06/U-bolt_connection_loads_in_overhead_sign_supports_w_cvr.pdf",
+      "locator": "Fig 12, §3.1.4",
+      "observed": "1250–1750 µε installation tension, crown",
+      "reason": "Approximate source narrative; retained leg forces not measured; saddle/beam fixture differs.",
+      "status": "Observation only"
+    },
+    {
+      "id": "IOWA-AV",
+      "mechanism": "C03 crown",
+      "method": "sectionChecks",
+      "source": "https://www.intrans.iastate.edu/wp-content/uploads/2019/06/U-bolt_connection_loads_in_overhead_sign_supports_w_cvr.pdf",
+      "locator": "Fig 17, §3.1.4",
+      "observed": "≈1750 µε installation tension, crown",
+      "reason": "Different vertical fixture; no measured retained leg force.",
+      "status": "Observation only"
+    },
+    {
+      "id": "IOWA-BH",
+      "mechanism": "C03 crown",
+      "method": "sectionChecks",
+      "source": "https://www.intrans.iastate.edu/wp-content/uploads/2019/06/U-bolt_connection_loads_in_overhead_sign_supports_w_cvr.pdf",
+      "locator": "Fig 27, §3.2.4",
+      "observed": "≈1250 µε installation tension, crown",
+      "reason": "Angle fixture; no measured retained leg force.",
+      "status": "Observation only"
+    },
+    {
+      "id": "IOWA-BH5",
+      "mechanism": "C03 thread/shank",
+      "method": "sectionChecks",
+      "source": "https://www.intrans.iastate.edu/wp-content/uploads/2019/06/U-bolt_connection_loads_in_overhead_sign_supports_w_cvr.pdf",
+      "locator": "Fig 30, §3.2.4",
+      "observed": "Significant plastic deformation near 10 kip; ultimate ≈35 kip",
+      "reason": "Gauge lost function at range limit; elastic section screen cannot predict plastic fracture.",
+      "status": "Observation only"
+    },
+    {
+      "id": "GROUT-1",
+      "mechanism": "C01 slip",
+      "method": "frictionReference / coulomb",
+      "source": "https://www.mdpi.com/2077-1312/8/7/512",
+      "locator": "§3.4, Table 3",
+      "observed": "11 N·m installation torque; 32 kN axial slip",
+      "reason": "Grouted mechanical clamp, 16 bolts, axial force; published effective coefficient inferred from same tests. Not rotational slip, not independent preload.",
+      "status": "Observation only"
+    },
+    {
+      "id": "GROUT-2",
+      "mechanism": "C01 slip",
+      "method": "frictionReference / coulomb",
+      "source": "https://www.mdpi.com/2077-1312/8/7/512",
+      "locator": "§3.4, Table 3",
+      "observed": "13 N·m installation torque; 36 kN axial slip",
+      "reason": "Grouted mechanical clamp, 16 bolts, axial force; published effective coefficient inferred from same tests. Not rotational slip, not independent preload.",
+      "status": "Observation only"
+    },
+    {
+      "id": "GROUT-3",
+      "mechanism": "C01 slip",
+      "method": "frictionReference / coulomb",
+      "source": "https://www.mdpi.com/2077-1312/8/7/512",
+      "locator": "§3.4, Table 3",
+      "observed": "15 N·m installation torque; 44 kN axial slip",
+      "reason": "Grouted mechanical clamp, 16 bolts, axial force; published effective coefficient inferred from same tests. Not rotational slip, not independent preload.",
+      "status": "Observation only"
+    },
+    {
+      "id": "SHEFFIELD-SEAT",
+      "mechanism": "Nut-seat pressure",
+      "method": "transverseSeat",
+      "source": "https://eprints.whiterose.ac.uk/id/eprint/9172/",
+      "locator": "§4.3",
+      "observed": "172/120 MPa interplate peaks, without/with washer; remote average 41 MPa",
+      "reason": "Plate-to-plate interface, not nut bearing face. No same-interface contact field or tilt stiffness.",
+      "status": "Observation only"
+    },
+    {
+      "id": "PITCH-BEARING",
+      "mechanism": "Nut-seat pressure",
+      "method": "transverseSeat",
+      "source": "https://www.mdpi.com/2075-4442/13/3/129",
+      "locator": "Experimental thin-film pressure sensors",
+      "observed": "Published experimental interface-pressure methodology",
+      "reason": "Exact comparable measured profiles and seat geometry not extracted; do not assign numeric results.",
+      "status": "Source lead"
+    },
+    {
+      "id": "DOE-SADDLE",
+      "mechanism": "Carrier local shell",
+      "method": "carrierAudit",
+      "source": "https://digital.library.unt.edu/ark:/67531/metadc1207460/",
+      "locator": "Repository abstract",
+      "observed": "Axial shell discontinuity stresses near supports",
+      "reason": "No matched numerical shell stress or contact footprint extracted; reduced ring not 3D shell.",
+      "status": "Source lead"
+    }
+  ],
+  "baseline": "a4192b1e9ef8142cef5600e41b181ebe04e17c20",
   "source": "converters/engineering-calculations/supports/pu-a1-r10.html"
 }
