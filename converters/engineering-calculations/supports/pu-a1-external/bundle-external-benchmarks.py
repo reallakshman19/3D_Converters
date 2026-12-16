@@ -12,7 +12,7 @@ MARKER = b'\n<script type="application/json" id="pu-ext-data">'
 
 def suffix():
     data = json.loads((HERE / 'external-benchmarks.json').read_text(encoding='utf-8'))
-    js = '\n'.join((HERE / name).read_text(encoding='utf-8') for name in ('mechanism-verification.js', 'record-inspector.js', 'external-benchmarks.js'))
+    js = '\n'.join((HERE / name).read_text(encoding='utf-8') for name in ('mechanism-verification.js', 'record-diagrams.js', 'record-inspector.js', 'external-benchmarks.js'))
     snapshot = (HERE / 'validated-records.json').read_text(encoding='utf-8').strip()
     json.loads(snapshot)  # Validate, but retain the exact serialized snapshot bytes.
     record_json = snapshot.replace('<', '\\u003c')

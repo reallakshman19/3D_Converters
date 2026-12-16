@@ -22,12 +22,39 @@ with sync_playwright() as p:
  for record in catalog:
   page.locator('#ext-record-select').select_option(record['id']);page.locator('#ext-load-record').click()
   loaded=page.evaluate('PUExternalBenchmarks.getLoadedRecord()');chk('TR_load_'+record['id'],loaded['record']==record and loaded['check'] is None and loaded['evidence']['productionCommit']=='2103a20f25368225429b5fb3732771d2dfefd792' and bool(record['source']['locator']) and bool(record['explanation']))
+  family='observation' if record['kind']=='observation' else record['id'].split('-')[0].lower() if record['kind']=='mechanism' else record['kind']
+  drawing=page.locator('#ext-record-detail .pu-record-figure svg');chk('DG_record_'+record['id'],drawing.count()==1 and drawing.get_attribute('data-family')==family and drawing.get_attribute('data-record-id')==record['id'] and drawing.locator('title').count()==1 and drawing.locator('desc').count()==1 and page.locator('.pu-record-figure figcaption').inner_text().strip()!='')
   if record['kind']=='observation':
    chk('TR_observation_'+record['id'],page.locator('#ext-check-record').is_disabled() and record['reference'] is None and record['recordedApp'] is None)
   else:
    page.locator('#ext-check-record').click();page.wait_for_function('PUExternalBenchmarks.getLoadedRecord()?.check!==null',timeout=30000)
    replay=page.evaluate('PUExternalBenchmarks.getLoadedRecord()')['check']
    chk('TR_check_'+record['id'],replay['recordId']==record['id'] and replay['reproduced'] and replay['inputsMatch'] and replay['app']==record['recordedApp'] and abs(replay['externalError_pct']-100*(replay['app']-record['reference'])/abs(record['reference']))<1e-10,replay)
+
+ # Desktop-specific layout and diagram evidence, using loaded fixtures (not static screenshots).
+ for rid,terms in [('SH-1-table',['T = 30 N·m','d = 12 mm']),('CT-OL',['3.5 in','n = 2 U-bolt(s)']),('AVE-17',['pₒ = 50 psi','pᵢ = 0 psi']),('RING-1',['P = 100 N','OD = 200 mm']),('SEAT-3',['Contact = 27.014%','Partial contact / lift-off']),('SECTION-3',['d = 12 mm','N = 5000 N']),('M1-1',['L = 500 mm','F = 100 N']),('CORNELL-1',['Mean-D assumption','E = 451 ksi']),('STEEL-A-MP1-12',['P = 1.2e+4 N','Ring A · MP1']),('TORSION-A',['No comparable app prediction','Evidence scope'])]:
+  page.locator('#ext-record-select').select_option(rid);page.locator('#ext-load-record').click()
+  svg=page.locator('.pu-record-figure svg');content=svg.text_content()
+  # JS compact numeric formatter uses plain decimal strings where supported.
+  terms=[t.replace('1.2e+4','12000') for t in terms]
+  chk('DG_labels_'+rid,all(t in content for t in terms),content)
+  page.locator('#ext-record-inspector').scroll_into_view_if_needed()
+  page.locator('#ext-record-detail').screenshot(path=str(P/('diagram-'+rid+'.png')))
+ for width in [1024,1280,1440,1920]:
+  page.set_viewport_size({'width':width,'height':1000});page.locator('#ext-record-select').select_option('STEEL-A-MP1-12');page.locator('#ext-load-record').click()
+  layout=page.locator('.pu-record-grid').evaluate("""e=>{let a=e.children[0].getBoundingClientRect(),b=e.children[1].getBoundingClientRect(),s=e.querySelector('svg').getBoundingClientRect();return {left:a.x,right:b.x,firstWidth:a.width,svgWidth:s.width,topDelta:Math.abs(a.y-b.y),viewport:innerWidth,scroll:document.documentElement.scrollWidth,cols:getComputedStyle(e).gridTemplateColumns}}""")
+  chk('DG_desktop_'+str(width),layout['right']>layout['left']+layout['firstWidth'] and layout['topDelta']<2 and layout['svgWidth']>250 and layout['scroll']<=width,layout)
+ page.set_viewport_size({'width':1440,'height':1000})
+ page.locator('#ext-record-select').select_option('SEAT-3');page.locator('#ext-load-record').click()
+ before_diagram=page.locator('.pu-record-figure svg').inner_html()
+ page.locator('#ext-check-record').click();page.wait_for_function('PUExternalBenchmarks.getLoadedRecord()?.check!==null')
+ chk('DG_live_seat',page.locator('.pu-record-figure svg').inner_html()==before_diagram and page.evaluate('PUExternalBenchmarks.getLoadedRecord()')['check']['reproduced'])
+ page.locator('#ext-record-inspector').screenshot(path=str(P/'desktop-seat-checked.png'))
+ page.locator('#ext-record-select').select_option('STEEL-A-MP1-12');page.locator('#ext-load-record').click()
+ page.locator('#ext-check-record').click();page.wait_for_function('PUExternalBenchmarks.getLoadedRecord()?.check!==null')
+ page.locator('#ext-record-inspector').screenshot(path=str(P/'desktop-steel-checked.png'))
+ chk('DG_design_unchanged',before==page.evaluate('JSON.stringify(RGWorkspace.getCase())') and pl_before==page.evaluate('JSON.stringify(PLWorkspace.getCase())'))
+
  # Reset by selecting placeholder so original bulk checks count unchanged.
  page.locator('#ext-record-select').select_option('')
  chk('TR03_reset',page.evaluate('PUExternalBenchmarks.getLoadedRecord()') is None and page.locator('#ext-check-record').is_disabled())
