@@ -28,3 +28,16 @@
 .fea-benchmarks-columns svg+svg{margin-top:.4rem}
 
 .fea-benchmarks .fea-stress-legend{width:min(180px,80%);height:.55rem;margin:.3rem 0;background:linear-gradient(to right,hsl(218 77% 32%),hsl(112 77% 42%),hsl(8 77% 52%))}
+
+.fea-workbench [hidden]{display:none!important}
+.fea-workbench .fea-benchmarks{padding:0}
+.fea-workbench label{display:inline-block;margin-right:.5rem}
+.fea-workbench input[aria-invalid=true],.fea-workbench select[aria-invalid=true]{border-color:#e19069}
+.fea-workbench [role=status]{margin:.45rem 0}
+.ring-number{flex:1 1 12rem;display:grid;gap:.25rem;align-content:start}
+.ring-number label{display:grid;gap:.25rem}
+.ring-number small{min-height:1.2em}
+.ring-number button{justify-self:start}
+.fea-workbench section{min-width:0}
+.fea-workbench .fea-benchmarks-actions label{max-width:100%;overflow-wrap:anywhere}
+.fea-workbench input[type=file]{width:min(265px,100%)}

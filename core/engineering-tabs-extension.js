@@ -11,8 +11,8 @@ const ENGINEERING_TABS = Object.freeze([
   },
   {
     id: 'fea-benchmarks',
-    label: 'FEA Benchmarks',
-    load: () => import('../converters/engineering-calculations/fea-benchmarks/tab.mjs').then((module) => module.renderFEABenchmarksTab),
+    label: 'FEA Workbench',
+    load: () => import('../converters/engineering-calculations/fea-benchmarks/workbench.mjs').then((module) => module.renderFEAWorkbenchTab),
   },
 ]);
 const TAB_IDS = new Set(ENGINEERING_TABS.map((tab) => tab.id));

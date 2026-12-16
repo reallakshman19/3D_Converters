@@ -12,7 +12,7 @@ function spanOf(nodes){
   const minX=Math.min(...x),maxX=Math.max(...x),minY=Math.min(...y),maxY=Math.max(...y);
   return {dx:maxX-minX,dy:maxY-minY,minX,maxX,minY,maxY};
 }
-function plotField(doc,shape,mode){
+export function plotField(doc,shape,mode){
   const field=mode==='stress',moved=mode==='displacement',bounds=spanOf(shape.nodes);
   const amp=Math.max(...shape.nodes.map((p,i)=>Math.hypot(shape.u[2*i],shape.u[2*i+1])));
   const gain=amp>0?Math.min(1000,.1*Math.max(bounds.dx,bounds.dy)/amp):1;

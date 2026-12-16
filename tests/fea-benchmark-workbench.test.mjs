@@ -14,6 +14,9 @@ import {slipResult} from '../converters/engineering-calculations/fea-benchmarks/
 import {solveLocal} from '../converters/engineering-calculations/supports/cl-a1/local-continuum.mjs';
 import {solveJoint} from '../converters/engineering-calculations/supports/cl-a1/joint-continuum.mjs';
 import {structureResult} from '../converters/engineering-calculations/fea-benchmarks/structure-result.mjs';
+import {newRingCase,parseRingCase,ringRequest,ringIssues,copyRingBenchmark,ringFieldSource} from '../converters/engineering-calculations/fea-benchmarks/ring-case.mjs';
+import {bundledOd,readDesign,pullRingDesign,applyOd,applyRingPull} from '../converters/engineering-calculations/fea-benchmarks/ring-sources.mjs';
+import {pressureResult} from '../converters/engineering-calculations/fea-benchmarks/ring-pressure-result.mjs';
 const require=createRequire(import.meta.url);
 const {solveAnnulus:platen}=require('../converters/engineering-calculations/supports/pu-a1-external/annulus-elasticity.js');
 const asset=(path)=>readFile(new URL('../'+path,import.meta.url));
@@ -212,4 +215,55 @@ test('local applicability falsifiers: bad geometry, no physical peak-stress orac
   assert.throws(()=>solveLocal({...strip.input,depth:0}));
   const p=compareRows(hole,{peak:12}).find(r=>r.key==='peak');
   assert.equal(p.value,null);assert.equal(p.delta,null);assert.equal(p.withinTarget,null);
+});
+
+test('analysis setup separates required fields, explicit zero and catalog custody',()=>{
+  const blank=newRingCase();
+  assert.ok(ringIssues(blank).od && ringIssues(blank).mesh);
+  assert.throws(()=>ringRequest(blank));
+  const [catalog]=bundledOd();
+  const input=applyOd(blank,catalog);
+  assert.equal(input.input.od,114.3);
+  assert.equal(input.input.wall,null);
+  assert.equal(input.input.E,null);
+  assert.match(ringFieldSource(input,'od'),/catalog/);
+  input.input.od=120;
+  assert.match(ringFieldSource(input,'od'),/override/);
+  Object.assign(input.input,{loadType:'pressure',wall:6,E:210000,nu:.3,pi:0,po:3,mode:'stress',mesh:'standard'});
+  const reopened=parseRingCase(JSON.parse(JSON.stringify(input)));
+  const req=ringRequest(reopened);
+  assert.deepEqual(req.input,{ri:54,ro:60,E:210000,nu:.3,nt:96,nr:12,pi:0,po:3,mode:'stress'});
+  const r=pressure(req.input), out=pressureResult(r,req.input);
+  assert.equal(out.radialProfile.length,12);
+  assert.equal(out.shape.elements.length,96*12);
+  assert.ok(out.values.inner<0 && out.values.outer<0);
+  reopened.input.pi=null;assert.throws(()=>ringRequest(reopened),/Not applied/);
+});
+test('design pull transfers explicit measurements without using a service pressure or torque',()=>{
+  const raw={schema:'CL-A1.R02',bands:[{geometry:{radius:60,pipeThickness:6,pipeE:190000,pipeNu:.29},empirical:{pmax:9},installation:{torque:70}}]};
+  const f=pullRingDesign(readDesign(raw),0);
+  assert.deepEqual(f.fields,{od:120,wall:6,E:190000,nu:.29});
+  const c=applyRingPull(newRingCase(),f);
+  assert.equal(c.input.pi,null);assert.equal(c.input.po,null);
+  c.input.wall=7; assert.match(ringFieldSource(c,'wall'),/override/);
+  const d=applyRingPull(c,{fields:{od:130},band:2});
+  assert.equal(d.input.wall,null,'wall from a different diameter cannot silently carry over');
+  assert.equal(d.input.E,null,'unavailable previous imported material cannot silently carry over');
+});
+test('benchmark copy produces a normal editable case with no verdict or saved result',()=>{
+  for(const f of [fixtures[0],fixtures[1]]){
+    const d=copyRingBenchmark(f), r=ringRequest(d);
+    assert.equal(d.origin.benchmark,f.id);
+    assert.equal(r.kind,f.solver);
+    assert.ok(Math.abs(r.input.ri-f.input.ri)<1e-12);
+    assert.equal(parseRingCase({...d,result:{peak:1},verification:'pass'}).result,undefined);
+  }
+});
+test('editable analysis sources, UI and worker remain in Pages parity',async()=>{
+  for(const n of ['workbench.mjs','ring-case.mjs','ring-sources.mjs','ring-input-view.mjs','ring-file-controls.mjs','ring-analysis-tab.mjs','ring-output-view.mjs','ring-pressure-result.mjs','pressure-worker.mjs','platen-worker.js','runner.mjs','tab.css']){
+    const p='converters/engineering-calculations/fea-benchmarks/'+n;assert.deepEqual(await asset(p),await asset('docs/'+p),n);
+  }
+  const nav=String(await asset('core/engineering-tabs-extension.js'));
+  assert.match(nav,/label: 'FEA Workbench'/);
+  assert.match(nav,/renderFEAWorkbenchTab/);
 });

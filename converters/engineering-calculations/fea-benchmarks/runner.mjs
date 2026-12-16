@@ -2,7 +2,7 @@ import {checkInputs} from './comparison.mjs';
 export function createRunner(onResult) {
   let worker=null;
   const cancel=()=>{worker?.terminate();worker=null;};
-  function run(kind,input) {
+  function run(kind,input,{analysis=false}={}) {
     cancel();
     checkInputs(kind,input);
     const install=['cl-split','cl-normal'].includes(kind);
@@ -15,7 +15,7 @@ export function createRunner(onResult) {
     const finish=data=>{if(worker===w){cancel();onResult(data);}};
     w.onmessage=e=>finish(e.data);
     w.onerror=()=>finish({error:'Benchmark worker could not execute the selected case.'});
-    w.postMessage((install||slip||structure)?{kind,input}:input);
+    w.postMessage((install||slip||structure)?{kind,input}:analysis?{analysis,input}:input);
   }
   return {cancel,run};
 }

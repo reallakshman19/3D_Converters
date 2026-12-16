@@ -31,7 +31,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 
 def run_cases(page):
-    page.get_by_role('button', name='FEA Benchmarks', exact=True).click()
+    page.get_by_role('button', name='Benchmarks', exact=True).click()
     select = page.get_by_label('Benchmark case')
     expect(select.locator('option')).to_have_count(7)
     for case in CASES:
@@ -44,7 +44,7 @@ def run_cases(page):
             expect(page.get_by_role('status')).to_contain_text('remains conditional')
     select.select_option('CAST-B-25000')
     page.get_by_role('button', name='Run benchmark', exact=True).click()
-    expect(page.locator('table')).to_contain_text('-28.85668', timeout=15000)
+    expect(page.get_by_role('table')).to_contain_text('-28.85668', timeout=15000)
     with page.expect_download() as result:
         page.get_by_role('button', name='Export JSON receipt').click()
     d = json.loads(Path(result.value.path()).read_text())
@@ -83,7 +83,7 @@ def installation_cases(page):
         page.get_by_role('button', name='Run benchmark', exact=True).click()
         expect(page.get_by_role('status')).to_contain_text('Controlled numerical verification', timeout=15000)
         expect(page.get_by_role('img', name='Undeformed finite-element mesh from the solver')).to_be_visible()
-    expect(page.locator('table')).to_contain_text('-3287.7')
+    expect(page.get_by_role('table')).to_contain_text('-3287.7')
     module.select_option('normal')
     expect(select.locator('option')).to_have_count(6)
     for case in ['CL-NORMAL-SYMMETRIC', 'CL-NORMAL-UNEQUAL', 'CL-NORMAL-OPEN', 'CL-NORMAL-PARTIAL', 'CL-NORMAL-LOW-CLOSURE', 'CL-NORMAL-SEGMENT']:
@@ -120,7 +120,7 @@ def slip_cases(page):
             else:
                 expect(page.get_by_role('status')).to_contain_text('Controlled numerical verification', timeout=25000)
             if case.endswith('PARTIAL'):
-                expect(page.locator('table')).to_contain_text('Largest traction on open contact')
+                expect(page.get_by_role('table')).to_contain_text('Largest traction on open contact')
                 with page.expect_download() as exported:
                     page.get_by_role('button', name='Export JSON receipt').click()
                 receipt = json.loads(Path(exported.value.path()).read_text())
@@ -129,7 +129,7 @@ def slip_cases(page):
                 assert next(x for x in receipt['rows'] if x['key']=='openTraction')['calculated'] == 0
                 expect(page.get_by_label('Inspect accepted increment')).to_be_visible()
     select.select_option('CL-COMB-MIXED')
-    if page.locator('.fea-benchmarks details').get_attribute('open') is None:
+    if page.get_by_text('Case inputs and settings', exact=True).locator('..').get_attribute('open') is None:
         page.get_by_text('Case inputs and settings', exact=True).click()
     page.get_by_label('Signed [rotation rad, axial mm] history (JSON pairs)').fill('[malformed')
     page.get_by_role('button', name='Run what-if', exact=True).click()
@@ -160,12 +160,70 @@ def structure_cases(page):
         assert abs(next(x for x in receipt['rows'] if x['key']=='mz')['delta'])<.01
         assert next(x for x in receipt['rows'] if x['key']=='peak')['value'] is None
     select.select_option('CL-JOINT-2')
-    if page.locator('.fea-benchmarks details').get_attribute('open') is None:
+    if page.get_by_text('Case inputs and settings', exact=True).locator('..').get_attribute('open') is None:
         page.get_by_text('Case inputs and settings', exact=True).click()
     page.get_by_label('Hole radius (mm)').fill('100')
     page.get_by_role('button', name='Run what-if', exact=True).click()
     expect(page.get_by_role('status')).to_contain_text('hole', ignore_case=True)
     expect(page.get_by_role('button', name='Export JSON receipt')).to_be_disabled()
+
+
+def analysis_case(page):
+    page.get_by_role('button', name='FEA Workbench', exact=True).click()
+    expect(page.get_by_role('heading', name='Pipe Ring setup')).to_be_visible()
+    page.get_by_role('button', name='Run Analysis', exact=True).click()
+    expect(page.get_by_role('status')).to_contain_text('Cannot run:')
+    wall=page.get_by_label('Actual wall thickness (mm)')
+    expect(wall).to_have_value('')
+    page.get_by_text('Optional sources: catalog OD or CL-A1 design').click()
+    selector=page.get_by_label('OD catalog record')
+    selector.select_option(index=1)
+    page.get_by_role('button', name='Apply catalog OD',exact=True).click()
+    expect(page.get_by_label('Outside diameter (mm)')).to_have_value('114.3')
+    expect(wall).to_have_value('')
+    page.get_by_label('Load model').select_option('pressure')
+    page.get_by_label('Plane model').select_option('stress')
+    wall.fill('6')
+    page.get_by_label('Young’s modulus (MPa)').fill('210000')
+    page.get_by_label('Poisson ratio (ratio)').fill('0.3')
+    page.get_by_role('button', name='Not applied: Internal pressure',exact=True).click()
+    page.get_by_label('External pressure (MPa)').fill('3')
+    page.get_by_label('Mesh basis').select_option('standard')
+    expect(page.get_by_text('Derived inside diameter: 102.3 mm.', exact=True)).to_be_visible()
+    page.get_by_role('button', name='Run Analysis', exact=True).click()
+    expect(page.get_by_role('status')).to_contain_text('Calculated · elastic annulus',timeout=25000)
+    with page.expect_download() as result:
+        page.get_by_role('button', name='Export Results',exact=True).click()
+    receipt=json.loads(Path(result.value.path()).read_text())
+    assert receipt['appliedInputs']['ri']==51.15 and receipt['values']['outer']<0
+    assert len(receipt['radialProfile'])==12
+    with page.expect_download() as saved:
+        page.get_by_role('button', name='Save Case',exact=True).click()
+    saved_path=saved.value.path()
+    page.get_by_role('button', name='New Analysis',exact=True).click()
+    expect(wall).to_have_value('')
+    page.get_by_label('Open Case').set_input_files(saved_path)
+    expect(wall).to_have_value('6')
+    page.get_by_role('button', name='Run Analysis',exact=True).click()
+    expect(page.get_by_role('status')).to_contain_text('Calculated',timeout=25000)
+    wall.fill('8')
+    expect(page.get_by_text('Out of date:',exact=False)).to_be_visible()
+    expect(page.get_by_role('button', name='Export Results',exact=True)).to_be_disabled()
+    data={"schema":"CL-A1.R02","bands":[{"geometry":{"radius":60,"pipeThickness":7,"pipeE":190000,"pipeNu":.29}}]}
+    page.get_by_label('Open saved CL-A1 design').set_input_files({'name':'design.json','mimeType':'application/json','buffer':json.dumps(data).encode()})
+    page.get_by_label('CL-A1 design band').select_option(index=1)
+    page.get_by_role('button',name='Apply selected design inputs').click()
+    expect(page.get_by_label('Outside diameter (mm)')).to_have_value('120')
+    expect(wall).to_have_value('7')
+    page.get_by_role('button',name='Run Analysis',exact=True).click()
+    expect(page.get_by_role('status')).to_contain_text('Calculated',timeout=25000)
+    page.get_by_label('Copy a ring benchmark').select_option('CAST-A-10000')
+    page.once('dialog',lambda d:d.accept())
+    page.get_by_role('button',name='Copy to editable case').click()
+    expect(page.get_by_label('Load model')).to_have_value('platen')
+    page.get_by_role('button',name='Run Analysis',exact=True).click()
+    expect(page.get_by_role('status')).to_contain_text('conditional 2D elastic',timeout=25000)
+    expect(page.get_by_text('Outer transverse diameter change',exact=True)).to_be_visible()
 
 
 def main():
@@ -185,13 +243,14 @@ def main():
                     errors = []
                     page.on('pageerror', lambda error: errors.append(str(error)))
                     page.goto(f'http://127.0.0.1:{server.server_port}/{prefix}__fea_browser_test__.html')
+                    analysis_case(page)
                     run_cases(page)
                     run_falsifiers(page)
                     installation_cases(page)
                     slip_cases(page)
                     structure_cases(page)
                     assert not errors, errors
-                    print(f'{prefix or "root"}: 35 cases + browser falsifiers passed at {width}px')
+                    print(f'{prefix or "root"}: editable Pipe Ring workflow + 35 cases and falsifiers passed at {width}px')
                     page.close()
                 browser.close()
         finally:
