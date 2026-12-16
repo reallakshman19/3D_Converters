@@ -98,9 +98,9 @@ export function renderRotationAnalysis(root,openNormal,combined=false,onResult){
     formatSnapshot(view.installed,c.installation,mode);renderRotationOutput(view.output,null,{combined});
   }
   const confirm=()=>!dirty||doc.defaultView.confirm('Replace this unsaved '+mode.name+' case?');
-  function useInstallation(installation){
+  function useInstallation(installation,sourceMu=null){
     if(!confirm())return false;
-    replace(newRotationCase(installation,combined),'Installation inputs copied. Enter friction and '+mode.motion+'.',true);
+    replace({...newRotationCase(installation,combined),mu:sourceMu},'Installation inputs copied. Review friction and '+mode.motion+'.',true);
     return true;
   }
   function useTwist(next){
@@ -131,5 +131,6 @@ export function renderRotationAnalysis(root,openNormal,combined=false,onResult){
   const cancel=action(view.actions,'Cancel '+mode.label+' run',()=>invalidate(mode.name+' run cancelled.'));cancel.disabled=true;
   const exp=action(view.actions,'Export '+mode.label+' result',()=>{if(result&&!stale&&result.verification.matched)exportRotation(doc,result,mode);});exp.disabled=true;
   formatSnapshot(view.installed,null,mode);renderRotationOutput(view.output,null,{combined});
-  return {useInstallation,useTwist,close:()=>runner.cancel()};
+  return {useInstallation,useTwist,close:()=>runner.cancel(),caseSnapshot:()=>readRotationCase(c,combined),
+    useHandoff:next=>replace(readRotationCase(next,combined),'Saved Workbench service copy loaded.',false)};
 }

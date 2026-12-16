@@ -1,3 +1,4 @@
+import {mountHandoffWorkbench} from './handoff-workbench-view.mjs';
 import {action,choice,el} from './ring-input-view.mjs';
 import {renderRingAnalysis} from './ring-analysis-tab.mjs';
 import {renderRotationAnalysis} from './rotation-analysis-tab.mjs';
@@ -66,11 +67,12 @@ function purposeView(parent){
   };
 }
 
-export function renderFEAWorkbenchTab(container){
+export function renderFEAWorkbenchTab(container,{context=null}={}){
   const root=el(container,'section');root.className='fea-benchmarks fea-workbench';
   const css=el(root,'link');css.rel='stylesheet';css.href=new URL('./tab.css',import.meta.url).href;
   el(root,'h2','FEA Workbench');
   el(root,'p','Run a check in Analysis, review the same joint in Compare checks, replay a reference in Benchmarks, or see its limits in Evidence.');
+  const handoffHost=el(root,'div');let handoff=null;
   const tabs=el(root,'div');tabs.className='fea-benchmarks-actions';
   const analysis=el(root,'div');const benchmarks=el(root,'div');benchmarks.hidden=true;
   const compare=el(root,'div');compare.hidden=true;compare.dataset.operatingComparison='';
@@ -106,10 +108,11 @@ export function renderFEAWorkbenchTab(container){
   function ensure(key){
     if(!panes.has(key)){
       const pane=el(analysis,'div');pane.dataset.editableModule=key;pane.hidden=true;
-      const controller=key==='rotation'||key==='combined'?renderRotationAnalysis(pane,()=>module('normal'),key==='combined',track(key)):{close:
-        key==='ring'?renderRingAnalysis(pane):key==='local'?renderLocalAnalysis(pane):key==='joint'?renderJointAnalysis(pane):renderClampAnalysis(pane,key,(target,snapshot)=>{
-          if(ensure(target).useInstallation(snapshot))module(target);
-        },key==='normal'?track(key):undefined)};
+      const controller=key==='rotation'||key==='combined'?renderRotationAnalysis(pane,()=>module('normal'),key==='combined',track(key)):
+        key==='normal'||key==='split'?renderClampAnalysis(pane,key,(target,snapshot)=>{
+          if(ensure(target).useInstallation(snapshot,target==='combined'?handoff?.mu??null:null))module(target);
+        },key==='normal'?track(key):undefined):
+        {close:key==='ring'?renderRingAnalysis(pane):key==='local'?renderLocalAnalysis(pane):renderJointAnalysis(pane)};
       panes.set(key,{pane,...controller});
     }
     return panes.get(key);
@@ -120,5 +123,6 @@ export function renderFEAWorkbenchTab(container){
     explain(key);
   }
   module('ring');show('analysis');
+  if(context?.draftId)handoff=mountHandoffWorkbench(handoffHost,context.draftId,ensure,outcomes,module);
   return ()=>{for(const {close} of panes.values())close();closeBench?.();root.remove();};
 }

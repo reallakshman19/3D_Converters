@@ -1,7 +1,8 @@
+import {handoffId} from '../converters/engineering-calculations/fea-benchmarks/clamp-handoff.mjs';
 // Standalone app shell runtime delegate.
 import { installAppTabClickStateBridge } from './app-tab-click-state-bridge.js?v=standalone-3';
-import { installEngineeringTabs, isEngineeringTabId } from './engineering-tabs-extension.js?v=20261216-fea-nav-1';
-import * as runtime from './app-standalone-runtime.js?v=20261216-fea-nav-1';
+import { installEngineeringTabs, isEngineeringTabId } from './engineering-tabs-extension.js?v=20261216-fea-handoff-1';
+import * as runtime from './app-standalone-runtime.js?v=20261216-fea-handoff-1';
 
 const MODEL_CONVERTERS_MODULE = '../tabs/model-converters-tab.js?v=20261001-single-weight-owners-1';
 const XML_CII_STANDALONE_MODULE = '../tabs/xml-cii-2019-standalone-tab.js?v=20261113-x5a-2';
@@ -38,9 +39,11 @@ installAppTabClickStateBridge();
 installLiveTabLoaders();
 
 export async function init(root) {
-  await runtime.init(root, { isExtensionTab: isEngineeringTabId });
+  const draftId=handoffId(window.location.href);
+  const preferredExtensionTab=draftId?'fea-benchmarks':null;
+  await runtime.init(root, { isExtensionTab: isEngineeringTabId, preferredExtensionTab });
   destroyEngineeringTabs?.();
-  destroyEngineeringTabs = installEngineeringTabs(root);
+  destroyEngineeringTabs = installEngineeringTabs(root,{draftId});
 }
 
 export function destroy() {

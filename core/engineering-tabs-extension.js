@@ -1,3 +1,4 @@
+import {mountClA1HandoffHost} from './cl-a1-handoff-host.mjs';
 import { RuntimeEvents } from '../contracts/runtime-events.js';
 import { emit, on } from './event-bus.js';
 import { setActiveTab } from './state.js';
@@ -38,11 +39,12 @@ function setActiveButton(nav, tabId) {
   nav.querySelectorAll('.app-tab').forEach((button) => button.classList.toggle('is-active', button.dataset.tab === tabId));
 }
 
-export function installEngineeringTabs(root) {
+export function installEngineeringTabs(root,{draftId=null}={}) {
   const nav = root?.querySelector('.app-nav');
   const content = root?.querySelector('.app-content');
   if (!nav || !content || nav.querySelector('[data-engineering-tabs="true"]')) return () => {};
 
+  const unmountHandoff=mountClA1HandoffHost(content);
   let activeId = null;
   let activeDestroy = null;
   let renderToken = 0;
@@ -145,7 +147,8 @@ export function installEngineeringTabs(root) {
 
   try {
     const persisted = localStorage.getItem(ACTIVE_TAB_STORAGE_KEY);
-    if (ENGINEERING_SUBTAB_IDS.has(persisted)) {
+    if (draftId) setTimeout(() => renderEngineeringTab('fea-benchmarks',{draftId}),0);
+    else if (ENGINEERING_SUBTAB_IDS.has(persisted)) {
       setTimeout(() => renderEngineeringTab('engineering-calculations', { subtabId: persisted }), 0);
     } else if (TAB_IDS.has(persisted)) setTimeout(() => renderEngineeringTab(persisted), 0);
   } catch {}
@@ -155,6 +158,7 @@ export function installEngineeringTabs(root) {
     cleanupActive();
     offChanged?.();
     offRendered?.();
+    unmountHandoff();
     window.removeEventListener('app:switch-tab', onWindowSwitch);
     section.remove();
   };

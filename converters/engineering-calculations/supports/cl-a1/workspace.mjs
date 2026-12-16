@@ -33,11 +33,13 @@ import {calculate} from './mechanics.mjs';
 import {parseSource} from './source-data.mjs';
 import {renderSourceControls,renderAppliedSource,renderSourceReport} from './source-view.mjs';
 import {distributeTwoBands} from './distribution.mjs';
+import {mountWorkbenchHandoff} from './workbench-handoff-view.mjs';
 const $=id=>document.getElementById(id);
 const blankBolt=()=>({mode:'force',k:null,area:null,loss:null,force:null,torque:null,prev:null,d:null,K:null,delta:null});
 const blankBand=()=>({sourcePopulationPending:true,geometry:{},installation:{mode:'closure'},mu:null,splits:[[blankBolt()],[blankBolt()]]});
 const empty=()=>({schema:'CL-A1.R02',serviceModel:'empirical',inputPopulationMode:'trial',assemblyBasis:'drawing',source:{},bands:[blankBand()],loads:{},offset:[null,null,null],section:{},welds:[],weldAllow:null});
 let state=empty(), result=null, library=null;
+mountWorkbenchHandoff(document,()=>state);
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
 let illustrationFrame;
 function queueIllustrations(){cancelAnimationFrame(illustrationFrame);illustrationFrame=requestAnimationFrame(()=>{renderEngineeringIllustrations(document,state);renderMethodology(document,state,result)});}

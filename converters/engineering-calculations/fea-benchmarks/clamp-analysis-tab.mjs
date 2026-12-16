@@ -126,5 +126,6 @@ export function renderClampAnalysis(root,module,onSlip,onResult){
   });
   root.addEventListener('fea-file-error',e=>say(e.detail));
   mount();renderClampOutput(view.values,null,false);
-  return ()=>runner.cancel();
+  return {close:()=>runner.cancel(),caseSnapshot:()=>readClampCase(c,module),
+    useHandoff:next=>replace(readClampCase(next,module),'Selected-band Workbench copy loaded.',false)};
 }

@@ -264,7 +264,7 @@ async function renderActiveTab(content, nav, tabs) {
   }
 }
 
-export async function init(root, { isExtensionTab = (tabId) => tabId === 'engineering-calculations' } = {}) {
+export async function init(root, { isExtensionTab = (tabId) => tabId === 'engineering-calculations', preferredExtensionTab = null } = {}) {
   if (!root) throw new Error('App root is required');
   loadStickyState();
   const { nav, content } = createAppShell(root);
@@ -275,8 +275,9 @@ export async function init(root, { isExtensionTab = (tabId) => tabId === 'engine
     const stored = localStorage.getItem(ACTIVE_TAB_STORAGE_KEY);
     if (isExtensionTab(stored)) deferredEngineeringTab = stored;
   } catch {}
-  if (persisted) state.activeTabId = persisted;
-  else if (deferredEngineeringTab) state.activeTabId = deferredEngineeringTab;
+  if (isExtensionTab(preferredExtensionTab)) deferredEngineeringTab = preferredExtensionTab;
+  if (deferredEngineeringTab) state.activeTabId = deferredEngineeringTab;
+  else if (persisted) state.activeTabId = persisted;
   if (!deferredEngineeringTab && (!state.activeTabId || !tabs.some((tab) => tab.id === state.activeTabId))) state.activeTabId = tabs[0]?.id || STANDALONE_APP.defaultTab;
   renderNav(nav, tabs, content);
   hideStartupOverlay();
