@@ -1,0 +1,407 @@
+{
+  "schema": "PU-A1-mechanism-verification-1",
+  "scope": "Analytical component verification; no physical assembly or fracture validation",
+  "rows": [
+    {
+      "id": "RING-1",
+      "method": "carrierAudit",
+      "quantity": "diameter spread",
+      "unit": "mm",
+      "inputs": {
+        "R": 100,
+        "t": 4,
+        "B": 50,
+        "E": 200000,
+        "P": 100,
+        "harmonics": 128
+      },
+      "reference": 0.5036521278831959,
+      "app": 0.5036519493872669,
+      "error_pct": -0.000035440320644841705,
+      "basis": "Castigliano analytical"
+    },
+    {
+      "id": "RING-2",
+      "method": "carrierAudit",
+      "quantity": "diameter spread",
+      "unit": "mm",
+      "inputs": {
+        "R": 150,
+        "t": 6,
+        "B": 80,
+        "E": 193000,
+        "P": 300,
+        "harmonics": 128
+      },
+      "reference": 0.9785986940735671,
+      "app": 0.9785983472550518,
+      "error_pct": -0.000035440320678148396,
+      "basis": "Castigliano analytical"
+    },
+    {
+      "id": "RING-3",
+      "method": "carrierAudit",
+      "quantity": "diameter spread",
+      "unit": "mm",
+      "inputs": {
+        "R": 200,
+        "t": 8,
+        "B": 100,
+        "E": 210000,
+        "P": 500,
+        "harmonics": 128
+      },
+      "reference": 1.1991717330552283,
+      "app": 1.1991713080649198,
+      "error_pct": -0.00003544032074476178,
+      "basis": "Castigliano analytical"
+    },
+    {
+      "id": "SEAT-1",
+      "method": "transverseSeat",
+      "quantity": "peak pressure",
+      "unit": "MPa",
+      "inputs": {
+        "P": 10000,
+        "theta": 0,
+        "Kf": 100000000,
+        "Kr": 200000000,
+        "k": 1000,
+        "ri": 8,
+        "ro": 16
+      },
+      "reference": 16.578632246226043,
+      "app": 16.578639905405765,
+      "error_pct": 0.000046199105030453325,
+      "contactFraction": 1,
+      "detail": {
+        "production": {
+          "force_N": 10000,
+          "moment_Nmm": 0,
+          "minPressure_MPa": 16.578639905405765,
+          "maxPressure_MPa": 16.578639905405765,
+          "contactArea_mm2": 603.1857894892403,
+          "fullContact": true,
+          "flangeSlope_rad": 0,
+          "rodSlope_rad": 0,
+          "relativeTilt_rad": 0,
+          "angleResidual_rad": 0,
+          "forceResidual_N": 0,
+          "contactFraction": 1,
+          "flangeK_Nmm_rad": 100000000,
+          "enteredK_Nmm_rad": 200000000,
+          "seatK_N_mm3": 1000
+        },
+        "independent": {
+          "force_N": 9999.999999999929,
+          "moment_Nmm": 0,
+          "maxPressure_MPa": 16.578632246226043,
+          "contactFraction": 1.0000004619910448
+        }
+      },
+      "basis": "independent strip quadrature"
+    },
+    {
+      "id": "SEAT-2",
+      "method": "transverseSeat",
+      "quantity": "peak pressure",
+      "unit": "MPa",
+      "inputs": {
+        "P": 10000,
+        "theta": 0.001,
+        "Kf": 100000000,
+        "Kr": 200000000,
+        "k": 1000,
+        "ri": 8,
+        "ro": 16
+      },
+      "reference": 25.860311734381597,
+      "app": 25.86033558317375,
+      "error_pct": 0.00009222159578214928,
+      "contactFraction": 1,
+      "detail": {
+        "production": {
+          "force_N": 10000,
+          "moment_Nmm": 27992.93467596675,
+          "minPressure_MPa": 7.296944227637782,
+          "maxPressure_MPa": 25.86033558317375,
+          "contactArea_mm2": 603.1857894892403,
+          "fullContact": true,
+          "flangeSlope_rad": 0.0007200706532403325,
+          "rodSlope_rad": 0.00013996467337983374,
+          "relativeTilt_rad": 0.000580105979860499,
+          "angleResidual_rad": -2.168404344971009e-19,
+          "forceResidual_N": 0,
+          "contactFraction": 1,
+          "flangeK_Nmm_rad": 100000000,
+          "enteredK_Nmm_rad": 200000000,
+          "seatK_N_mm3": 1000
+        },
+        "independent": {
+          "force_N": 9999.999999999822,
+          "moment_Nmm": 27993.002132685706,
+          "maxPressure_MPa": 25.860311734381597,
+          "contactFraction": 1.0000004619910448
+        }
+      },
+      "basis": "independent strip quadrature"
+    },
+    {
+      "id": "SEAT-3",
+      "method": "transverseSeat",
+      "quantity": "peak pressure",
+      "unit": "MPa",
+      "inputs": {
+        "P": 10000,
+        "theta": 0.02,
+        "Kf": 100000000,
+        "Kr": 200000000,
+        "k": 1000,
+        "ri": 8,
+        "ro": 16
+      },
+      "reference": 149.04018035279165,
+      "app": 149.0406373493185,
+      "error_pct": 0.00030662639145528914,
+      "contactFraction": 0.27014045366948986,
+      "detail": {
+        "production": {
+          "force_N": 9999.999999999995,
+          "moment_Nmm": 125401.66074805224,
+          "minPressure_MPa": 0,
+          "maxPressure_MPa": 149.0406373493185,
+          "contactArea_mm2": 162.9448828196128,
+          "fullContact": false,
+          "flangeSlope_rad": 0.01874598339251948,
+          "rodSlope_rad": 0.0006270083037402612,
+          "relativeTilt_rad": 0.018118975088779216,
+          "angleResidual_rad": 3.469446951953614e-18,
+          "forceResidual_N": -5.4569682106375694e-12,
+          "contactFraction": 0.27014045366948986,
+          "flangeK_Nmm_rad": 100000000,
+          "enteredK_Nmm_rad": 200000000,
+          "seatK_N_mm3": 1000
+        },
+        "independent": {
+          "force_N": 9999.99999999994,
+          "moment_Nmm": 125402.00081908547,
+          "maxPressure_MPa": 149.04018035279165,
+          "contactFraction": 0.27017667044138755
+        }
+      },
+      "basis": "independent strip quadrature"
+    },
+    {
+      "id": "SECTION-1",
+      "method": "sectionChecks",
+      "quantity": "crown nominal elastic stress",
+      "unit": "MPa",
+      "inputs": {
+        "d": 16,
+        "N": 5000,
+        "V": 1000,
+        "M": 20000,
+        "r": 60,
+        "studyStress_MPa": 150
+      },
+      "reference": 80.90588588139933,
+      "app": 80.90591115459112,
+      "error_pct": 0.000031237766595637595,
+      "basis": "independent nominal section action"
+    },
+    {
+      "id": "SECTION-2",
+      "method": "sectionChecks",
+      "quantity": "shank nominal elastic stress",
+      "unit": "MPa",
+      "inputs": {
+        "d": 16,
+        "N": 5000,
+        "V": 2000,
+        "M": 30000,
+        "r": 60,
+        "studyStress_MPa": 150
+      },
+      "reference": 102.08996688318213,
+      "app": 102.08996688318213,
+      "error_pct": 0,
+      "basis": "independent nominal section action"
+    },
+    {
+      "id": "SECTION-3",
+      "method": "sectionChecks",
+      "quantity": "thread nominal elastic stress",
+      "unit": "MPa",
+      "inputs": {
+        "d": 12,
+        "N": 5000,
+        "V": 2000,
+        "M": 30000,
+        "r": 60,
+        "studyStress_MPa": 150
+      },
+      "reference": 224.78943913156965,
+      "app": 224.78943913156965,
+      "error_pct": 0,
+      "basis": "independent nominal section action"
+    }
+  ],
+  "checks": [
+    {
+      "id": "ring-reference-0",
+      "pass": true
+    },
+    {
+      "id": "ring-force-0",
+      "pass": true
+    },
+    {
+      "id": "ring-linearity-0",
+      "pass": true
+    },
+    {
+      "id": "ring-rotation-0",
+      "pass": true
+    },
+    {
+      "id": "ring-convergence-0",
+      "pass": true
+    },
+    {
+      "id": "ring-reference-1",
+      "pass": true
+    },
+    {
+      "id": "ring-force-1",
+      "pass": true
+    },
+    {
+      "id": "ring-linearity-1",
+      "pass": true
+    },
+    {
+      "id": "ring-rotation-1",
+      "pass": true
+    },
+    {
+      "id": "ring-convergence-1",
+      "pass": true
+    },
+    {
+      "id": "ring-reference-2",
+      "pass": true
+    },
+    {
+      "id": "ring-force-2",
+      "pass": true
+    },
+    {
+      "id": "ring-linearity-2",
+      "pass": true
+    },
+    {
+      "id": "ring-rotation-2",
+      "pass": true
+    },
+    {
+      "id": "ring-convergence-2",
+      "pass": true
+    },
+    {
+      "id": "seat-force-0",
+      "pass": true
+    },
+    {
+      "id": "seat-angle-0",
+      "pass": true
+    },
+    {
+      "id": "seat-pressure-0",
+      "pass": true
+    },
+    {
+      "id": "seat-moment-0",
+      "pass": true
+    },
+    {
+      "id": "seat-area-0",
+      "pass": true
+    },
+    {
+      "id": "seat-force-1",
+      "pass": true
+    },
+    {
+      "id": "seat-angle-1",
+      "pass": true
+    },
+    {
+      "id": "seat-pressure-1",
+      "pass": true
+    },
+    {
+      "id": "seat-moment-1",
+      "pass": true
+    },
+    {
+      "id": "seat-area-1",
+      "pass": true
+    },
+    {
+      "id": "seat-force-2",
+      "pass": true
+    },
+    {
+      "id": "seat-angle-2",
+      "pass": true
+    },
+    {
+      "id": "seat-pressure-2",
+      "pass": true
+    },
+    {
+      "id": "seat-moment-2",
+      "pass": true
+    },
+    {
+      "id": "seat-area-2",
+      "pass": true
+    },
+    {
+      "id": "seat-lift-off",
+      "pass": true
+    },
+    {
+      "id": "seat-reversal",
+      "pass": true
+    },
+    {
+      "id": "seat-zero-force",
+      "pass": true
+    },
+    {
+      "id": "section-crown",
+      "pass": true
+    },
+    {
+      "id": "section-shank",
+      "pass": true
+    },
+    {
+      "id": "section-thread",
+      "pass": true
+    },
+    {
+      "id": "general-finite",
+      "pass": true
+    },
+    {
+      "id": "general-unique-ids",
+      "pass": true
+    }
+  ],
+  "passed": 38,
+  "total": 38,
+  "baseline": "fe86cd0e9e64758dd0b927da21e2b62d3fba2840",
+  "source": "converters/engineering-calculations/supports/pu-a1-r10.html"
+}

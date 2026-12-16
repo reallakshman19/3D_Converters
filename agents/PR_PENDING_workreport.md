@@ -1,0 +1,27 @@
+# PU-A1 — EXT-B7–B9 mechanism benchmark
+
+## 0. Mission control
+Base fe86cd0e9e64758dd0b927da21e2b62d3fba2840; branch feat/pu-a1-mechanism-benchmark-b7-b9; draft PR pending assignment. Verification-only, production HTML unchanged. PR459 already merged. Current stage: analytical mechanism verification; physical specimen replay incomplete. Next action: match actual experimental fixtures, not more arithmetic identities.
+
+## 1. Engineering intent
+Connect source observations to the actual production method. Three Castigliano thin-ring comparisons, three independent 4096-strip annular pressure integrations, three nominal straight/curved beam section action comparisons. All explicit analytical fixtures, not experimental cases or application defaults. Source reference: Roark circular-ring formulas, table 9.2; https://theorems.fr/en/tools/strength-of-materials-handbook/frames-arches-and-rings . Diameter spread = (pi/4-1/2) P Rm^3/EI. Iowa DOT original https://cdn-wordpress.webspec.cloud/intrans.iastate.edu/uploads/2019/06/U-bolt_connection_loads_in_overhead_sign_supports_w_cvr.pdf Figs 12–20, 27–30 and Table 1: Type A horizontal shear 36 kip (38 alternate), vertical one nut pull-out 25 kip, two nuts thread-region fracture 24 kip, Type B shear 35 kip. Approximate applied torque 30 lbf-ft per shank; retained force not measured. Crown strain 1250–1750 microstrain vs nominal yield strain 1241 microstrain (36 ksi / 29000 ksi). Elastic limit is not ultimate fracture. No curve digitization or inferred friction.
+
+## 2. Mission status and failure mechanism links
+| Mechanism | Production method / baseline lines | Status |
+|---|---|---|
+| C01 reference slip | frictionReference / empiricalCase 1145–1182 | 4 existing analytical filing comparisons, 2 configurations; physical slip pending |
+| C01 nonlinear contact | evaluate 1545–1570 | no source-matched physical replay |
+| C02 M1 | empiricalCase 1161–1173; sectionChecks 1511–1517 | measured M1 deflection pending |
+| C03 crown/shank/root | sectionChecks 1504–1509 | 3 nominal stress comparisons; Iowa failure-location evidence only |
+| Hardware stripping / seat | hardwareAudit 1403–1441; transverseSeat 1385–1401 | 3 numerical pressure comparisons; actual same-interface experiment pending |
+| Carrier ovalization | carrierAudit 1456–1479 | 3 closed-form ring comparisons; no 3D shell capacity |
+| Carrier pressure | carrierAudit 1442–1455 | existing 5 FEA results |
+
+## 3. Item register
+RISK-001 Iowa ultimate failure is not an elastic criterion. RISK-002 C01 physical rotational-slip source still unmatched. RISK-003 reduced ring not actual 3D shell indentation/collapse. RISK-004 numerical annular pressure does not verify contact stiffness or stripping. DEC-001 preserve production solver, explicit fixtures, no new defaults, no merge.
+
+## 4. Validation
+38/38 actual checks using extracted production functions and independent formula/quadrature, 9 new analytical rows, original 15 published comparisons separate. Not a browser rerun or physical assembly validation. Replay: node converters/engineering-calculations/supports/pu-a1-external/mechanism-verification.cjs. Receipt: converters/engineering-calculations/supports/pu-a1-external/mechanism-verification-results.json.
+
+## 5. Next five tasks
+EXT-B7: three measured elastic curves and measured retained load. EXT-B8: four true torque-slip configurations. EXT-B9: three physical local shell and three actual nut-seat profiles. EXT-B10: three-level independent review, five critical and two general falsifiers. EXT-B11: app tab integration, desktop/mobile and exports. No merge without Approved.
