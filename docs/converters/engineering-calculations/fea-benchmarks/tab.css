@@ -23,3 +23,6 @@
 }
 
 .fea-benchmarks .analysis-module{margin:0 .7rem .4rem 0}
+
+.fea-benchmarks textarea{font:inherit;padding:.35rem;min-width:0;max-width:100%}
+.fea-benchmarks-columns svg+svg{margin-top:.4rem}

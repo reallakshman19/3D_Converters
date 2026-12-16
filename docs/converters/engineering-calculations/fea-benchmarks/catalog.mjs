@@ -1,6 +1,7 @@
+import {slipCases} from './cl-slip-cases.mjs';
 import {installationCases} from './cl-installation-cases.mjs';
 // Frozen published readings plus the existing declared research-trial baseline.
-export const CATALOG_VERSION = '2026-12-16.2';
+export const CATALOG_VERSION = '2026-12-16.3';
 const castSource = "https://www.govinfo.gov/content/pkg/SERIALSET-06627_00_00-002-0404-0000/pdf/SERIALSET-06627_00_00-002-0404-0000.pdf#page=105";
 const referenceBaselineLbf = 1000;
 const series = [
@@ -112,5 +113,5 @@ function castCase(ring, row) {
   };
 }
 export function builtInCases() {
-  return structuredClone([lame,...series.flatMap(ring=>ring.rows.map(row=>castCase(ring,row))),...installationCases()]);
+  return structuredClone([lame,...series.flatMap(ring=>ring.rows.map(row=>castCase(ring,row))),...installationCases(),...slipCases()]);
 }

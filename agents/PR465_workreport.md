@@ -20,7 +20,8 @@ The seven case definitions are bundled: one controlled, analytic CL-A1 pressure 
 - [x] Registrar + real workers browser replay in cloud Chromium: all 7 cases in root at 1120 px and Pages tree at 390 px, with receipt export, what-if invalidation, restore, blank input and stale-worker isolation.
 - [ ] Full application entry and Windows Chrome acceptance are not verified.
 - [x] B2: split clamp and normal contact, six controlled fixtures, real solver mesh and normal-pressure profile.
-- [ ] Extend catalog and adapters to the four remaining analysis modules using known fixtures and story-specific quantities.
+- [x] B3: rotational and combined-slip modules from named normal-contact installations, including positive open-sample falsifiers.
+- [ ] Extend catalog and adapters to local structure and joint geometry.
 - [x] Split/contact: actual undeformed mesh and interface pressure where the installation state is determinate.
 - [ ] Extend computed-field displays to remaining module outputs; the annulus pilot still shows a schematic.
 - [ ] Reconcile zero-cap friction tangent before shared adoption.
@@ -29,7 +30,7 @@ The seven case definitions are bundled: one controlled, analytic CL-A1 pressure 
 
 5/5 focused Node tests passed. Browser reproduction: `FEA_CHROME_CHANNEL=chrome python agents/fea-benchmark-workbench-browser.py` with installed Chrome and Python Playwright (PowerShell: set `$env:FEA_CHROME_CHANNEL='chrome'`). Install dependencies if absent; keep Windows test caches and outputs on D: per the project preference. This harness mounts the production Engineering registrar; it is not whole-app live verification.
 
-EXACT_NEXT_ACTION: run the 13-case browser suite in installed Windows Chrome, then add circumferential-friction and combined-slip fixture selection. Preserve normal input basis and distinguish production reinstallation from installed-state transfer. Do not copy the display pressure profile into solver state without a tested contract.
+EXACT_NEXT_ACTION: run the 25-case browser suite in installed Windows Chrome, then wire controlled local-structure and joint-geometry fixtures to existing CL-A1 workers. Do not reuse whole assembly loads as local boundary conditions without an equilibrated cut.
 
 ## B2 — split clamp and installation contact
 
@@ -39,3 +40,12 @@ EXACT_NEXT_ACTION: run the 13-case browser suite in installed Windows Chrome, th
 - Falsifiers: signed equilibrium and work balance, unilateral gap law under nodal and segment integration, zero tensile contact, open-state suppression, null-reference coercion, wrong-module options, stale results on switch, and receipt profile/integration provenance.
 - Local validation on exact changed files: **8/8 Node tests**, browser harness **13/13 root at 1120 px and 13/13 Pages tree at 390 px** using cloud Chromium and the real tab registrar/workers. Windows Chrome and full production app/deployment not verified.
 - Commit ledger: catalog and module filter; input fields/worker routing; installation fixtures, reducer and mesh/profile rendering; test and mirror updates. Archived pre-edit local copies through repository backup utility. No protected ref, solver implementation, design template, workflow, or default changed.
+
+## B3 — signed rotational and combined slip
+
+- Catalog v2026-12-16.3: 25 cases, five analysis modules. Ten service histories and two named additional normal-installation cases.
+- No existing numerical kernel, assembly design defaults, workflow or live deployment changes. Both slip kernels recompute the exact selected normal installation; the tests compare all initial contact forces and both bolt reactions with the separately solved normal case.
+- Rotational reversal, zero friction, partial contact, a retained-last-accepted low-closure run, and unresolved open split. Combined: rotation-only parity with the scalar history, axial-only, mixed reversal, partial contact, unresolved open split.
+- Independent checks: signed reversal, zero-friction torque and dissipation, generalized force/reaction balance, one vector Coulomb capacity per point, no tangential force at actual open samples (66 in the combined partial-contact case) in either partially open path, and distinct states for unexercised/no accepted result. The low-closure solver stops before completing the history; this is preserved and shown as unresolved. No tolerance/default change conceals it.
+- Workbench shows signed torque/rotation, axial force/displacement where applicable, and inspectable per-increment contact map. Export includes the accepted/rejected step history and contact witnesses. No physical validation or transfer of saved slip state claimed.
+- Validation: 9/9 focused Node tests on the exact changed files. Browser registrar and workers: 25/25 at 1120 px root and 25/25 at 390 px Pages mirror. Still no Windows Chrome, whole deployed app, or live deployment claim.

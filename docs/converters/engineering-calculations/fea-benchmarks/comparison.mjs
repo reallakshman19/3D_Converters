@@ -8,7 +8,7 @@ export function compareRows(fixture, values) {
   });
 }
 export function checkInputs(kind, input) {
-  if(['cl-split','cl-normal'].includes(kind))return; // Validated by the existing bounded solver before assembly.
+  if(['cl-split','cl-normal','cl-rotation','cl-combined'].includes(kind))return; // Validated by the existing bounded solver before assembly.
   const needed=kind==='cl-pressure'?['ri','ro','E','nu','pi','po','nt','nr']:['ri','ro','B','E','nu','nr','nt','P','patch_deg','pressure'];
   if (needed.some(key=>!Number.isFinite(input[key]))) throw Error('Enter finite values for all required fields.');
   if (!(0<input.ri && input.ri<input.ro && input.E>0 && input.nu>-1 && input.nu<0.5)) throw Error('Check radii and elastic constants.');

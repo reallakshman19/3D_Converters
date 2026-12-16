@@ -85,8 +85,8 @@ def installation_cases(page):
         expect(page.get_by_role('img', name='Undeformed finite-element mesh from the solver')).to_be_visible()
     expect(page.locator('table')).to_contain_text('-3287.7')
     module.select_option('normal')
-    expect(select.locator('option')).to_have_count(4)
-    for case in ['CL-NORMAL-SYMMETRIC', 'CL-NORMAL-UNEQUAL', 'CL-NORMAL-OPEN', 'CL-NORMAL-SEGMENT']:
+    expect(select.locator('option')).to_have_count(6)
+    for case in ['CL-NORMAL-SYMMETRIC', 'CL-NORMAL-UNEQUAL', 'CL-NORMAL-OPEN', 'CL-NORMAL-PARTIAL', 'CL-NORMAL-LOW-CLOSURE', 'CL-NORMAL-SEGMENT']:
         select.select_option(case)
         page.get_by_role('button', name='Run benchmark', exact=True).click()
         if case == 'CL-NORMAL-OPEN':
@@ -103,6 +103,39 @@ def installation_cases(page):
     expect(select.locator('option')).to_have_count(7)
     expect(page.get_by_role('button', name='Export JSON receipt')).to_be_disabled()
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+
+def slip_cases(page):
+    module = page.get_by_label('Analysis module')
+    select = page.get_by_label('Benchmark case')
+    for mode, cases in [('rotation', ['CL-ROT-REVERSE','CL-ROT-ZERO-MU','CL-ROT-PARTIAL','CL-ROT-LOW-CLOSURE','CL-ROT-OPEN']),
+                        ('combined', ['CL-COMB-ROTATION','CL-COMB-AXIAL','CL-COMB-MIXED','CL-COMB-PARTIAL','CL-COMB-OPEN'])]:
+        module.select_option(mode)
+        expect(select.locator('option')).to_have_count(5)
+        for case in cases:
+            select.select_option(case)
+            page.get_by_role('button', name='Run benchmark', exact=True).click()
+            if case.endswith('OPEN') or case.endswith('LOW-CLOSURE'):
+                expect(page.get_by_role('status')).to_contain_text('Unresolved:', timeout=25000)
+            else:
+                expect(page.get_by_role('status')).to_contain_text('Controlled numerical verification', timeout=25000)
+            if case.endswith('PARTIAL'):
+                expect(page.locator('table')).to_contain_text('Largest traction on open contact')
+                with page.expect_download() as exported:
+                    page.get_by_role('button', name='Export JSON receipt').click()
+                receipt = json.loads(Path(exported.value.path()).read_text())
+                assert receipt['diagnostics']['openSamples'] > 0
+                assert receipt['case']['installationCase'] == 'CL-NORMAL-PARTIAL'
+                assert next(x for x in receipt['rows'] if x['key']=='openTraction')['calculated'] == 0
+                expect(page.get_by_label('Inspect accepted increment')).to_be_visible()
+    select.select_option('CL-COMB-MIXED')
+    if page.locator('.fea-benchmarks details').get_attribute('open') is None:
+        page.get_by_text('Case inputs and settings', exact=True).click()
+    page.get_by_label('Signed [rotation rad, axial mm] history (JSON pairs)').fill('[malformed')
+    page.get_by_role('button', name='Run what-if', exact=True).click()
+    expect(page.get_by_role('status')).to_contain_text('pairs')
+    page.get_by_role('button', name='Reset to benchmark').click()
+    expect(page.get_by_label('Signed [rotation rad, axial mm] history (JSON pairs)')).not_to_have_value('[malformed')
 
 
 def main():
@@ -125,8 +158,9 @@ def main():
                     run_cases(page)
                     run_falsifiers(page)
                     installation_cases(page)
+                    slip_cases(page)
                     assert not errors, errors
-                    print(f'{prefix or "root"}: 13 cases + browser falsifiers passed at {width}px')
+                    print(f'{prefix or "root"}: 25 cases + browser falsifiers passed at {width}px')
                     page.close()
                 browser.close()
         finally:

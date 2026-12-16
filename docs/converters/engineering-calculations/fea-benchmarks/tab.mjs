@@ -1,11 +1,12 @@
 import {builtInCases,CATALOG_VERSION} from './catalog.mjs';
 import {compareRows} from './comparison.mjs';
+import {slipFigure} from './slip-figure.mjs';
 import {installationFigure} from './installation-figure.mjs';
 import {diagram} from './model-diagram.mjs';
 import {createRunner} from './runner.mjs';
-const modules={annulus:'Pipe ovalization & thick rings',split:'Split clamp',normal:'Preload & normal contact'};
+const modules={annulus:'Pipe ovalization & thick rings',split:'Split clamp',normal:'Preload & normal contact',rotation:'Rotational slip',combined:'Combined axial & rotational slip'};
 const choices={profile:['uniform'],pipeMode:['free-fit'],integration:['nodal','segment']};
-const fields={width:'Axial width (mm)',fLeft:'Left prescribed cut force (N)',fRight:'Right prescribed cut force (N)',profile:'Cut-face traction profile',pipeMode:'Pipe representation',integration:'Contact quadrature',pipeRi:'Pipe inner radius (mm)',pipeRo:'Pipe outer radius (mm)',pipeE:'Pipe elastic modulus (MPa)',pipeNu:'Pipe Poisson ratio',pipePi:'Pipe internal pressure (MPa)',splitGap:'Free split clearance (mm)',kn:'Contact penalty (N/mm³)',kLeft:'Left spring stiffness (N/mm)',kRight:'Right spring stiffness (N/mm)',closeLeft:'Left closure (mm)',closeRight:'Right closure (mm)',pipeNr:'Pipe radial elements',ri:'Inner radius (mm)',ro:'Outer radius (mm)',B:'Axial width (mm)',E:'Elastic modulus (MPa)',nu:'Poisson ratio',pi:'Internal pressure (MPa)',po:'External pressure (MPa)',P:'Load above baseline (N)',patch_deg:'Platen half-patch (degrees)',pressure:'Internal pressure (MPa)',nr:'Radial elements',nt:'Circumferential elements',mode:'Material mode'};
+const fields={mu:'Friction coefficient',kt:'Tangential penalty (N/mm³)',capTolerance:'Relative cap tolerance',history:'Signed rotation history (rad, JSON array)',path:'Signed [rotation rad, axial mm] history (JSON pairs)',width:'Axial width (mm)',fLeft:'Left prescribed cut force (N)',fRight:'Right prescribed cut force (N)',profile:'Cut-face traction profile',pipeMode:'Pipe representation',integration:'Contact quadrature',pipeRi:'Pipe inner radius (mm)',pipeRo:'Pipe outer radius (mm)',pipeE:'Pipe elastic modulus (MPa)',pipeNu:'Pipe Poisson ratio',pipePi:'Pipe internal pressure (MPa)',splitGap:'Free split clearance (mm)',kn:'Contact penalty (N/mm³)',kLeft:'Left spring stiffness (N/mm)',kRight:'Right spring stiffness (N/mm)',closeLeft:'Left closure (mm)',closeRight:'Right closure (mm)',pipeNr:'Pipe radial elements',ri:'Inner radius (mm)',ro:'Outer radius (mm)',B:'Axial width (mm)',E:'Elastic modulus (MPa)',nu:'Poisson ratio',pi:'Internal pressure (MPa)',po:'External pressure (MPa)',P:'Load above baseline (N)',patch_deg:'Platen half-patch (degrees)',pressure:'Internal pressure (MPa)',nr:'Radial elements',nt:'Circumferential elements',mode:'Material mode'};
 const modes={stress:['stress','strain'],'plane-stress':['plane-stress','plane-strain']};
 const fmt=v=>v===null?'—':Number(v.toPrecision(7)).toString();
 function add(parent,tag,text){
@@ -39,18 +40,24 @@ function mountLayout(container){
   const actions=add(root,'div');actions.className='fea-benchmarks-actions';
   return {root,module,picker,meta,scope,status,geometry,table,inputs,actions};
 }
+function controlValue(control,options,array){
+  if(options)return control.value;
+  if(array){try{const v=JSON.parse(control.value);return Array.isArray(v)?v:null;}catch{return null;}}
+  return control.value===''?null:control.valueAsNumber;
+}
 function renderInputs(host,fixture,input,onEdit){
   host.replaceChildren();
   for(const [key,value] of Object.entries(input)){
     const label=add(host,'label',fields[key]??key);
     const options=key==='mode'?(modes[fixture.input.mode]??[]):choices[key];
-    const control=add(label,options?'select':'input');
+    const array=Array.isArray(value);
+    const control=add(label,options?'select':array?'textarea':'input');
     if(options){for(const m of options)add(control,'option',m).value=m;}
-    else{control.type='number';control.step='any';}
-    control.value=value;
+    else if(!array){control.type='number';control.step='any';}
+    control.value=array?JSON.stringify(value):value;
     const publication=fixture.solver==='pu-platen' && ['ri','ro','B','P'].includes(key);
     add(label,'small',publication?'Published geometry or load basis':'Declared benchmark input');
-    control.oninput=()=>onEdit(key,options?control.value:control.value===''?null:control.valueAsNumber);
+    control.oninput=()=>onEdit(key,controlValue(control,options,array));
   }
 }
 function renderTable(table,caseData,values,modified){
@@ -73,7 +80,7 @@ function renderTable(table,caseData,values,modified){
 }
 function download(doc,fixture,input,result,modified){
   const rows=compareRows(fixture,result.values).map(r=>modified?{...r,withinTarget:null}:r);
-  const content={schema:'fea-benchmark-receipt/1',catalog:CATALOG_VERSION,case:fixture,appliedInputs:input,modified,rows,diagnostics:result.diagnostics,...(result.profile?{contactProfile:result.profile}:{})};
+  const content={...(result.history?{serviceHistory:result.history}:{}),schema:'fea-benchmark-receipt/1',catalog:CATALOG_VERSION,case:fixture,appliedInputs:input,modified,rows,diagnostics:result.diagnostics,...(result.profile?{contactProfile:result.profile}:{})};
   const url=URL.createObjectURL(new Blob([JSON.stringify(content,null,2)],{type:'application/json'}));
   const a=doc.createElement('a');a.href=url;a.download=fixture.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),0);
 }
@@ -83,7 +90,11 @@ export function renderFEABenchmarksTab(container){
   const doc=root.ownerDocument;
   let fixture,input,modified,result;
   for(const [id,name] of Object.entries(modules))add(module,'option',name).value=id;
-  const draw=()=>geometry.replaceChildren(fixture.module==='annulus'?diagram(doc,fixture.solver,input):installationFigure(doc,input,result));
+  const draw=()=>{
+    const isSlip=['rotation','combined'].includes(fixture.module);
+    const view=fixture.module==='annulus'?diagram(doc,fixture.solver,input):isSlip?slipFigure(doc,result,fixture.module==='combined'):installationFigure(doc,input,result);
+    geometry.replaceChildren(view);
+  };
   const runner=createRunner(resultData=>{
     run.disabled=false;cancel.disabled=true;
     if(resultData.error){status.textContent=resultData.error;return;}
@@ -102,9 +113,9 @@ export function renderFEABenchmarksTab(container){
     meta.replaceChildren(doc.createTextNode(fixture.evidence+' · '+fixture.id+' · Catalog '+CATALOG_VERSION+' · '));
     const source=add(meta,'a',fixture.solver.startsWith('cl-')?'CL-A1 workspace':'Published reference');
     source.href=new URL(fixture.source,import.meta.url).href;source.target='_blank';source.rel='noopener';
-    scope.textContent=fixture.scope;
+    scope.textContent=fixture.scope+(fixture.installationCase?' Installation: '+fixture.installationCase+'.':'');
     renderInputs(inputs,fixture,input,(key,value)=>{
-      input[key]=value;modified=Object.keys(input).some(k=>input[k]!==fixture.input[k]);
+      input[key]=value;modified=Object.keys(input).some(k=>JSON.stringify(input[k])!==JSON.stringify(fixture.input[k]));
       clear(modified?'What-if inputs; run again to calculate.':'Original inputs restored; run to calculate.');
     });
     clear('Case selected. Run benchmark to calculate.');

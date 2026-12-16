@@ -8,6 +8,9 @@ import {solveAnnulus as pressure} from '../converters/engineering-calculations/s
 import {solveSplit} from '../converters/engineering-calculations/supports/cl-a1/split-continuum.mjs';
 import {solveContact} from '../converters/engineering-calculations/supports/cl-a1/contact-continuum.mjs';
 import {splitResult,normalResult} from '../converters/engineering-calculations/fea-benchmarks/installation-result.mjs';
+import {solveFriction} from '../converters/engineering-calculations/supports/cl-a1/friction-continuum.mjs';
+import {solveVector} from '../converters/engineering-calculations/supports/cl-a1/vector-friction.mjs';
+import {slipResult} from '../converters/engineering-calculations/fea-benchmarks/slip-result.mjs';
 const require=createRequire(import.meta.url);
 const {solveAnnulus:platen}=require('../converters/engineering-calculations/supports/pu-a1-external/annulus-elasticity.js');
 const asset=(path)=>readFile(new URL('../'+path,import.meta.url));
@@ -15,7 +18,7 @@ const base='converters/engineering-calculations/';
 const support=base+'supports/pu-a1-external/';
 const fixtures=builtInCases();
 test('seven unique case selections, independent copies and blank-input rejection',()=>{
-  assert.equal(fixtures.length,13);assert.equal(new Set(fixtures.map(x=>x.id)).size,13);
+  assert.equal(fixtures.length,25);assert.equal(new Set(fixtures.map(x=>x.id)).size,25);
   const third=builtInCases()[2];third.input.ri=0;
   assert.notEqual(builtInCases()[2].input.ri,0);
   assert.throws(()=>checkInputs(third.solver,{...third.input,ri:null}),/finite/);
@@ -60,7 +63,7 @@ test('zero reference has absolute delta, no percentage or accuracy score',()=>{
 });
 test('root and Pages mirror files match, including the classic worker dependency',async()=>{
   const dir=base+'fea-benchmarks/';
-  const files=['core/engineering-tabs-extension.js',support+'annulus-elasticity.js',...['catalog.mjs','comparison.mjs','cl-installation-cases.mjs','installation-result.mjs','installation-figure.mjs','installation-worker.mjs','model-diagram.mjs','platen-worker.js','pressure-worker.mjs','runner.mjs','tab.css','tab.mjs'].map(x=>dir+x)];
+  const files=['core/engineering-tabs-extension.js',support+'annulus-elasticity.js',...['catalog.mjs','comparison.mjs','cl-installation-cases.mjs','cl-slip-cases.mjs','slip-worker.mjs','slip-result.mjs','slip-figure.mjs','installation-result.mjs','installation-figure.mjs','installation-worker.mjs','model-diagram.mjs','platen-worker.js','pressure-worker.mjs','runner.mjs','tab.css','tab.mjs'].map(x=>dir+x)];
   for(const p of files)assert.deepEqual(await asset(p),await asset('docs/'+p),p);
   assert.match(String(await asset(files[0])),/id: 'fea-benchmarks'/);
 });
@@ -108,4 +111,51 @@ test('diagnostic values with no reference are not compared with zero',()=>{
   const f=fixtures.find(x=>x.id==='CL-NORMAL-SYMMETRIC');
   const [row]=compareRows(f,{normal:5});
   assert.equal(row.value,null);assert.equal(row.delta,null);assert.equal(row.percent,null);
+});
+
+test('signed slip paths re-solve the exact catalog closure and obey one Coulomb cap',()=>{
+  const by={};
+  for(const f of fixtures.filter(x=>x.installationCase)){
+    const installation=fixtures.find(x=>x.id===f.installationCase);
+    for(const [key,v] of Object.entries(installation.input))if(key!=='integration')assert.equal(f.input[key],v,key);
+    const baseline=solveContact(installation.input);
+    const r=(f.solver==='cl-combined'?solveVector:solveFriction)(f.input);
+    const adapted=slipResult(r,f.solver);
+    by[f.id]=adapted;
+    assert.deepEqual(r.base.bolts.map(b=>b.force),baseline.bolts.map(b=>b.force));
+    assert.deepEqual(r.base.contact.map(p=>p.force),baseline.contact.map(p=>p.force));
+    const completed=r.steps.filter(s=>s.accepted);
+    if(f.id.endsWith('-OPEN')){
+      assert.equal(completed.length,0);assert.ok(adapted.warning);
+      assert.equal(adapted.values.peakTorque,null);assert.equal(adapted.values.openTraction,null);
+      continue;
+    }
+    if(f.id.endsWith('LOW-CLOSURE')){
+      assert.equal(r.converged,false);
+      assert.ok(completed.length>0 && completed.length<f.input.history.length);
+      assert.equal(adapted.history.at(-1).accepted,false);
+      assert.equal(adapted.history.at(-1).torque,null);
+    }else assert.equal(r.converged,true,f.id);
+    let previous=-1e-8;
+    for(const s of completed){
+      assert.ok(s.cumulativeDissipation>=previous-1e-7);
+      previous=s.cumulativeDissipation;
+      assert.ok(Math.abs(s.torque+s.driveMoment)<.3);
+      if(f.solver==='cl-combined')assert.ok(Math.abs(s.axialDrive+s.axialClampReaction)<.05);
+      for(const p of s.traction){
+        const magnitude=Array.isArray(p.force)?Math.hypot(...p.force):Math.abs(p.force);
+        assert.ok(magnitude<=f.input.mu*p.normal+.002);
+        if(p.gap>=0||p.normal===0)assert.ok(magnitude<=1e-9,f.id);
+      }
+    }
+    if(f.id.endsWith('PARTIAL'))assert.ok(adapted.diagnostics.openSamples>0 && adapted.values.openTraction===0);
+    if(f.id.endsWith('ZERO-MU'))assert.equal(adapted.values.peakTorque+adapted.values.dissipation,0);
+  }
+  const rotation=by['CL-ROT-REVERSE'].history;
+  assert.ok(rotation[2].torque*rotation[4].torque<0,'reversal changes torque sign');
+  const combinedRotation=by['CL-COMB-ROTATION'].history;
+  assert.equal(rotation.length,combinedRotation.length);
+  for(let i=0;i<rotation.length;i++)assert.ok(Math.abs(rotation[i].torque-combinedRotation[i].torque)<.001);
+  assert.ok(by['CL-COMB-AXIAL'].values.peakTorque<.01);
+  assert.ok(by['CL-COMB-MIXED'].values.peakAxial>0&&by['CL-COMB-MIXED'].values.peakTorque>0);
 });

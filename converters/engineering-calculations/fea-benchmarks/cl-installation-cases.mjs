@@ -37,6 +37,8 @@ export function installationCases(){
     normal('CL-NORMAL-SYMMETRIC','CL-A1 · Symmetric closure',{}, {symmetric:true}),
     normal('CL-NORMAL-UNEQUAL','CL-A1 · Unequal closure',{closeLeft:1.1,closeRight:.9}),
     normal('CL-NORMAL-OPEN','CL-A1 · Unloaded open split',{closeLeft:0,closeRight:0},{open:true}),
+    normal('CL-NORMAL-PARTIAL','CL-A1 · Partial closure for slip replay',{closeLeft:.5,closeRight:.5},{symmetric:true}),
+    normal('CL-NORMAL-LOW-CLOSURE','CL-A1 · Low closure for slip replay',{closeLeft:.25,closeRight:.25},{symmetric:true}),
     normal('CL-NORMAL-SEGMENT','CL-A1 · Symmetric closure · segment integration',{integration:'segment'},{symmetric:true}),
   ];
 }
