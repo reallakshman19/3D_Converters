@@ -2,7 +2,7 @@
 
 ## 0. PR Mission Control
 - PR460 draft, unmerged; branch feat/pu-a1-mechanism-benchmark-b7-b9; base fe86cd0e9e64758dd0b927da21e2b62d3fba2840; previous tested head 072b6038f625e6f7149f9b4c15ffc3a2639f7434.
-- Current stage: consolidated physical source replay / three-level internal review; actual 55/55 prior CI, new candidate CI pending. Solver prefix unchanged. Next: verify new CI, obtain equivalent bare U-bolt preload/slip and nut-seat data; external independent review remains open.
+- Current stage: consolidated physical source replay / three-level internal review; actual exact-production-head 57/57 Chromium CI and 59/59 computation assertions. Solver prefix unchanged. Next: obtain equivalent bare U-bolt preload/slip and nut-seat data; external independent review remains open.
 - Handover: new conditional steel-ring strain comparisons with explicit nominal E, four genuine torque-slip observations, source limitations and three FEA domain comparisons. Highest risk: no equivalent full assembly experiment. Do not merge without Approved.
 
 ## 1. Engineering intent
@@ -58,3 +58,27 @@ EXT-B7: three measured elastic curves and measured retained load. EXT-B8: four t
 3. Investigate signed strain vs source three-dimensional gauge response and coupon E; no fit; three steel shell cases.
 4. Recover three actual nut-seat profiles or commission instrumented test with explicit load and tilt; source gaps remain transparent.
 5. Independent three-level review with min five critical and two general falsifiers; candidate closure without merge.
+
+## 8. Exact candidate browser verification and three-level reviewer handover
+Production checkpoint 2103a20f25368225429b5fb3732771d2dfefd792. Run 49717720985, job 153153438966, artifact 16962656486. Actual scoped job completed success, bundle consistency and real Chromium step passed. Downloaded ZIP CRC and SHA-256 79d96d8cef722b0ca1f0fb58594e705b84dfe947eb81b910c5520a80b80fff93 verified against GitHub artifact digest. 57/57 browser assertions; 59/59 component assertions; 42 numerical comparisons (15 previous reference rows, 12 additional analytical, 3 conditional composite, 12 conditional steel), 19 observation-only entries; 61 exported CSV rows and exactly 19 blanks in app column. Exported JSON identical to execution results; desktop/mobile parity and zero page errors. Screenshots desktop 1440×5577, mobile 390×13351. Drive copy verified SHA-256 identical: https://drive.google.com/file/d/18eENQgLeoveKxFLsTZ0Vf1i0iNTBZ2Na/view. Reviewed desktop screenshot; mobile browser assertions pass, but long vertical table content remains a usability improvement (not evidence of defect in mechanics).
+
+### Living status and issue register
+| Item | Status | Evidence |
+|---|---|---|
+| Exact-head browser, data exports | VALIDATED | 57/57; CRC, SHA-256 and desktop/mobile parity |
+| Core engineering method observation | VALIDATED | 59/59 checks, signed inner stress observation exactly preserves original function outputs |
+| Iowa curved U-bolt physical replay | INVESTIGATING | Retained leg force absent; double-nut specimen has no strain series |
+| Rotational slip experiments | IN_PROGRESS | 4 torsional measurements, non-equivalent band clamp; no normal force or independent friction |
+| Steel ring physical benchmark | VALIDATED comparison only | 12 conditional readings, model overpredicts 12.06–22.25%; ≈0.39% below source nominal ANSYS strain; no fitted modulus |
+| Nut-seat contact profiles | INVESTIGATING | Same-interface measured profiles not recovered |
+| Independent third-party review | NOT_STARTED | Internal three-level source/code/evidence audit done; reviewer packet below |
+
+### Independent reviewer assignment (read-only, no merge authorization)
+Reconcile against production checkpoint 2103a20f25368225429b5fb3732771d2dfefd792 and exact CI artifact, not a newer untested candidate. Read main solver and benchmark adapter; open source Table 2 in 2024 steel-ring calibration paper and Table I in torque-slip study. Level 1: independently exercise desktop and 390 px mobile, keyboard, methods links, observation-only rows and JSON/CSV roundtrip. Level 2: independently reconcile all 42 numerical records and 19 observation records, confirm source identities, units, six paired torque/preload interpretations, 12 steel readings from only two rings/two load levels, missing normal force/retained preload and no silently fitted inputs. Level 3: independently derive Lamé, ring-force Fourier model and measured hoop strain projection, annular seat pressure and C01/C02/C03 action equations; verify that the read-only instrument captures the actual inner fibre and leaves all original outputs unchanged. Distinguish nominal E=200 GPa and source effective E derived from calibration. Reconcile 0.39% nominal FEA difference with 12–22% measured discrepancies; challenge sign, force convention, gauge conversion, axial strain, finite contact patch, shell dimensionality and width. Check at least five critical falsifiers (source equivalence, no circular calibration, load-path identity, solver invariance, failure-vs-observation semantics) and two general falsifiers (browser/export parity, provenance/unique identities). Report disagreements, independently calculated evidence and recommended priority; do not claim full-assembly capacity or merge. 
+
+### Reconciled next five work packages
+1. Source-matched curved U-bolt elastic replay: 3 curves, independently retained preload, gauge coordinates and geometry; contact source authors if owner authorizes or prepare actual fixture protocol.
+2. Bare U-bolt rotation: 4 applicable configurations with independent normal resultant, friction and measured onset/rotation; do not use band-clamp screw torque as U-bolt force.
+3. Steel ring/shell: resolve signed hoop/bridge/E sensitivity; 3 independent matched steel shell cases; report pressure, width, contact and axial effects separately.
+4. Nut-seat mechanics: 3 measured same-interface pressure profiles with force and tilt; distinguish full/partial contact and elastic seat stiffness.
+5. Independent three-level review of actual candidate and evidence; minimum five critical and two general falsifier families, report residual physical uncertainty, candidate closure only when evidence supports it; never merge without Approved.
