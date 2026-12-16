@@ -5020,6 +5020,84 @@ function solveAnnulus(o){
 }
 if(typeof module!=='undefined')module.exports={solveAnnulus};
 
+/* Targeted source measurement reconciliation. No fitted modulus or new solver.
+ * Original immutable records remain unchanged. Supplemental observations are separate. */
+const PUAccuracy=(()=>{
+'use strict';
+const steelSource={url:'https://dirros.openscience.si/Dokument.php?id=27112&lang=slv',locator:'Xu et al. (2024), §2.2 Eqs 3–10; §2.3 Table 2, Table 3, Eqs 11–13',nu:0.3,gaugeFactor:2.16,nominalE_MPa:200000,gaugeOffsetFromMidHeight_mm:15,sourceNominalFEA:{load_N:16000,hoop_microstrain:144,verticalMagnitude_microstrain:53},sourceCalibratedFEA:{E_MPa:236000,hoop_microstrain:122,verticalMagnitude_microstrain:45,reportedBridge_microstrain:128},scope:'Table 2 bridge readings, not isolated hoop strain. Eq. 10 assumes transverse Poisson strain. Raw individual vertical strain, signed FEA vertical component and independently measured steel E not available. Reported effective modulus derives from calibration data, not an independent input. Source prose gives magnitudes; retain both sign interpretations; inferred negative vertical sign is consistent with reported 128 µε. No fitted replacement.'};
+const series=[
+ ['A',1,12000,[88,-39,-33]],['A',1,16000,[119,-50,-44]],
+ ['A',2,12000,[-32,88,-37]],['A',2,16000,[-44,118,-49]],
+ ['A',3,12000,[-34,-35,93.8]],['A',3,16000,[-49,-49,127]],
+ ['B',1,12000,[94,-38,-35]],['B',1,16000,[125,-52,-47]],
+ ['B',2,12000,[-35,96,-40]],['B',2,16000,[-48,128,-53]],
+ ['B',3,12000,[-36,-33,92]],['B',3,16000,[-48,-46,122]]
+];
+function bridge(hoop,vertical,nu){
+ if(![hoop,vertical,nu].every(Number.isFinite)||nu<=-1||nu>=.5)throw Error('Explicit signed strains and Poisson ratio required');
+ return (hoop-vertical)/(1+nu);
+}
+function voltageToBridge(ratio,k,nu){if(!Number.isFinite(ratio)||!Number.isFinite(k)||k<=0)throw Error('Explicit bridge voltage and gauge factor required');return bridge(2*ratio/k,0,nu);}
+function steelAudit(w){
+ const a=w.indexOf('function carrierAudit('),b=w.indexOf('function sectionChecks(',a);
+ if(a<0||b<=a)throw Error('Production carrier observation anchors changed');
+ const original=w.slice(a,b),anchor='let wmin=Infinity',start='function carrierAudit(c,contacts){',end='return out;\n}';
+ if(!original.includes(anchor)||!original.includes(start)||!original.includes(end))throw Error('Production carrier observation anchors changed');
+ const plain=new Function(original+';return carrierAudit')();
+ const observed=new Function(original.replace(start,start+'let signedGauge=null;').replace(anchor,`signedGauge=[0,2*Math.PI/3,-2*Math.PI/3].map(angle=>{let M=0,N=n0;for(const v of modes){const co=Math.cos(v.n*angle),si=Math.sin(v.n*angle);M+=v.mc*co+v.ms*si;N+=v.nc*co+v.ns*si;}return {angle_rad:angle,hoop_MPa:N/ar-M/z};});`+anchor).replace(end,'return {...out,signedGauge};\n}')+';return carrierAudit')();
+ const nu=steelSource.nu,E=steelSource.nominalE_MPa,states={},checks=[];
+ const check=(id,pass)=>checks.push({id,pass:!!pass});
+ for(const P of [12000,16000]){
+  const c={geometry:{carrier_od:1200,carrierWall:55,carrierWidth:200,carrierHarmonics:128,carrierPi:0,carrierPo:0,carrierPressureEnds:'Open ends'},materials:{carrierE:E}},contacts=[{x:600,y:0,normal:P,tangent:0},{x:-600,y:0,normal:P,tangent:0}];
+  const raw=plain(c,contacts),{signedGauge,...rest}=observed(c,contacts);
+  check('unchanged-production-'+P,JSON.stringify(raw)===JSON.stringify(rest));
+  states[P]=signedGauge.map(s=>{const hoop=s.hoop_MPa/E*1e6,vertical=-nu*hoop;return {...s,hoop_microstrain:hoop,vertical_microstrain_assumed:vertical,bridge_microstrain:bridge(hoop,vertical,nu),axialStressBasis:'Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.'};});
+  check('signed-surface-'+P,states[P][0].hoop_microstrain>0&&states[P].slice(1).every(s=>s.hoop_microstrain<0));
+  check('symmetry-'+P,Math.abs(states[P][1].hoop_microstrain-states[P][2].hoop_microstrain)<1e-9);
+  check('bridge-uniaxial-'+P,states[P].every(s=>Math.abs(s.bridge_microstrain-s.hoop_microstrain)<1e-10));
+ }
+ const rows=series.map(([ring,loaded,P,readings])=>({id:'STEEL-'+ring+'-MP'+loaded+'-'+P/1000,ring,loadedGauge:'MP'+loaded,load_N:P,source:steelSource.url,locator:steelSource.locator,gauges:readings.map((reference,j)=>{const position=(j+1-loaded+3)%3,p=states[P][position],app=p.bridge_microstrain;return {gauge:'MP'+(j+1),loadedAxis:position===0,angle_deg:[0,120,-120][position],reference_microstrain:reference,...p,app_microstrain:app,error_pct:100*(app-reference)/Math.abs(reference),basis:'Conditional signed bridge projection; axial response assumed.'};})}));
+ const nominal=steelSource.sourceNominalFEA,cal=steelSource.sourceCalibratedFEA;
+ const signs=x=>({positiveVertical_microstrain:bridge(x.hoop_microstrain,x.verticalMagnitude_microstrain,nu),negativeVertical_microstrain:bridge(x.hoop_microstrain,-x.verticalMagnitude_microstrain,nu)});
+ const sourceFEA={nominal200GPa:signs(nominal),calibrated236GPa:signs(cal),reportedCalibratedBridge_microstrain:128,nominalComparisonScope:'Different output: raw nominal FEA hoop 144 µε is not an independent measured bridge output; 236 GPa was inferred from these measurements.'};
+ check('load-linearity',states[12000].every((s,j)=>Math.abs(states[16000][j].bridge_microstrain/s.bridge_microstrain-4/3)<1e-10));
+ check('thermal-common-mode',Math.abs(bridge(120+30,-40+30,nu)-bridge(120,-40,nu))<1e-10);
+ check('voltage-equation',Math.abs(voltageToBridge(steelSource.gaugeFactor/2*(120-(-40))*1e-6,steelSource.gaugeFactor,nu)*1e6-bridge(120,-40,nu))<1e-10);
+ check('signed-compression',bridge(-100,30,nu)<0);
+ check('calibrated-sign-reconciliation',Math.abs(sourceFEA.calibrated236GPa.negativeVertical_microstrain-128)<1);
+ check('unique-source-identities',new Set(rows.map(r=>r.id)).size===12&&rows.flatMap(r=>r.gauges).length===36);
+ check('no-fit',E===200000&&nu===.3&&rows.every(r=>r.gauges.every(g=>Number.isFinite(g.error_pct))));
+ return {schema:'PU-A1-signed-bridge-audit-1',source:steelSource,sourceFEA,rows,checks,passed:checks.filter(c=>c.pass).length,total:checks.length,scope:'12 original loaded-axis records + 24 simultaneous off-axis source readings. Supplemental companion observations; original record predictions unchanged. No calibrated E or assumed measured axial strain.'};
+}
+function preloadAudit(c,resolve){
+ const variants=['table','prose'].map(interpretation=>{const torque=interpretation==='table'?c.tableTorque_Nm:c.proseTorque_Nm,app=resolve(c,torque).app_kN;return {interpretation,torque_Nm:torque,app_kN:app,measured_kN:c.measured_kN,publishedTheory_kN:c.publishedTheory_kN,theoryDifference_kN:app-c.publishedTheory_kN,roundingConsistent:Math.abs(app-c.publishedTheory_kN)<=.0500000001,error_pct:100*(app-c.measured_kN)/c.measured_kN};});
+ return {schema:'PU-A1-preload-source-reconciliation-1',caseId:c.id,source:'https://eprints.whiterose.ac.uk/id/eprint/9172/1/15_Marshall_et_al_bolted_joints_Strain_2006_pre-submit.pdf',locator:'§5.1, Eq. 5, Table 1',variants,sourceConflict:true,measurementBasis:'Ultrasonically integrated interplate clamping load, not direct retained U-bolt leg tension.',scope:'Prose torque is consistent with published theoretical column to its reported rounding. Table labels conflict; both retained. No fitted K and no claim that one interpretation is the actual experimental torque.'};
+}
+function mountMeasured({panel,el,table}){
+ const box=el('details');box.id='ext-measured-preload';box.append(el('summary','Measured retained leg forces — explicit RG input transfer'),el('p','Enter independently measured retained forces after tightening/locking. This is an explicit initial force-target scenario, not reconstruction of the actual installed contact state. It reuses existing RG individual overrides; no inferred common force or nut factor. Do not transfer Sheffield straight-bolt measurements as U-bolt leg forces.'));
+ const fields=el('div');fields.className='fields';
+ function field(id,label,type){const l=el('label',label);l.className='field';const e=el('input');e.type=type;e.id=id;if(type==='number'){e.step='any';e.min='0';}l.append(e);fields.append(l);return e;}
+ const left=field('ext-retained-left','Measured left retained force (N)','number'),right=field('ext-retained-right','Measured right retained force (N)','number'),ul=field('ext-retained-left-u','Left force uncertainty ±N (optional)','number'),ur=field('ext-retained-right-u','Right force uncertainty ±N (optional)','number'),source=field('ext-retained-source','Measurement / calibration reference','text'),stage=field('ext-retained-stage','Measurement condition / time (optional)','text');
+ const preview=el('div'),apply=el('button','Apply measured force targets to RG'),status=el('p');apply.type='button';apply.id='ext-apply-measured';status.id='ext-measured-status';status.setAttribute('aria-live','polite');
+ const parse=e=>e.value.trim()===''?null:Number(e.value);
+ function draft(){const forces=[parse(left),parse(right)],uncertainty=[parse(ul),parse(ur)];return {forces,uncertainty,source:source.value.trim(),condition:stage.value.trim()||null,valid:forces.every(v=>Number.isFinite(v)&&v>=0)&&uncertainty.every(v=>v===null||Number.isFinite(v)&&v>=0)&&!!source.value.trim()};}
+ function refresh(){const q=draft();preview.replaceChildren();apply.disabled=!q.valid;
+  if(!q.valid){preview.append(el('p','Enter both nonnegative measured forces and their source. Unknown uncertainty remains blank.'));return;}
+  preview.append(table(['Leg','Measured force (N)','Measurement uncertainty (N)'],[['Left',q.forces[0],q.uncertainty[0]??'Unknown'],['Right',q.forces[1],q.uncertainty[1]??'Unknown']]),el('p','Total = '+(q.forces[0]+q.forces[1])+' N; L − R = '+(q.forces[0]-q.forces[1])+' N. Applying replaces RG target overrides and uses its simultaneous target scenario; existing RG result is invalidated. Original benchmark records are unaffected.'));
+ }
+ for(const e of [left,right,ul,ur,source,stage])e.addEventListener('input',()=>{status.textContent='';refresh();});
+ apply.onclick=()=>{const q=draft();if(!q.valid)return;try{
+  const prior=RGWorkspace.getCase()||RGWorkspace.designSnapshot(),before=RG.preload(prior).targets;
+  const receipt={schema:'PU-A1-measured-retained-transfer-1',sourceCase:q.source,revision:prior.revision,force_N:q.forces,sourceInputs:{measurementReference:q.source,condition:q.condition,uncertainty_N:q.uncertainty,previousTargets_N:before},installedState:null,destination:'RG simultaneous target-force scenario; actual installed state not established',measurementBasis:'Owner-entered independent retained leg force; uncertainty is provenance, not a solver load adjustment'};
+  RGWorkspace.applyPreloadScenario(q.forces,receipt);
+  const after=RGWorkspace.getCase();status.textContent='Applied L/R target forces '+RG.preload(after).targets.join(' / ')+' N. Open Rotational Grip FEA and calculate; compare achieved installation forces separately. Source retained in case and result JSON.';
+ }catch(err){status.textContent='Unable to apply: '+err.message;}};
+ box.append(fields,preview,apply,status);refresh();panel.append(box);return box;
+}
+return {steelAudit,steelSource,series,bridge,voltageToBridge,preloadAudit,mountMeasured};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=PUAccuracy;
+
 /* Desktop-first SVG explanations. Geometry and labels are read from immutable benchmark records.
  * No solver, inferred fixture dimensions, or physical acceptance decision in this module. */
 const PURecordDiagram=(()=>{
@@ -5259,6 +5337,8 @@ function mount({panel,data,snapshot,el,table,calculate,slip,pressure,runMechanis
   body.append(el('h4','Reference, recorded result and live check'),wrap(table(['Quantity','Value'],[['Reference / published '+r.quantity,textNum(r.reference)+' '+r.unit],['Recorded app result (tested checkpoint)',textNum(r.recordedApp)+' '+r.unit],['Recorded signed error vs reference',r.reference===0?'Undefined for zero reference':textNum(signed(r.recordedApp,r.reference))+' %'],['Live rerun',receipt?textNum(observed)+' '+r.unit:'Not run'],['Signed error vs reference',receipt?(err===null?'Undefined for zero reference':textNum(err)+' %'):'Not run'],['Difference vs recorded app',receipt?textNum(receipt.deltaFromRecorded)+' '+r.unit:'Not run']])));
   if(receipt){body.append(line('Replay interpretation',receipt.reproduced?'Exact recorded numerical result reproduced; source applicability and external discrepancy are unchanged.':'Recorded value or fixture differs from this rerun. Inspect before treating as reproduced.'),line('Physical interpretation',r.basis.startsWith('Conditional')?'Conditional comparison only; a reproduced calculation is not an experimental acceptance.':'Component-level calculation check only; no complete PU-A1 capacity validation.'));const d=el('details');d.append(el('summary','Live calculation output / intermediate values'),el('pre',JSON.stringify(receipt.calculation,null,2)));d.lastChild.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere';body.append(d);}
   if(r.trial){const t=r.trial,d=el('div'),short=v=>Number.isFinite(v)?Number(v.toPrecision(7)).toString():'Not assessed';d.className='notice pu-continuum-trial';d.append(el('h4','Independent continuum research — not production capacity'),line('Trial inputs','Plane stress; ν = '+t.inputs.nu+'; contact half-angle '+t.inputs.patch_deg+'°; '+t.inputs.nr+' × '+t.inputs.nt+' Q4 mesh. These are explicit unmeasured sensitivity trials, not fitted defaults.'),wrap(table(['Surface / model','Measured (mm)','Trial (mm)','Signed discrepancy'],[['Outer',short(t.outerMeasured_mm),short(t.trialPlaneStressOuter_mm),short(t.outerError_pct)+' %'],['Inner',short(t.innerMeasured_mm),short(t.trialPlaneStressInner_mm),short(t.innerError_pct)+' %']])),line('24 sensitivity configurations across two rings','This ring outer range '+t.trialOuterRange_mm.map(short).join(' – ')+' mm; inner range '+t.trialInnerRange_mm.map(short).join(' – ')+' mm.'),line('Research scope',t.model.scope),a('Independent continuum source',t.model.methodUrl),document.createTextNode(' · '),a('Research receipt',t.model.receiptUrl));if(receipt?.calculation?.continuumTrial)d.append(line('Live trial outer / inner',short(receipt.calculation.continuumTrial.outer_mm)+' / '+short(receipt.calculation.continuumTrial.inner_mm)+' mm'));visual.append(d);}
+  if(r.id.startsWith('STEEL-')){const q=receipt?.calculation?.gaugeAudit,sec=el('div');sec.className='notice pu-gauge-audit';sec.append(el('h4','Signed full-bridge measurement audit'),el('p','The source uses hoop and vertical gauges. Bridge-equivalent strain = (εh − εv)/(1 + ν); uniaxial hoop stress is only the existing assumption. Independent axial strain is unknown. Reported calibrated modulus is not used.'),el('p','Two companion gauges are 120° apart from the loaded gauge; signed compression must not be replaced with an absolute stress envelope.'));if(q)sec.append(wrap(table(['Gauge','Angle','Source bridge µε','Live bridge µε','Signed error %'],q.gauges.map(g=>[g.gauge,g.angle_deg,g.reference_microstrain,Number(g.app_microstrain.toPrecision(7)),Number(g.error_pct.toPrecision(5))]))),el('p','Companion measurements are supplemental checks; original archived records and nominal predictions are unchanged.'));else sec.append(el('p','Check loaded record to replay all three signed gauge positions.'));visual.append(sec);}
+  if(r.kind==='preload'){const q=receipt?.calculation?.sourceAudit,sec=el('div');sec.className='notice pu-preload-audit';sec.append(el('h4','Source torque reconciliation'),el('p','Table 1 and §5.1 use conflicting torque labels. The published theoretical column matches the prose torque at K=0.2 to its rounding. Both interpretations remain conditional. The reference is integrated interplate load, not measured retained U-bolt leg tension.'));if(q)sec.append(wrap(table(['Source label','Torque N·m','Calculated kN','Theory rounding consistent'],q.variants.map(v=>[v.interpretation,v.torque_Nm,Number(v.app_kN.toPrecision(7)),v.roundingConsistent?'Yes':'No']))));visual.append(sec);}
   if(r.recordedDetails){const d=el('details');d.append(el('summary','Original benchmark intermediate values and assumptions'),el('pre',JSON.stringify(r.recordedDetails,null,2)));d.lastChild.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere';body.append(d);}
  }
  function loadId(id){const r=byId.get(id);if(!r)return;revision++;loaded=copy(r);receipt=null;select.value=id;load.disabled=false;save.disabled=false;check.disabled=r.kind==='observation';status.textContent=r.kind==='observation'?'Loaded observation '+id+' — no comparable calculation.':'Loaded '+id+' — exact source fixture, ready to check.';render();}
@@ -5267,11 +5347,11 @@ function mount({panel,data,snapshot,el,table,calculate,slip,pressure,runMechanis
  async function replay(){
   if(!loaded||loaded.kind==='observation')return;const token=++revision,r=copy(loaded);receipt=null;check.disabled=true;save.disabled=true;status.textContent='Checking '+r.id+' with current production routine…';render();
   try{let actual,app,inputsMatch=true;
-   if(r.kind==='preload'){actual=calculate(r.fixture,r.inputs.torque_Nm);app=actual.app_kN;}
+   if(r.kind==='preload'){actual=calculate(r.fixture,r.inputs.torque_Nm);app=actual.app_kN;actual={...actual,sourceAudit:PUAccuracy.preloadAudit(r.fixture,calculate)};}
    else if(r.kind==='slip'){actual=slip(r.fixture);app=actual.sourceFactored_lbft;}
    else if(r.kind==='pressure'){[actual]=await pressure([r.fixture]);app=actual.app_psi;}
    else if(r.kind==='cast'){const run=await runCast(r.id,r.trial);actual=run.row;app=actual.app;inputsMatch=exact(actual.inputs,r.inputs)&&actual.reference===r.reference;actual={...actual,continuumTrial:run.continuumTrial};}
-   else {const suite=await runMechanisms();actual=suite.rows.find(x=>x.id===r.id);if(!actual)throw Error('Record missing in current mechanism run');app=actual.app;inputsMatch=exact(actual.inputs,r.inputs)&&actual.reference===r.reference;actual={...actual,suiteChecks:{passed:suite.passed,total:suite.total}};}
+   else {const suite=await runMechanisms();actual=suite.rows.find(x=>x.id===r.id);if(!actual)throw Error('Record missing in current mechanism run');app=actual.app;inputsMatch=exact(actual.inputs,r.inputs)&&actual.reference===r.reference;actual={...actual,suiteChecks:{passed:suite.passed,total:suite.total},...(r.id.startsWith('STEEL-')?{gaugeAudit:suite.gaugeAudit.rows.find(x=>x.id===r.id),bridgeSource:suite.gaugeAudit.source,sourceFEA:suite.gaugeAudit.sourceFEA}:{})};}
    if(!Number.isFinite(app))throw Error('Non-finite live calculation');
    if(token!==revision)return;receipt={schema:'PU-A1-record-check-1',recordId:r.id,app,reference:r.reference,externalError_pct:signed(app,r.reference),recordedApp:r.recordedApp,deltaFromRecorded:app-r.recordedApp,inputsMatch,reproduced:inputsMatch&&app===r.recordedApp,calculation:actual,checkedAt:new Date().toISOString()};
    status.textContent=receipt.reproduced?'Checked '+r.id+' — recorded numerical result reproduced.':'Checked '+r.id+' — discrepancy from recorded calculation. Review inputs and output.';render();
@@ -5308,6 +5388,7 @@ const snapshot=JSON.parse(document.getElementById('pu-ext-records').textContent)
 const inspector=PURecordInspector.mount({panel,data,snapshot,el,table,calculate,slip,pressure,runMechanisms,runCast,download});
 // Keep the compact inspector ahead of the long comparison tables.
 panel.insertBefore(document.getElementById('ext-record-inspector'),scroll);
+const measured=PUAccuracy.mountMeasured({panel,el,table});panel.insertBefore(measured,scroll);
 function caseLink(c){const a=el('a',c.id);a.href=c.url||data.sources.find(s=>s.id===c.source).url;a.target='_blank';a.rel='noopener noreferrer';a.title=c.locator||data.sources.find(s=>s.id===c.source).locator;return a;}
 let result=null;
 function calculate(c,torque){if(![c.d_mm,c.K,torque,c.measured_kN].every(Number.isFinite)||c.d_mm<=0||c.K<=0||torque<0||c.measured_kN<=0)throw new Error('Invalid explicit source input');
@@ -5338,8 +5419,9 @@ async function pressure(cases){
 async function runMechanisms(){
  const source=document.getElementById('rg-worker-source').textContent;
  const {benchmark,evidenceRegister}=PUMechanismVerification;
+ const accuracySource='const steelSource='+JSON.stringify(PUAccuracy.steelSource)+';const series='+JSON.stringify(PUAccuracy.series)+';const bridge='+PUAccuracy.bridge.toString()+';'+ 'const voltageToBridge='+PUAccuracy.voltageToBridge.toString()+';const steelAudit='+PUAccuracy.steelAudit.toString()+';';
  // Dedicated benchmark worker, no mutation or blocking of the design workspace.
- const url=URL.createObjectURL(new Blob(['const benchmark='+benchmark.toString()+'; self.onmessage=e=>{try{postMessage({result:benchmark(e.data)})}catch(err){postMessage({error:String(err)})}}'],{type:'text/javascript'}));
+ const url=URL.createObjectURL(new Blob([accuracySource+'const benchmark='+benchmark.toString()+'; self.onmessage=e=>{try{postMessage({result:{...benchmark(e.data),gaugeAudit:steelAudit(e.data)}})}catch(err){postMessage({error:String(err)})}}'],{type:'text/javascript'}));
  let worker;
  try{worker=new Worker(url);const result=await new Promise((resolve,reject)=>{worker.onmessage=e=>e.data.error?reject(Error(e.data.error)):resolve(e.data.result);worker.onerror=e=>reject(Error(e.message));worker.postMessage(source);});return {...result,...evidenceRegister};}
  finally{worker?.terminate();URL.revokeObjectURL(url);}
@@ -5368,7 +5450,7 @@ function castTable(m){
  const d=el('section');d.id='ext-cast-research';d.append(el('h3','Thick-ring physical research — conditional comparisons'),el('p','Separate inner and outer diameter measurements; all six cases exceed the thin-ring model domain. The continuum alternative is a research trial, not a production replacement.'),table(['Case','Outer measured mm','Current app mm','Outer error %','Inner measured mm','Record'],m.rows.map(r=>[link(r.id,r.source),fmt(r.reference,5),fmt(r.app,5),fmt(r.error_pct,2),fmt(r.internalReference_mm,5),inspector.action(r.id)])),el('h3','Additional physical source investigations'),table(['Case','Observation','Limitations','Record'],m.additionalSources.map(r=>[link(r.id,r.url),r.observed,r.limitation,inspector.action(r.id,'Load evidence')])));return d;
 }
 
-async function execute(){const rows=data.cases.map(c=>({...c,table:calculate(c,c.tableTorque_Nm),prose:calculate(c,c.proseTorque_Nm),status:'Conditional — source torque conflict'}));const slipRows=data.slipCases.map(slip),pressureRows=await pressure(data.pressureCases);const mechanism=await runMechanisms(),castResearch=await runCast();return {schema:data.schema,baseline:data.baseline,engine:'RG.preload; frictionReference; embedded RGSolver.carrierAudit (production)',sources:data.sources,rows,slipRows,pressureRows,mechanism,castResearch,traceability:inspector.metadata,fullAssemblyValidated:false,conclusion:'Measured preload, conditional source-lever friction arithmetic and pressure-only FEA verification are separate. No full-system experimental accuracy claim.'};}
+async function execute(){const rows=data.cases.map(c=>({...c,table:calculate(c,c.tableTorque_Nm),prose:calculate(c,c.proseTorque_Nm),status:'Conditional — source torque conflict'}));const slipRows=data.slipCases.map(slip),pressureRows=await pressure(data.pressureCases);const mechanism=await runMechanisms(),castResearch=await runCast();return {schema:data.schema,baseline:data.baseline,engine:'RG.preload; frictionReference; embedded RGSolver.carrierAudit (production)',sources:data.sources,rows,slipRows,pressureRows,mechanism,castResearch,preloadSourceAudit:data.cases.map(c=>PUAccuracy.preloadAudit(c,calculate)),traceability:inspector.metadata,fullAssemblyValidated:false,conclusion:'Measured preload, conditional source-lever friction arithmetic and pressure-only FEA verification are separate. No full-system experimental accuracy claim.'};}
 run.onclick=async()=>{run.disabled=true;save.disabled=csv.disabled=true;try{result=await execute();scroll.replaceChildren(el('h3','Measured preload — ambiguous source torque'),table(['Case','Table torque Nm','App kN','Measured kN','Error %','Prose torque Nm','App kN','Error %','Status','Table record','Prose record'],result.rows.map(r=>[r.id,r.table.torque_Nm,fmt(r.table.app_kN),fmt(r.measured_kN),fmt(r.table.error_pct,2),r.prose.torque_Nm,fmt(r.prose.app_kN),fmt(r.prose.error_pct,2),r.status,inspector.action(r.id+'-table'),inspector.action(r.id+'-prose')])),el('h3','Published analytical rotational slip — source lever only'),table(['Case','App preload lbf','Raw moment lb-ft','Source-factored lb-ft','Published lb-ft','Usage','Error %','Record'],result.slipRows.map(r=>[caseLink(r),fmt(r.appForce_lbf,2),fmt(r.unfactored_lbft,2),fmt(r.sourceFactored_lbft,2),fmt(r.publishedMoment_lbft,2),fmt(r.usage,3),fmt(r.error_pct,3),inspector.action(r.id)])),el('p','Source leg width is the effective lever for this algebraic comparison, not a verified carrier radius. Design factor is applied only in the benchmark adapter.'),el('h3','Published FEA — carrier internal/external pressure'),table(['Case','App hoop psi','Theory psi','FEA psi','App vs FEA %','Scope','Record'],result.pressureRows.map(r=>[caseLink(r),fmt(r.app_psi,3),r.theory_psi,r.fea_psi,fmt(r.fea_error_pct,3),r.status,inspector.action(r.id)])),el('p','Pressure stress only. External-pressure buckling, ring ovalization and saddle stress are not assessed.'));scroll.append(mechanismTable(result.mechanism),castTable(result.castResearch));summary.textContent=`${result.rows.length} measured component rows, ${result.rows.length*2} torque interpretations; ${result.slipRows.length} analytical filing comparisons (2 distinct configurations); ${result.pressureRows.length} FEA stress comparisons (3 distinct configurations). ${result.mechanism.rows.length} additional mechanism comparisons; ${result.castResearch.rows.length} conditional thick-ring comparisons; 0 full-assembly validations.`;save.disabled=csv.disabled=false;}catch(e){result=null;scroll.replaceChildren();summary.textContent='Calculation unavailable: '+e.message;}finally{run.disabled=false;}};
 function download(name,text,type){const u=URL.createObjectURL(new Blob([text],{type}));const a=el('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 save.onclick=()=>{if(result)download('PU-A1-external-benchmarks.json',JSON.stringify(result,null,2),'application/json');};

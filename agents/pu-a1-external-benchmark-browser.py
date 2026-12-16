@@ -101,6 +101,9 @@ with sync_playwright() as p:
  chk('GF13_mechanism_csv',all(any(x['case']==r['id'] and abs(float(x['app'])-r['app'])<1e-8 for x in rows) for r in m['rows']) and all(any(x['case']==r['id'] and x['app']=='' for x in rows) for r in m['physical']))
 
  chk('TR04_csv_provenance',len({r['record_id'] for r in rows})==72 and all(r['source_url'].startswith('https://') and r['source_locator'] and r['tested_commit']==next(c for c in catalog if c['id']==r['record_id']).get('evidence',{'productionCommit':'2103a20f25368225429b5fb3732771d2dfefd792'})['productionCommit'] for r in rows) and all(r['production_method_url'] and r['recorded_app'] for r in rows if r['app']!=''))
+ chk('B15_bridge_bulk',result['mechanism']['gaugeAudit']['passed']==result['mechanism']['gaugeAudit']['total'] and len(result['mechanism']['gaugeAudit']['rows'])==12 and sum(len(r['gauges']) for r in result['mechanism']['gaugeAudit']['rows'])==36)
+ chk('B15_source_signed',all(g['reference_microstrain']*g['app_microstrain']>0 for r in result['mechanism']['gaugeAudit']['rows'] for g in r['gauges']) and all(abs(next(g for g in r['gauges'] if g['loadedAxis'])['app_microstrain']-next(x for x in m['rows'] if x['id']==r['id'])['app'])<1e-10 for r in result['mechanism']['gaugeAudit']['rows']))
+ chk('B16_source_theory',len(result['preloadSourceAudit'])==3 and all(not r['variants'][0]['roundingConsistent'] and r['variants'][1]['roundingConsistent'] and r['sourceConflict'] for r in result['preloadSourceAudit']))
  chk('CAST_bulk',len(result['castResearch']['rows'])==6 and result['castResearch']['passed']==result['castResearch']['total']==38 and len(result['castResearch']['additionalSources'])==5)
  chk('CAST_csv',all(any(x['record_id']==r['id'] and abs(float(x['app'])-r['app'])<1e-10 for x in rows) for r in result['castResearch']['rows']) and all(any(x['record_id']==r['id'] and x['app']=='' for x in rows) for r in result['castResearch']['additionalSources']))
  page.locator('[data-record-id="CAST-B-75000"]').click()
@@ -115,6 +118,7 @@ with sync_playwright() as p:
  page.locator('[data-record-id="STEEL-A-MP1-12"]').click()
  chk('TR05_table_load',page.evaluate('PUExternalBenchmarks.getLoadedRecord()')['record']['id']=='STEEL-A-MP1-12')
  page.locator('#ext-check-record').click();page.wait_for_function('PUExternalBenchmarks.getLoadedRecord()?.check!==null')
+ chk('B15_record_gauges',page.locator('.pu-gauge-audit tbody tr').count()==3 and len(page.evaluate('PUExternalBenchmarks.getLoadedRecord()')['check']['calculation']['gaugeAudit']['gauges'])==3)
  chk('TR06_conditional_warning','Conditional comparison only' in page.locator('#ext-record-detail').inner_text() and page.evaluate('PUExternalBenchmarks.getLoadedRecord()')['check']['externalError_pct']>20)
  with page.expect_download() as dl:page.locator('#ext-export-record').click()
  dl.value.save_as(P/'loaded-record-export.json');chk('TR07_record_export',json.loads((P/'loaded-record-export.json').read_text())==page.evaluate('PUExternalBenchmarks.getLoadedRecord()'))
@@ -128,5 +132,21 @@ with sync_playwright() as p:
 
  mobile.locator('#ext-record-select').select_option('SEAT-3');mobile.locator('#ext-load-record').tap();mobile.locator('#ext-check-record').tap();mobile.wait_for_function('PUExternalBenchmarks.getLoadedRecord()?.check!==null',timeout=30000);chk('TR08_mobile_record',mobile.evaluate('PUExternalBenchmarks.getLoadedRecord()')['check']['reproduced'] and mobile.evaluate('document.documentElement.scrollWidth')<=390)
  mobile.screenshot(path=str(P/'record-mobile.png'),full_page=True)
+
+ # Explicit measured transfer is tested after all isolation checks; inputs are analytical verification fixtures, not experimental data.
+ page.locator('#ext-measured-preload').evaluate("e=>e.open=true")
+ chk('B16_blank_not_inferred',page.locator('#ext-apply-measured').is_disabled() and page.locator('#ext-retained-left').input_value()=='')
+ for field,value in [('left','12500'),('right','17500'),('left-u','150'),('source','Verification fixture — not measured experiment'),('stage','Analytical transfer test')]:
+  page.locator('#ext-retained-'+field).fill(value)
+ chk('B16_explicit_preview',not page.locator('#ext-apply-measured').is_disabled() and '30000 N' in page.locator('#ext-measured-preload').inner_text())
+ original_design=page.evaluate('JSON.stringify(RGWorkspace.designSnapshot())')
+ page.locator('#ext-apply-measured').click()
+ after=page.evaluate('RGWorkspace.getCase()');p=after['portProvenance']['preloadTransfer']
+ chk('B16_independent_leg_targets',after['preload']['left_N']==12500 and after['preload']['right_N']==17500 and after['preload']['schedule']=='simultaneous' and page.evaluate('RG.preload(RGWorkspace.getCase()).targets')==[12500,17500])
+ chk('B16_uncertainty_provenance',p['force_N']==[12500,17500] and p['sourceInputs']['uncertainty_N']==[150,None] and p['installedState'] is None and 'target-force scenario' in p['replay'])
+ chk('B16_no_design_mutation',original_design==page.evaluate('JSON.stringify(RGWorkspace.designSnapshot())') and pl_before==page.evaluate('JSON.stringify(PLWorkspace.getCase())'))
+ page.locator('#ext-measured-preload').screenshot(path=str(P/'desktop-measured-transfer.png'))
+ (P/'measured-transfer-case.json').write_text(json.dumps(after,indent=2))
+
  chk('GF10_no_page_errors',not errors,errors);b.close()
 (P/'browser-receipt.json').write_text(json.dumps(out,indent=2));print(json.dumps({'pass':sum(x['passed'] for x in out),'total':len(out),'errors':errors,'rows':result['rows']},indent=2))

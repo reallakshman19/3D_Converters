@@ -1,0 +1,881 @@
+{
+  "schema": "PU-A1-B15-B16-source-audit-1",
+  "base": "5d9b10e9e7358d4a31d00e4b464e9b0f6b2ab0f2",
+  "targetError_pct": 10,
+  "steel": {
+    "schema": "PU-A1-signed-bridge-audit-1",
+    "source": {
+      "url": "https://dirros.openscience.si/Dokument.php?id=27112&lang=slv",
+      "locator": "Xu et al. (2024), §2.2 Eqs 3–10; §2.3 Table 2, Table 3, Eqs 11–13",
+      "nu": 0.3,
+      "gaugeFactor": 2.16,
+      "nominalE_MPa": 200000,
+      "gaugeOffsetFromMidHeight_mm": 15,
+      "sourceNominalFEA": {
+        "load_N": 16000,
+        "hoop_microstrain": 144,
+        "verticalMagnitude_microstrain": 53
+      },
+      "sourceCalibratedFEA": {
+        "E_MPa": 236000,
+        "hoop_microstrain": 122,
+        "verticalMagnitude_microstrain": 45,
+        "reportedBridge_microstrain": 128
+      },
+      "scope": "Table 2 bridge readings, not isolated hoop strain. Eq. 10 assumes transverse Poisson strain. Raw individual vertical strain, signed FEA vertical component and independently measured steel E not available. Reported effective modulus derives from calibration data, not an independent input. Source prose gives magnitudes; retain both sign interpretations; inferred negative vertical sign is consistent with reported 128 µε. No fitted replacement."
+    },
+    "sourceFEA": {
+      "nominal200GPa": {
+        "positiveVertical_microstrain": 70,
+        "negativeVertical_microstrain": 151.53846153846155
+      },
+      "calibrated236GPa": {
+        "positiveVertical_microstrain": 59.230769230769226,
+        "negativeVertical_microstrain": 128.46153846153845
+      },
+      "reportedCalibratedBridge_microstrain": 128,
+      "nominalComparisonScope": "Different output: raw nominal FEA hoop 144 µε is not an independent measured bridge output; 236 GPa was inferred from these measurements."
+    },
+    "rows": [
+      {
+        "id": "STEEL-A-MP1-12",
+        "ring": "A",
+        "loadedGauge": "MP1",
+        "load_N": 12000,
+        "source": "https://dirros.openscience.si/Dokument.php?id=27112&lang=slv",
+        "locator": "Xu et al. (2024), §2.2 Eqs 3–10; §2.3 Table 2, Table 3, Eqs 11–13",
+        "gauges": [
+          {
+            "gauge": "MP1",
+            "loadedAxis": true,
+            "angle_deg": 0,
+            "reference_microstrain": 88,
+            "angle_rad": 0,
+            "hoop_MPa": 21.516353444328114,
+            "hoop_microstrain": 107.58176722164058,
+            "vertical_microstrain_assumed": -32.27453016649217,
+            "bridge_microstrain": 107.58176722164058,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": 107.58176722164058,
+            "error_pct": 22.252008206409744,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          },
+          {
+            "gauge": "MP2",
+            "loadedAxis": false,
+            "angle_deg": 120,
+            "reference_microstrain": -39,
+            "angle_rad": 2.0943951023931953,
+            "hoop_MPa": -8.28732259964622,
+            "hoop_microstrain": -41.436612998231105,
+            "vertical_microstrain_assumed": 12.43098389946933,
+            "bridge_microstrain": -41.436612998231105,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": -41.436612998231105,
+            "error_pct": -6.247725636490013,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          },
+          {
+            "gauge": "MP3",
+            "loadedAxis": false,
+            "angle_deg": -120,
+            "reference_microstrain": -33,
+            "angle_rad": -2.0943951023931953,
+            "hoop_MPa": -8.28732259964622,
+            "hoop_microstrain": -41.436612998231105,
+            "vertical_microstrain_assumed": 12.43098389946933,
+            "bridge_microstrain": -41.436612998231105,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": -41.436612998231105,
+            "error_pct": -25.565493934033654,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          }
+        ]
+      },
+      {
+        "id": "STEEL-A-MP1-16",
+        "ring": "A",
+        "loadedGauge": "MP1",
+        "load_N": 16000,
+        "source": "https://dirros.openscience.si/Dokument.php?id=27112&lang=slv",
+        "locator": "Xu et al. (2024), §2.2 Eqs 3–10; §2.3 Table 2, Table 3, Eqs 11–13",
+        "gauges": [
+          {
+            "gauge": "MP1",
+            "loadedAxis": true,
+            "angle_deg": 0,
+            "reference_microstrain": 119,
+            "angle_rad": 0,
+            "hoop_MPa": 28.68847125910416,
+            "hoop_microstrain": 143.4423562955208,
+            "vertical_microstrain_assumed": -43.032706888656236,
+            "bridge_microstrain": 143.4423562955208,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": 143.4423562955208,
+            "error_pct": 20.539795206319994,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          },
+          {
+            "gauge": "MP2",
+            "loadedAxis": false,
+            "angle_deg": 120,
+            "reference_microstrain": -50,
+            "angle_rad": 2.0943951023931953,
+            "hoop_MPa": -11.049763466194962,
+            "hoop_microstrain": -55.24881733097481,
+            "vertical_microstrain_assumed": 16.57464519929244,
+            "bridge_microstrain": -55.24881733097481,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": -55.24881733097481,
+            "error_pct": -10.497634661949618,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          },
+          {
+            "gauge": "MP3",
+            "loadedAxis": false,
+            "angle_deg": -120,
+            "reference_microstrain": -44,
+            "angle_rad": -2.0943951023931953,
+            "hoop_MPa": -11.049763466194962,
+            "hoop_microstrain": -55.24881733097481,
+            "vertical_microstrain_assumed": 16.57464519929244,
+            "bridge_microstrain": -55.24881733097481,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": -55.24881733097481,
+            "error_pct": -25.565493934033658,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          }
+        ]
+      },
+      {
+        "id": "STEEL-A-MP2-12",
+        "ring": "A",
+        "loadedGauge": "MP2",
+        "load_N": 12000,
+        "source": "https://dirros.openscience.si/Dokument.php?id=27112&lang=slv",
+        "locator": "Xu et al. (2024), §2.2 Eqs 3–10; §2.3 Table 2, Table 3, Eqs 11–13",
+        "gauges": [
+          {
+            "gauge": "MP1",
+            "loadedAxis": false,
+            "angle_deg": -120,
+            "reference_microstrain": -32,
+            "angle_rad": -2.0943951023931953,
+            "hoop_MPa": -8.28732259964622,
+            "hoop_microstrain": -41.436612998231105,
+            "vertical_microstrain_assumed": 12.43098389946933,
+            "bridge_microstrain": -41.436612998231105,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": -41.436612998231105,
+            "error_pct": -29.489415619472204,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          },
+          {
+            "gauge": "MP2",
+            "loadedAxis": true,
+            "angle_deg": 0,
+            "reference_microstrain": 88,
+            "angle_rad": 0,
+            "hoop_MPa": 21.516353444328114,
+            "hoop_microstrain": 107.58176722164058,
+            "vertical_microstrain_assumed": -32.27453016649217,
+            "bridge_microstrain": 107.58176722164058,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": 107.58176722164058,
+            "error_pct": 22.252008206409744,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          },
+          {
+            "gauge": "MP3",
+            "loadedAxis": false,
+            "angle_deg": 120,
+            "reference_microstrain": -37,
+            "angle_rad": 2.0943951023931953,
+            "hoop_MPa": -8.28732259964622,
+            "hoop_microstrain": -41.436612998231105,
+            "vertical_microstrain_assumed": 12.43098389946933,
+            "bridge_microstrain": -41.436612998231105,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": -41.436612998231105,
+            "error_pct": -11.99084594116515,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          }
+        ]
+      },
+      {
+        "id": "STEEL-A-MP2-16",
+        "ring": "A",
+        "loadedGauge": "MP2",
+        "load_N": 16000,
+        "source": "https://dirros.openscience.si/Dokument.php?id=27112&lang=slv",
+        "locator": "Xu et al. (2024), §2.2 Eqs 3–10; §2.3 Table 2, Table 3, Eqs 11–13",
+        "gauges": [
+          {
+            "gauge": "MP1",
+            "loadedAxis": false,
+            "angle_deg": -120,
+            "reference_microstrain": -44,
+            "angle_rad": -2.0943951023931953,
+            "hoop_MPa": -11.049763466194962,
+            "hoop_microstrain": -55.24881733097481,
+            "vertical_microstrain_assumed": 16.57464519929244,
+            "bridge_microstrain": -55.24881733097481,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": -55.24881733097481,
+            "error_pct": -25.565493934033658,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          },
+          {
+            "gauge": "MP2",
+            "loadedAxis": true,
+            "angle_deg": 0,
+            "reference_microstrain": 118,
+            "angle_rad": 0,
+            "hoop_MPa": 28.68847125910416,
+            "hoop_microstrain": 143.4423562955208,
+            "vertical_microstrain_assumed": -43.032706888656236,
+            "bridge_microstrain": 143.4423562955208,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": 143.4423562955208,
+            "error_pct": 21.56131889450915,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          },
+          {
+            "gauge": "MP3",
+            "loadedAxis": false,
+            "angle_deg": 120,
+            "reference_microstrain": -49,
+            "angle_rad": 2.0943951023931953,
+            "hoop_MPa": -11.049763466194962,
+            "hoop_microstrain": -55.24881733097481,
+            "vertical_microstrain_assumed": 16.57464519929244,
+            "bridge_microstrain": -55.24881733097481,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": -55.24881733097481,
+            "error_pct": -12.752688430560836,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          }
+        ]
+      },
+      {
+        "id": "STEEL-A-MP3-12",
+        "ring": "A",
+        "loadedGauge": "MP3",
+        "load_N": 12000,
+        "source": "https://dirros.openscience.si/Dokument.php?id=27112&lang=slv",
+        "locator": "Xu et al. (2024), §2.2 Eqs 3–10; §2.3 Table 2, Table 3, Eqs 11–13",
+        "gauges": [
+          {
+            "gauge": "MP1",
+            "loadedAxis": false,
+            "angle_deg": 120,
+            "reference_microstrain": -34,
+            "angle_rad": 2.0943951023931953,
+            "hoop_MPa": -8.28732259964622,
+            "hoop_microstrain": -41.436612998231105,
+            "vertical_microstrain_assumed": 12.43098389946933,
+            "bridge_microstrain": -41.436612998231105,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": -41.436612998231105,
+            "error_pct": -21.872391171267957,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          },
+          {
+            "gauge": "MP2",
+            "loadedAxis": false,
+            "angle_deg": -120,
+            "reference_microstrain": -35,
+            "angle_rad": -2.0943951023931953,
+            "hoop_MPa": -8.28732259964622,
+            "hoop_microstrain": -41.436612998231105,
+            "vertical_microstrain_assumed": 12.43098389946933,
+            "bridge_microstrain": -41.436612998231105,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": -41.436612998231105,
+            "error_pct": -18.39032285208887,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          },
+          {
+            "gauge": "MP3",
+            "loadedAxis": true,
+            "angle_deg": 0,
+            "reference_microstrain": 93.8,
+            "angle_rad": 0,
+            "hoop_MPa": 21.516353444328114,
+            "hoop_microstrain": 107.58176722164058,
+            "vertical_microstrain_assumed": -32.27453016649217,
+            "bridge_microstrain": 107.58176722164058,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": 107.58176722164058,
+            "error_pct": 14.692715588102962,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          }
+        ]
+      },
+      {
+        "id": "STEEL-A-MP3-16",
+        "ring": "A",
+        "loadedGauge": "MP3",
+        "load_N": 16000,
+        "source": "https://dirros.openscience.si/Dokument.php?id=27112&lang=slv",
+        "locator": "Xu et al. (2024), §2.2 Eqs 3–10; §2.3 Table 2, Table 3, Eqs 11–13",
+        "gauges": [
+          {
+            "gauge": "MP1",
+            "loadedAxis": false,
+            "angle_deg": 120,
+            "reference_microstrain": -49,
+            "angle_rad": 2.0943951023931953,
+            "hoop_MPa": -11.049763466194962,
+            "hoop_microstrain": -55.24881733097481,
+            "vertical_microstrain_assumed": 16.57464519929244,
+            "bridge_microstrain": -55.24881733097481,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": -55.24881733097481,
+            "error_pct": -12.752688430560836,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          },
+          {
+            "gauge": "MP2",
+            "loadedAxis": false,
+            "angle_deg": -120,
+            "reference_microstrain": -49,
+            "angle_rad": -2.0943951023931953,
+            "hoop_MPa": -11.049763466194962,
+            "hoop_microstrain": -55.24881733097481,
+            "vertical_microstrain_assumed": 16.57464519929244,
+            "bridge_microstrain": -55.24881733097481,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": -55.24881733097481,
+            "error_pct": -12.752688430560836,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          },
+          {
+            "gauge": "MP3",
+            "loadedAxis": true,
+            "angle_deg": 0,
+            "reference_microstrain": 127,
+            "angle_rad": 0,
+            "hoop_MPa": 28.68847125910416,
+            "hoop_microstrain": 143.4423562955208,
+            "vertical_microstrain_assumed": -43.032706888656236,
+            "bridge_microstrain": 143.4423562955208,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": 143.4423562955208,
+            "error_pct": 12.946737240567554,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          }
+        ]
+      },
+      {
+        "id": "STEEL-B-MP1-12",
+        "ring": "B",
+        "loadedGauge": "MP1",
+        "load_N": 12000,
+        "source": "https://dirros.openscience.si/Dokument.php?id=27112&lang=slv",
+        "locator": "Xu et al. (2024), §2.2 Eqs 3–10; §2.3 Table 2, Table 3, Eqs 11–13",
+        "gauges": [
+          {
+            "gauge": "MP1",
+            "loadedAxis": true,
+            "angle_deg": 0,
+            "reference_microstrain": 94,
+            "angle_rad": 0,
+            "hoop_MPa": 21.516353444328114,
+            "hoop_microstrain": 107.58176722164058,
+            "vertical_microstrain_assumed": -32.27453016649217,
+            "bridge_microstrain": 107.58176722164058,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": 107.58176722164058,
+            "error_pct": 14.448688533660187,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          },
+          {
+            "gauge": "MP2",
+            "loadedAxis": false,
+            "angle_deg": 120,
+            "reference_microstrain": -38,
+            "angle_rad": 2.0943951023931953,
+            "hoop_MPa": -8.28732259964622,
+            "hoop_microstrain": -41.436612998231105,
+            "vertical_microstrain_assumed": 12.43098389946933,
+            "bridge_microstrain": -41.436612998231105,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": -41.436612998231105,
+            "error_pct": -9.043718416397645,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          },
+          {
+            "gauge": "MP3",
+            "loadedAxis": false,
+            "angle_deg": -120,
+            "reference_microstrain": -35,
+            "angle_rad": -2.0943951023931953,
+            "hoop_MPa": -8.28732259964622,
+            "hoop_microstrain": -41.436612998231105,
+            "vertical_microstrain_assumed": 12.43098389946933,
+            "bridge_microstrain": -41.436612998231105,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": -41.436612998231105,
+            "error_pct": -18.39032285208887,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          }
+        ]
+      },
+      {
+        "id": "STEEL-B-MP1-16",
+        "ring": "B",
+        "loadedGauge": "MP1",
+        "load_N": 16000,
+        "source": "https://dirros.openscience.si/Dokument.php?id=27112&lang=slv",
+        "locator": "Xu et al. (2024), §2.2 Eqs 3–10; §2.3 Table 2, Table 3, Eqs 11–13",
+        "gauges": [
+          {
+            "gauge": "MP1",
+            "loadedAxis": true,
+            "angle_deg": 0,
+            "reference_microstrain": 125,
+            "angle_rad": 0,
+            "hoop_MPa": 28.68847125910416,
+            "hoop_microstrain": 143.4423562955208,
+            "vertical_microstrain_assumed": -43.032706888656236,
+            "bridge_microstrain": 143.4423562955208,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": 143.4423562955208,
+            "error_pct": 14.753885036416635,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          },
+          {
+            "gauge": "MP2",
+            "loadedAxis": false,
+            "angle_deg": 120,
+            "reference_microstrain": -52,
+            "angle_rad": 2.0943951023931953,
+            "hoop_MPa": -11.049763466194962,
+            "hoop_microstrain": -55.24881733097481,
+            "vertical_microstrain_assumed": 16.57464519929244,
+            "bridge_microstrain": -55.24881733097481,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": -55.24881733097481,
+            "error_pct": -6.247725636490018,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          },
+          {
+            "gauge": "MP3",
+            "loadedAxis": false,
+            "angle_deg": -120,
+            "reference_microstrain": -47,
+            "angle_rad": -2.0943951023931953,
+            "hoop_MPa": -11.049763466194962,
+            "hoop_microstrain": -55.24881733097481,
+            "vertical_microstrain_assumed": 16.57464519929244,
+            "bridge_microstrain": -55.24881733097481,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": -55.24881733097481,
+            "error_pct": -17.55067517228683,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          }
+        ]
+      },
+      {
+        "id": "STEEL-B-MP2-12",
+        "ring": "B",
+        "loadedGauge": "MP2",
+        "load_N": 12000,
+        "source": "https://dirros.openscience.si/Dokument.php?id=27112&lang=slv",
+        "locator": "Xu et al. (2024), §2.2 Eqs 3–10; §2.3 Table 2, Table 3, Eqs 11–13",
+        "gauges": [
+          {
+            "gauge": "MP1",
+            "loadedAxis": false,
+            "angle_deg": -120,
+            "reference_microstrain": -35,
+            "angle_rad": -2.0943951023931953,
+            "hoop_MPa": -8.28732259964622,
+            "hoop_microstrain": -41.436612998231105,
+            "vertical_microstrain_assumed": 12.43098389946933,
+            "bridge_microstrain": -41.436612998231105,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": -41.436612998231105,
+            "error_pct": -18.39032285208887,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          },
+          {
+            "gauge": "MP2",
+            "loadedAxis": true,
+            "angle_deg": 0,
+            "reference_microstrain": 96,
+            "angle_rad": 0,
+            "hoop_MPa": 21.516353444328114,
+            "hoop_microstrain": 107.58176722164058,
+            "vertical_microstrain_assumed": -32.27453016649217,
+            "bridge_microstrain": 107.58176722164058,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": 107.58176722164058,
+            "error_pct": 12.0643408558756,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          },
+          {
+            "gauge": "MP3",
+            "loadedAxis": false,
+            "angle_deg": 120,
+            "reference_microstrain": -40,
+            "angle_rad": 2.0943951023931953,
+            "hoop_MPa": -8.28732259964622,
+            "hoop_microstrain": -41.436612998231105,
+            "vertical_microstrain_assumed": 12.43098389946933,
+            "bridge_microstrain": -41.436612998231105,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": -41.436612998231105,
+            "error_pct": -3.5915324955777628,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          }
+        ]
+      },
+      {
+        "id": "STEEL-B-MP2-16",
+        "ring": "B",
+        "loadedGauge": "MP2",
+        "load_N": 16000,
+        "source": "https://dirros.openscience.si/Dokument.php?id=27112&lang=slv",
+        "locator": "Xu et al. (2024), §2.2 Eqs 3–10; §2.3 Table 2, Table 3, Eqs 11–13",
+        "gauges": [
+          {
+            "gauge": "MP1",
+            "loadedAxis": false,
+            "angle_deg": -120,
+            "reference_microstrain": -48,
+            "angle_rad": -2.0943951023931953,
+            "hoop_MPa": -11.049763466194962,
+            "hoop_microstrain": -55.24881733097481,
+            "vertical_microstrain_assumed": 16.57464519929244,
+            "bridge_microstrain": -55.24881733097481,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": -55.24881733097481,
+            "error_pct": -15.101702772864186,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          },
+          {
+            "gauge": "MP2",
+            "loadedAxis": true,
+            "angle_deg": 0,
+            "reference_microstrain": 128,
+            "angle_rad": 0,
+            "hoop_MPa": 28.68847125910416,
+            "hoop_microstrain": 143.4423562955208,
+            "vertical_microstrain_assumed": -43.032706888656236,
+            "bridge_microstrain": 143.4423562955208,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": 143.4423562955208,
+            "error_pct": 12.06434085587562,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          },
+          {
+            "gauge": "MP3",
+            "loadedAxis": false,
+            "angle_deg": 120,
+            "reference_microstrain": -53,
+            "angle_rad": 2.0943951023931953,
+            "hoop_MPa": -11.049763466194962,
+            "hoop_microstrain": -55.24881733097481,
+            "vertical_microstrain_assumed": 16.57464519929244,
+            "bridge_microstrain": -55.24881733097481,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": -55.24881733097481,
+            "error_pct": -4.243051567876998,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          }
+        ]
+      },
+      {
+        "id": "STEEL-B-MP3-12",
+        "ring": "B",
+        "loadedGauge": "MP3",
+        "load_N": 12000,
+        "source": "https://dirros.openscience.si/Dokument.php?id=27112&lang=slv",
+        "locator": "Xu et al. (2024), §2.2 Eqs 3–10; §2.3 Table 2, Table 3, Eqs 11–13",
+        "gauges": [
+          {
+            "gauge": "MP1",
+            "loadedAxis": false,
+            "angle_deg": 120,
+            "reference_microstrain": -36,
+            "angle_rad": 2.0943951023931953,
+            "hoop_MPa": -8.28732259964622,
+            "hoop_microstrain": -41.436612998231105,
+            "vertical_microstrain_assumed": 12.43098389946933,
+            "bridge_microstrain": -41.436612998231105,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": -41.436612998231105,
+            "error_pct": -15.101702772864181,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          },
+          {
+            "gauge": "MP2",
+            "loadedAxis": false,
+            "angle_deg": -120,
+            "reference_microstrain": -33,
+            "angle_rad": -2.0943951023931953,
+            "hoop_MPa": -8.28732259964622,
+            "hoop_microstrain": -41.436612998231105,
+            "vertical_microstrain_assumed": 12.43098389946933,
+            "bridge_microstrain": -41.436612998231105,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": -41.436612998231105,
+            "error_pct": -25.565493934033654,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          },
+          {
+            "gauge": "MP3",
+            "loadedAxis": true,
+            "angle_deg": 0,
+            "reference_microstrain": 92,
+            "angle_rad": 0,
+            "hoop_MPa": 21.516353444328114,
+            "hoop_microstrain": 107.58176722164058,
+            "vertical_microstrain_assumed": -32.27453016649217,
+            "bridge_microstrain": 107.58176722164058,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": 107.58176722164058,
+            "error_pct": 16.936703501783235,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          }
+        ]
+      },
+      {
+        "id": "STEEL-B-MP3-16",
+        "ring": "B",
+        "loadedGauge": "MP3",
+        "load_N": 16000,
+        "source": "https://dirros.openscience.si/Dokument.php?id=27112&lang=slv",
+        "locator": "Xu et al. (2024), §2.2 Eqs 3–10; §2.3 Table 2, Table 3, Eqs 11–13",
+        "gauges": [
+          {
+            "gauge": "MP1",
+            "loadedAxis": false,
+            "angle_deg": 120,
+            "reference_microstrain": -48,
+            "angle_rad": 2.0943951023931953,
+            "hoop_MPa": -11.049763466194962,
+            "hoop_microstrain": -55.24881733097481,
+            "vertical_microstrain_assumed": 16.57464519929244,
+            "bridge_microstrain": -55.24881733097481,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": -55.24881733097481,
+            "error_pct": -15.101702772864186,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          },
+          {
+            "gauge": "MP2",
+            "loadedAxis": false,
+            "angle_deg": -120,
+            "reference_microstrain": -46,
+            "angle_rad": -2.0943951023931953,
+            "hoop_MPa": -11.049763466194962,
+            "hoop_microstrain": -55.24881733097481,
+            "vertical_microstrain_assumed": 16.57464519929244,
+            "bridge_microstrain": -55.24881733097481,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": -55.24881733097481,
+            "error_pct": -20.106124632553932,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          },
+          {
+            "gauge": "MP3",
+            "loadedAxis": true,
+            "angle_deg": 0,
+            "reference_microstrain": 122,
+            "angle_rad": 0,
+            "hoop_MPa": 28.68847125910416,
+            "hoop_microstrain": 143.4423562955208,
+            "vertical_microstrain_assumed": -43.032706888656236,
+            "bridge_microstrain": 143.4423562955208,
+            "axialStressBasis": "Uniaxial hoop stress only; vertical Poisson strain assumed, not measured.",
+            "app_microstrain": 143.4423562955208,
+            "error_pct": 17.57570188157442,
+            "basis": "Conditional signed bridge projection; axial response assumed."
+          }
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "id": "unchanged-production-12000",
+        "pass": true
+      },
+      {
+        "id": "signed-surface-12000",
+        "pass": true
+      },
+      {
+        "id": "symmetry-12000",
+        "pass": true
+      },
+      {
+        "id": "bridge-uniaxial-12000",
+        "pass": true
+      },
+      {
+        "id": "unchanged-production-16000",
+        "pass": true
+      },
+      {
+        "id": "signed-surface-16000",
+        "pass": true
+      },
+      {
+        "id": "symmetry-16000",
+        "pass": true
+      },
+      {
+        "id": "bridge-uniaxial-16000",
+        "pass": true
+      },
+      {
+        "id": "load-linearity",
+        "pass": true
+      },
+      {
+        "id": "thermal-common-mode",
+        "pass": true
+      },
+      {
+        "id": "voltage-equation",
+        "pass": true
+      },
+      {
+        "id": "signed-compression",
+        "pass": true
+      },
+      {
+        "id": "calibrated-sign-reconciliation",
+        "pass": true
+      },
+      {
+        "id": "unique-source-identities",
+        "pass": true
+      },
+      {
+        "id": "no-fit",
+        "pass": true
+      }
+    ],
+    "passed": 15,
+    "total": 15,
+    "scope": "12 original loaded-axis records + 24 simultaneous off-axis source readings. Supplemental companion observations; original record predictions unchanged. No calibrated E or assumed measured axial strain."
+  },
+  "preload": [
+    {
+      "schema": "PU-A1-preload-source-reconciliation-1",
+      "caseId": "SH-1",
+      "source": "https://eprints.whiterose.ac.uk/id/eprint/9172/1/15_Marshall_et_al_bolted_joints_Strain_2006_pre-submit.pdf",
+      "locator": "§5.1, Eq. 5, Table 1",
+      "variants": [
+        {
+          "interpretation": "table",
+          "torque_Nm": 30,
+          "app_kN": 12.499999999999998,
+          "measured_kN": 17.3,
+          "publishedTheory_kN": 16.7,
+          "theoryDifference_kN": -4.200000000000001,
+          "roundingConsistent": false,
+          "error_pct": -27.745664739884404
+        },
+        {
+          "interpretation": "prose",
+          "torque_Nm": 40,
+          "app_kN": 16.666666666666664,
+          "measured_kN": 17.3,
+          "publishedTheory_kN": 16.7,
+          "theoryDifference_kN": -0.03333333333333499,
+          "roundingConsistent": true,
+          "error_pct": -3.660886319845875
+        }
+      ],
+      "sourceConflict": true,
+      "measurementBasis": "Ultrasonically integrated interplate clamping load, not direct retained U-bolt leg tension.",
+      "scope": "Prose torque is consistent with published theoretical column to its reported rounding. Table labels conflict; both retained. No fitted K and no claim that one interpretation is the actual experimental torque."
+    },
+    {
+      "schema": "PU-A1-preload-source-reconciliation-1",
+      "caseId": "SH-2",
+      "source": "https://eprints.whiterose.ac.uk/id/eprint/9172/1/15_Marshall_et_al_bolted_joints_Strain_2006_pre-submit.pdf",
+      "locator": "§5.1, Eq. 5, Table 1",
+      "variants": [
+        {
+          "interpretation": "table",
+          "torque_Nm": 40,
+          "app_kN": 16.666666666666664,
+          "measured_kN": 20,
+          "publishedTheory_kN": 20.8,
+          "theoryDifference_kN": -4.133333333333336,
+          "roundingConsistent": false,
+          "error_pct": -16.66666666666668
+        },
+        {
+          "interpretation": "prose",
+          "torque_Nm": 50,
+          "app_kN": 20.83333333333333,
+          "measured_kN": 20,
+          "publishedTheory_kN": 20.8,
+          "theoryDifference_kN": 0.033333333333327886,
+          "roundingConsistent": true,
+          "error_pct": 4.166666666666643
+        }
+      ],
+      "sourceConflict": true,
+      "measurementBasis": "Ultrasonically integrated interplate clamping load, not direct retained U-bolt leg tension.",
+      "scope": "Prose torque is consistent with published theoretical column to its reported rounding. Table labels conflict; both retained. No fitted K and no claim that one interpretation is the actual experimental torque."
+    },
+    {
+      "schema": "PU-A1-preload-source-reconciliation-1",
+      "caseId": "SH-3",
+      "source": "https://eprints.whiterose.ac.uk/id/eprint/9172/1/15_Marshall_et_al_bolted_joints_Strain_2006_pre-submit.pdf",
+      "locator": "§5.1, Eq. 5, Table 1",
+      "variants": [
+        {
+          "interpretation": "table",
+          "torque_Nm": 50,
+          "app_kN": 20.83333333333333,
+          "measured_kN": 21.2,
+          "publishedTheory_kN": 25,
+          "theoryDifference_kN": -4.166666666666671,
+          "roundingConsistent": false,
+          "error_pct": -1.7295597484276921
+        },
+        {
+          "interpretation": "prose",
+          "torque_Nm": 60,
+          "app_kN": 24.999999999999996,
+          "measured_kN": 21.2,
+          "publishedTheory_kN": 25,
+          "theoryDifference_kN": -3.552713678800501e-15,
+          "roundingConsistent": true,
+          "error_pct": 17.92452830188678
+        }
+      ],
+      "sourceConflict": true,
+      "measurementBasis": "Ultrasonically integrated interplate clamping load, not direct retained U-bolt leg tension.",
+      "scope": "Prose torque is consistent with published theoretical column to its reported rounding. Table labels conflict; both retained. No fitted K and no claim that one interpretation is the actual experimental torque."
+    }
+  ],
+  "summary": {
+    "loadedAxis": {
+      "count": 12,
+      "within10": 0,
+      "meanAbs_pct": 16.840687000625405,
+      "worstAbs_pct": 22.252008206409744
+    },
+    "offAxis": {
+      "count": 24,
+      "within10": 5,
+      "meanAbs_pct": 15.911539952258517,
+      "worstAbs_pct": 29.489415619472204
+    },
+    "archiveIdentity": true,
+    "preloadCases": 6,
+    "sourceTheoryRoundingMatches": 3,
+    "matchedPhysicalUboltCurves": 0
+  },
+  "scope": "No new production equation or fitted source inputs. Independent source interpretation and explicit measured-force transfer."
+}
