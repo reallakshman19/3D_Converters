@@ -98,4 +98,13 @@ Owner clarified the workbench is for engineering analyses, not just benchmark re
 - [x] No friction or history settings are assumed. Signed absolute rotation steps are explicitly entered. The existing solver worker is unchanged. An incomplete run shows and exports only accepted steps and diagnostics, and a zero-friction case is identified separately.
 - [x] Model and browser falsifiers cover missing/invalid input, segment and open installation, stale handoff, asymmetric handoff data, six-step signed reversal, zero friction, saving and reopening, and withholding both plot and export when a rebuilt bolt force differs from the reference. Root and Pages files remain mirrored.
 - [x] Installed Google Chrome 159.0.8154.59 on Windows: exact application commit `112dd08d0684f90f493f4fd8c8b42d30f21a26f2` passed the focused installation, reversal, friction-off, mismatch and accepted-prefix workflow at 1120 px (root) and 390 px (Pages). Cloud Chromium passed the complete browser suite with all 35 existing fixtures at both widths; focused Node suite passed 20 checks.
-- [ ] Next: extend the same verified installation receipt to Combined Slip and check that simultaneous axial and circumferential demands share one friction limit.
+- [x] Extended the verified installation receipt to Combined Slip.
+
+
+## Editable Combined Slip
+- [x] Use a resolved, current nodal Normal Contact result, directly or from a saved result. Combined and twist-only cases remain independent, with distinct case and result schemas. The vector solver rebuilds contact and the app checks all three installed forces before displaying service results.
+- [x] Enter signed, absolute pairs in order: twist in rad, axial movement in mm. Use comma-separated rows or paste two tab-separated columns. No friction values or motions are assumed. Bounds come from the existing solver; both directions share one contact-point friction limit.
+- [x] Show the first sampled pair with sliding, signed axial force and torque, both curves, a contact map and highest local use of the shared limit. That percentage is not a safety factor. Partial history exports retain only accepted steps and identify the unresolved pair.
+- [x] Tests cover paired parsing/units and bounds, mixed reversal against the shared vector limit, pure axial and zero-friction controls, nodal transfer, mismatch and stale case rejection, the low-closure accepted prefix and failed motion pair, save/reopen, and both static roots.
+- [ ] Installed Windows Chrome acceptance of the focused Combined Slip workflow.
+- [ ] Next: add a post-run operating summary comparing the installation, rotation-only, and paired cases for the same joint without claiming a combined code rating.

@@ -17,6 +17,12 @@ const purpose={
     result:'See the guide reactions and moment, and check the balance of those imposed loads.',
     limit:'Does not predict bolt preload, whether the clamp seats, or whether the pipe slips.',
   },
+  combined:{
+    question:'Does the pipe slip when it shifts along its axis and twists together?',
+    input:'A resolved nodal installation, friction inputs and paired twist/axial movements.',
+    result:'See the first tested pair with sliding, axial interface force, torque and where contact slips.',
+    limit:'Both directions share one local friction limit; separate checks cannot establish the combined result. This is not a holding-load rating.',
+  },
   rotation:{
     question:'At what tested twist does the pipe start to slip?',
     input:'A resolved nodal Normal Contact case, friction inputs and a signed rotation history.',
@@ -62,15 +68,15 @@ export function renderFEAWorkbenchTab(container){
   const bench=action(tabs,'Benchmarks',()=>show('benchmark'));
   const panes=new Map();
   const controls=el(analysis,'div');controls.className='fea-analysis-chooser';
-  const selector=choice(controls,'What do you want to check?',[['ring','Pipe Ring · deformation'],['split','Split Clamp · known loads'],['normal','Normal Contact · bolt tightening'],['rotation','Rotational Slip · pipe twist']],'ring',module);
-  el(controls,'p','Know the loads? Choose Split Clamp. For bolt tightening choose Normal Contact; for pipe twist choose Rotational Slip.');
+  const selector=choice(controls,'What do you want to check?',[['ring','Pipe Ring · deformation'],['split','Split Clamp · known loads'],['normal','Normal Contact · bolt tightening'],['rotation','Rotational Slip · pipe twist'],['combined','Combined Slip · axial movement + twist']],'ring',module);
+  el(controls,'p','Know the loads? Choose Split Clamp. For bolt tightening choose Normal Contact; for twist alone choose Rotational Slip, and for twist plus axial movement choose Combined Slip.');
   const explain=purposeView(analysis);
   function ensure(key){
     if(!panes.has(key)){
       const pane=el(analysis,'div');pane.dataset.editableModule=key;pane.hidden=true;
-      const controller=key==='rotation'?renderRotationAnalysis(pane,()=>module('normal')):{close:
-        key==='ring'?renderRingAnalysis(pane):renderClampAnalysis(pane,key,snapshot=>{
-          if(ensure('rotation').useInstallation(snapshot))module('rotation');
+      const controller=key==='rotation'||key==='combined'?renderRotationAnalysis(pane,()=>module('normal'),key==='combined'):{close:
+        key==='ring'?renderRingAnalysis(pane):renderClampAnalysis(pane,key,(target,snapshot)=>{
+          if(ensure(target).useInstallation(snapshot))module(target);
         })};
       panes.set(key,{pane,...controller});
     }

@@ -30,7 +30,7 @@ function clampReceipt(result){
     resolution:data.warning?'diagnostic-only':'calculated',...request,values:data.values,diagnostics:data.diagnostics,
     contactProfile:data.profile??null,independentPipe:data.independentPipe??null};
 }
-export function renderClampAnalysis(root,module,onRotation){
+export function renderClampAnalysis(root,module,onSlip){
   const doc=root.ownerDocument,view=layout(root,module);
   let transfer=null;
   let c=newClampCase(module),ui,selected='',pending=null,result=null,dirty=false,stale=false,submitted=false;
@@ -66,9 +66,9 @@ export function renderClampAnalysis(root,module,onRotation){
   }
   function updateTransfer(){
     if(!transfer)return;
-    if(!result||stale||pending){transfer.button.disabled=true;transfer.hint.textContent='Run a current nodal Normal Contact case to transfer its installation.';return;}
-    try{installationSnapshot(clampReceipt(result));transfer.button.disabled=false;transfer.hint.textContent='Continue with pipe rotation using this installation.';}
-    catch(e){transfer.button.disabled=true;transfer.hint.textContent=e.message;}
+    if(!result||stale||pending){transfer.buttons.forEach(b=>{b.disabled=true;});transfer.hint.textContent='Run a current nodal Normal Contact case to transfer its installation.';return;}
+    try{installationSnapshot(clampReceipt(result));transfer.buttons.forEach(b=>{b.disabled=false;});transfer.hint.textContent='Continue with pipe twist alone, or axial movement and twist together.';}
+    catch(e){transfer.buttons.forEach(b=>{b.disabled=true;});transfer.hint.textContent=e.message;}
   }
   function replace(next,message,changed=false){
     c=next;result=null;submitted=false;selected='';dirty=changed;
@@ -92,13 +92,15 @@ export function renderClampAnalysis(root,module,onRotation){
   });
   const cancel=action(view.controls,'Cancel clamp run',()=>invalidate('Run cancelled.'));cancel.disabled=true;
   const exportBtn=action(view.controls,'Export results',()=>{if(result&&!stale)saveJson(doc,module+'.result.json',clampReceipt(result));});exportBtn.disabled=true;
-  if(module==='normal'&&onRotation){
+  if(module==='normal'&&onSlip){
     const follow=el(view.form.parentElement,'section');follow.className='rotation-followup';
     const hint=el(follow,'p');
-    const button=action(follow,'Use in Rotational Slip',()=>{
-      if(result&&!stale&&!pending)onRotation(installationSnapshot(clampReceipt(result)));
-    });
-    transfer={button,hint};updateTransfer();
+    const buttons=el(follow,'div');buttons.className='fea-benchmarks-actions';
+    transfer={hint,buttons:[['rotation','Rotational Slip'],['combined','Combined Slip']].map(([key,label])=>
+      action(buttons,'Use in '+label,()=>{
+        if(result&&!stale&&!pending)onSlip(key,installationSnapshot(clampReceipt(result)));
+      }))};
+    updateTransfer();
   }
   addClampSources(view.sources,module,{
     fixtures:installationCases().filter(f=>f.module===module),

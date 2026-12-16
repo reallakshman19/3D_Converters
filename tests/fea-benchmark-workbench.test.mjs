@@ -305,7 +305,7 @@ test('catalog does not invent pipe wall; CL-A1 transfer keeps missing installati
 });
 
 
-import {installationSnapshot,newRotationCase,rotationRequest,readRotationCase,checkRebuiltInstallation,signedHistory,slipSummary} from '../converters/engineering-calculations/fea-benchmarks/rotation-case.mjs';
+import {installationSnapshot,newRotationCase,rotationRequest,readRotationCase,checkRebuiltInstallation,signedHistory,slipSummary,pairedHistory,combinedFrictionUse,COMBINED_SCHEMA} from '../converters/engineering-calculations/fea-benchmarks/rotation-case.mjs';
 function rotationReceipt(integration='nodal'){
   const c=clampFixture('normal',clampFixtures().find(f=>f.id==='CL-NORMAL-SYMMETRIC'));
   c.input.integration=integration;
@@ -338,4 +338,26 @@ test('rebuilt normal must match total and both independent bolts; failed increme
   const result=slipSummary({history,warning:'incomplete'});
   assert.deepEqual(result.accepted,history.slice(0,2));
   assert.equal(result.firstSliding.index,1);assert.equal(result.stopped,true);
+});
+
+
+test('Combined Slip preserves signed, ordered pairs and does not accept rotation-only case files',()=>{
+  const source=installationSnapshot(rotationReceipt());
+  const c=newRotationCase(source,true);
+  assert.equal(c.schema,COMBINED_SCHEMA);
+  assert.throws(()=>readRotationCase(c),/Rotational Slip/);
+  assert.throws(()=>readRotationCase(newRotationCase(source),true),/Combined Slip/);
+  const history='0,0\n.001, .02\n-.001\t-.04';
+  const req=rotationRequest({...c,mu:.3,kt:100,capTolerance:1e-6,history},true);
+  assert.deepEqual(req.input.path,[[0,0],[.001,.02],[-.001,-.04]]);
+  assert.equal(req.input.history,undefined);
+  assert.throws(()=>pairedHistory('0,0\n.001'),/exactly two/);
+  assert.throws(()=>pairedHistory('0,NaN'),/exactly two/);
+  assert.throws(()=>rotationRequest({...req.case,history:'0,2'},true),/small motion/);
+});
+test('Combined Slip measures the resultant against one local cap, including the zero-friction case',()=>{
+  assert.deepEqual(combinedFrictionUse([{traction:[{force:[3,4],cap:5}]}]),{peak:1,excess:0});
+  const pair=combinedFrictionUse([{traction:[{force:[4,4],cap:5}]}]);
+  assert.ok(pair.peak>1&&pair.excess>0,'two individually under-cap components exceed one shared cap');
+  assert.deepEqual(combinedFrictionUse([{traction:[{force:[0,0],cap:0}]}]),{peak:null,excess:0});
 });

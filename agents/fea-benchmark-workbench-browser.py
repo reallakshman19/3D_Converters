@@ -2,6 +2,7 @@
 import functools
 import http.server
 import json
+import math
 import os
 from pathlib import Path
 from threading import Thread
@@ -470,6 +471,131 @@ def rotation_analysis(page):
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
 
+
+def combined_analysis(page):
+    chooser=page.get_by_label('What do you want to check?')
+    chooser.select_option('combined')
+    combined=page.locator('[data-editable-module=combined]')
+    run=combined.get_by_role('button',name='Run Combined Slip')
+    motion=combined.get_by_label('Pipe motion pairs (rad, mm)')
+    expect(page.get_by_role('complementary',name='What this analysis tells you')).to_contain_text('Both directions share one local friction limit')
+    expect(motion).to_have_value('')
+    run.click()
+    expect(combined.get_by_role('status')).to_contain_text('resolved nodal')
+    combined.get_by_role('button',name='Open Normal Contact').click()
+    normal=page.locator('[data-editable-module=normal]')
+    bridge=normal.get_by_role('button',name='Use in Combined Slip')
+    examples=normal.get_by_label('Example case inputs')
+    copy=normal.get_by_role('button',name='Copy as editable inputs')
+    for fixture in ('CL-NORMAL-SEGMENT','CL-NORMAL-OPEN','CL-NORMAL-SYMMETRIC'):
+        examples.select_option(fixture)
+        page.once('dialog',lambda d:d.accept())
+        copy.click()
+        normal.get_by_role('button',name='Run clamp analysis').click()
+        status=normal.get_by_role('status')
+        if fixture=='CL-NORMAL-SEGMENT':
+            expect(normal.get_by_text('Segment is not converted',exact=False)).to_be_visible(timeout=25000)
+            expect(bridge).to_be_disabled()
+        elif fixture=='CL-NORMAL-OPEN':
+            expect(status).to_contain_text('Unresolved',timeout=25000)
+            expect(bridge).to_be_disabled()
+        else:
+            expect(bridge).to_be_enabled(timeout=25000)
+    normal.get_by_label('Left bolt closure (mm)').fill('1.01')
+    expect(bridge).to_be_disabled()
+    normal.get_by_label('Left bolt closure (mm)').fill('1')
+    normal.get_by_role('button',name='Run clamp analysis').click()
+    expect(bridge).to_be_enabled(timeout=25000)
+    with page.expect_download() as saved_normal:
+        normal.get_by_role('button',name='Export results').click()
+    baseline=json.loads(Path(saved_normal.value.path()).read_text())
+    bridge.click()
+    expect(chooser).to_have_value('combined')
+    expect(combined.get_by_text('Axial movement limit for this pipe:',exact=False)).to_be_visible()
+    expect(combined.get_by_label('Friction coefficient μ')).to_have_value('')
+    def set_friction(mu='0.3'):
+        for label,value in [('Friction coefficient μ',mu),('Tangential stiffness (N/mm³)','100'),('Cap iteration tolerance','0.000001')]:
+            combined.get_by_label(label).fill(value)
+    set_friction()
+    motion.fill('0,0\n0.0002')
+    run.click()
+    expect(combined.get_by_role('status')).to_contain_text('exactly two signed numbers')
+    mixed='0,0\n0.0002,0.015\n0.0006,0.05\n0,0.02\n-0.0005,-0.04\n0,0'
+    motion.fill(mixed)
+    run.click()
+    expect(combined.get_by_role('status')).to_contain_text('matching rebuilt installation',timeout=25000)
+    expect(combined.get_by_role('img',name='Torque (N·m) vs signed rotation')).to_be_visible()
+    expect(combined.get_by_role('img',name='Axial force (N) vs displacement')).to_be_visible()
+    expect(combined.get_by_text('Peak local use of the shared friction limit:',exact=False)).to_be_visible()
+    export=combined.get_by_role('button',name='Export combined slip result')
+    with page.expect_download() as saved_result:
+        export.click()
+    data=json.loads(Path(saved_result.value.path()).read_text())
+    assert data['kind']=='cl-combined' and data['verification']['matched']
+    assert data['input']['path']==[[0,0],[.0002,.015],[.0006,.05],[0,.02],[-.0005,-.04],[0,0]]
+    assert len(data['acceptedHistory'])==6
+    assert any(s['torque']!=0 and s['axialForce']!=0 for s in data['acceptedHistory'])
+    pairs=[point for step in data['acceptedHistory'] for point in step['traction']]
+    assert any(abs(x['force'][0])>1 and abs(x['force'][1])>1 for x in pairs)
+    assert max((math.hypot(*x['force'])-x['cap'] for x in pairs))<.002
+    assert .99 <= data['sharedFriction']['peak'] <= 1.00001
+    if os.environ.get('FEA_SCREENSHOT_DIR'):
+        combined.locator('.ring-results').screenshot(path=str(Path(os.environ['FEA_SCREENSHOT_DIR'])/f'combined-slip-{page.viewport_size["width"]}.png'))
+    with page.expect_download() as saved_case:
+        combined.get_by_role('button',name='Save combined slip case').click()
+    motion.fill('0,0')
+    expect(export).to_be_disabled()
+    page.once('dialog',lambda d:d.accept())
+    combined.get_by_label('Open saved combined slip case').set_input_files(saved_case.value.path())
+    expect(motion).to_have_value(mixed)
+    motion.fill('0,0\n0,0.06\n0,-0.06')
+    run.click()
+    expect(combined.get_by_role('status')).to_contain_text('Calculated',timeout=25000)
+    with page.expect_download() as axial:
+        export.click()
+    axial_result=json.loads(Path(axial.value.path()).read_text())
+    assert abs(axial_result['values']['peakTorque'])<1e-5 and axial_result['values']['peakAxial']>0
+    set_friction('0')
+    motion.fill(mixed)
+    run.click()
+    expect(combined.get_by_text('Friction is off',exact=False)).to_be_visible(timeout=25000)
+    with page.expect_download() as zero:
+        export.click()
+    unloaded=json.loads(Path(zero.value.path()).read_text())
+    assert unloaded['values']['peakTorque']==0 and unloaded['values']['peakAxial']==0
+    assert unloaded['sharedFriction']['peak'] is None
+    baseline['values']['right']+=5
+    page.once('dialog',lambda d:d.accept())
+    combined.get_by_label('Open saved Normal Contact result').set_input_files(
+        {'name':'mismatched-contact.json','mimeType':'application/json','buffer':json.dumps(baseline).encode()})
+    expect(motion).to_have_value('')
+    set_friction()
+    motion.fill(mixed)
+    run.click()
+    expect(combined.get_by_role('status')).to_contain_text('Installation mismatch',timeout=25000)
+    expect(export).to_be_disabled()
+    expect(combined.get_by_role('img',name='Axial force (N) vs displacement')).to_have_count(0)
+    chooser.select_option('normal')
+    examples.select_option('CL-NORMAL-LOW-CLOSURE')
+    page.once('dialog',lambda d:d.accept())
+    copy.click()
+    normal.get_by_role('button',name='Run clamp analysis').click()
+    expect(bridge).to_be_enabled(timeout=25000)
+    page.once('dialog',lambda d:d.accept())
+    bridge.click()
+    set_friction()
+    motion.fill(mixed)
+    run.click()
+    expect(combined.get_by_role('status')).to_contain_text('Incomplete paired motion history',timeout=25000)
+    with page.expect_download() as incomplete:
+        combined.get_by_role('button',name='Export accepted steps and diagnostics').click()
+    partial=json.loads(Path(incomplete.value.path()).read_text())
+    assert partial['resolution']=='accepted-prefix'
+    assert partial['stoppedAt']=={'rotationRad':.0002,'axialMm':.015}
+    assert len(partial['acceptedHistory'])==1 and partial['acceptedHistory'][0]['accepted']
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+
+
 def main():
     launch = {}
     if os.environ.get('FEA_CHROME_EXECUTABLE'):
@@ -496,8 +622,9 @@ def main():
                     page.get_by_role('button',name='Analysis',exact=True).click()
                     clamp_analysis(page)
                     rotation_analysis(page)
+                    combined_analysis(page)
                     assert not errors, errors
-                    print(f'{prefix or "root"}: editable Pipe Ring, Split Clamp, Normal Contact and Rotational Slip workflows + 35 cases and falsifiers passed at {width}px')
+                    print(f'{prefix or "root"}: editable Pipe Ring, Split Clamp, Normal Contact, Rotational Slip and Combined Slip workflows + 35 cases and falsifiers passed at {width}px')
                     page.close()
                 browser.close()
         finally:
