@@ -1,0 +1,31 @@
+name: CL-A1 integrated case and field evidence
+on:
+  pull_request:
+    paths:
+      - 'converters/engineering-calculations/supports/cl-a1/**'
+      - 'tests/cl-a1-integrated-case.test.mjs'
+      - '.github/workflows/cl-a1-integrated-case.yml'
+  workflow_dispatch:
+jobs:
+  actual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact source and numerical contract tests
+        run: |
+          git rev-parse HEAD
+          find converters/engineering-calculations/supports/cl-a1 -name '*.mjs' -exec node --check {} \;
+          node --test tests/cl-a1-integrated-case.test.mjs
+      - name: Archive exact production source for private local browser verification
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cl-a1-integrated-exact-source
+          path: |
+            converters/engineering-calculations/supports/cl-a1/
+            tests/cl-a1-integrated-case.test.mjs

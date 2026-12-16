@@ -1,7 +1,7 @@
 // Shared case identity, not a shared physical solver. Evidence remains private in the browser.
 const families=['workbook','fea'];
 export function createCaseAuthority(){
- const records=new Map(),ports=new Map(),states=new Map(),listeners=new Set(),imports=new Map();let selected=null;
+ const records=new Map(),ports=new Map(),states=new Map(),listeners=new Set(),imports=new Map(),versions=new Map();let selected=null;
  const key=(family,id)=>JSON.stringify([family,id]);
  const emit=()=>{for(const fn of listeners)fn(snapshot())};
  const snapshot=()=>({selected,entries:[...records.values()].map(x=>({...x})),state:selected?states.get(selected)??'Selected — not loaded':'Independent design / no benchmark selected',imports:Object.fromEntries(imports)});
@@ -9,7 +9,7 @@ export function createCaseAuthority(){
   if(!families.includes(family)||!Array.isArray(entries)||entries.some(x=>typeof x.id!=='string'||!x.id||typeof x.label!=='string')||new Set(entries.map(x=>x.id)).size!==entries.length)throw Error('Invalid benchmark catalogue identity');
   for(const [k,v] of records)if(v.family===family){records.delete(k);states.delete(k)}
   for(const x of entries){const k=key(family,x.id);records.set(k,{...x,family,key:k})}
-  ports.set(family,port);if(selected&&!records.has(selected))selected=null;emit();
+  versions.set(family,(versions.get(family)??0)+1);ports.set(family,port);if(selected&&!records.has(selected))selected=null;emit();
  }
  function select(family,id,{preview=false}={}){
   const k=key(family,id);if(!records.has(k))return false;
@@ -20,12 +20,13 @@ export function createCaseAuthority(){
   selected=k;states.set(k,'Selected — loading exact case');emit();
   try{ports.get(x.family).load(x.id)}catch(e){states.set(k,'Load failed: '+e.message);emit();throw e}
  }
- function mark(family,id,status){const k=key(family,id);if(records.has(k)){states.set(k,status);emit()}}
- function clear(family,id){const k=key(family,id);states.delete(k);emit()}
+ function token(family,id){return records.has(key(family,id))?versions.get(family):null}
+ function mark(family,id,status,version=token(family,id)){const k=key(family,id);if(records.has(k)&&version===token(family,id)){states.set(k,status);emit();return true}return false}
+ function clear(family,id,version=token(family,id)){const k=key(family,id);if(version===token(family,id)){states.delete(k);emit()}}
  function clearSelection(){selected=null;emit()}
  function imported(family,status){imports.set(family,status);emit()}
  function related(k=selected){const x=records.get(k);if(!x)return [];const id=x.family==='workbook'?x.id:x.workbookId;return id?[...records.values()].filter(y=>y.key!==k&&(y.family==='workbook'?y.id===id:y.workbookId===id)).map(y=>({...y})):[]}
- return {replace,select,activate,mark,clear,clearSelection,imported,related,snapshot,subscribe(fn){listeners.add(fn);return ()=>listeners.delete(fn)}};
+ return {replace,select,activate,token,mark,clear,clearSelection,imported,related,snapshot,subscribe(fn){listeners.add(fn);return ()=>listeners.delete(fn)}};
 }
 const docs=new WeakMap();
 export function caseAuthority(doc){if(!docs.has(doc))docs.set(doc,{authority:createCaseAuthority(),importers:new Map()});return docs.get(doc).authority}
