@@ -11,6 +11,9 @@ import {splitResult,normalResult} from '../converters/engineering-calculations/f
 import {solveFriction} from '../converters/engineering-calculations/supports/cl-a1/friction-continuum.mjs';
 import {solveVector} from '../converters/engineering-calculations/supports/cl-a1/vector-friction.mjs';
 import {slipResult} from '../converters/engineering-calculations/fea-benchmarks/slip-result.mjs';
+import {solveLocal} from '../converters/engineering-calculations/supports/cl-a1/local-continuum.mjs';
+import {solveJoint} from '../converters/engineering-calculations/supports/cl-a1/joint-continuum.mjs';
+import {structureResult} from '../converters/engineering-calculations/fea-benchmarks/structure-result.mjs';
 const require=createRequire(import.meta.url);
 const {solveAnnulus:platen}=require('../converters/engineering-calculations/supports/pu-a1-external/annulus-elasticity.js');
 const asset=(path)=>readFile(new URL('../'+path,import.meta.url));
@@ -18,7 +21,7 @@ const base='converters/engineering-calculations/';
 const support=base+'supports/pu-a1-external/';
 const fixtures=builtInCases();
 test('seven unique case selections, independent copies and blank-input rejection',()=>{
-  assert.equal(fixtures.length,25);assert.equal(new Set(fixtures.map(x=>x.id)).size,25);
+  assert.equal(fixtures.length,35);assert.equal(new Set(fixtures.map(x=>x.id)).size,35);
   const third=builtInCases()[2];third.input.ri=0;
   assert.notEqual(builtInCases()[2].input.ri,0);
   assert.throws(()=>checkInputs(third.solver,{...third.input,ri:null}),/finite/);
@@ -63,7 +66,7 @@ test('zero reference has absolute delta, no percentage or accuracy score',()=>{
 });
 test('root and Pages mirror files match, including the classic worker dependency',async()=>{
   const dir=base+'fea-benchmarks/';
-  const files=['core/engineering-tabs-extension.js',support+'annulus-elasticity.js',...['catalog.mjs','comparison.mjs','cl-installation-cases.mjs','cl-slip-cases.mjs','slip-worker.mjs','slip-result.mjs','slip-figure.mjs','installation-result.mjs','installation-figure.mjs','installation-worker.mjs','model-diagram.mjs','platen-worker.js','pressure-worker.mjs','runner.mjs','tab.css','tab.mjs'].map(x=>dir+x)];
+  const files=['core/engineering-tabs-extension.js',support+'annulus-elasticity.js',...['catalog.mjs','comparison.mjs','cl-installation-cases.mjs','cl-slip-cases.mjs','slip-worker.mjs','slip-result.mjs','slip-figure.mjs','cl-structure-cases.mjs','structure-worker.mjs','structure-figure.mjs','structure-result.mjs','installation-result.mjs','installation-figure.mjs','installation-worker.mjs','model-diagram.mjs','platen-worker.js','pressure-worker.mjs','runner.mjs','tab.css','tab.mjs'].map(x=>dir+x)];
   for(const p of files)assert.deepEqual(await asset(p),await asset('docs/'+p),p);
   assert.match(String(await asset(files[0])),/id: 'fea-benchmarks'/);
 });
@@ -158,4 +161,55 @@ test('signed slip paths re-solve the exact catalog closure and obey one Coulomb 
   for(let i=0;i<rotation.length;i++)assert.ok(Math.abs(rotation[i].torque-combinedRotation[i].torque)<.001);
   assert.ok(by['CL-COMB-AXIAL'].values.peakTorque<.01);
   assert.ok(by['CL-COMB-MIXED'].values.peakAxial>0&&by['CL-COMB-MIXED'].values.peakTorque>0);
+});
+
+test('local and joint cases close signed balances and independent deflections',()=>{
+  let displacements=0;
+  const cases=fixtures.filter(f=>f.module==='local'||f.module==='joint');
+  assert.equal(cases.length,10);
+  for(const f of cases){
+    const c=f.input,local=f.module==='local',r=(local?solveLocal:solveJoint)(c);
+    const a=structureResult(r,f.solver,c);
+    assert.equal(a.shape.elements.length,a.shape.stress.length);
+    assert.equal(a.shape.nodes.length*2,a.shape.u.length);
+    assert.ok(a.shape.stress.every(Number.isFinite));
+    const radialPressure=c.model==='hole'?c.bearingPressure*c.holeRadius*c.width:0;
+    const angle=(c.bearingAngle??0)*Math.PI/180;
+    // Integrate the full positive-pressure half arc independently of face loads and the catalog.
+    let bx=0,by=0;const n=8192,da=Math.PI/n;
+    for(let i=0;i<n&&radialPressure;i++){
+      const offset=-Math.PI/2+(i+.5)*da;
+      const p=radialPressure*Math.cos(offset)*da;
+      bx+=p*Math.cos(angle+offset);by+=p*Math.sin(angle+offset);
+    }
+    const x=c.length+(c.model==='fillet'?c.baseThickness:0);
+    const mz=c.M+x*c.Fy+(c.holeX??0)*by-(c.holeY??0)*bx;
+    assert.ok(Math.abs(a.values.rx+c.Fx+bx)<.001,f.id);
+    assert.ok(Math.abs(a.values.ry+c.Fy+by)<.001,f.id);
+    assert.ok(Math.abs(a.values.mz+mz)<.01,f.id);
+    assert.ok(Math.abs(2*r.energy-r.work)<1e-5*Math.max(1,Math.abs(r.work)),f.id);
+    for(const row of compareRows(f,a.values)){
+      if(['ux','uy'].includes(row.key)&&row.value!==0&&row.value!==null){
+        displacements++;assert.ok(Math.abs(row.percent)<5,f.id+': '+row.percent);
+      }
+    }
+    if(c.model==='gusset'){
+      // Independent midpoint unit-load work; catalog uses Simpson integration.
+      let u=0,dx=c.length/n;
+      for(let i=0;i<n;i++){
+        const xx=(i+.5)*dx,h=c.depth+(c.tipDepth-c.depth)*xx/c.length,l=c.length-xx;
+        u+=(c.Fy*l+c.M)*l*dx/(c.E*c.width*h**3/12);
+      }
+      assert.ok(Math.abs(a.values.uy-u)<.05*Math.abs(u));
+    }
+  }
+  assert.equal(displacements,8);
+});
+test('local applicability falsifiers: bad geometry, no physical peak-stress oracle',()=>{
+  const hole=fixtures.find(x=>x.id==='CL-JOINT-2');
+  const strip=fixtures.find(x=>x.id==='CL-LOCAL-1');
+  assert.throws(()=>solveJoint({...hole.input,holeRadius:100}));
+  assert.throws(()=>solveLocal({...strip.input,depth:0}));
+  const p=compareRows(hole,{peak:12}).find(r=>r.key==='peak');
+  assert.equal(p.value,null);assert.equal(p.delta,null);assert.equal(p.withinTarget,null);
 });

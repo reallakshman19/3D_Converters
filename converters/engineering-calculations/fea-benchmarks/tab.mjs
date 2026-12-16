@@ -1,12 +1,13 @@
 import {builtInCases,CATALOG_VERSION} from './catalog.mjs';
 import {compareRows} from './comparison.mjs';
+import {structureFigure} from './structure-figure.mjs';
 import {slipFigure} from './slip-figure.mjs';
 import {installationFigure} from './installation-figure.mjs';
 import {diagram} from './model-diagram.mjs';
 import {createRunner} from './runner.mjs';
-const modules={annulus:'Pipe ovalization & thick rings',split:'Split clamp',normal:'Preload & normal contact',rotation:'Rotational slip',combined:'Combined axial & rotational slip'};
+const modules={annulus:'Pipe ovalization & thick rings',split:'Split clamp',normal:'Preload & normal contact',rotation:'Rotational slip',combined:'Combined axial & rotational slip',local:'Local structure',joint:'Joint geometry'};
 const choices={profile:['uniform'],pipeMode:['free-fit'],integration:['nodal','segment']};
-const fields={mu:'Friction coefficient',kt:'Tangential penalty (N/mm³)',capTolerance:'Relative cap tolerance',history:'Signed rotation history (rad, JSON array)',path:'Signed [rotation rad, axial mm] history (JSON pairs)',width:'Axial width (mm)',fLeft:'Left prescribed cut force (N)',fRight:'Right prescribed cut force (N)',profile:'Cut-face traction profile',pipeMode:'Pipe representation',integration:'Contact quadrature',pipeRi:'Pipe inner radius (mm)',pipeRo:'Pipe outer radius (mm)',pipeE:'Pipe elastic modulus (MPa)',pipeNu:'Pipe Poisson ratio',pipePi:'Pipe internal pressure (MPa)',splitGap:'Free split clearance (mm)',kn:'Contact penalty (N/mm³)',kLeft:'Left spring stiffness (N/mm)',kRight:'Right spring stiffness (N/mm)',closeLeft:'Left closure (mm)',closeRight:'Right closure (mm)',pipeNr:'Pipe radial elements',ri:'Inner radius (mm)',ro:'Outer radius (mm)',B:'Axial width (mm)',E:'Elastic modulus (MPa)',nu:'Poisson ratio',pi:'Internal pressure (MPa)',po:'External pressure (MPa)',P:'Load above baseline (N)',patch_deg:'Platen half-patch (degrees)',pressure:'Internal pressure (MPa)',nr:'Radial elements',nt:'Circumferential elements',mode:'Material mode'};
+const fields={Fx:'Prescribed end force X (N)',Fy:'Prescribed end force Y (N)',M:'Prescribed end moment Z (N·mm)',length:'Strip / free length (mm)',depth:'Root depth (mm)',nx:'Longitudinal elements',ny:'Depth elements',mesh:'Joint mesh resolution',region:'Strip type',model:'Joint type',tipDepth:'Tip depth (mm)',holeRadius:'Hole radius (mm)',holeX:'Hole center X (mm)',holeY:'Hole center Y (mm)',bearingPressure:'Bearing pressure (MPa)',bearingAngle:'Bearing direction (degrees)',bearingIntegration:'Bearing integration',baseDepth:'Base depth (mm)',baseThickness:'Base thickness (mm)',leg:'Equal fillet leg (mm)',weldE:'Weld elastic modulus (MPa)',weldNu:'Weld Poisson ratio',mu:'Friction coefficient',kt:'Tangential penalty (N/mm³)',capTolerance:'Relative cap tolerance',history:'Signed rotation history (rad, JSON array)',path:'Signed [rotation rad, axial mm] history (JSON pairs)',width:'Axial width (mm)',fLeft:'Left prescribed cut force (N)',fRight:'Right prescribed cut force (N)',profile:'Cut-face traction profile',pipeMode:'Pipe representation',integration:'Contact quadrature',pipeRi:'Pipe inner radius (mm)',pipeRo:'Pipe outer radius (mm)',pipeE:'Pipe elastic modulus (MPa)',pipeNu:'Pipe Poisson ratio',pipePi:'Pipe internal pressure (MPa)',splitGap:'Free split clearance (mm)',kn:'Contact penalty (N/mm³)',kLeft:'Left spring stiffness (N/mm)',kRight:'Right spring stiffness (N/mm)',closeLeft:'Left closure (mm)',closeRight:'Right closure (mm)',pipeNr:'Pipe radial elements',ri:'Inner radius (mm)',ro:'Outer radius (mm)',B:'Axial width (mm)',E:'Elastic modulus (MPa)',nu:'Poisson ratio',pi:'Internal pressure (MPa)',po:'External pressure (MPa)',P:'Load above baseline (N)',patch_deg:'Platen half-patch (degrees)',pressure:'Internal pressure (MPa)',nr:'Radial elements',nt:'Circumferential elements',mode:'Material mode'};
 const modes={stress:['stress','strain'],'plane-stress':['plane-stress','plane-strain']};
 const fmt=v=>v===null?'—':Number(v.toPrecision(7)).toString();
 function add(parent,tag,text){
@@ -49,7 +50,7 @@ function renderInputs(host,fixture,input,onEdit){
   host.replaceChildren();
   for(const [key,value] of Object.entries(input)){
     const label=add(host,'label',fields[key]??key);
-    const options=key==='mode'?(modes[fixture.input.mode]??[]):choices[key];
+    const options=key==='mode'?(modes[fixture.input.mode]??[]):['region','model','bearingIntegration'].includes(key)?[fixture.input[key]]:choices[key];
     const array=Array.isArray(value);
     const control=add(label,options?'select':array?'textarea':'input');
     if(options){for(const m of options)add(control,'option',m).value=m;}
@@ -92,7 +93,8 @@ export function renderFEABenchmarksTab(container){
   for(const [id,name] of Object.entries(modules))add(module,'option',name).value=id;
   const draw=()=>{
     const isSlip=['rotation','combined'].includes(fixture.module);
-    const view=fixture.module==='annulus'?diagram(doc,fixture.solver,input):isSlip?slipFigure(doc,result,fixture.module==='combined'):installationFigure(doc,input,result);
+    const isStructure=['local','joint'].includes(fixture.module);
+    const view=fixture.module==='annulus'?diagram(doc,fixture.solver,input):isSlip?slipFigure(doc,result,fixture.module==='combined'):isStructure?structureFigure(doc,input,result):installationFigure(doc,input,result);
     geometry.replaceChildren(view);
   };
   const runner=createRunner(resultData=>{

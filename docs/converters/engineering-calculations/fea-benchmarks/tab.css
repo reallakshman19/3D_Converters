@@ -26,3 +26,5 @@
 
 .fea-benchmarks textarea{font:inherit;padding:.35rem;min-width:0;max-width:100%}
 .fea-benchmarks-columns svg+svg{margin-top:.4rem}
+
+.fea-benchmarks .fea-stress-legend{width:min(180px,80%);height:.55rem;margin:.3rem 0;background:linear-gradient(to right,hsl(218 77% 32%),hsl(112 77% 42%),hsl(8 77% 52%))}

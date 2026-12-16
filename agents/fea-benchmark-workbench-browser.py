@@ -138,6 +138,36 @@ def slip_cases(page):
     expect(page.get_by_label('Signed [rotation rad, axial mm] history (JSON pairs)')).not_to_have_value('[malformed')
 
 
+def structure_cases(page):
+    module = page.get_by_label('Analysis module')
+    select = page.get_by_label('Benchmark case')
+    for family, prefix in [('local', 'CL-LOCAL-'), ('joint', 'CL-JOINT-')]:
+        module.select_option(family)
+        expect(select.locator('option')).to_have_count(5)
+        for i in range(1,6):
+            select.select_option(prefix+str(i))
+            page.get_by_role('button', name='Run benchmark', exact=True).click()
+            expect(page.get_by_role('status')).to_contain_text('Controlled numerical verification', timeout=25000)
+            expect(page.get_by_role('img', name='Undeformed solver mesh')).to_be_visible()
+        page.get_by_label('Field view').select_option('stress')
+        expect(page.get_by_role('img', name='Solved element-mean von Mises stress')).to_be_visible()
+        expect(page.get_by_text('Peak integration-point von Mises', exact=False).first).to_be_visible()
+        page.get_by_label('Field view').select_option('displacement')
+        expect(page.get_by_role('img', name='Solved displacement shape with amplified display')).to_be_visible()
+        with page.expect_download() as exported:
+            page.get_by_role('button', name='Export JSON receipt').click()
+        receipt = json.loads(Path(exported.value.path()).read_text())
+        assert abs(next(x for x in receipt['rows'] if x['key']=='mz')['delta'])<.01
+        assert next(x for x in receipt['rows'] if x['key']=='peak')['value'] is None
+    select.select_option('CL-JOINT-2')
+    if page.locator('.fea-benchmarks details').get_attribute('open') is None:
+        page.get_by_text('Case inputs and settings', exact=True).click()
+    page.get_by_label('Hole radius (mm)').fill('100')
+    page.get_by_role('button', name='Run what-if', exact=True).click()
+    expect(page.get_by_role('status')).to_contain_text('hole', ignore_case=True)
+    expect(page.get_by_role('button', name='Export JSON receipt')).to_be_disabled()
+
+
 def main():
     launch = {}
     if os.environ.get('FEA_CHROME_EXECUTABLE'):
@@ -159,8 +189,9 @@ def main():
                     run_falsifiers(page)
                     installation_cases(page)
                     slip_cases(page)
+                    structure_cases(page)
                     assert not errors, errors
-                    print(f'{prefix or "root"}: 25 cases + browser falsifiers passed at {width}px')
+                    print(f'{prefix or "root"}: 35 cases + browser falsifiers passed at {width}px')
                     page.close()
                 browser.close()
         finally:

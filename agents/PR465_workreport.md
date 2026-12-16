@@ -21,16 +21,17 @@ The seven case definitions are bundled: one controlled, analytic CL-A1 pressure 
 - [ ] Full application entry and Windows Chrome acceptance are not verified.
 - [x] B2: split clamp and normal contact, six controlled fixtures, real solver mesh and normal-pressure profile.
 - [x] B3: rotational and combined-slip modules from named normal-contact installations, including positive open-sample falsifiers.
-- [ ] Extend catalog and adapters to local structure and joint geometry.
+- [x] B4: local structure and joint geometry, including ten controlled fixtures. All seven UI modules now populated.
 - [x] Split/contact: actual undeformed mesh and interface pressure where the installation state is determinate.
-- [ ] Extend computed-field displays to remaining module outputs; the annulus pilot still shows a schematic.
+- [x] Local/joint: solver mesh, explicitly scaled deformation, and element-mean von Mises field.
+- [ ] Annulus still shows a model schematic; expand genuinely available fields without inventing PU-A1 field data.
 - [ ] Reconcile zero-cap friction tangent before shared adoption.
 - [ ] Record matched physical evidence separately from analytical and conditional cases.
 - [ ] Exact-HEAD independent review. Owner-only merge/deploy/default decisions.
 
 5/5 focused Node tests passed. Browser reproduction: `FEA_CHROME_CHANNEL=chrome python agents/fea-benchmark-workbench-browser.py` with installed Chrome and Python Playwright (PowerShell: set `$env:FEA_CHROME_CHANNEL='chrome'`). Install dependencies if absent; keep Windows test caches and outputs on D: per the project preference. This harness mounts the production Engineering registrar; it is not whole-app live verification.
 
-EXACT_NEXT_ACTION: run the 25-case browser suite in installed Windows Chrome, then wire controlled local-structure and joint-geometry fixtures to existing CL-A1 workers. Do not reuse whole assembly loads as local boundary conditions without an equilibrated cut.
+EXACT_NEXT_ACTION: run the 35-case browser suite on installed Windows Chrome (`FEA_CHROME_CHANNEL=chrome`), verify the actual app entry and independent exact-build review, then separately assess physical holdout evidence. Owner-only merge and deployment.
 
 ## B2 — split clamp and installation contact
 
@@ -46,6 +47,13 @@ EXACT_NEXT_ACTION: run the 25-case browser suite in installed Windows Chrome, th
 - Catalog v2026-12-16.3: 25 cases, five analysis modules. Ten service histories and two named additional normal-installation cases.
 - No existing numerical kernel, assembly design defaults, workflow or live deployment changes. Both slip kernels recompute the exact selected normal installation; the tests compare all initial contact forces and both bolt reactions with the separately solved normal case.
 - Rotational reversal, zero friction, partial contact, a retained-last-accepted low-closure run, and unresolved open split. Combined: rotation-only parity with the scalar history, axial-only, mixed reversal, partial contact, unresolved open split.
-- Independent checks: signed reversal, zero-friction torque and dissipation, generalized force/reaction balance, one vector Coulomb capacity per point, no tangential force at actual open samples (66 in the combined partial-contact case) in either partially open path, and distinct states for unexercised/no accepted result. The low-closure solver stops before completing the history; this is preserved and shown as unresolved. No tolerance/default change conceals it.
+- Independent checks: signed reversal, zero-friction torque and dissipation, generalized force/reaction balance, one vector Coulomb capacity per point, no tangential force at actual open samples in either partially open path, and distinct states for unexercised/no accepted result. The low-closure solver stops before completing the history; this is preserved and shown as unresolved. No tolerance/default change conceals it.
 - Workbench shows signed torque/rotation, axial force/displacement where applicable, and inspectable per-increment contact map. Export includes the accepted/rejected step history and contact witnesses. No physical validation or transfer of saved slip state claimed.
 - Validation: 9/9 focused Node tests on the exact changed files. Browser registrar and workers: 25/25 at 1120 px root and 25/25 at 390 px Pages mirror. Still no Windows Chrome, whole deployed app, or live deployment claim.
+
+## B4 — local structure and joint geometry
+- Catalog v2026-12-16.4 now has **35 cases in seven modules**. New: five rectangular-strip cases (ear, web, axial weld, signed reversal and combined end actions) and five joint cases (centered/eccentric prescribed hole bearing, tapered gusset/reversal, bonded fillet).
+- Existing CL-A1 local and joint solvers unchanged. Cases are independently applied end actions and prescribed bearing, not loads inferred from PU-A1 or the full clamp assembly. Hole trials explicitly use existing circular boundary integration so the half-cosine bearing resultant is independently checkable; not elastic pin contact. Bonded fillet is not a strength/fracture prediction.
+- Ten force/moment balances checked against independent applied forces, levers, and a separate midpoint pressure integration. Eight nonzero deflections checked against beam theory, including independently integrated variable-section compliance; largest discrepancy **3.6922%**, positive gusset case (0.0480756 mm hand calculation vs 0.0498507 mm FEA). This is analytical comparison, not measured validation or the ±10% physical acceptance target. Peak Gauss stress remains unscored and is shown separately from element-mean contour. No hidden reuse of a different reaction as an expected value.
+- Preview exposes solver mesh, amplified deformation with actual nodal movement, and element-mean stress and legend. Invalid hole/strip dimensions are refused; receipts contain source, applied inputs, signed results, and numerical diagnostics. Root/Pages parity checked. No main, solver defaults, design templates, deployment, or workflows changed.
+- Validation: 11/11 focused Node tests. 35/35 cases and UI falsifiers using real workers and the Engineering tab registrar in cloud Chromium at 1120 px root and 390 px Pages; Windows Chrome, end-to-end production shell and field validation remain unverified.
