@@ -46,6 +46,15 @@ function progressiveSeatProfile(P,s,j){
  return {force_N:P,moment_Nmm:M,relativeTilt_rad:beta,flangeSlope_rad:flange,rodSlope_rad:rod,contactFraction:a0/A,contactArea_mm2:a0,fullContact:a0===A,minPressure_MPa:Math.max(0,k*(delta-Math.abs(beta)*ro)),maxPressure_MPa:k*(delta+Math.abs(beta)*ro),displacement_mm:displacement,energy_Nmm:energy,tangent_mm_N:tangent,forceResidual_N:k*(delta*a0+beta*a1)-P,angleResidual_rad:flange-rod-beta,flangeK_Nmm_rad:Kf,enteredK_Nmm_rad:Kr,seatK_N_mm3:k};
 }
 /* COMMON-FEA:progressiveSeatProfile:END */
+/* COMMON-FEA:progressiveSeatDisplacement:BEGIN */
+function progressiveSeatDisplacement(d,s,j){
+ // Displacement-controlled equilibrium; tension continuation is numerical only.
+ if(d<=0){const q=progressiveSeatProfile(0,s,j);return {...q,force_N:d/s.compliance_mm_N,displacement_mm:d};}
+ const minC=s.lever_mm**3/(12*s.EI_Nmm2);let lo=0,hi=d/minC,p=Math.min(hi,d/s.compliance_mm_N),q=progressiveSeatProfile(p,s,j);
+ while(q.displacement_mm<d&&p===hi){hi*=2;p=hi;q=progressiveSeatProfile(p,s,j);}
+ for(let n=0;n<40;n++){const e=q.displacement_mm-d;if(Math.abs(e)<=1e-12*Math.max(1,d))return q;if(e>0)hi=p;else lo=p;const next=p-e/q.tangent_mm_N;p=Number.isFinite(next)&&next>lo&&next<hi?next:(lo+hi)/2;q=progressiveSeatProfile(p,s,j);}return q;
+}
+/* COMMON-FEA:progressiveSeatDisplacement:END */
 /* COMMON-FEA:seatAxialCompliance:BEGIN */
 function seatAxialCompliance(c){
  const g=c.geometry,mat=c.materials,s=g.sectionData;
@@ -113,4 +122,4 @@ function auditAcceptedPath(steps,targets,installed,forceTolerance_N,serviceStage
  return {schema:'accepted-contact-path-2',acceptedSteps:steps.length,installation,legRange_N:legs,stageCounts:stages,first,limits,contactSamples,unassessedContactSamples,seatProfiles,unassessedSeatProfiles,forceTolerance_N:tol,warnings,scope:'Accepted-state diagnostics only. Raw slip flags include zero-friction return-map activation; finite-friction service slip is reported separately, not a capacity verdict. '+(steps.some(s=>s.sectionAudit?.seatFeedback?.active)?'Selected condensed axial seating compliance participates in equilibrium; no 3D seating or capacity credit.':'Annular seat remains one-way recovery; no planar equilibrium feedback or capacity credit.')+' Missing observations are not passes.'};
 }
 /* COMMON-FEA:auditAcceptedPath:END */
-if(typeof module!=='undefined'&&module.exports)module.exports={coulomb,transverseSeat,seatAxialCompliance,progressiveSeatProfile,auditAcceptedPath};
+if(typeof module!=='undefined'&&module.exports)module.exports={coulomb,transverseSeat,seatAxialCompliance,progressiveSeatProfile,progressiveSeatDisplacement,auditAcceptedPath};

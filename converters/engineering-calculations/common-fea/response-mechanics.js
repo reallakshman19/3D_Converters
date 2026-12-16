@@ -10,6 +10,15 @@ function signedRodFibres(N,M,A,I,a,R){
  return {axial_MPa:axial,innerNormal_MPa:axial+inner,outerNormal_MPa:axial+outer,peakAbsNormal_MPa:Math.max(Math.abs(axial+inner),Math.abs(axial+outer)),neutralRadius_mm:neutralRadius,convention:'Positive signed section moment tensions inner fibre. Normal stress only; existing conservative combined screen retained.'};
 }
 /* COMMON-FEA:signedRodFibres:END */
+/* COMMON-FEA:terminalBiaxialStress:BEGIN */
+function terminalBiaxialStress(N,V,Mplane,Mtrans,d,A,I,limit){
+ // Nominal circular section at the equivalent rod/seat cut. Transverse
+ // moment is the recovered bearing reaction, not applied torque or thread shear.
+ if(![N,V,Mplane,Mtrans,d,A,I].every(Number.isFinite)||d<=0||A<=0||I<=0)return null;
+ const axial=N/A,bend=Math.hypot(Mplane,Mtrans)*d/(2*I),shear=4*Math.abs(V)/(3*A),normal=[axial-bend,axial+bend],peak=Math.max(...normal.map(Math.abs)),screen=Math.hypot(peak,Math.sqrt(3)*shear);
+ return {axial_N:N,shear_N:V,planarMoment_Nmm:Mplane,transverseMoment_Nmm:Mtrans,diameter_mm:d,area_mm2:A,inertia_mm4:I,axial_MPa:axial,bending_MPa:bend,shear_MPa:shear,minNormal_MPa:normal[0],maxNormal_MPa:normal[1],peakNormal_MPa:peak,stress_MPa:screen,utilization:Number.isFinite(limit)&&limit>0?screen/limit:null};
+}
+/* COMMON-FEA:terminalBiaxialStress:END */
 /* COMMON-FEA:externalIncrementWork:BEGIN */
 function externalIncrementWork(previous,current){
  // Integrate matching physical application points; missing nonzero endpoint is unknown.

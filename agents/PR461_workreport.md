@@ -1,7 +1,7 @@
 # PU-A1 — opt-in shadow run on the shared fea-core bundle (FEA plan phase 3)
 
 ## 0. Mission control
-- PR461 draft, unmerged. Branch feat/pu-a1-fea-core-opt-in, stacked on PR460 (feat/pu-a1-mechanism-benchmark-b7-b9); PR460's head 2514ebc merged in on Dec 16. PR460 itself is not changed.
+- PR461 draft, unmerged. Branch feat/pu-a1-fea-core-opt-in, stacked on PR460 (feat/pu-a1-mechanism-benchmark-b7-b9); PR460's head 4c66f4f merged in on Dec 16. PR460 itself is not changed.
 - fea-core source: reallakshman19/Advanced_Analysis PR 247 (fea-core/phase3-pu-a1-adapter), commit 157bf6f6c4a1e344aee69d723a2c7c2590a2e601, packages/fea-core 0.3.0. Pinned in converters/engineering-calculations/supports/fea-core/pin.json.
 - Owner instruction (Dec 16 2026): "PU-A1, use latest PR draft". Read as: newest fea-core draft (PR 247 head) and newest PU-A1 draft (PR460 head).
 - Authority: R10 stays the result of record. fea-core runs beside it only when the user ticks "Shadow parity check on fea-core", and only adds result.feaCoreParity. No R10 solver is retired. No merge without the owner's Approved.
@@ -36,7 +36,7 @@ Phase 3 of the FEA solver plan: apps take the core through a generated bundle an
 | `node converters/engineering-calculations/supports/pu-a1-fea-core/parity-check.mjs --check` | ORACLE | PASS: 14/14 PASS, coupled-seat and progressive-seat NOT_COMPARABLE, 1,033 accepted steps, 35,206 values compared, R10 result unchanged by the shadow in every case |
 | Falsifiers in the same receipt (history-base: leg force +2e-3 N, rotation +2e-6°, seat flip, stage rename, missing step, extra cutback) | ORACLE | 6/6 FAIL as expected; control PASS |
 | R10 at e146187 vs fea-core's stored oracle (0342be2) on the 14 cases | OBSERVATION | identical |
-| After merging PR460 2514ebc: progressive-seat, seat-axial and history verification scripts from PR460 | STATUS | PASS (7, 7, 100) |
+| After merging PR460 4c66f4f: progressive-displacement, terminal-biaxial, progressive-seat, seat-axial and history verification scripts from PR460 | STATUS | PASS (7, 7, 7, 7, 100) |
 | `python3 converters/engineering-calculations/common-fea/sync-pu-a1.py` | STATUS | PASS |
 | `python3 converters/engineering-calculations/supports/pu-a1-external/bundle-external-benchmarks.py` | STATUS | PASS |
 | `node --check` on all 7 inline page scripts and new JS | STATUS | PASS |
