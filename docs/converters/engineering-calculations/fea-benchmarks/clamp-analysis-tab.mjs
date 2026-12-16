@@ -35,7 +35,7 @@ function clampReceipt(result){
 }
 export function renderClampAnalysis(root,module,onSlip,onResult){
   const doc=root.ownerDocument,view=layout(root,module);
-  const compare=module==='normal'?mountEmpiricalComparison(root):null;
+  const compare=module==='normal'?mountEmpiricalComparison(root,{workbook:true}):null;
   let transfer=null;
   let c=newClampCase(module),ui,selected='',pending=null,result=null,dirty=false,stale=false,submitted=false;
   const say=s=>{view.status.textContent=s;};

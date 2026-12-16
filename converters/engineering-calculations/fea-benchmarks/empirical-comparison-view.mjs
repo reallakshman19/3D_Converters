@@ -1,3 +1,4 @@
+import {mountWorkbookTargets} from './workbook-target-view.mjs';
 import {action,el} from './ring-input-view.mjs';
 import {filePicker,saveJson} from './ring-file-controls.mjs';
 import {fmt} from './dimension-canvas.mjs';
@@ -40,7 +41,7 @@ function manualReference(panel,current,apply){
   };
 }
 
-export function mountEmpiricalComparison(host){
+export function mountEmpiricalComparison(host,{workbook=false}={}){
   const panel=el(host,'section');panel.className='ring-canvas';panel.dataset.empiricalComparison='';
   el(panel,'h4','Compare with an empirical or measured reference');
   el(panel,'p','Optional. Compare only the same response under the same conditions. An empirical calculation is not a physical test.');
@@ -85,5 +86,8 @@ export function mountEmpiricalComparison(host){
     if(reference.uncertaintyAbs!==null)el(body,'p','Reported uncertainty: ±'+fmt(reference.uncertaintyAbs)+' '+reference.unit+' (separate from the comparison band).');
     el(body,'p','Agreement on this quantity does not establish installed-clamp capacity or overall accuracy.');
   }
-  refreshManual(null);draw();return (next,reason=null)=>{actual=next;unavailable=reason;refreshManual(next);draw();};
+  const redrawWorkbook=workbook?mountWorkbookTargets(panel,()=>actual):null;
+  refreshManual(null);draw();return (next,reason=null)=>{
+    actual=next;unavailable=reason;refreshManual(next);draw();redrawWorkbook?.();
+  };
 }
