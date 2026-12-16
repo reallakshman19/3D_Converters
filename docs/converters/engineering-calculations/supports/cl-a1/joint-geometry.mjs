@@ -7,6 +7,7 @@ export function validateJoint(c){
  if(!['stress','strain'].includes(c.mode))e.push('Select constitutive model');
  if(!Number.isInteger(c.mesh)||c.mesh<2||c.mesh>16)e.push('Mesh subdivisions must be integer 2–16');
  if(c.model==='hole'){
+  if(c.bearingIntegration!=null&&!['polygon','circular'].includes(c.bearingIntegration))e.push('Select polygon or circular bearing integration');
   if(c.radialMesh!=null&&(!Number.isInteger(c.radialMesh)||c.radialMesh<2||c.radialMesh>32))e.push('Optional radial subdivisions must be integer 2–32');
   for(const k of ['holeRadius','holeX','holeY','bearingPressure','bearingAngle'])if(!Number.isFinite(c[k]))e.push(k+' required');
   if(!(c.holeRadius>0&&c.holeX>c.holeRadius&&c.length-c.holeX>c.holeRadius&&c.depth/2-Math.abs(c.holeY)>c.holeRadius))e.push('Circular hole must be fully within plate');

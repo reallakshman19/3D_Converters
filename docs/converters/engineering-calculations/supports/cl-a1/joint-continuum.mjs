@@ -1,3 +1,4 @@
+import {circularBearingEdge} from './bearing-load.mjs';
 import {material,shape,stress,solveCG} from './continuum-fea.mjs';
 import {meshJoint,validateJoint} from './joint-geometry.mjs';
 // Plane elasticity on explicit conforming Q4 domains, using existing FE primitives.
@@ -18,7 +19,7 @@ export function solveJoint(c){
  const wrench=v=>nodes.reduce((s,[x,y],i)=>[s[0]+v[2*i],s[1]+v[2*i+1],s[2]+x*v[2*i+1]-y*v[2*i]], [0,0,0]);
  const endWrench=wrench(f);
  // Prescribed half-cosine bearing pressure on polygonal hole edges. Not contact.
- if(c.model==='hole'){const a=c.bearingAngle*Math.PI/180,dx=Math.cos(a),dy=Math.sin(a);for(const ids of holeEdges)edgeLoad(ids,(x,y,ex,ey)=>{const length=Math.hypot(ex,ey),nx=ey/length,ny=-ex/length; // clockwise normal of CCW hole edge points into plate
+ if(c.model==='hole'){const a=c.bearingAngle*Math.PI/180,dx=Math.cos(a),dy=Math.sin(a);for(const ids of holeEdges)if(c.bearingIntegration==='circular'){const [i,j]=ids,load=circularBearingEdge(c,nodes[i],nodes[j]);f[2*i]+=load[0];f[2*i+1]+=load[1];f[2*j]+=load[2];f[2*j+1]+=load[3];}else edgeLoad(ids,(x,y,ex,ey)=>{const length=Math.hypot(ex,ey),nx=ey/length,ny=-ex/length; // clockwise normal of CCW hole edge points into plate
   const pressure=c.bearingPressure*Math.max(0,nx*dx+ny*dy);return [pressure*nx,pressure*ny];});}
  const applied=wrench(f),bearingWrench=applied.map((v,i)=>v-endWrench[i]),sol=solveCG(rows,f,fixed),u=sol.x;let energy=0,work=0,maxDisp=0;
  const reaction=new Float64Array(nd);for(let i=0;i<nd;i++){let ku=0;for(const [j,a] of rows[i])ku+=a*u[j];if(fixed.has(i))reaction[i]=ku-f[i];energy+=u[i]*ku/2;work+=u[i]*f[i];}
@@ -29,4 +30,4 @@ export function solveJoint(c){
  const peakVM=Math.max(...Object.values(peaks));
  return {schema:'CL-A1.FEA03.joint.v1',...mesh,u:Array.from(u),cellStress,samples,areas,peaks,peakVM,elasticRatio:c.limit!=null?peakVM/c.limit:null,maxDisp,tipMean,applied,bearingWrench,endWrench,reactions,balance,energy,work,residual:sol.residual,iterations:sol.iterations,reference:{tipX,tipArea:A,tipInertia:I,netLigamentArea:c.model==='hole'?b*(c.depth-2*c.holeRadius):null,filletThroat:c.model==='fillet'?c.leg/Math.sqrt(2):null},limitation:'Explicit parametric planar elastic geometry. Prescribed forces/pressure; bonded fillets; no bolt contact, crack, plasticity, buckling, residual stress or actual CL-S1/S2 assembly rating.'};
 }
-export function jointWorkerProgram(){return [material,shape,stress,solveCG,validateJoint,meshJoint,solveJoint].map(fn=>fn.toString()).join('\n')+'\nself.onmessage=e=>{try{self.postMessage({result:solveJoint(e.data)})}catch(err){self.postMessage({error:err.message})}};';}
+export function jointWorkerProgram(){return [material,shape,stress,solveCG,validateJoint,meshJoint,circularBearingEdge,solveJoint].map(fn=>fn.toString()).join('\n')+'\nself.onmessage=e=>{try{self.postMessage({result:solveJoint(e.data)})}catch(err){self.postMessage({error:err.message})}};';}
