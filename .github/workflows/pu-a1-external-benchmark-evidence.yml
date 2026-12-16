@@ -6,6 +6,8 @@ on:
       - 'converters/engineering-calculations/supports/pu-a1-r10.html'
       - 'converters/engineering-calculations/supports/pu-a1-external/**'
       - 'agents/pu-a1-external-benchmark-browser.py'
+      - 'agents/pu-a1-common-fea-browser.py'
+      - 'converters/engineering-calculations/common-fea/**'
       - '.github/workflows/pu-a1-external-benchmark-evidence.yml'
   workflow_dispatch:
 permissions:
@@ -14,14 +16,21 @@ jobs:
   evidence:
     if: github.ref == 'refs/heads/feat/pu-a1-external-benchmarks-b1' || github.ref == 'refs/heads/feat/pu-a1-mechanism-benchmark-b7-b9'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install playwright==1.51.0
       - run: python -m playwright install chromium
+      - name: Check reusable mechanics and independent component falsifiers
+        run: |
+          mkdir -p pu-a1-external-benchmark-evidence
+          python converters/engineering-calculations/common-fea/sync-pu-a1.py
+          node converters/engineering-calculations/common-fea/contact-verification.cjs > pu-a1-external-benchmark-evidence/common-fea-component.json
       - name: Check standalone source bundle
         run: python converters/engineering-calculations/supports/pu-a1-external/bundle-external-benchmarks.py
       - name: Execute independent mechanism verification
@@ -36,6 +45,9 @@ jobs:
         run: node converters/engineering-calculations/supports/pu-a1-external/accuracy-reconciliation.cjs > pu-a1-external-benchmark-evidence/accuracy-reconciliation-replay.json
       - name: Replay actual external benchmark browser
         run: python agents/pu-a1-external-benchmark-browser.py
+      - name: Actual 12-case assembly sensitivity
+        if: always()
+        run: python agents/pu-a1-common-fea-browser.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

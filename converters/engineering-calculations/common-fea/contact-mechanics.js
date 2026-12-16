@@ -1,0 +1,64 @@
+/* Common FEA: existing planar penalty contact and compression-only annular seat.
+ * N, mm, rad; explicit inputs. Legacy numerical semantics retained, not a 3D contact formulation. */
+/* COMMON-FEA:coulomb:BEGIN */
+function coulomb(g,ds,prev,kn,kt,mu){const p=Math.max(0,-kn*g),trial=prev-kt*ds,t=Math.max(-mu*p,Math.min(mu*p,trial)),plastic=kt>0?ds+(t-prev)/kt:ds;return {p,t,trial,plastic,slip:p>0&&Math.abs(trial)>mu*p+1e-8,open:p===0,D:p>0?Math.max(0,-t*plastic):0,U:.5*p*p/kn+(kt>0?.5*t*t/kt:0)};}
+/* COMMON-FEA:coulomb:END */
+/* COMMON-FEA:transverseSeat:BEGIN */
+function transverseSeat(P,theta,Kf,Kr,k,ri,ro){
+ const finite=Number.isFinite,pi=Math.PI;
+ if(![P,theta,Kf,Kr,k,ri,ro].every(finite)||P<0||Kf<=0||Kr<0||k<=0||ri<0||ro<=ri)return null;
+ const A=pi*(ro*ro-ri*ri),I=pi*(ro**4-ri**4)/4,sign=Math.sign(theta),ang=Math.abs(theta);
+ // Positive half-plane x>=a: exact zeroth, first and second disk moments.
+ const disk=(r,a)=>{if(r===0||a>=r)return [0,0,0];if(a<=-r)return [pi*r*r,0,pi*r**4/4];const y=Math.sqrt(Math.max(0,r*r-a*a)),q=Math.acos(a/r);return [r*r*q-a*y,2*y**3/3,(r**4*q+a*y*(r*r-2*a*a))/4];};
+ const ann=a=>{const o=disk(ro,a),i=disk(ri,a);return o.map((x,j)=>x-i[j]);};
+ function contact(beta){const slope=k*beta,mean=P/A;if(P===0)return {force_N:0,moment_Nmm:0,minPressure_MPa:0,maxPressure_MPa:0,contactArea_mm2:0,fullContact:false};
+  if(mean>=slope*ro)return {force_N:P,moment_Nmm:slope*I,minPressure_MPa:mean-slope*ro,maxPressure_MPa:mean+slope*ro,contactArea_mm2:A,fullContact:true};
+  let lo=-ro,hi=ro;for(let j=0;j<56;j++){const a=(lo+hi)/2,[A0,A1]=ann(a);if(slope*(A1-a*A0)>P)lo=a;else hi=a;}
+  const a=(lo+hi)/2,[A0,A1,A2]=ann(a);return {force_N:slope*(A1-a*A0),moment_Nmm:slope*(A2-a*A1),minPressure_MPa:0,maxPressure_MPa:slope*(ro-a),contactArea_mm2:A0,fullContact:false};
+ }
+ let beta=0,M=0,q=contact(0),flange=theta,rod=theta;
+ if(P>0&&Kr>0){let lo=0,hi=ang;for(let j=0;j<56;j++){const b=(lo+hi)/2,v=contact(b);if(b+v.moment_Nmm*(1/Kf+1/Kr)>ang)hi=b;else lo=b;}beta=(lo+hi)/2;q=contact(beta);M=sign*q.moment_Nmm;flange=theta-M/Kf;rod=M/Kr;}
+ if(P===0){rod=Kr>0?0:theta;beta=Kr>0?ang:0;}
+ return {...q,moment_Nmm:M,flangeSlope_rad:flange,rodSlope_rad:rod,relativeTilt_rad:sign*beta,angleResidual_rad:flange-rod-sign*beta,forceResidual_N:q.force_N-P,contactFraction:q.contactArea_mm2/A,flangeK_Nmm_rad:Kf,enteredK_Nmm_rad:Kr,seatK_N_mm3:k};
+}
+/* COMMON-FEA:transverseSeat:END */
+/* COMMON-FEA:auditAcceptedPath:BEGIN */
+function auditAcceptedPath(steps,targets,installed,forceTolerance_N){
+ // Observe accepted states only. Do not change equilibrium or claim a measured installation.
+ const finite=Number.isFinite,pair=v=>Array.isArray(v)&&v.length===2&&v.every(finite);
+ const achieved=pair(installed?.leg_N)?installed.leg_N.slice():null;
+ const installation=pair(targets)?{target_N:targets.slice(),achieved_N:achieved,error_N:achieved?achieved.map((v,i)=>v-targets[i]):null,stage:installed?.stage??null}:null;
+ const limits={forceBalance_N:null,momentBalance_Nmm:null,residual_N:null,frictionExcess_N:null,openContactTraction_N:null,openSeatForce_N:null,closedSeatTension_N:null};
+ const max=(key,v)=>{if(finite(v))limits[key]=Math.max(limits[key]??0,Math.abs(v));};
+ const legs=[{min_N:null,max_N:null},{min_N:null,max_N:null}],stages={},first={slip:null,openSeat:null,partialAnnulus:null};
+ let contactSamples=0,unassessedContactSamples=0,seatProfiles=0,unassessedSeatProfiles=0;
+ for(const [index,s] of steps.entries()){
+  const event={index,stage:s.stage,angle_deg:s.theta_deg??null,payload_kN:s.payload_kN??null};
+  stages[s.stage]=(stages[s.stage]??0)+1;
+  max('forceBalance_N',s.forceError_N);max('momentBalance_Nmm',s.momentError_Nmm);max('residual_N',s.residual_N);
+  for(const [i,v] of (s.leg_N??[]).entries())if(i<2&&finite(v)){
+   legs[i].min_N=legs[i].min_N===null?v:Math.min(legs[i].min_N,v);
+   legs[i].max_N=legs[i].max_N===null?v:Math.max(legs[i].max_N,v);
+   if(s.seatOpen?.[i]){max('openSeatForce_N',v);if(!first.openSeat)first.openSeat={...event,leg:i};}
+   else if(s.seatOpen?.[i]===false&&finite(s.rawLeg_N?.[i]))max('closedSeatTension_N',Math.max(0,-s.rawLeg_N[i]));
+  }
+  for(const p of s.contacts??[]){
+   if(![p.normal,p.tangent,p.mu].every(finite)||p.mu<0||p.normal<0){unassessedContactSamples++;continue;}
+   contactSamples++;max('frictionExcess_N',Math.max(0,Math.abs(p.tangent)-p.mu*p.normal));
+   if(p.open||p.normal===0)max('openContactTraction_N',p.tangent);
+   if(p.slip&&!first.slip)first.slip={...event,contact:p.i??null};
+  }
+  for(const h of s.sectionAudit?.hardware??[]){
+   const a=h.compatibility;
+   if(!finite(a?.contactFraction)){unassessedSeatProfiles++;continue;}
+   seatProfiles++;
+   if(a.contactFraction<1&&!first.partialAnnulus)first.partialAnnulus={...event,leg:h.leg,contactFraction:a.contactFraction};
+  }
+ }
+ const tol=finite(forceTolerance_N)&&forceTolerance_N>0?forceTolerance_N:null,warnings=[];
+ if(tol!==null)for(const k of ['frictionExcess_N','openContactTraction_N','openSeatForce_N','closedSeatTension_N'])if(limits[k]!==null&&limits[k]>tol)warnings.push(k+' exceeds entered force tolerance');
+ if(unassessedContactSamples)warnings.push('Some contact samples lack valid explicit traction or friction data.');
+ return {schema:'accepted-contact-path-1',acceptedSteps:steps.length,installation,legRange_N:legs,stageCounts:stages,first,limits,contactSamples,unassessedContactSamples,seatProfiles,unassessedSeatProfiles,forceTolerance_N:tol,warnings,scope:'Accepted-state diagnostics only. Annular seat remains one-way recovery; no planar equilibrium feedback or capacity credit. Missing observations are not passes.'};
+}
+/* COMMON-FEA:auditAcceptedPath:END */
+if(typeof module!=='undefined'&&module.exports)module.exports={coulomb,transverseSeat,auditAcceptedPath};

@@ -1,0 +1,523 @@
+{
+  "schema": "common-fea-component-verification-1",
+  "scope": "Analytical contact/seat fixtures; no physical accuracy or full assembly claim.",
+  "checks": [
+    {
+      "id": "C1-normal-penalty",
+      "pass": true,
+      "detail": 12
+    },
+    {
+      "id": "C2-coulomb-bound-and-zero-friction",
+      "pass": true,
+      "detail": 12
+    },
+    {
+      "id": "C3-open-contact",
+      "pass": true,
+      "detail": 2
+    },
+    {
+      "id": "C4-signed-reversal-and-dissipation",
+      "pass": true,
+      "detail": 4
+    },
+    {
+      "id": "C5-seat-equilibrium-and-lift-off",
+      "pass": true,
+      "detail": [
+        {
+          "fraction": 1,
+          "forceError_N": 0.00008401480954489671,
+          "momentError_Nmm": 0
+        },
+        {
+          "fraction": 1,
+          "forceError_N": 0.000084014756794204,
+          "momentError_Nmm": 0.00003951779524413723
+        },
+        {
+          "fraction": 0.45506445403666074,
+          "forceError_N": 0.00006304814792201796,
+          "momentError_Nmm": 0.0010782948247651802
+        },
+        {
+          "fraction": 0.45506445403666074,
+          "forceError_N": 0.00006304814792201796,
+          "momentError_Nmm": -0.0010782948247651802
+        },
+        {
+          "fraction": 0,
+          "forceError_N": 0,
+          "momentError_Nmm": 0
+        }
+      ]
+    },
+    {
+      "id": "G1-legacy-coulomb-parity",
+      "pass": true,
+      "detail": "exact baseline implementation"
+    },
+    {
+      "id": "G2-legacy-seat-parity",
+      "pass": true,
+      "detail": "exact baseline implementation"
+    }
+  ],
+  "cases": [
+    {
+      "input": {
+        "g": -0.1,
+        "ds": 0,
+        "prev": 0,
+        "kn": 1000,
+        "kt": 200,
+        "mu": 0
+      },
+      "result": {
+        "p": 100,
+        "t": 0,
+        "trial": 0,
+        "plastic": 0,
+        "slip": false,
+        "open": false,
+        "D": 0,
+        "U": 5
+      },
+      "reference": {
+        "p": 100,
+        "t": 0
+      }
+    },
+    {
+      "input": {
+        "g": -0.1,
+        "ds": 0.05,
+        "prev": 0,
+        "kn": 1000,
+        "kt": 200,
+        "mu": 0.3
+      },
+      "result": {
+        "p": 100,
+        "t": -10,
+        "trial": -10,
+        "plastic": 0,
+        "slip": false,
+        "open": false,
+        "D": 0,
+        "U": 5.25
+      },
+      "reference": {
+        "p": 100,
+        "t": -10
+      }
+    },
+    {
+      "input": {
+        "g": -0.1,
+        "ds": 0.5,
+        "prev": 0,
+        "kn": 1000,
+        "kt": 200,
+        "mu": 0.3
+      },
+      "result": {
+        "p": 100,
+        "t": -30,
+        "trial": -100,
+        "plastic": 0.35,
+        "slip": true,
+        "open": false,
+        "D": 10.5,
+        "U": 7.25
+      },
+      "reference": {
+        "p": 100,
+        "t": -30
+      }
+    },
+    {
+      "input": {
+        "g": -0.1,
+        "ds": -0.5,
+        "prev": 0,
+        "kn": 1000,
+        "kt": 200,
+        "mu": 0.3
+      },
+      "result": {
+        "p": 100,
+        "t": 30,
+        "trial": 100,
+        "plastic": -0.35,
+        "slip": true,
+        "open": false,
+        "D": 10.5,
+        "U": 7.25
+      },
+      "reference": {
+        "p": 100,
+        "t": 30
+      }
+    },
+    {
+      "input": {
+        "g": 0.1,
+        "ds": 0.2,
+        "prev": 20,
+        "kn": 1000,
+        "kt": 200,
+        "mu": 0.3
+      },
+      "result": {
+        "p": 0,
+        "t": 0,
+        "trial": -20,
+        "plastic": 0.1,
+        "slip": false,
+        "open": true,
+        "D": 0,
+        "U": 0
+      },
+      "reference": {
+        "p": 0,
+        "t": 0
+      }
+    },
+    {
+      "input": {
+        "g": 0,
+        "ds": 0.2,
+        "prev": -20,
+        "kn": 1000,
+        "kt": 200,
+        "mu": 0.3
+      },
+      "result": {
+        "p": 0,
+        "t": 0,
+        "trial": -60,
+        "plastic": 0.30000000000000004,
+        "slip": false,
+        "open": true,
+        "D": 0,
+        "U": 0
+      },
+      "reference": {
+        "p": 0,
+        "t": 0
+      }
+    },
+    {
+      "input": {
+        "g": -0.2,
+        "ds": 0.05,
+        "prev": 10,
+        "kn": 1000,
+        "kt": 200,
+        "mu": 0.6
+      },
+      "result": {
+        "p": 200,
+        "t": 0,
+        "trial": 0,
+        "plastic": 0,
+        "slip": false,
+        "open": false,
+        "D": 0,
+        "U": 20
+      },
+      "reference": {
+        "p": 200,
+        "t": 0
+      }
+    },
+    {
+      "input": {
+        "g": -0.2,
+        "ds": -0.05,
+        "prev": -10,
+        "kn": 1000,
+        "kt": 200,
+        "mu": 0.6
+      },
+      "result": {
+        "p": 200,
+        "t": 0,
+        "trial": 0,
+        "plastic": 0,
+        "slip": false,
+        "open": false,
+        "D": 0,
+        "U": 20
+      },
+      "reference": {
+        "p": 200,
+        "t": 0
+      }
+    },
+    {
+      "input": {
+        "g": -0.2,
+        "ds": 0.4,
+        "prev": 10,
+        "kn": 1000,
+        "kt": 200,
+        "mu": 0.1
+      },
+      "result": {
+        "p": 200,
+        "t": -20,
+        "trial": -70,
+        "plastic": 0.25,
+        "slip": true,
+        "open": false,
+        "D": 5,
+        "U": 21
+      },
+      "reference": {
+        "p": 200,
+        "t": -20
+      }
+    },
+    {
+      "input": {
+        "g": -0.2,
+        "ds": -0.4,
+        "prev": -10,
+        "kn": 1000,
+        "kt": 200,
+        "mu": 0.1
+      },
+      "result": {
+        "p": 200,
+        "t": 20,
+        "trial": 70,
+        "plastic": -0.25,
+        "slip": true,
+        "open": false,
+        "D": 5,
+        "U": 21
+      },
+      "reference": {
+        "p": 200,
+        "t": 20
+      }
+    },
+    {
+      "input": {
+        "g": -0.05,
+        "ds": 0.1,
+        "prev": 2,
+        "kn": 3000,
+        "kt": 500,
+        "mu": 0.5
+      },
+      "result": {
+        "p": 150,
+        "t": -48,
+        "trial": -48,
+        "plastic": 0,
+        "slip": false,
+        "open": false,
+        "D": 0,
+        "U": 6.054
+      },
+      "reference": {
+        "p": 150,
+        "t": -48
+      }
+    },
+    {
+      "input": {
+        "g": -0.05,
+        "ds": -0.1,
+        "prev": -2,
+        "kn": 3000,
+        "kt": 500,
+        "mu": 0.5
+      },
+      "result": {
+        "p": 150,
+        "t": 48,
+        "trial": 48,
+        "plastic": 0,
+        "slip": false,
+        "open": false,
+        "D": 0,
+        "U": 6.054
+      },
+      "reference": {
+        "p": 150,
+        "t": 48
+      }
+    }
+  ],
+  "seatCases": [
+    {
+      "input": {
+        "P": 12000,
+        "theta": 0,
+        "Kf": 1000000,
+        "Kr": 2000000,
+        "k": 100,
+        "ri": 5,
+        "ro": 15
+      },
+      "result": {
+        "force_N": 12000,
+        "moment_Nmm": 0,
+        "minPressure_MPa": 19.09859317102744,
+        "maxPressure_MPa": 19.09859317102744,
+        "contactArea_mm2": 628.3185307179587,
+        "fullContact": true,
+        "flangeSlope_rad": 0,
+        "rodSlope_rad": 0,
+        "relativeTilt_rad": 0,
+        "angleResidual_rad": 0,
+        "forceResidual_N": 0,
+        "contactFraction": 1,
+        "flangeK_Nmm_rad": 1000000,
+        "enteredK_Nmm_rad": 2000000,
+        "seatK_N_mm3": 100
+      },
+      "quadrature": {
+        "F": 12000.00008401481,
+        "M": 0
+      }
+    },
+    {
+      "input": {
+        "P": 12000,
+        "theta": 0.001,
+        "Kf": 1000000,
+        "Kr": 2000000,
+        "k": 100,
+        "ri": 5,
+        "ro": 15
+      },
+      "result": {
+        "force_N": 12000,
+        "moment_Nmm": 569.9149070881703,
+        "minPressure_MPa": 18.88090171197582,
+        "maxPressure_MPa": 19.316284630079057,
+        "contactArea_mm2": 628.3185307179587,
+        "fullContact": true,
+        "flangeSlope_rad": 0.0004300850929118298,
+        "rodSlope_rad": 0.0002849574535440851,
+        "relativeTilt_rad": 0.00014512763936774489,
+        "angleResidual_rad": -2.168404344971009e-19,
+        "forceResidual_N": 0,
+        "contactFraction": 1,
+        "flangeK_Nmm_rad": 1000000,
+        "enteredK_Nmm_rad": 2000000,
+        "seatK_N_mm3": 100
+      },
+      "quadrature": {
+        "F": 12000.000084014757,
+        "M": 569.9149466059655
+      }
+    },
+    {
+      "input": {
+        "P": 1500,
+        "theta": 0.03,
+        "Kf": 1000000,
+        "Kr": 2000000,
+        "k": 100,
+        "ri": 5,
+        "ro": 15
+      },
+      "result": {
+        "force_N": 1500.0000000000005,
+        "moment_Nmm": 14269.139053966761,
+        "minPressure_MPa": 0,
+        "maxPressure_MPa": 11.686302118857466,
+        "contactArea_mm2": 285.9254291422847,
+        "fullContact": false,
+        "flangeSlope_rad": 0.015730860946033237,
+        "rodSlope_rad": 0.007134569526983381,
+        "relativeTilt_rad": 0.00859629141904986,
+        "angleResidual_rad": -3.469446951953614e-18,
+        "forceResidual_N": 4.547473508864641e-13,
+        "contactFraction": 0.45506445403666074,
+        "flangeK_Nmm_rad": 1000000,
+        "enteredK_Nmm_rad": 2000000,
+        "seatK_N_mm3": 100
+      },
+      "quadrature": {
+        "F": 1500.000063048148,
+        "M": 14269.140132261586
+      }
+    },
+    {
+      "input": {
+        "P": 1500,
+        "theta": -0.03,
+        "Kf": 1000000,
+        "Kr": 2000000,
+        "k": 100,
+        "ri": 5,
+        "ro": 15
+      },
+      "result": {
+        "force_N": 1500.0000000000005,
+        "moment_Nmm": -14269.139053966761,
+        "minPressure_MPa": 0,
+        "maxPressure_MPa": 11.686302118857466,
+        "contactArea_mm2": 285.9254291422847,
+        "fullContact": false,
+        "flangeSlope_rad": -0.015730860946033237,
+        "rodSlope_rad": -0.007134569526983381,
+        "relativeTilt_rad": -0.00859629141904986,
+        "angleResidual_rad": 3.469446951953614e-18,
+        "forceResidual_N": 4.547473508864641e-13,
+        "contactFraction": 0.45506445403666074,
+        "flangeK_Nmm_rad": 1000000,
+        "enteredK_Nmm_rad": 2000000,
+        "seatK_N_mm3": 100
+      },
+      "quadrature": {
+        "F": 1500.000063048148,
+        "M": -14269.140132261586
+      }
+    },
+    {
+      "input": {
+        "P": 0,
+        "theta": 0.01,
+        "Kf": 1000000,
+        "Kr": 2000000,
+        "k": 100,
+        "ri": 5,
+        "ro": 15
+      },
+      "result": {
+        "force_N": 0,
+        "moment_Nmm": 0,
+        "minPressure_MPa": 0,
+        "maxPressure_MPa": 0,
+        "contactArea_mm2": 0,
+        "fullContact": false,
+        "flangeSlope_rad": 0.01,
+        "rodSlope_rad": 0,
+        "relativeTilt_rad": 0.01,
+        "angleResidual_rad": 0,
+        "forceResidual_N": 0,
+        "contactFraction": 0,
+        "flangeK_Nmm_rad": 1000000,
+        "enteredK_Nmm_rad": 2000000,
+        "seatK_N_mm3": 100
+      },
+      "quadrature": {
+        "F": 0,
+        "M": 0
+      }
+    }
+  ],
+  "passed": 7,
+  "total": 7,
+  "baseline": "a9ab2b0ea07b10eebfd46f796b298bdde94d11ec",
+  "execution": "Actual authored JS and exact baseline functions executed in isolated V8; not browser or complete assembly verification"
+}
