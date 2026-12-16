@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install playwright==1.51.0
-      - run: python -m playwright install --with-deps chromium
+      - run: python -m playwright install chromium
       - name: Check standalone source bundle
         run: python converters/engineering-calculations/supports/pu-a1-external/bundle-external-benchmarks.py
       - name: Replay actual external benchmark browser

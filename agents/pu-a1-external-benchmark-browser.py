@@ -17,9 +17,9 @@ with sync_playwright() as p:
  page.locator('#ext-main-tab').click();chk('GF01_tab_navigation',page.locator('#ext-workspace').is_visible() and page.locator('main > nav [aria-selected=true]').count()==1)
  chk('GF02_no_unrun_export',page.get_by_role('button',name='Export benchmark JSON').is_disabled())
  page.get_by_role('button',name='Run published comparisons').click()
- result=page.evaluate('PUExternalBenchmarks.getResult()');assert result
+ page.wait_for_function('PUExternalBenchmarks.getResult()!==null',timeout=20000);result=page.evaluate('PUExternalBenchmarks.getResult()');assert result
  (P/'results.json').write_text(json.dumps(result,indent=2,ensure_ascii=False))
- chk('CF01_source_cases',len(result['rows'])==3 and len(result['sources'])==8)
+ chk('CF01_source_cases',len(result['rows'])==3 and len(result['sources'])==10)
  for r in result['rows']:
   for k in ['table','prose']:
    a=r[k]; expected=a['torque_Nm']/(r['K']*r['d_mm']);err=100*(expected-r['measured_kN'])/r['measured_kN'];chk('CF02_'+r['id']+'_'+k,abs(a['app_kN']-expected)<1e-10 and abs(a['error_pct']-err)<1e-9,a)
@@ -27,16 +27,28 @@ with sync_playwright() as p:
  chk('CF04_no_full_system_claim',result['fullAssemblyValidated'] is False and '0 full-assembly' in page.locator('#ext-summary').inner_text())
  chk('CF05_source_provenance',all(s['url'].startswith('https://') and s['locator'] for s in result['sources']))
  chk('CF06_Iowa_conflict',result['sources'][0]['observations'][0][1]==36 and result['sources'][0]['observations'][1][1]==38)
- chk('CF07_no_fake_app_values',not any('app_kN' in s for s in result['sources']) and result['sources'][1]['observations']==[])
+ chk('CF07_no_fake_app_values',not any('app_kN' in s for s in result['sources']) and result['sources'][2]['observations']==[])
+ chk('CF08_4_CT_rows_2_geometries',len(result['slipRows'])==4 and len({(r['rod_in'],r['width_in'],r['bolts']) for r in result['slipRows']})==2)
+ for r in result['slipRows']:
+  legP=12*r['torque_lbft']/(r['K']*r['rod_in']); raw=2*r['bolts']*legP*r['mu']*r['width_in']/12
+  chk('CF09_'+r['id']+'_preload',abs(r['appForce_lbf']-legP)<1e-8 and abs(legP-r['publishedForce_lbf'])<1e-8)
+  chk('CF10_'+r['id']+'_source_factor',abs(r['unfactored_lbft']-raw)<1e-8 and abs(r['sourceFactored_lbft']-r['publishedMoment_lbft'])<1e-8 and abs(r['sourceFactored_lbft']-raw*r['Du']*r['phi'])<1e-8 and abs(r['usage']-r['publishedUsage'])<.0051)
+ chk('CF11_5_pressure_rows_3_geometries',len(result['pressureRows'])==5 and len({(r['outer_in'],r['inner_in'],r['internal_psi'],r['external_psi']) for r in result['pressureRows']})==3)
+ for r in result['pressureRows']:
+  a,inner,pi,po=r['outer_in'],r['inner_in'],r['internal_psi'],r['external_psi'];theory=(pi*(a*a+inner*inner)-2*po*a*a)/(a*a-inner*inner)
+  chk('CF12_'+r['id']+'_independent_hoop',abs(r['app_psi']-theory)<1e-8 and abs(r['app_psi']-r['theory_psi'])<=.5 and abs(r['fea_error_pct'])<2)
+  chk('CF13_'+r['id']+'_boundary_and_scope',abs(r['radial_inner_psi']+pi)<1e-8 and abs(r['radial_outer_psi']+po)<1e-8 and r['axial_psi']==0 and not r['localAssessed'] and (po<=pi or any('buckling' in w for w in r['warnings'])))
+ chk('CF14_not_calibration',result['pressureRows'][2]['alternateFEA_psi']==-133.12 and all('Analytical' in r['status'] for r in result['slipRows']))
+ chk('GF12_case_source_links',page.locator('#ext-workspace a').count()==19 and all(page.get_by_role('link',name=r['id'],exact=True).get_attribute('href')==r['url'] for r in result['slipRows']))
  chk('GF03_case_not_mutated',before==page.evaluate('JSON.stringify(RGWorkspace.getCase())') and pl_before==page.evaluate('JSON.stringify(PLWorkspace.getCase())'))
  with page.expect_download() as dl:page.get_by_role('button',name='Export benchmark JSON').click()
  dl.value.save_as(P/'browser-export.json');chk('GF04_json_exact',json.loads((P/'browser-export.json').read_text())==result)
  with page.expect_download() as dl:page.get_by_role('button',name='Export comparison CSV').click()
- dl.value.save_as(P/'browser-export.csv');rows=list(csv.DictReader(io.StringIO((P/'browser-export.csv').read_text())));chk('GF05_csv_matches',len(rows)==6 and all(abs(float(x['app_kN'])-next(r for r in result['rows'] if r['id']==x['case'])[x['interpretation']]['app_kN'])<1e-10 for x in rows))
+ dl.value.save_as(P/'browser-export.csv');rows=list(csv.DictReader(io.StringIO((P/'browser-export.csv').read_text())));chk('GF05_csv_matches',len(rows)==15 and all(abs(float(x['app'])-next(r for r in result['rows'] if r['id']==x['case'])[x['interpretation']]['app_kN'])<1e-10 for x in rows if x['quantity']=='preload') and all(abs(float(x['app'])-next(r for r in result['slipRows'] if r['id']==x['case'])['sourceFactored_lbft'])<1e-9 for x in rows if x['quantity']=='moment') and all(abs(float(x['app'])-next(r for r in result['pressureRows'] if r['id']==x['case'])['app_psi'])<1e-9 for x in rows if x['quantity']=='inner hoop stress'))
  page.screenshot(path=str(P/'desktop.png'),full_page=True)
  for t in ['design-tab','method-tab','a8guide-tab','a8equations-tab','rg-main-tab','pl-main-tab']:
   page.locator('#'+t).click();chk('GF06_exit_'+t,not page.locator('#ext-workspace').is_visible() and page.locator('#'+t).get_attribute('aria-selected')=='true');page.locator('#ext-main-tab').click()
  page.locator('#ext-main-tab').focus();page.keyboard.press('Home');chk('GF07_keyboard_home',page.locator('#design-tab').get_attribute('aria-selected')=='true' and not page.locator('#ext-workspace').is_visible());page.keyboard.press('End');chk('GF08_keyboard_end',page.locator('#ext-workspace').is_visible())
- mobile=b.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=1);mobile.on('pageerror',lambda e:errors.append(str(e)));mobile.set_content(html,wait_until='load');mobile.locator('#ext-main-tab').tap();mobile.get_by_role('button',name='Run published comparisons').tap();chk('GF09_mobile',mobile.locator('#ext-workspace').is_visible() and mobile.evaluate('document.documentElement.scrollWidth')<=390,mobile.evaluate('document.documentElement.scrollWidth'));mobile.screenshot(path=str(P/'mobile.png'),full_page=True)
+ mobile=b.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=1);mobile.on('pageerror',lambda e:errors.append(str(e)));mobile.set_content(html,wait_until='load');mobile.locator('#ext-main-tab').tap();mobile.get_by_role('button',name='Run published comparisons').tap();mobile.wait_for_function('PUExternalBenchmarks.getResult()!==null',timeout=20000);chk('GF09_mobile',mobile.locator('#ext-workspace').is_visible() and mobile.evaluate('document.documentElement.scrollWidth')<=390,mobile.evaluate('document.documentElement.scrollWidth'));mobile.screenshot(path=str(P/'mobile.png'),full_page=True);chk('GF11_mobile_results_identical',mobile.evaluate('PUExternalBenchmarks.getResult()')==result)
  chk('GF10_no_page_errors',not errors,errors);b.close()
 (P/'browser-receipt.json').write_text(json.dumps(out,indent=2));print(json.dumps({'pass':sum(x['passed'] for x in out),'total':len(out),'errors':errors,'rows':result['rows']},indent=2))
