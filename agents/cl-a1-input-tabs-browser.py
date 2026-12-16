@@ -12,7 +12,9 @@ with sync_playwright() as pw:
         errors=[]
         p.on('pageerror',lambda err: errors.append(str(err)))
         p.goto(URL,wait_until='load')
-        frame=p.frame_locator('iframe')
+        p.wait_for_url('**/cl-a1/index.html*')
+        assert len(p.frames)==1
+        frame=p
         tab=lambda s:frame.get_by_role('tab',name=s,exact=False)
         band=frame.locator('#bands > *').first
         radius=band.get_by_label('Actual pipe outer radius (mm)',exact=True)

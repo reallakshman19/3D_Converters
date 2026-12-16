@@ -55,3 +55,7 @@ INT-B1 case authority 55 original/380 R50 records, 30 selection transitions; INT
 - [x] Route cross-tab SVG callouts, missing input jumps, and methodology/criterion links to the actual field.
 - [x] Track marked blank inputs for the selected band without changing validation, save schema, catalogue or solver defaults.
 - [x] Add grouped navigation and source mirror assertions plus an installed-Chrome preview replay. The private R50 dataset is supplied by the local preview, never committed.
+
+### Full-page clamp workspace
+
+The launcher opens CL-A1 directly. The calculation-method control explains the unchanged mode keys. In the Workbench integration, selected-band transfer is in FEA Checks and uses the same-origin copy record instead of iframe messaging.

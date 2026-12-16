@@ -24,9 +24,13 @@ def area(frame,name):frame.locator('.cl-a1-areas').get_by_role('button',name=nam
 
 def exercise(page,url,source,catalogue,benchmark_case,contact_case):
     page.goto(url,wait_until='domcontentloaded')
-    frame=page.frame_locator('iframe[title="CL-A1 clamp shoe engineering"]')
+    assert page.locator('iframe').count()==0
+    launch=page.get_by_role('link',name='Open CL-A1 workspace',exact=True)
+    page.goto(launch.get_attribute('href'))
+    assert len(page.frames)==1
+    frame=page
     expect(frame.locator('.cl-a1-areas button')).to_have_text(['Design','Results','FEA Checks','Reference & Data'])
-    expect(frame.get_by_text('Set up your clamp design')).to_be_visible()
+    expect(frame.get_by_text('Clamp design inputs')).to_be_visible()
     expect(frame.locator('#common-case-authority')).to_be_hidden()
     frame.get_by_role('button',name='Use catalogue',exact=True).click()
     expect(frame.locator('#database-panel')).to_be_visible()

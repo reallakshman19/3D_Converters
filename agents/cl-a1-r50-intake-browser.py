@@ -16,7 +16,11 @@ spec.loader.exec_module(host)
 
 def exercise(page,url,source,cases):
     page.goto(url,wait_until='domcontentloaded')
-    frame=page.frame_locator('iframe[title="CL-A1 clamp shoe engineering"]')
+    assert page.locator('iframe').count()==0
+    launch=page.get_by_role('link',name='Open CL-A1 workspace',exact=True)
+    page.goto(launch.get_attribute('href'))
+    assert len(page.frames)==1
+    frame=page
     frame.get_by_role('button',name='Reference & Data',exact=True).click()
     common=frame.locator('#common-case-authority')
     picker=common.get_by_label('Import engineering evidence files')

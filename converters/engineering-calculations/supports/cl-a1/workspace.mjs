@@ -1,3 +1,4 @@
+import {renderAssemblyMethod} from './service-method-view.mjs';
 import {caseAuthority,mountCaseAuthority,registerEvidenceImporter} from './case-authority.mjs';
 import {refreshDesignBenchmark} from './analytical-benchmark-check.mjs';
 import {setupEmpiricalFEABenchmarks} from './empirical-fea-benchmark-view.mjs';
@@ -104,6 +105,7 @@ function renderBand(host,b,i){
 }
 function render(){
  const badge=$('benchmark-design-origin');if(badge){badge.hidden=!state.benchmarkOrigin;badge.textContent=state.benchmarkOrigin?`${state.bands?.some(b=>b.benchmarkDerivation)?'Benchmark-derived design — source-specific values released; review retained structural loads and geometry.':'Loaded historical benchmark'} ${state.benchmarkOrigin.kind} · source NPS ${state.benchmarkOrigin.nps}. ${state.benchmarkOrigin.notes.join(' ')}`:'';}
+ const methodExpanded=$('service-model').querySelector('[data-service-method]')?.open??false;
  for(const id of ['source','project-material','bands','loads','offset','service-model','coupled-settings','section','web','weld-allow','welds','shoe-cuts','structural-template'])$(id).replaceChildren();
  textField($('source'),state.source,'drawing','Drawing number / revision');textField($('source'),state.source,'variant','Shoe type / configuration');textField($('source'),state.source,'material','Material / interface basis');textField($('source'),state.source,'reference','Source or calculation reference');const family=field($('project-material'),state.source,'pipeMaterial','Actual pipe material family',[['','Unspecified'],['CS','CS'],['LTCS','LTCS'],['SS','SS'],['DSS','DSS'],['CuNi','CuNi'],['other','Other / specified separately']]);family.addEventListener('change',()=>{if(state.serviceModel==='empirical')state.bands.forEach(b=>followMaterialSeries(b,library,state.source.pipeMaterial));render()});field($('source'),state.source,'designTemperatureC','Actual design temperature (°C)');textField($('source'),state.source,'interface','Actual liner / foil / interface basis');field($('source'),state.source,'foilMaterial','Actual interface foil material',[['','Unspecified'],['SS','Stainless steel'],['none','No foil'],['other','Other']]);fields($('source'),state.source,[['foilThicknessMm','Actual foil thickness (mm)'],['foilProjectionLeftMm','Foil projection left (mm)'],['foilProjectionRightMm','Foil projection right (mm)']]);
  $('source').onchange=render;
@@ -121,7 +123,7 @@ function render(){
  fields($('loads'),state.loads,[['Fx','Fx axial (N)'],['Fy','Fy lateral (N)'],['Fz','Fz vertical (N)'],['Mx','Mx torsion (N·mm)'],['My','My (N·mm)'],['Mz','Mz (N·mm)']]);
  fields($('offset'),state.offset,[[0,'x (mm)'],[1,'y (mm)'],[2,'z (mm)']]);
  }
- state.serviceModel??='independent';const sm=field($('service-model'),state,'serviceModel','Assembly service model',[['independent','Independent band reference'],['empirical','Empirical prescribed-pressure design'],['coupled','Coupled two-band beam + Coulomb contact']]);sm.addEventListener('change',render);
+ state.serviceModel??='independent'; renderAssemblyMethod($('service-model'),state,{el,field,render,expanded:methodExpanded});
  const empiricalMode=state.serviceModel==='empirical';$('distribute').hidden=empiricalMode;$('shoe-network').closest('details').hidden=empiricalMode;
  if(state.serviceModel==='coupled'){
   state.coupled??={};fields($('coupled-settings'),state.coupled,[['referenceX','Load reference station x (mm)'],['pipeG','Pipe shear modulus (MPa)'],['steps','Service load increments'],['maxNewton','Max inner Newton iterations'],['maxOuter','Max normal-friction iterations'],['forceTolerance','Force equilibrium tolerance (N)'],['relaxation','Normal-cap relaxation (0–1)']]);

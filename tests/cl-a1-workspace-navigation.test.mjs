@@ -3,6 +3,8 @@ import {test} from 'node:test';
 import {readFile} from 'node:fs/promises';
 import {areaFor,feaQuestions,workspaceAreas} from '../converters/engineering-calculations/supports/cl-a1/workspace-navigation.mjs';
 import {DESIGN_INPUT_TABS,designInputTab,missingDesignFields} from '../converters/engineering-calculations/supports/cl-a1/design-path.mjs';
+import {SERVICE_METHODS} from '../converters/engineering-calculations/supports/cl-a1/service-method-view.mjs';
+import {renderClA1Workspace} from '../tabs/engineering-cla1-workspace.js';
 import {bindEngineeringInput} from '../converters/engineering-calculations/supports/cl-a1/input-readiness.mjs';
 
 test('all existing calculation and reference panels retain a unique route',async()=>{
@@ -48,4 +50,12 @@ test('group routing follows physical ownership, not where the shared band DOM is
  assert.equal(designInputTab(inGroup('#bands')),'geometry');
  const shoe={closest:s=>s==='[data-design-page]'?{dataset:{designPage:'structure'}}:null};
  assert.equal(designInputTab(shoe),'structure');
+});
+
+test('CL-A1 launches as a full page and keeps the existing calculation mode values',()=>{
+ const launch=renderClA1Workspace();
+ assert.match(launch,/href="[^"]+cl-a1\/index\.html" target="_blank" rel="noopener"/);
+ assert.doesNotMatch(launch,/<iframe\b/);
+ assert.deepEqual(SERVICE_METHODS.map(x=>x[0]),['empirical','independent','coupled']);
+ assert.equal(new Set(SERVICE_METHODS.map(x=>x[2])).size,3);
 });
