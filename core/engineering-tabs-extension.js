@@ -22,6 +22,10 @@ const ENGINEERING_SUBTAB_IDS = new Set([
   'hp-piping-class',
 ]);
 
+export function isEngineeringTabId(tabId) {
+  return TAB_IDS.has(tabId);
+}
+
 function gearIcon() {
   const span = document.createElement('span');
   span.className = 'app-tab-icon app-tab-icon-gear';

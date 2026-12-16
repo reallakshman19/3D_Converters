@@ -569,3 +569,10 @@ test('evidence inventory covers every editable check without promoting test coun
   assert.deepEqual(measured.map(p=>p.name),['Diametral loading']);
   assert.ok(x.every(e=>e.paths.every(p=>p.missing&&p.verified)));
 });
+
+
+test('FEA standalone shell and extension-owned navigation stay in root and Pages parity',async()=>{
+  for(const name of ['app.js','app-standalone-runtime.js','engineering-tabs-extension.js']){
+    assert.deepEqual(await asset('core/'+name),await asset('docs/core/'+name));
+  }
+});

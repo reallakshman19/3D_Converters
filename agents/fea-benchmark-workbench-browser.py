@@ -38,15 +38,15 @@ def run_cases(page):
     expect(select.locator('option')).to_have_count(7)
     for case in CASES:
         select.select_option(case)
-        expect(page.get_by_role('status')).to_contain_text('Case selected')
+        expect(page.locator('.fea-workbench').get_by_role('status')).to_contain_text('Case selected')
         expect(page.get_by_role('button', name='Export JSON receipt')).to_be_disabled()
         page.get_by_role('button', name='Run benchmark', exact=True).click()
-        expect(page.get_by_role('status')).to_contain_text('Calculated.', timeout=15000)
+        expect(page.locator('.fea-workbench').get_by_role('status')).to_contain_text('Calculated.', timeout=15000)
         if case.startswith('CAST'):
-            expect(page.get_by_role('status')).to_contain_text('remains conditional')
+            expect(page.locator('.fea-workbench').get_by_role('status')).to_contain_text('remains conditional')
     select.select_option('CAST-B-25000')
     page.get_by_role('button', name='Run benchmark', exact=True).click()
-    expect(page.get_by_role('table')).to_contain_text('-28.85668', timeout=15000)
+    expect(page.locator('.fea-workbench').get_by_role('table')).to_contain_text('-28.85668', timeout=15000)
     with page.expect_download() as result:
         page.get_by_role('button', name='Export JSON receipt').click()
     d = json.loads(Path(result.value.path()).read_text())
@@ -61,17 +61,17 @@ def run_falsifiers(page):
     field.fill('140')
     expect(page.get_by_role('button', name='Export JSON receipt')).to_be_disabled()
     page.get_by_role('button', name='Run what-if', exact=True).click()
-    expect(page.get_by_role('status')).to_contain_text('no benchmark verdict')
+    expect(page.locator('.fea-workbench').get_by_role('status')).to_contain_text('no benchmark verdict')
     page.get_by_role('button', name='Reset to benchmark').click()
     expect(field).to_have_value('136.4996')
     field.fill('')
     page.get_by_role('button', name='Run what-if', exact=True).click()
-    expect(page.get_by_role('status')).to_contain_text('Enter finite values')
+    expect(page.locator('.fea-workbench').get_by_role('status')).to_contain_text('Enter finite values')
     page.get_by_role('button', name='Reset to benchmark').click()
     page.get_by_role('button', name='Run benchmark', exact=True).click()
     page.get_by_label('Benchmark case').select_option('CL-LAME-EXTERNAL')
     expect(page.get_by_role('button', name='Export JSON receipt')).to_be_disabled()
-    expect(page.get_by_role('status')).to_contain_text('Case selected')
+    expect(page.locator('.fea-workbench').get_by_role('status')).to_contain_text('Case selected')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
 
 
@@ -83,19 +83,19 @@ def installation_cases(page):
     for case in ['CL-SPLIT-BALANCED', 'CL-SPLIT-UNEQUAL']:
         select.select_option(case)
         page.get_by_role('button', name='Run benchmark', exact=True).click()
-        expect(page.get_by_role('status')).to_contain_text('Controlled numerical verification', timeout=15000)
+        expect(page.locator('.fea-workbench').get_by_role('status')).to_contain_text('Controlled numerical verification', timeout=15000)
         expect(page.get_by_role('img', name='Undeformed finite-element mesh from the solver')).to_be_visible()
-    expect(page.get_by_role('table')).to_contain_text('-3287.7')
+    expect(page.locator('.fea-workbench').get_by_role('table')).to_contain_text('-3287.7')
     module.select_option('normal')
     expect(select.locator('option')).to_have_count(6)
     for case in ['CL-NORMAL-SYMMETRIC', 'CL-NORMAL-UNEQUAL', 'CL-NORMAL-OPEN', 'CL-NORMAL-PARTIAL', 'CL-NORMAL-LOW-CLOSURE', 'CL-NORMAL-SEGMENT']:
         select.select_option(case)
         page.get_by_role('button', name='Run benchmark', exact=True).click()
         if case == 'CL-NORMAL-OPEN':
-            expect(page.get_by_role('status')).to_contain_text('indeterminate', timeout=15000)
+            expect(page.locator('.fea-workbench').get_by_role('status')).to_contain_text('indeterminate', timeout=15000)
             expect(page.get_by_role('img', name='Undeformed finite-element mesh from the solver')).to_have_count(0)
         else:
-            expect(page.get_by_role('status')).to_contain_text('Controlled numerical verification', timeout=15000)
+            expect(page.locator('.fea-workbench').get_by_role('status')).to_contain_text('Controlled numerical verification', timeout=15000)
             expect(page.get_by_role('img', name='Interface pressure by angle, including zero pressure points')).to_be_visible()
     with page.expect_download() as exported:
         page.get_by_role('button', name='Export JSON receipt').click()
@@ -118,11 +118,11 @@ def slip_cases(page):
             select.select_option(case)
             page.get_by_role('button', name='Run benchmark', exact=True).click()
             if case.endswith('OPEN') or case.endswith('LOW-CLOSURE'):
-                expect(page.get_by_role('status')).to_contain_text('Unresolved:', timeout=25000)
+                expect(page.locator('.fea-workbench').get_by_role('status')).to_contain_text('Unresolved:', timeout=25000)
             else:
-                expect(page.get_by_role('status')).to_contain_text('Controlled numerical verification', timeout=25000)
+                expect(page.locator('.fea-workbench').get_by_role('status')).to_contain_text('Controlled numerical verification', timeout=25000)
             if case.endswith('PARTIAL'):
-                expect(page.get_by_role('table')).to_contain_text('Largest traction on open contact')
+                expect(page.locator('.fea-workbench').get_by_role('table')).to_contain_text('Largest traction on open contact')
                 with page.expect_download() as exported:
                     page.get_by_role('button', name='Export JSON receipt').click()
                 receipt = json.loads(Path(exported.value.path()).read_text())
@@ -135,7 +135,7 @@ def slip_cases(page):
         page.get_by_text('Case inputs and settings', exact=True).click()
     page.get_by_label('Signed [rotation rad, axial mm] history (JSON pairs)').fill('[malformed')
     page.get_by_role('button', name='Run what-if', exact=True).click()
-    expect(page.get_by_role('status')).to_contain_text('pairs')
+    expect(page.locator('.fea-workbench').get_by_role('status')).to_contain_text('pairs')
     page.get_by_role('button', name='Reset to benchmark').click()
     expect(page.get_by_label('Signed [rotation rad, axial mm] history (JSON pairs)')).not_to_have_value('[malformed')
 
@@ -149,7 +149,7 @@ def structure_cases(page):
         for i in range(1,6):
             select.select_option(prefix+str(i))
             page.get_by_role('button', name='Run benchmark', exact=True).click()
-            expect(page.get_by_role('status')).to_contain_text('Controlled numerical verification', timeout=25000)
+            expect(page.locator('.fea-workbench').get_by_role('status')).to_contain_text('Controlled numerical verification', timeout=25000)
             expect(page.get_by_role('img', name='Undeformed solver mesh')).to_be_visible()
         page.get_by_label('Field view').select_option('stress')
         expect(page.get_by_role('img', name='Solved element-mean von Mises stress')).to_be_visible()
@@ -166,7 +166,7 @@ def structure_cases(page):
         page.get_by_text('Case inputs and settings', exact=True).click()
     page.get_by_label('Hole radius (mm)').fill('100')
     page.get_by_role('button', name='Run what-if', exact=True).click()
-    expect(page.get_by_role('status')).to_contain_text('hole', ignore_case=True)
+    expect(page.locator('.fea-workbench').get_by_role('status')).to_contain_text('hole', ignore_case=True)
     expect(page.get_by_role('button', name='Export JSON receipt')).to_be_disabled()
 
 
@@ -174,7 +174,7 @@ def analysis_case(page):
     page.get_by_role('button', name='FEA Workbench', exact=True).click()
     expect(page.get_by_role('heading', name='Pipe Ring setup')).to_be_visible()
     page.get_by_role('button', name='Run Analysis', exact=True).click()
-    expect(page.get_by_role('status')).to_contain_text('Cannot run:')
+    expect(page.locator('.fea-workbench').get_by_role('status')).to_contain_text('Cannot run:')
     wall=page.get_by_label('Actual wall thickness (mm)')
     expect(wall).to_have_value('')
     page.get_by_text('Optional sources: catalog OD or CL-A1 design').click()
@@ -215,7 +215,7 @@ def analysis_case(page):
     page.get_by_label('Mesh basis').select_option('standard')
     expect(page.get_by_text('Derived inside diameter: 102.3 mm.', exact=True)).to_be_visible()
     page.get_by_role('button', name='Run Analysis', exact=True).click()
-    expect(page.get_by_role('status')).to_contain_text('Calculated · elastic annulus',timeout=25000)
+    expect(page.locator('.fea-workbench').get_by_role('status')).to_contain_text('Calculated · elastic annulus',timeout=25000)
     with page.expect_download() as result:
         page.get_by_role('button', name='Export Results',exact=True).click()
     receipt=json.loads(Path(result.value.path()).read_text())
@@ -235,7 +235,7 @@ def analysis_case(page):
     page.get_by_label('Open Case').set_input_files(saved_path)
     expect(wall).to_have_value('6')
     page.get_by_role('button', name='Run Analysis',exact=True).click()
-    expect(page.get_by_role('status')).to_contain_text('Calculated',timeout=25000)
+    expect(page.locator('.fea-workbench').get_by_role('status')).to_contain_text('Calculated',timeout=25000)
     with page.expect_download() as rerun:
         page.get_by_role('button', name='Export Results',exact=True).click()
     again=json.loads(Path(rerun.value.path()).read_text())
@@ -251,7 +251,7 @@ def analysis_case(page):
     expect(page.get_by_label('Outside diameter (mm)')).to_have_value('120')
     expect(wall).to_have_value('7')
     page.get_by_role('button',name='Run Analysis',exact=True).click()
-    expect(page.get_by_role('status')).to_contain_text('Calculated',timeout=25000)
+    expect(page.locator('.fea-workbench').get_by_role('status')).to_contain_text('Calculated',timeout=25000)
     page.get_by_text('Copy benchmark inputs (optional)',exact=True).click()
     page.get_by_label('Copy a ring benchmark').select_option('CAST-A-10000')
     page.once('dialog',lambda d:d.accept())
@@ -262,7 +262,7 @@ def analysis_case(page):
     expect(page.get_by_label('Loaded axial width (mm)')).to_be_focused()
     expect(drawing.get_by_role('button',name='Width ·',exact=False)).to_have_class('ring-dimension is-linked')
     page.get_by_role('button',name='Run Analysis',exact=True).click()
-    expect(page.get_by_role('status')).to_contain_text('conditional 2D elastic',timeout=25000)
+    expect(page.locator('.fea-workbench').get_by_role('status')).to_contain_text('conditional 2D elastic',timeout=25000)
     expect(page.get_by_text('Outer transverse diameter change',exact=True)).to_be_visible()
 
 
@@ -900,45 +900,99 @@ def evidence_analysis(page):
     expect(page.get_by_label('Benchmark case')).to_be_visible()
 
 
+def production_navigation(page):
+    build=page.get_by_role('button',name='FEA Workbench',exact=True)
+    workbench=page.get_by_role('heading',name='FEA Workbench',exact=True)
+    panel=page.locator('.app-content')
+    page.reload(wait_until='domcontentloaded')
+    expect(workbench).to_be_visible(timeout=60000)
+    expect(panel).to_have_attribute('data-active-tab','fea-benchmarks')
+
+    # Delay only the ordinary module response, not its bytes. Switching tabs
+    # before that load resolves must not let the old render overwrite FEA.
+    pattern=re.compile(r'/tabs/interchange-config-tab\.js(?:\?|$)')
+    held=[]
+    hold=lambda route:held.append(route)
+    page.route(pattern,hold)
+    with page.expect_request(pattern):
+        page.get_by_role('button',name='Interchange Config',exact=True).click()
+    expect(panel).to_have_attribute('data-active-tab','interchange-config')
+    build.click()
+    expect(workbench).to_be_visible()
+    assert len(held)==1
+    held[0].continue_()
+    page.unroute(pattern,hold)
+    assert page.evaluate("import('./tabs/interchange-config-tab.js?v=standalone-2').then(()=>true)")
+    expect(workbench).to_be_visible()
+    expect(panel).to_have_attribute('data-active-tab','fea-benchmarks')
+
+    legacy=page.get_by_role('button',name='Engineering Calculations',exact=True)
+    legacy.click()
+    expect(page.get_by_role('tablist',name='Engineering Calculations sections')).to_be_visible(timeout=60000)
+    expect(panel).to_have_attribute('data-active-tab','engineering-calculations')
+    page.reload(wait_until='domcontentloaded')
+    expect(page.get_by_role('tablist',name='Engineering Calculations sections')).to_be_visible(timeout=60000)
+    build.click()
+    expect(workbench).to_be_visible()
+    assert page.locator('[data-engineering-tabs]').count()==1
+
+
+def run_browser_journeys(browser,base,production=False,restore=False):
+    for prefix,width in [('',1120),('docs/',390)]:
+        page=browser.new_page(viewport={'width':width,'height':900},accept_downloads=True)
+        if production and restore:
+            page.add_init_script("if (!sessionStorage.feaTestStarted) { sessionStorage.feaTestStarted='1';"
+                "localStorage.setItem('format-converters.activeTabId','fea-benchmarks'); }")
+        errors=[]
+        page.on('pageerror',lambda error:errors.append(str(error)))
+        entry='index.html' if production else '__fea_browser_test__.html'
+        page.goto(f'{base}/{prefix}{entry}',wait_until='domcontentloaded')
+        if production:
+            expect(page.get_by_role('button',name='FEA Workbench',exact=True)).to_be_visible(timeout=90000)
+            expect(page.locator('.app-content .tab-error, .model-converters-tab--error')).to_have_count(0)
+        analysis_case(page)
+        run_cases(page)
+        run_falsifiers(page)
+        installation_cases(page)
+        slip_cases(page)
+        structure_cases(page)
+        page.get_by_role('button',name='Analysis',exact=True).click()
+        clamp_analysis(page)
+        rotation_analysis(page)
+        combined_analysis(page)
+        comparison_analysis(page)
+        page.get_by_role('button',name='Analysis',exact=True).click()
+        local_structure_analysis(page)
+        joint_geometry_analysis(page)
+        evidence_analysis(page)
+        if production:
+            page.get_by_role('button',name='Analysis',exact=True).click()
+            production_navigation(page)
+        assert not errors,errors
+        mode='actual shell' if production else 'registrar harness'
+        print(f'{prefix or "root"} {width}px [{mode}]: 7 editable checks, comparison, evidence and 35 reference replays passed',flush=True)
+        page.close()
+
+
 def main():
-    launch = {}
+    launch={}
     if os.environ.get('FEA_CHROME_EXECUTABLE'):
-        launch['executable_path'] = os.environ['FEA_CHROME_EXECUTABLE']
+        launch['executable_path']=os.environ['FEA_CHROME_EXECUTABLE']
     elif os.environ.get('FEA_CHROME_CHANNEL'):
-        launch['channel'] = os.environ['FEA_CHROME_CHANNEL']
-    handler = functools.partial(Handler, directory=ROOT)
-    with http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
-        Thread(target=server.serve_forever, daemon=True).start()
+        launch['channel']=os.environ['FEA_CHROME_CHANNEL']
+    handler=functools.partial(Handler,directory=ROOT)
+    http.server.ThreadingHTTPServer.request_queue_size=128
+    with http.server.ThreadingHTTPServer(('127.0.0.1',0),handler) as server:
+        Thread(target=server.serve_forever,daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch(**launch)
-                for prefix, width in [('', 1120), ('docs/', 390)]:
-                    page = browser.new_page(viewport={'width': width, 'height': 900}, accept_downloads=True)
-                    errors = []
-                    page.on('pageerror', lambda error: errors.append(str(error)))
-                    page.goto(f'http://127.0.0.1:{server.server_port}/{prefix}__fea_browser_test__.html')
-                    analysis_case(page)
-                    run_cases(page)
-                    run_falsifiers(page)
-                    installation_cases(page)
-                    slip_cases(page)
-                    structure_cases(page)
-                    page.get_by_role('button',name='Analysis',exact=True).click()
-                    clamp_analysis(page)
-                    rotation_analysis(page)
-                    combined_analysis(page)
-                    comparison_analysis(page)
-                    page.get_by_role('button',name='Analysis',exact=True).click()
-                    local_structure_analysis(page)
-                    joint_geometry_analysis(page)
-                    evidence_analysis(page)
-                    assert not errors, errors
-                    print(f'{prefix or "root"}: editable Pipe Ring, Split Clamp, Normal Contact, Rotational Slip, Combined Slip, Local Structure and Joint Geometry workflows + 35 cases and falsifiers passed at {width}px')
-                    page.close()
+                browser=p.chromium.launch(**launch)
+                run_browser_journeys(browser,f'http://127.0.0.1:{server.server_port}',
+                    os.environ.get('FEA_BROWSER_FULL_APP')=='1',os.environ.get('FEA_BROWSER_RESTORE_WORKBENCH')=='1')
                 browser.close()
         finally:
             server.shutdown()
 
 
-if __name__ == '__main__':
+if __name__=='__main__':
     main()

@@ -1,7 +1,7 @@
 // Standalone app shell runtime delegate.
 import { installAppTabClickStateBridge } from './app-tab-click-state-bridge.js?v=standalone-3';
-import { installEngineeringTabs } from './engineering-tabs-extension.js?v=20261214-pua1-r10-1';
-import * as runtime from './app-standalone-runtime.js?v=20261113-x5a-2';
+import { installEngineeringTabs, isEngineeringTabId } from './engineering-tabs-extension.js?v=20261216-fea-nav-1';
+import * as runtime from './app-standalone-runtime.js?v=20261216-fea-nav-1';
 
 const MODEL_CONVERTERS_MODULE = '../tabs/model-converters-tab.js?v=20261001-single-weight-owners-1';
 const XML_CII_STANDALONE_MODULE = '../tabs/xml-cii-2019-standalone-tab.js?v=20261113-x5a-2';
@@ -38,7 +38,7 @@ installAppTabClickStateBridge();
 installLiveTabLoaders();
 
 export async function init(root) {
-  await runtime.init(root);
+  await runtime.init(root, { isExtensionTab: isEngineeringTabId });
   destroyEngineeringTabs?.();
   destroyEngineeringTabs = installEngineeringTabs(root);
 }
