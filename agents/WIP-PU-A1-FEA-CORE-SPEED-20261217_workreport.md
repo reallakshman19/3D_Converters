@@ -1,7 +1,7 @@
 # PU-A1 — fea-core 0.4.1 speed bundle (contact and beam fast paths)
 
 ## 0. Mission control
-- Draft, unmerged. Branch feat/pu-a1-fea-core-speed, from feat/pu-a1-fea-core-opt-in 38d69e6 (tree equals PR462 head e79b7e6). PR460, PR461 and PR462 are not changed.
+- PR469 draft, unmerged. Report kept under this WIP name because agents/PR469_workreport.md already holds an unrelated AIV EI report that guessed the same number. Branch feat/pu-a1-fea-core-speed, from feat/pu-a1-fea-core-opt-in 38d69e6 (tree equals PR462 head e79b7e6). PR460, PR461 and PR462 are not changed.
 - fea-core source: reallakshman19/Advanced_Analysis PR 251 (fea-core/speed-contact-beam-kernels, stacked on PR 248), commit 03dfbddc6d47b4723c3e6da200f80add030e8e98, packages/fea-core 0.4.1, PU-A1 adapter 1.2.0 (unchanged).
 - Owner instruction (Dec 17 2026): "Code both fixes", for the two profiled speed fixes over 5% (contact kernel, beam input checks). The two fixes under 5% (banded LU, fewer allocations) are not coded.
 - Authority: R10 stays the result of record. No solver formulation, tolerance or default changed. No merge without the owner's Approved.
