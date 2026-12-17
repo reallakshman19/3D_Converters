@@ -1,0 +1,143 @@
+{
+  "schema": "FeaCoreBundleManifest.v1",
+  "engine": {
+    "name": "fea-core",
+    "version": "0.4.0"
+  },
+  "source": {
+    "repository": "reallakshman19/Advanced_Analysis",
+    "pullRequest": 248,
+    "branch": "fea-core/phase3b-coupled-seat",
+    "commit": "efbec85153442ea392b0e480d6dd83ba6eee9d82",
+    "package": "packages/fea-core",
+    "entry": "adapters/pu-a1/run.js"
+  },
+  "operators": [
+    {
+      "module": "src/nonlinear/path-driver.js",
+      "export": "PATH_DRIVER",
+      "id": "fea-core-staged-path",
+      "version": "1.0.0"
+    },
+    {
+      "module": "src/kernels/friction-return.js",
+      "export": "FRICTION_ALGORITHM",
+      "id": "fea-core-friction-return",
+      "version": "1.0.0"
+    },
+    {
+      "module": "adapters/pu-a1/run.js",
+      "export": "UBOLT_ADAPTER",
+      "id": "fea-core-adapter-pu-a1-ubolt",
+      "version": "1.2.0"
+    }
+  ],
+  "exports": [
+    "UBOLT_ADAPTER",
+    "runUBolt",
+    "validateCase",
+    "toSI",
+    "preloadTargets"
+  ],
+  "modules": [
+    {
+      "path": "src/errors.js",
+      "bytes": 566,
+      "gitBlob": "0f035c9bf90ad488fc3b11adbf672e9b8cae9532",
+      "sha256": "83491619fd2f77954352bc11b8fd1c095c77ed1d5c9ad77a1292655e8422c708"
+    },
+    {
+      "path": "src/nonlinear/lu.js",
+      "bytes": 2125,
+      "gitBlob": "0b4a99d8864440be8f2dd08edc6e24278f6f3dee",
+      "sha256": "12283d718396d174424bdc13dc77832b411d1e552548c5dcb37fa7195e6a7ddd"
+    },
+    {
+      "path": "src/nonlinear/checkpoint-codec.js",
+      "bytes": 1073,
+      "gitBlob": "bb3686bd5015830c8d36d31e2a7efc1342bea38d",
+      "sha256": "3b517b95997eaf2113b7e32b80518d9bc854b9f39e251e2a24016939efdf1afb"
+    },
+    {
+      "path": "src/nonlinear/path-driver.js",
+      "bytes": 13418,
+      "gitBlob": "5e237e4fcc2539a533956fdf99c107c3fb0c2da2",
+      "sha256": "0abfb345727779c3d58cc31cbcb5c648fb14e4c8480c37067e8c6e49e13bd33f"
+    },
+    {
+      "path": "adapters/pu-a1/input.js",
+      "bytes": 8656,
+      "gitBlob": "a13aa63f2fb5d4fdb1d0a3e41f22f5ab2e52b0c6",
+      "sha256": "e90812239969a02879f9045b096d0f68e82830d0de721f0146ed0ea530b1648f"
+    },
+    {
+      "path": "src/kernels/corotational-beam.js",
+      "bytes": 2867,
+      "gitBlob": "9d2218f3b7019bb6c317013d0b4810b2b6a05255",
+      "sha256": "8f0df4277e539902a83c13ce2af335221e7891479aa708fe8a51b61c9e4837ad"
+    },
+    {
+      "path": "src/kernels/friction-return.js",
+      "bytes": 6353,
+      "gitBlob": "18e7eb1c8f3982aad262f772dd4918523f92eaa4",
+      "sha256": "bd8c653f80b9c0436ea2c4ffc5bfefa90403842fce214c445e735e409bc8cf1d"
+    },
+    {
+      "path": "src/kernels/ring-modes.js",
+      "bytes": 7014,
+      "gitBlob": "dcbd6bbe60c975a2c9cbba9e20574522aea2fd91",
+      "sha256": "c852d545d8719aac7a35521963ae6a18ca6f4bbce66c6bb0cdb7c50f93229eda"
+    },
+    {
+      "path": "src/kernels/annular-seat.js",
+      "bytes": 4320,
+      "gitBlob": "ce6e3a9a3be75733d5d4858208cad816d0f3c92c",
+      "sha256": "bd7a19f1030acbacdcfa1d9db26e71f609726582d97c26f83984f896f6491f8b"
+    },
+    {
+      "path": "src/kernels/seat-compliance.js",
+      "bytes": 8008,
+      "gitBlob": "9ecf8bfc622a39e64a7e696f263daeb772ce4f1f",
+      "sha256": "1fb324ad2901a8f6537353fd85769592e3c35270228351e73d0254500c0b8191"
+    },
+    {
+      "path": "adapters/pu-a1/seat.js",
+      "bytes": 3813,
+      "gitBlob": "3073e7540cb9df3ca485fb4696ff3d5dde76b2a4",
+      "sha256": "27cf8b765231853b68077e5819fd800fcab965966b1f637ae41c6879032b0e4e"
+    },
+    {
+      "path": "adapters/pu-a1/ubolt-model.js",
+      "bytes": 31819,
+      "gitBlob": "feda68a9035991a12812c5ce824261c3efb87315",
+      "sha256": "2a96c4ac3e903992061e433f09cd93f94a0ceba57eb11752a41a5194e14beeef"
+    },
+    {
+      "path": "adapters/pu-a1/run.js",
+      "bytes": 17816,
+      "gitBlob": "c1592f39c588ee7f56f6df3f5332f23de5476b91",
+      "sha256": "7eb0e6a34aa82bf385d7de6dc22ffcfe63fd7961d147099a7b503bcdfb0a786d"
+    }
+  ],
+  "outputs": {
+    "classic": {
+      "file": "fea-core-pu-a1.js",
+      "global": "FeaCorePuA1",
+      "bytes": 111391,
+      "sha256": "3ed106bda134f7340b469086ead1c71d092301e71532d7e1b4037cc71ad1bc75"
+    },
+    "esm": {
+      "file": "fea-core-pu-a1.mjs",
+      "export": "FeaCorePuA1",
+      "bytes": 111417,
+      "sha256": "20fbe2b637d26270f946728edb53b9de26e994034cef14fe7a8ef08ee6671740"
+    }
+  },
+  "builder": {
+    "script": "scripts/build-fea-core-bundle.mjs",
+    "sha256": "3fb0da652393b5aed353480913493089695e4de12066ecb690d3cb55ecac7ae9",
+    "concatenator": "scripts/fea-core-bundle/concat.mjs",
+    "concatenatorSha256": "91e37585f834dcc8e74cfa99673e16c6976e413ae355492d41b4cd533527c7e9",
+    "method": "dependency-free ES-module concatenation; output does not depend on the Node.js version"
+  }
+}
