@@ -59,3 +59,20 @@ test('CL-A1 launches as a full page and keeps the existing calculation mode valu
  assert.deepEqual(SERVICE_METHODS.map(x=>x[0]),['empirical','independent','coupled']);
  assert.equal(new Set(SERVICE_METHODS.map(x=>x[2])).size,3);
 });
+
+test('workspace bootstrap keeps case-authority bindings and Workbench handoff together',async()=>{
+ for(const prefix of ['../','../docs/']){
+  const src=await readFile(new URL(prefix+'converters/engineering-calculations/supports/cl-a1/workspace.mjs',import.meta.url),'utf8');
+  const namedImports=(file)=>{
+   const line=src.split('\n').find(value=>value.startsWith('import {')&&value.includes("'./"+file+"'"));
+   return line?.match(/\{([^}]+)\}/)?.[1].split(',').map(value=>value.trim())??[];
+  };
+  for(const binding of ['caseAuthority','mountCaseAuthority','registerEvidenceImporter']){
+   assert.ok(namedImports('case-authority.mjs').includes(binding),prefix+binding+' must be bound before bootstrap');
+  }
+  assert.ok(namedImports('workbench-handoff-view.mjs').includes('mountWorkbenchHandoff'));
+  assert.match(src,/mountCaseAuthority\(document\)/);
+  assert.match(src,/mountWorkbenchHandoff\(document,/);
+  assert.match(src,/Benchmark-derived design — source-specific values released/);
+ }
+});
