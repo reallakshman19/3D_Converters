@@ -1,0 +1,125 @@
+{
+  "schema": "FeaCoreBundleManifest.v1",
+  "engine": {
+    "name": "fea-core",
+    "version": "0.3.0"
+  },
+  "source": {
+    "repository": "reallakshman19/Advanced_Analysis",
+    "pullRequest": 247,
+    "branch": "fea-core/phase3-pu-a1-adapter",
+    "commit": "157bf6f6c4a1e344aee69d723a2c7c2590a2e601",
+    "package": "packages/fea-core",
+    "entry": "adapters/pu-a1/run.js"
+  },
+  "operators": [
+    {
+      "module": "src/nonlinear/path-driver.js",
+      "export": "PATH_DRIVER",
+      "id": "fea-core-staged-path",
+      "version": "1.0.0"
+    },
+    {
+      "module": "src/kernels/friction-return.js",
+      "export": "FRICTION_ALGORITHM",
+      "id": "fea-core-friction-return",
+      "version": "1.0.0"
+    },
+    {
+      "module": "adapters/pu-a1/run.js",
+      "export": "UBOLT_ADAPTER",
+      "id": "fea-core-adapter-pu-a1-ubolt",
+      "version": "1.0.0"
+    }
+  ],
+  "exports": [
+    "UBOLT_ADAPTER",
+    "runUBolt",
+    "validateCase",
+    "toSI",
+    "preloadTargets"
+  ],
+  "modules": [
+    {
+      "path": "src/errors.js",
+      "bytes": 566,
+      "gitBlob": "0f035c9bf90ad488fc3b11adbf672e9b8cae9532",
+      "sha256": "83491619fd2f77954352bc11b8fd1c095c77ed1d5c9ad77a1292655e8422c708"
+    },
+    {
+      "path": "src/nonlinear/lu.js",
+      "bytes": 2125,
+      "gitBlob": "0b4a99d8864440be8f2dd08edc6e24278f6f3dee",
+      "sha256": "12283d718396d174424bdc13dc77832b411d1e552548c5dcb37fa7195e6a7ddd"
+    },
+    {
+      "path": "src/nonlinear/checkpoint-codec.js",
+      "bytes": 1073,
+      "gitBlob": "bb3686bd5015830c8d36d31e2a7efc1342bea38d",
+      "sha256": "3b517b95997eaf2113b7e32b80518d9bc854b9f39e251e2a24016939efdf1afb"
+    },
+    {
+      "path": "src/nonlinear/path-driver.js",
+      "bytes": 13418,
+      "gitBlob": "5e237e4fcc2539a533956fdf99c107c3fb0c2da2",
+      "sha256": "0abfb345727779c3d58cc31cbcb5c648fb14e4c8480c37067e8c6e49e13bd33f"
+    },
+    {
+      "path": "adapters/pu-a1/input.js",
+      "bytes": 8042,
+      "gitBlob": "1f2b410ebfbbfec647f1fff013e5a2cf245b2938",
+      "sha256": "02cab1d3e18bc74148d415e468a174a142c60a668341e1494f9c0036a3582970"
+    },
+    {
+      "path": "src/kernels/corotational-beam.js",
+      "bytes": 2867,
+      "gitBlob": "9d2218f3b7019bb6c317013d0b4810b2b6a05255",
+      "sha256": "8f0df4277e539902a83c13ce2af335221e7891479aa708fe8a51b61c9e4837ad"
+    },
+    {
+      "path": "src/kernels/friction-return.js",
+      "bytes": 6353,
+      "gitBlob": "18e7eb1c8f3982aad262f772dd4918523f92eaa4",
+      "sha256": "bd8c653f80b9c0436ea2c4ffc5bfefa90403842fce214c445e735e409bc8cf1d"
+    },
+    {
+      "path": "src/kernels/ring-modes.js",
+      "bytes": 7014,
+      "gitBlob": "dcbd6bbe60c975a2c9cbba9e20574522aea2fd91",
+      "sha256": "c852d545d8719aac7a35521963ae6a18ca6f4bbce66c6bb0cdb7c50f93229eda"
+    },
+    {
+      "path": "adapters/pu-a1/ubolt-model.js",
+      "bytes": 28890,
+      "gitBlob": "1761d26c9203e28ece0bc99767eaf4fb6b34820f",
+      "sha256": "4ccf896a06f47495dee2318ea1598746fed6a10afff0dab573aa0645329fccbe"
+    },
+    {
+      "path": "adapters/pu-a1/run.js",
+      "bytes": 16285,
+      "gitBlob": "0e1fe53298d454d57187161f7414fa8692bcb1e4",
+      "sha256": "70c67082e89202c602b6560aac206e87471b84b501f598dfc9a9f18f11e43ea5"
+    }
+  ],
+  "outputs": {
+    "classic": {
+      "file": "fea-core-pu-a1.js",
+      "global": "FeaCorePuA1",
+      "bytes": 89520,
+      "sha256": "8d20dc511a53d047b3e0484738df893b5cba859d74f697cae07e1d51987b9f44"
+    },
+    "esm": {
+      "file": "fea-core-pu-a1.mjs",
+      "export": "FeaCorePuA1",
+      "bytes": 89546,
+      "sha256": "2820f21300d039b8bfbb8df71a508e39e0d0ee9fed7cf0c178aeee8df0a4e593"
+    }
+  },
+  "builder": {
+    "script": "scripts/build-fea-core-bundle.mjs",
+    "sha256": "3fb0da652393b5aed353480913493089695e4de12066ecb690d3cb55ecac7ae9",
+    "concatenator": "scripts/fea-core-bundle/concat.mjs",
+    "concatenatorSha256": "91e37585f834dcc8e74cfa99673e16c6976e413ae355492d41b4cd533527c7e9",
+    "method": "dependency-free ES-module concatenation; output does not depend on the Node.js version"
+  }
+}
