@@ -20,6 +20,14 @@ export function initializeLinks(b){
  }
  const l=b.linkedInputs;if(!object(l.manual))l.manual={};if(!object(l.expected))l.expected={};return l;
 }
+// A saved physical dimension without a source stamp is user data, not a pending lookup.
+export function restoreSavedCatalogueOverrides(b){
+ const l=initializeLinks(b);
+ for(const path of cataloguePaths){
+  if(!Object.hasOwn(l.expected,path)&&finite(get(b,path)))l.manual[path]=true;
+ }
+}
+
 function linked(b,path,value){const l=b.linkedInputs;if(!validPaths.has(path)||l.manual[path])return;set(b,path,value);l.expected[path]=value??null;}
 export function markManual(b,path,value){const l=initializeLinks(b);if(validPaths.has(path))l.manual[path]=true;if(path.endsWith('.allow')){const q=get(b,path.slice(0,-6));if(q)delete q.allowBasis;}set(b,path,value)}
 export function resetLinked(b,path,db){const l=initializeLinks(b);if(validPaths.has(path)){delete l.manual[path];delete l.expected[path];if(path.endsWith('.allow')){set(b,path,null);const q=get(b,path.slice(0,-6));if(q)delete q.allowBasis;}refreshLinkedBand(b,db)}}
