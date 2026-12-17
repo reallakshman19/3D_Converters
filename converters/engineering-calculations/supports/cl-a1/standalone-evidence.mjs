@@ -32,6 +32,10 @@ export function standaloneEvidence(text){
 export function prepareStandaloneEvidence(text,importers){
  const rows=standaloneEvidence(text);
  if(!rows)return null;
+ return validateEvidencePorts(rows,importers);
+}
+
+function validateEvidencePorts(rows,importers){
  return rows.map(row=>{
   const port=importers.get(row.family);
   if(!port||!port.accept(row.data,row.raw)||typeof port.validate!=='function')
@@ -39,4 +43,21 @@ export function prepareStandaloneEvidence(text,importers){
   port.validate(row.data,row.raw);
   return {...row,load:port.load};
  });
+}
+
+export function prepareRememberedEvidence(pack,importers){
+ const order=Object.values(tags);
+ if(pack?.version!==1||!Array.isArray(pack.packets)||pack.packets.length!==order.length)
+  throw Error('Saved R50 data is incomplete.');
+ let bytes=0;
+ const rows=pack.packets.map((packet,index)=>{
+  const [family,schema]=order[index];
+  if(packet?.family!==family||typeof packet.raw!=='string')throw Error('Saved R50 data has an invalid block.');
+  bytes+=new TextEncoder().encode(packet.raw).length;
+  if(bytes>MAX_EVIDENCE_BYTES)throw Error('Saved R50 data exceeds 16 MB.');
+  let data;try{data=JSON.parse(packet.raw)}catch{throw Error('Saved R50 data contains invalid JSON.');}
+  if(data?.schema!==schema)throw Error('Saved R50 data has an invalid schema.');
+  return {family,raw:packet.raw,data};
+ });
+ return validateEvidencePorts(rows,importers);
 }

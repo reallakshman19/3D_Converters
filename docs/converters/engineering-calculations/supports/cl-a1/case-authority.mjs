@@ -1,4 +1,5 @@
-import {MAX_EVIDENCE_BYTES,prepareStandaloneEvidence} from './standalone-evidence.mjs';
+import {MAX_EVIDENCE_BYTES,prepareStandaloneEvidence,prepareRememberedEvidence} from './standalone-evidence.mjs';
+import {readR50Default,writeR50Default,forgetR50Default} from './r50-default-pack.mjs';
 // Shared case identity, not a shared physical solver. Evidence remains private in the browser.
 const families=['workbook','fea'];
 export function createCaseAuthority(){
@@ -32,7 +33,7 @@ export function createCaseAuthority(){
 const docs=new WeakMap();
 export function caseAuthority(doc){if(!docs.has(doc))docs.set(doc,{authority:createCaseAuthority(),importers:new Map()});return docs.get(doc).authority}
 export function registerEvidenceImporter(doc,family,accept,load,validate){caseAuthority(doc);docs.get(doc).importers.set(family,{accept,load,validate})}
-export function mountCaseAuthority(doc){
+export function mountCaseAuthority(doc,{currentDesign=()=>null,onR50Loaded=()=>{},onR50Forgotten=()=>{}}={}){
  const a=caseAuthority(doc),nav=doc.querySelector('.workspace-tabs');if(!nav)return;
  const add=(parent,tag,t)=>{const e=doc.createElement(tag);if(t!==undefined)e.textContent=t;parent.append(e);return e};
  const root=doc.createElement('section');root.id='common-case-authority';root.className='catalogue-card';const slot=doc.getElementById('reference-case-authority');if(slot)slot.append(root);else nav.before(root);
@@ -46,6 +47,50 @@ export function mountCaseAuthority(doc){
  const related=add(root,'div');related.className='bar';related.hidden=true;
  const lab2=add(root,'label','Import R50 standalone HTML or engineering evidence JSON');const file=add(lab2,'input');file.type='file';file.multiple=true;file.accept='.json,.html';file.setAttribute('aria-label','Import engineering evidence files');
  const evidence=add(root,'p');const report=add(root,'p');report.setAttribute('role','status');
+ const full=add(root,'input');full.type='file';full.id='load-r50-full-file';full.accept='.html,.htm,text/html';full.hidden=true;
+ const clearDefault=add(root,'button','Forget saved R50 data on this browser');clearDefault.type='button';clearDefault.hidden=true;
+ const importers=docs.get(doc).importers,win=doc.defaultView;let generation=0;
+ const tell=text=>{
+  report.textContent=text;
+  const inline=doc.getElementById('cl-a1-r50-load-status');if(inline)inline.textContent=text;
+ };
+ const install=(parts,saved)=>{
+  const catalogue=parts.find(x=>x.family==='catalogue').data;
+  for(const entry of parts)entry.load(entry.data,entry.raw);
+  onR50Loaded();
+  const snapshot=a.snapshot();
+  return 'R50 data loaded: '+catalogue.drawing.length+' drawings, '+catalogue.schedule.length+' pipe OD records, '+catalogue.historical.length+' pressure records, '+snapshot.entries.filter(x=>x.family==='workbook').length+' workbook cases, '+snapshot.entries.filter(x=>x.family==='fea').length+' FEA cases.'+(saved?' Default on this browser.':'');
+ };
+ full.onchange=async()=>{
+  const picked=full.files[0];if(!picked)return;
+  const nonce=++generation;full.disabled=true;
+  try{
+   if(picked.size>MAX_EVIDENCE_BYTES)throw Error('Choose the original R50 standalone HTML, up to 16 MB.');
+   const parts=prepareStandaloneEvidence(await picked.text(),importers);
+   if(!parts)throw Error('Choose the R50 standalone HTML containing all three data blocks.');
+   if(nonce!==generation)return;
+   const summary=install(parts,false);tell(summary);
+   try{
+    await writeR50Default(win.indexedDB,parts.map(({family,raw})=>({family,raw})));
+    if(nonce===generation){clearDefault.hidden=false;tell(summary+' Saved as the default on this browser.');}
+   }catch(e){tell(summary+' Available this session, but could not save a browser default.');}
+  }catch(e){if(nonce===generation)tell(e.message);}
+  finally{full.value='';full.disabled=false;}
+ };
+ clearDefault.onclick=async()=>{
+  const nonce=++generation;clearDefault.disabled=true;
+  try{await forgetR50Default(win.indexedDB);onR50Forgotten();clearDefault.hidden=true;if(nonce===generation)tell('Saved R50 default removed. Data already loaded in this session is unchanged.');}
+  catch(e){if(nonce===generation)tell('Could not remove the saved R50 default.');}
+  finally{clearDefault.disabled=false;}
+ };
+ const designAtStart=currentDesign();let editedBeforeRestore=false;
+ doc.getElementById('design-panel')?.addEventListener('input',()=>{editedBeforeRestore=true;},{once:true});
+ void readR50Default(win.indexedDB).then(saved=>{
+  if(!saved||generation)return;
+  clearDefault.hidden=false;
+  if(currentDesign()!==designAtStart||editedBeforeRestore)return;
+  tell(install(prepareRememberedEvidence(saved,importers),true));
+ }).catch(e=>{if(!generation&&e.name!=='SecurityError')tell('Saved R50 default could not be opened. Select the original file again.');});
  add(root,'p','Exact source cases load through existing production adapters. Related cases require explicit source identity; independent submodels are not a coupled assembly. Clearing selection does not delete working inputs.');
  let signature='';
  function refresh(s){
@@ -68,7 +113,7 @@ export function mountCaseAuthority(doc){
  btn.onclick=()=>replay(a.snapshot().entries.find(x=>x.key===sel.value));
  rel.onclick=()=>{related.hidden=!related.hidden};
  file.onchange=async()=>{
-  const messages=[],importers=docs.get(doc).importers;
+  ++generation;const messages=[];
   for(const f of file.files){
    try{
     if(f.size>MAX_EVIDENCE_BYTES)throw Error('Choose a CL-A1 evidence file up to 16 MB.');
@@ -85,7 +130,7 @@ export function mountCaseAuthority(doc){
     entry.load(data,raw);messages.push(f.name+' — imported');
    }catch(e){messages.push(f.name+' — '+e.message)}
   }
-  report.textContent=messages.join(' · ');file.value='';
+  tell(messages.join(' · '));file.value='';
  };
  a.subscribe(refresh);refresh(a.snapshot());return root;
 }

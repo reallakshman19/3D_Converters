@@ -103,6 +103,12 @@ export function mountDesignPath(doc,select,{getDesign,getLibrary,getNominalSizes
   const field=byLabel(bandNode(),'Catalogue nominal pipe size')??byLabel(bandNode(),'Drawing source record');
   reveal(field??geometry());
  });
+ const loadR50=button(startActions,'Load R50 data',()=>doc.getElementById('load-r50-full-file')?.click());
+ const icon=doc.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('width','17');icon.setAttribute('height','17');icon.setAttribute('aria-hidden','true');
+ const path=doc.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M4 14v5h16v-5M12 3v11m-4-4 4 4 4-4');path.setAttribute('fill','none');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','1.7');icon.append(path);loadR50.prepend(icon);
+ loadR50.className='cl-a1-r50-load';
+ add(first,'p','Load the original standalone HTML to remember its catalogue, workbook cases and FEA evidence on this browser. No upload or automatic benchmark selection.').className='cl-a1-design-help';
+ const r50Status=add(first,'p');r50Status.id='cl-a1-r50-load-status';r50Status.setAttribute('role','status');r50Status.className='cl-a1-design-help';
  button(startActions,'Manage catalogue',()=>{select('database');reveal(doc.getElementById('source-import'));});
  button(common,'Open saved case',()=>doc.getElementById('open')?.click());
  const next=button(actions,'Find a blank calculation input',()=>{
@@ -159,6 +165,8 @@ export function mountDesignPath(doc,select,{getDesign,getLibrary,getNominalSizes
  .cl-a1-design-actions{align-items:center;padding-top:9px;border-top:1px solid var(--line)}
  .cl-a1-design-start{display:grid;gap:4px;margin-top:10px}
  .cl-a1-design-start>label{display:block;width:min(270px,100%)}
+ .cl-a1-r50-load{display:inline-flex;gap:6px;align-items:center;justify-content:center;border-color:var(--accent);font-weight:650}
+ #cl-a1-r50-load-status:empty{display:none}
  .cl-a1-design-path .bar{margin-top:6px}.cl-a1-design-path .cl-a1-design-help{margin:9px 0 4px}
  #design-panel [data-design-page][data-input-active="no"],#design-panel .cl-a1-other-band,
  #design-panel [data-show-start="no"],#bands[data-input-page="geometry"] [data-design-installation],

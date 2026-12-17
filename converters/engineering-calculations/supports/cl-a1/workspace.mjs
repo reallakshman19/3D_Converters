@@ -41,7 +41,7 @@ const $=id=>document.getElementById(id);
 const blankBolt=()=>({mode:'force',k:null,area:null,loss:null,force:null,torque:null,prev:null,d:null,K:null,delta:null});
 const blankBand=()=>({sourcePopulationPending:true,geometry:{},installation:{mode:'closure'},mu:null,splits:[[blankBolt()],[blankBolt()]]});
 const empty=()=>({schema:'CL-A1.R02',serviceModel:'empirical',inputPopulationMode:'trial',assemblyBasis:'drawing',source:{},bands:[blankBand()],loads:{},offset:[null,null,null],section:{},welds:[],weldAllow:null});
-let state=empty(), result=null, library=null, nominalSizes=[], nominalSizeState='loading';
+let state=empty(), result=null, library=null, r50DefaultCatalogue=null, nominalSizes=[], nominalSizeState='loading';
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
 let illustrationFrame;
 function queueIllustrations(){cancelAnimationFrame(illustrationFrame);illustrationFrame=requestAnimationFrame(()=>{renderEngineeringIllustrations(document,state);renderMethodology(document,state,result)});}
@@ -242,7 +242,7 @@ function download(name,payload){const url=URL.createObjectURL(new Blob([JSON.str
 function isObject(v){return v&&typeof v==='object'&&!Array.isArray(v)}
 function validCase(v){return isObject(v)&&v.schema==='CL-A1.R02'&&(!v.serviceModel||['independent','coupled','empirical'].includes(v.serviceModel))&&(!v.coupled||isObject(v.coupled))&&isObject(v.source)&&isObject(v.loads)&&isObject(v.section)&&(!v.web||isObject(v.web))&&Array.isArray(v.offset)&&v.offset.length===3&&Array.isArray(v.bands)&&v.bands.every(b=>isObject(b)&&isObject(b.geometry)&&isObject(b.installation)&&Object.hasOwn(modeFields,b.installation.mode)&&(!b.contactModel||['membrane','local'].includes(b.contactModel))&&(!b.local||isObject(b.local))&&(!b.lugs||(Array.isArray(b.lugs)&&b.lugs.length===2&&b.lugs.every(isObject)))&&Array.isArray(b.splits)&&b.splits.length===2&&b.splits.every(s=>Array.isArray(s)&&s.every(isObject)))&&(!v.structuralCriterion||isObject(v.structuralCriterion))&&Array.isArray(v.welds)&&v.welds.every(isObject)}
 function attachSourceEvidence(raw){attachValidatedCatalogue(parseSource(raw));}
-function attachValidatedCatalogue(next){library=next;state.sourceLibrary=next;refreshSourceReport();stale();render();caseAuthority(document).imported('catalogue','loaded');}
+function attachValidatedCatalogue(next){state.bands.forEach(restoreSavedCatalogueOverrides);library=next;state.sourceLibrary=next;refreshSourceReport();stale();render();caseAuthority(document).imported('catalogue','loaded');}
 registerEvidenceImporter(document,'catalogue',(data,raw)=>data?.schema==='CL-A1.source.v1'||data?.schema==='CL-A1.source.legacy-r01'||(!data&&raw.includes('const CL_DATA = '))||(!data?.schema&&Array.isArray(data?.drawing)),(_,raw)=>attachSourceEvidence(raw),(_,raw)=>parseSource(raw));
 $('source-import').onchange=async e=>{try{attachSourceEvidence(await e.target.files[0].text())}catch(err){warning($('source-report'),err.message)}finally{e.target.value=''}};
 $('distribute').onclick=()=>{try{if(state.bands.some(b=>b.contactModel!=='local'||b.local?.serviceMode!=='force'))throw Error('Choose local contact and absolute band force for both bands.');const d=distributeTwoBands(state.loads,state.bands.map(b=>b.local.stationX));d.forEach((v,j)=>Object.assign(state.bands[j].local,v));stale();render()}catch(e){warning($('output'),e.message)}};
@@ -251,7 +251,7 @@ $('add-weld').onclick=()=>{state.welds.push({});stale();render()};
 $('calculate').onclick=renderResult;
 $('save').onclick=()=>download('CL-A1-R02-case.json',state);
 $('export').onclick=()=>download('CL-A1-R02-results.json',{inputs:state,result:result??renderResult()});
-$('open').onchange=async e=>{try{const v=JSON.parse(await e.target.files[0].text()),candidate=v.inputs??v;if(!validCase(candidate))throw Error('Not a valid CL-A1 R02 input case.');const next=candidate.sourceLibrary?parseSource(JSON.stringify(candidate.sourceLibrary)):null;candidate.bands.forEach(restoreSavedCatalogueOverrides);state=candidate;library=next;if(next)state.sourceLibrary=next;refreshSourceReport();stale();render()}catch(err){warning($('output'),err.message)}finally{e.target.value=''}};
+$('open').onchange=async e=>{try{const v=JSON.parse(await e.target.files[0].text()),candidate=v.inputs??v;if(!validCase(candidate))throw Error('Not a valid CL-A1 R02 input case.');const next=candidate.sourceLibrary?parseSource(JSON.stringify(candidate.sourceLibrary)):r50DefaultCatalogue;candidate.bands.forEach(restoreSavedCatalogueOverrides);state=candidate;library=next;if(next)state.sourceLibrary=next;refreshSourceReport();stale();render()}catch(err){warning($('output'),err.message)}finally{e.target.value=''}};
 setupContinuumFEA(document,()=>state);
 setupSplitContinuum(document,()=>state);
 setupContactContinuum(document,()=>state);
@@ -283,7 +283,7 @@ if(included){
  try{const remembered=loadDefaultLibrary(window.localStorage,parseSource);if(remembered)attachValidatedCatalogue(remembered);}
  catch(e){warning($('source-report'),'Saved default catalogue not loaded: '+e.message);}
 }
-mountCaseAuthority(document);
+mountCaseAuthority(document,{currentDesign:()=>state,onR50Loaded:()=>{r50DefaultCatalogue=library;},onR50Forgotten:()=>{r50DefaultCatalogue=null;}});
 showQuickResults($('quick-results'),null,fmt);render();
 loadNominalSizes().then(sizes=>{nominalSizes=sizes;nominalSizeState='ready';document.dispatchEvent(new Event('cl-a1-nominal-sizes-ready'));})
  .catch(()=>{nominalSizeState='unavailable';document.dispatchEvent(new Event('cl-a1-nominal-sizes-ready'));});
