@@ -19,6 +19,7 @@ import {setupContinuumFEA} from './continuum-fea-view.mjs';
 import {bindEngineeringInput} from './input-readiness.mjs';
 import {renderEngineeringIllustrations} from './engineering-illustrations.mjs';
 import {syncAssembly} from './design-basis.mjs';
+import {applyAllHistory} from './historical-preset.mjs';
 import {renderTorqueReconciliation} from './torque-reconciliation-view.mjs';
 import {renderDesignBasis} from './design-basis-view.mjs';
 import {populateSourceTrials} from './preliminary-inputs.mjs';
@@ -275,7 +276,7 @@ setupWorkbookBenchmarks(document,{
  canRestore:()=>!!previousBenchmarkDesign,getDesign:()=>state,getResult:()=>result
 });
 setupEmpiricalFEABenchmarks(document);
-setupWorkspaceUI(document,{getDesign:()=>state,getLibrary:()=>library,getNominalSizes:()=>nominalSizes,getNominalSizeState:()=>nominalSizeState,chooseNominalSize:(band,value)=>{state.bands[band].nominalSizeHint=value;}});
+setupWorkspaceUI(document,{getDesign:()=>state,getLibrary:()=>library,getNominalSizes:()=>nominalSizes,getNominalSizeState:()=>nominalSizeState,chooseNominalSize:(band,value)=>{state.bands[band].nominalSizeHint=value;},useAllHistory:nps=>{const r=applyAllHistory(state,library,{nps,blankBand});if(r.ok){stale();render();try{renderResult();}catch(error){r.message+=' Calculation could not finish: '+error.message;}}return r;}});
 document.addEventListener('fea-receipt-change',queueIllustrations);
 const included=$('embedded-source-library');
 if(included){

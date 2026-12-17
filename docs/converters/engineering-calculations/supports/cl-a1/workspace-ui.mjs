@@ -49,6 +49,14 @@ export function historicalSectionScreen(result,state){
  if(rows?.length!==1||!nonnegative(demand))return null;
  const r=rows[0];return {limit:r.stressLimit,ratio:demand/r.stressLimit,source:r.source};
 }
+// Plain-language check against whichever limit applies: project first, then historical.
+export function plainCheck(demand,check,fmt,lowerBound=false){
+ if(!nonnegative(demand))return {kind:'not-calculated',text:'Not calculated. Check geometry and loads.'};
+ if(!check||!positive(check.limit)||!nonnegative(check.ratio))return {kind:'criterion-not-entered',text:`${fmt(demand)} MPa. No limit set: use all historical data, or set a project limit.`};
+ const pct=fmt(check.ratio*100)+'% of '+fmt(check.limit)+' MPa ('+check.basis+')';
+ if(check.ratio>1)return {kind:'exceeded',text:'Above limit: '+pct+'.'};
+ return {kind:'screened',text:'Within limit: '+pct+'.'+(lowerBound?' This is a lower bound, so the peak may be higher.':'')};
+}
 export function renderStrengthInputs(host,state,{el,grid,field}){
  const panel=el('section');panel.id='project-strength-criteria';panel.className='catalogue-card';host.append(panel);
  panel.append(el('h3','Project structural strength criteria'),el('p','Enter independent shoe-section and weld stress limits from the applicable material, temperature and design method. Blank is an unassessed criterion, not a failed calculation. Historical yield is not a weld allowable.'));
@@ -66,18 +74,21 @@ export function showQuickResults(host,result,fmt,state){
   add('Minimum pressure grip utilization',util(g?.minUtilization));add('Maximum pressure grip utilization',util(g?.maxUtilization));
   add('Weld equivalent stress',result.weld?value(result.weld.maximum,'MPa'):!state?.welds?.length?'Select weld geometry':'Check weld geometry / loads');
   add('Section equivalent lower bound',e.combined?value(e.combined.lowerBound,'MPa'):!state?.empiricalPlate?.plates?.length?'Select shoe section':'Check cut Z / loads');
-  const w=assessmentState(result.weld?.maximum,result.weld?.utilization,state?.weldAllow),s=assessmentState(e.combined?.lowerBound,e.combined?.utilization,state?.empiricalPlate?.allow,true);
-  add('Weld assessment',`${w.text}${nonnegative(result.weld?.utilization)?' · '+util(result.weld.utilization):''}`);
-  add('Section assessment',`${s.text}${nonnegative(e.combined?.utilization)?' · '+util(e.combined.utilization):''}`);
-  const h=historicalSectionScreen(result,state);if(h)add('Historical section normal-stress comparison',`${util(h.ratio)} of ${fmt(h.limit)} MPa (reference only)`);
-  const b=doc.createElement('button');b.type='button';b.textContent='Edit project strength criteria';b.onclick=()=>{doc.querySelector('[data-workspace-tab="design"]')?.click();revealDesignInput(doc,doc.getElementById('project-strength-criteria')?.querySelector('input')??doc.getElementById('project-strength-criteria'));};host.append(b);
+  const c=result.structuralCriteria,histName=c?.basis==='project'?'project criteria':'R50 historical limit, S275, not a project allowable';
+  const weldCheck=positive(state?.weldAllow)?{ratio:result.weld?.utilization,limit:state.weldAllow,basis:'your project limit',stress:'equivalent'}:positive(c?.weldResistance)?{ratio:c.weld?.utilization,limit:c.weldResistance,basis:histName+', weld resultant method',stress:'resultant'}:null;
+  const h=historicalSectionScreen(result,state);
+  const sectionCheck=positive(state?.empiricalPlate?.allow)?{ratio:e.combined?.utilization,limit:state.empiricalPlate.allow,basis:'your project limit'}:positive(c?.sectionLimit)?{ratio:c.combinedUtilization,limit:c.sectionLimit,basis:histName}:h&&nonnegative(e.combined?.lowerBound)?{ratio:e.combined.lowerBound/h.limit,limit:h.limit,basis:'R50 historical limit, S275, not a project allowable'}:null;
+  const noShoe='No shoe or weld geometry yet. Add it in Shoe & welds.';
+  const w=!state?.welds?.length?{kind:'not-calculated',text:noShoe}:plainCheck(result.weld?.maximum,weldCheck,fmt),s=!state?.empiricalPlate?.plates?.length?{kind:'not-calculated',text:noShoe}:plainCheck(e.combined?.lowerBound,sectionCheck,fmt,true);
+  add('Weld check',w.text);add('Section check',s.text);
+  const b=doc.createElement('button');b.type='button';b.textContent=weldCheck&&sectionCheck?'Change stress limits':'Set stress limits';b.onclick=()=>{doc.querySelector('[data-workspace-tab="design"]')?.click();revealDesignInput(doc,doc.getElementById('project-strength-criteria')?.querySelector('input')??doc.getElementById('project-strength-criteria'));};host.append(b);
   if(e.envelope){add('Min pressure — largest known screen',util(e.envelope.summary.min.governing?.utilization));add('Max pressure — largest known screen',util(e.envelope.summary.max.governing?.utilization));}
   const gripExceeded=[g?.minUtilization,g?.maxUtilization].some(v=>v==='unbounded'||nonnegative(v)&&v>1);
   const boltExceeded=e.bands?.some(b=>b.result?.installation?.bolts?.some(v=>nonnegative(v.utilization)&&v.utilization>1));
   const bandExceeded=e.bands?.some(b=>['minUtilization','maxUtilization','installationUtilization'].some(k=>nonnegative(b.result?.bandMembrane?.[k])&&b.result.bandMembrane[k]>1));
   const exceeded=bandExceeded||w.kind==='exceeded'||s.kind==='exceeded'||gripExceeded||boltExceeded||['min','max'].some(k=>e.envelope?.summary[k]?.exceededCases?.length);
-  const trial=state?.shoeTemplate?.trialBasis?'Historical shoe geometry trial; ':'';
-  const load=state?.serviceLoadTrial?.mode==='workbook'?'workbook load trial; ':'';
-  add('Interpretation',`${exceeded?'At least one entered screen exceeds its limit. ':''}${trial}${load}grip covers axial/torsional demand only; no overall structural rating.`);
+  const used=[state?.shoeTemplate?.trialBasis&&'R50 shoe and weld geometry',state?.serviceLoadTrial?.mode==='workbook'&&'R50 workbook loads',[weldCheck,sectionCheck].some(v=>v?.basis?.startsWith('R50'))&&'R50 stress limits'].filter(Boolean);
+  add('What this means',`${exceeded?'At least one check is above its limit.':w.kind==='screened'&&s.kind==='screened'?'Weld and section are within their limits.':'Weld and section are not fully checked yet.'} Grip covers axial and torsional load only. There is no single overall pass or fail.`);
+  if(used.length)add('Historical data used',used.join(', ')+'. Check them against your actual design.');
  }else{add('Service model',result.mode??'Reference');add('Grip utilization',util(result.contact?.utilization));add('Weld equivalent stress',value(result.weld?.maximum,'MPa'));add('Section equivalent stress',value(result.section?.equivalent,'MPa'));add('Interpretation','Conditional elastic/contact screens — no overall structural rating');}
 }

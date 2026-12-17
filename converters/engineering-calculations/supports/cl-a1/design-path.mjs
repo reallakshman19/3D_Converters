@@ -1,4 +1,5 @@
 import {inputDescriptor,readinessIndex} from './input-readiness.mjs';
+import {historicalSizes,historicalCoverage} from './historical-preset.mjs';
 
 export const DESIGN_INPUT_TABS=[
  ['geometry','Pipe & clamp','Set the pipe, clamp band and fit from the catalogue or measured dimensions.'],
@@ -37,7 +38,7 @@ export function missingDesignFields(doc,state,band){
  }
  return [...missing.values()];
 }
-export function mountDesignPath(doc,select,{getDesign,getLibrary,getNominalSizes,getNominalSizeState,chooseNominalSize}={}){
+export function mountDesignPath(doc,select,{getDesign,getLibrary,getNominalSizes,getNominalSizeState,chooseNominalSize,useAllHistory}={}){
  const panel=doc.getElementById('design-panel'),bar=doc.querySelector('.sticky-tools'),bands=doc.getElementById('bands');
  if(!panel||!bar||!bands||!getDesign)return;
  const add=(p,t,v)=>{const n=el(doc,t,v);p.append(n);return n;};
@@ -97,6 +98,16 @@ export function mountDesignPath(doc,select,{getDesign,getLibrary,getNominalSizes
   if(parent){const n=[...bands.children].indexOf(parent);if(n>=0)band.value=String(n);}
   show(designInputTab(node));reveal(node);return true;
  });
+ let historyStatus=null;
+ const historyPick=useAllHistory?add(first,'label','Historical NPS '):null,historySize=historyPick?add(historyPick,'select'):null;
+ if(historySize){historySize.setAttribute('aria-label','Nominal pipe size for historical data');startActions.before(historyPick);}
+ const useHistory=useAllHistory&&button(startActions,'Use all historical data',()=>{
+  const size=historySize?.value?Number(historySize.value):nominal.value!==''?Number(nominal.value):getDesign()?.bands?.[0]?.linkedInputs?.nps??null;
+  const r=useAllHistory(size);historyStatus.textContent=r.message;historyStatus.dataset.state=r.ok?'loaded':'blocked';
+  if(r.ok){select('results');const quick=doc.getElementById('quick-results');if(quick){const n=el(doc,'p',r.message);n.className='cl-a1-history-summary';quick.prepend(n);}}
+  else (historySize??nominal).focus();
+ });
+ if(useHistory){useHistory.className='cl-a1-history-load primary';useHistory.title='Fills drawing, fit, pressure, bolts, workbook loads, shoe and weld geometry and stress limits from R50 for the chosen NPS. Values you entered are kept.';}
  button(startActions,'Enter actual pipe dimensions',()=>{show('geometry');reveal(geometry());});
  const useCatalogue=button(startActions,'Select size from catalogue',()=>{
   show('geometry');
@@ -108,6 +119,7 @@ export function mountDesignPath(doc,select,{getDesign,getLibrary,getNominalSizes
  const path=doc.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M4 14v5h16v-5M12 3v11m-4-4 4 4 4-4');path.setAttribute('fill','none');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','1.7');icon.append(path);loadR50.prepend(icon);
  loadR50.className='cl-a1-r50-load';
  add(first,'p','R50\'s catalogue, workbook cases and FEA evidence are built into this page. Use Load R50 data only to replace them with a newer R50 file on this browser. No upload or automatic benchmark selection.').className='cl-a1-design-help';
+ if(useHistory){historyStatus=add(first,'p');historyStatus.id='cl-a1-history-status';historyStatus.setAttribute('role','status');historyStatus.className='cl-a1-design-help';}
  const r50Status=add(first,'p');r50Status.id='cl-a1-r50-load-status';r50Status.setAttribute('role','status');r50Status.className='cl-a1-design-help';
  if(doc.getElementById('embedded-example-case'))button(startActions,'Open worked example',()=>doc.getElementById('open-example')?.click());
  button(startActions,'Manage catalogue',()=>{select('database');reveal(doc.getElementById('source-import'));});
@@ -139,7 +151,13 @@ export function mountDesignPath(doc,select,{getDesign,getLibrary,getNominalSizes
    t.setAttribute('aria-label',label+(count?', '+count+' marked inputs blank':''));
   }
   const catalogue=getLibrary?.(), sizes=getNominalSizes?.()??[], sizeState=getNominalSizeState?.();
-  starter.hidden=!!catalogue;useCatalogue.hidden=!catalogue;nominal.disabled=!n||sizes.length===0;
+  starter.hidden=!!catalogue;useCatalogue.hidden=!catalogue;
+  if(historySize){
+   const list=historicalSizes(catalogue),sig=list.join(',');
+   if(historySize.dataset.sizes!==sig){historySize.dataset.sizes=sig;historySize.replaceChildren();add(historySize,'option','Select NPS').value='';for(const v of list)add(historySize,'option',historicalCoverage(catalogue,v).label).value=v;}
+   historyPick.hidden=!catalogue;useHistory.hidden=!catalogue;
+   const linked=s?.bands?.[0]?.linkedInputs?.nps;if(!historySize.value&&linked!=null&&list.includes(linked))historySize.value=String(linked);
+  }nominal.disabled=!n||sizes.length===0;
   const signature=sizes.join(',');
   if(nominal.dataset.sizes!==signature){
    nominal.dataset.sizes=signature;
@@ -147,7 +165,7 @@ export function mountDesignPath(doc,select,{getDesign,getLibrary,getNominalSizes
    for(const size of sizes)add(nominal,'option','NPS '+size).value=size;
   }
   nominal.value=s?.bands?.[Number(band.value||0)]?.nominalSizeHint??'';
-  const guide=catalogue?'Choose NPS and the actual OD series from the loaded catalogue. Review the linked values before calculating.':sizeState==='unavailable'?'Nominal sizes could not load. Enter actual dimensions or load a private catalogue.':sizes.length?'NPS is available by default. It does not set the actual OD or wall thickness. Enter measured dimensions, or link a catalogue.':'Loading nominal pipe sizes…';
+  const guide=catalogue?'Pick a historical NPS and press Use all historical data to fill every input from R50 in one step. Or set NPS and the actual OD series yourself in Geometry.':sizeState==='unavailable'?'Nominal sizes could not load. Enter actual dimensions or load a private catalogue.':sizes.length?'NPS is available by default. It does not set the actual OD or wall thickness. Enter measured dimensions, or link a catalogue.':'Loading nominal pipe sizes…';
   if(startHelp.textContent!==guide)startHelp.textContent=guide;
   const position=DESIGN_INPUT_TABS.findIndex(([key])=>key===current),target=DESIGN_INPUT_TABS[position+1];
   step.textContent='Step '+(position+1)+' of '+DESIGN_INPUT_TABS.length;
