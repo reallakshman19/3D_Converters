@@ -9,6 +9,11 @@ const ENGINEERING_TABS = Object.freeze([
     label: 'Engineering Calculations',
     load: () => import('../tabs/engineering-workspace-tab.js?v=20261214-pua1-r10-1').then((module) => module.renderEngineeringWorkspaceTab),
   },
+  {
+    id: 'fea-benchmarks',
+    label: 'FEA Workbench',
+    load: () => import('../converters/engineering-calculations/fea-benchmarks/workbench.mjs').then((module) => module.renderFEAWorkbenchTab),
+  },
 ]);
 const TAB_IDS = new Set(ENGINEERING_TABS.map((tab) => tab.id));
 const ENGINEERING_SUBTAB_IDS = new Set([
@@ -16,6 +21,10 @@ const ENGINEERING_SUBTAB_IDS = new Set([
   'empirical-weight-tuning',
   'hp-piping-class',
 ]);
+
+export function isEngineeringTabId(tabId) {
+  return TAB_IDS.has(tabId);
+}
 
 function gearIcon() {
   const span = document.createElement('span');
@@ -29,7 +38,7 @@ function setActiveButton(nav, tabId) {
   nav.querySelectorAll('.app-tab').forEach((button) => button.classList.toggle('is-active', button.dataset.tab === tabId));
 }
 
-export function installEngineeringTabs(root) {
+export function installEngineeringTabs(root,{draftId=null}={}) {
   const nav = root?.querySelector('.app-nav');
   const content = root?.querySelector('.app-content');
   if (!nav || !content || nav.querySelector('[data-engineering-tabs="true"]')) return () => {};
@@ -136,7 +145,8 @@ export function installEngineeringTabs(root) {
 
   try {
     const persisted = localStorage.getItem(ACTIVE_TAB_STORAGE_KEY);
-    if (ENGINEERING_SUBTAB_IDS.has(persisted)) {
+    if (draftId) setTimeout(() => renderEngineeringTab('fea-benchmarks',{draftId}),0);
+    else if (ENGINEERING_SUBTAB_IDS.has(persisted)) {
       setTimeout(() => renderEngineeringTab('engineering-calculations', { subtabId: persisted }), 0);
     } else if (TAB_IDS.has(persisted)) setTimeout(() => renderEngineeringTab(persisted), 0);
   } catch {}
