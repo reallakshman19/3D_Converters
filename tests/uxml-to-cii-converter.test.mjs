@@ -1,0 +1,192 @@
+// UXML <-> CII stage 1 (UXML -> CII): route walk, PSI116 rows, fail-closed codes,
+// the WT01_C2 editor export end to end, and the registry entry.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, mkdtempSync, writeFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import { join, resolve, dirname } from 'node:path';
+import { tmpdir } from 'node:os';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const imp = (rel) => import(pathToFileURL(join(root, rel)).href);
+const { convertUxmlToPsiXml } = await imp('converters/uxml-cii/uxml-to-psi-xml.js');
+const { fromUxmlXml } = await imp('vendor/from-uxml-xml.js');
+const WT01 = join(root, 'tests/fixtures/uxml-cii/WT01_C2.uxml');
+const WT01_SHA256 = '1c0e054500db018a9daae0ae6b2bd31bb837131d436994ed80e4b70b1088d95c';
+
+// ---------- a tiny hand-made model with exact expected rows ----------
+const PROC = { 'TEMPERATURE-1': 200, 'PRESSURE-1': 1000, 'CORROSION-ALLOWANCE': 1, 'INSULATION-THICKNESS': 0, 'FLUID-DENSITY-KG-M3': 900 };
+const PIPE_CAT = JSON.stringify({ odMm: { sourceValue: 168.3 }, wallThicknessMm: { sourceValue: 7.11 } });
+function handDoc(edit = (d) => d) {
+  const d = { units: { coordinates: 'MM', pressure: 'kPa', temperature: 'C' }, components: [], anchors: [], ports: [], supports: [] };
+  const comp = (id, type, raw = {}) => d.components.push({ id, type, bore: 150, pipelineRef: 'HAND', rawAttributes: { ...PROC, ...raw } });
+  const anchor = (cid, role, x, y, z) => { const id = `${cid}:${role}`; d.anchors.push({ id, componentId: cid, role, point: { x, y, z } }); return id; };
+  const port = (cid, role, anchorRole, to) => d.ports.push({ id: `${cid}:${role}`, componentId: cid, role, anchorId: `${cid}:${anchorRole}`, connectsTo: to });
+  const pipe = (id, a, b, from, to) => { comp(id, 'PIPE', { 'CATALOGUE-FIELD-SOURCES': PIPE_CAT }); anchor(id, 'EP1', ...a); anchor(id, 'EP2', ...b); port(id, 'PIPE_END_1', 'EP1', from); port(id, 'PIPE_END_2', 'EP2', to); };
+  const support = (id, kind, host, station, p, extra = {}) => { comp(id, 'SUPPORT'); anchor(id, 'SUPPORT_POINT', ...p); d.supports.push({ id: `${id}:SUPPORT`, componentId: id, supportAnchorId: `${id}:SUPPORT_POINT`, supportKind: kind, hostCandidates: [{ componentId: host, stationMm: station }], restraint: { kind, gap: null, stiffness: null, ...extra } }); };
+  pipe('P1', [0, 0, 0], [1000, 0, 0], 'ENDPOINT', 'F1:FLANGE_END_1');
+  comp('F1', 'FLANGE', { WEIGHT: 10 }); anchor('F1', 'EP1', 1000, 0, 0); anchor('F1', 'EP2', 1100, 0, 0);
+  port('F1', 'FLANGE_END_1', 'EP1', 'P1:PIPE_END_2'); port('F1', 'FLANGE_END_2', 'EP2', 'P2:PIPE_END_1');
+  pipe('P2', [1100, 0, 0], [2000, 0, 0], 'F1:FLANGE_END_2', 'P3:PIPE_END_1');
+  pipe('P3', [2000, 0, 0], [2000, 1500, 0], 'P2:PIPE_END_2', 'ENDPOINT');
+  comp('E1', 'ELBOW', { 'BEND-RADIUS-MM': 200 }); anchor('E1', 'EP1', 1800, 0, 0); anchor('E1', 'CP', 2000, 0, 0); anchor('E1', 'EP2', 2000, 200, 0);
+  support('SA', 'ANCHOR', 'P1', 0, [0, 0, 0]);
+  support('SR', 'REST', 'P1', 500, [500, 0, 0]);
+  support('SG', 'GUIDE', 'P3', 1000, [2000, 1000, 0], { gap: 2 });
+  return edit(d) || d;
+}
+
+function rows(xml) {
+  return [...xml.matchAll(/<Node>([\s\S]*?)<\/Node>/g)].map(([, n]) => {
+    const f = (tag) => (n.match(new RegExp(`<${tag}>([^<]*)</${tag}>`)) || [])[1];
+    return { node: +f('NodeNumber'), ep: +f('Endpoint'), type: f('ComponentType'), pos: f('Position'), od: f('OutsideDiameter'), radius: f('BendRadius'), restraints: [...n.matchAll(/<Restraint>[\s\S]*?<Type>([^<]*)<\/Type>[\s\S]*?<Gap>([^<]*)<\/Gap>/g)].map((m) => `${m[1]}@${m[2]}`) };
+  });
+}
+
+test('hand model: exact PSI rows, node numbers, restraints and process values', () => {
+  const r = convertUxmlToPsiXml(handDoc(), { sourceName: 'hand.uxml', dateTime: 'x' });
+  assert.equal(r.releaseBlocked, false, JSON.stringify(r.diagnostics));
+  assert.deepEqual(r.diagnostics, []);
+  const got = rows(r.xmlText).map((x) => [x.type, x.ep, x.node, x.pos, x.restraints.join('+')]);
+  assert.deepEqual(got, [
+    ['BRAN', 1, 10, '0 0 0', 'ANC@0'], // the end anchor sits on the branch start node
+    ['ATTA', 0, 20, '500 0 0', '+Y@0'],
+    ['FLAN', 1, 30, '1000 0 0', ''],
+    ['FLAN', 2, 40, '1100 0 0', ''],
+    ['ELBO', 1, -1, '1800 0 0', ''],
+    ['ELBO', 0, 50, '2000 0 0', ''],
+    ['ELBO', 2, -1, '2000 200 0', ''],
+    ['ATTA', 0, 60, '2000 1000 0', 'GUI@2'],
+    ['BRAN', 2, 70, '2000 1500 0', ''],
+  ]);
+  assert.ok(rows(r.xmlText).every((x) => x.od === '168.3'));
+  assert.equal(rows(r.xmlText).find((x) => x.type === 'ELBO').radius, '200');
+  assert.match(r.xmlText, /<Pressure1>1000<\/Pressure1>/);
+  assert.match(r.xmlText, /<PressureUnits>kPa<\/PressureUnits>/);
+  assert.match(r.xmlText, /<Temperature1>200<\/Temperature1>/);
+  assert.match(r.xmlText, /<FluidDensity>900<\/FluidDensity>/);
+  // Flange: Rigid=2 and the weight on its end row (Endpoint 2), as XML->CII(2019) reads them.
+  assert.match(r.xmlText, /<NodeNumber>40<\/NodeNumber>\s*<NodeName><\/NodeName>\s*<Endpoint>2<\/Endpoint>\s*<Rigid>2<\/Rigid>\s*<ComponentType>FLAN<\/ComponentType>\s*<Weight>10<\/Weight>/);
+  assert.match(r.xmlText, /<NodeNumber>30<\/NodeNumber>\s*<NodeName><\/NodeName>\s*<Endpoint>1<\/Endpoint>\s*<ComponentType>FLAN<\/ComponentType>\s*<Weight>0<\/Weight>/);
+  assert.deepEqual(r.summary, { components: 8, placedComponents: 8, branches: 1, rows: 9, numberedRows: 7, restraints: 3, errors: 0, warnings: 0 });
+});
+
+test('break checks: each fault is named and blocks the CII', () => {
+  const codes = (doc, opts) => { const r = convertUxmlToPsiXml(doc, opts); return { blocked: r.releaseBlocked, codes: r.diagnostics.map((d) => `${d.severity}:${d.code}`) }; };
+  // A spring needs hanger design data: blocked unless explicitly allowed, then listed.
+  const spring = () => handDoc((d) => { d.supports.find((s) => s.componentId === 'SR').restraint.kind = 'SPRING'; });
+  assert.deepEqual(codes(spring()), { blocked: true, codes: ['error:UXML_CII_RESTRAINT_KIND_NOT_WRITTEN'] });
+  assert.deepEqual(codes(spring(), { allowUnwrittenSprings: true }), { blocked: false, codes: ['warning:UXML_CII_RESTRAINT_KIND_NOT_WRITTEN'] });
+  // A component on no route is never dropped silently.
+  assert.ok(codes(handDoc((d) => { d.components.push({ id: 'LOOSE', type: 'VALVE', rawAttributes: {} }); })).codes.includes('error:UXML_CII_COMPONENT_NOT_PLACED'));
+  // No OD from the catalogue: not guessed.
+  assert.ok(codes(handDoc((d) => { d.components.find((c) => c.id === 'P2').rawAttributes['CATALOGUE-FIELD-SOURCES'] = ''; })).codes.includes('error:UXML_CII_PIPE_OD_MISSING'));
+  // Units other than mm / a known pressure unit are refused.
+  assert.ok(codes(handDoc((d) => { d.units.coordinates = 'M'; })).codes.includes('error:UXML_CII_UNITS_NOT_MM'));
+  assert.ok(codes(handDoc((d) => { d.units.pressure = 'psi'; })).codes.includes('error:UXML_CII_PRESSURE_UNIT_UNKNOWN'));
+  // An elbow without a radius.
+  assert.ok(codes(handDoc((d) => { delete d.components.find((c) => c.id === 'E1').rawAttributes['BEND-RADIUS-MM']; })).codes.includes('error:UXML_CII_ELBOW_RADIUS_MISSING'));
+  // A support whose host pipe is unknown.
+  assert.ok(codes(handDoc((d) => { d.supports[1].hostCandidates = [{ componentId: 'NOPE', stationMm: 1 }]; })).codes.includes('error:UXML_CII_SUPPORT_NOT_HOSTED'));
+  // Pressure in Pa is written in kPa (the CII unit; XML->CII(2019) copies it unchanged).
+  const pa = convertUxmlToPsiXml(handDoc((d) => { d.units.pressure = 'Pa'; }));
+  assert.match(pa.xmlText, /<Pressure1>1<\/Pressure1>/);
+});
+
+function wt01Doc() {
+  // Hash with CR removed: a Windows checkout (core.autocrlf) adds CR to the stored LF bytes.
+  const text = readFileSync(WT01, 'utf8').replace(/\r/g, '');
+  assert.equal(createHash('sha256').update(text, 'utf8').digest('hex'), WT01_SHA256, 'WT01_C2 fixture changed');
+  return fromUxmlXml(text);
+}
+
+test('WT01_C2 editor export: every component placed; spring blocks by default', () => {
+  const doc = wt01Doc();
+  const blocked = convertUxmlToPsiXml(doc, { sourceName: 'WT01_C2.uxml' });
+  assert.equal(blocked.releaseBlocked, true);
+  assert.deepEqual(blocked.diagnostics.filter((d) => d.severity === 'error').map((d) => `${d.code}:${d.uxmlId}`), ['UXML_CII_RESTRAINT_KIND_NOT_WRITTEN:S-06']);
+
+  const r = convertUxmlToPsiXml(doc, { sourceName: 'WT01_C2.uxml', allowUnwrittenSprings: true });
+  assert.equal(r.releaseBlocked, false);
+  assert.deepEqual(r.summary, { components: 36, placedComponents: 36, branches: 4, rows: 52, numberedRows: 31, restraints: 11, errors: 0, warnings: 2 });
+  assert.deepEqual(r.diagnostics.map((d) => d.code).sort(), ['UXML_CII_OLET_READ_FROM_EP1_EP2', 'UXML_CII_RESTRAINT_KIND_NOT_WRITTEN']);
+  const traced = new Set(r.trace.map((x) => x.uxmlId));
+  for (const c of doc.components) assert.ok(traced.has(c.id), `trace lacks ${c.id}`);
+  const olet = r.trace.find((x) => x.uxmlType === 'OLET');
+  assert.equal(olet.position, '3000 5500 4000');
+  assert.match(olet.note, / at 848 mm$/);
+  assert.match(r.trace.find((x) => x.uxmlId === 'RED1').note, /alpha 9\.487 deg/);
+  // The tee and olet branches start at their centre node.
+  const names = [...r.xmlText.matchAll(/<Branchname>([^<]*)</g)].map((m) => m[1]);
+  assert.deepEqual(names, ['/WT01-A/B1', '/WT01-B1/B2', '/WT01-A/B3', '/WT01-B2/B4']);
+});
+
+const python = spawnSync('python', ['--version'], { encoding: 'utf8' }).status === 0 ? 'python' : null;
+test('WT01_C2 through the XML->CII(2019) engine: CII nodes sit on the UXML points', { skip: !python && 'python not found' }, () => {
+  const r = convertUxmlToPsiXml(wt01Doc(), { sourceName: 'WT01_C2.uxml', allowUnwrittenSprings: true, dateTime: 'x' });
+  const dir = mkdtempSync(join(tmpdir(), 'uxml-cii-'));
+  const xml = join(dir, 'wt01.psi.xml'); const cii = join(dir, 'wt01.cii');
+  writeFileSync(xml, r.xmlText);
+  const run = spawnSync(python, [join(root, 'converters/scripts/xml_to_cii2019_contracted_direction.py'), '--input', xml, '--output', cii, '--coords-mode', 'first', '--weight-scale', '10'], { encoding: 'utf8', maxBuffer: 1 << 26 });
+  assert.equal(run.status, 0, run.stderr.split('\n').slice(-4).join('\n'));
+  assert.ok(existsSync(cii));
+  const lines = readFileSync(cii, 'utf8').split(/\r?\n/);
+  const block = lines.slice(lines.indexOf('#$ ELEMENTS') + 1, lines.findIndex((l, i) => i > lines.indexOf('#$ ELEMENTS') && l.startsWith('#$')));
+  const els = [];
+  for (let i = 0; i < block.length; i += 15) { const v = block[i].trim().split(/\s+/).map(Number); els.push(v.slice(0, 5)); }
+  assert.equal(els.length, 25);
+  // Rebuild node points from element deltas; CAESAR is Y-up: (X, Y, Z) = (E, U, -N).
+  const psi = new Map(rows(r.xmlText).filter((x) => x.node > 0).map((x) => [x.node, x.pos.split(' ').map(Number)]));
+  const pos = new Map([[els[0][0], psi.get(els[0][0])]]);
+  for (let pass = 0; pass < 5; pass += 1) {
+    for (const [f, t, dx, dy, dz] of els) {
+      const d = [dx, -dz, dy];
+      if (pos.has(f) && !pos.has(t)) pos.set(t, pos.get(f).map((v, j) => v + d[j]));
+      if (pos.has(t) && !pos.has(f)) pos.set(f, pos.get(t).map((v, j) => v - d[j]));
+    }
+  }
+  assert.equal(pos.size, 26);
+  for (const [n, p] of pos) assert.ok(p.every((v, j) => Math.abs(v - psi.get(n)[j]) < 0.01), `node ${n} moved: ${p} vs ${psi.get(n)}`);
+  // Restraints: node -> CAESAR type code (1 ANC, 8 GUI, 9 LIM, 14 +Y).
+  const ri = lines.indexOf('#$ RESTRANT');
+  const rs = lines.slice(ri + 1, lines.findIndex((l, i) => i > ri && l.startsWith('#$')))
+    .map((l) => l.trim().split(/\s+/)).filter((v) => v.length === 6 && +v[0] > 0 && +v[1] > 0)
+    .map((v) => `${+v[0]}:${+v[1]}:K${+v[2]}:g${+v[3]}:mu${+v[4]}`);
+  const K = 'K1751270000000';
+  assert.deepEqual(rs, [`10:1:${K}:g0:mu0`, `80:14:${K}:g0:mu0.3`, `100:8:${K}:g0:mu0.3`, `120:14:${K}:g0:mu0.3`, `160:9:${K}:g0:mu0.3`, `200:1:${K}:g0:mu0`,
+    `210:14:${K}:g0:mu0.3`, `210:8:${K}:g3:mu0.3`, `240:1:${K}:g0:mu0`, `260:14:${K}:g0:mu0.3`, `270:8:${K}:g0:mu0.3`]);
+  // RIGID weights (N = kg x 10): inlet flange, valve (gasket span merged in by the engine), outlet flange.
+  const gi = lines.indexOf('#$ RIGID');
+  const rigid = lines.slice(gi + 1, lines.findIndex((l, i) => i > gi && l.startsWith('#$'))).map((l) => +l.trim().split(/\s+/)[0]);
+  assert.deepEqual(rigid, [177, 1440, 177]);
+  const syntax = join(dir, 'syntax.json');
+  assert.equal(spawnSync(python, [join(root, 'converters/scripts/cii_syntax_check_2019.py'), '--input', cii, '--output', syntax], { encoding: 'utf8' }).status, 0);
+  const report = JSON.parse(readFileSync(syntax, 'utf8'));
+  assert.equal(report.ok, true); assert.deepEqual(report.errors, []);
+});
+
+test('registry: "UXML <-> CII" sits after XML->CII(2019); a .cii input names stage 2', async () => {
+  const { CONVERTERS, getConverterById } = await imp('tabs/model-converters/converter-registry.js');
+  const ids = CONVERTERS.map((c) => c.id);
+  assert.equal(ids[ids.indexOf('uxml_cii') - 1], 'xml_to_cii');
+  const conv = getConverterById('uxml_cii');
+  assert.equal(conv.label, 'UXML <-> CII');
+  assert.equal(conv.group, 'CAESAR II');
+  const adapter = readFileSync(join(root, 'tabs/model-converters/legacy-adapter.js'), 'utf8');
+  assert.match(adapter, /'xml_to_cii',\r?\n  'uxml_cii',\r?\n  'cii_syntax_check_2019',/);
+  await assert.rejects(conv.run({ inputFiles: [{ role: 'primary', name: 'a.cii', bytes: new TextEncoder().encode('#$ VERSION\n') }], options: {} }), /stage 2/);
+  const blocked = await conv.run({ inputFiles: [{ role: 'primary', name: 'WT01_C2.uxml', bytes: readFileSync(WT01) }], options: { ...conv.defaults } });
+  assert.equal(blocked.ok, false);
+  assert.deepEqual(blocked.outputs.map((o) => o.name), ['WT01_C2_uxml_cii.audit.json', 'WT01_C2_uxml_cii.trace.csv']);
+  assert.equal(JSON.parse(blocked.outputs[0].text).diagnostics.filter((d) => d.severity === 'error')[0].uxmlId, 'S-06');
+});
+
+test('docs mirror carries the same converter files', () => {
+  for (const rel of ['converters/uxml-cii/uxml-to-psi-xml.js', 'tabs/model-converters/converters/uxml-to-cii.js', 'tabs/model-converters/converter-registry.js', 'tabs/model-converters/legacy-adapter.js', 'converters/scripts/xml_to_cii2019_contracted_direction.py']) {
+    const a = readFileSync(join(root, rel), 'utf8').replace(/\r\n/g, '\n');
+    const b = readFileSync(join(root, 'docs', rel), 'utf8').replace(/\r\n/g, '\n');
+    assert.equal(a, b, `docs/${rel} differs`);
+  }
+});
