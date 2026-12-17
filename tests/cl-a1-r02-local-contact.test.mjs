@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {solveLocalBand} from '../converters/engineering-calculations/supports/cl-a1/local-contact.mjs';
+const g={"radius":100,"width":50,"bandThickness":8,"bandE":200000},b={"k":100000,"area":100,"loss":0,"eccentricity":0,"delta":0.15,"force":10000},i={"mode":"closure","gap":0,"serviceGapChange":0},s={"segmentsPerHalf":12,"splitAngleDeg":0,"shoeAngleDeg":270,"shoeHalfWidthDeg":0,"foundationStiffness":100,"forceTolerance":0.00001,"maxIterations":120,"serviceMode":"displacement","serviceY":0,"serviceZ":0},target=b=>b.force;
+const run=(splits=[[b],[b]],inst=i,settings=s)=>solveLocalBand(g,splits,inst,settings,target);
+const base=run(),asym=run([[{...b,delta:.08},{...b,delta:.18}],[{...b,delta:.3}]]),loaded=run(undefined,i,{...s,serviceMode:'force',serviceY:1000,serviceZ:-3000}),unbalanced=run([[b],[{...b,force:15000}]],{...i,mode:'force'}),loss=run([[{...b,loss:.3}],[{...b,loss:.3}]]),zero=run([[{...b,delta:0}],[{...b,delta:0}]]);
+assert.ok(base.status==='conditional'&&base.normal>0&&base.service.contacts.every(c=>c.pressure>=0&&c.gap*c.pressure===0),'CF01');
+assert.ok(asym.status==='conditional'&&Math.abs(asym.service.bolts[0].force-asym.service.bolts[1].force)>100&&Math.abs(asym.service.bolts[0].force+asym.service.bolts[1].force-asym.service.bolts[2].force)<.001,'CF02');
+assert.ok(loaded.status==='conditional'&&Math.hypot(loaded.service.pipeReaction[0]-1000,loaded.service.pipeReaction[1]+3000)<.001,'CF03');
+assert.ok(loss.status==='conditional'&&loss.normal<.001&&zero.normal===0,'CF04');
+assert.ok(unbalanced.status==='unknown'&&unbalanced.normal===undefined&&unbalanced.installed.prescribedTargets[1]===15000&&unbalanced.installed.imbalances.length===1,'CF05');
+const balanced=run(undefined,{...i,mode:'force'});assert.ok(balanced.status==='conditional'&&balanced.service.bolts.every(v=>Math.abs(v.force-10000)<.001),'CF06');
+assert.ok(Math.hypot(...base.service.forceBalance)<.001&&Math.hypot(...loaded.service.forceBalance)<.001,'GF01');
+assert.deepEqual(base,run(undefined,i,JSON.parse(JSON.stringify(s))),'GF02');
+console.log('8 local-contact checks passed', [12,24,36].map(n=>({n,normal:run(undefined,i,{...s,segmentsPerHalf:n}).normal})));

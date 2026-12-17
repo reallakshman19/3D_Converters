@@ -1,0 +1,31 @@
+"""Actual isolated Chromium workspace; no claim of deployed host.
+Set CL_A1_EMP03_SOURCE to private audited import JSON.
+"""
+import json,os,pathlib
+from playwright.sync_api import sync_playwright
+R=pathlib.Path(__file__).resolve().parents[1];P=R/'converters/engineering-calculations/supports/cl-a1';out=R/'emp03-browser';out.mkdir(exist_ok=True);source=pathlib.Path(os.environ['CL_A1_EMP03_SOURCE']);db=json.loads(source.read_text());d=next(v for v in db['drawing'] if v['nps']==14);o=next(v for v in db['schedule'] if v['nps']==14 and v['series']=='metallic-b36');checks=[];errors=[]
+def ck(name,x):
+ checks.append({'name':name,'pass':bool(x)});print(name,bool(x),flush=True);assert x,name
+with sync_playwright() as pw:
+ browser=pw.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox']);ctx=browser.new_context(accept_downloads=True,viewport={'width':1280,'height':900});page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
+ page.set_content((P/'index.html').read_text().replace('<script type="module" src="./workspace.mjs"></script>',''))
+ page.evaluate(r'''async(files)=>{const urls={};function url(n){if(urls[n])return urls[n];let code=files[n].replace(/(from\s*['"])\.\/([^'"]+)(['"])/g,(_,a,b,c)=>a+url(b)+c);return urls[n]=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));}await import(url('workspace.mjs'));}''',{f.name:f.read_text() for f in P.glob('*.mjs')})
+ def dump(sel):
+  with page.expect_download(timeout=15000) as x:page.locator(sel).click()
+  return json.loads(pathlib.Path(x.value.path()).read_text())
+ def calc():page.locator('#calculate').click();return dump('#export')
+ page.get_by_label('Assembly service model',exact=True).select_option('empirical');page.locator('#source-import').set_input_files(str(source));page.get_by_text('Source selection — actual geometry authority',exact=True).wait_for();ck('01 empirical source controls visible',page.get_by_text('Source selection — actual geometry authority',exact=True).is_visible())
+ # Actual labels from source-view; explicit source selection, no inferred pressure/bolt/torque.
+ page.get_by_label('Drawing source record',exact=True).select_option(d['id']);page.get_by_label('Actual line arrangement',exact=True).select_option('normal-line');page.get_by_label('Actual pipe OD series',exact=True).select_option(o['id']);page.get_by_role('button',name='Apply selected drawing width and thickness',exact=True).click();page.get_by_role('button',name='Use selected series OD as actual pipe radius',exact=True).click()
+ saved=dump('#save');b=saved['bands'][0];ck('02 actual drawing geometry applied',b['geometry']['width']==d['width'] and b['geometry']['bandThickness']==d['thickness'] and b['geometry']['radius']==o['od']/2)
+ ck('03 source choices do not fill pressure or bolts',not b['empirical'].get('pmin') and all(not x for x in b['empirical']['groups']))
+ for label,v in [('Interface friction coefficient',.3),('Minimum prescribed service pressure (MPa)',.75),('Maximum prescribed service pressure (MPa)',1.5),('Installation pressure target (MPa)',3)]:page.get_by_label(label,exact=True).fill(str(v))
+ page.get_by_text('Actual clamp fit and drawing checks',exact=True).click();page.get_by_role('button',name='Enable actual clamp fit inputs',exact=True).click();page.get_by_text('Actual clamp fit and drawing checks',exact=True).click()
+ for label,v in [('Actual free clamp ID (mm)',o['od']+2),('Actual hole diameter (mm)',d['hole']),('Actual bolt diameter (mm)',d['bolt']),('Actual bolt length (mm)',d['length']),('Actual bend radius (mm)',1.5*d['E']),('Actual clamp weld leg (mm)',min(6,d['thickness']))]:page.get_by_label(label,exact=True).fill(str(v))
+ page.get_by_label('Actual pipe material family',exact=True).select_option('SS');page.get_by_label('Actual interface foil material',exact=True).select_option('SS');page.get_by_label('Actual foil thickness (mm)',exact=True).fill('.7');page.get_by_label('Foil projection left (mm)',exact=True).fill('5');page.get_by_label('Foil projection right (mm)',exact=True).fill('5')
+ v=calc();r=v['result'];f=r['sourceAuthority']['bands'][0]['drawingFit'];ck('04 verified source and bare clearance',f['drawingVerified'] and abs(f['bareDiametralClearance']-2)<1e-8);ck('05 lined fit separately computed',abs(f['linedDiametralClearance']-.6)<1e-8);ck('06 source reference not rating',any('not independently verified capacities' in w for w in f['warnings']));ck('07 all actual record audits exported',len(r['sourceAuthority']['geometryReconciliation']['drawing'])==20 and len(r['sourceAuthority']['geometryReconciliation']['schedule'])==52);ck('08 no inferred modern shoe topology',all(m['actualTopology']=='UNVERIFIED' for m in r['sourceAuthority']['geometryReconciliation']['modern']))
+ page.get_by_label('Actual free clamp ID (mm)',exact=True).fill(str(o['od']-.1));q=calc()['result'];ck('09 warning preserves empirical grip',q['empiricalDesign']['grip']==r['empiricalDesign']['grip'] and q['sourceAuthority']['bands'][0]['drawingFit']['linedDiametralClearance']<0)
+ s=dump('#save');page.locator('#open').set_input_files({'name':'case.json','mimeType':'application/json','buffer':json.dumps(s).encode()});page.get_by_text('Inputs changed; calculate to refresh.',exact=True).wait_for();ck('10 exact reopen/export',calc()['result']==q)
+ page.get_by_label('Assembly service model',exact=True).select_option('independent');page.get_by_label('Assembly service model',exact=True).select_option('empirical');ck('11 mode switch preserves fit',calc()['result']['sourceAuthority']['bands'][0]['drawingFit']==q['sourceAuthority']['bands'][0]['drawingFit']);page.get_by_text('Band 1 — drawing applicability and actual fit',exact=True).click();page.get_by_text('Band 1 — drawing applicability and actual fit',exact=True).scroll_into_view_if_needed();page.screenshot(path=str(out/'fit.png'))
+ page.set_viewport_size({'width':390,'height':844});ck('12 mobile no horizontal scroll',page.locator('html').evaluate('(e)=>e.scrollWidth<=e.clientWidth+1'));ck('13 no page errors',not errors);browser.close()
+(out/'receipt.json').write_text(json.dumps({'checks':checks,'mode':'isolated native Chromium exact source modules with relative import URL rewriting','deployedHost':'NOT_RUN','pageErrors':errors},indent=2))

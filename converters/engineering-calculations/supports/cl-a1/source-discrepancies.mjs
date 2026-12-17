@@ -1,0 +1,11 @@
+import {historicalIdentity,sourceReceipt} from './source-authority.mjs';
+import {modernStructuralAudit} from './modern-structural-audit.mjs';
+export function reconcileSources(db){
+ if(!db)return {pressure:[],classification:[],errorCells:0};
+ const pressure=(db.drawing??[]).flatMap(d=>{
+ const records=(db.historical??[]).filter(h=>h.nps===d.nps);const valid=records.filter(h=>historicalIdentity(db,h).lookup?.nps===d.nps);if(valid.length===1)return [];
+ return [{id:'PRESS-'+d.nps,nps:d.nps,reason:records.length===0?'No historical nominal column':valid.length>1?'Ambiguous nominal columns':'Historical nominal heading does not establish matching OD lookup',records:records.map(h=>({receipt:sourceReceipt(db,h),lookup:historicalIdentity(db,h).lookup?.nps??null,od:h.od})),status:'Unresolved — actual pressure required'}];});
+ const classification=(modernStructuralAudit(db)?.rows??[]).filter(r=>r.types&&new Set(Object.values(r.types)).size!==1).map(r=>({id:'TYPE-'+r.nps,nps:r.nps,types:r.types,receipt:r.source,status:'Conflicting source classifications — retain actual or explicitly labelled trial geometry'}));
+ return {pressure,classification,errorCells:db.structuralErrors?.length??0};
+}
+export function renderSourceDiscrepancies(doc,state){const host=doc.getElementById('geometry');if(!host)return;let d=host.querySelector(':scope > [data-source-discrepancies]');if(!d){d=doc.createElement('details');d.dataset.sourceDiscrepancies='';host.querySelector('[data-assembly-elevation]')?.after(d);}const r=reconcileSources(state.sourceLibrary),s=doc.createElement('summary');s.textContent=`Engineering source discrepancies · ${r.pressure.length} pressure / ${r.classification.length} classification`;const p=doc.createElement('p');p.textContent=`${r.errorCells} original error cells remain source evidence, not verified capacities. No missing source pressure or shoe topology is filled by this audit.`;const list=doc.createElement('div');for(const item of [...r.pressure,...r.classification]){const line=doc.createElement('p');line.textContent=`NPS ${item.nps}: ${item.reason??Object.entries(item.types).map(([k,v])=>`${k}=${v??'—'}`).join(', ')}. ${item.records?.map(x=>`Lookup NPS ${x.lookup??'—'} (${x.receipt.locator})`).join('; ')??item.receipt?.locator??''} ${item.status}.`;list.append(line);}d.replaceChildren(s,p,list);}

@@ -3,7 +3,7 @@
   "authority": "R10 built-in solver is the reference and stays the result of record. Oracle class: implementation-coupled equivalence; not physical validation.",
   "app": {
     "path": "converters/engineering-calculations/supports/pu-a1-r10.html",
-    "r10WorkerSha256": "29f8f07fd2a3953f1f631621b829715e4c868493f5535c0ffbbc41f387e7b2f8"
+    "r10WorkerSha256": "da21fccfc6986b2b60f99db902117f3ac6dbd0ba96f58e1a4f1dbe75207c1241"
   },
   "engine": {
     "bundle": {

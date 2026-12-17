@@ -1,0 +1,36 @@
+"""Integrated source + empirical design browser workflow, isolated exact modules."""
+import json,os,pathlib,math
+from playwright.sync_api import sync_playwright
+R=pathlib.Path(__file__).resolve().parents[1];P=R/'converters/engineering-calculations/supports/cl-a1';out=R/'emp07-browser';out.mkdir(exist_ok=True);source=pathlib.Path(os.environ['CL_A1_EMP03_SOURCE']);db=json.loads(source.read_text());checks=[];errors=[]
+def ck(name,x):
+ checks.append({'name':name,'pass':bool(x)});print(name,bool(x),flush=True);assert x,name
+with sync_playwright() as pw:
+ browser=pw.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox']);ctx=browser.new_context(accept_downloads=True,viewport={'width':1280,'height':900});page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
+ page.set_content((P/'index.html').read_text().replace('<script type="module" src="./workspace.mjs"></script>',''))
+ page.evaluate(r'''async(files)=>{const urls={};function url(n){if(urls[n])return urls[n];let code=files[n].replace(/(from\s*['"])\.\/([^'"]+)(['"])/g,(_,a,b,c)=>a+url(b)+c);return urls[n]=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));}await import(url('workspace.mjs'));}''',{f.name:f.read_text() for f in P.glob('*.mjs')})
+ def dump(loc):
+  with page.expect_download(timeout=15000) as x:loc.click()
+  return json.loads(pathlib.Path(x.value.path()).read_text())
+ def button(name):return page.get_by_role('button',name=name,exact=True)
+ def save():return dump(page.locator('#save'))
+ def calc():page.locator('#calculate').click();return dump(page.locator('#export'))
+ def fill(label,v):page.get_by_label(label,exact=True).fill(str(v))
+ def mode(v):page.get_by_label('Assembly service model',exact=True).select_option(v)
+ def open_detail(label):
+  el=page.get_by_text(label,exact=True);el.wait_for();el.evaluate('(e)=>{e.parentElement.open=true}')
+ mode('empirical');ck('01 unavailable network hidden',not page.locator('#shoe-network').is_visible() and not page.locator('#distribute').is_visible())
+ open_detail('Private drawing and historical source import');page.locator('#source-import').set_input_files(str(source));page.get_by_text('Empirical benchmark replay',exact=True).wait_for();ck('02 actual private source loaded',len(save()['sourceLibrary']['historical'])==18)
+ h=db['historical'][0];page.get_by_label('Historical pressure benchmark',exact=True).select_option(h['id']);button('Apply selected historical pressure inputs').click();s=save();b=s['bands'][0];ck('03 exact source inputs',b['geometry']['radius']==h['od']/2 and b['geometry']['width']==h['width'] and b['empirical']['pmin']==h['pmin']);ck('04 no historical bolt assignment',all(not x for x in b['empirical']['groups']))
+ d=next(v for v in db['drawing'] if v['nps']==h['nps']);page.get_by_label('Drawing source record',exact=True).select_option(d['id']);page.get_by_label('Actual line arrangement',exact=True).select_option('normal-line');button('Apply selected drawing width and thickness').click();fill('Band width (mm)',h['width']);fill('Band thickness (mm; optional stress)',d['thickness']);fill('Band membrane stress limit (MPa; optional)',100)
+ for k,v in [('Fx axial (N)',1000),('Fy lateral (N)',0),('Fz vertical (N)',-2000),('Mx torsion (N·mm)',50000),('My (N·mm)',0),('Mz (N·mm)',0),('x (mm)',0),('y (mm)',0),('z (mm)',0)]:fill(k,v)
+ base=calc();g=base['result']['empiricalDesign']['grip'];ck('05 actual pressure and units',math.isclose(g['minAxial'],math.pi*h['od']*h['width']*h['mu']*h['pmin'],rel_tol=1e-10));ck('06 historical match trace',base['result']['empiricalDesign']['bands'][0]['historical']['matchesInput'])
+ before=save();open_detail('Empirical benchmark replay');button('Run source benchmark replay').click();ck('07 source replay visible',page.get_by_text('18 / 18 matched',exact=True).is_visible());replay=dump(button('Export source benchmark receipts'))
+ ck('08 all historical receipts',replay['summary']['historical']['matchingChecks']==180 and len(replay['historical'])==18);ck('09 all legacy receipts',replay['summary']['legacy']['matchingChecks']==126 and len(replay['legacy'])==9);ck('10 all corrected modern receipts',replay['summary']['modern']['recalculated']==16);ck('11 mismatches retained',replay['summary']['modern']['matchingChecks']==43 and replay['summary']['modern']['checks']==64);ck('12 original 232 errors retained',replay['summary']['originalErrorCells']==232);ck('13 replay does not modify actual case',save()==before);ck('14 actual result preserved after replay',calc()['result']==base['result']);page.get_by_text('Empirical benchmark replay',exact=True).scroll_into_view_if_needed();page.screenshot(path=str(out/'source-replay.png'))
+ fill('Minimum prescribed service pressure (MPa)',h['pmin']*.5);changed=calc();ck('15 actual edit changes grip and marks reference mismatch',math.isclose(changed['result']['empiricalDesign']['grip']['minAxial'],g['minAxial']*.5,rel_tol=1e-10) and not changed['result']['empiricalDesign']['bands'][0]['historical']['matchesInput']);ck('16 replay remains original after design edit',dump(button('Export source benchmark receipts'))==replay)
+ s=save();page.locator('#open').set_input_files({'name':'case.json','mimeType':'application/json','buffer':json.dumps(s).encode()});page.get_by_text('Inputs changed; calculate to refresh.',exact=True).wait_for();ck('17 exact case reopen',calc()['result']==changed['result']);ck('18 stale replay cleared on reopen',button('Export source benchmark receipts').count()==0)
+ open_detail('Private drawing and historical source import');button('Detach private source library').click();q=calc();ck('19 detach retains actual grip',q['result']['empiricalDesign']['grip']==changed['result']['empiricalDesign']['grip'] and 'sourceLibrary' not in q['inputs']);ck('20 missing source provenance shown',any('source library unavailable' in w for w in q['result']['sourceAuthority']['bands'][0]['warnings']));ck('21 no replay on detached source',button('Run source benchmark replay').count()==0)
+ mode('independent');ck('22 other mode network remains available',not page.locator('#shoe-network').locator('..').get_attribute('hidden'));mode('empirical');ck('23 mode roundtrip retains design',calc()['result']['empiricalDesign']['grip']==q['result']['empiricalDesign']['grip'])
+ open_detail('Private drawing and historical source import');page.locator('#source-import').set_input_files(str(source));page.get_by_text('Empirical benchmark replay',exact=True).wait_for();ck('24 source reattach restores audit',calc()['result']['empiricalDesign']['modernAudit'] is not None)
+ open_detail('Empirical benchmark replay');button('Run source benchmark replay').click();ck('25 reattached source receipt exact',dump(button('Export source benchmark receipts'))==replay)
+ page.set_viewport_size({'width':390,'height':844});ck('26 mobile overflow',page.locator('html').evaluate('(e)=>e.scrollWidth<=e.clientWidth+1'));page.get_by_text('Empirical benchmark replay',exact=True).scroll_into_view_if_needed();page.screenshot(path=str(out/'mobile.png'));ck('27 no page errors',not errors);browser.close()
+(out/'receipt.json').write_text(json.dumps({'checks':checks,'mode':'isolated native Chromium, exact modules with relative import URL rewriting','deployedHost':'NOT_RUN','pageErrors':errors},indent=2))

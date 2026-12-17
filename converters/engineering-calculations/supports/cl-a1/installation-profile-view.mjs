@@ -1,0 +1,12 @@
+import {captureInstallation,parseInstallationProfile,applyInstallationProfile,profileWarnings} from './installation-profiles.mjs';
+export function renderInstallationProfiles(host,b,db,ui){
+ const {el,grid,action,warning,stale,render}=ui,d=el('details');d.append(el('summary','Reusable installation profiles'));host.append(d);d.append(el('p','Save the entered design parameters only. Actual measured force/torque are never stored in a profile. Export/import to reuse in other cases.'));const list=b.installationProfiles??=[];if(!Array.isArray(list)){warning(d,'Invalid saved profile collection.');return;}
+ const name=el('input');name.setAttribute('aria-label','Installation profile name');name.placeholder='Profile name';d.append(name);const msg=el('div');d.append(msg);const btn=(label,fn)=>{const v=el('button',label);v.type='button';v.onclick=()=>{try{fn()}catch(e){warning(msg,e.message)}};d.append(v);return v};
+ btn('Save current installation profile',()=>{const v=captureInstallation(b,name.value),i=list.findIndex(p=>p.name===v.name);if(i<0)list.push(v);else list[i]=v;stale();render()});
+ const sel=el('select');sel.setAttribute('aria-label','Saved installation profile');for(const [i,p] of list.entries()){const o=el('option',p.name);o.value=i;sel.append(o)}d.append(sel);const warn=el('div');d.append(warn);function selection(){warn.replaceChildren();const p=list[Number(sel.value)];if(p)for(const w of profileWarnings(b,p))warning(warn,w);}sel.onchange=selection;selection();
+ btn('Apply selected installation profile',()=>{const p=list[Number(sel.value)];if(!p)throw Error('Select a saved profile.');applyInstallationProfile(b,p,db);stale();render()});
+ btn('Export selected installation profile',()=>{const p=list[Number(sel.value)];if(!p)throw Error('Select a saved profile.');ui.download('CL-A1-installation-profile.json',parseInstallationProfile(p))});
+ const inp=el('input');inp.type='file';inp.accept='.json,application/json';inp.setAttribute('aria-label','Import installation profile');d.append(inp);inp.onchange=async()=>{try{const p=parseInstallationProfile(JSON.parse(await inp.files[0].text())),i=list.findIndex(v=>v.name===p.name);if(i>=0)list[i]=p;else list.push(p);stale();render()}catch(e){warning(msg,e.message)}};
+ btn('Remove selected installation profile',()=>{if(list.length){list.splice(Number(sel.value),1);stale();render()}});
+ if(b.linkedInputs?.appliedInstallationProfile){const p=b.linkedInputs.appliedInstallationProfile;d.append(el('p','Applied profile: '+p.name));for(const w of profileWarnings(b,p))warning(d,w);}
+}
