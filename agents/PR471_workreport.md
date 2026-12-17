@@ -1,31 +1,32 @@
 # PR Mission Control
 
-Mission: CL-A1 opens with its source catalogue built in (in-repo database, like PU-A1's embedded data) and a cleaner PU-A1-style layout.
-Source task: owner request 2026-12-17 "make CL-A1 with all preloaded data like PU, not just load R50 button / UI is also poor fix it"; owner follow-up "use R50 data as prefilled data source (not external but a DB in repo)" and "check the json file".
+Mission: CL-A1 opens with R50's data built in (in-repo database, like PU-A1's embedded data) and a cleaner PU-A1-style layout.
+Source task: owner request 2026-12-17 "make CL-A1 with all preloaded data like PU, not just load R50 button / UI is also poor fix it"; owner follow-ups "use R50 data as prefilled data source (not external but a DB in repo)", "check the json file", and the attached CL-A1_Design_Template_R50.html.
+PR number: #471
 Branch: `feat/cl-a1-preload-ui`
 Base commit: `bdef417` (main after PR470)
 PR status: DRAFT — owner review; do not merge without owner approval
-Classification: UI work STANDARD; embedded catalogue ENGINEERING_CRITICAL (engineering master data now ships with the page).
+Classification: UI work STANDARD; embedded R50 data ENGINEERING_CRITICAL (engineering master data and evidence now ship with the page).
 
 ## What changed
 - `cl-a1/index.html` (root and Pages copies, byte-identical):
-  - One CSS token set in PU-A1's palette (navy header band, 1180 px main container, blue-tinted editable inputs, filled selected-area buttons, note box), dark mode kept.
-  - Units note moved from the header into the page.
-  - New `<script type="application/json" id="embedded-source-library">`: the CL-A1 source catalogue (schema `CL-A1.source.v1`: 5 sources, 20 drawing rows, 52 schedule rows, 18 historical trials, 9 legacy rows, 16 historical structural records, 232 structural errors, audits). The existing auto-attach path in `workspace.mjs` loads it on open; no new loader.
-  - New `<script type="application/json" id="embedded-example-case">`: the worked two-band trial case (inputs only, catalogue not duplicated).
-  - Source-database wording no longer says the catalogue is private / not in the repository.
-- `workspace.mjs`: case opening factored into `openCase(text, fallbackLibrary)`; the file input behaves as before; a hidden `#open-example` opens the built-in worked case against the loaded catalogue.
-- `design-path.mjs`: "Open worked example" start button (only when the example is embedded); R50 help text says the catalogue is built in and R50 adds workbook cases and FEA evidence; status says "Source catalogue loaded".
-
-## Data provenance
-- Source: owner's Drive file `CL-A1-R02-results.json` (a CL-A1 "Export inputs + results" file: `inputs.sourceLibrary` + `inputs` + `result`).
-- Not yet included: R50's 414 workbook benchmark cases (`CL-A1.xlsx-benchmarks.v1`) and the empirical FEA report (`CL-A1.empirical-fea-report.v1`). The R50 standalone HTML (11.2 MB) is not in this repo or Advanced_Analysis (all branches and history searched) and is over the Drive connector's 10 MB download limit. "Load R50 data" stays for those until the owner supplies the file.
-- The catalogue comes from an R02-era export and may be older than R50's.
+  - One CSS token set in PU-A1's palette (navy header band, 1180 px main container, blue-tinted editable inputs, filled selected-area buttons, note box), dark mode kept. Units note moved into the page.
+  - Three JSON blocks copied byte-for-byte from `CL-A1_Design_Template_R50.html` (SHA-256 `0234ed1686841e40cc35f039beb48a55e4b438d7c46ab17b3babb96a560af0a0`):
+    - `embedded-source-library` (`CL-A1.source.v1`: 5 sources, 20 drawing, 52 schedule, 18 historical, 9 legacy, 16 historical structural, 232 structural errors, audits)
+    - `embedded-xlsx-benchmarks` (`CL-A1.xlsx-benchmarks.v1`: 34 original-workbook records)
+    - `embedded-empirical-fea-report` (`CL-A1.empirical-fea-report.v1`: 380 cases with receipts)
+    The existing auto-load paths in `workspace.mjs`, `xlsx-benchmark-view.mjs` and `empirical-fea-benchmark-view.mjs` load them on open; no new loader.
+  - `embedded-example-case`: the two-band worked trial case from the owner's `CL-A1-R02-results.json` export (inputs only; it uses the loaded R50 catalogue).
+  - Source-database wording now says the data is built in.
+  - Page size grows from 15 KB to about 10.4 MB, mostly the FEA report (9.7 MB).
+- `workspace.mjs`: case opening factored into `openCase(text, fallbackLibrary)`; the file input behaves as before; hidden `#open-example` opens the built-in worked case.
+- `design-path.mjs`: "Open worked example" start button; R50 help text says the data is built in and "Load R50 data" only replaces it with a newer file; status says "Source catalogue loaded".
 
 ## Validation
 - `node --check` on every cl-a1 `.mjs` (root and docs): PASS.
 - CI set (`cl-a1-integrated-case`, `cl-a1-standalone-evidence`, `cl-a1-workspace-navigation`): PASS 24/24.
-- All `tests/cl-a1-*.test.mjs` + `fea-cl-a1-handoff`: 54 pass, 6 fail, 2 skipped — identical to main; the 6 need `CL_A1_EMP03_SOURCE` (a private source file).
-- Same 6 with `CL_A1_EMP03_SOURCE` = the embedded catalogue: 5/7 tests pass; r07-population and r08-strength fail because this catalogue fills the historical 225 MPa bolt screen into `groups[].allow` (allowBasis `historical-workbook`) where the reference catalogue leaves it blank. Utilization ignores a value with `allowBasis`, but this marks the catalogue as a different version from the test reference. OWNER CHECK.
-- Numeric replay (jsdom, no browser): the worked case opened from the file and from the built-in button, then Calculate: every value in the R02 export's `result` reproduces exactly (relative tolerance 1e-9); current code only adds fields the export predates (`bandMembrane`, `torqueReconciliation`, `modernAudit.orphanIds`).
-- Real browser check: NOT RUN (no browser available in this runtime).
+- All `tests/cl-a1-*.test.mjs` + `fea-cl-a1-handoff`, no private files: 54 pass, 6 fail, 2 skipped — identical to main.
+- Same suite with `CL_A1_B1_SOURCE`, `CL_A1_EMP02_SOURCE`, `CL_A1_EMP03_SOURCE` = the embedded R50 catalogue: 60 pass, 3 fail, 0 skipped on this branch AND on main `bdef417` (identical). The 3 (`emp07-source-replay`, `r07-population` test 1, `r08-strength` test 1) are pre-existing mismatches between those tests and current main; `r07`/`r08` expect `groups[].allow` blank where current code fills the 225 MPa historical screen with basis `historical-workbook`. Not caused by this PR.
+- Boot check (jsdom): catalogue, 34 workbook cases and 380 FEA cases load; the active-benchmark selector lists 414 cases; 0 errors.
+- Worked case replay (jsdom): opened from file and from the built-in button, then Calculate: every value in the export's `result` reproduces exactly (1e-9 relative); current code only adds newer fields.
+- Real browser check: NOT RUN (no browser in this runtime).
