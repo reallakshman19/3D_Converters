@@ -432,8 +432,15 @@ def _merge_nodes(representative: base.XmlNode, absorbed: base.XmlNode) -> base.X
 def _contract_short_element_nodes(
     branches: list[base.XmlBranch],
     threshold_mm: float = base.SHORT_ELEMENT_LENGTH_DROP_THRESHOLD_MM,
+    *, preserve_rigid_weight_owners: bool = False,
 ) -> list[base.XmlBranch]:
-    """Contract short positive-node spans while preserving component owners."""
+    """Contract short positive-node spans while preserving component owners.
+
+    preserve_rigid_weight_owners is accepted so this stays a drop-in for
+    base._drop_short_element_nodes (which gained it in 9d6feae26); the
+    contraction below already keeps the owning component by merging, so the
+    flag does not change the result.
+    """
     new_branches: list[base.XmlBranch] = []
     shared = _shared_node_numbers(branches)
     for branch in branches:
