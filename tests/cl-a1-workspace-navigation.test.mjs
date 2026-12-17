@@ -76,3 +76,44 @@ test('workspace bootstrap keeps case-authority bindings and Workbench handoff to
   assert.match(src,/Benchmark-derived design — source-specific values released/);
  }
 });
+
+test('public default reads only the nominal size column of the existing master',async()=>{
+ const {readNominalSizes,loadNominalSizes}=await import('../converters/engineering-calculations/supports/cl-a1/default-catalogue.mjs');
+ const root=await readFile(new URL('../docs/Masters/NPS_OD_BORE_SCHEDULE_MASTER.tsv',import.meta.url),'utf8');
+ const pages=await readFile(new URL('../docs/docs/Masters/NPS_OD_BORE_SCHEDULE_MASTER.tsv',import.meta.url),'utf8');
+ assert.equal(root,pages);
+ const sizes=readNominalSizes(root);
+ assert.equal(sizes.length,42);
+ assert.deepEqual([sizes[0],sizes.at(-1)],[0.5,80]);
+ assert.ok(sizes.includes(4)&&sizes.includes(10));
+ assert.ok(!sizes.includes(114)&&!sizes.includes(273));
+ const changedOd=root.replace('4.00\t114\t','4.00\t9999\t');
+ assert.deepEqual(readNominalSizes(changedOd),sizes);
+ assert.throws(()=>readNominalSizes(root+'\n4.00\t9999'),/Invalid nominal size master/);
+ let called=false;
+ assert.deepEqual(await loadNominalSizes(async url=>{
+  called=true;
+  assert.match(url.pathname,/\/docs\/Masters\/NPS_OD_BORE_SCHEDULE_MASTER.tsv$/);
+  return {ok:true,text:async()=>root};
+ }),sizes);assert.ok(called);
+ await assert.rejects(loadNominalSizes(async()=>({ok:false})),/unavailable/);
+});
+
+test('private default requires explicit browser save, validates on restore and can be forgotten',async()=>{
+ const {saveDefaultLibrary,loadDefaultLibrary,forgetDefaultLibrary,DEFAULT_LIBRARY_KEY}=await import('../converters/engineering-calculations/supports/cl-a1/default-catalogue.mjs');
+ const {parseSource}=await import('../converters/engineering-calculations/supports/cl-a1/source-data.mjs');
+ const m=new Map(), browser={getItem:key=>m.get(key),setItem:(key,value)=>m.set(key,value),removeItem:key=>m.delete(key)};
+ assert.equal(loadDefaultLibrary(browser,parseSource),null);
+ const minimal=parseSource('{"drawing":[],"historical":[],"legacy":[]}');
+ saveDefaultLibrary(browser,minimal);assert.deepEqual(loadDefaultLibrary(browser,parseSource),minimal);
+ m.set(DEFAULT_LIBRARY_KEY,'not a catalogue');assert.throws(()=>loadDefaultLibrary(browser,parseSource));
+ forgetDefaultLibrary(browser);
+ assert.equal(loadDefaultLibrary(browser,parseSource),null);
+});
+
+test('default and workflow modules ship identically in both workspace copies',async()=>{
+ for(const f of ['default-catalogue.mjs','design-path.mjs','workspace.mjs','workspace-ui.mjs']){
+  const path='converters/engineering-calculations/supports/cl-a1/'+f;
+  assert.deepEqual(await readFile(new URL('../'+path,import.meta.url)),await readFile(new URL('../docs/'+path,import.meta.url)));
+ }
+});

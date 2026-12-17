@@ -37,7 +37,7 @@ export function missingDesignFields(doc,state,band){
  }
  return [...missing.values()];
 }
-export function mountDesignPath(doc,select,{getDesign,getLibrary}={}){
+export function mountDesignPath(doc,select,{getDesign,getLibrary,getNominalSizes,getNominalSizeState,chooseNominalSize}={}){
  const panel=doc.getElementById('design-panel'),bar=doc.querySelector('.sticky-tools'),bands=doc.getElementById('bands');
  if(!panel||!bar||!bands||!getDesign)return;
  const add=(p,t,v)=>{const n=el(doc,t,v);p.append(n);return n;};
@@ -49,7 +49,15 @@ export function mountDesignPath(doc,select,{getDesign,getLibrary}={}){
  const common=add(root,'div');common.className='bar';
  const picker=add(common,'label','Band to edit ');
  const band=add(picker,'select');band.setAttribute('aria-label','Band to inspect in design path');
- const first=add(root,'div');first.className='bar cl-a1-design-start';
+ const first=add(root,'div');first.className='cl-a1-design-start';
+ const starter=add(first,'label','Nominal pipe size (NPS) ');
+ const nominal=add(starter,'select');nominal.setAttribute('aria-label','Nominal pipe size (NPS)');
+ nominal.onchange=()=>chooseNominalSize?.(Number(band.value||0),nominal.value===''?null:Number(nominal.value));
+ const startHelp=add(first,'p');startHelp.className='cl-a1-design-help';
+ const startActions=add(first,'div');startActions.className='bar';
+ const actions=add(root,'div');actions.className='bar cl-a1-design-actions';
+ const step=add(actions,'small');
+
  const status=el(doc,'p');status.className='cl-a1-design-status';status.setAttribute('role','status');bar.prepend(status);
  const bandNode=()=>bands.children[Number(band.value||0)];
  const byLabel=(parent,label)=>parent?.querySelector('[aria-label="'+label+'"]');
@@ -89,21 +97,24 @@ export function mountDesignPath(doc,select,{getDesign,getLibrary}={}){
   if(parent){const n=[...bands.children].indexOf(parent);if(n>=0)band.value=String(n);}
   show(designInputTab(node));reveal(node);return true;
  });
- button(first,'Enter manually',()=>{show('geometry');reveal(geometry());});
- button(first,'Use catalogue',()=>{
-  if(!getLibrary?.()){select('database');reveal(doc.getElementById('source-import'));return;}
+ button(startActions,'Enter actual pipe dimensions',()=>{show('geometry');reveal(geometry());});
+ const useCatalogue=button(startActions,'Select size from catalogue',()=>{
   show('geometry');
   const field=byLabel(bandNode(),'Catalogue nominal pipe size')??byLabel(bandNode(),'Drawing source record');
   reveal(field??geometry());
  });
+ button(startActions,'Manage catalogue',()=>{select('database');reveal(doc.getElementById('source-import'));});
  button(common,'Open saved case',()=>doc.getElementById('open')?.click());
- const next=button(common,'Go to next blank input',()=>{
+ const next=button(actions,'Find a blank calculation input',()=>{
   const missing=missingDesignFields(doc,getDesign(),Number(band.value||0));
   const node=missing.find(f=>f.tab===current)?.input??DESIGN_INPUT_TABS.map(([k])=>missing.find(f=>f.tab===k)).find(Boolean)?.input;
   revealDesignInput(doc,node);
  });
- const run=button(common,'Calculate',()=>{doc.getElementById('calculate')?.click();select('results');});
- run.className='cl-a1-run-design';
+ const advance=button(actions,'Next',()=>{const position=DESIGN_INPUT_TABS.findIndex(([key])=>key===current);const target=DESIGN_INPUT_TABS[position+1];if(target){show(target[0]);tabs.get(target[0]).focus();}});
+ advance.className='primary';
+ const run=doc.getElementById('calculate');
+ if(run){actions.append(run);run.textContent='Calculate & view results';run.addEventListener('click',()=>select('results'));}
+
  let scheduled=false;
  function refresh(){
   const s=getDesign(),n=s?.bands?.length??0,old=band.value;
@@ -120,7 +131,22 @@ export function mountDesignPath(doc,select,{getDesign,getLibrary}={}){
    if(t.textContent!==value)t.textContent=value;
    t.setAttribute('aria-label',label+(count?', '+count+' marked inputs blank':''));
   }
-  const source=getLibrary?.()?'Catalogue loaded':'No catalogue loaded';
+  const catalogue=getLibrary?.(), sizes=getNominalSizes?.()??[], sizeState=getNominalSizeState?.();
+  starter.hidden=!!catalogue;useCatalogue.hidden=!catalogue;nominal.disabled=!n||sizes.length===0;
+  const signature=sizes.join(',');
+  if(nominal.dataset.sizes!==signature){
+   nominal.dataset.sizes=signature;
+   nominal.replaceChildren();add(nominal,'option','Select NPS').value='';
+   for(const size of sizes)add(nominal,'option','NPS '+size).value=size;
+  }
+  nominal.value=s?.bands?.[Number(band.value||0)]?.nominalSizeHint??'';
+  const guide=catalogue?'Choose NPS and the actual OD series from the loaded catalogue. Review the linked values before calculating.':sizeState==='unavailable'?'Nominal sizes could not load. Enter actual dimensions or load a private catalogue.':sizes.length?'NPS is available by default. It does not set the actual OD or wall thickness. Enter measured dimensions, or link a catalogue.':'Loading nominal pipe sizes…';
+  if(startHelp.textContent!==guide)startHelp.textContent=guide;
+  const position=DESIGN_INPUT_TABS.findIndex(([key])=>key===current),target=DESIGN_INPUT_TABS[position+1];
+  step.textContent='Step '+(position+1)+' of '+DESIGN_INPUT_TABS.length;
+  advance.hidden=!target;if(target)advance.textContent='Next: '+target[1];
+  if(run)run.classList.toggle('primary',!target);
+  const source=catalogue?'Private catalogue loaded':sizes.length?'Built-in nominal sizes':'No private catalogue loaded';
   const context=n?'Band '+(Number(band.value||0)+1)+' of '+n:'No band yet';
   const local=missing.filter(f=>f.tab===current).length;
   const message=context+' · '+source+' · '+(local?local+' marked calculation inputs blank in this tab.':'No marked calculation inputs blank in this tab.');
@@ -130,7 +156,9 @@ export function mountDesignPath(doc,select,{getDesign,getLibrary}={}){
  .cl-a1-input-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
  .cl-a1-input-tabs button{min-width:0;min-height:40px;padding:5px 7px;white-space:normal;overflow-wrap:anywhere;border-color:var(--line)}
  .cl-a1-input-tabs button[aria-selected="true"]{border-color:var(--accent);border-bottom:3px solid var(--accent);font-weight:750}
- .cl-a1-design-path .cl-a1-run-design{border-color:var(--accent);font-weight:750}
+ .cl-a1-design-actions{align-items:center;padding-top:9px;border-top:1px solid var(--line)}
+ .cl-a1-design-start{display:grid;gap:4px;margin-top:10px}
+ .cl-a1-design-start>label{display:block;width:min(270px,100%)}
  .cl-a1-design-path .bar{margin-top:6px}.cl-a1-design-path .cl-a1-design-help{margin:9px 0 4px}
  #design-panel [data-design-page][data-input-active="no"],#design-panel .cl-a1-other-band,
  #design-panel [data-show-start="no"],#bands[data-input-page="geometry"] [data-design-installation],
@@ -140,6 +168,7 @@ export function mountDesignPath(doc,select,{getDesign,getLibrary}={}){
  `);doc.head.append(css);
  const queue=()=>{if(!scheduled){scheduled=true;doc.defaultView.requestAnimationFrame(()=>{scheduled=false;refresh();});}};
  band.onchange=()=>{if(bandNode())bandNode().open=true;refresh();};
+ doc.addEventListener('cl-a1-nominal-sizes-ready',queue);
  panel.addEventListener('input',queue);panel.addEventListener('change',queue);
  const observer=new doc.defaultView.MutationObserver(queue);
  for(const id of ['bands','loads','service-model','section','project-material','catalogue-state','structural-template','welds','coupled-settings']){

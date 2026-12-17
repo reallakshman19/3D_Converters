@@ -12,6 +12,8 @@ export function setupWorkspaceUI(doc,options={}){
   for(const t of tabs){const yes=t.dataset.workspaceTab===name;t.setAttribute('aria-selected',String(yes));t.tabIndex=yes?0:-1;}
   for(const p of panels)p.hidden=p.dataset.workspacePanel!==name;
   if(tools)tools.hidden=!['design','results'].includes(name);
+  const quick=doc.getElementById('quick-results');if(quick)quick.hidden=name!=='results';
+  const exportButton=doc.getElementById('export');if(exportButton)exportButton.hidden=name!=='results';
   if(focus){
    const p=panels.find(x=>!x.hidden);p?.setAttribute('tabindex','-1');p?.focus({preventScroll:true});
   }
