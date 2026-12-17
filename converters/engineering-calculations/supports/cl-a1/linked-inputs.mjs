@@ -20,6 +20,14 @@ export function initializeLinks(b){
  }
  const l=b.linkedInputs;if(!object(l.manual))l.manual={};if(!object(l.expected))l.expected={};return l;
 }
+// A saved physical dimension without a source stamp is user data, not a pending lookup.
+export function restoreSavedCatalogueOverrides(b){
+ const l=initializeLinks(b);
+ for(const path of cataloguePaths){
+  if(!Object.hasOwn(l.expected,path)&&finite(get(b,path)))l.manual[path]=true;
+ }
+}
+
 function linked(b,path,value){const l=b.linkedInputs;if(!validPaths.has(path)||l.manual[path])return;set(b,path,value);l.expected[path]=value??null;}
 export function markManual(b,path,value){const l=initializeLinks(b);if(validPaths.has(path))l.manual[path]=true;if(path.endsWith('.allow')){const q=get(b,path.slice(0,-6));if(q)delete q.allowBasis;}set(b,path,value)}
 export function resetLinked(b,path,db){const l=initializeLinks(b);if(validPaths.has(path)){delete l.manual[path];delete l.expected[path];if(path.endsWith('.allow')){set(b,path,null);const q=get(b,path.slice(0,-6));if(q)delete q.allowBasis;}refreshLinkedBand(b,db)}}
@@ -71,9 +79,12 @@ export function refreshLinkedBand(b,db){
  }
  return {warnings,derived:fitDerived(b,db)};
 }
+// Source stamps protect exact replay only. Once a source selection changes, release unchanged source values; retain explicit owner edits.
+export function releaseBenchmarkInputs(b,key){const l=initializeLinks(b),cleared=[],retained=[];const pressureOnly=['pressureMode','profileId'].includes(key);for(const [p,stamp] of Object.entries(b.benchmarkInputs??{})){if(!validPaths.has(p)||pressureOnly&&!pressurePaths.includes(p))continue;if(Object.is(get(b,p),stamp.value)){set(b,p,null);delete l.manual[p];delete l.expected[p];cleared.push(p)}else retained.push(p);delete b.benchmarkInputs[p]}if(cleared.length||retained.length){b.benchmarkDerivation={changedSelection:key,cleared:[...new Set([...(b.benchmarkDerivation?.cleared??[]),...cleared])],retained:[...new Set([...(b.benchmarkDerivation?.retained??[]),...retained])]};if(!Object.keys(b.benchmarkInputs??{}).length)delete b.benchmarkInputs;}return {cleared,retained};}
 export function changeSelection(b,db,key,value){const l=initializeLinks(b);if(!['nps','series','scheduleId','drawingId','arrangement','pressureMode','profileId','fitTrial','materialTrial','linkSplit2','clampIdBasis','installTrial','historicalStrengthScreen'].includes(key))throw Error('Unknown linked selection.');
  if(key==='installTrial'&&value===true){for(const i of [0,1])for(const k of ['count','K','prev']){const p=`empirical.groups.${i}.${k}`;if(get(b,p)==null)delete l.manual[p];}}
  if(key==='clampIdBasis'){if(!['manual','minimum','midpoint','maximum'].includes(value))throw Error('Invalid free ID basis.');if(value==='manual'){l.manual['actualFit.clampID']=true;delete l.expected['actualFit.clampID'];}else{delete l.manual['actualFit.clampID'];delete l.expected['actualFit.clampID'];}}
+ if(['nps','series','scheduleId','drawingId','arrangement','pressureMode','profileId'].includes(key)&&!Object.is(l[key],value)&&b.benchmarkInputs)releaseBenchmarkInputs(b,key);
  if(key==='nps'&&l.nps!==value){l.drawingId=null;l.scheduleId=null;l.profileId=null;}
  if(key==='series'&&l.series!==value)l.scheduleId=null;if(key==='series'||key==='scheduleId')l.seriesBasis='manual';
  if(key==='pressureMode'&&value==='selected'&&l.pressureMode!=='selected'){for(const p of pressurePaths)if(get(b,p)==null)delete l.manual[p];}
