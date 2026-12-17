@@ -1,7 +1,7 @@
 # PU-A1 — fea-core shadow parity check onto main (opt-in, seat comparison, 0.4.1 speed bundle)
 
 ## 0. Mission control
-- Branch feat/pu-a1-fea-core-main, from feat/pu-a1-fea-core-speed 027e63f (PR469 head), with origin/main aec1e39 merged in. Target: main. PRs 460, 461, 462 and 469 are not changed.
+- PR470 draft, unmerged. Report kept under this WIP name because agents/PR470_workreport.md already holds an unrelated report. Branch feat/pu-a1-fea-core-main, from feat/pu-a1-fea-core-speed 027e63f (PR469 head), with origin/main aec1e39 merged in. Target: main. PRs 460, 461, 462 and 469 are not changed.
 - Why: PR461 and PR462 merged into feat/pu-a1-fea-core-opt-in after PR460 had already landed on main, so the shadow check never reached main. Owner instruction (Dec 17 2026): "Open the PR to main", with PR469's speed bundle folded in.
 - fea-core source: reallakshman19/Advanced_Analysis PR 251 (fea-core/speed-contact-beam-kernels), commit 03dfbddc6d47b4723c3e6da200f80add030e8e98, packages/fea-core 0.4.1. PR 251 sits on PRs 245–248, all unmerged; Advanced_Analysis main does not contain 157bf6f or 03dfbdd. The bundle is a vendored, hashed copy.
 - Authority: R10 stays the result of record. The shadow runs only when the user ticks "Shadow parity check on fea-core". No R10 solver retired. No merge without the owner's Approved.
