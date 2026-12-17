@@ -23,7 +23,7 @@ import {populateSourceTrials} from './preliminary-inputs.mjs';
 import {refreshTemplate} from './structural-template.mjs';
 import {renderStructuralTemplate} from './structural-template-view.mjs';
 import {renderServiceInputs} from './service-input-view.mjs';
-import {followMaterialSeries} from './linked-inputs.mjs';
+import {followMaterialSeries,restoreSavedCatalogueOverrides} from './linked-inputs.mjs';
 import {setupWorkspaceUI,showQuickResults,renderStrengthInputs} from './workspace-ui.mjs';
 import {renderSourceReplay} from './empirical-replay-view.mjs';
 import {renderEmpiricalCases} from './empirical-envelope-view.mjs';
@@ -89,13 +89,14 @@ function renderBand(host,b,i){
  renderAppliedSource(d,b,{el,table});
  if(library)field(grid(d),b,'empiricalReferenceId','Historical pressure reference (comparison only)',[['','No reference selected'],...library.historical.map(r=>[r.id,`DN ${r.dn} / OD ${r.od} / ${r.locator??r.id}`])]);
 
- const g=grid(d);field(g,b,'mu','Interface friction coefficient');
+ const grip=el('section');grip.dataset.designGrip='';grip.append(el('h3','Interface grip inputs'));d.append(grip);field(grid(grip),b,'mu','Interface friction coefficient');
+ const install=el('section');install.dataset.designInstallation='';install.append(el('h3','Installation and split fasteners'));d.append(install);const g=grid(install);
  const mode=field(g,b.installation,'mode','Installation basis',[['closure','Locked shortening'],['force','Measured force'],['torque','Torque estimate']]);
  mode.addEventListener('change',render);
  fields(g,b.installation,installFields);
  if(b.contactModel==='local')textField(g,b.installation,'tighteningOrder','Tightening order (comma-separated bolt numbers, split 1 then 2; blank = simultaneous reference)');
  b.splits.forEach((s,j)=>{
-  const h=el('section');h.append(el('h3','Split '+(j+1)+' · parallel fasteners'));d.append(h);
+  const h=el('section');h.append(el('h3','Split '+(j+1)+' · parallel fasteners'));install.append(h);
   s.forEach((v,k)=>renderBolt(h,v,b.installation.mode,k,()=>s.splice(k,1),b.contactModel==='local'));
   action(h,'Add fastener',()=>s.push(blankBolt()));
   b.lugs??=[{},{}];const lug=el('details');lug.append(el('summary','Optional actual lug-root properties'));h.append(lug);fields(grid(lug),b.lugs[j],[['rootWidth','Root width (mm)'],['thickness','Ear thickness (mm)'],['lever','Bolt axis to root (mm)'],['allow','Ear stress limit (MPa)'],['boltAllow','Bolt tensile stress limit (MPa)'],['toeLever','Toe distance from root (mm; optional)'],['earE','Ear Young modulus (MPa)'],['toeGap','Initial signed toe gap (mm)'],['toeStiffness','Toe spring stiffness (N/mm)'],['holeDiameter','Hole diameter (mm; optional)'],['netHoles','Holes on net failure plane'],['edgeDistance','Loaded edge distance from hole centre (mm)'],['shearForce','In-plane shear per hole (N)'],['tensionForce','Net-section tensile demand (N)'],['netAllow','Net tensile stress limit (MPa)'],['bearingAllow','Bearing stress limit (MPa)'],['shearAllow','Tear-out shear limit (MPa)']]);
@@ -222,14 +223,16 @@ function refreshSourceReport(){const host=$('source-report');const status=$('dat
 function download(name,payload){const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=el('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),0)}
 function isObject(v){return v&&typeof v==='object'&&!Array.isArray(v)}
 function validCase(v){return isObject(v)&&v.schema==='CL-A1.R02'&&(!v.serviceModel||['independent','coupled','empirical'].includes(v.serviceModel))&&(!v.coupled||isObject(v.coupled))&&isObject(v.source)&&isObject(v.loads)&&isObject(v.section)&&(!v.web||isObject(v.web))&&Array.isArray(v.offset)&&v.offset.length===3&&Array.isArray(v.bands)&&v.bands.every(b=>isObject(b)&&isObject(b.geometry)&&isObject(b.installation)&&Object.hasOwn(modeFields,b.installation.mode)&&(!b.contactModel||['membrane','local'].includes(b.contactModel))&&(!b.local||isObject(b.local))&&(!b.lugs||(Array.isArray(b.lugs)&&b.lugs.length===2&&b.lugs.every(isObject)))&&Array.isArray(b.splits)&&b.splits.length===2&&b.splits.every(s=>Array.isArray(s)&&s.every(isObject)))&&(!v.structuralCriterion||isObject(v.structuralCriterion))&&Array.isArray(v.welds)&&v.welds.every(isObject)}
-$('source-import').onchange=async e=>{try{const next=parseSource(await e.target.files[0].text());library=next;state.sourceLibrary=next;refreshSourceReport();stale();render()}catch(err){warning($('source-report'),err.message)}finally{e.target.value=''}};
+function attachSourceEvidence(raw){const next=parseSource(raw);library=next;state.sourceLibrary=next;refreshSourceReport();stale();render();caseAuthority(document).imported('catalogue','loaded');}
+registerEvidenceImporter(document,'catalogue',(data,raw)=>data?.schema==='CL-A1.source.v1'||data?.schema==='CL-A1.source.legacy-r01'||(!data&&raw.includes('const CL_DATA = '))||(!data?.schema&&Array.isArray(data?.drawing)),(_,raw)=>attachSourceEvidence(raw),(_,raw)=>parseSource(raw));
+$('source-import').onchange=async e=>{try{attachSourceEvidence(await e.target.files[0].text())}catch(err){warning($('source-report'),err.message)}finally{e.target.value=''}};
 $('distribute').onclick=()=>{try{if(state.bands.some(b=>b.contactModel!=='local'||b.local?.serviceMode!=='force'))throw Error('Choose local contact and absolute band force for both bands.');const d=distributeTwoBands(state.loads,state.bands.map(b=>b.local.stationX));d.forEach((v,j)=>Object.assign(state.bands[j].local,v));stale();render()}catch(e){warning($('output'),e.message)}};
 $('add-band').onclick=()=>{state.assemblyBasis='independent';state.bands.push(blankBand());stale();render()};
 $('add-weld').onclick=()=>{state.welds.push({});stale();render()};
 $('calculate').onclick=renderResult;
 $('save').onclick=()=>download('CL-A1-R02-case.json',state);
 $('export').onclick=()=>download('CL-A1-R02-results.json',{inputs:state,result:result??renderResult()});
-$('open').onchange=async e=>{try{const v=JSON.parse(await e.target.files[0].text()),candidate=v.inputs??v;if(!validCase(candidate))throw Error('Not a valid CL-A1 R02 input case.');const next=candidate.sourceLibrary?parseSource(JSON.stringify(candidate.sourceLibrary)):null;state=candidate;library=next;if(next)state.sourceLibrary=next;refreshSourceReport();stale();render()}catch(err){warning($('output'),err.message)}finally{e.target.value=''}};
+$('open').onchange=async e=>{try{const v=JSON.parse(await e.target.files[0].text()),candidate=v.inputs??v;if(!validCase(candidate))throw Error('Not a valid CL-A1 R02 input case.');const next=candidate.sourceLibrary?parseSource(JSON.stringify(candidate.sourceLibrary)):null;candidate.bands.forEach(restoreSavedCatalogueOverrides);state=candidate;library=next;if(next)state.sourceLibrary=next;refreshSourceReport();stale();render()}catch(err){warning($('output'),err.message)}finally{e.target.value=''}};
 setupContinuumFEA(document,()=>state);
 setupSplitContinuum(document,()=>state);
 setupContactContinuum(document,()=>state);
@@ -250,8 +253,9 @@ setupWorkbookBenchmarks(document,{
  canRestore:()=>!!previousBenchmarkDesign,getDesign:()=>state,getResult:()=>result
 });
 setupEmpiricalFEABenchmarks(document);
-setupWorkspaceUI(document);
+setupWorkspaceUI(document,{getDesign:()=>state,getLibrary:()=>library});
 document.addEventListener('fea-receipt-change',queueIllustrations);
 const included=$('embedded-source-library');
-if(included){const attach=()=>{try{library=parseSource(included.textContent);state.sourceLibrary=library;refreshSourceReport();stale();render()}catch(e){warning($('source-report'),e.message)}};$('restore-catalogue').hidden=false;$('restore-catalogue').onclick=attach;attach();}else refreshSourceReport();
+if(included){const attach=()=>{try{attachSourceEvidence(included.textContent)}catch(e){warning($('source-report'),e.message)}};$('restore-catalogue').hidden=false;$('restore-catalogue').onclick=attach;attach();}else refreshSourceReport();
+mountCaseAuthority(document);
 showQuickResults($('quick-results'),null,fmt);render();

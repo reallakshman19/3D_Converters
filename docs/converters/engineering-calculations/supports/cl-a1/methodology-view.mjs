@@ -1,3 +1,4 @@
+import {revealDesignInput} from './design-path.mjs';
 import {openBenchmarkReport} from './benchmark-template-links.mjs';
 import {deformationPanel} from './fea-deformation-link.mjs';
 import {inputBindings,readinessIndex,inputDescriptor} from './input-readiness.mjs';
@@ -11,7 +12,7 @@ function tab(doc,name){doc.querySelector(`[data-workspace-tab="${name}"]`)?.clic
 function reveal(n){if(!n)return;let p=n.parentElement;while(p){if(p.tagName==='DETAILS')p.open=true;p=p.parentElement;}n.scrollIntoView({block:'center'});}
 function inputLookup(doc){const map=new WeakMap();for(const n of doc.querySelectorAll('#design-panel input,#design-panel select,#design-panel textarea')){const b=inputBindings.get(n),hidden=n.closest('[hidden]');if(!b||n.disabled||(hidden&&hidden.id!=='design-panel'))continue;let keys=map.get(b.object);if(!keys){keys=new Map();map.set(b.object,keys);}if(!keys.has(b.key))keys.set(b.key,n);}return map;}
 function findInput(doc,row,lookup){return row.object?(lookup??inputLookup(doc)).get(row.object)?.get(String(row.key))??null:null;}
-function jumpInput(doc,row,card,i){tab(doc,'design');const n=findInput(doc,row);if(n){reveal(n);n.focus({preventScroll:true});return;}const fallback=card.fallback==='bands'?doc.getElementById('bands')?.children[i]:doc.getElementById(card.fallback);reveal(fallback);}
+function jumpInput(doc,row,card,i){tab(doc,'design');const n=findInput(doc,row);if(n){if(!revealDesignInput(doc,n)){reveal(n);n.focus({preventScroll:true});}return;}const fallback=card.fallback==='bands'?doc.getElementById('bands')?.children[i]:doc.getElementById(card.fallback);if(!revealDesignInput(doc,fallback))reveal(fallback);}
 function button(doc,label,click){const n=el(doc,'button',label);n.type='button';n.className='method-link';n.onclick=click;return n;}
 function table(doc,rows,card,i,linked,index,lookup){const t=el(doc,'table');t.className='method-values';for(const row of rows){const tr=el(doc,'tr'),a=el(doc,'td'),b=el(doc,'td');if(linked){const n=button(doc,row.label,()=>jumpInput(doc,row,card,i));n.className='method-input';n.disabled=!findInput(doc,row,lookup);n.title=n.disabled?'Input not active in selected model':'Open this exact input';a.append(n);}else a.textContent=row.label;b.textContent=fmt(row.value)+(row.unit&&fmt(row.value)!=='—'?' '+row.unit:'');if(fmt(row.value)==='—'){const input=linked?findInput(doc,row,lookup):null,kind=input&&index?inputDescriptor(input,index)?.kind:null;b.className=kind?'method-required':'method-unavailable';if(kind)b.textContent='Required for '+kind;}tr.append(a,b);t.append(tr);}return t;}
 function linkDesignInputs(doc,state,result,i,lookup){
