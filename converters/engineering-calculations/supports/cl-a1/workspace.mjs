@@ -251,7 +251,10 @@ $('add-weld').onclick=()=>{state.welds.push({});stale();render()};
 $('calculate').onclick=renderResult;
 $('save').onclick=()=>download('CL-A1-R02-case.json',state);
 $('export').onclick=()=>download('CL-A1-R02-results.json',{inputs:state,result:result??renderResult()});
-$('open').onchange=async e=>{try{const v=JSON.parse(await e.target.files[0].text()),candidate=v.inputs??v;if(!validCase(candidate))throw Error('Not a valid CL-A1 R02 input case.');const next=candidate.sourceLibrary?parseSource(JSON.stringify(candidate.sourceLibrary)):r50DefaultCatalogue;candidate.bands.forEach(restoreSavedCatalogueOverrides);state=candidate;library=next;if(next)state.sourceLibrary=next;refreshSourceReport();stale();render()}catch(err){warning($('output'),err.message)}finally{e.target.value=''}};
+function openCase(text,fallback){const v=JSON.parse(text),candidate=v.inputs??v;if(!validCase(candidate))throw Error('Not a valid CL-A1 R02 input case.');const next=candidate.sourceLibrary?parseSource(JSON.stringify(candidate.sourceLibrary)):fallback;candidate.bands.forEach(restoreSavedCatalogueOverrides);state=candidate;library=next;if(next)state.sourceLibrary=next;refreshSourceReport();stale();render()}
+$('open').onchange=async e=>{try{openCase(await e.target.files[0].text(),r50DefaultCatalogue)}catch(err){warning($('output'),err.message)}finally{e.target.value=''}};
+const example=$('embedded-example-case');
+if(example)$('open-example').onclick=()=>{try{openCase(example.textContent,library)}catch(err){warning($('output'),err.message)}};
 setupContinuumFEA(document,()=>state);
 setupSplitContinuum(document,()=>state);
 setupContactContinuum(document,()=>state);
