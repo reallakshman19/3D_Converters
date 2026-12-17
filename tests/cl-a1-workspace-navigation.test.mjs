@@ -71,7 +71,7 @@ test('workspace bootstrap keeps case-authority bindings and Workbench handoff to
    assert.ok(namedImports('case-authority.mjs').includes(binding),prefix+binding+' must be bound before bootstrap');
   }
   assert.ok(namedImports('workbench-handoff-view.mjs').includes('mountWorkbenchHandoff'));
-  assert.match(src,/mountCaseAuthority\(document\)/);
+  assert.match(src,/mountCaseAuthority\(document(?:,|\))/);
   assert.match(src,/mountWorkbenchHandoff\(document,/);
   assert.match(src,/Benchmark-derived design — source-specific values released/);
  }

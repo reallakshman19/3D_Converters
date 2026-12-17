@@ -39,3 +39,27 @@ test('same intake and version labels in root and Pages',async()=>{
   assert.deepEqual(await readFile(new URL('../'+path,import.meta.url)),await readFile(new URL('../docs/'+path,import.meta.url)));
  }
 });
+
+test('remembered R50 packets are reparsed and all validated before any load',async()=>{
+ const {prepareRememberedEvidence}=await import('../converters/engineering-calculations/supports/cl-a1/standalone-evidence.mjs');
+ const pack={version:1,packets:standaloneEvidence(bundle).map(({family,raw})=>({family,raw}))};
+ const calls=[];
+ const ports=new Map(pack.packets.map(({family})=>[family,{accept:x=>!!x.schema,validate:()=>calls.push('check '+family),load:()=>calls.push('load '+family)}]));
+ const staged=prepareRememberedEvidence(pack,ports);
+ assert.deepEqual(calls,['check catalogue','check workbook','check fea']);
+ for(const item of staged)item.load(item.data,item.raw);
+ assert.deepEqual(calls.slice(3),['load catalogue','load workbook','load fea']);
+ for(const bad of [{...pack,version:2},{...pack,packets:pack.packets.slice(1)},{...pack,packets:[...pack.packets].reverse()}])assert.throws(()=>prepareRememberedEvidence(bad,ports));
+ const malformed=structuredClone(pack);malformed.packets[2].raw='{"schema":"CL-A1.xlsx-benchmarks.v1"}';
+ assert.throws(()=>prepareRememberedEvidence(malformed,ports),/invalid schema/);
+});
+test('full R50 browser-store and Design icon stay synchronized in root and Pages',async()=>{
+ for(const name of ['r50-default-pack.mjs','case-authority.mjs','design-path.mjs']){
+  const rel='converters/engineering-calculations/supports/cl-a1/'+name;
+  assert.deepEqual(await readFile(new URL('../'+rel,import.meta.url)),await readFile(new URL('../docs/'+rel,import.meta.url)));
+ }
+ const design=await readFile(new URL('../converters/engineering-calculations/supports/cl-a1/design-path.mjs',import.meta.url),'utf8');
+ const authority=await readFile(new URL('../converters/engineering-calculations/supports/cl-a1/case-authority.mjs',import.meta.url),'utf8');
+ assert.match(design,/Load R50 data/);assert.match(design,/load-r50-full-file/);
+ assert.match(authority,/full.id='load-r50-full-file'/);
+});
