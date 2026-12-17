@@ -36,7 +36,7 @@ test('missing-input cues use existing classification, respect selected band, and
  assert.equal(state.bands[0].geometry.width,null);
 });
 test('root and Pages navigation, design path and safe replay are synchronized',async()=>{
- for(const f of ['index.html','workspace-ui.mjs','workspace-navigation.mjs','design-path.mjs','workspace.mjs','linked-input-view.mjs','case-authority.mjs','diagram-interaction.mjs','methodology-view.mjs']){
+ for(const f of ['index.html','workspace-ui.mjs','workspace-navigation.mjs','design-path.mjs','workspace.mjs','linked-input-view.mjs','case-authority.mjs','diagram-interaction.mjs','methodology-view.mjs','historical-preset.mjs']){
   const path='converters/engineering-calculations/supports/cl-a1/'+f;
   assert.deepEqual(await readFile(new URL('../'+path,import.meta.url)),await readFile(new URL('../docs/'+path,import.meta.url)));
  }
