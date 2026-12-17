@@ -1,3 +1,4 @@
+import {loadNominalSizes,loadDefaultLibrary,saveDefaultLibrary,forgetDefaultLibrary} from './default-catalogue.mjs';
 import {renderAssemblyMethod} from './service-method-view.mjs';
 import {caseAuthority,mountCaseAuthority,registerEvidenceImporter} from './case-authority.mjs';
 import {refreshDesignBenchmark} from './analytical-benchmark-check.mjs';
@@ -40,7 +41,7 @@ const $=id=>document.getElementById(id);
 const blankBolt=()=>({mode:'force',k:null,area:null,loss:null,force:null,torque:null,prev:null,d:null,K:null,delta:null});
 const blankBand=()=>({sourcePopulationPending:true,geometry:{},installation:{mode:'closure'},mu:null,splits:[[blankBolt()],[blankBolt()]]});
 const empty=()=>({schema:'CL-A1.R02',serviceModel:'empirical',inputPopulationMode:'trial',assemblyBasis:'drawing',source:{},bands:[blankBand()],loads:{},offset:[null,null,null],section:{},welds:[],weldAllow:null});
-let state=empty(), result=null, library=null;
+let state=empty(), result=null, library=null, nominalSizes=[], nominalSizeState='loading';
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
 let illustrationFrame;
 function queueIllustrations(){cancelAnimationFrame(illustrationFrame);illustrationFrame=requestAnimationFrame(()=>{renderEngineeringIllustrations(document,state);renderMethodology(document,state,result)});}
@@ -220,11 +221,28 @@ function renderResult(){
  if(result.web){host.append(el('h3','Rectangular web elastic screening'));table(host,[['Euler load (N)',result.web.euler],['Compression / Euler',result.web.bucklingRatio],['Equivalent stress (MPa)',result.web.equivalent],['Stress utilization',result.web.stressRatio]]);warning(host,result.web.warning)}
  result.warnings.forEach(w=>warning(host,w));return result;
 }
-function refreshSourceReport(){const host=$('source-report');const status=$('database-status');status.replaceChildren();for(const [label,value] of [['Drawing rows',library?.drawing?.length??0],['OD records',library?.schedule?.length??0],['Historical pressure records',library?.historical?.length??0],['Legacy structural cases',library?.legacy?.length??0],['Modern source rows',library?.historicalStructural?.length??0]]){const d=el('div');d.append(el('small',label),el('strong',value));status.append(d)}$('catalogue-state').textContent=library?`${library.drawing.length} drawing records and ${library.schedule.length} OD records available for prefill.`:'No source library loaded. Enter actual values manually or open Source database.';renderSourceReport(host,library,{el,table,warning});if(library){renderSourceReplay(host,library,{el,table,warning,fmt,download});const b=el('button','Detach private source library');b.type='button';b.onclick=()=>{library=null;delete state.sourceLibrary;refreshSourceReport();stale();render()};host.append(b)}}
+function refreshSourceReport(){const host=$('source-report');const status=$('database-status');status.replaceChildren();for(const [label,value] of [['Drawing rows',library?.drawing?.length??0],['OD records',library?.schedule?.length??0],['Historical pressure records',library?.historical?.length??0],['Legacy structural cases',library?.legacy?.length??0],['Modern source rows',library?.historicalStructural?.length??0]]){const d=el('div');d.append(el('small',label),el('strong',value));status.append(d)}$('catalogue-state').textContent=library?`${library.drawing.length} drawing records and ${library.schedule.length} OD records available for prefill.`:'No source library loaded. Enter actual values manually or open Source database.';renderSourceReport(host,library,{el,table,warning});mountCataloguePreferences(host);if(library){renderSourceReplay(host,library,{el,table,warning,fmt,download});const b=el('button','Detach private source library');b.type='button';b.onclick=()=>{library=null;delete state.sourceLibrary;refreshSourceReport();stale();render()};host.append(b)}}
+function mountCataloguePreferences(host){
+ const row=el('div');row.className='bar';host.append(row);
+ const status=el('p');status.setAttribute('role','status');
+ const saveDefault=el('button','Use loaded catalogue for new designs on this browser');
+ saveDefault.type='button';saveDefault.disabled=!library;row.append(saveDefault);
+ saveDefault.onclick=()=>{
+  try{saveDefaultLibrary(window.localStorage,library);status.textContent='Default catalogue saved on this browser. New blank designs will load it.';}
+  catch(e){status.textContent='Could not save the default catalogue: '+e.message;}
+ };
+ const forget=el('button','Forget default catalogue on this browser');forget.type='button';row.append(forget);
+ forget.onclick=()=>{
+  try{forgetDefaultLibrary(window.localStorage);status.textContent='Default removed. The current design and its attached catalogue are unchanged.';}
+  catch(e){status.textContent='Could not remove the default catalogue: '+e.message;}
+ };
+ host.append(status);
+}
 function download(name,payload){const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));const a=el('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),0)}
 function isObject(v){return v&&typeof v==='object'&&!Array.isArray(v)}
 function validCase(v){return isObject(v)&&v.schema==='CL-A1.R02'&&(!v.serviceModel||['independent','coupled','empirical'].includes(v.serviceModel))&&(!v.coupled||isObject(v.coupled))&&isObject(v.source)&&isObject(v.loads)&&isObject(v.section)&&(!v.web||isObject(v.web))&&Array.isArray(v.offset)&&v.offset.length===3&&Array.isArray(v.bands)&&v.bands.every(b=>isObject(b)&&isObject(b.geometry)&&isObject(b.installation)&&Object.hasOwn(modeFields,b.installation.mode)&&(!b.contactModel||['membrane','local'].includes(b.contactModel))&&(!b.local||isObject(b.local))&&(!b.lugs||(Array.isArray(b.lugs)&&b.lugs.length===2&&b.lugs.every(isObject)))&&Array.isArray(b.splits)&&b.splits.length===2&&b.splits.every(s=>Array.isArray(s)&&s.every(isObject)))&&(!v.structuralCriterion||isObject(v.structuralCriterion))&&Array.isArray(v.welds)&&v.welds.every(isObject)}
-function attachSourceEvidence(raw){const next=parseSource(raw);library=next;state.sourceLibrary=next;refreshSourceReport();stale();render();caseAuthority(document).imported('catalogue','loaded');}
+function attachSourceEvidence(raw){attachValidatedCatalogue(parseSource(raw));}
+function attachValidatedCatalogue(next){library=next;state.sourceLibrary=next;refreshSourceReport();stale();render();caseAuthority(document).imported('catalogue','loaded');}
 registerEvidenceImporter(document,'catalogue',(data,raw)=>data?.schema==='CL-A1.source.v1'||data?.schema==='CL-A1.source.legacy-r01'||(!data&&raw.includes('const CL_DATA = '))||(!data?.schema&&Array.isArray(data?.drawing)),(_,raw)=>attachSourceEvidence(raw),(_,raw)=>parseSource(raw));
 $('source-import').onchange=async e=>{try{attachSourceEvidence(await e.target.files[0].text())}catch(err){warning($('source-report'),err.message)}finally{e.target.value=''}};
 $('distribute').onclick=()=>{try{if(state.bands.some(b=>b.contactModel!=='local'||b.local?.serviceMode!=='force'))throw Error('Choose local contact and absolute band force for both bands.');const d=distributeTwoBands(state.loads,state.bands.map(b=>b.local.stationX));d.forEach((v,j)=>Object.assign(state.bands[j].local,v));stale();render()}catch(e){warning($('output'),e.message)}};
@@ -254,9 +272,18 @@ setupWorkbookBenchmarks(document,{
  canRestore:()=>!!previousBenchmarkDesign,getDesign:()=>state,getResult:()=>result
 });
 setupEmpiricalFEABenchmarks(document);
-setupWorkspaceUI(document,{getDesign:()=>state,getLibrary:()=>library});
+setupWorkspaceUI(document,{getDesign:()=>state,getLibrary:()=>library,getNominalSizes:()=>nominalSizes,getNominalSizeState:()=>nominalSizeState,chooseNominalSize:(band,value)=>{state.bands[band].nominalSizeHint=value;}});
 document.addEventListener('fea-receipt-change',queueIllustrations);
 const included=$('embedded-source-library');
-if(included){const attach=()=>{try{attachSourceEvidence(included.textContent)}catch(e){warning($('source-report'),e.message)}};$('restore-catalogue').hidden=false;$('restore-catalogue').onclick=attach;attach();}else refreshSourceReport();
+if(included){
+ const attach=()=>{try{attachSourceEvidence(included.textContent)}catch(e){warning($('source-report'),e.message)}};
+ $('restore-catalogue').hidden=false;$('restore-catalogue').onclick=attach;attach();
+}else{
+ refreshSourceReport();
+ try{const remembered=loadDefaultLibrary(window.localStorage,parseSource);if(remembered)attachValidatedCatalogue(remembered);}
+ catch(e){warning($('source-report'),'Saved default catalogue not loaded: '+e.message);}
+}
 mountCaseAuthority(document);
 showQuickResults($('quick-results'),null,fmt);render();
+loadNominalSizes().then(sizes=>{nominalSizes=sizes;nominalSizeState='ready';document.dispatchEvent(new Event('cl-a1-nominal-sizes-ready'));})
+ .catch(()=>{nominalSizeState='unavailable';document.dispatchEvent(new Event('cl-a1-nominal-sizes-ready'));});
