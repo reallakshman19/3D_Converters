@@ -122,8 +122,7 @@ function runCiiToUxml(context, primary, text) {
   const stem = baseNameWithoutExtension(primary.name);
   const traceFile = context?.inputFiles?.find((file) => file.role === 'secondary' && file.bytes);
   const labels = traceFile ? parseStage1Trace(decodeTextUtf8(traceFile.bytes)) : null;
-  const result = convertCiiTextToUxml(text, { sourceName: primary.name, labels: labels || [] });
-  if (traceFile && !labels) result.diagnostics.push({ severity: 'warning', code: 'CII_UXML_TRACE_UNREADABLE', message: `${traceFile.name} is not a stage 1 trace CSV (uxmlId, uxmlType, position); components keep CII names.` });
+  const result = convertCiiTextToUxml(text, { sourceName: primary.name, labels: labels || [], unreadableTrace: traceFile && !labels ? traceFile.name : '' });
   const audit = {
     schema: 'cii-to-uxml-audit/v1',
     converter: 'uxml_cii',

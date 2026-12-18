@@ -570,6 +570,33 @@ test('registry success path (review r1 B1/N7): the worker gets the UXML values, 
   assert.equal(none.ok, false); assert.equal(none.blocked, true);
 });
 
+// ---------- what stage 2 added applies only to UXML read from a CII ----------
+test('editor UXML: the additions for UXML read from a CII stay off', () => {
+  const geometryOnly = (d) => { const c = find(d, 'P2'); c.rawAttributes['CATALOGUE-FIELD-SOURCES'] = ''; c.derived = { engineeringGeometry: { odMm: 168.3, wallThicknessMm: 7.11 } }; };
+  const onFace = (d) => { anc(d, 'SR:SUPPORT_POINT').point.x = 1000; sup(d, 'SR').hostCandidates = [{ componentId: 'F1', stationMm: 0 }]; };
+  const axis = (d) => { Object.assign(sup(d, 'SR').restraint, { kind: 'RESTRAINT', frame: 'GLOBAL', direction: 'X', unilateral: false }); };
+  const cases = [[geometryOnly, 'P2', 'error:UXML_CII_PIPE_OD_MISSING'], [onFace, 'SR', 'error:UXML_CII_SUPPORT_NOT_HOSTED'], [axis, 'SR', 'error:UXML_CII_RESTRAINT_KIND_NOT_WRITTEN']];
+  for (const [edit, id, code] of cases) {
+    assert.ok(codesOf(run1(handDoc(edit))).includes(code), code);
+    // The same model marked as read from a CII is written.
+    const marked = run1(handDoc((d) => { edit(d); find(d, id).rawAttributes = { ...find(d, id).rawAttributes, 'CII-ELEMENT-TYPE': 'X' }; }));
+    assert.equal(marked.releaseBlocked, false, codesOf(marked).join());
+  }
+  // A support that names a flange first and a pipe second still goes on the pipe.
+  const both = run1(handDoc((d) => { anc(d, 'SR:SUPPORT_POINT').point.x = 1000; sup(d, 'SR').hostCandidates = [{ componentId: 'F1' }, { componentId: 'P1', stationMm: 1000 }]; }));
+  assert.equal(both.trace.find((x) => x.uxmlId === 'SR').psiType, 'ATTA');
+  // Rigid weight and tee description: kg as stated, and no TEEDESC.
+  assert.match(run1(handDoc()).xmlText, /<ComponentType>FLAN<\/ComponentType>\s*<Weight>10<\/Weight>/);
+  assert.doesNotMatch(run1(teeDoc()).xmlText, /TEEDESC/);
+});
+test('all nine temperature and pressure cases are written (editor UXML too)', () => {
+  const r = run1(handDoc((d) => { for (const c of d.components) Object.assign(c.rawAttributes, { 'TEMPERATURE-2': 180, 'TEMPERATURE-9': -20, 'PRESSURE-3': 750 }); }));
+  assert.deepEqual(codesOf(r), []);
+  for (const t of ['<Temperature1>200<', '<Temperature2>180<', '<Temperature3>-100000<', '<Temperature9>-20<', '<Pressure1>1000<', '<Pressure2>0<', '<Pressure3>750<']) assert.ok(r.xmlText.includes(t), t);
+  const varies = run1(handDoc((d) => { find(d, 'P3').rawAttributes['TEMPERATURE-2'] = 90; }));
+  assert.deepEqual(codesOf(varies), ['warning:UXML_CII_PROCESS_VARIES']);
+});
+
 test('docs mirror carries the same converter files', () => {
   for (const rel of ['converters/uxml-cii/uxml-to-psi-xml.js', 'tabs/model-converters/converters/uxml-to-cii.js', 'tabs/model-converters/converter-registry.js', 'tabs/model-converters/legacy-adapter.js', 'converters/scripts/xml_to_cii2019_contracted_direction.py']) {
     const a = readFileSync(join(root, rel), 'utf8').replace(/\r\n/g, '\n');

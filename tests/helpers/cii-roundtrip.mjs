@@ -5,8 +5,8 @@ import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 
-const G = 9.80665;
-// XML->CII(2019) as the app runs it writes rigid weights as kg x 10 (labelled N).
+// XML->CII(2019) as the app runs it writes rigid weights as kg x 10 (labelled N); stage 1 scales a
+// rigid read from a CII so that its N comes back.
 export const ENGINE_WEIGHT_FACTOR = 10;
 
 export function findPython() {
@@ -35,6 +35,19 @@ const sub = (a, b) => ({ x: a.x - b.x, y: a.y - b.y, z: a.z - b.z });
 const dot = (a, b) => a.x * b.x + a.y * b.y + a.z * b.z;
 const len = (a) => Math.hypot(a.x, a.y, a.z);
 const dist = (a, b) => len(sub(a, b));
+
+/** A Z-up model in the Y-up frame XML->CII(2019) writes: (X, Y, Z) -> (X, Z, -Y), restraint codes with it. */
+export function toYUp(model) {
+  if (model.izup !== 1) return model;
+  const CODES = { 3: 4, 4: 3, 14: 18, 15: 14, 17: 15, 18: 17 };
+  const turn = ([x, y, z]) => [x, z, -y];
+  return {
+    ...model, izup: 0,
+    elements: model.elements.map((e) => ({ ...e, delta: turn(e.delta) })),
+    coords: model.coords.map((c) => { const [x, y, z] = turn([c.x, c.y, c.z]); return { node: c.node, x, y, z }; }),
+    restraints: model.restraints.map((r) => ({ ...r, slots: r.slots.map((s) => ({ ...s, type: CODES[s.type] ?? s.type })) })),
+  };
+}
 
 /** Node positions (CII frame) from COORDS plus deltas. */
 export function nodePositions(model) {
@@ -74,7 +87,11 @@ function cover(s, others, tol) {
 
 /**
  * Compare CII model `b` (the round trip) with `a` (the original) by geometry.
- * Returns counts of what does not match; `values` lists element value differences.
+ * Returns counts of what does not match; `values` lists element value differences. Compared: OD,
+ * wall, CA, insulation, T1-T9, P1-P9, fluid density, material number and reducer sizes on every
+ * span; restraints (code, gap, friction, rigid or not), rigids (weight), bends (radius), reducers
+ * (which span, angle), SIF types and node names by position. Not compared: insulation density (the
+ * engine writes its own; stage 1 warns) and rigid types (`rigidTypes` lists them; the engine writes none).
  */
 export function compareCii(a, b, { tol = 1 } = {}) {
   const sa = spans(a); const sb = spans(b);
@@ -91,8 +108,11 @@ export function compareCii(a, b, { tol = 1 } = {}) {
       if (ra && rb) { if (!close(ra[0], rb[0]) || !close(ra[1], rb[1])) diffs.push(`reducer ${ra.join('/')} vs ${rb.join('/')}`); }
       else if (!close(s.e.od, o.e.od)) diffs.push(`od ${s.e.od}/${o.e.od}`);
       for (const k of ['wall', 'ca', 'insul']) if (!close(s.e[k], o.e[k]) && !(ra && rb && k === 'wall')) diffs.push(`${k} ${s.e[k]}/${o.e[k]}`);
-      if (!close(s.e.temperatures[0], o.e.temperatures[0])) diffs.push(`T1 ${s.e.temperatures[0]}/${o.e.temperatures[0]}`);
-      if (!close(s.e.pressures[0], o.e.pressures[0])) diffs.push(`P1 ${s.e.pressures[0]}/${o.e.pressures[0]}`);
+      for (let i = 0; i < 9; i++) {
+        if (!close(s.e.temperatures[i], o.e.temperatures[i])) diffs.push(`T${i + 1} ${s.e.temperatures[i]}/${o.e.temperatures[i]}`);
+        if (!close(s.e.pressures[i], o.e.pressures[i])) diffs.push(`P${i + 1} ${s.e.pressures[i]}/${o.e.pressures[i]}`);
+      }
+      if (s.e.materialNumber !== o.e.materialNumber) diffs.push(`material ${s.e.materialNumber}/${o.e.materialNumber}`);
       if (!close(s.e.fluidDensityKgM3, o.e.fluidDensityKgM3)) diffs.push(`fluid ${s.e.fluidDensityKgM3}/${o.e.fluidDensityKgM3}`);
       if (diffs.length) out.values.push(`${s.e.from}-${s.e.to}: ${diffs.join(', ')}`);
     }
@@ -100,15 +120,27 @@ export function compareCii(a, b, { tol = 1 } = {}) {
   for (const s of sb) if (!cover(s, sa, tol)) out.extraB.push(`${s.e.from}-${s.e.to}`);
   const pa = nodePositions(a); const pb = nodePositions(b);
   const txt = (p) => `${Math.round(p.x)},${Math.round(p.y)},${Math.round(p.z)}`;
-  // Restraints by position (within tol) and code.
-  const rlist = (m, pos) => m.restraints.flatMap((r) => r.slots).map((s) => ({ pts: [pos.get(s.node)], tag: Math.round(s.type) }));
+  // Restraints by position (within tol), code, gap, friction and rigid or not.
+  const tagOf = (r) => [Math.round(r.type), `gap ${Number(r.gap.toFixed(3))}`, `friction ${Number(r.friction.toFixed(3))}`, r.stiffness === 0 || r.stiffness >= 1e12 ? 'rigid' : `${r.stiffness} N/cm`].join(' ');
+  const rlist = (m, pos) => m.restraints.flatMap((r) => r.slots).map((r) => ({ pts: [pos.get(r.node)], tag: tagOf(r) }));
   out.restraints = matchLists(rlist(a, pa), rlist(b, pb), tol);
-  // Rigids by end positions; weight b = weight a x engine factor / g (within 0.5 N).
-  const rig = (m, pos, scale) => m.elements.filter((e) => e.ptr.rigid > 0).map((e) => ({ pts: [pos.get(e.from), pos.get(e.to)], value: m.rigids[e.ptr.rigid - 1].weightN * scale }));
-  out.rigids = matchLists(rig(a, pa, ENGINE_WEIGHT_FACTOR / G), rig(b, pb, 1), tol, 0.5);
-  // Bends by corner position.
-  const bend = (m, pos) => m.elements.filter((e) => e.ptr.bend > 0).map((e) => ({ pts: [pos.get(e.to)] }));
-  out.bends = matchLists(bend(a, pa), bend(b, pb), tol);
+  // Rigids by end positions and weight (N, within 0.05 or 1e-5 of it: the PSI weight has 3 decimals of kg).
+  const rig = (m, pos) => m.elements.filter((e) => e.ptr.rigid > 0).map((e) => ({ pts: [pos.get(e.from), pos.get(e.to)], value: m.rigids[e.ptr.rigid - 1].weightN }));
+  out.rigids = matchLists(rig(a, pa), rig(b, pb), tol, 0.05);
+  out.rigidTypes = [a, b].map((m) => m.rigids.map((r) => r.type));
+  // Bends by corner position and radius (0 is the long radius stage 2 writes out).
+  const bend = (m, pos, long) => m.elements.filter((e) => e.ptr.bend > 0).map((e) => ({ pts: [pos.get(e.to)], value: m.bends[e.ptr.bend - 1].radius || long(e.od) }));
+  const longRadius = { 60.3: 76.2, 88.9: 114.3, 114.3: 152.4, 168.3: 228.6, 219.1: 304.8, 273: 381, 323.9: 457.2, 355.6: 533.4 };
+  out.bends = matchLists(bend(a, pa, (od) => longRadius[Number(od.toFixed(1))]), bend(b, pb, () => 0), tol, 0.05);
+  // Reducers by the span that holds the record, and their angle.
+  const red = (m, pos) => m.elements.filter((e) => e.ptr.reducer > 0).map((e) => ({ pts: [pos.get(e.from), pos.get(e.to)], value: m.reducers[e.ptr.reducer - 1].alpha }));
+  out.reducers = matchLists(red(a, pa), red(b, pb), tol, 0.01);
+  // SIF types and names by node position.
+  const sif = (m, pos) => m.sifs.flatMap((r) => r.slots).filter((x) => pos.has(x.node)).map((x) => ({ pts: [pos.get(x.node)], tag: `SIF ${x.type}` }));
+  out.sifs = matchLists(sif(a, pa), sif(b, pb), tol);
+  const names = (m, pos) => { const seen = new Map(); for (const e of m.elements) { const n = e.ptr.nodename > 0 ? m.nodenames[e.ptr.nodename - 1] : null; if (n?.from) seen.set(e.from, n.from); if (n?.to) seen.set(e.to, n.to); } return [...seen].map(([node, name]) => ({ pts: [pos.get(node)], tag: name })); };
+  const restrained = new Set(a.restraints.flatMap((r) => r.slots).map((r) => r.node));
+  out.names = matchLists(names({ ...a, elements: a.elements }, pa).filter((x) => [...restrained].some((n) => pa.get(n) && dist(pa.get(n), x.pts[0]) <= tol)), names(b, pb), tol);
   out.text = txt;
   return out;
 }

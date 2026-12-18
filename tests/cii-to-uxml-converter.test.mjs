@@ -24,7 +24,8 @@ const python = H.findPython();
 const FIX = (name) => join(root, 'tests/fixtures/uxml-cii', name);
 
 // ---------- a small CAESAR II neutral file builder (the layout XML->CII(2019) writes) ----------
-const row = (vals) => vals.map((v, i) => String(v).padStart(i === 0 ? 15 : 13)).join('');
+const fit = (v) => (String(v).length > 12 ? Number(v).toExponential(5) : String(v)); // a field holds 13 characters
+const row = (vals) => vals.map((v, i) => fit(v).padStart(i === 0 ? 15 : 13)).join('');
 const text100 = (t = '') => `${''.padStart(7)}${String(t.length).padStart(5)} ${t}`;
 const SI_UNITS = [
   '        25.4000      4.44822     0.453592     0.112985     0.112985      6.89476',
@@ -43,30 +44,38 @@ const METRIC_F_UNITS = [
   '  METRIC         ', '  ON ', '  mm.', '   N.', '  Kg.', '   N.m. ', '   N.m. ', '     MPa    ', '  F', '  F', '  bars      ', '  MPa       ',
   '  kg./cu.cm.', '  kg./cu.cm.', '  kg./cu.cm.', '  N./cm. ', '   N.m./deg ', '  N./cm. ', "  g's", '     KPa    ', '   m.', '  mm.', '  mm.', '  mm.',
 ];
+/** CAESAR's ENGLISH set: every factor is 1. */
+const ENGLISH_UNITS = [
+  row(Array(6).fill('1.00000')), row(['1.00000', '0.000000', '1.00000', '1.00000', '1.00000', '1.00000']), row(Array(6).fill('1.00000')), row(Array(4).fill('1.00000')),
+  '  ENGLISH        ', '  ON ', '  in.', '  lb.', '  lb.', '  in.lb.', '  in.lb.', '  lb./sq.in.', '  F', '  F', '  lb./sq.in.', '  lb./sq.in.',
+  '  lb./cu.in.', '  lb./cu.in.', '  lb./cu.in.', '  lb./in.', '  in.lb./deg', '  lb./in.', "  g's", '  lb./sq.in.', '  ft.', '  in.', '  in.', '  in.',
+];
 function cii(m) {
   const els = m.elements;
   const out = ['#$ VERSION', row([5, m.version ?? 11, 1252]), '  Source: test', '#$ CONTROL'];
-  const c = { NODENAME: (m.nodenames || []).length, REDUCERS: (m.reducers || []).length, BEND: (m.bends || []).length, RIGID: (m.rigids || []).length, RESTRANT: (m.restraints || []).length, SIF: (m.sifs || []).length, HANGERS: 0, ...(m.control || {}) };
-  out.push(row([els.length, 0, c.HANGERS, c.NODENAME, c.REDUCERS, 0]), row([c.BEND, c.RIGID, 0, c.RESTRANT, 0, 0]), row([0, 0, 0, 0, c.SIF, 0]), row([m.izup ?? 0]), '#$ ELEMENTS');
+  const c = { NODENAME: (m.nodenames || []).length, REDUCERS: (m.reducers || []).length, BEND: (m.bends || []).length, RIGID: (m.rigids || []).length, RESTRANT: (m.restraints || []).length, SIF: (m.sifs || []).length, HANGERS: 0, EQUIPMNT: (m.equipment || []).length, ...(m.control || {}) };
+  // Direction cosines as CAESAR writes them: an axis code's own axis, else zeros.
+  const own = (code) => { const k = { 2: 0, 13: 0, 16: 0, 3: 1, 14: 1, 17: 1, 4: 2, 15: 2, 18: 2 }[code]; return [0, 1, 2].map((i) => (i === k ? 1 : 0)); };
+  out.push(row([els.length, 0, c.HANGERS, c.NODENAME, c.REDUCERS, 0]), row([c.BEND, c.RIGID, 0, c.RESTRANT, 0, 0]), row([0, 0, 0, 0, c.SIF, m.izup ?? 0]), row([c.EQUIPMNT]), '#$ ELEMENTS');
   for (const e of els) {
     const r = new Array(53).fill(0);
-    Object.assign(r, { 0: e.from, 1: e.to, 2: e.d[0], 3: e.d[1], 4: e.d[2], 5: e.od ?? 168.3, 6: e.wall ?? 7.11, 7: e.insul ?? 0, 8: e.ca ?? 1, 9: e.T1 ?? 200, 18: e.P1 ?? 1000, 30: (e.insulDensity ?? 0) / 1e6, 31: (e.fluid ?? 900) / 1e6 });
+    Object.assign(r, { 0: e.from, 1: e.to, 2: e.d[0], 3: e.d[1], 4: e.d[2], 5: e.od ?? 168.3, 6: e.wall ?? 7.11, 7: e.insul ?? 0, 8: e.ca ?? 1, 9: e.T1 ?? 200, 18: e.P1 ?? 1000, ...Object.fromEntries((e.T || []).map((v, i) => [9 + i, v])), ...Object.fromEntries((e.P || []).map((v, i) => [18 + i, v])), 30: (e.insulDensity ?? 0) / 1e6, 31: (e.fluid ?? 900) / 1e6 });
     for (let i = 0; i < 9; i++) out.push(row(r.slice(i * 6, i * 6 + (i === 8 ? 5 : 6))));
     const p = e.ptr || {};
     out.push(`${''.padStart(11)}0${' '.repeat(501)}`, text100(e.line ?? '/HAND/B1'), '             -1           -1',
-      row([p.bend || 0, p.rigid || 0, 0, p.restraint || 0, 0, 0]), row([0, 0, 0, 0, p.sif || 0, p.nodename || 0]), row([p.reducer || 0, 0, 0]));
+      row([p.bend || 0, p.rigid || 0, p.expjt || 0, p.restraint || 0, 0, 0]), row([0, 0, p.offsets || 0, 0, p.sif || 0, p.nodename || 0]), row([p.reducer || 0, 0, p.equipment || 0]));
   }
   out.push('#$ AUX_DATA', '#$ NODENAME', ...(m.nodenames || []).map((n) => `  ${n.from.padEnd(26)}${n.to.padEnd(25)}`));
-  out.push('#$ BEND', ...(m.bends || []).flatMap((b) => [row([b.radius, 1, -2.0202, b.mid ?? 0, 0, 0]), row([0, 0, b.miters ?? 0, 0, 0, 0]), row([0, 0])]));
-  out.push('#$ RIGID', ...(m.rigids || []).map((w) => row([w, 0])), '#$ EXPJT');
+  out.push('#$ BEND', ...(m.bends || []).flatMap((b) => [row([b.radius, 1, -2.0202, b.mid ?? 0, 0, 0]), row([0, 0, b.miters ?? 0, b.fitting ?? 0, 0, 0]), row([0, 0])]));
+  out.push('#$ RIGID', ...(m.rigids || []).map((w) => row([w.n ?? w, w.type ?? 0])), '#$ EXPJT');
   out.push('#$ RESTRANT', ...(m.restraints || []).flatMap((slots) => Array.from({ length: 6 }, (_, i) => {
     const s = slots[i];
-    return s ? [row([s.node, s.type, s.stiffness ?? 1.75127e12, s.gap ?? 0, s.friction ?? 0.3, s.cnode ?? 0]), row([0, 1, 0]), text100(s.tag || ''), text100('')]
+    return s ? [row([s.node, s.type, s.stiffness ?? 1.75127e12, s.gap ?? 0, s.friction ?? 0.3, s.cnode ?? 0]), row(s.cos ?? own(s.type)), text100(s.tag || ''), text100('')]
       : [row([0, 0, 1.75127e12, 0, 0, 0]), row([0, 0, 0]), text100(''), text100('')];
   }).flat()));
   out.push('#$ DISPLMNT', '#$ FORCMNT', '#$ UNIFORM', '#$ WIND', '#$ OFFSETS', '#$ ALLOWBLS');
-  out.push('#$ SIF&TEES', ...(m.sifs || []).flatMap((slots) => [row([slots[0].node, slots[0].type, 0, 0, 0, 0]), ...Array(4).fill(row([0, 0, 0, 0, 0, 0])), row([0, 0, 0, 0, 0, 0]), ...Array(4).fill(row([0, 0, 0, 0, 0, 0]))]));
-  out.push('#$ REDUCERS', ...(m.reducers || []).map((r) => row([r.od2, r.wall2 ?? 0, r.alpha ?? 10, 0, 0])), '#$ FLANGES', '#$ EQUIPMNT', '#$ MISCEL_1');
+  out.push('#$ SIF&TEES', ...(m.sifs || []).flatMap((slots) => [row([slots[0].node, slots[0].type, slots[0].pad ?? 0, 0, 0, 0]), ...Array(4).fill(row([0, 0, 0, 0, 0, 0])), row([slots[1]?.node ?? 0, slots[1]?.type ?? 0, 0, 0, 0, 0]), ...Array(4).fill(row([0, 0, 0, 0, 0, 0]))]));
+  out.push('#$ REDUCERS', ...(m.reducers || []).map((r) => row([r.od2, r.wall2 ?? 0, r.alpha ?? 10, 0, 0])), '#$ FLANGES', '#$ EQUIPMNT', ...(m.equipment || []).flatMap(() => Array(6).fill(row([1, 0, 0, 0, 0, 0]))), '#$ MISCEL_1');
   for (let i = 0; i < els.length; i += 6) out.push(row(els.slice(i, i + 6).map((e) => e.material ?? 1)));
   out.push('#$ UNITS', ...(m.units || SI_UNITS), '#$ COORDS', row([(m.coords || []).length]), ...(m.coords || []).map((c) => row(c)));
   return `${out.join('\n')}\n`;
@@ -120,7 +129,7 @@ test('reader: fixed-width SI file values, pointers, names and coordinates', () =
   const e = m.elements[0];
   assert.deepEqual([e.from, e.to, e.delta, e.od, e.wall, e.ca, e.temperatures[0], e.pressures[0], e.fluidDensityKgM3, e.lineName, e.materialNumber], [10, 20, [1000, 0, 0], 168.3, 7.11, 1, 200, 1000, 900, '/HAND/B1', 1]);
   assert.deepEqual(e.ptr.restraint, 1);
-  assert.deepEqual(m.restraints[2].slots[0], { node: 50, type: 8, stiffness: 1.75127e12, gap: 2, friction: 0.3, cnode: 0, cosines: [0, 1, 0], tag: '', guid: '' });
+  assert.deepEqual(m.restraints[2].slots[0], { node: 50, type: 8, stiffness: 1.75127e12, gap: 2, friction: 0.3, cnode: 0, cosines: [0, 0, 0], tag: '', guid: '' });
   assert.deepEqual(m.nodenames[0], { index: 1, from: 'A-1', to: '' });
   assert.deepEqual(m.coords, [{ node: 10, x: 0, y: 1000, z: 0 }]);
   assert.equal(m.rigids[0].weightN, 980.665);
@@ -141,9 +150,9 @@ test('reader: units by label (METRIC bar/F/kg per cu.cm), cross-checked against 
 
 test('reader: version, counts, pointers and data it does not carry', () => {
   assert.deepEqual(readCii(cii(hand1((x) => { x.version = 14; }))).issues.map((i) => i.code), ['CII_VERSION_UNSUPPORTED']);
-  // A section whose count does not match CONTROL is not read, so the pointers into it break too.
-  assert.deepEqual(readCii(cii(hand1((x) => { x.control = { BEND: 2 }; }))).issues.map((i) => i.code), ['CII_SECTION_COUNT_MISMATCH', 'CII_POINTER_BROKEN']);
-  assert.deepEqual(readCii(cii(hand1((x) => { x.elements[1].ptr.rigid = 4; }))).issues.map((i) => i.code), ['CII_POINTER_BROKEN']);
+  // A section whose count does not match CONTROL is not read; the second record it claims belongs to no element.
+  assert.deepEqual(readCii(cii(hand1((x) => { x.control = { BEND: 2 }; }))).issues.map((i) => i.code), ['CII_SECTION_COUNT_MISMATCH', 'CII_RECORD_NOT_USED']);
+  assert.deepEqual(readCii(cii(hand1((x) => { x.elements[1].ptr.rigid = 4; }))).issues.map((i) => i.code), ['CII_POINTER_BROKEN', 'CII_RECORD_NOT_USED']);
   assert.deepEqual(readCii(cii(hand1((x) => { x.control = { HANGERS: 1 }; }))).issues.map((i) => i.code), ['CII_HANGER_NOT_SUPPORTED']);
   assert.deepEqual(readCii('#$ ELEMENTS\n').issues.map((i) => i.code), ['CII_SECTION_MISSING', 'CII_SECTION_MISSING', 'CII_SECTION_MISSING']);
   const unreadable = readCii(cii(hand1()).replace('        168.3', '        1x8.3'));
@@ -283,17 +292,228 @@ test('stage 1 on UXML read from a CII: axis restraints, rigids, stated weight 0,
   assert.ok(codes(sharp).includes('UXML_CII_CORNER_FROM_CII'));
 });
 
+// Every comparison the helper makes is empty; `known` names the lists a test explains itself.
+const allBack = (c, known = []) => {
+  assert.deepEqual([c.uncoveredA, c.extraB, c.values], [[], [], []]);
+  for (const k of ['restraints', 'rigids', 'bends', 'reducers', 'sifs', 'names']) if (!known.includes(k)) assert.deepEqual([k, c[k].missing], [k, []]);
+  for (const k of ['restraints', 'rigids', 'bends', 'sifs']) if (!known.includes(k)) assert.deepEqual([k, c[k].extra], [k, []]);
+};
+const viaEngine = (a, opts = {}) => {
+  const r2 = convertCiiToUxml(a, { sourceName: 'h.cii', createdAt: 'x', ...opts });
+  assert.equal(r2.releaseBlocked, false, JSON.stringify(codes(r2, 'error')));
+  const s1 = convertUxmlToPsiXml(fromUxmlXml(toUxmlXml(r2.doc)), { sourceName: 'h.uxml', dateTime: 'x' });
+  assert.equal(s1.releaseBlocked, false, JSON.stringify(codes(s1, 'error')));
+  const b = readCii(H.runEngine(python, root, s1.xmlText));
+  return { r2, s1, b, c: H.compareCii(H.toYUp(a), b) };
+};
 test('round trip B through the engine: restraint codes and the hand models come back', { skip: !python && 'python not found' }, () => {
-  const all = hand1((x) => { x.restraints[1] = [2, 3, 4, 13, 15, 16].map((type) => ({ node: 45, type })); x.restraints[2] = [17, 18].map((type) => ({ node: 50, type })); });
-  for (const m of [hand1(), all, hand2()]) {
-    const a = readCii(cii(m));
-    const s1 = convertUxmlToPsiXml(fromUxmlXml(toUxmlXml(convertCiiToUxml(a, { sourceName: 'h.cii' }).doc)), { sourceName: 'h.uxml', dateTime: 'x' });
-    assert.equal(s1.releaseBlocked, false, JSON.stringify(s1.diagnostics));
-    const b = readCii(H.runEngine(python, root, s1.xmlText));
-    const c = H.compareCii(a, b);
-    assert.deepEqual([c.uncoveredA, c.extraB, c.values], [[], [], []]);
-    assert.deepEqual([c.restraints.missing, c.restraints.extra, c.rigids.missing, c.bends.missing], [[], [], [], []]);
+  const all = hand1((x) => { x.restraints[1] = [2, 3, 4, 13, 15, 16].map((type) => ({ node: 45, type })); x.restraints[2] = [{ node: 50, type: 17 }]; });
+  const last = hand1((x) => { x.restraints[1] = [{ node: 45, type: 18 }]; x.restraints[2] = [{ node: 50, type: 9 }]; });
+  for (const m of [hand1(), all, last]) allBack(viaEngine(readCii(cii(m))).c);
+  // Hand model 2: the engine puts the reducer's record on the pipe before it (an engine fault, reported); all else is back.
+  const two = viaEngine(readCii(cii(hand2()))).c;
+  allBack(two, ['reducers']);
+  assert.deepEqual([two.reducers.missing, two.reducers.extra], [['2000,0,0>2150,0,0:12.0'], ['1000,0,0>2000,0,0:12.0']]);
+});
+
+/** Hand model 3: hand model 1 with a different value in every field the two directions carry. */
+const FULL = { od: 219.1, wall: 8.18, ca: 1.5, insul: 60, insulDensity: 135, fluid: 870, material: 1, T: [210, 211, -22, 213, 214, 215, 216, 217, 218], P: [1100, 1201, 1302, 1403, 1504, 1605, 1706, 1807, 1908] };
+const hand3 = (edit = (m) => m) => hand1((m) => {
+  m.elements.forEach((e) => Object.assign(e, FULL));
+  m.rigids = [1234.5];
+  m.bends[0].radius = 305;
+  m.restraints = [[{ node: 10, type: 1, friction: 0 }], [{ node: 45, type: 14, gap: 3, friction: 0.15 }, { node: 45, type: 8, gap: 4, friction: 0.25 }], [{ node: 50, type: 9, gap: 5, friction: 0.35 }]];
+  m.nodenames = [{ from: 'A-1', to: '' }, { from: 'R-45', to: 'L-50' }];
+  m.elements[4].ptr.nodename = 2;
+  return edit(m) || m;
+});
+test('every value: reader -> UXML -> writer -> stage 1 -> engine, with a different value in every field', { skip: !python && 'python not found' }, () => {
+  const a = readCii(cii(hand3()));
+  assert.deepEqual(a.issues, []);
+  const { r2, s1, b, c } = viaEngine(a);
+  allBack(c);
+  const raw = r2.doc.components.find((x) => x.rawAttributes['CII-ELEMENT'] === 4).rawAttributes;
+  assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => [raw[`TEMPERATURE-${i}`], raw[`PRESSURE-${i}`]]), FULL.T.map((t, i) => [t, FULL.P[i]]));
+  assert.deepEqual([raw['CORROSION-ALLOWANCE'], raw['INSULATION-THICKNESS'], raw['INSULATION-DENSITY-KG-M3'], raw['FLUID-DENSITY-KG-M3']], [1.5, 60, 135, 870]);
+  assert.deepEqual(b.elements.map((e) => [e.temperatures, e.pressures]), b.elements.map(() => [FULL.T, FULL.P]));
+  assert.ok(Math.abs(b.rigids[0].weightN - 1234.5) <= 0.01, `${b.rigids[0].weightN} N`);
+  // The one value the engine replaces is named.
+  assert.deepEqual(codes(s1), ['UXML_CII_MATERIAL_GENERIC', 'UXML_CII_INSULATION_DENSITY_REPLACED']);
+});
+
+test('reader: an ENGLISH file (inches, lb, F, psi) gives the same model as its SI twin', () => {
+  const inch = (v) => v / 25.4; const f = (v) => v * 9 / 5 + 32; const n6 = (v) => Number(v.toPrecision(9));
+  const en = readCii(cii(hand3((m) => {
+    m.units = ENGLISH_UNITS;
+    m.elements.forEach((e) => {
+      e.d = e.d.map((v) => n6(inch(v)));
+      for (const k of ['od', 'wall', 'ca', 'insul']) e[k] = n6(inch(e[k]));
+      e.T = e.T.map((v) => n6(f(v))); e.P = e.P.map((v) => n6(v / 6.89476));
+      e.fluid = n6(e.fluid / 27679.9 * 1e6); e.insulDensity = n6(e.insulDensity / 27679.9 * 1e6); // the builder divides by 1e6
+    });
+    m.rigids = [n6(1234.5 / 4.44822)]; m.bends[0].radius = n6(inch(305));
+    m.coords = m.coords.map(([n, ...v]) => [n, ...v.map((x) => n6(inch(x)))]);
+    m.restraints.flat().forEach((s) => { s.gap = n6(inch(s.gap ?? 0)); s.stiffness = 1e12; });
+  })));
+  assert.deepEqual(en.issues, []);
+  const si = readCii(cii(hand3()));
+  const near = (x, y, what) => assert.ok(Math.abs(x - y) <= 1e-5 * Math.max(1, Math.abs(y)), `${what}: ${x} / ${y}`);
+  en.elements.forEach((e, i) => {
+    const o = si.elements[i];
+    for (const k of ['od', 'wall', 'ca', 'insul', 'fluidDensityKgM3', 'insulationDensityKgM3']) near(e[k], o[k], k);
+    for (const k of ['delta', 'temperatures', 'pressures']) e[k].forEach((v, j) => near(v, o[k][j], `${k} ${j}`));
+  });
+  near(en.rigids[0].weightN, 1234.5, 'weight'); near(en.bends[0].radius, 305, 'radius'); near(en.coords[0].y, 1000, 'coords');
+  en.restraints.forEach((r, i) => r.slots.forEach((s, j) => near(s.gap, si.restraints[i].slots[j].gap, 'gap')));
+  near(en.restraints[0].slots[0].stiffness, 1.75127e12, 'stiffness');
+});
+
+// ---------- round 1 review ----------
+const restraintsOf = (r) => Object.fromEntries(r.doc.supports.map((s) => [s.componentId, [s.restraint, ...(s.restraint.additionalRestraints || [])].map((x) => `${x.kind} ${x.direction}${x.unilateral ? ' one-way' : ''}`)]));
+test('review r1 B1: the vertical axis is CONTROL row 3 field 6; row 4 counts equipment checks', () => {
+  const plain = conv(cii(hand1()));
+  const equip = conv(cii(hand1((x) => { x.equipment = [1]; x.elements[4].ptr.equipment = 1; })));
+  assert.equal(equip.releaseBlocked, false, JSON.stringify(codes(equip, 'error')));
+  assert.deepEqual(equip.doc.anchors, plain.doc.anchors); // still Y up
+  assert.ok(equip.diagnostics.some((d) => d.code === 'CII_NOT_CARRIED' && /equipment check/.test(d.message)));
+  assert.equal(readCii(cii(hand1((x) => { x.izup = 1; }))).izup, 1);
+  assert.deepEqual(codes(conv(cii(hand1((x) => { x.izup = 2; }))), 'error'), ['CII_FIELD_UNREADABLE']);
+  // A CAESAR II benchmark file that states Z up.
+  const z = readCii(readFileSync(join(root, 'Benchmarks/Managejson to Input XML/B7410250/SYS-30-B7410250 [CII BENCHMARK]-2019.CII'), 'latin1'));
+  assert.deepEqual([z.izup, z.elements.length, z.issues.filter((i) => i.severity === 'error')], [1, 54, []]);
+});
+
+const zUpHand = (codes45, code50) => hand1((x) => {
+  x.izup = 1; x.coords = [[10, 0, 0, 1000]]; x.elements[3].d = [0, 800, 0]; x.elements[4].d = [0, 700, 0];
+  x.restraints[1] = codes45.map((type) => ({ node: 45, type })); x.restraints[2] = [{ node: 50, type: code50 }];
+});
+test('review r1 B2: restraint axes follow the vertical axis, Y up and Z up', () => {
+  const up = (m) => restraintsOf(conv(cii(m)));
+  assert.deepEqual(up(zUpHand([15, 4, 2, 13, 16, 3], 14)), { 'A-1': ['ANCHOR '], 'CII-45': ['REST Z one-way', 'REST Z', 'RESTRAINT X', 'RESTRAINT +X one-way', 'RESTRAINT -X one-way', 'RESTRAINT Y'], 'CII-50': ['RESTRAINT +Y one-way'] });
+  assert.deepEqual(up(zUpHand([18], 17)), { 'A-1': ['ANCHOR '], 'CII-45': ['RESTRAINT -Z one-way'], 'CII-50': ['RESTRAINT -Y one-way'] });
+  assert.deepEqual(up(hand1((x) => { x.restraints[1] = [14, 3, 2, 13, 16, 4].map((type) => ({ node: 45, type })); x.restraints[2] = [15, 17, 18].map((type) => ({ node: 50, type })); })),
+    { 'A-1': ['ANCHOR '], 'CII-45': ['REST Z one-way', 'REST Z', 'RESTRAINT X', 'RESTRAINT +X one-way', 'RESTRAINT -X one-way', 'RESTRAINT Y'], 'CII-50': ['RESTRAINT -Y one-way', 'RESTRAINT -Z one-way', 'RESTRAINT +Y one-way'] });
+});
+test('review r1 B2 through the engine: a Z-up model comes back as the same model, Y up', { skip: !python && 'python not found' }, () => {
+  for (const m of [zUpHand([15, 4, 2, 13, 16, 3], 14), zUpHand([18], 17)]) {
+    const { b, c } = viaEngine(readCii(cii(m)));
+    assert.equal(b.izup, 0);
+    allBack(c);
   }
+});
+
+test('review r1 B3: a skewed restraint blocks; its own axis, either way round, or no cosines is read', () => {
+  const at45 = (type, cos) => conv(cii(hand1((x) => { x.restraints[1] = [{ node: 45, type, cos }]; })));
+  for (const [type, cos] of [[2, [0.707107, 0, 0.707107]], [14, [0, 0.9, 0.4359]], [3, [0, 0, 1]], [14, [0, -1, 0]]]) assert.deepEqual(codes(at45(type, cos), 'error'), ['CII_UXML_RESTRAINT_SKEWED'], `${type} ${cos}`);
+  for (const [type, cos] of [[2, [-1, 0, 0]], [17, [0, 1, 0]], [14, [0, 0, 0]]]) assert.equal(at45(type, cos).releaseBlocked, false, `${type} ${cos}`);
+});
+
+test('review r1 M1: a tee or weldolet at the small end of a reducer takes the small size', () => {
+  const m = (type, next = {}) => ({
+    elements: [{ from: 10, to: 20, d: [1000, 0, 0] }, { from: 20, to: 50, d: [150, 0, 0], ptr: { reducer: 1, sif: 1 } }, { from: 50, to: 70, d: [500, 0, 0], od: 114.3, wall: 6.02, ...next }, { from: 50, to: 60, d: [0, 0, -500], od: 60.3, wall: 3.91 }],
+    reducers: [{ od2: 114.3, wall2: 6.02 }], sifs: [[{ node: 50, type }]], coords: [[10, 0, 0, 0]],
+  });
+  const olet = conv(cii(m(5)));
+  assert.deepEqual(codes(olet, 'error'), []);
+  assert.deepEqual(anchor(olet.doc, byType(olet.doc, 'OLET')[0].id, 'EP1'), { x: 1150, y: 57.15, z: 0 });
+  const tee = conv(cii(m(3)));
+  const [t] = byType(tee.doc, 'TEE');
+  assert.deepEqual([t.bore, t.derived.engineeringGeometry], [100, { odMm: 114.3, wallThicknessMm: 6.02, branchOdMm: 60.3, branchWallThicknessMm: 3.91 }]);
+  assert.ok(!codes(tee).includes('CII_UXML_RUN_SIZES_DIFFER'));
+  // Header sides that really differ: named, and the tap sits on the larger.
+  const differ = conv(cii(m(5, { od: 168.3, wall: 7.11 })));
+  assert.ok(codes(differ).includes('CII_UXML_RUN_SIZES_DIFFER'));
+  assert.equal(anchor(differ.doc, byType(differ.doc, 'OLET')[0].id, 'EP1').y, 84.15);
+  const largeFirst = conv(cii({ ...m(5), elements: m(5).elements.map((e, i) => (i === 1 ? { ...e, ptr: { sif: 1 } } : e)), reducers: [] }));
+  assert.ok(codes(largeFirst).includes('CII_UXML_RUN_SIZES_DIFFER'));
+  assert.equal(anchor(largeFirst.doc, byType(largeFirst.doc, 'OLET')[0].id, 'EP1').y, 84.15);
+});
+
+test('review r1 M2: the temperature label is checked against its two factors', () => {
+  const relabel = (units, to) => readCii(cii(hand1((x) => { x.units = units.map((l, i) => (i === 12 || i === 13 ? to : l)); }))).issues.map((i) => i.code);
+  assert.deepEqual(relabel(SI_UNITS, '  F'), ['CII_UNITS_LABEL_FACTOR_MISMATCH']);
+  assert.deepEqual(relabel(METRIC_F_UNITS, '  C'), ['CII_UNITS_LABEL_FACTOR_MISMATCH']);
+  assert.deepEqual([relabel(SI_UNITS, '  C'), relabel(METRIC_F_UNITS, '  F')], [[], []]);
+});
+
+const TRACE_HEAD = 'uxmlId,uxmlType,psiType,node,position,note';
+const traced = (m, rows) => conv(cii(m), { labels: parseStage1Trace([TRACE_HEAD, ...rows].join('\n')) });
+test('review r1 M3/M4: rigid types from the CII, and a trace that does not fit it', () => {
+  const typed = (type) => hand1((x) => { x.rigids = [{ n: 980.665, type }]; });
+  const rigid = (r) => r.doc.components.find((c) => c.rawAttributes['CII-ELEMENT-TYPE'] === 'RIGID');
+  const seen = [0, 1, 2, 3, 4].map((t) => { const r = conv(cii(typed(t))); return [rigid(r).type, rigid(r).rawAttributes['CII-RIGID-TYPE-NAME'] ?? '', codes(r).filter((c) => /RIGID/.test(c)).join()]; });
+  assert.deepEqual(seen, [['UNKNOWN', '', 'CII_UXML_RIGID_TYPE_UNKNOWN'], ['VALVE', 'VALVE', ''], ['FLANGE', 'FLANGE', ''], ['UNKNOWN', 'FLANGE PAIR', 'CII_UXML_RIGID_COMBINED'], ['UNKNOWN', 'FLANGED VALVE', 'CII_UXML_RIGID_COMBINED']]);
+  assert.deepEqual(conv(cii(typed(1))).doc.ports.filter((p) => /VALVE/.test(p.role)).length, 2);
+  const flange = '"F1","FLANGE","FLAN","","1000 0 1000 -> 1500 0 1000",""';
+  assert.equal(rigid(traced(typed(2), [flange])).id, 'F1');
+  assert.deepEqual(codes(traced(typed(1), [flange]), 'error'), ['CII_UXML_TRACE_MISMATCH']); // the CII says valve
+  // A row off the model is another model's trace; a row on it that names nothing is listed; weights from stage 1 are named.
+  const foreign = traced(hand1(), [flange, '"V9","VALVE","VALV","","9000 0 1000 -> 9300 0 1000",""']);
+  assert.deepEqual([foreign.releaseBlocked, codes(foreign, 'error')], [true, ['CII_UXML_TRACE_MISMATCH']]);
+  assert.match(foreign.diagnostics.find((d) => d.code === 'CII_UXML_TRACE_MISMATCH').message, /1 of the trace's 2 component row\(s\).*VALVE V9/);
+  const idle = traced(hand1(), [flange, '"T7","TEE","TEE","","500 0 1000",""']);
+  assert.equal(idle.releaseBlocked, false);
+  assert.match(idle.diagnostics.find((d) => d.code === 'CII_UXML_TRACE_ROWS_NOT_USED').message, /TEE T7/);
+  assert.ok(codes(idle).includes('CII_UXML_RIGID_WEIGHT_FROM_STAGE1'));
+  assert.ok(codes(traced(hand1(), ['"S1","SUPPORT","ATTA","","0 0 1000",""'])).includes('CII_UXML_TRACE_NOT_USED'));
+  // A flange row beside the rigid's axis (within the trace tolerance) does not label it.
+  assert.equal(rigid(traced(hand1(), ['"F1","FLANGE","FLAN","","1000 3 1000 -> 1500 3 1000",""'])).type, 'UNKNOWN');
+  // Empty and quoted cells keep their columns.
+  assert.deepEqual(parseStage1Trace(`${TRACE_HEAD}\n,"VALVE",,"","1 2 3","say ""hi"", twice"`)[0], { uxmlId: '', uxmlType: 'VALVE', psiType: '', node: '', position: '1 2 3', note: 'say "hi", twice' });
+});
+
+test('review r1 M5 and nit 2: a reducer record that reduces nothing is a pipe; a size step without a reducer is named', () => {
+  const same = conv(cii(hand2((x) => { x.reducers = [{ od2: 168.3, wall2: 7.11 }]; })));
+  assert.deepEqual([byType(same.doc, 'REDUCER').length, codes(same, 'error')], [0, []]);
+  assert.ok(codes(same).includes('CII_UXML_REDUCER_WITHOUT_CHANGE'));
+  assert.match(same.diagnostics.find((d) => d.code === 'CII_UXML_SECTION_CHANGE_WITHOUT_REDUCER').message, /35 \(168\.3x7\.11 to 114\.3x6\.02\)/);
+  assert.ok(!codes(conv(cii(hand2()))).includes('CII_UXML_SECTION_CHANGE_WITHOUT_REDUCER'));
+  // Small end first: EP1 is still the large end.
+  const flipped = conv(cii({ elements: [{ from: 10, to: 20, d: [500, 0, 0], od: 114.3, wall: 6.02 }, { from: 20, to: 30, d: [150, 0, 0], od: 114.3, wall: 6.02, ptr: { reducer: 1 } }, { from: 30, to: 40, d: [500, 0, 0] }], reducers: [{ od2: 168.3, wall2: 7.11 }], coords: [[10, 0, 0, 0]] }));
+  const [red] = byType(flipped.doc, 'REDUCER');
+  assert.deepEqual([anchor(flipped.doc, red.id, 'EP1').x, anchor(flipped.doc, red.id, 'EP2').x, red.derived.engineeringGeometry.odMm, red.derived.engineeringGeometry.reducerSmallOdMm], [650, 500, 168.3, 114.3]);
+});
+
+test('review r1 M6: every pointer is checked, and a record no element uses blocks', () => {
+  const errs = (edit) => readCii(cii(hand1(edit))).issues.filter((i) => i.severity === 'error').map((i) => i.code);
+  assert.deepEqual(errs((x) => { x.elements[0].ptr.expjt = 7; }), ['CII_POINTER_BROKEN']);
+  assert.deepEqual(errs((x) => { x.elements[0].ptr.offsets = 5; }), ['CII_POINTER_BROKEN']);
+  assert.deepEqual(errs((x) => { x.elements[0].ptr.equipment = 1; }), ['CII_POINTER_BROKEN']);
+  assert.deepEqual(errs((x) => { x.elements[0].ptr.restraint = -1; }), ['CII_POINTER_BROKEN', 'CII_RECORD_NOT_USED']);
+  assert.deepEqual(errs((x) => { x.elements[0].ptr.restraint = 1.5; }), ['CII_POINTER_BROKEN', 'CII_RECORD_NOT_USED']);
+  assert.deepEqual(errs((x) => { x.elements[0].ptr.restraint = '0'; }), ['CII_RECORD_NOT_USED']);
+  assert.deepEqual(readCii(cii(hand1()).replace('#$ DISPLMNT\n', `#$ DISPLMNT\n${row([1, 2, 3, 4, 5, 6])}\n`)).issues.map((i) => i.code), ['CII_SECTION_COUNT_MISMATCH']);
+  assert.deepEqual(readCii(cii(hand1((x) => { x.elements[0].ptr.nodename = 0; }))).issues.map((i) => `${i.severity} ${i.code}`), ['warning CII_NODENAME_NOT_USED']);
+});
+
+test('review r1 M10 and nits: data not carried is named, conflicts block', () => {
+  const has = (m, severity, code) => { const r = conv(cii(m)); assert.ok(codes(r, severity).includes(code), `${code}: ${codes(r)}`); assert.equal(r.releaseBlocked, severity === 'error'); return r; };
+  has(hand2((x) => { x.sifs[0][0].pad = 9.5; }), 'warning', 'CII_SIF_DATA_NOT_CARRIED');
+  const order = has(hand2((x) => { x.sifs[1] = [{ node: 50, type: 5 }, { node: 50, type: 0 }]; }), 'warning', 'CII_UXML_MATERIAL_NAME_UNKNOWN');
+  assert.equal(byType(order.doc, 'OLET').length, 1); // the stated type wins over 0, in either order
+  has(hand2((x) => { x.sifs[1] = [{ node: 50, type: 5 }, { node: 50, type: 3 }]; }), 'error', 'CII_UXML_SIF_CONFLICT');
+  has(hand1((x) => { x.sifs = [[{ node: 20, type: 3 }]]; x.elements[0].ptr.sif = 1; }), 'warning', 'CII_UXML_SIF_NOT_CARRIED');
+  has(hand1((x) => { x.sifs = [[{ node: 20, type: 0 }]]; x.elements[0].ptr.sif = 1; }), 'warning', 'CII_UXML_SIF_EMPTY_NOT_CARRIED');
+  has(hand1((x) => { x.bends[0].miters = 3; }), 'warning', 'CII_UXML_MITER_NOT_CARRIED');
+  has(hand1((x) => { x.bends[0].fitting = 12; }), 'warning', 'CII_BEND_DATA_NOT_CARRIED');
+  assert.ok(!codes(conv(cii(hand1((x) => { x.bends[0].fitting = 7.11; })))).includes('CII_BEND_DATA_NOT_CARRIED')); // the pipe's own wall
+  has(hand1((x) => { x.restraints[1][0].stiffness = 5000; }), 'warning', 'CII_UXML_RESTRAINT_STIFFNESS');
+  has({ elements: [], coords: [] }, 'error', 'CII_NO_ELEMENTS');
+  has(hand1((x) => { x.rigids = [-500]; }), 'error', 'CII_VALUE_NEGATIVE');
+  has(hand1((x) => { x.elements[0].insul = -50; }), 'error', 'CII_VALUE_NEGATIVE');
+  has(hand1((x) => { x.restraints[1][0].gap = -2; }), 'error', 'CII_VALUE_NEGATIVE');
+  const unset = has(hand1((x) => { Object.assign(x.restraints[1][0], { gap: -1.0101, friction: -1.0101 }); }), 'warning', 'CII_VALUE_NOT_SET');
+  assert.deepEqual([unset.doc.supports[1].restraint.gap, unset.doc.supports[1].restraint.frictionCoefficient], [null, 0]);
+  has(hand1((x) => { x.reducers = [{ od2: 114.3, wall2: 6.02 }]; x.elements[1].ptr.reducer = 1; }), 'error', 'CII_UXML_RIGID_AND_REDUCER');
+  has(hand1((x) => { x.bends.push({ radius: 300, mid: 38 }); x.elements[3] = { from: 45, to: 40, d: [0, 0, 800], ptr: { restraint: 2, bend: 2 } }; }), 'error', 'CII_UXML_BEND_TWICE');
+  const twice = has(hand1((x) => { x.restraints[1] = [{ node: 45, type: 14 }, { node: 45, type: 14 }]; }), 'warning', 'CII_UXML_RESTRAINT_REPEATED');
+  assert.equal(twice.doc.supports[1].restraint.additionalRestraints, undefined);
+  has(hand1((x) => { x.restraints[1] = [{ node: 40, type: 14 }]; }), 'warning', 'CII_UXML_RESTRAINT_AT_BEND_CORNER');
+  assert.deepEqual(readCii(`${cii(hand1())}${row([20, 0, 0, 0])}\n`).issues.map((i) => i.code), ['CII_SECTION_COUNT_MISMATCH']);
+  const noMisc = readCii(cii(hand1()).replace(/#\$ MISCEL_1\n[^#]*/, ''));
+  assert.deepEqual(noMisc.issues.map((i) => `${i.severity} ${i.code}`), ['warning CII_MATERIAL_NOT_READ']);
+  // A branch point is a tee only when its run is straight within about 0.6 degrees.
+  has(hand2((x) => { x.elements[1].d = [1000, 30, 0]; }), 'error', 'CII_UXML_TEE_RUN_NOT_STRAIGHT');
 });
 
 function roundTripB(name) {
@@ -302,7 +522,11 @@ function roundTripB(name) {
   assert.equal(r2.releaseBlocked, false, JSON.stringify(codes(r2, 'error')));
   const s1 = convertUxmlToPsiXml(fromUxmlXml(toUxmlXml(r2.doc)), { sourceName: name, dateTime: 'x' });
   assert.equal(s1.releaseBlocked, false, JSON.stringify(codes(s1, 'error')));
-  return { a, r2, s1, c: H.compareCii(a, readCii(H.runEngine(python, root, s1.xmlText))) };
+  const b = readCii(H.runEngine(python, root, s1.xmlText));
+  // Stage 1's own trace fits the CII it made: every component row lies on the model.
+  const back = convertCiiToUxml(b, { sourceName: name, labels: parseStage1Trace(uxmlPsiTraceToCsv(s1.trace)) });
+  assert.deepEqual(codes(back, 'error'), []);
+  return { a, r2, s1, back, c: H.compareCii(a, b) };
 }
 test('round trip B: RMS-BLOW-1 CII -> UXML -> CII keeps every span, value, restraint, rigid and bend', { skip: !python && 'python not found' }, () => {
   const { r2, c } = roundTripB('RMS-BLOW-1.step10.cii');
@@ -310,6 +534,9 @@ test('round trip B: RMS-BLOW-1 CII -> UXML -> CII keeps every span, value, restr
   assert.deepEqual([c.spansA, c.uncoveredA.length, c.extraB.length, c.values.length], [88, 0, 0, 0]);
   assert.deepEqual([c.restraints.a, c.restraints.missing.length, c.restraints.extra.length], [22, 0, 0]);
   assert.deepEqual([c.rigids.a, c.rigids.missing.length, c.bends.a, c.bends.missing.length], [31, 0, 11, 0]);
+  allBack(c, ['sifs']);
+  // The SIF records at the two branches are back; the 14 of type 0 on plain nodes state nothing and are named.
+  assert.deepEqual([c.sifs.b, c.sifs.missing.length, c.sifs.missing.every((x) => x.endsWith(':SIF 0')), codes(r2).includes('CII_UXML_SIF_EMPTY_NOT_CARRIED')], [2, 14, true, true]);
 });
 test('round trip B: BM2 (one piece, 11 closed loops) keeps every span, value, restraint, rigid and bend', { skip: !python && 'python not found' }, () => {
   const { s1, c } = roundTripB('BM2.step10.cii');
@@ -317,6 +544,10 @@ test('round trip B: BM2 (one piece, 11 closed loops) keeps every span, value, re
   assert.deepEqual([c.spansA, c.uncoveredA.length, c.extraB.length, c.values.length], [433, 0, 0, 0]);
   assert.deepEqual([c.restraints.a, c.restraints.missing.length, c.restraints.extra.length], [58, 0, 0]);
   assert.deepEqual([c.rigids.a, c.rigids.missing.length, c.bends.a, c.bends.missing.length], [144, 0, 65, 0]);
+  allBack(c, ['sifs', 'reducers']);
+  assert.deepEqual([c.sifs.b, c.sifs.missing.length, c.sifs.missing.every((x) => x.endsWith(':SIF 0'))], [32, 47, true]);
+  // One of the nine reducer records lands on the pipe before its reducer (the engine fault reported with this PR).
+  assert.deepEqual([c.reducers.a, c.reducers.missing.length, c.reducers.extra.length], [9, 1, 1]);
 });
 
 test('round trip A: WT01_C2 UXML -> CII -> UXML, with and without the stage 1 trace', { skip: !python && 'python not found' }, () => {
@@ -351,7 +582,10 @@ test('round trip A: WT01_C2 UXML -> CII -> UXML, with and without the stage 1 tr
       assert.deepEqual([m.derived.engineeringGeometry.odMm, m.derived.engineeringGeometry.branchOdMm], [t.derived.engineeringGeometry.odMm, t.derived.engineeringGeometry.branchOdMm]);
       if (withTrace) assert.equal(m.id, t.id);
     }
-    // Rigids: flange and valve weights as the engine wrote them (kg x 10 as N, read back / g).
+    // The reducer does not come back: the engine puts its record on the pipe before it, where it reduces nothing.
+    assert.deepEqual([byType(u1, 'REDUCER').length, byType(u2, 'REDUCER').length], [1, 0]);
+    for (const code of ['CII_UXML_REDUCER_WITHOUT_CHANGE', 'CII_UXML_SECTION_CHANGE_WITHOUT_REDUCER', ...(withTrace ? ['CII_UXML_TRACE_ROWS_NOT_USED', 'CII_UXML_RIGID_WEIGHT_FROM_STAGE1'] : [])]) assert.ok(codes(r).includes(code), code);
+    // Rigids: 17.7, 17.7 and 144 kg go out as kg x 10 (N) and are read back / g, so 2% heavier (named above).
     const weights = byType(u2, withTrace ? 'FLANGE' : 'UNKNOWN').concat(withTrace ? byType(u2, 'VALVE') : []).map((c) => Math.round(c.rawAttributes.WEIGHT * 1000) / 1000).sort((x, y) => x - y);
     assert.deepEqual(weights, [18.049, 18.049, 146.839]);
     if (withTrace) {
@@ -378,6 +612,11 @@ test('registry: a .cii input runs CII -> UXML in the browser; blocked files give
   assert.deepEqual([bad.ok, bad.blocked, bad.outputs.map((o) => o.name)], [false, true, ['bad_cii_uxml.audit.json', 'bad_cii_uxml.trace.csv']]);
   assert.equal(JSON.parse(bad.outputs[0].text).direction, 'CII -> UXML');
   assert.match(bad.blockedMessage, /no UXML was written/);
+  // An unreadable trace is named, and counted in the summary.
+  const junk = await c.run({ inputFiles: [{ role: 'primary', name: 'hand.cii', bytes: enc(cii(hand1())) }, { role: 'secondary', name: 't.csv', bytes: enc('a,b\n1,2') }], options: {} });
+  const audit = JSON.parse(junk.outputs[2].text);
+  assert.ok(audit.diagnostics.some((d) => d.code === 'CII_UXML_TRACE_UNREADABLE'));
+  assert.equal(audit.summary.warnings, audit.diagnostics.filter((d) => d.severity === 'warning').length);
 });
 
 test('docs mirror carries the stage 2 files', () => {
