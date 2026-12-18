@@ -38,6 +38,6 @@ export function setupContinuumFEA(doc,getDesign){
  const applyLive=x=>{Object.assign(c,x.patch);liveReceipt=x.receipt;provenance=null;info.textContent='Live design inputs transferred; see transfer receipt.';fill();invalidate();};livePull=mountLiveDesignPull(doc,host,'fea',getDesign,()=>c,applyLive);
 
 
- registerBenchmarkTemplate(doc,'annulus',{host,getCase:()=>c,snapshot:()=>({case:structuredClone(c),liveReceipt:structuredClone(liveReceipt),origin:structuredClone(provenance),originText:info.textContent}),apply:v=>{c=structuredClone(v);liveReceipt=null;livePull?.clear();provenance=null;info.textContent='Loaded explicit benchmark trial; see benchmark receipt.';fill();invalidate();},restore:v=>{c=structuredClone(v.case);liveReceipt=v.liveReceipt;livePull?.clear();provenance=v.origin;info.textContent=v.originText;fill();invalidate();},solve:()=>run.click(),result:()=>result});
+ registerBenchmarkTemplate(doc,'annulus',{host,getCase:()=>c,snapshot:()=>({case:structuredClone(c),liveReceipt:structuredClone(liveReceipt),origin:structuredClone(provenance),originText:info.textContent}),apply:(v,note='Loaded explicit benchmark trial; see benchmark receipt.')=>{c=structuredClone(v);liveReceipt=null;livePull?.clear();provenance=null;info.textContent=note;fill();invalidate();},restore:v=>{c=structuredClone(v.case);liveReceipt=v.liveReceipt;livePull?.clear();provenance=v.origin;info.textContent=v.originText;fill();invalidate();},solve:()=>run.click(),result:()=>result});
 }
 

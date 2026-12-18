@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFile} from 'node:fs/promises';
-import {areaFor,feaQuestions,workspaceAreas} from '../converters/engineering-calculations/supports/cl-a1/workspace-navigation.mjs';
+import {areaFor,feaQuestions,feaTabLabels,workspaceAreas} from '../converters/engineering-calculations/supports/cl-a1/workspace-navigation.mjs';
 import {DESIGN_INPUT_TABS,designInputTab,missingDesignFields} from '../converters/engineering-calculations/supports/cl-a1/design-path.mjs';
 import {SERVICE_METHODS} from '../converters/engineering-calculations/supports/cl-a1/service-method-view.mjs';
 import {renderClA1Workspace} from '../tabs/engineering-cla1-workspace.js';
@@ -18,6 +18,10 @@ test('all existing calculation and reference panels retain a unique route',async
  for(const a of workspaceAreas)assert.equal(areaFor(a.home),a);
  assert.ok(Object.values(feaQuestions).every(q=>q.endsWith('?')));
  assert.equal(areaFor('benchmark').id,'reference');
+ const fea=workspaceAreas.find(a=>a.id==='fea');
+ assert.equal(fea.home,'fea-master');
+ assert.deepEqual(Object.keys(feaTabLabels),fea.tabs);
+ assert.equal(feaTabLabels['fea-master'],'All inputs');
 });
 test('missing-input cues use existing classification, respect selected band, and never count explicit zero as missing',()=>{
  const state={serviceModel:'empirical',loads:{Fx:0},bands:[{geometry:{radius:85,width:null}},{geometry:{radius:null}}]};
