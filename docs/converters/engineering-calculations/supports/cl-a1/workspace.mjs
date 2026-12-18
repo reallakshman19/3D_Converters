@@ -12,6 +12,7 @@ import {setupFrictionContinuum} from './friction-continuum-view.mjs';
 import {setupLocalContinuum} from './local-continuum-view.mjs';
 import {setupFEAGuide} from './fea-guide.mjs';
 import {setupFEAMaster} from './fea-master-view.mjs';
+import {setupFeaCoreShadow} from './fea-core-shadow-view.mjs';
 import {renderMethodology} from './methodology-view.mjs';
 import {renderStructuralCriteria} from './structural-criteria.mjs';
 import {setupContactContinuum} from './contact-continuum-view.mjs';
@@ -267,6 +268,7 @@ setupJointContinuum(document,()=>state);
 setupFEAGuide(document);
 const useAllHistory=nps=>{const r=applyAllHistory(state,library,{nps,blankBand});if(r.ok){stale();render();try{renderResult();}catch(error){r.message+=' Calculation could not finish: '+error.message;}}return r;};
 setupFEAMaster(document,{getDesign:()=>state,getLibrary:()=>library,useAllHistory});
+setupFeaCoreShadow(document);
 mountWorkbenchHandoff(document,()=>state);
 let previousBenchmarkDesign=null;
 setupWorkbookBenchmarks(document,{

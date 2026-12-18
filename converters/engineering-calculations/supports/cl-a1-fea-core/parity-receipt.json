@@ -1,0 +1,7109 @@
+{
+ "schema": "CL-A1-fea-core-parity-receipt.v1",
+ "engine": {
+  "engine": "fea-core",
+  "version": "0.5.1",
+  "repository": "reallakshman19/Advanced_Analysis",
+  "commit": "af90dc07d9cb21dbc11844445a41b2e6006d67eb",
+  "entry": "adapters/cl-a1/index.js"
+ },
+ "corpus": "full",
+ "cases": 237,
+ "tally": {
+  "IDENTICAL": 194,
+  "PASS": 14,
+  "NEAR_ZERO": 1,
+  "NOT_CONVERGED": 26,
+  "PATH_DIFFERS": 2
+ },
+ "rows": [
+  {
+   "id": "annulus-2",
+   "check": "annulus",
+   "clA1": {
+    "hash": "e14def1f6a46b6b0"
+   },
+   "solver": "cl-pressure",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22669,
+   "identical": 22669,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "annulus-4",
+   "check": "annulus",
+   "clA1": {
+    "hash": "e4f350dd5f05dbd2"
+   },
+   "solver": "cl-pressure",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22669,
+   "identical": 22669,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "annulus-6",
+   "check": "annulus",
+   "clA1": {
+    "hash": "08beaa3185257dd4"
+   },
+   "solver": "cl-pressure",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22669,
+   "identical": 22669,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "annulus-10",
+   "check": "annulus",
+   "clA1": {
+    "hash": "7df70010d8d54f92"
+   },
+   "solver": "cl-pressure",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22669,
+   "identical": 22669,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "annulus-18",
+   "check": "annulus",
+   "clA1": {
+    "hash": "f3072b9215c4ec17"
+   },
+   "solver": "cl-pressure",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22669,
+   "identical": 22669,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "split-2",
+   "check": "split",
+   "clA1": {
+    "hash": "d1d5deea1afd3eaa"
+   },
+   "solver": "cl-split",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22781,
+   "identical": 22781,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "split-4",
+   "check": "split",
+   "clA1": {
+    "hash": "5ee5b2e1b05f12da"
+   },
+   "solver": "cl-split",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22781,
+   "identical": 22781,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "split-6",
+   "check": "split",
+   "clA1": {
+    "hash": "384490b21233e93f"
+   },
+   "solver": "cl-split",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22781,
+   "identical": 22781,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "split-10",
+   "check": "split",
+   "clA1": {
+    "hash": "d4ead7a1fe2f3491"
+   },
+   "solver": "cl-split",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22781,
+   "identical": 22781,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "split-18",
+   "check": "split",
+   "clA1": {
+    "hash": "d6bd51724063cc44"
+   },
+   "solver": "cl-split",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22781,
+   "identical": 22781,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "normal-1",
+   "check": "normal",
+   "clA1": {
+    "hash": "6ed2f49cd65fa6b9"
+   },
+   "solver": "cl-normal",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 1356,
+   "identical": 1356,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "normal-9",
+   "check": "normal",
+   "clA1": {
+    "hash": "b69dd42c4706b36f"
+   },
+   "solver": "cl-normal",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 1356,
+   "identical": 1356,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "normal-10",
+   "check": "normal",
+   "clA1": {
+    "hash": "4a882e254bf3b490"
+   },
+   "solver": "cl-normal",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 1356,
+   "identical": 1356,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "normal-11",
+   "check": "normal",
+   "clA1": {
+    "hash": "4d0e967d84d74aac"
+   },
+   "solver": "cl-normal",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 1356,
+   "identical": 1356,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "normal-12",
+   "check": "normal",
+   "clA1": {
+    "hash": "e0638ae798923f5c"
+   },
+   "solver": "cl-normal",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 1356,
+   "identical": 1356,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "friction-1",
+   "check": "friction",
+   "clA1": {
+    "hash": "fcaaadbee85ddbf6"
+   },
+   "solver": "cl-rotation",
+   "verdict": "PASS",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    }
+   },
+   "values": 5117,
+   "identical": 3589,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 1.2565253367582864e-12,
+   "listed": []
+  },
+  {
+   "id": "friction-2",
+   "check": "friction",
+   "clA1": {
+    "hash": "a5b162dade4f1759"
+   },
+   "solver": "cl-rotation",
+   "verdict": "PASS",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    }
+   },
+   "values": 5117,
+   "identical": 5105,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 1.3877787807814457e-17,
+   "listed": []
+  },
+  {
+   "id": "friction-3",
+   "check": "friction",
+   "clA1": {
+    "hash": "16b3825b2cd989b4"
+   },
+   "solver": "cl-rotation",
+   "verdict": "PASS",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    }
+   },
+   "values": 5117,
+   "identical": 3005,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 2.2295246267643618e-11,
+   "listed": []
+  },
+  {
+   "id": "friction-5",
+   "check": "friction",
+   "clA1": {
+    "hash": "126ad112925c48fd"
+   },
+   "solver": "cl-rotation",
+   "verdict": "PASS",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    }
+   },
+   "values": 5117,
+   "identical": 4076,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 8.643808935937914e-13,
+   "listed": []
+  },
+  {
+   "id": "friction-10",
+   "check": "friction",
+   "clA1": {
+    "hash": "b360563f5e0e5ceb"
+   },
+   "solver": "cl-rotation",
+   "verdict": "PASS",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    }
+   },
+   "values": 5117,
+   "identical": 3590,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 1.1068592700173683e-12,
+   "listed": []
+  },
+  {
+   "id": "vector-1",
+   "check": "vector",
+   "clA1": {
+    "hash": "d2def8a6f79c7069"
+   },
+   "solver": "cl-combined",
+   "verdict": "PASS",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    }
+   },
+   "values": 6604,
+   "identical": 2908,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 1.0891416008212068e-12,
+   "listed": []
+  },
+  {
+   "id": "vector-2",
+   "check": "vector",
+   "clA1": {
+    "hash": "7a701acd015068a7"
+   },
+   "solver": "cl-combined",
+   "verdict": "NEAR_ZERO",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    }
+   },
+   "values": 6604,
+   "identical": 4667,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0.000026021443773061037,
+   "listed": [
+    {
+     "path": "steps[].driveMoment[3]",
+     "clA1": -0.0000069922825787216425,
+     "feaCore": -0.000028220703825354576,
+     "difference": 0.000021228421246632934,
+     "limit": "zero to the case: within 1.4e-2"
+    },
+    {
+     "path": "steps[].driveMoment[4]",
+     "clA1": -0.00002611917443573475,
+     "feaCore": -9.773066267371178e-8,
+     "difference": 0.000026021443773061037,
+     "limit": "zero to the case: within 1.4e-2"
+    },
+    {
+     "path": "steps[].driveMoment[5]",
+     "clA1": 0.0000016659614630043507,
+     "feaCore": 0.000006675400072708726,
+     "difference": 0.000005009438609704375,
+     "limit": "zero to the case: within 1.4e-2"
+    },
+    {
+     "path": "steps[].axialDrive[3]",
+     "clA1": 7.075020856914598e-7,
+     "feaCore": 8.191071692892315e-7,
+     "difference": 1.1160508359777162e-7,
+     "limit": "zero to the case: within 1.4e-2"
+    },
+    {
+     "path": "steps[].axialDrive[4]",
+     "clA1": -8.198112482205033e-7,
+     "feaCore": 1.3533281162381172e-9,
+     "difference": 8.211645763367414e-7,
+     "limit": "zero to the case: within 1.4e-2"
+    },
+    {
+     "path": "steps[].axialDrive[5]",
+     "clA1": 2.1136182569909564e-7,
+     "feaCore": -9.119340289980129e-7,
+     "difference": 0.0000011232958546971084,
+     "limit": "zero to the case: within 1.4e-2"
+    },
+    {
+     "path": "steps[].axialClampReaction[4]",
+     "clA1": -1.1854745092591683e-7,
+     "feaCore": 1.0923383974413825e-15,
+     "difference": 1.1854745201825524e-7,
+     "limit": "zero to the case: within 1.4e-2"
+    },
+    {
+     "path": "steps[].axialClampReaction[5]",
+     "clA1": -1.4095490923322303e-7,
+     "feaCore": 3.9364467302507104e-8,
+     "difference": 1.8031937653573013e-7,
+     "limit": "zero to the case: within 1.4e-2"
+    }
+   ]
+  },
+  {
+   "id": "vector-3",
+   "check": "vector",
+   "clA1": {
+    "hash": "aba0c2f33ce6fcd5"
+   },
+   "solver": "cl-combined",
+   "verdict": "PASS",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    }
+   },
+   "values": 6604,
+   "identical": 2851,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 1.4841138188859086e-12,
+   "listed": []
+  },
+  {
+   "id": "vector-5",
+   "check": "vector",
+   "clA1": {
+    "hash": "bdfeffb95a6e2ed4"
+   },
+   "solver": "cl-combined",
+   "verdict": "PASS",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    }
+   },
+   "values": 6604,
+   "identical": 2910,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 6.852336648916323e-13,
+   "listed": []
+  },
+  {
+   "id": "vector-10",
+   "check": "vector",
+   "clA1": {
+    "hash": "54e5a704e73de0d6"
+   },
+   "solver": "cl-combined",
+   "verdict": "PASS",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    }
+   },
+   "values": 6604,
+   "identical": 2885,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 8.669078393863148e-13,
+   "listed": []
+  },
+  {
+   "id": "local-1",
+   "check": "local",
+   "clA1": {
+    "hash": "d65c15b787515baf"
+   },
+   "solver": "cl-local",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 35915,
+   "identical": 35915,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "local-2",
+   "check": "local",
+   "clA1": {
+    "hash": "9807828c9d75c4c1"
+   },
+   "solver": "cl-local",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 35915,
+   "identical": 35915,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "local-3",
+   "check": "local",
+   "clA1": {
+    "hash": "ef972cb1ed25e92c"
+   },
+   "solver": "cl-local",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 35915,
+   "identical": 35915,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "local-4",
+   "check": "local",
+   "clA1": {
+    "hash": "64718c6eed8179bd"
+   },
+   "solver": "cl-local",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 35915,
+   "identical": 35915,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "local-5",
+   "check": "local",
+   "clA1": {
+    "hash": "5633898d96ed944c"
+   },
+   "solver": "cl-local",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 35915,
+   "identical": 35915,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "joint-1",
+   "check": "joint",
+   "clA1": {
+    "hash": "162d7d6346c9d534"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19414,
+   "identical": 19414,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "joint-2",
+   "check": "joint",
+   "clA1": {
+    "hash": "0ff73518a9dc079a"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19414,
+   "identical": 19414,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "joint-3",
+   "check": "joint",
+   "clA1": {
+    "hash": "50791c34239a6eb2"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19226,
+   "identical": 19226,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "joint-4",
+   "check": "joint",
+   "clA1": {
+    "hash": "3bf3a7129c54521a"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19226,
+   "identical": 19226,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "joint-5",
+   "check": "joint",
+   "clA1": {
+    "hash": "0cd7aae0c24801cb"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 114270,
+   "identical": 114270,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r34-joint-hole-8",
+   "check": "joint",
+   "clA1": {
+    "hash": "195cddc838bbd7f0"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19414,
+   "identical": 19414,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r34-joint-hole-12",
+   "check": "joint",
+   "clA1": {
+    "hash": "bd58029131c14a41"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 43310,
+   "identical": 43310,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r34-joint-hole-16",
+   "check": "joint",
+   "clA1": {
+    "hash": "4cc63c7f1d904756"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 76678,
+   "identical": 76678,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r34-joint-gusset-8",
+   "check": "joint",
+   "clA1": {
+    "hash": "50791c34239a6eb2"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19226,
+   "identical": 19226,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r34-joint-gusset-12",
+   "check": "joint",
+   "clA1": {
+    "hash": "231306c771edb51a"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 43026,
+   "identical": 43026,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r34-joint-gusset-16",
+   "check": "joint",
+   "clA1": {
+    "hash": "5e1f3568a4b30c92"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 76298,
+   "identical": 76298,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r34-joint-fillet-8",
+   "check": "joint",
+   "clA1": {
+    "hash": "0cd7aae0c24801cb"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 114270,
+   "identical": 114270,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r34-joint-fillet-12",
+   "check": "joint",
+   "clA1": {
+    "hash": "4eeee905967f7d4a"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 256630,
+   "identical": 256630,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r34-joint-fillet-16",
+   "check": "joint",
+   "clA1": {
+    "hash": "8d5842c359370e84"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 455822,
+   "identical": 455822,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r37-joint-fillet-12-recovery",
+   "check": "joint",
+   "clA1": {
+    "hash": "4eeee905967f7d4a"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 256630,
+   "identical": 256630,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r37-joint-fillet-16-recovery",
+   "check": "joint",
+   "clA1": {
+    "hash": "8d5842c359370e84"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 455822,
+   "identical": 455822,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r37-joint-fillet-8-recovery",
+   "check": "joint",
+   "clA1": {
+    "hash": "0cd7aae0c24801cb"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 114270,
+   "identical": 114270,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r37-joint-gusset-12-recovery",
+   "check": "joint",
+   "clA1": {
+    "hash": "231306c771edb51a"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 43026,
+   "identical": 43026,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r37-joint-gusset-16-recovery",
+   "check": "joint",
+   "clA1": {
+    "hash": "5e1f3568a4b30c92"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 76298,
+   "identical": 76298,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r37-joint-gusset-8-recovery",
+   "check": "joint",
+   "clA1": {
+    "hash": "50791c34239a6eb2"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19226,
+   "identical": 19226,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r37-joint-hole-12-recovery",
+   "check": "joint",
+   "clA1": {
+    "hash": "bd58029131c14a41"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 43310,
+   "identical": 43310,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r37-joint-hole-16-recovery",
+   "check": "joint",
+   "clA1": {
+    "hash": "4cc63c7f1d904756"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 76678,
+   "identical": 76678,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r37-joint-hole-8-recovery",
+   "check": "joint",
+   "clA1": {
+    "hash": "195cddc838bbd7f0"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19414,
+   "identical": 19414,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r41-joint-fillet-12-p2",
+   "check": "joint",
+   "clA1": {
+    "hash": "4eeee905967f7d4a"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 256630,
+   "identical": 256630,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r41-joint-fillet-16-p2",
+   "check": "joint",
+   "clA1": {
+    "hash": "8d5842c359370e84"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 455822,
+   "identical": 455822,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r41-joint-fillet-8-p2",
+   "check": "joint",
+   "clA1": {
+    "hash": "0cd7aae0c24801cb"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 114270,
+   "identical": 114270,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r41-joint-gusset-12-p2",
+   "check": "joint",
+   "clA1": {
+    "hash": "231306c771edb51a"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 43026,
+   "identical": 43026,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r41-joint-gusset-16-p2",
+   "check": "joint",
+   "clA1": {
+    "hash": "5e1f3568a4b30c92"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 76298,
+   "identical": 76298,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r41-joint-gusset-8-p2",
+   "check": "joint",
+   "clA1": {
+    "hash": "50791c34239a6eb2"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19226,
+   "identical": 19226,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r41-joint-hole-12-p2",
+   "check": "joint",
+   "clA1": {
+    "hash": "bd58029131c14a41"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 43310,
+   "identical": 43310,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r41-joint-hole-16-p2",
+   "check": "joint",
+   "clA1": {
+    "hash": "4cc63c7f1d904756"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 76678,
+   "identical": 76678,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r41-joint-hole-8-p2",
+   "check": "joint",
+   "clA1": {
+    "hash": "195cddc838bbd7f0"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19414,
+   "identical": 19414,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r42-joint-fillet-12-p2-alt",
+   "check": "joint",
+   "clA1": {
+    "hash": "4eeee905967f7d4a"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 256630,
+   "identical": 256630,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r42-joint-fillet-16-p2-alt",
+   "check": "joint",
+   "clA1": {
+    "hash": "8d5842c359370e84"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 455822,
+   "identical": 455822,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r42-joint-fillet-8-p2-alt",
+   "check": "joint",
+   "clA1": {
+    "hash": "0cd7aae0c24801cb"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 114270,
+   "identical": 114270,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r42-joint-gusset-12-p2-alt",
+   "check": "joint",
+   "clA1": {
+    "hash": "231306c771edb51a"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 43026,
+   "identical": 43026,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r42-joint-gusset-16-p2-alt",
+   "check": "joint",
+   "clA1": {
+    "hash": "5e1f3568a4b30c92"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 76298,
+   "identical": 76298,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r42-joint-gusset-8-p2-alt",
+   "check": "joint",
+   "clA1": {
+    "hash": "50791c34239a6eb2"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19226,
+   "identical": 19226,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r42-joint-hole-12-p2-alt",
+   "check": "joint",
+   "clA1": {
+    "hash": "bd58029131c14a41"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 43310,
+   "identical": 43310,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r42-joint-hole-16-p2-alt",
+   "check": "joint",
+   "clA1": {
+    "hash": "4cc63c7f1d904756"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 76678,
+   "identical": 76678,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r42-joint-hole-8-p2-alt",
+   "check": "joint",
+   "clA1": {
+    "hash": "195cddc838bbd7f0"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19414,
+   "identical": 19414,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r42-joint-fillet-16-p2-refined",
+   "check": "joint",
+   "clA1": {
+    "hash": "8d5842c359370e84"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 455822,
+   "identical": 455822,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r42-joint-gusset-16-p2-refined",
+   "check": "joint",
+   "clA1": {
+    "hash": "5e1f3568a4b30c92"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 76298,
+   "identical": 76298,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r42-joint-hole-16-p2-refined",
+   "check": "joint",
+   "clA1": {
+    "hash": "4cc63c7f1d904756"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 76678,
+   "identical": 76678,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r43-joint-fillet-12-peak-straight",
+   "check": "joint",
+   "clA1": {
+    "hash": "4eeee905967f7d4a"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 256630,
+   "identical": 256630,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r43-joint-fillet-16-peak-straight",
+   "check": "joint",
+   "clA1": {
+    "hash": "8d5842c359370e84"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 455822,
+   "identical": 455822,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r43-joint-fillet-8-peak-straight",
+   "check": "joint",
+   "clA1": {
+    "hash": "0cd7aae0c24801cb"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 114270,
+   "identical": 114270,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r43-joint-gusset-12-peak-straight",
+   "check": "joint",
+   "clA1": {
+    "hash": "231306c771edb51a"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 43026,
+   "identical": 43026,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r43-joint-gusset-16-peak-straight",
+   "check": "joint",
+   "clA1": {
+    "hash": "5e1f3568a4b30c92"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 76298,
+   "identical": 76298,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r43-joint-gusset-8-peak-straight",
+   "check": "joint",
+   "clA1": {
+    "hash": "50791c34239a6eb2"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19226,
+   "identical": 19226,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r43-joint-hole-12-peak-straight",
+   "check": "joint",
+   "clA1": {
+    "hash": "bd58029131c14a41"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 43310,
+   "identical": 43310,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r43-joint-hole-12-peak-curved",
+   "check": "joint",
+   "clA1": {
+    "hash": "bd58029131c14a41"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 43310,
+   "identical": 43310,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r43-joint-hole-16-peak-straight",
+   "check": "joint",
+   "clA1": {
+    "hash": "4cc63c7f1d904756"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 76678,
+   "identical": 76678,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r43-joint-hole-16-peak-curved",
+   "check": "joint",
+   "clA1": {
+    "hash": "4cc63c7f1d904756"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 76678,
+   "identical": 76678,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r43-joint-hole-8-peak-straight",
+   "check": "joint",
+   "clA1": {
+    "hash": "195cddc838bbd7f0"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19414,
+   "identical": 19414,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r43-joint-hole-8-peak-curved",
+   "check": "joint",
+   "clA1": {
+    "hash": "195cddc838bbd7f0"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19414,
+   "identical": 19414,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r44-joint-fillet-12-fixed-probes",
+   "check": "joint",
+   "clA1": {
+    "hash": "4eeee905967f7d4a"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 256630,
+   "identical": 256630,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r44-joint-fillet-16-fixed-probes",
+   "check": "joint",
+   "clA1": {
+    "hash": "8d5842c359370e84"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 455822,
+   "identical": 455822,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r44-joint-fillet-8-fixed-probes",
+   "check": "joint",
+   "clA1": {
+    "hash": "0cd7aae0c24801cb"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 114270,
+   "identical": 114270,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r44-joint-gusset-12-fixed-probes",
+   "check": "joint",
+   "clA1": {
+    "hash": "231306c771edb51a"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 43026,
+   "identical": 43026,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r44-joint-gusset-16-fixed-probes",
+   "check": "joint",
+   "clA1": {
+    "hash": "5e1f3568a4b30c92"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 76298,
+   "identical": 76298,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r44-joint-gusset-8-fixed-probes",
+   "check": "joint",
+   "clA1": {
+    "hash": "50791c34239a6eb2"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19226,
+   "identical": 19226,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r44-joint-hole-12-fixed-probes",
+   "check": "joint",
+   "clA1": {
+    "hash": "bd58029131c14a41"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 43310,
+   "identical": 43310,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r44-joint-hole-16-fixed-probes",
+   "check": "joint",
+   "clA1": {
+    "hash": "4cc63c7f1d904756"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 76678,
+   "identical": 76678,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r44-joint-hole-8-fixed-probes",
+   "check": "joint",
+   "clA1": {
+    "hash": "195cddc838bbd7f0"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19414,
+   "identical": 19414,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r45-joint-fillet-12-patch-probes",
+   "check": "joint",
+   "clA1": {
+    "hash": "4eeee905967f7d4a"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 256630,
+   "identical": 256630,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r45-joint-fillet-16-patch-probes",
+   "check": "joint",
+   "clA1": {
+    "hash": "8d5842c359370e84"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 455822,
+   "identical": 455822,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r45-joint-fillet-8-patch-probes",
+   "check": "joint",
+   "clA1": {
+    "hash": "0cd7aae0c24801cb"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 114270,
+   "identical": 114270,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r45-joint-gusset-12-patch-probes",
+   "check": "joint",
+   "clA1": {
+    "hash": "231306c771edb51a"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 43026,
+   "identical": 43026,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r45-joint-gusset-16-patch-probes",
+   "check": "joint",
+   "clA1": {
+    "hash": "5e1f3568a4b30c92"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 76298,
+   "identical": 76298,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r45-joint-gusset-8-patch-probes",
+   "check": "joint",
+   "clA1": {
+    "hash": "50791c34239a6eb2"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19226,
+   "identical": 19226,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r45-joint-hole-12-patch-probes",
+   "check": "joint",
+   "clA1": {
+    "hash": "bd58029131c14a41"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 43310,
+   "identical": 43310,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r45-joint-hole-16-patch-probes",
+   "check": "joint",
+   "clA1": {
+    "hash": "4cc63c7f1d904756"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 76678,
+   "identical": 76678,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r45-joint-hole-8-patch-probes",
+   "check": "joint",
+   "clA1": {
+    "hash": "195cddc838bbd7f0"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19414,
+   "identical": 19414,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r46-hole-12-radial-curved",
+   "check": "joint",
+   "clA1": {
+    "hash": "d5528ee6184753df"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 85934,
+   "identical": 85934,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r46-hole-16-radial-curved",
+   "check": "joint",
+   "clA1": {
+    "hash": "70116bb62385d81a"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 152454,
+   "identical": 152454,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r46-hole-8-radial-curved",
+   "check": "joint",
+   "clA1": {
+    "hash": "1be0833ebc4033e6"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 38358,
+   "identical": 38358,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r46-fillet-changed-1",
+   "check": "joint",
+   "clA1": {
+    "hash": "e2ed5f43864a5124"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 256630,
+   "identical": 256630,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r46-fillet-changed-2",
+   "check": "joint",
+   "clA1": {
+    "hash": "0807875fab474f21"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 256630,
+   "identical": 256630,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r46-gusset-changed-1",
+   "check": "joint",
+   "clA1": {
+    "hash": "44b1e247a49e1caf"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 43026,
+   "identical": 43026,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r46-gusset-changed-2",
+   "check": "joint",
+   "clA1": {
+    "hash": "763389a053ce94a6"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 43026,
+   "identical": 43026,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r46-hole-changed-1",
+   "check": "joint",
+   "clA1": {
+    "hash": "c4bd6693ab3c6c90"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 85934,
+   "identical": 85934,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r46-hole-changed-2",
+   "check": "joint",
+   "clA1": {
+    "hash": "05b85ef2b92f17f7"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 85934,
+   "identical": 85934,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r47-bearing-0-0",
+   "check": "joint",
+   "clA1": {
+    "hash": "32770c1901d7cdda"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 152454,
+   "identical": 152454,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r47-bearing-0-137",
+   "check": "joint",
+   "clA1": {
+    "hash": "d3f24810f08c5cc4"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 152454,
+   "identical": 152454,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r47-bearing-0-90",
+   "check": "joint",
+   "clA1": {
+    "hash": "afbfcfb2e1812e16"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 152454,
+   "identical": 152454,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r47-bearing-1-0",
+   "check": "joint",
+   "clA1": {
+    "hash": "b849d99dddea8c46"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 152454,
+   "identical": 152454,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r47-bearing-1-137",
+   "check": "joint",
+   "clA1": {
+    "hash": "daeef28ab938377e"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 152454,
+   "identical": 152454,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r47-bearing-1-90",
+   "check": "joint",
+   "clA1": {
+    "hash": "10991468aa8bf9dc"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 152454,
+   "identical": 152454,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r47-interface-fillet-0",
+   "check": "joint",
+   "clA1": {
+    "hash": "ccdf28c77bdf7e5c"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 256630,
+   "identical": 256630,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r47-interface-fillet-1",
+   "check": "joint",
+   "clA1": {
+    "hash": "2a6d156ee5fa3ca6"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 256630,
+   "identical": 256630,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r47-interface-gusset-0",
+   "check": "joint",
+   "clA1": {
+    "hash": "4b925e5a334ba2cb"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 43026,
+   "identical": 43026,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r47-interface-gusset-1",
+   "check": "joint",
+   "clA1": {
+    "hash": "984122400efa4892"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 43026,
+   "identical": 43026,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r47-interface-hole-0",
+   "check": "joint",
+   "clA1": {
+    "hash": "1dcf31a4b9a5d511"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 152454,
+   "identical": 152454,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r47-interface-hole-1",
+   "check": "joint",
+   "clA1": {
+    "hash": "67516eceeddc8194"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 152454,
+   "identical": 152454,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r48-ligament-0-0",
+   "check": "joint",
+   "clA1": {
+    "hash": "04fc4f7dfff83c3a"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 152454,
+   "identical": 152454,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r48-ligament-0-90",
+   "check": "joint",
+   "clA1": {
+    "hash": "04df9578db448a3d"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 152454,
+   "identical": 152454,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r48-ligament-0-217",
+   "check": "joint",
+   "clA1": {
+    "hash": "76e0618c4017d6f3"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 152454,
+   "identical": 152454,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r48-ligament-1-0",
+   "check": "joint",
+   "clA1": {
+    "hash": "46d416ca7c7eab1f"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 152454,
+   "identical": 152454,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r48-ligament-1-90",
+   "check": "joint",
+   "clA1": {
+    "hash": "2573cb9e38f0508f"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 152454,
+   "identical": 152454,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r48-ligament-1-217",
+   "check": "joint",
+   "clA1": {
+    "hash": "c03503ffac07b712"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 152454,
+   "identical": 152454,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r49-pin-0-0",
+   "check": "joint",
+   "clA1": {
+    "hash": "87c399af2f0aece3"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 169878,
+   "identical": 169878,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r49-pin-0-90",
+   "check": "joint",
+   "clA1": {
+    "hash": "c7428dfe73a4e416"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 169878,
+   "identical": 169878,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r49-pin-0-217",
+   "check": "joint",
+   "clA1": {
+    "hash": "c83377fef085a738"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 169878,
+   "identical": 169878,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r49-pin-1-0",
+   "check": "joint",
+   "clA1": {
+    "hash": "4cc3ed1a4b6adec0"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 169878,
+   "identical": 169878,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r49-pin-1-90",
+   "check": "joint",
+   "clA1": {
+    "hash": "2a3b642af774ee6c"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 169878,
+   "identical": 169878,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r49-pin-1-217",
+   "check": "joint",
+   "clA1": {
+    "hash": "c56aaf150b06b88e"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 169878,
+   "identical": 169878,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r49-pin-2-31",
+   "check": "joint",
+   "clA1": {
+    "hash": "385d0319d218d0ec"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 169878,
+   "identical": 169878,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r49-pin-3-128",
+   "check": "joint",
+   "clA1": {
+    "hash": "7626ac3fa2bb6e96"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 169878,
+   "identical": 169878,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r49-pin-4-263",
+   "check": "joint",
+   "clA1": {
+    "hash": "43de3d97f597cf6e"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 169878,
+   "identical": 169878,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r49-pin-5-31",
+   "check": "joint",
+   "clA1": {
+    "hash": "6ea8dfb1e91430f6"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 169878,
+   "identical": 169878,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r49-pin-6-128",
+   "check": "joint",
+   "clA1": {
+    "hash": "34ccc9b15b79b0bd"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 169878,
+   "identical": 169878,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r49-pin-7-263",
+   "check": "joint",
+   "clA1": {
+    "hash": "774f96801f62d7ca"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 169878,
+   "identical": 169878,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-sparse-0-90",
+   "check": "joint",
+   "clA1": {
+    "hash": "c4c83785557fb529"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 169878,
+   "identical": 169878,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-sparse-0-217",
+   "check": "joint",
+   "clA1": {
+    "hash": "9bc143dd00402986"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 169878,
+   "identical": 169878,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-sparse-1-90",
+   "check": "joint",
+   "clA1": {
+    "hash": "04048a839a5f60a2"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 169878,
+   "identical": 169878,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-sparse-1-217",
+   "check": "joint",
+   "clA1": {
+    "hash": "8baf1ed00a9f80b2"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 169878,
+   "identical": 169878,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-force-pin-0-0",
+   "check": "joint",
+   "clA1": {
+    "hash": "1dea67a945c43d19"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 169884,
+   "identical": 169884,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-force-pin-0-90",
+   "check": "joint",
+   "clA1": {
+    "hash": "c608a049bfcbfea2"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 169884,
+   "identical": 169884,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-force-pin-0-217",
+   "check": "joint",
+   "clA1": {
+    "hash": "867749c228d51375"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 169884,
+   "identical": 169884,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-force-pin-1-0",
+   "check": "joint",
+   "clA1": {
+    "hash": "23591c36ee755853"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 169884,
+   "identical": 169884,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-force-pin-1-90",
+   "check": "joint",
+   "clA1": {
+    "hash": "1c466701aab93b42"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 169884,
+   "identical": 169884,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-force-pin-1-217",
+   "check": "joint",
+   "clA1": {
+    "hash": "12da6c4d4f49444b"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 169884,
+   "identical": 169884,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-0.5-normal",
+   "check": "normal",
+   "clA1": {
+    "hash": "e9dd71c911ce76dc"
+   },
+   "solver": "cl-normal",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 1513,
+   "identical": 1513,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-0.75-normal",
+   "check": "normal",
+   "clA1": {
+    "hash": "ef5a67a524ac743f"
+   },
+   "solver": "cl-normal",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 1513,
+   "identical": 1513,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-1-annulus",
+   "check": "annulus",
+   "clA1": {
+    "hash": "91c88f055a4c29a7"
+   },
+   "solver": "cl-pressure",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22669,
+   "identical": 22669,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-1-split",
+   "check": "split",
+   "clA1": {
+    "hash": "0b28808649c456d1"
+   },
+   "solver": "cl-split",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22781,
+   "identical": 22781,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-1-normal",
+   "check": "normal",
+   "clA1": {
+    "hash": "9afca957e234e1a1"
+   },
+   "solver": "cl-normal",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 1513,
+   "identical": 1513,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-1-friction",
+   "check": "friction",
+   "clA1": {
+    "hash": "ae78e786ebe983ea"
+   },
+   "solver": "cl-rotation",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 2,
+     "steps": 3
+    },
+    "feaCore": {
+     "converged": false,
+     "accepted": 2,
+     "steps": 3
+    }
+   },
+   "values": 2618,
+   "identical": 2618,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-1-vector",
+   "check": "vector",
+   "clA1": {
+    "hash": "1952f8523d7b3430"
+   },
+   "solver": "cl-combined",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    },
+    "feaCore": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    }
+   },
+   "values": 2240,
+   "identical": 2237,
+   "mismatches": 0,
+   "pathDifferences": 1,
+   "maxRelativeDifference": 0.00005991683503096744,
+   "listed": [
+    {
+     "path": "steps[].innerCount[1]",
+     "clA1": 14,
+     "feaCore": 19,
+     "limit": "within 2 iterations"
+    },
+    {
+     "path": "steps[].capResidual[1]",
+     "clA1": 0.0001211481186387797,
+     "feaCore": 0.00006123128360781225,
+     "difference": 0.00005991683503096744,
+     "limit": "zero to the case: within 3.9e-4"
+    }
+   ]
+  },
+  {
+   "id": "r50-fill-nps-1.5-annulus",
+   "check": "annulus",
+   "clA1": {
+    "hash": "475887a9dfe4d721"
+   },
+   "solver": "cl-pressure",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22669,
+   "identical": 22669,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-1.5-split",
+   "check": "split",
+   "clA1": {
+    "hash": "e5ed2f79eb30b085"
+   },
+   "solver": "cl-split",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22781,
+   "identical": 22781,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-1.5-normal",
+   "check": "normal",
+   "clA1": {
+    "hash": "27de4a8651214338"
+   },
+   "solver": "cl-normal",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 1513,
+   "identical": 1513,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-1.5-friction",
+   "check": "friction",
+   "clA1": {
+    "hash": "77fe9b700ad24d8c"
+   },
+   "solver": "cl-rotation",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 2,
+     "steps": 3
+    },
+    "feaCore": {
+     "converged": false,
+     "accepted": 2,
+     "steps": 3
+    }
+   },
+   "values": 2618,
+   "identical": 2618,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-1.5-vector",
+   "check": "vector",
+   "clA1": {
+    "hash": "0113ed1e989cc915"
+   },
+   "solver": "cl-combined",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    },
+    "feaCore": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    }
+   },
+   "values": 2240,
+   "identical": 2238,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 8.492552432235075e-13,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-2-annulus",
+   "check": "annulus",
+   "clA1": {
+    "hash": "2e822bff4eea530a"
+   },
+   "solver": "cl-pressure",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22669,
+   "identical": 22669,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-2-split",
+   "check": "split",
+   "clA1": {
+    "hash": "35a18569f1852bf7"
+   },
+   "solver": "cl-split",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22781,
+   "identical": 22781,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-2-normal",
+   "check": "normal",
+   "clA1": {
+    "hash": "3e089dc161e91ee5"
+   },
+   "solver": "cl-normal",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 1513,
+   "identical": 1513,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-2-friction",
+   "check": "friction",
+   "clA1": {
+    "hash": "ff3634b4164d4a5d"
+   },
+   "solver": "cl-rotation",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 2,
+     "steps": 3
+    },
+    "feaCore": {
+     "converged": false,
+     "accepted": 2,
+     "steps": 3
+    }
+   },
+   "values": 2618,
+   "identical": 2618,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-2-vector",
+   "check": "vector",
+   "clA1": {
+    "hash": "acd960c13175d2f6"
+   },
+   "solver": "cl-combined",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    },
+    "feaCore": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    }
+   },
+   "values": 2240,
+   "identical": 2237,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0.00003672494582369056,
+   "listed": [
+    {
+     "path": "steps[].capResidual[1]",
+     "clA1": 0.00007436347445032256,
+     "feaCore": 0.000037638528626632,
+     "difference": 0.00003672494582369056,
+     "limit": "zero to the case: within 2.4e-4"
+    }
+   ]
+  },
+  {
+   "id": "r50-fill-nps-3-annulus",
+   "check": "annulus",
+   "clA1": {
+    "hash": "5608b25d7026de8c"
+   },
+   "solver": "cl-pressure",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22669,
+   "identical": 22669,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-3-split",
+   "check": "split",
+   "clA1": {
+    "hash": "36c8f615410f82a6"
+   },
+   "solver": "cl-split",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22781,
+   "identical": 22781,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-3-normal",
+   "check": "normal",
+   "clA1": {
+    "hash": "f076c6c0cff1415a"
+   },
+   "solver": "cl-normal",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 1513,
+   "identical": 1513,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-3-friction",
+   "check": "friction",
+   "clA1": {
+    "hash": "415fd66dea7a9dab"
+   },
+   "solver": "cl-rotation",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    },
+    "feaCore": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    }
+   },
+   "values": 1992,
+   "identical": 1992,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-3-vector",
+   "check": "vector",
+   "clA1": {
+    "hash": "19f913acdeb11b5f"
+   },
+   "solver": "cl-combined",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    },
+    "feaCore": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    }
+   },
+   "values": 2240,
+   "identical": 2238,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 5.899130467966474e-14,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-4-annulus",
+   "check": "annulus",
+   "clA1": {
+    "hash": "cab01ceaae5a752d"
+   },
+   "solver": "cl-pressure",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22669,
+   "identical": 22669,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-4-split",
+   "check": "split",
+   "clA1": {
+    "hash": "84cae4607c5445f0"
+   },
+   "solver": "cl-split",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22781,
+   "identical": 22781,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-4-normal",
+   "check": "normal",
+   "clA1": {
+    "hash": "4e28d0befb4c1387"
+   },
+   "solver": "cl-normal",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 1513,
+   "identical": 1513,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-4-friction",
+   "check": "friction",
+   "clA1": {
+    "hash": "36a41c6666365947"
+   },
+   "solver": "cl-rotation",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    },
+    "feaCore": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    }
+   },
+   "values": 1992,
+   "identical": 1992,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-4-vector",
+   "check": "vector",
+   "clA1": {
+    "hash": "91f12c8b81f09880"
+   },
+   "solver": "cl-combined",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    },
+    "feaCore": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    }
+   },
+   "values": 2240,
+   "identical": 2237,
+   "mismatches": 0,
+   "pathDifferences": 2,
+   "maxRelativeDifference": 0.00033842251066681516,
+   "listed": [
+    {
+     "path": "steps[].outer[1]",
+     "clA1": 9,
+     "feaCore": 6,
+     "limit": "within 2 iterations"
+    },
+    {
+     "path": "steps[].innerCount[1]",
+     "clA1": 25,
+     "feaCore": 18,
+     "limit": "within 2 iterations"
+    },
+    {
+     "path": "steps[].capResidual[1]",
+     "clA1": 0.000052271081769541904,
+     "feaCore": 0.00039069359243635703,
+     "difference": 0.00033842251066681516,
+     "limit": "zero to the case: within 4.0e-4"
+    }
+   ]
+  },
+  {
+   "id": "r50-fill-nps-6-annulus",
+   "check": "annulus",
+   "clA1": {
+    "hash": "dcda4a26bf9f5845"
+   },
+   "solver": "cl-pressure",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22669,
+   "identical": 22669,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-6-split",
+   "check": "split",
+   "clA1": {
+    "hash": "023d520b9b3d10d9"
+   },
+   "solver": "cl-split",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22781,
+   "identical": 22781,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-6-normal",
+   "check": "normal",
+   "clA1": {
+    "hash": "7062adad3288161d"
+   },
+   "solver": "cl-normal",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": false,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 1513,
+   "identical": 1513,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-6-friction",
+   "check": "friction",
+   "clA1": {
+    "hash": "c046aa87e7722b09"
+   },
+   "solver": "cl-rotation",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    },
+    "feaCore": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    }
+   },
+   "values": 1992,
+   "identical": 1992,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-6-vector",
+   "check": "vector",
+   "clA1": {
+    "hash": "7156e3ca0b147e94"
+   },
+   "solver": "cl-combined",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    },
+    "feaCore": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    }
+   },
+   "values": 2240,
+   "identical": 2237,
+   "mismatches": 0,
+   "pathDifferences": 1,
+   "maxRelativeDifference": 0.0001033504729764836,
+   "listed": [
+    {
+     "path": "steps[].innerCount[1]",
+     "clA1": 27,
+     "feaCore": 22,
+     "limit": "within 2 iterations"
+    },
+    {
+     "path": "steps[].capResidual[1]",
+     "clA1": 0.00003747008346866656,
+     "feaCore": 0.00014082055644515015,
+     "difference": 0.0001033504729764836,
+     "limit": "zero to the case: within 3.4e-4"
+    }
+   ]
+  },
+  {
+   "id": "r50-fill-nps-8-annulus",
+   "check": "annulus",
+   "clA1": {
+    "hash": "c201f4c667885ad2"
+   },
+   "solver": "cl-pressure",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22669,
+   "identical": 22669,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-8-split",
+   "check": "split",
+   "clA1": {
+    "hash": "fcb61a6329ea3c52"
+   },
+   "solver": "cl-split",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22781,
+   "identical": 22781,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-8-normal",
+   "check": "normal",
+   "clA1": {
+    "hash": "0c62e2540b085352"
+   },
+   "solver": "cl-normal",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 1513,
+   "identical": 1513,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-8-friction",
+   "check": "friction",
+   "clA1": {
+    "hash": "c756ea3425dd3ed4"
+   },
+   "solver": "cl-rotation",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    },
+    "feaCore": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    }
+   },
+   "values": 1992,
+   "identical": 1992,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-8-vector",
+   "check": "vector",
+   "clA1": {
+    "hash": "2a2efb35e4cd9241"
+   },
+   "solver": "cl-combined",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    },
+    "feaCore": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    }
+   },
+   "values": 2240,
+   "identical": 2238,
+   "mismatches": 0,
+   "pathDifferences": 1,
+   "maxRelativeDifference": 6.164556088901832e-12,
+   "listed": [
+    {
+     "path": "steps[].innerCount[1]",
+     "clA1": 11,
+     "feaCore": 14,
+     "limit": "within 2 iterations"
+    }
+   ]
+  },
+  {
+   "id": "r50-fill-nps-10-annulus",
+   "check": "annulus",
+   "clA1": {
+    "hash": "02dae212518c9ef3"
+   },
+   "solver": "cl-pressure",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22669,
+   "identical": 22669,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-10-split",
+   "check": "split",
+   "clA1": {
+    "hash": "9f103db80c621a4f"
+   },
+   "solver": "cl-split",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22781,
+   "identical": 22781,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-10-normal",
+   "check": "normal",
+   "clA1": {
+    "hash": "ebd8758bd0779aea"
+   },
+   "solver": "cl-normal",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 1513,
+   "identical": 1513,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-10-friction",
+   "check": "friction",
+   "clA1": {
+    "hash": "ebe6efe449f1f78c"
+   },
+   "solver": "cl-rotation",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 4,
+     "steps": 5
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    }
+   },
+   "values": 1361,
+   "identical": 1358,
+   "mismatches": 30,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": [
+    {
+     "path": "steps[].rotation",
+     "clA1": 5,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].outer",
+     "clA1": 5,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].innerCount",
+     "clA1": 5,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].capResidual",
+     "clA1": 5,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].residual",
+     "clA1": 4,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].normal",
+     "clA1": 4,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].torque",
+     "clA1": 4,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].driveMoment",
+     "clA1": 4,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].interfaceMomentDefect",
+     "clA1": 4,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].sliding",
+     "clA1": 4,
+     "feaCore": 6,
+     "limit": "same length"
+    }
+   ]
+  },
+  {
+   "id": "r50-fill-nps-10-vector",
+   "check": "vector",
+   "clA1": {
+    "hash": "28213626ca60549b"
+   },
+   "solver": "cl-combined",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 5,
+     "steps": 6
+    },
+    "feaCore": {
+     "converged": false,
+     "accepted": 2,
+     "steps": 3
+    }
+   },
+   "values": 1361,
+   "identical": 1360,
+   "mismatches": 30,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": [
+    {
+     "path": "steps[].rotation",
+     "clA1": 6,
+     "feaCore": 3,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].axial",
+     "clA1": 6,
+     "feaCore": 3,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].outer",
+     "clA1": 6,
+     "feaCore": 3,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].innerCount",
+     "clA1": 6,
+     "feaCore": 3,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].capResidual",
+     "clA1": 6,
+     "feaCore": 3,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].residual",
+     "clA1": 5,
+     "feaCore": 2,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].normal",
+     "clA1": 5,
+     "feaCore": 2,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].torque",
+     "clA1": 5,
+     "feaCore": 2,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].driveMoment",
+     "clA1": 5,
+     "feaCore": 2,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].interfaceMomentDefect",
+     "clA1": 5,
+     "feaCore": 2,
+     "limit": "same length"
+    }
+   ]
+  },
+  {
+   "id": "r50-fill-nps-12-annulus",
+   "check": "annulus",
+   "clA1": {
+    "hash": "77ca4836a266219a"
+   },
+   "solver": "cl-pressure",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22669,
+   "identical": 22669,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-12-split",
+   "check": "split",
+   "clA1": {
+    "hash": "85e6c4023a7089da"
+   },
+   "solver": "cl-split",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22781,
+   "identical": 22781,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-12-normal",
+   "check": "normal",
+   "clA1": {
+    "hash": "e114f548aff1116c"
+   },
+   "solver": "cl-normal",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 1513,
+   "identical": 1513,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-12-friction",
+   "check": "friction",
+   "clA1": {
+    "hash": "981d153992c24489"
+   },
+   "solver": "cl-rotation",
+   "verdict": "PASS",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    }
+   },
+   "values": 5117,
+   "identical": 5079,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 2.3909180649841533e-16,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-12-vector",
+   "check": "vector",
+   "clA1": {
+    "hash": "76ada17706f127bc"
+   },
+   "solver": "cl-combined",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 5,
+     "steps": 6
+    },
+    "feaCore": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    }
+   },
+   "values": 1361,
+   "identical": 1360,
+   "mismatches": 30,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": [
+    {
+     "path": "steps[].rotation",
+     "clA1": 6,
+     "feaCore": 2,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].axial",
+     "clA1": 6,
+     "feaCore": 2,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].outer",
+     "clA1": 6,
+     "feaCore": 2,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].innerCount",
+     "clA1": 6,
+     "feaCore": 2,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].capResidual",
+     "clA1": 6,
+     "feaCore": 2,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].residual",
+     "clA1": 5,
+     "feaCore": 1,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].normal",
+     "clA1": 5,
+     "feaCore": 1,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].torque",
+     "clA1": 5,
+     "feaCore": 1,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].driveMoment",
+     "clA1": 5,
+     "feaCore": 1,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].interfaceMomentDefect",
+     "clA1": 5,
+     "feaCore": 1,
+     "limit": "same length"
+    }
+   ]
+  },
+  {
+   "id": "r50-fill-nps-14-annulus",
+   "check": "annulus",
+   "clA1": {
+    "hash": "f476d08983b2267c"
+   },
+   "solver": "cl-pressure",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22669,
+   "identical": 22669,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-14-split",
+   "check": "split",
+   "clA1": {
+    "hash": "1ca656b871de8b47"
+   },
+   "solver": "cl-split",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22781,
+   "identical": 22781,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-14-normal",
+   "check": "normal",
+   "clA1": {
+    "hash": "dfd486067a7c004b"
+   },
+   "solver": "cl-normal",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 1513,
+   "identical": 1513,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-14-friction",
+   "check": "friction",
+   "clA1": {
+    "hash": "f1e729a1940c7d10"
+   },
+   "solver": "cl-rotation",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 4,
+     "steps": 5
+    },
+    "feaCore": {
+     "converged": false,
+     "accepted": 4,
+     "steps": 5
+    }
+   },
+   "values": 3870,
+   "identical": 3855,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 2.7755575615628914e-17,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-14-vector",
+   "check": "vector",
+   "clA1": {
+    "hash": "81e3070ed7aae975"
+   },
+   "solver": "cl-combined",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    },
+    "feaCore": {
+     "converged": false,
+     "accepted": 3,
+     "steps": 4
+    }
+   },
+   "values": 1361,
+   "identical": 1360,
+   "mismatches": 30,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": [
+    {
+     "path": "steps[].rotation",
+     "clA1": 2,
+     "feaCore": 4,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].axial",
+     "clA1": 2,
+     "feaCore": 4,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].outer",
+     "clA1": 2,
+     "feaCore": 4,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].innerCount",
+     "clA1": 2,
+     "feaCore": 4,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].capResidual",
+     "clA1": 2,
+     "feaCore": 4,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].residual",
+     "clA1": 1,
+     "feaCore": 3,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].normal",
+     "clA1": 1,
+     "feaCore": 3,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].torque",
+     "clA1": 1,
+     "feaCore": 3,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].driveMoment",
+     "clA1": 1,
+     "feaCore": 3,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].interfaceMomentDefect",
+     "clA1": 1,
+     "feaCore": 3,
+     "limit": "same length"
+    }
+   ]
+  },
+  {
+   "id": "r50-fill-nps-16-annulus",
+   "check": "annulus",
+   "clA1": {
+    "hash": "b3b49c18b2575322"
+   },
+   "solver": "cl-pressure",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22669,
+   "identical": 22669,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-16-split",
+   "check": "split",
+   "clA1": {
+    "hash": "ebca07ca56b6a1c4"
+   },
+   "solver": "cl-split",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22781,
+   "identical": 22781,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-16-normal",
+   "check": "normal",
+   "clA1": {
+    "hash": "ef362fb43da55210"
+   },
+   "solver": "cl-normal",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 1513,
+   "identical": 1513,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-16-friction",
+   "check": "friction",
+   "clA1": {
+    "hash": "68c75c174b11982a"
+   },
+   "solver": "cl-rotation",
+   "verdict": "PASS",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    }
+   },
+   "values": 5117,
+   "identical": 4253,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 2.511520893830123e-10,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-16-vector",
+   "check": "vector",
+   "clA1": {
+    "hash": "a512005dd5dd8866"
+   },
+   "solver": "cl-combined",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 4,
+     "steps": 5
+    },
+    "feaCore": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    }
+   },
+   "values": 1361,
+   "identical": 1360,
+   "mismatches": 30,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": [
+    {
+     "path": "steps[].rotation",
+     "clA1": 5,
+     "feaCore": 2,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].axial",
+     "clA1": 5,
+     "feaCore": 2,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].outer",
+     "clA1": 5,
+     "feaCore": 2,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].innerCount",
+     "clA1": 5,
+     "feaCore": 2,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].capResidual",
+     "clA1": 5,
+     "feaCore": 2,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].residual",
+     "clA1": 4,
+     "feaCore": 1,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].normal",
+     "clA1": 4,
+     "feaCore": 1,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].torque",
+     "clA1": 4,
+     "feaCore": 1,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].driveMoment",
+     "clA1": 4,
+     "feaCore": 1,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].interfaceMomentDefect",
+     "clA1": 4,
+     "feaCore": 1,
+     "limit": "same length"
+    }
+   ]
+  },
+  {
+   "id": "r50-fill-nps-18-annulus",
+   "check": "annulus",
+   "clA1": {
+    "hash": "67e37d68b4455c97"
+   },
+   "solver": "cl-pressure",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22669,
+   "identical": 22669,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-18-split",
+   "check": "split",
+   "clA1": {
+    "hash": "0eb29cb9ee5b2c1f"
+   },
+   "solver": "cl-split",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22781,
+   "identical": 22781,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-18-normal",
+   "check": "normal",
+   "clA1": {
+    "hash": "ffeb3e0e7730de41"
+   },
+   "solver": "cl-normal",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 1513,
+   "identical": 1513,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-18-friction",
+   "check": "friction",
+   "clA1": {
+    "hash": "dc6cbe9a3067b422"
+   },
+   "solver": "cl-rotation",
+   "verdict": "PASS",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    }
+   },
+   "values": 5117,
+   "identical": 5084,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 1.8296937654626047e-16,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-18-vector",
+   "check": "vector",
+   "clA1": {
+    "hash": "59e868cdb6b86670"
+   },
+   "solver": "cl-combined",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    }
+   },
+   "values": 1360,
+   "identical": 1358,
+   "mismatches": 32,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": [
+    {
+     "path": "steps[].rotation",
+     "clA1": 2,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].axial",
+     "clA1": 2,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].outer",
+     "clA1": 2,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].innerCount",
+     "clA1": 2,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].capResidual",
+     "clA1": 2,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].residual",
+     "clA1": 1,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].normal",
+     "clA1": 1,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].torque",
+     "clA1": 1,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].driveMoment",
+     "clA1": 1,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].interfaceMomentDefect",
+     "clA1": 1,
+     "feaCore": 6,
+     "limit": "same length"
+    }
+   ]
+  },
+  {
+   "id": "r50-fill-nps-20-annulus",
+   "check": "annulus",
+   "clA1": {
+    "hash": "3f5c784f3579b069"
+   },
+   "solver": "cl-pressure",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22669,
+   "identical": 22669,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-20-split",
+   "check": "split",
+   "clA1": {
+    "hash": "b4a5400573b225d3"
+   },
+   "solver": "cl-split",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22781,
+   "identical": 22781,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-20-normal",
+   "check": "normal",
+   "clA1": {
+    "hash": "1979ddbec814fd95"
+   },
+   "solver": "cl-normal",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 1513,
+   "identical": 1513,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-20-friction",
+   "check": "friction",
+   "clA1": {
+    "hash": "4a317bc75dccd097"
+   },
+   "solver": "cl-rotation",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 2,
+     "steps": 3
+    },
+    "feaCore": {
+     "converged": false,
+     "accepted": 2,
+     "steps": 3
+    }
+   },
+   "values": 2618,
+   "identical": 2618,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-20-vector",
+   "check": "vector",
+   "clA1": {
+    "hash": "4dd3a79c8df29f87"
+   },
+   "solver": "cl-combined",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 4,
+     "steps": 5
+    },
+    "feaCore": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    }
+   },
+   "values": 1361,
+   "identical": 1360,
+   "mismatches": 30,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": [
+    {
+     "path": "steps[].rotation",
+     "clA1": 5,
+     "feaCore": 2,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].axial",
+     "clA1": 5,
+     "feaCore": 2,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].outer",
+     "clA1": 5,
+     "feaCore": 2,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].innerCount",
+     "clA1": 5,
+     "feaCore": 2,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].capResidual",
+     "clA1": 5,
+     "feaCore": 2,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].residual",
+     "clA1": 4,
+     "feaCore": 1,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].normal",
+     "clA1": 4,
+     "feaCore": 1,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].torque",
+     "clA1": 4,
+     "feaCore": 1,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].driveMoment",
+     "clA1": 4,
+     "feaCore": 1,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].interfaceMomentDefect",
+     "clA1": 4,
+     "feaCore": 1,
+     "limit": "same length"
+    }
+   ]
+  },
+  {
+   "id": "r50-fill-nps-24-annulus",
+   "check": "annulus",
+   "clA1": {
+    "hash": "2705fc67e91a0156"
+   },
+   "solver": "cl-pressure",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22669,
+   "identical": 22669,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-24-split",
+   "check": "split",
+   "clA1": {
+    "hash": "82d7534203ac0ada"
+   },
+   "solver": "cl-split",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22781,
+   "identical": 22781,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-24-normal",
+   "check": "normal",
+   "clA1": {
+    "hash": "97d26106f5aa0636"
+   },
+   "solver": "cl-normal",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 1513,
+   "identical": 1513,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-24-friction",
+   "check": "friction",
+   "clA1": {
+    "hash": "026fa298fae828e7"
+   },
+   "solver": "cl-rotation",
+   "verdict": "PASS",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    }
+   },
+   "values": 5117,
+   "identical": 5083,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 2.7100443304393375e-16,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-24-vector",
+   "check": "vector",
+   "clA1": {
+    "hash": "9b2dc22cd9d77b63"
+   },
+   "solver": "cl-combined",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 2,
+     "steps": 3
+    },
+    "feaCore": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    }
+   },
+   "values": 1361,
+   "identical": 1360,
+   "mismatches": 30,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": [
+    {
+     "path": "steps[].rotation",
+     "clA1": 3,
+     "feaCore": 2,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].axial",
+     "clA1": 3,
+     "feaCore": 2,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].outer",
+     "clA1": 3,
+     "feaCore": 2,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].innerCount",
+     "clA1": 3,
+     "feaCore": 2,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].capResidual",
+     "clA1": 3,
+     "feaCore": 2,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].residual",
+     "clA1": 2,
+     "feaCore": 1,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].normal",
+     "clA1": 2,
+     "feaCore": 1,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].torque",
+     "clA1": 2,
+     "feaCore": 1,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].driveMoment",
+     "clA1": 2,
+     "feaCore": 1,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].interfaceMomentDefect",
+     "clA1": 2,
+     "feaCore": 1,
+     "limit": "same length"
+    }
+   ]
+  },
+  {
+   "id": "r50-fill-nps-30-normal",
+   "check": "normal",
+   "clA1": {
+    "hash": "c59757c4636f5d47"
+   },
+   "solver": "cl-normal",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 1513,
+   "identical": 1513,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-36-normal",
+   "check": "normal",
+   "clA1": {
+    "hash": "63c3bc5a730fdb14"
+   },
+   "solver": "cl-normal",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 1513,
+   "identical": 1513,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-42-annulus",
+   "check": "annulus",
+   "clA1": {
+    "hash": "58442eec08253cb0"
+   },
+   "solver": "cl-pressure",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22669,
+   "identical": 22669,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-42-split",
+   "check": "split",
+   "clA1": {
+    "hash": "3a061bffbbd62cb3"
+   },
+   "solver": "cl-split",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22781,
+   "identical": 22781,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-42-normal",
+   "check": "normal",
+   "clA1": {
+    "hash": "8568e164a38b9532"
+   },
+   "solver": "cl-normal",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 1513,
+   "identical": 1513,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-42-friction",
+   "check": "friction",
+   "clA1": {
+    "hash": "9d068733db5dc38b"
+   },
+   "solver": "cl-rotation",
+   "verdict": "PATH_DIFFERS",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    }
+   },
+   "values": 5117,
+   "identical": 4247,
+   "mismatches": 0,
+   "pathDifferences": 1,
+   "maxRelativeDifference": 1.7816290207014169e-9,
+   "listed": [
+    {
+     "path": "steps[].innerCount[4]",
+     "clA1": 39,
+     "feaCore": 5,
+     "limit": "within 2 iterations"
+    }
+   ]
+  },
+  {
+   "id": "r50-fill-nps-42-vector",
+   "check": "vector",
+   "clA1": {
+    "hash": "529cc44d50e6141b"
+   },
+   "solver": "cl-combined",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    }
+   },
+   "values": 1360,
+   "identical": 1358,
+   "mismatches": 32,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": [
+    {
+     "path": "steps[].rotation",
+     "clA1": 2,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].axial",
+     "clA1": 2,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].outer",
+     "clA1": 2,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].innerCount",
+     "clA1": 2,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].capResidual",
+     "clA1": 2,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].residual",
+     "clA1": 1,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].normal",
+     "clA1": 1,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].torque",
+     "clA1": 1,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].driveMoment",
+     "clA1": 1,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].interfaceMomentDefect",
+     "clA1": 1,
+     "feaCore": 6,
+     "limit": "same length"
+    }
+   ]
+  },
+  {
+   "id": "r50-fill-nps-48-annulus",
+   "check": "annulus",
+   "clA1": {
+    "hash": "9e70a953e351a2c6"
+   },
+   "solver": "cl-pressure",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22669,
+   "identical": 22669,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-48-split",
+   "check": "split",
+   "clA1": {
+    "hash": "b86878be945677f3"
+   },
+   "solver": "cl-split",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22781,
+   "identical": 22781,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-48-normal",
+   "check": "normal",
+   "clA1": {
+    "hash": "9df63e4f62cbcb84"
+   },
+   "solver": "cl-normal",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 1513,
+   "identical": 1513,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-48-friction",
+   "check": "friction",
+   "clA1": {
+    "hash": "3dad7f05811a3753"
+   },
+   "solver": "cl-rotation",
+   "verdict": "PASS",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    }
+   },
+   "values": 5117,
+   "identical": 5085,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 1.1102230246251565e-16,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-48-vector",
+   "check": "vector",
+   "clA1": {
+    "hash": "7da706f17e4a7722"
+   },
+   "solver": "cl-combined",
+   "verdict": "PATH_DIFFERS",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    }
+   },
+   "values": 6604,
+   "identical": 3534,
+   "mismatches": 0,
+   "pathDifferences": 2,
+   "maxRelativeDifference": 2.8844817545622734e-10,
+   "listed": [
+    {
+     "path": "steps[].innerCount[4]",
+     "clA1": 8,
+     "feaCore": 3,
+     "limit": "within 2 iterations"
+    },
+    {
+     "path": "steps[].innerCount[5]",
+     "clA1": 11,
+     "feaCore": 8,
+     "limit": "within 2 iterations"
+    }
+   ]
+  }
+ ]
+}
