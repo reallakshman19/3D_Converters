@@ -1,0 +1,149 @@
+{
+  "schema": "FeaCoreBundleManifest.v1",
+  "engine": {
+    "name": "fea-core",
+    "version": "0.5.1"
+  },
+  "source": {
+    "repository": "reallakshman19/Advanced_Analysis",
+    "branch": "main",
+    "commit": "af90dc07d9cb21dbc11844445a41b2e6006d67eb",
+    "package": "packages/fea-core",
+    "entry": "adapters/cl-a1/index.js"
+  },
+  "exports": [
+    "CL_A1_SOLVERS",
+    "runClA1",
+    "validateAnnulus",
+    "solveAnnulus",
+    "validateSplit",
+    "solveSplit",
+    "validateContact",
+    "solveContact",
+    "validateFriction",
+    "frictionReturn",
+    "solveFriction",
+    "validateVector",
+    "vectorReturn",
+    "solveVector",
+    "TANGENT_CONVENTIONS",
+    "validateLocal",
+    "solveLocal",
+    "validateJoint",
+    "meshJoint",
+    "solveJoint"
+  ],
+  "modules": [
+    {
+      "path": "src/errors.js",
+      "bytes": 566,
+      "gitBlob": "0f035c9bf90ad488fc3b11adbf672e9b8cae9532",
+      "sha256": "83491619fd2f77954352bc11b8fd1c095c77ed1d5c9ad77a1292655e8422c708"
+    },
+    {
+      "path": "src/elements/q4-plane.js",
+      "bytes": 2623,
+      "gitBlob": "61bd1c764778b9d12141fbb17d73acf7a638e5b9",
+      "sha256": "ac5c6eb518d13d05f5dd0d009e3e11fc85f28aac16ed098f97d3aac308567704"
+    },
+    {
+      "path": "src/linear-solve/jacobi-pcg.js",
+      "bytes": 1942,
+      "gitBlob": "777503b04359bd1989aa4516157ca07494e56305",
+      "sha256": "41ac22c3bc0d1fd280ba3d52a08381e19dc1b1be549603cbd20fe8513759ebac"
+    },
+    {
+      "path": "adapters/cl-a1/annulus.js",
+      "bytes": 4168,
+      "gitBlob": "b5f3e7043088b46a8fed2c3d35a7d2e3f8bd8e4e",
+      "sha256": "02951957b50e82d4a87d00f2bf9268fe7596b4aa1d34dd792d4050ce0589bf3a"
+    },
+    {
+      "path": "adapters/cl-a1/split.js",
+      "bytes": 6086,
+      "gitBlob": "28bd249bdb18b9c68f66161677a84d01fe2c177c",
+      "sha256": "ba08b9cbaf1f0bf0e90193a5702d27f7e17f95dbe5550304acb235dc1a6e868d"
+    },
+    {
+      "path": "adapters/cl-a1/contact.js",
+      "bytes": 11482,
+      "gitBlob": "8e1fb27cfe3c0287288eca1b96a629a43764320f",
+      "sha256": "7168660b4b157cd2dec75ed0eb6eb8aadc838596fc367ea18948bcbbb8e690a6"
+    },
+    {
+      "path": "src/kernels/friction-return.js",
+      "bytes": 7789,
+      "gitBlob": "66e78f6cf1a2cd0db9d26c6cef907f923a5edf75",
+      "sha256": "c75162e949e11e87736ccfcb7ce47ee7d6c33d8c6f00c0778bb3646323aee98b"
+    },
+    {
+      "path": "adapters/cl-a1/friction.js",
+      "bytes": 6398,
+      "gitBlob": "8a4d59460739a64b888c678e55afd33820d1f8a5",
+      "sha256": "da350d7a821117a59bbd1b8b478f40525aa35d44d6c624998977db615b9a6c85"
+    },
+    {
+      "path": "adapters/cl-a1/vector-friction.js",
+      "bytes": 8676,
+      "gitBlob": "72b63ef1efd8c744ef50c77943c9ba998ae58b88",
+      "sha256": "4ab4451261ca5dd688b33473a50bf2798f42c002c706bb5a3a79030698717909"
+    },
+    {
+      "path": "adapters/cl-a1/local.js",
+      "bytes": 4579,
+      "gitBlob": "c6c1416449c4fa30baf889bc3364f74901d12654",
+      "sha256": "6d3026d6b4a4d2e1326a1f9244c76e4b73842ae01bdaf0e308092dd83c805280"
+    },
+    {
+      "path": "adapters/cl-a1/pin-force-control.js",
+      "bytes": 3379,
+      "gitBlob": "867189d4f6cfddba00857e70065c3f12805533b7",
+      "sha256": "b1bd324ab728ba991fd1dac4dc8e858ecebc2697a5ce4f75369d49405ff7eb53"
+    },
+    {
+      "path": "adapters/cl-a1/pin-contact.js",
+      "bytes": 7527,
+      "gitBlob": "0266d06b00ef5420a7b1a214f5916336bb901da4",
+      "sha256": "f4de2326c3d0dd6580930787d164d30b836e523f24f52d1dbc9210829ad55846"
+    },
+    {
+      "path": "adapters/cl-a1/bearing-load.js",
+      "bytes": 1720,
+      "gitBlob": "da836c6360e80b06ce017dac1682ddb4f8908e7e",
+      "sha256": "6d8dc6296b2e8befdb3512059eca40cd215e96d72f28195d60c053f8b279318d"
+    },
+    {
+      "path": "adapters/cl-a1/joint-geometry.js",
+      "bytes": 7291,
+      "gitBlob": "131a8f57e6ad425367a3e4a3462489db04fb0d74",
+      "sha256": "f92ad8c5278dd7abe6b1d9e3672f146b6e83b7756cbad03212b39c6b41bf1d54"
+    },
+    {
+      "path": "adapters/cl-a1/joint.js",
+      "bytes": 5296,
+      "gitBlob": "1961b96f9656b2cfb719b105e037ceaf744df9e0",
+      "sha256": "6f09ef08f5a864811e7a3b1698d54245f47662e36f445b0e7ce4439d852a8a15"
+    },
+    {
+      "path": "adapters/cl-a1/index.js",
+      "bytes": 2507,
+      "gitBlob": "1bb0317366b87e7455dc29f5c0801ba4e1de37cd",
+      "sha256": "5987aba5a840b6e25a8570de5365b15fa50cc3d15932ba5bf69f715abcea1b05"
+    }
+  ],
+  "outputs": {
+    "esm": {
+      "file": "fea-core-cl-a1.mjs",
+      "export": "FeaCoreClA1",
+      "bytes": 87008,
+      "sha256": "81802c14922e5295120293681a429ed646bcaf98eeac25f57651e41df11344dd"
+    }
+  },
+  "builder": {
+    "script": "scripts/build-fea-core-cl-a1-bundle.mjs",
+    "sha256": "6a98cf43dcb2b88b6092338612a6402047f46555f2588ede32c58fb0b6eb2ffb",
+    "concatenator": "scripts/fea-core-bundle/concat.mjs",
+    "concatenatorSha256": "91e37585f834dcc8e74cfa99673e16c6976e413ae355492d41b4cd533527c7e9",
+    "method": "dependency-free ES-module concatenation; output does not depend on the Node.js version"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "FeaCoreBundlePin.v1",
+  "repository": "reallakshman19/Advanced_Analysis",
+  "branch": "main",
+  "commit": "af90dc07d9cb21dbc11844445a41b2e6006d67eb",
+  "packagePath": "packages/fea-core",
+  "entry": "adapters/cl-a1/index.js",
+  "global": "FeaCoreClA1",
+  "bundleFolder": "converters/engineering-calculations/supports/fea-core/0.5.1-af90dc0",
+  "note": "CL-A1's opt-in fea-core shadow check. Pinned to Advanced_Analysis main after the fea-core stack merged (fea-core 0.5.1, PRs 245-251). PU-A1 keeps its own pin (pin.json). To take a newer engine, change commit and bundleFolder and rebuild with scripts/build-fea-core-cl-a1-bundle.mjs; keep older bundle folders for replay."
+}
