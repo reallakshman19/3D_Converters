@@ -270,6 +270,8 @@ test('review r2 NM1-NM5 and nits: values from the pipe, materials, reducers, fla
   // NM3: an equal tee's branch through a reducer, and reducer -> flange -> pipe on a run.
   const SMALL = JSON.stringify({ odMm: { sourceValue: 114.3 }, wallThicknessMm: { sourceValue: 6.02 } });
   const teeRed = run1(teeDoc((d) => {
+    Object.assign(find(d, 'T1').rawAttributes, { branchOdMm: 168.3, branchWallThicknessMm: 7.11 }); // an equal tee, as the editor exports it
+    Object.assign(find(d, 'F2').rawAttributes, { reducerSmallOdMm: 114.3, reducerSmallWallThicknessMm: 6.02 });
     find(d, 'F2').type = 'REDUCER'; d.ports.filter((p) => p.componentId === 'F2').forEach((p) => { p.role = p.role.replace('FLANGE', 'REDUCER'); p.id = p.id.replace('FLANGE', 'REDUCER'); });
     d.ports.find((p) => p.id === 'T1:TEE_BRANCH_OUT').connectsTo = 'F2:REDUCER_END_1'; d.ports.find((p) => p.id === 'P5:PIPE_END_1').connectsTo = 'F2:REDUCER_END_2';
   }));
@@ -308,6 +310,150 @@ test('review r2 NM1-NM5 and nits: values from the pipe, materials, reducers, fla
   // N-c: a REST with no one-way flag is named; N-e: gaps need lengths in mm.
   has(handDoc((d) => { delete sup(d, 'SR').restraint.unilateral; }), 'warning:UXML_CII_REST_ASSUMED_ONE_WAY');
   has(handDoc((d) => { d.units.length = 'IN'; }), 'error:UXML_CII_UNITS_NOT_MM');
+});
+
+// ---------- round 3 review ----------
+const S114 = JSON.stringify({ odMm: { sourceValue: 114.3 }, wallThicknessMm: { sourceValue: 6.02 } });
+const S60 = JSON.stringify({ odMm: { sourceValue: 60.3 }, wallThicknessMm: { sourceValue: 3.91 } });
+/** A small model from parts; ports name their partner as "<id>:<ROLE>". */
+function model(build) {
+  const d = { units: { coordinates: 'MM', pressure: 'kPa', temperature: 'C', weight: 'KG' }, components: [], anchors: [], ports: [], supports: [] };
+  const h = {
+    comp: (id, type, raw = {}, extra = {}) => d.components.push({ id, type, bore: 150, pipelineRef: 'HAND', rawAttributes: { ...PROC, ...raw }, ...extra }),
+    anchor: (cid, role, p) => d.anchors.push({ id: `${cid}:${role}`, componentId: cid, role, point: { x: p[0], y: p[1], z: p[2] } }),
+    port: (cid, role, anchorRole, to) => d.ports.push({ id: `${cid}:${role}`, componentId: cid, role, anchorId: `${cid}:${anchorRole}`, connectsTo: to }),
+    pipe(id, a, b, from, to, cat = PIPE_CAT) { h.comp(id, 'PIPE', { 'CATALOGUE-FIELD-SOURCES': cat }); h.anchor(id, 'EP1', a); h.anchor(id, 'EP2', b); h.port(id, 'PIPE_END_1', 'EP1', from); h.port(id, 'PIPE_END_2', 'EP2', to); },
+    two(id, type, a, b, from, to, raw = {}) { h.comp(id, type, raw); h.anchor(id, 'EP1', a); h.anchor(id, 'EP2', b); h.port(id, `${type}_END_1`, 'EP1', from); h.port(id, `${type}_END_2`, 'EP2', to); },
+    elbow(id, ep1, cp, ep2, r = 200) { h.comp(id, 'ELBOW', { 'BEND-RADIUS-MM': r }); h.anchor(id, 'EP1', ep1); h.anchor(id, 'CP', cp); h.anchor(id, 'EP2', ep2); },
+    tee(id, ep1, cp, ep2, bp, runIn, runOut, branch, raw = {}) { h.comp(id, 'TEE', raw); h.anchor(id, 'EP1', ep1); h.anchor(id, 'CP', cp); h.anchor(id, 'EP2', ep2); h.anchor(id, 'BP', bp); h.port(id, 'TEE_RUN_IN', 'EP1', runIn); h.port(id, 'TEE_RUN_OUT', 'EP2', runOut); h.port(id, 'TEE_BRANCH_OUT', 'BP', branch); },
+    support: (id, kind, host, station, p) => addSupport(d, id, kind, host, station, p),
+  };
+  build(h, d);
+  return d;
+}
+
+test('review r3 M1/N1: a restrained start keeps its restraint only through straight pipe; else it blocks', () => {
+  // M1: an elbow welded straight on the anchored nozzle, a rest on the elbow: no straight pipe for a free node.
+  const elbowStart = run1(model((h) => {
+    h.pipe('P1', [0, 0, 0], [200, 0, 0], 'ENDPOINT', 'P2:PIPE_END_1'); h.pipe('P2', [200, 0, 0], [200, 2000, 0], 'P1:PIPE_END_2', 'ENDPOINT');
+    h.elbow('E1', [0, 0, 0], [200, 0, 0], [200, 200, 0]);
+    h.support('SA', 'ANCHOR', 'P1', 0, [0, 0, 0]); h.support('SC', 'REST', 'P1', 200, [200, 0, 0]);
+  }));
+  assert.ok(codesOf(elbowStart).includes('error:UXML_CII_START_RESTRAINT_CONFLICT'), codesOf(elbowStart).join());
+  // N1: a 4 mm stub, then a flange with a rest on its back face: the engine would merge the stub.
+  const stub = run1(model((h) => {
+    h.pipe('P0', [0, 0, 0], [4, 0, 0], 'ENDPOINT', 'F1:FLANGE_END_1');
+    h.two('F1', 'FLANGE', [4, 0, 0], [104, 0, 0], 'P0:PIPE_END_2', 'P1:PIPE_END_1', { WEIGHT: 10 });
+    h.pipe('P1', [104, 0, 0], [2000, 0, 0], 'F1:FLANGE_END_2', 'ENDPOINT');
+    h.support('SA', 'ANCHOR', 'P0', 0, [0, 0, 0]); h.support('SR', 'REST', 'P1', 0, [104, 0, 0]);
+  }));
+  assert.ok(codesOf(stub).includes('error:UXML_CII_START_RESTRAINT_CONFLICT'), codesOf(stub).join());
+  // A flanged nozzle start with a support right after the flange: the free node would fall in the flange.
+  const flangedStart = run1(model((h) => {
+    h.two('F0', 'FLANGE', [0, 0, 0], [100, 0, 0], 'ENDPOINT', 'P1:PIPE_END_1', { WEIGHT: 10 });
+    h.pipe('P1', [100, 0, 0], [2000, 0, 0], 'F0:FLANGE_END_2', 'ENDPOINT');
+    h.support('SR', 'REST', 'P1', 400, [500, 0, 0]);
+  }));
+  assert.deepEqual(codesOf(flangedStart), []); // no restraint on the start: nothing to keep
+});
+
+test('review r3 M2-M5 through the engine: values on the right spans, reducers at nozzles, tee sizes, flanged stubs', { skip: !python && 'python not found' }, () => {
+  // M2: pipes insulated 60, the flange states insulation 0 and CA 3: the pipe span before it keeps 60 / 1.
+  const ins = run1(handDoc((d) => { for (const c of d.components) c.rawAttributes['INSULATION-THICKNESS'] = 60; Object.assign(find(d, 'F1').rawAttributes, { 'INSULATION-THICKNESS': 0, 'CORROSION-ALLOWANCE': 3 }); }));
+  const insCii = ciiOf(ins.xmlText);
+  const to = (n) => insCii.els.find((e) => e.v[1] === n);
+  assert.deepEqual([to(30).insul, to(30).ca], [60, 1]); // the 500 mm pipe 20 -> 30
+  assert.deepEqual([to(40).insul, to(40).ca], [0, 3]); // the flange 30 -> 40
+  // M3: pipe -> reducer -> open nozzle flange, and nozzle flange -> reducer (entered at its small end) -> pipe.
+  const RS = { reducerSmallOdMm: 114.3, reducerSmallWallThicknessMm: 6.02 };
+  const redFlEnd = run1(model((h) => {
+    h.pipe('P1', [0, 0, 0], [1000, 0, 0], 'ENDPOINT', 'R1:REDUCER_END_1');
+    h.two('R1', 'REDUCER', [1000, 0, 0], [1150, 0, 0], 'P1:PIPE_END_2', 'F1:FLANGE_END_1', RS);
+    h.two('F1', 'FLANGE', [1150, 0, 0], [1250, 0, 0], 'R1:REDUCER_END_2', 'ENDPOINT', { WEIGHT: 5 });
+  }));
+  assert.deepEqual(codesOf(redFlEnd), []);
+  assert.deepEqual(ciiOf(redFlEnd.xmlText).els.map((e) => e.od), [168.3, 168.3, 114.3]);
+  const flRedStart = run1(model((h) => {
+    h.two('F0', 'FLANGE', [-100, 0, 0], [0, 0, 0], 'ENDPOINT', 'R1:REDUCER_END_2', { WEIGHT: 5 });
+    h.two('R1', 'REDUCER', [150, 0, 0], [0, 0, 0], 'P1:PIPE_END_1', 'F0:FLANGE_END_2', RS);
+    h.pipe('P1', [150, 0, 0], [2000, 0, 0], 'R1:REDUCER_END_1', 'ENDPOINT');
+  }));
+  assert.deepEqual(codesOf(flRedStart), []);
+  assert.deepEqual(ciiOf(flRedStart.xmlText).els.map((e) => e.od), [114.3, 114.3, 168.3]);
+  // A stated reducer end that disagrees with the line blocks.
+  const wrong = run1(model((h) => {
+    h.pipe('P1', [0, 0, 0], [1000, 0, 0], 'ENDPOINT', 'R1:REDUCER_END_1');
+    h.two('R1', 'REDUCER', [1000, 0, 0], [1150, 0, 0], 'P1:PIPE_END_2', 'P2:PIPE_END_1', { reducerSmallOdMm: 60.3, reducerSmallWallThicknessMm: 3.91 });
+    h.pipe('P2', [1150, 0, 0], [2000, 0, 0], 'R1:REDUCER_END_2', 'ENDPOINT', S114);
+  }));
+  assert.ok(codesOf(wrong).includes('error:UXML_CII_REDUCER_SECTION_MISMATCH'), codesOf(wrong).join());
+  // M4: a tee without a stated branch size, then a branch reducer: blocked, not taken as equal.
+  const teeBranchReducer = (teeRaw) => model((h) => {
+    h.pipe('P1', [0, 0, 0], [1000, 0, 0], 'ENDPOINT', 'T1:TEE_RUN_IN');
+    h.tee('T1', [1000, 0, 0], [1150, 0, 0], [1300, 0, 0], [1150, 150, 0], 'P1:PIPE_END_2', 'P2:PIPE_END_1', 'R1:REDUCER_END_1', teeRaw);
+    h.pipe('P2', [1300, 0, 0], [2000, 0, 0], 'T1:TEE_RUN_OUT', 'ENDPOINT');
+    h.two('R1', 'REDUCER', [1150, 150, 0], [1150, 250, 0], 'T1:TEE_BRANCH_OUT', 'P5:PIPE_END_1');
+    h.pipe('P5', [1150, 250, 0], [1150, 1000, 0], 'R1:REDUCER_END_2', 'ENDPOINT', S60);
+  });
+  assert.ok(codesOf(run1(teeBranchReducer({}))).includes('error:UXML_CII_BRANCH_SECTION_UNKNOWN'));
+  const sized = run1(teeBranchReducer({ branchOdMm: 114.3, branchWallThicknessMm: 6.02 }));
+  assert.deepEqual(codesOf(sized), []);
+  const sizedEls = ciiOf(sized.xmlText).els;
+  assert.ok(sizedEls.some((e) => e.od === 114.3) && sizedEls.some((e) => e.od === 60.3) && !sizedEls.some((e) => e.od === 168.3 && e.v[1] > 30), JSON.stringify(sizedEls.map((e) => [e.v[0], e.v[1], e.od])));
+  // A stated tee branch size that disagrees with the branch pipe blocks.
+  assert.ok(codesOf(run1(teeDoc((d) => { Object.assign(find(d, 'T1').rawAttributes, { branchOdMm: 168.3, branchWallThicknessMm: 7.11 }); }))).includes('error:UXML_CII_BRANCH_SECTION_MISMATCH'));
+  // M5: a tee branch that is only a flange (a vent): the tee's branch size and the header's values.
+  const stubTee = run1(teeDoc((d) => {
+    Object.assign(find(d, 'T1').rawAttributes, { branchOdMm: 114.3, branchWallThicknessMm: 6.02 });
+    d.components = d.components.filter((c) => c.id !== 'P5'); d.anchors = d.anchors.filter((a) => a.componentId !== 'P5'); d.ports = d.ports.filter((p) => p.componentId !== 'P5');
+    d.ports.find((p) => p.id === 'F2:FLANGE_END_2').connectsTo = 'ENDPOINT';
+  }));
+  assert.deepEqual(codesOf(stubTee), ['warning:UXML_CII_BRANCH_VALUES_FROM_HEADER']);
+  const stubCii = ciiOf(stubTee.xmlText);
+  assert.deepEqual(stubCii.rigid, [50]);
+  assert.deepEqual(stubCii.els.filter((e) => e.od === 114.3).map((e) => [e.v[0], e.v[1]]), [[20, 40], [40, 50]]); // tee leg + flange
+});
+
+test('review r3 N2-N4: tangents longer than pipes, a turn at a flange, units the file states', async () => {
+  // N2: two elbows whose tangents (200 + 200) overlap on a 300 mm pipe.
+  const close = run1(model((h) => {
+    h.pipe('P1', [0, 0, 0], [1000, 0, 0], 'ENDPOINT', 'P2:PIPE_END_1');
+    h.pipe('P2', [1000, 0, 0], [1000, 300, 0], 'P1:PIPE_END_2', 'P3:PIPE_END_1');
+    h.pipe('P3', [1000, 300, 0], [2000, 300, 0], 'P2:PIPE_END_2', 'ENDPOINT');
+    h.elbow('E1', [800, 0, 0], [1000, 0, 0], [1000, 200, 0]); h.elbow('E2', [1000, 100, 0], [1000, 300, 0], [1200, 300, 0]);
+  }));
+  assert.ok(codesOf(close).includes('error:UXML_CII_ELBOW_GEOMETRY'), codesOf(close).join());
+  // Close-coupled elbows that fit exactly (400 mm) are fine.
+  const fit = run1(model((h) => {
+    h.pipe('P1', [0, 0, 0], [1000, 0, 0], 'ENDPOINT', 'P2:PIPE_END_1');
+    h.pipe('P2', [1000, 0, 0], [1000, 400, 0], 'P1:PIPE_END_2', 'P3:PIPE_END_1');
+    h.pipe('P3', [1000, 400, 0], [2000, 400, 0], 'P2:PIPE_END_2', 'ENDPOINT');
+    h.elbow('E1', [800, 0, 0], [1000, 0, 0], [1000, 200, 0]); h.elbow('E2', [1000, 200, 0], [1000, 400, 0], [1200, 400, 0]);
+  }));
+  assert.deepEqual(codesOf(fit), []);
+  // A 5-degree elbow with coordinates rounded to 0.01 mm is not a kink (the run direction is used, not the 10 mm tangent).
+  const r2 = (v) => Math.round(v * 100) / 100;
+  const deg = 5 * Math.PI / 180; const T = 228.6 * Math.tan(deg / 2);
+  const small = run1(model((h) => {
+    h.pipe('P1', [0, 0, 0], [1000, 0, 0], 'ENDPOINT', 'P2:PIPE_END_1');
+    h.pipe('P2', [1000, 0, 0], [r2(1000 + 2000 * Math.cos(deg)), r2(2000 * Math.sin(deg)), 0], 'P1:PIPE_END_2', 'ENDPOINT');
+    h.elbow('E1', [r2(1000 - T), 0, 0], [1000, 0, 0], [r2(1000 + T * Math.cos(deg)), r2(T * Math.sin(deg)), 0], 228.6);
+  }));
+  assert.deepEqual(codesOf(small), []);
+  // N3: a turn across a flange with no elbow.
+  const kink = run1(model((h) => {
+    h.pipe('P1', [0, 0, 0], [1000, 0, 0], 'ENDPOINT', 'F1:FLANGE_END_1');
+    h.two('F1', 'FLANGE', [1000, 0, 0], [1100, 0, 0], 'P1:PIPE_END_2', 'P2:PIPE_END_1', { WEIGHT: 10 });
+    h.pipe('P2', [1100, 0, 0], [1100, 1000, 0], 'F1:FLANGE_END_2', 'ENDPOINT');
+  }));
+  assert.ok(codesOf(kink).includes('error:UXML_CII_CORNER_WITHOUT_ELBOW'), codesOf(kink).join());
+  // N4: the reader fills unit defaults, so the app passes the units the file states.
+  const { getConverterById } = await imp('tabs/model-converters/converter-registry.js');
+  const conv = getConverterById('uxml_cii');
+  const text = readFileSync(WT01, 'utf8').replace('&quot;pressure&quot;:&quot;kPa&quot;,', '');
+  const out = await conv.run({ inputFiles: [{ role: 'primary', name: 'WT01_C2.uxml', bytes: new TextEncoder().encode(text) }], options: { ...conv.defaults } });
+  const audit = JSON.parse(out.outputs.find((o) => o.name.endsWith('.audit.json')).text);
+  assert.ok(audit.diagnostics.some((d) => d.code === 'UXML_CII_UNIT_ASSUMED' && /pressure/.test(d.message)));
 });
 
 function wt01Doc() {

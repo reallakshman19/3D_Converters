@@ -26,6 +26,13 @@ function isCii(name, text) {
   return /\.cii$/i.test(String(name || '')) || /^\s*#\$\s*VERSION/.test(String(text || '').slice(0, 200));
 }
 
+function readStatedUnits(text) {
+  const m = String(text || '').match(/<Units\b[^>]*\bdata="([^"]*)"/);
+  if (!m) return {};
+  const json = m[1].replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  try { const v = JSON.parse(json); return v && typeof v === 'object' ? v : {}; } catch { return {}; }
+}
+
 export async function run(context, extras = {}) {
   const primary = primaryInput(context);
   const text = decodeTextUtf8(primary.bytes);
@@ -34,12 +41,15 @@ export async function run(context, extras = {}) {
   }
   const stem = baseNameWithoutExtension(primary.name);
   const doc = fromUxmlXml(text);
+  // The reader fills unit defaults; pass the units the file states so "assumed" is reported.
+  const statedUnits = readStatedUnits(text);
   const options = context.options || {};
   const result = convertUxmlToPsiXml(doc, {
     sourceName: primary.name,
     nodeStart: options.nodeStart,
     nodeStep: options.nodeStep,
     allowUnwrittenSprings: options.allowUnwrittenSprings === true,
+    statedUnits,
   });
   const audit = {
     schema: 'uxml-to-cii-audit/v1',
