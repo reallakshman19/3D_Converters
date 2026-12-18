@@ -735,6 +735,25 @@ const CONVERTER_DEFS = {
       { key: 'headerMdbName', label: 'Header MDBName', type: 'text' },
     ],
   },
+  uxml_cii: {
+    id: 'uxml_cii',
+    label: 'UXML <-> CII',
+    primaryAccept: '.uxml,.UXML,.xml,.XML,.cii,.CII',
+    primaryLabel: 'UXML Input (CII -> UXML is stage 2)',
+    secondaryLabel: '',
+    secondaryAccept: '',
+    description: 'UXML -> CII: reads an editor UXML (uxml-topology-v1), walks the route by its ports, writes PSI116 XML and runs the XML->CII(2019) engine. Anything it cannot place is listed in the audit and blocks the CII. CII -> UXML is stage 2.',
+    defaults: {
+      nodeStart: 10,
+      nodeStep: 10,
+      allowUnwrittenSprings: false,
+    },
+    fields: [
+      { key: 'nodeStart', label: 'Node Start', type: 'number', step: '1' },
+      { key: 'nodeStep', label: 'Node Step', type: 'number', step: '1' },
+      { key: 'allowUnwrittenSprings', label: 'Allow spring supports as free nodes (listed in the audit)', type: 'checkbox' },
+    ],
+  },
   fbx_to_stagedjson: {
     id: 'fbx_to_stagedjson',
     label: 'FBX -> StagedJSON',
@@ -808,6 +827,7 @@ const CONVERTER_ORDER = [
   'pdf_to_inputxml_cii14',
   'inputxml_to_xml',
   'xml_to_cii',
+  'uxml_cii',
   'cii_syntax_check_2019',
   'inputxml_to_cii',
   'inputxml14_to_cii',
@@ -831,6 +851,7 @@ import { run as inputXmlToCii2019Run } from './converters/inputxml-to-cii2019.js
 import { run as fbxToStagedJsonRun } from './converters/fbx-to-stagedjson.js';
 import { run as inputXmlToRvmRun } from './converters/inputxml-to-rvm.js';
 import { run as pcfContinuityCheckRun } from './converters/pcf-continuity-check.js';
+import { run as uxmlCiiRun } from './converters/uxml-to-cii.js';
 
 const RUNNERS = {
   rvm_to_rev: rvmToRevRun,
@@ -855,6 +876,7 @@ const RUNNERS = {
   fbx_to_stagedjson: fbxToStagedJsonRun,
   inputxml_to_rvm: inputXmlToRvmRun,
   pcf_continuity_check: pcfContinuityCheckRun,
+  uxml_cii: (context) => uxmlCiiRun(context, { xmlToCiiDefaults: CONVERTER_DEFS.xml_to_cii.defaults }),
 };
 
 // Map legacy format to the new contract format dynamically

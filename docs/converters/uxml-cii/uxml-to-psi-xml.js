@@ -1,0 +1,834 @@
+/**
+ * UXML (uxml-topology-v1, piping-adapter dialect) -> PSI116 XML (<PipeStressExport>).
+ *
+ * Parameters: a UXML document as returned by vendor/from-uxml-xml.js fromUxmlXml(),
+ *   plus options { nodeStart, nodeStep, sourceName, allowUnwrittenSprings }.
+ * Outputs: { xmlText, trace, diagnostics, summary, releaseBlocked } where xmlText is
+ *   PSI116 XML in the layout of the RMS-BLOW-1 benchmark, ready for XML->CII(2019).
+ * Layout rules (mirrors AVEVA PSI exports the XML->CII(2019) engine is tuned for):
+ *   - one <Branch> per run; a tee/olet branch starts at the tee/olet centre and
+ *     reuses the centre's node number;
+ *   - pipes are implicit between listed points; components list Endpoint 1/2, and
+ *     tees/olets/elbows add 0 (centre) and 3 (branch point);
+ *   - unnumbered points carry NodeNumber -1.
+ * Fallback: none is guessed. Anything that cannot be placed or would be written
+ *   wrong is reported with a code; errors set releaseBlocked so no CII is written
+ *   from this XML. Warnings name what is written but not carried in full.
+ */
+
+const XML_NS = 'http://aveva.com/pipeStress116.xsd';
+const COINCIDENT_MM = 0.5;
+const OLET_SURFACE_TOL_MM = 2;
+const STATION_TOL_MM = 1;
+const ELBOW_TOL_MM = 1;
+const DEFAULT_STIFFNESS = '1751270031350';
+const DEFAULT_FRICTION = '0.3';
+// XML->CII(2019) contracts spans of 6 mm or less, so a gasket that short is merged.
+const ENGINE_CONTRACT_MM = 6;
+// XML->CII(2019) writes its own insulation density (patched script, insulationDensityDefault).
+const ENGINE_INSULATION_DENSITY = 210;
+const ENGINE_INSULATION_MIN_MM = 50;
+
+export const UXML_TO_PSI_SCHEMA = 'uxml-to-psi-xml/v1';
+
+const RUN_PORTS = Object.freeze({
+  PIPE: ['PIPE_END_1', 'PIPE_END_2'],
+  FLANGE: ['FLANGE_END_1', 'FLANGE_END_2'],
+  GASKET: ['GASKET_END_1', 'GASKET_END_2'],
+  VALVE: ['VALVE_END_1', 'VALVE_END_2'],
+  REDUCER: ['REDUCER_END_1', 'REDUCER_END_2'],
+  TEE: ['TEE_RUN_IN', 'TEE_RUN_OUT'],
+});
+const TWO_END_TYPES = Object.freeze({ FLANGE: 'FLAN', GASKET: 'GASK', VALVE: 'VALV', REDUCER: 'REDU' });
+const BRANCH_OUT_ROLES = ['TEE_BRANCH_OUT', 'OLET_BRANCH_OUT'];
+// CAESAR II material numbers this converter writes; any other material blocks.
+const MATERIAL_NUMBERS = Object.freeze({ A106B: 1, A53B: 1, API5LB: 1 });
+
+function t(value) { return String(value ?? '').trim(); }
+function num(value) { if (value === null || value === undefined || String(value).trim() === '') return null; const n = Number(value); return Number.isFinite(n) ? n : null; }
+function esc(value) { return t(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function fmt(n) { return String(Number(Number(n).toFixed(3))); }
+function posText(p) { return `${fmt(p.x)} ${fmt(p.y)} ${fmt(p.z)}`; }
+function sub(a, b) { return { x: a.x - b.x, y: a.y - b.y, z: a.z - b.z }; }
+function dot(a, b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+function len(a) { return Math.hypot(a.x, a.y, a.z); }
+function dist(a, b) { return len(sub(a, b)); }
+function lerp(a, b, s) { return { x: a.x + (b.x - a.x) * s, y: a.y + (b.y - a.y) * s, z: a.z + (b.z - a.z) * s }; }
+function unit(a) { const l = len(a); return l > 0 ? { x: a.x / l, y: a.y / l, z: a.z / l } : null; }
+/** Raw attribute first; an empty raw value does not hide the derived one. */
+function attr(comp, key) {
+  const raw = comp?.rawAttributes?.[key];
+  if (t(raw) !== '') return raw;
+  return comp?.derived?.engineeringAttributes?.[key] ?? '';
+}
+function catalogue(comp) {
+  try { return JSON.parse(t(comp?.rawAttributes?.['CATALOGUE-FIELD-SOURCES']) || '{}'); } catch { return {}; }
+}
+function catValue(comp, key) { return num(catalogue(comp)?.[key]?.sourceValue); }
+function weightOf(comp) { return num(attr(comp, 'WEIGHT')) ?? catValue(comp, 'weight'); }
+function isOpenEnd(port) { return !t(port?.connectsTo) || port.connectsTo === 'ENDPOINT'; }
+/** "ASTM A106 Grade B", "SA-106-B", "A106-B SMLS" and "A106-B" all read as A106B. */
+function materialKey(name) {
+  return t(name).toUpperCase()
+    .replace(/\b(ASTM|ASME|SMLS|SEAMLESS|ERW|PIPE)\b/g, ' ')
+    .replace(/\bSA[- ]?(?=\d)/g, 'A')
+    .replace(/\bGR(ADE)?\b\.?/g, ' ')
+    .replace(/[^A-Z0-9]/g, '');
+}
+function materialNumber(name) { return MATERIAL_NUMBERS[materialKey(name)] ?? null; }
+/** Distance of point q from the line through a with unit direction u. */
+function offLine(q, a, u) { const v = sub(q, a); const s = dot(v, u); return len({ x: v.x - u.x * s, y: v.y - u.y * s, z: v.z - u.z * s }); }
+
+function indexDocument(doc) {
+  const components = new Map();
+  for (const c of doc.components || []) components.set(c.id, c);
+  const anchors = new Map();
+  const anchorsByComp = new Map();
+  for (const a of doc.anchors || []) {
+    anchors.set(a.id, a);
+    if (!anchorsByComp.has(a.componentId)) anchorsByComp.set(a.componentId, {});
+    anchorsByComp.get(a.componentId)[a.role] = a;
+  }
+  const ports = new Map();
+  const portsByComp = new Map();
+  for (const p of doc.ports || []) {
+    ports.set(p.id, p);
+    if (!portsByComp.has(p.componentId)) portsByComp.set(p.componentId, {});
+    portsByComp.get(p.componentId)[p.role] = p;
+  }
+  return { components, anchors, anchorsByComp, ports, portsByComp };
+}
+
+/** A point only when all three coordinates are finite numbers; null and '' are missing. */
+function pointOf(anchor) {
+  const p = anchor?.point;
+  return p && [p.x, p.y, p.z].every((v) => num(v) !== null) ? { x: +p.x, y: +p.y, z: +p.z } : null;
+}
+function portPoint(ix, port) { return pointOf(ix.anchors.get(port?.anchorId)); }
+function anchorPoint(ix, compId, role) { return pointOf(ix.anchorsByComp.get(compId)?.[role]); }
+
+/** A size the editor exports on the component (raw attribute, else derived engineering geometry). */
+function geom(comp, key) { return num(comp?.rawAttributes?.[key]) ?? num(comp?.derived?.engineeringGeometry?.[key]); }
+function known(sec) { return sec && sec.od !== null && sec.wall !== null ? sec : null; }
+/** Reducer ends as exported: the large end (EP1, odMm) and the small end (EP2, reducerSmall*). */
+function reducerEnds(comp) {
+  return { large: { od: geom(comp, 'odMm'), wall: geom(comp, 'wallThicknessMm') }, small: { od: geom(comp, 'reducerSmallOdMm'), wall: geom(comp, 'reducerSmallWallThicknessMm') } };
+}
+function teeRun(comp) { return { od: geom(comp, 'odMm'), wall: geom(comp, 'wallThicknessMm') }; }
+function teeBranch(comp) { return { od: geom(comp, 'branchOdMm'), wall: geom(comp, 'branchWallThicknessMm') }; }
+const MAX_BEND_DEG = 170;
+
+/** Pipe OD/wall from its catalogue; components take the OD of the pipe they join. */
+function pipeSection(comp) {
+  return { od: catValue(comp, 'odMm'), wall: catValue(comp, 'wallThicknessMm') };
+}
+
+function processFields(comp) {
+  return {
+    t1: num(attr(comp, 'TEMPERATURE-1')),
+    p1: num(attr(comp, 'PRESSURE-1')),
+    ca: num(attr(comp, 'CORROSION-ALLOWANCE')),
+    insul: num(attr(comp, 'INSULATION-THICKNESS')),
+    fluidDensity: num(attr(comp, 'FLUID-DENSITY-KG-M3')),
+    insulDensity: num(attr(comp, 'INSULATION-DENSITY-KG-M3')),
+    material: t(attr(comp, 'MATERIAL')),
+    pipingClass: t(attr(comp, 'PIPING-CLASS')),
+    rating: t(attr(comp, 'RATING')),
+  };
+}
+const PROCESS_KEYS = ['t1', 'p1', 'ca', 'insul', 'fluidDensity', 'insulDensity'];
+
+// XML->CII(2019) copies Pressure1 into the CII unchanged and the CII states KPa,
+// so pressures are written in kPa (and labelled kPa).
+function pressureFactorToKpa(unit) {
+  const u = t(unit).toLowerCase();
+  if (u === 'kpa') return 1;
+  if (u === 'pa' || u === 'pascal') return 0.001;
+  if (u === 'mpa') return 1000;
+  if (u === 'bar') return 100;
+  return null;
+}
+
+export function convertUxmlToPsiXml(doc, options = {}) {
+  const ix = indexDocument(doc);
+  const diagnostics = [];
+  const trace = [];
+  const diag = (severity, code, message, context = {}) => diagnostics.push({ severity, code, message, ...context });
+  const nodeStart = num(options.nodeStart) ?? 10;
+  const nodeStep = num(options.nodeStep) ?? 10;
+  if (!Number.isInteger(nodeStart) || nodeStart < 1 || !Number.isInteger(nodeStep) || nodeStep < 1) {
+    diag('error', 'UXML_CII_NODE_NUMBERING_INVALID', `Node start ${options.nodeStart ?? ''} and step ${options.nodeStep ?? ''} must be whole numbers of 1 or more.`);
+  }
+  let nextNode = nodeStart;
+  const takeNode = () => { const n = nextNode; nextNode += nodeStep; return n; };
+
+  const units = doc.units || {};
+  // The reader fills unit defaults; the units the file itself states decide the "assumed" warnings.
+  const stated = options.statedUnits || units;
+  if (t(units.coordinates).toUpperCase() !== 'MM') diag('error', 'UXML_CII_UNITS_NOT_MM', `Coordinates unit "${t(units.coordinates)}" is not MM; only MM is written.`);
+  if (t(units.length) && t(units.length).toUpperCase() !== 'MM') diag('error', 'UXML_CII_UNITS_NOT_MM', `Length unit "${t(units.length)}" is not MM; gaps and lengths are written in mm.`);
+  if (!t(stated.pressure)) diag('warning', 'UXML_CII_UNIT_ASSUMED', 'The UXML states no pressure unit; kPa is assumed.');
+  const pressureFactor = pressureFactorToKpa(units.pressure || 'kPa');
+  if (pressureFactor === null) diag('error', 'UXML_CII_PRESSURE_UNIT_UNKNOWN', `Pressure unit "${t(units.pressure)}" is not known.`);
+  if (!t(stated.temperature)) diag('warning', 'UXML_CII_UNIT_ASSUMED', 'The UXML states no temperature unit; C is assumed.');
+  else if (!['C', 'DEGC'].includes(t(units.temperature).toUpperCase())) diag('error', 'UXML_CII_TEMPERATURE_UNIT_NOT_C', `Temperature unit "${t(units.temperature)}" is not C.`);
+  if (!t(stated.weight)) diag('warning', 'UXML_CII_UNIT_ASSUMED', 'The UXML states no weight unit; KG is assumed.');
+  else if (t(units.weight).toUpperCase() !== 'KG') diag('error', 'UXML_CII_WEIGHT_UNIT_NOT_KG', `Weight unit "${t(units.weight)}" is not KG; only KG is written.`);
+
+  const pipes = (doc.components || []).filter((c) => c.type === 'PIPE');
+  const elbows = (doc.components || []).filter((c) => c.type === 'ELBOW');
+  const olets = (doc.components || []).filter((c) => c.type === 'OLET');
+  const supportsByPipe = new Map();
+  const placed = new Set();
+  const pipeEnds = (pipe) => {
+    const a = portPoint(ix, ix.portsByComp.get(pipe.id)?.PIPE_END_1);
+    const b = portPoint(ix, ix.portsByComp.get(pipe.id)?.PIPE_END_2);
+    return a && b && dist(a, b) > 0 ? { a, b, L: dist(a, b) } : null;
+  };
+
+  for (const c of doc.components || []) {
+    for (const role of RUN_PORTS[c.type] || []) {
+      const port = ix.portsByComp.get(c.id)?.[role];
+      if (port && !t(port.connectsTo)) diag('warning', 'UXML_CII_PORT_NOT_CONNECTED', `${c.type} ${c.id} port ${role} has no connection; written as an open end.`, { uxmlId: c.id });
+    }
+  }
+
+  // Supports: projected onto the host pipe's centreline. Stations count from PIPE_END_1.
+  for (const s of doc.supports || []) {
+    const comp = ix.components.get(s.componentId);
+    const point = pointOf(ix.anchors.get(s.supportAnchorId));
+    if (!point) { diag('error', 'UXML_CII_SUPPORT_NOT_HOSTED', `Support ${s.componentId} has no point (a coordinate is missing).`, { uxmlId: s.componentId }); continue; }
+    let hit = null;
+    for (const host of s.hostCandidates || []) {
+      const pipe = ix.components.get(host?.componentId);
+      const ends = pipe?.type === 'PIPE' ? pipeEnds(pipe) : null;
+      if (!ends) continue;
+      const station = dot(sub(point, ends.a), sub(ends.b, ends.a)) / ends.L;
+      if (station < -COINCIDENT_MM || station > ends.L + COINCIDENT_MM) continue;
+      const along = Math.min(Math.max(station, 0), ends.L);
+      const centre = lerp(ends.a, ends.b, along / ends.L);
+      const off = dist(point, centre);
+      const { od } = pipeSection(pipe);
+      if (off > COINCIDENT_MM && (od === null || off > od / 2 + OLET_SURFACE_TOL_MM)) continue;
+      hit = { pipe, station: along, centre, off, stated: num(host.stationMm) };
+      break;
+    }
+    if (!hit) { diag('error', 'UXML_CII_SUPPORT_NOT_HOSTED', `Support ${s.componentId}: no host pipe passes within its radius of the support point.`, { uxmlId: s.componentId }); continue; }
+    if (hit.stated !== null && Math.abs(hit.stated - hit.station) > STATION_TOL_MM) {
+      diag('error', 'UXML_CII_SUPPORT_STATION_MISMATCH', `Support ${s.componentId}: station ${fmt(hit.stated)} mm does not match its point (${fmt(hit.station)} mm along ${hit.pipe.id}).`, { uxmlId: s.componentId });
+      continue;
+    }
+    if (hit.off > COINCIDENT_MM) diag('warning', 'UXML_CII_SUPPORT_POINT_OFF_AXIS', `Support ${s.componentId}: its point is ${fmt(hit.off)} mm off the centreline of ${hit.pipe.id}; written on the centreline.`, { uxmlId: s.componentId });
+    if (!supportsByPipe.has(hit.pipe.id)) supportsByPipe.set(hit.pipe.id, []);
+    supportsByPipe.get(hit.pipe.id).push({ kind: 'SUPPORT', support: s, comp, station: hit.station, point: hit.centre });
+  }
+
+  // Olets: the header tap is not port-linked in the editor's export; place it by
+  // projecting its header-side anchor onto the pipe whose surface it touches.
+  const oletsByPipe = new Map();
+  for (const o of olets) {
+    const tapPort = ix.portsByComp.get(o.id)?.OLET_HEADER_TAP;
+    const outPort = ix.portsByComp.get(o.id)?.OLET_BRANCH_OUT;
+    const tap = portPoint(ix, tapPort) || anchorPoint(ix, o.id, 'EP1');
+    const out = portPoint(ix, outPort) || anchorPoint(ix, o.id, 'EP2');
+    if (!tap || !out) { diag('error', 'UXML_CII_OLET_ANCHORS_MISSING', `Olet ${o.id} has no header or branch point.`, { uxmlId: o.id }); continue; }
+    let best = null;
+    for (const p of pipes) {
+      const ends = pipeEnds(p);
+      const { od } = pipeSection(p);
+      if (!ends || od === null) continue;
+      const s = dot(sub(tap, ends.a), sub(ends.b, ends.a)) / (ends.L * ends.L);
+      if (s < 0 || s > 1) continue;
+      const centre = lerp(ends.a, ends.b, s);
+      const off = Math.abs(dist(tap, centre) - od / 2);
+      if (off <= OLET_SURFACE_TOL_MM && (!best || off < best.off)) best = { pipe: p, station: s * ends.L, centre, off };
+    }
+    if (!best) { diag('error', 'UXML_CII_OLET_HEADER_NOT_FOUND', `Olet ${o.id}: no pipe surface within ${OLET_SURFACE_TOL_MM} mm of its header tap.`, { uxmlId: o.id }); continue; }
+    if (!t(o.branchBore) && !tapPort?.connectsTo?.includes(':')) {
+      diag('warning', 'UXML_CII_OLET_READ_FROM_EP1_EP2', `Olet ${o.id}: written from EP1 (header tap) and EP2 (branch out); the export has no CP/BP or branch bore.`, { uxmlId: o.id });
+    }
+    const w = weightOf(o);
+    if (w) diag('warning', 'UXML_CII_WEIGHT_NOT_CARRIED', `Olet ${o.id}: weight ${fmt(w)} kg is not carried (XML->CII(2019) weighs rigid elements only).`, { uxmlId: o.id });
+    if (!oletsByPipe.has(best.pipe.id)) oletsByPipe.set(best.pipe.id, []);
+    oletsByPipe.get(best.pipe.id).push({ kind: 'OLET', comp: o, station: best.station, centre: best.centre, branchPoint: out, outPort });
+  }
+
+  // Elbows sit on pipe corners (CP) without ports.
+  const elbowAtCorner = (point) => elbows.find((e) => { const cp = anchorPoint(ix, e.id, 'CP'); return cp && dist(cp, point) <= COINCIDENT_MM; });
+
+  // Walk the run from a port without writing anything: the exit port of a component.
+  const runExit = (comp, role) => {
+    const pair = RUN_PORTS[comp?.type];
+    if (!pair || !pair.includes(role)) return null;
+    return ix.portsByComp.get(comp.id)?.[pair[1 - pair.indexOf(role)]] || null;
+  };
+  /** Pipes on the run from a port (through flanges, valves, reducers and tee runs). */
+  const runPipes = (portId) => {
+    const out = [];
+    const seen = new Set();
+    let current = portId;
+    while (current && current !== 'ENDPOINT' && out.length < 10000) {
+      const port = ix.ports.get(current);
+      const comp = ix.components.get(port?.componentId);
+      if (!comp || seen.has(comp.id)) break;
+      seen.add(comp.id);
+      out.push(comp);
+      const exit = runExit(comp, port.role);
+      current = exit && !isOpenEnd(exit) ? exit.connectsTo : null;
+    }
+    return out;
+  };
+  /** The section met first along the run from a port: a pipe, the facing end of a reducer, or a tee run (as exported). */
+  const sectionFrom = (portId) => {
+    const seen = new Set();
+    let current = portId;
+    while (current && current !== 'ENDPOINT') {
+      const port = ix.ports.get(current);
+      const comp = ix.components.get(port?.componentId);
+      if (!comp || seen.has(comp.id)) return null;
+      seen.add(comp.id);
+      if (comp.type === 'PIPE') return known(pipeSection(comp));
+      if (comp.type === 'REDUCER') { const e = reducerEnds(comp); return known(port.role === 'REDUCER_END_1' ? e.large : e.small); }
+      if (comp.type === 'TEE' && known(teeRun(comp))) return teeRun(comp);
+      const exit = runExit(comp, port.role);
+      current = exit && !isOpenEnd(exit) ? exit.connectsTo : null;
+    }
+    return null;
+  };
+  // Pipes on a tee/olet branch line (never a main-route start).
+  const branchSide = new Set();
+  for (const p of doc.ports || []) {
+    if (BRANCH_OUT_ROLES.includes(p.role) && !isOpenEnd(p)) for (const c of runPipes(p.connectsTo)) branchSide.add(c.id);
+  }
+
+  const branches = [];
+  const queue = [];
+  const visited = new Set();
+  const unmappedMaterials = new Set();
+
+  function rowBase(comp, od, wall, proc) {
+    return { od, wall, ca: proc.ca, insul: proc.insul, refNo: comp?.id || '', ownValues: comp?.type !== 'PIPE' && comp?.type !== 'SUPPORT' };
+  }
+
+  function placeSupport(branch, e, host, base) {
+    const restraints = supportRestraints(e.support, diag, options);
+    placed.add(e.support.componentId);
+    const row = host
+      ? Object.assign(host, { restraints: [...(host.restraints || []), ...restraints], name: host.name || e.support.componentId })
+      : branch.push({ type: 'ATTA', endpoint: 0, numbered: true, pos: e.point, name: e.support.componentId, restraints, ...base, refNo: e.support.componentId });
+    trace.push({ uxmlId: e.support.componentId, uxmlType: 'SUPPORT', psiType: row.type, node: row.number, position: posText(e.point), note: restraints.map((r) => r.type).join('+') || 'no restraint written' });
+  }
+
+  function walk(startPort, startRow, startPoint) {
+    const branch = { name: '', rows: [], proc: null, lastNumbered: null, uxmlIds: [] };
+    let current = startPort;
+    let firstPipe = null;
+    let prevOut = startPoint || null;
+    let pendingElbow = null;
+    branch.push = (row) => {
+      if (row.numbered) {
+        if (row.number === undefined) row.number = takeNode();
+        branch.lastNumbered = row.pos;
+        branch.lastNumberedRow = row;
+      }
+      branch.rows.push(row);
+      return row;
+    };
+    const push = branch.push;
+    let lastSection = { od: startRow?.od ?? null, wall: startRow?.wall ?? null };
+    let runStart = null; // where the current straight run began (line start or an elbow corner)
+    let lineProc = startRow?.parentProc || null;
+    // The section at the start: a tee's exported branch size, else the first section along the
+    // run (a pipe through flanges, gaskets and valves, or a reducer's facing end). Never guessed.
+    const down = sectionFrom(startPort);
+    const startSection = startRow?.inheritSection || down || { od: null, wall: null };
+    const startLabel = startRow?.refNo || ix.ports.get(startPort)?.componentId || startPort;
+    if (startRow?.inheritSection && down && Math.abs(down.od - startRow.inheritSection.od) > COINCIDENT_MM) {
+      diag('error', 'UXML_CII_BRANCH_SECTION_MISMATCH', `Branch out of ${startLabel}: the tee states branch OD ${fmt(startRow.inheritSection.od)} mm but the branch line starts at ${fmt(down.od)} mm.`, { uxmlId: startLabel });
+    }
+    if (startRow && lastSection.od === null) {
+      lastSection = startSection;
+      if (lastSection.od === null || lastSection.wall === null) diag('error', 'UXML_CII_BRANCH_SECTION_UNKNOWN', `Branch out of ${startLabel}: no section is stated (no pipe, no tee branch size, no reducer size); an olet's branch size is not in the export.`, { uxmlId: startLabel });
+      startRow.od = lastSection.od; startRow.wall = lastSection.wall;
+    }
+    if (startRow) push(startRow);
+    while (current && current !== 'ENDPOINT') {
+      const port = ix.ports.get(current);
+      if (!port) { diag('error', 'UXML_CII_PORT_MISSING', `Port ${current} is referenced but not defined.`); break; }
+      const comp = ix.components.get(port.componentId);
+      if (!comp) { diag('error', 'UXML_CII_PORT_MISSING', `Port ${current} names component ${port.componentId}, which is not defined.`); break; }
+      if (visited.has(comp.id)) { diag('error', 'UXML_CII_LOOP_NOT_SUPPORTED', `The route reaches ${comp.type} ${comp.id} a second time (a closed loop); loops are not written.`, { uxmlId: comp.id }); break; }
+      const pair = RUN_PORTS[comp.type];
+      if (comp.type === 'TEE' && port.role === 'TEE_BRANCH_OUT') { diag('error', 'UXML_CII_TEE_ENTERED_BY_BRANCH', `Tee ${comp.id} is entered by its branch port; the route must reach a tee by its run.`, { uxmlId: comp.id }); break; }
+      if (!pair || !pair.includes(port.role)) { diag('error', 'UXML_CII_RUN_PORT_UNKNOWN', `${comp.type} ${comp.id} entered by unknown port ${port.role}.`, { uxmlId: comp.id }); break; }
+      visited.add(comp.id); placed.add(comp.id); branch.uxmlIds.push(comp.id);
+      const exitPort = runExit(comp, port.role);
+      if (!exitPort) { diag('error', 'UXML_CII_PORT_MISSING', `${comp.type} ${comp.id} has no port opposite ${port.role}.`, { uxmlId: comp.id }); break; }
+      const pIn = portPoint(ix, port); const pOut = portPoint(ix, exitPort);
+      if (!pIn || !pOut) { diag('error', 'UXML_CII_ANCHOR_MISSING', `${comp.type} ${comp.id} has a port without a point.`, { uxmlId: comp.id }); break; }
+      if (prevOut && dist(prevOut, pIn) > COINCIDENT_MM) diag('error', 'UXML_CII_PORTS_APART', `${comp.type} ${comp.id} starts ${fmt(dist(prevOut, pIn))} mm from the point it connects to.`, { uxmlId: comp.id });
+      prevOut = pOut;
+      // Pipes are implicit and components are straight: any turn needs an elbow. The direction
+      // is taken over the whole straight run so far, so rounding in short pieces does not add up.
+      const runDir = runStart && dist(pIn, runStart) > COINCIDENT_MM ? unit(sub(pIn, runStart)) : null;
+      if (runDir && dist(pIn, pOut) > COINCIDENT_MM && (offLine(pOut, runStart, runDir) > COINCIDENT_MM || dot(sub(pOut, pIn), runDir) <= 0)) {
+        diag('error', 'UXML_CII_CORNER_WITHOUT_ELBOW', `${comp.type} ${comp.id} turns at ${posText(pIn)} with no elbow.`, { uxmlId: comp.id });
+      }
+      if (!runStart) runStart = pIn;
+      const proc = processFields(comp);
+      if (!branch.rows.length && comp.type !== 'PIPE') {
+        // A line that starts at a flange, valve, reducer or tee face (a nozzle): BRAN row first.
+        lastSection = startSection;
+        if (lastSection.od === null || lastSection.wall === null) diag('error', 'UXML_CII_BRANCH_SECTION_UNKNOWN', `Line start at ${comp.id}: no section is stated before the end (no pipe or reducer size).`, { uxmlId: comp.id });
+        push({ type: 'BRAN', endpoint: 1, numbered: true, pos: pIn, rigid: '1', conn: 'CLOS', ...rowBase(comp, lastSection.od, lastSection.wall, proc) });
+      }
+      if (comp.type === 'PIPE') {
+        const mat = materialNumber(proc.material);
+        if (mat === null) {
+          if (!unmappedMaterials.has(proc.material)) { unmappedMaterials.add(proc.material); diag('error', 'UXML_CII_MATERIAL_NOT_MAPPED', `Pipe ${comp.id}: material "${proc.material}" has no CAESAR II material number here (known: A106-B, A53-B, API 5L-B).`, { uxmlId: comp.id }); }
+        } else {
+          if (branch.materialNumber !== undefined && branch.materialNumber !== mat && !branch.materialChanged) {
+            branch.materialChanged = true;
+            diag('error', 'UXML_CII_MATERIAL_CHANGES_IN_BRANCH', `Pipe ${comp.id}: material "${proc.material}" differs from the earlier pipes of its branch; one branch carries one material.`, { uxmlId: comp.id });
+          }
+          if (branch.materialNumber === undefined) branch.materialNumber = mat;
+        }
+        lineProc = proc;
+        if (!branch.proc) branch.proc = proc;
+        else if (!branch.procVaries && PROCESS_KEYS.some((k) => branch.proc[k] !== proc[k])) {
+          branch.procVaries = true;
+          diag('warning', 'UXML_CII_PROCESS_VARIES', `Pipe ${comp.id} has process data different from the first pipe of its branch; the branch is written with the first pipe's values.`, { uxmlId: comp.id });
+        }
+      }
+
+      if (comp.type === 'PIPE') {
+        const sec = pipeSection(comp);
+        if (sec.od === null) diag('error', 'UXML_CII_PIPE_OD_MISSING', `Pipe ${comp.id} has no catalogue OD.`, { uxmlId: comp.id });
+        if (sec.wall === null) diag('error', 'UXML_CII_PIPE_WALL_MISSING', `Pipe ${comp.id} has no catalogue wall thickness.`, { uxmlId: comp.id });
+        lastSection = sec;
+        if (!firstPipe) firstPipe = comp;
+        if (!branch.rows.length) {
+          push({ type: 'BRAN', endpoint: 1, numbered: true, pos: pIn, rigid: '1', conn: 'CLOS', ...rowBase(comp, sec.od, sec.wall, proc) });
+        }
+        const base = rowBase(comp, sec.od, sec.wall, proc);
+        const reversed = port.role === 'PIPE_END_2';
+        const L = dist(pIn, pOut);
+        const events = [...(supportsByPipe.get(comp.id) || []), ...(oletsByPipe.get(comp.id) || [])]
+          .map((e) => ({ ...e, along: reversed ? L - e.station : e.station }))
+          .sort((a, b) => a.along - b.along);
+        // Bend zones: a point between an elbow's tangent point and its corner cannot be
+        // written in order; one on the corner goes on the elbow's centre node.
+        const tangentIn = pendingElbow && dist(pendingElbow.cp, pIn) <= COINCIDENT_MM ? pendingElbow.tangent : 0;
+        pendingElbow = null;
+        const corner = elbowAtCorner(pOut);
+        let elbow = null;
+        if (corner) {
+          const ep1 = anchorPoint(ix, corner.id, 'EP1'); const ep2 = anchorPoint(ix, corner.id, 'EP2'); const cp = anchorPoint(ix, corner.id, 'CP');
+          if (!ep1 || !ep2 || !cp) diag('error', 'UXML_CII_ANCHOR_MISSING', `Elbow ${corner.id} lacks a point (EP1, EP2 or CP).`, { uxmlId: corner.id });
+          else {
+            // Order the tangent points along the walk direction.
+            const [first, second] = dist(ep1, pIn) <= dist(ep2, pIn) ? [ep1, ep2] : [ep2, ep1];
+            elbow = { comp: corner, first, second, cp, tangentAlong: L - dist(first, cp) };
+            // CAESAR builds the bend from the radius: the tangent points must sit at R*tan(angle/2)
+            // from the corner, on the incoming pipe and on the outgoing leg.
+            const uIn = unit(sub(pOut, pIn)); const uOut = unit(sub(second, cp));
+            const radius = num(attr(corner, 'BEND-RADIUS-MM'));
+            const a = dist(first, cp); const b = dist(second, cp);
+            const angle = uIn && uOut ? Math.acos(Math.min(1, Math.max(-1, dot(uIn, uOut)))) : null;
+            const expect = radius !== null && angle !== null ? radius * Math.tan(angle / 2) : null;
+            const tol = Math.max(ELBOW_TOL_MM, (radius ?? 0) * 0.002);
+            const deg = angle !== null ? angle * 180 / Math.PI : null;
+            if (deg === null || deg > MAX_BEND_DEG || a > L - tangentIn + tol) {
+              diag('error', 'UXML_CII_ELBOW_GEOMETRY', `Elbow ${corner.id}: its incoming tangent (${fmt(a)} mm${tangentIn ? ` plus the previous elbow's ${fmt(tangentIn)} mm` : ''}) is longer than pipe ${comp.id} (${fmt(L)} mm), or it turns ${deg === null ? '?' : fmt(deg)} degrees (at most ${MAX_BEND_DEG}).`, { uxmlId: corner.id });
+            } else if (!uIn || offLine(first, pIn, uIn) > COINCIDENT_MM || Math.abs(a - b) > tol || (expect !== null && Math.abs(a - expect) > tol)) {
+              diag('error', 'UXML_CII_ELBOW_GEOMETRY', `Elbow ${corner.id}: tangent points ${fmt(a)} / ${fmt(b)} mm from the corner do not match radius ${radius ?? '?'} mm${expect !== null ? ` (expected ${fmt(expect)})` : ''}, or EP1 is off the pipe.`, { uxmlId: corner.id });
+            }
+          }
+        }
+        const atCorner = [];
+        for (const e of events) {
+          const id = e.kind === 'SUPPORT' ? e.support.componentId : e.comp.id;
+          const inBendIn = e.along > COINCIDENT_MM && e.along < tangentIn - COINCIDENT_MM;
+          const inBendOut = elbow && e.along > elbow.tangentAlong + COINCIDENT_MM && e.along < L - COINCIDENT_MM;
+          if (inBendIn || inBendOut) {
+            placed.add(id);
+            diag('error', 'UXML_CII_POINT_IN_BEND', `${e.kind === 'SUPPORT' ? 'Support' : 'Olet'} ${id} sits between an elbow's tangent point and its corner on ${comp.id}; move it to the tangent, the corner or the straight pipe.`, { uxmlId: id });
+            continue;
+          }
+          if (elbow && e.along >= L - COINCIDENT_MM) {
+            if (e.kind === 'SUPPORT') { atCorner.push(e); continue; }
+            placed.add(id);
+            diag('error', 'UXML_CII_POINT_IN_BEND', `Olet ${id} sits on the corner of elbow ${elbow.comp.id}.`, { uxmlId: id });
+            continue;
+          }
+          if (e.kind === 'SUPPORT') {
+            // A support on a point already written (an open end, a branch start, an elbow
+            // centre) goes on that node: a coincident duplicate node can lose its restraint.
+            const host = branch.lastNumberedRow && dist(branch.lastNumberedRow.pos, e.point) <= COINCIDENT_MM ? branch.lastNumberedRow : null;
+            placeSupport(branch, e, host, base);
+          } else {
+            const c = e.centre;
+            placed.add(e.comp.id);
+            push({ type: 'OLET', endpoint: 1, numbered: false, pos: c, ...rowBase(e.comp, sec.od, sec.wall, proc) });
+            push({ type: 'OLET', endpoint: 3, numbered: false, pos: e.branchPoint, ...rowBase(e.comp, sec.od, sec.wall, proc) });
+            const centre = push({ type: 'OLET', endpoint: 0, numbered: true, pos: c, ...rowBase(e.comp, sec.od, sec.wall, proc) });
+            push({ type: 'OLET', endpoint: 2, numbered: false, pos: c, ...rowBase(e.comp, sec.od, sec.wall, proc) });
+            trace.push({ uxmlId: e.comp.id, uxmlType: 'OLET', psiType: 'OLET', node: centre.number, position: posText(c), note: `weight not carried; header ${comp.id} at ${fmt(e.station)} mm` });
+            queue.push({ port: e.outPort?.connectsTo, centre, via: e.comp.id, branchPoint: e.branchPoint, parent: { proc, materialNumber: branch.materialNumber, ref: comp.pipelineRef } });
+          }
+        }
+        if (corner) {
+          visited.add(corner.id); placed.add(corner.id);
+        }
+        if (elbow) {
+          const radius = num(attr(corner, 'BEND-RADIUS-MM'));
+          if (radius === null) diag('error', 'UXML_CII_ELBOW_RADIUS_MISSING', `Elbow ${corner.id} has no BEND-RADIUS-MM.`, { uxmlId: corner.id });
+          push({ type: 'ELBO', endpoint: 1, numbered: false, pos: elbow.first, bendRadius: radius, bendType: 0, ...rowBase(corner, sec.od, sec.wall, proc) });
+          const mid = push({ type: 'ELBO', endpoint: 0, numbered: true, pos: elbow.cp, bendRadius: radius, bendType: 1, ...rowBase(corner, sec.od, sec.wall, proc) });
+          push({ type: 'ELBO', endpoint: 2, numbered: false, pos: elbow.second, bendRadius: radius, bendType: 0, ...rowBase(corner, sec.od, sec.wall, proc) });
+          trace.push({ uxmlId: corner.id, uxmlType: 'ELBOW', psiType: 'ELBO', node: mid.number, position: posText(elbow.cp), note: `radius ${radius ?? '?'} mm` });
+          for (const e of atCorner) placeSupport(branch, e, mid, base);
+          pendingElbow = { cp: elbow.cp, tangent: dist(elbow.cp, elbow.second) };
+          runStart = elbow.cp; // the next leg is checked against EP2 (below) and then as its own run
+        }
+        if (elbow && !isOpenEnd(exitPort)) {
+          const nextPort = ix.ports.get(exitPort.connectsTo);
+          const next = ix.components.get(nextPort?.componentId);
+          const b = next?.type === 'PIPE' ? portPoint(ix, runExit(next, nextPort.role)) : null;
+          const uOut = b ? unit(sub(b, elbow.cp)) : null;
+          if (uOut && offLine(elbow.second, elbow.cp, uOut) > COINCIDENT_MM) diag('error', 'UXML_CII_ELBOW_GEOMETRY', `Elbow ${corner.id}: EP2 is off the outgoing pipe ${next.id}.`, { uxmlId: corner.id });
+          else if (b && dist(elbow.second, elbow.cp) > dist(b, elbow.cp) + ELBOW_TOL_MM) diag('error', 'UXML_CII_ELBOW_GEOMETRY', `Elbow ${corner.id}: its outgoing tangent is longer than pipe ${next.id}.`, { uxmlId: corner.id });
+        }
+        if (!corner && !isOpenEnd(exitPort)) {
+          // Pipes are implicit: a pipe-to-pipe joint writes no row, so it must be of one section (straightness: see above).
+          const nextPort = ix.ports.get(exitPort.connectsTo);
+          const next = ix.components.get(nextPort?.componentId);
+          if (next?.type === 'PIPE') {
+            const ns = pipeSection(next);
+            if (ns.od !== sec.od || ns.wall !== sec.wall) diag('error', 'UXML_CII_SECTION_CHANGE_AT_PIPE_JOINT', `Pipes ${comp.id} and ${next.id} differ in OD or wall with no reducer or component between them.`, { uxmlId: comp.id });
+          }
+        }
+        trace.push({ uxmlId: comp.id, uxmlType: 'PIPE', psiType: '(implicit)', node: '', position: `${posText(pIn)} -> ${posText(pOut)}`, note: `OD ${sec.od ?? '?'} wall ${sec.wall ?? '?'}` });
+      } else if (comp.type === 'TEE') {
+        pendingElbow = null;
+        const cp = anchorPoint(ix, comp.id, 'CP'); const bpPort = ix.portsByComp.get(comp.id)?.TEE_BRANCH_OUT;
+        const bp = portPoint(ix, bpPort) || anchorPoint(ix, comp.id, 'BP');
+        if (!cp || !bp) { diag('error', 'UXML_CII_TEE_ANCHORS_MISSING', `Tee ${comp.id} has no CP or BP.`, { uxmlId: comp.id }); break; }
+        const w = weightOf(comp);
+        if (w) diag('warning', 'UXML_CII_WEIGHT_NOT_CARRIED', `Tee ${comp.id}: weight ${fmt(w)} kg is not carried (XML->CII(2019) weighs rigid elements only).`, { uxmlId: comp.id });
+        push({ type: 'TEE', endpoint: 1, numbered: false, pos: pIn, ...rowBase(comp, lastSection.od, lastSection.wall, proc) });
+        push({ type: 'TEE', endpoint: 3, numbered: false, pos: bp, ...rowBase(comp, lastSection.od, lastSection.wall, proc) });
+        const centre = push({ type: 'TEE', endpoint: 0, numbered: true, pos: cp, ...rowBase(comp, lastSection.od, lastSection.wall, proc) });
+        push({ type: 'TEE', endpoint: 2, numbered: false, pos: pOut, ...rowBase(comp, lastSection.od, lastSection.wall, proc) });
+        trace.push({ uxmlId: comp.id, uxmlType: 'TEE', psiType: 'TEE', node: centre.number, position: posText(cp), note: `bore ${comp.bore}/${comp.branchBore ?? '?'}` });
+        // The branch size as the editor exports it; else an equal tee (branch bore stated equal to the run).
+        const stated = known(teeBranch(comp));
+        const equalTee = num(comp.branchBore) !== null && num(comp.branchBore) === num(comp.bore);
+        const inheritSection = stated ? { ...stated } : (equalTee ? { ...lastSection } : null);
+        queue.push({ port: bpPort?.connectsTo, centre, via: comp.id, branchPoint: bp, inheritSection, parent: { proc: lineProc || proc, materialNumber: branch.materialNumber, ref: firstPipe?.pipelineRef ?? comp.pipelineRef } });
+      } else {
+        pendingElbow = null;
+        const code = TWO_END_TYPES[comp.type];
+        const w = weightOf(comp);
+        let odIn = lastSection.od; let wallIn = lastSection.wall;
+        let odOut = odIn; let wallOut = wallIn;
+        let alpha = null;
+        if (comp.type === 'REDUCER') {
+          // Ends as exported (EP1 large, EP2 small), checked against the line on each side.
+          const ends = reducerEnds(comp);
+          const enteredLarge = port.role === 'REDUCER_END_1';
+          const statedIn = enteredLarge ? ends.large : ends.small;
+          const statedOut = enteredLarge ? ends.small : ends.large;
+          const after = isOpenEnd(exitPort) ? null : sectionFrom(exitPort.connectsTo);
+          if (odIn === null) { odIn = statedIn.od; wallIn = statedIn.wall; }
+          else if (statedIn.od !== null && Math.abs(statedIn.od - odIn) > COINCIDENT_MM) diag('error', 'UXML_CII_REDUCER_SECTION_MISMATCH', `Reducer ${comp.id}: it states ${fmt(statedIn.od)} mm at the end it is entered by, but the line there is ${fmt(odIn)} mm.`, { uxmlId: comp.id });
+          odOut = statedOut.od ?? after?.od ?? null; wallOut = statedOut.wall ?? after?.wall ?? null;
+          if (statedOut.od !== null && after && Math.abs(after.od - statedOut.od) > COINCIDENT_MM) diag('error', 'UXML_CII_REDUCER_SECTION_MISMATCH', `Reducer ${comp.id}: it states ${fmt(statedOut.od)} mm at its outlet, but the line after it is ${fmt(after.od)} mm.`, { uxmlId: comp.id });
+          const L = dist(pIn, pOut);
+          if (odIn === null || odOut === null || L <= 0) diag('error', 'UXML_CII_REDUCER_SIZES_MISSING', `Reducer ${comp.id}: OD on one side or its length is unknown.`, { uxmlId: comp.id });
+          else alpha = Math.atan(Math.abs(odIn - odOut) / 2 / L) * 180 / Math.PI;
+          lastSection = { od: odOut, wall: wallOut };
+        } else if (w === null) {
+          diag('error', 'UXML_CII_RIGID_WEIGHT_MISSING', `${comp.type} ${comp.id} has no weight; a rigid element is not written with 0.`, { uxmlId: comp.id });
+        } else if (w === 0 && comp.type !== 'GASKET') {
+          diag('error', 'UXML_CII_RIGID_WEIGHT_ZERO', `${comp.type} ${comp.id} has weight 0; a rigid element is not written with 0.`, { uxmlId: comp.id });
+        } else if (comp.type === 'GASKET' && w > 0 && dist(pIn, pOut) <= ENGINE_CONTRACT_MM) {
+          diag('warning', 'UXML_CII_WEIGHT_NOT_CARRIED', `Gasket ${comp.id}: XML->CII(2019) merges spans of ${ENGINE_CONTRACT_MM} mm or less, so its ${fmt(w)} kg is not in the CII.`, { uxmlId: comp.id });
+        }
+        const startNumbered = !branch.lastNumbered || dist(branch.lastNumbered, pIn) > COINCIDENT_MM;
+        // XML->CII(2019) treats an element as RIGID when its end row has Rigid=2 and
+        // takes the RIGID weight from that end row; reducers are not rigid (Rigid=1, as PSI).
+        const rigidEnd = comp.type === 'REDUCER' ? '1' : '2';
+        const r1 = push({ type: code, endpoint: 1, numbered: startNumbered, pos: pIn, alpha, ...rowBase(comp, odIn, wallIn, proc) });
+        const r2 = push({ type: code, endpoint: 2, numbered: true, pos: pOut, rigid: rigidEnd, weight: rigidEnd === '2' ? (w ?? 0) : 0, alpha, ...rowBase(comp, odOut, wallOut, proc) });
+        trace.push({ uxmlId: comp.id, uxmlType: comp.type, psiType: code, node: [r1.number ?? -1, r2.number].join('/'), position: `${posText(pIn)} -> ${posText(pOut)}`, note: `${rigidEnd === '2' ? `rigid, weight ${w ?? '?'} kg` : 'not rigid'}${alpha !== null ? `, alpha ${fmt(alpha)} deg (from ODs and length)` : ''}` });
+      }
+      if (isOpenEnd(exitPort)) {
+        const last = branch.rows[branch.rows.length - 1];
+        if (!last || dist(last.pos, pOut) > COINCIDENT_MM || !last.numbered) {
+          push({ type: 'BRAN', endpoint: 2, numbered: true, pos: pOut, conn: 'BRAN', ...rowBase(comp, lastSection.od, lastSection.wall, proc) });
+        }
+        break;
+      }
+      current = exitPort.connectsTo;
+    }
+    if (!branch.proc && startRow?.parentProc) {
+      // A tee/olet stub with no pipe (a flanged vent or instrument connection): header values.
+      branch.proc = startRow.parentProc;
+      if (branch.materialNumber === undefined) branch.materialNumber = startRow.parentMaterial;
+      diag('warning', 'UXML_CII_BRANCH_VALUES_FROM_HEADER', `Branch out of ${startLabel} has no pipe; it is written with the header's process data and material.`, { uxmlId: startLabel });
+    }
+    const proc = branch.proc || processFields(firstPipe);
+    branch.proc = proc;
+    branch.name = `/${t(firstPipe?.pipelineRef ?? startRow?.parentRef) || 'UXML'}/B${branches.length + 1}`;
+    if (branch.rows.length < 2) diag('error', 'UXML_CII_BRANCH_TOO_SHORT', `Branch ${branch.name} has fewer than two points and is not written correctly.`);
+    branches.push(branch);
+    return branch;
+  }
+
+  // Start on the largest-bore open end that is not on a tee/olet branch line, in document order.
+  // Any run component's open port can start a line (a flanged nozzle end included).
+  const openStarts = [];
+  for (const c of doc.components || []) {
+    for (const role of RUN_PORTS[c.type] || []) {
+      const port = ix.portsByComp.get(c.id)?.[role];
+      if (port && isOpenEnd(port)) openStarts.push({ comp: c, port });
+    }
+  }
+  openStarts.sort((a, b) => (num(b.comp.bore) ?? 0) - (num(a.comp.bore) ?? 0));
+  const startFrom = (port) => walk(port.id, null, null);
+  // A loop can put every open end on a branch line; then the largest bore still starts (and the loop is named).
+  const mainStart = openStarts.find((s) => !branchSide.has(s.comp.id)) || openStarts[0];
+  if (!mainStart) diag('error', 'UXML_CII_NO_OPEN_END', 'No open end to start the route from.');
+  else startFrom(mainStart.port);
+  while (queue.length) {
+    const job = queue.shift();
+    if (!job.port || job.port === 'ENDPOINT') { diag('error', 'UXML_CII_BRANCH_NOT_CONNECTED', `Branch out of ${job.via} is not connected to a pipe.`, { uxmlId: job.via }); continue; }
+    const c = job.centre;
+    walk(job.port, { type: 'BRAN', endpoint: 1, numbered: true, number: c.number, pos: c.pos, rigid: '1', conn: '', od: null, wall: null, refNo: job.via, inheritSection: job.inheritSection || null,
+      parentProc: job.parent?.proc || null, parentMaterial: job.parent?.materialNumber, parentRef: job.parent?.ref }, job.branchPoint);
+  }
+  // Islands: route pieces not reached from the main start.
+  for (const s of openStarts) {
+    if (!visited.has(s.comp.id)) { diag('error', 'UXML_CII_ISLAND', `${s.comp.type} ${s.comp.id} is not connected to the main route.`, { uxmlId: s.comp.id }); startFrom(s.port); }
+  }
+  // CA and insulation: XML->CII(2019) takes an element's values from its end row, so a
+  // component row without them takes the adjoining pipe's (named in one warning).
+  // The span that ends at a component's first end is pipe, so that row carries the line's values;
+  // the component's own go on its end row. Tee and olet rows end pipe spans too.
+  const valuesFromPipe = new Set();
+  const valuesNotCarried = new Set();
+  for (const b of branches) {
+    let line = { ca: b.proc.ca, insul: b.proc.insul };
+    for (const r of b.rows) {
+      const firstEnd = r.ownValues && r.endpoint === 1 && ['FLAN', 'GASK', 'VALV', 'REDU'].includes(r.type);
+      const lineRow = r.type === 'TEE' || r.type === 'OLET';
+      if (firstEnd || lineRow) {
+        if (lineRow && ((r.ca !== null && r.ca !== undefined && r.ca !== line.ca) || (r.insul !== null && r.insul !== undefined && r.insul !== line.insul))) valuesNotCarried.add(r.refNo);
+        r.ca = line.ca; r.insul = line.insul;
+        continue;
+      }
+      for (const k of ['ca', 'insul']) {
+        if (r[k] === null || r[k] === undefined) {
+          r[k] = line[k];
+          if (r.ownValues && r.type !== 'BRAN' && line[k] !== null && line[k] !== undefined) valuesFromPipe.add(r.refNo);
+        }
+      }
+      if (!r.ownValues) line = { ca: r.ca ?? line.ca, insul: r.insul ?? line.insul };
+    }
+  }
+  if (valuesNotCarried.size) diag('warning', 'UXML_CII_COMPONENT_VALUES_NOT_CARRIED', `Tee/olet corrosion allowance or insulation differs from the line and is not carried (the line's is written): ${[...valuesNotCarried].slice(0, 5).join(', ')}${valuesNotCarried.size > 5 ? ', ...' : ''}.`);
+  if (valuesFromPipe.size) diag('warning', 'UXML_CII_COMPONENT_VALUES_FROM_PIPE', `${valuesFromPipe.size} component(s) state no corrosion allowance or insulation; written with the adjoining pipe's values: ${[...valuesFromPipe].slice(0, 5).join(', ')}${valuesFromPipe.size > 5 ? ', ...' : ''}.`);
+  // XML->CII(2019) gives each element one restraint block: a restraint on a line's first node
+  // is lost when the next node is restrained too. A free node between them keeps both.
+  const usedNumbers = new Set(branches.flatMap((b) => b.rows).filter((r) => r.numbered).map((r) => r.number));
+  for (const b of branches) {
+    const first = b.rows[0];
+    if (!first || first.conn !== 'CLOS' || !first.restraints?.length) continue;
+    // The engine merges nodes within ENGINE_CONTRACT_MM, so the first element ends at the first
+    // numbered node beyond that distance.
+    const merged = b.rows.slice(1).filter((r) => r.numbered && dist(r.pos, first.pos) <= ENGINE_CONTRACT_MM);
+    const nextNumbered = b.rows.slice(1).find((r) => r.numbered && dist(r.pos, first.pos) > ENGINE_CONTRACT_MM);
+    if (!nextNumbered?.restraints?.length && !merged.some((r) => r.restraints?.length)) continue;
+    const at = b.rows.findIndex((r, i) => i > 0 && dist(r.pos, first.pos) > COINCIDENT_MM);
+    const nextPoint = at > 0 ? b.rows[at] : null;
+    // The free node must sit on straight pipe: nothing but the start before it, and the next
+    // point is where a pipe span ends (a support, a branch end, or a component's first end).
+    const straight = nextPoint && b.rows.slice(1, at).every((r) => r.type === 'ATTA')
+      && (nextPoint.type === 'ATTA' || nextPoint.type === 'BRAN' || nextPoint.endpoint === 1);
+    if (merged.length || !straight || dist(nextPoint.pos, first.pos) <= 2 * ENGINE_CONTRACT_MM) {
+      diag('error', 'UXML_CII_START_RESTRAINT_CONFLICT', `Branch ${b.name}: the restraint on start node ${first.number} would be lost (the next restrained node shares its element, and no straight pipe of more than ${2 * ENGINE_CONTRACT_MM} mm lies between them for a free node).`);
+      continue;
+    }
+    const half = first.number + Math.floor(nodeStep / 2);
+    const number = nodeStep >= 2 && !usedNumbers.has(half) ? half : takeNode();
+    usedNumbers.add(number);
+    const pos = lerp(first.pos, nextPoint.pos, 0.5);
+    b.rows.splice(at, 0, { type: 'ATTA', endpoint: 0, numbered: true, number, pos, od: first.od, wall: first.wall, ca: first.ca, insul: first.insul, refNo: '' });
+    trace.push({ uxmlId: '', uxmlType: '(free node)', psiType: 'ATTA', node: number, position: posText(pos), note: `keeps the restraint on start node ${first.number} (one restraint block per element)` });
+  }
+  for (const c of doc.components || []) {
+    if (!placed.has(c.id)) diag('error', 'UXML_CII_COMPONENT_NOT_PLACED', `${c.type} ${c.id} is not on the walked route and is not written.`, { uxmlId: c.id });
+  }
+  // Backstop: no row is written without a section.
+  const unsized = new Set(branches.flatMap((b) => b.rows).filter((r) => r.od === null || r.od === undefined || r.wall === null || r.wall === undefined).map((r) => r.refNo));
+  for (const id of unsized) diag('error', 'UXML_CII_ROW_SECTION_MISSING', `${id}: a row has no OD or wall.`, { uxmlId: id });
+  // Process data and material per branch.
+  const insulationReplaced = [];
+  for (const b of branches) {
+    const p = b.proc;
+    const missing = [['TEMPERATURE-1', p.t1], ['PRESSURE-1', p.p1], ['CORROSION-ALLOWANCE', p.ca], ['INSULATION-THICKNESS', p.insul], ['FLUID-DENSITY-KG-M3', p.fluidDensity]]
+      .filter(([, v]) => v === null || v === undefined).map(([k]) => k);
+    if (missing.length) diag('warning', 'UXML_CII_PROCESS_VALUE_MISSING', `Branch ${b.name}: ${missing.join(', ')} not in the UXML; written as not set (temperature) or 0.`);
+    if (b.materialNumber === undefined && !unmappedMaterials.size) diag('error', 'UXML_CII_MATERIAL_NOT_MAPPED', `Branch ${b.name}: no pipe states a material.`);
+    if ((p.insul ?? 0) > 0) {
+      const engine = p.insul >= ENGINE_INSULATION_MIN_MM ? ENGINE_INSULATION_DENSITY : 0;
+      if (p.insulDensity !== engine) insulationReplaced.push(`${b.name} ${p.insulDensity ?? '?'} -> ${engine}`);
+    }
+  }
+  if (branches.some((b) => b.materialNumber === 1)) diag('warning', 'UXML_CII_MATERIAL_GENERIC', 'Carbon steel is written as CAESAR II material 1 (generic low-carbon steel); allowables are not carried.');
+  if (insulationReplaced.length) diag('warning', 'UXML_CII_INSULATION_DENSITY_REPLACED', `XML->CII(2019) writes its own insulation density (kg/m3): ${insulationReplaced.join('; ')}.`);
+
+  const releaseBlocked = diagnostics.some((d) => d.severity === 'error');
+  const xmlText = writePsi(branches, { ...options, pressureFactor: pressureFactor ?? 1 });
+  const numbered = branches.flatMap((b) => b.rows).filter((r) => r.numbered).length;
+  return {
+    schema: UXML_TO_PSI_SCHEMA,
+    xmlText,
+    trace,
+    diagnostics,
+    releaseBlocked,
+    summary: {
+      components: (doc.components || []).length,
+      placedComponents: placed.size,
+      branches: branches.length,
+      rows: branches.reduce((n, b) => n + b.rows.length, 0),
+      numberedRows: numbered,
+      restraints: branches.flatMap((b) => b.rows).reduce((n, r) => n + (r.restraints?.length || 0), 0),
+      errors: diagnostics.filter((d) => d.severity === 'error').length,
+      warnings: diagnostics.filter((d) => d.severity === 'warning').length,
+    },
+  };
+}
+
+/**
+ * Restraint kind + direction -> PSI restraint type. Only the combinations below are
+ * written; anything else blocks. UXML Z is up (CAESAR +Y).
+ *   REST: GLOBAL Z (or none), one-way -> +Y (CAESAR up), two-way -> Z (a bare axis is read in the
+ *   AVEVA frame, Z up, so the CII gets Y).
+ *   GUIDE: PIPE LATERAL (or none) -> GUI.  LINESTOP: PIPE AXIAL (or none) -> LIM.
+ *   ANCHOR: any -> ANC.
+ */
+function restraintType(r, kind) {
+  const dir = t(r.direction).toUpperCase();
+  const frame = t(r.frame).toUpperCase();
+  if (kind === 'ANCHOR') return 'ANC';
+  if (kind === 'REST') {
+    if ((dir && dir !== 'Z') || (frame && frame !== 'GLOBAL')) return null;
+    // A signed type is a CAESAR code (+Y up); a bare axis letter is read in the AVEVA frame (Z up).
+    return r.unilateral === false ? 'Z' : '+Y';
+  }
+  if (kind === 'GUIDE') return (!dir || dir === 'LATERAL') && (!frame || frame === 'PIPE') ? 'GUI' : null;
+  if (kind === 'LINESTOP') return (!dir || dir === 'AXIAL') && (!frame || frame === 'PIPE') ? 'LIM' : null;
+  return undefined;
+}
+
+function supportRestraints(support, diag, options) {
+  const out = [];
+  const list = [support.restraint, ...(support.restraint?.additionalRestraints || [])].filter(Boolean);
+  for (const r of list) {
+    const kind = t(r.kind || support.supportKind).toUpperCase();
+    const type = restraintType(r, kind);
+    if (type === undefined) {
+      const severity = kind === 'SPRING' && options.allowUnwrittenSprings === true ? 'warning' : 'error';
+      diag(severity, 'UXML_CII_RESTRAINT_KIND_NOT_WRITTEN', `Support ${support.componentId}: ${kind || 'unknown'} restraint is not written (needs hanger design data).`, { uxmlId: support.componentId });
+      continue;
+    }
+    if (type === null) {
+      diag('error', 'UXML_CII_RESTRAINT_DIRECTION_NOT_WRITTEN', `Support ${support.componentId}: ${kind} ${t(r.frame) || '-'} ${t(r.direction) || '-'} is not a direction this converter writes.`, { uxmlId: support.componentId });
+      continue;
+    }
+    if (kind === 'REST' && typeof r.unilateral !== 'boolean') {
+      diag('warning', 'UXML_CII_REST_ASSUMED_ONE_WAY', `Support ${support.componentId}: REST states no one-way flag; written one-way up (+Y).`, { uxmlId: support.componentId });
+    }
+    if (num(r.stiffness) !== null) {
+      diag('error', 'UXML_CII_RESTRAINT_STIFFNESS_NOT_WRITTEN', `Support ${support.componentId}: stiffness ${r.stiffness} has no stated unit; only rigid restraints are written.`, { uxmlId: support.componentId });
+      continue;
+    }
+    out.push({
+      type,
+      stiffness: DEFAULT_STIFFNESS,
+      gap: num(r.gap) !== null ? String(r.gap) : '0',
+      friction: num(r.frictionCoefficient) !== null ? String(r.frictionCoefficient) : (type === 'ANC' ? '0' : DEFAULT_FRICTION),
+    });
+  }
+  return out;
+}
+
+function tag(name, value, indent = '        ') { return `${indent}<${name}>${esc(value)}</${name}>`; }
+
+function writePsi(branches, options) {
+  const project = t(options.sourceName).replace(/\.[^.]+$/, '').replace(/[^\w.-]+/g, '_') || 'uxml';
+  const lines = [
+    '<?xml version="1.0" encoding="utf-8"?>',
+    `<PipeStressExport xmlns="${XML_NS}">`,
+    tag('DateTime', t(options.dateTime) || new Date().toISOString(), ''),
+    tag('Source', 'UXML -> CII', ''),
+    tag('Version', '1', ''),
+    tag('UserName', '', ''),
+    tag('Purpose', 'UXML to CII conversion', ''),
+    tag('ProjectName', project, ''),
+    tag('MDBName', `/${project}`, ''),
+    tag('TitleLine', 'UXML converted XML', ''),
+    '<Units>',
+    tag('DistanceUnits', 'mm', ''), tag('BoreUnits', 'mm', ''), tag('PressureUnits', 'kPa', ''), tag('TemperatureUnits', 'degC', ''),
+    tag('WeightUnits', 'kg', ''), tag('ForceUnits', 'newton', ''), tag('WallThicknessUnits', 'mm', ''), tag('FluidDensityUnits', 'kg/m3', ''),
+    '</Units>',
+    tag('RestrainOpenEnds', 'No', ''),
+    tag('AmbientTemperature', '21', ''),
+    '<Pipe>',
+    tag('FullName', `/${project}`, ''),
+    tag('Ref', `=UXML/${project}`, ''),
+  ];
+  for (const b of branches) {
+    const p = b.proc || {};
+    const temps = Array.from({ length: 9 }, (_, i) => tag(`Temperature${i + 1}`, i === 0 && p.t1 !== null && p.t1 !== undefined ? fmt(p.t1) : '-100000', ''));
+    const press = Array.from({ length: 9 }, (_, i) => tag(`Pressure${i + 1}`, i === 0 && p.p1 !== null && p.p1 !== undefined ? fmt(p.p1 * options.pressureFactor) : '0', ''));
+    lines.push('<Branch>', tag('Branchname', b.name, ''), '<Temperature>', ...temps, '</Temperature>', '<Pressure>', ...press, '</Pressure>',
+      tag('MaterialNumber', b.materialNumber ?? 0, ''), tag('InsulationDensity', p.insulDensity ?? 0, ''), tag('FluidDensity', p.fluidDensity ?? 0, ''));
+    for (const r of b.rows) {
+      lines.push('<Node>',
+        tag('NodeNumber', r.numbered ? r.number : -1),
+        tag('NodeName', r.name || ''),
+        tag('Endpoint', r.endpoint));
+      if (r.rigid) lines.push(tag('Rigid', r.rigid));
+      lines.push(
+        tag('ComponentType', r.type),
+        tag('Weight', r.weight ? fmt(r.weight) : 0),
+        tag('ComponentRefNo', r.refNo),
+        tag('ConnectionType', r.conn || ''),
+        tag('OutsideDiameter', r.od !== null && r.od !== undefined ? fmt(r.od) : ''),
+        tag('WallThickness', r.wall !== null && r.wall !== undefined ? fmt(r.wall) : ''),
+        tag('CorrosionAllowance', r.ca ?? 0));
+      if (r.alpha !== null && r.alpha !== undefined) lines.push(tag('AlphaAngle', fmt(r.alpha)));
+      lines.push(
+        tag('InsulationThickness', r.insul ?? 0),
+        tag('Position', posText(r.pos)),
+        tag('BendRadius', r.bendRadius ?? 0));
+      if (r.bendType !== undefined) lines.push(tag('BendType', r.bendType));
+      lines.push(tag('SIF', 0));
+      for (const rs of r.restraints || []) {
+        lines.push('        <Restraint>', tag('Type', rs.type, '          '), tag('Stiffness', rs.stiffness, '          '), tag('Gap', rs.gap, '          '), tag('Friction', rs.friction, '          '), '        </Restraint>');
+      }
+      lines.push('</Node>');
+    }
+    lines.push('</Branch>');
+  }
+  lines.push('</Pipe>', '</PipeStressExport>');
+  return `${lines.join('\n')}\n`;
+}
+
+const TRACE_COLUMNS = ['uxmlId', 'uxmlType', 'psiType', 'node', 'position', 'note'];
+export function uxmlPsiTraceToCsv(rows) {
+  return [TRACE_COLUMNS.join(','), ...(rows || []).map((row) => TRACE_COLUMNS.map((k) => `"${t(row?.[k]).replace(/"/g, '""')}"`).join(','))].join('\n');
+}
