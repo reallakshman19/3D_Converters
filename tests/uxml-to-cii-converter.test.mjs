@@ -17,10 +17,10 @@ const WT01 = join(root, 'tests/fixtures/uxml-cii/WT01_C2.uxml');
 const WT01_SHA256 = '1c0e054500db018a9daae0ae6b2bd31bb837131d436994ed80e4b70b1088d95c';
 
 // ---------- a tiny hand-made model with exact expected rows ----------
-const PROC = { 'TEMPERATURE-1': 200, 'PRESSURE-1': 1000, 'CORROSION-ALLOWANCE': 1, 'INSULATION-THICKNESS': 0, 'FLUID-DENSITY-KG-M3': 900 };
+const PROC = { 'TEMPERATURE-1': 200, 'PRESSURE-1': 1000, 'CORROSION-ALLOWANCE': 1, 'INSULATION-THICKNESS': 0, 'FLUID-DENSITY-KG-M3': 900, MATERIAL: 'A106-B' };
 const PIPE_CAT = JSON.stringify({ odMm: { sourceValue: 168.3 }, wallThicknessMm: { sourceValue: 7.11 } });
 function handDoc(edit = (d) => d) {
-  const d = { units: { coordinates: 'MM', pressure: 'kPa', temperature: 'C' }, components: [], anchors: [], ports: [], supports: [] };
+  const d = { units: { coordinates: 'MM', pressure: 'kPa', temperature: 'C', weight: 'KG' }, components: [], anchors: [], ports: [], supports: [] };
   const comp = (id, type, raw = {}) => d.components.push({ id, type, bore: 150, pipelineRef: 'HAND', rawAttributes: { ...PROC, ...raw } });
   const anchor = (cid, role, x, y, z) => { const id = `${cid}:${role}`; d.anchors.push({ id, componentId: cid, role, point: { x, y, z } }); return id; };
   const port = (cid, role, anchorRole, to) => d.ports.push({ id: `${cid}:${role}`, componentId: cid, role, anchorId: `${cid}:${anchorRole}`, connectsTo: to });
@@ -95,6 +95,122 @@ test('break checks: each fault is named and blocks the CII', () => {
   assert.match(pa.xmlText, /<Pressure1>1<\/Pressure1>/);
 });
 
+// ---------- round 1 review: each finding is named, or written right ----------
+const find = (d, id) => d.components.find((c) => c.id === id);
+const anc = (d, id) => d.anchors.find((a) => a.id === id);
+const sup = (d, id) => d.supports.find((s) => s.componentId === id);
+const run1 = (doc, opts) => convertUxmlToPsiXml(doc, { dateTime: 'x', ...opts });
+const codesOf = (r) => r.diagnostics.map((d) => `${d.severity}:${d.code}`);
+// Tee model: P1 -> T1 run -> P2; T1 branch -> flange F2 -> P5 (a smaller pipe).
+function teeDoc(edit = (d) => d) {
+  const d = handDoc((h) => {
+    h.components = h.components.filter((c) => ['P1', 'SA'].includes(c.id));
+    h.anchors = h.anchors.filter((a) => ['P1', 'SA'].includes(a.componentId));
+    h.ports = h.ports.filter((p) => p.componentId === 'P1');
+    h.supports = h.supports.filter((s) => s.componentId === 'SA');
+  });
+  const SMALL = JSON.stringify({ odMm: { sourceValue: 114.3 }, wallThicknessMm: { sourceValue: 6.02 } });
+  const comp = (id, type, raw = {}) => d.components.push({ id, type, bore: 150, pipelineRef: 'HAND', rawAttributes: { ...PROC, ...raw } });
+  const anchor = (cid, role, x, y, z) => d.anchors.push({ id: `${cid}:${role}`, componentId: cid, role, point: { x, y, z } });
+  const port = (cid, role, anchorRole, to) => d.ports.push({ id: `${cid}:${role}`, componentId: cid, role, anchorId: `${cid}:${anchorRole}`, connectsTo: to });
+  d.ports.find((p) => p.id === 'P1:PIPE_END_2').connectsTo = 'T1:TEE_RUN_IN';
+  comp('T1', 'TEE'); anchor('T1', 'EP1', 1000, 0, 0); anchor('T1', 'CP', 1150, 0, 0); anchor('T1', 'EP2', 1300, 0, 0); anchor('T1', 'BP', 1150, 150, 0);
+  port('T1', 'TEE_RUN_IN', 'EP1', 'P1:PIPE_END_2'); port('T1', 'TEE_RUN_OUT', 'EP2', 'P2:PIPE_END_1'); port('T1', 'TEE_BRANCH_OUT', 'BP', 'F2:FLANGE_END_1');
+  comp('P2', 'PIPE', { 'CATALOGUE-FIELD-SOURCES': PIPE_CAT }); anchor('P2', 'EP1', 1300, 0, 0); anchor('P2', 'EP2', 2000, 0, 0);
+  port('P2', 'PIPE_END_1', 'EP1', 'T1:TEE_RUN_OUT'); port('P2', 'PIPE_END_2', 'EP2', 'ENDPOINT');
+  comp('F2', 'FLANGE', { WEIGHT: 5 }); anchor('F2', 'EP1', 1150, 150, 0); anchor('F2', 'EP2', 1150, 250, 0);
+  port('F2', 'FLANGE_END_1', 'EP1', 'T1:TEE_BRANCH_OUT'); port('F2', 'FLANGE_END_2', 'EP2', 'P5:PIPE_END_1');
+  comp('P5', 'PIPE', { 'CATALOGUE-FIELD-SOURCES': SMALL }); anchor('P5', 'EP1', 1150, 250, 0); anchor('P5', 'EP2', 1150, 1050, 0);
+  port('P5', 'PIPE_END_1', 'EP1', 'F2:FLANGE_END_2'); port('P5', 'PIPE_END_2', 'EP2', 'ENDPOINT');
+  return edit(d) || d;
+}
+// Straight model: P1 and P3 meet in line at (2000,0,0) with no elbow (P3 re-routed along X).
+const straight = (edit = () => {}) => handDoc((d) => {
+  d.components = d.components.filter((c) => c.id !== 'E1');
+  d.anchors = d.anchors.filter((a) => a.componentId !== 'E1');
+  anc(d, 'P3:EP2').point = { x: 3000, y: 0, z: 0 };
+  anc(d, 'SG:SUPPORT_POINT').point = { x: 2600, y: 0, z: 0 }; sup(d, 'SG').hostCandidates[0].stationMm = 600;
+  edit(d);
+});
+
+test('review r1 B2/B3: a corner with no elbow, a section change at a joint, missing coordinates', () => {
+  assert.deepEqual(codesOf(run1(straight())), []);
+  const noElbow = run1(handDoc((d) => { d.components = d.components.filter((c) => c.id !== 'E1'); d.anchors = d.anchors.filter((a) => a.componentId !== 'E1'); }));
+  assert.ok(codesOf(noElbow).includes('error:UXML_CII_CORNER_WITHOUT_ELBOW'));
+  const step = run1(straight((d) => { find(d, 'P3').rawAttributes['CATALOGUE-FIELD-SOURCES'] = JSON.stringify({ odMm: { sourceValue: 114.3 }, wallThicknessMm: { sourceValue: 6.02 } }); }));
+  assert.ok(codesOf(step).includes('error:UXML_CII_SECTION_CHANGE_AT_PIPE_JOINT'));
+  for (const v of [null, undefined, '']) {
+    const elbowPt = run1(handDoc((d) => { anc(d, 'E1:EP2').point.y = v; }));
+    assert.ok(codesOf(elbowPt).includes('error:UXML_CII_ANCHOR_MISSING'), `elbow y=${v}`);
+    assert.doesNotMatch(elbowPt.xmlText, /NaN/);
+    const supPt = run1(handDoc((d) => { anc(d, 'SG:SUPPORT_POINT').point.y = v; }));
+    assert.ok(codesOf(supPt).includes('error:UXML_CII_SUPPORT_NOT_HOSTED'), `support y=${v}`);
+  }
+});
+
+test('review r1 B4/M1: a tee branch that starts with a flange takes the branch pipe section; a loop blocks', () => {
+  const r = run1(teeDoc());
+  assert.deepEqual(codesOf(r), []);
+  const branch2 = r.xmlText.split('<Branch>')[2];
+  const b2 = rows(branch2).map((x) => [x.type, x.ep, x.node, x.pos, x.od]);
+  assert.deepEqual(b2, [['BRAN', 1, 20, '1150 0 0', '114.3'], ['FLAN', 1, 40, '1150 150 0', '114.3'], ['FLAN', 2, 50, '1150 250 0', '114.3'], ['BRAN', 2, 60, '1150 1050 0', '114.3']]);
+  assert.ok([...branch2.matchAll(/<WallThickness>([^<]*)</g)].every((m) => m[1] === '6.02'));
+  // A branch that runs back into the main route is a closed loop: blocked, not cut short.
+  const loop = run1(teeDoc((d) => { d.ports.find((p) => p.id === 'P5:PIPE_END_2').connectsTo = 'P2:PIPE_END_2'; }));
+  assert.ok(codesOf(loop).includes('error:UXML_CII_LOOP_NOT_SUPPORTED'), codesOf(loop).join());
+  assert.equal(loop.releaseBlocked, true);
+});
+
+test('review r1 M2/M3/M4/M6/N4/N5/N9: open ends, missing values, units, material, numbering, islands', () => {
+  const nullEnd = run1(handDoc((d) => { d.ports.find((p) => p.id === 'P3:PIPE_END_2').connectsTo = null; }));
+  assert.deepEqual(codesOf(nullEnd), ['warning:UXML_CII_PORT_NOT_CONNECTED']);
+  assert.deepEqual(rows(nullEnd.xmlText).at(-1), rows(run1(handDoc()).xmlText).at(-1));
+  const has = (edit, code, opts) => { const r = run1(handDoc(edit), opts); assert.ok(codesOf(r).includes(code), `${code}: ${codesOf(r).join()}`); return r; };
+  has((d) => { find(d, 'P2').rawAttributes['CATALOGUE-FIELD-SOURCES'] = JSON.stringify({ odMm: { sourceValue: 168.3 } }); }, 'error:UXML_CII_PIPE_WALL_MISSING');
+  has((d) => { delete find(d, 'F1').rawAttributes.WEIGHT; }, 'error:UXML_CII_RIGID_WEIGHT_MISSING');
+  const noP = has((d) => { for (const c of d.components) delete c.rawAttributes['PRESSURE-1']; }, 'warning:UXML_CII_PROCESS_VALUE_MISSING');
+  assert.equal(noP.releaseBlocked, false);
+  has((d) => { d.units.weight = 'LB'; }, 'error:UXML_CII_WEIGHT_UNIT_NOT_KG');
+  has((d) => { delete d.units.pressure; }, 'warning:UXML_CII_UNIT_ASSUMED');
+  has((d) => { find(d, 'P1').rawAttributes.MATERIAL = 'A312-TP316L'; }, 'error:UXML_CII_MATERIAL_NOT_MAPPED');
+  assert.match(run1(handDoc()).xmlText, /<MaterialNumber>1<\/MaterialNumber>/);
+  has(undefined, 'error:UXML_CII_NODE_NUMBERING_INVALID', { nodeStep: 0 });
+  has(undefined, 'error:UXML_CII_NODE_NUMBERING_INVALID', { nodeStep: '-10' });
+  has((d) => { d.components.push({ id: 'P9', type: 'PIPE', bore: 150, rawAttributes: { ...PROC, 'CATALOGUE-FIELD-SOURCES': PIPE_CAT } });
+    d.anchors.push({ id: 'P9:EP1', componentId: 'P9', role: 'EP1', point: { x: 0, y: 5000, z: 0 } }, { id: 'P9:EP2', componentId: 'P9', role: 'EP2', point: { x: 500, y: 5000, z: 0 } });
+    d.ports.push({ id: 'P9:PIPE_END_1', componentId: 'P9', role: 'PIPE_END_1', anchorId: 'P9:EP1', connectsTo: 'ENDPOINT' }, { id: 'P9:PIPE_END_2', componentId: 'P9', role: 'PIPE_END_2', anchorId: 'P9:EP2', connectsTo: 'ENDPOINT' }); }, 'error:UXML_CII_ISLAND');
+  // An empty raw attribute does not hide the derived value.
+  const derived = run1(handDoc((d) => { const f = find(d, 'F1'); f.rawAttributes.WEIGHT = ''; f.derived = { engineeringAttributes: { WEIGHT: 12 } }; }));
+  assert.deepEqual(codesOf(derived), []);
+  assert.match(derived.xmlText, /<ComponentType>FLAN<\/ComponentType>\s*<Weight>12<\/Weight>/);
+});
+
+test('review r1 M5/M7/M8: restraint directions, support points on the axis, supports in a bend zone', () => {
+  const types = (r) => rows(r.xmlText).flatMap((x) => x.restraints.map((s) => `${x.node}:${s.split('@')[0]}`));
+  const has = (edit, code) => { const r = run1(handDoc(edit)); assert.ok(codesOf(r).includes(code), `${code}: ${codesOf(r).join()}`); return r; };
+  has((d) => { Object.assign(sup(d, 'SR').restraint, { frame: 'GLOBAL', direction: 'X' }); }, 'error:UXML_CII_RESTRAINT_DIRECTION_NOT_WRITTEN');
+  has((d) => { Object.assign(sup(d, 'SG').restraint, { frame: 'PIPE', direction: 'AXIAL' }); }, 'error:UXML_CII_RESTRAINT_DIRECTION_NOT_WRITTEN');
+  has((d) => { sup(d, 'SR').restraint.stiffness = 5000; }, 'error:UXML_CII_RESTRAINT_STIFFNESS_NOT_WRITTEN');
+  const twoWay = run1(handDoc((d) => { Object.assign(sup(d, 'SR').restraint, { frame: 'GLOBAL', direction: 'Z', unilateral: false }); }));
+  assert.deepEqual(types(twoWay), ['10:ANC', '20:Y', '60:GUI']);
+  // A bottom-of-pipe point is written on the centreline (warned); 3 m off blocks; a wrong station blocks.
+  const bop = run1(handDoc((d) => { anc(d, 'SR:SUPPORT_POINT').point.z = -84.15; }));
+  assert.deepEqual(codesOf(bop), ['warning:UXML_CII_SUPPORT_POINT_OFF_AXIS']);
+  assert.equal(rows(bop.xmlText)[1].pos, '500 0 0');
+  has((d) => { anc(d, 'SR:SUPPORT_POINT').point.y = 3000; }, 'error:UXML_CII_SUPPORT_NOT_HOSTED');
+  has((d) => { sup(d, 'SR').hostCandidates[0].stationMm = 200; }, 'error:UXML_CII_SUPPORT_STATION_MISMATCH');
+  // Bend zone of E1 (radius 200): tangent points (1800,0,0) and (2000,200,0), corner (2000,0,0).
+  const addSup = (d, id, host, station, p) => { d.components.push({ id, type: 'SUPPORT', rawAttributes: {} }); d.anchors.push({ id: `${id}:SUPPORT_POINT`, componentId: id, role: 'SUPPORT_POINT', point: { x: p[0], y: p[1], z: p[2] } });
+    d.supports.push({ id: `${id}:SUPPORT`, componentId: id, supportAnchorId: `${id}:SUPPORT_POINT`, supportKind: 'REST', hostCandidates: [{ componentId: host, stationMm: station }], restraint: { kind: 'REST' } }); };
+  has((d) => addSup(d, 'SZ', 'P2', 800, [1900, 0, 0]), 'error:UXML_CII_POINT_IN_BEND');
+  has((d) => addSup(d, 'SZ', 'P3', 100, [2000, 100, 0]), 'error:UXML_CII_POINT_IN_BEND');
+  const onCorner = run1(handDoc((d) => addSup(d, 'SZ', 'P2', 900, [2000, 0, 0])));
+  assert.deepEqual(codesOf(onCorner), []);
+  assert.deepEqual(types(onCorner), ['10:ANC', '20:+Y', '50:+Y', '60:GUI']);
+  const atTangent = run1(handDoc((d) => addSup(d, 'SZ', 'P2', 700, [1800, 0, 0])));
+  assert.deepEqual(codesOf(atTangent), []);
+});
+
 function wt01Doc() {
   // Hash with CR removed: a Windows checkout (core.autocrlf) adds CR to the stored LF bytes.
   const text = readFileSync(WT01, 'utf8').replace(/\r/g, '');
@@ -110,8 +226,11 @@ test('WT01_C2 editor export: every component placed; spring blocks by default', 
 
   const r = convertUxmlToPsiXml(doc, { sourceName: 'WT01_C2.uxml', allowUnwrittenSprings: true });
   assert.equal(r.releaseBlocked, false);
-  assert.deepEqual(r.summary, { components: 36, placedComponents: 36, branches: 4, rows: 52, numberedRows: 31, restraints: 11, errors: 0, warnings: 2 });
-  assert.deepEqual(r.diagnostics.map((d) => d.code).sort(), ['UXML_CII_OLET_READ_FROM_EP1_EP2', 'UXML_CII_RESTRAINT_KIND_NOT_WRITTEN']);
+  assert.deepEqual(r.summary, { components: 36, placedComponents: 36, branches: 4, rows: 52, numberedRows: 31, restraints: 11, errors: 0, warnings: 6 });
+  // Warnings name what is not carried in full: olet export, olet + 2 gasket weights, the spring, insulation density.
+  assert.deepEqual(r.diagnostics.map((d) => d.code).sort(), ['UXML_CII_INSULATION_DENSITY_REPLACED', 'UXML_CII_OLET_READ_FROM_EP1_EP2', 'UXML_CII_RESTRAINT_KIND_NOT_WRITTEN',
+    'UXML_CII_WEIGHT_NOT_CARRIED', 'UXML_CII_WEIGHT_NOT_CARRIED', 'UXML_CII_WEIGHT_NOT_CARRIED']);
+  assert.equal((r.xmlText.match(/<MaterialNumber>1<\/MaterialNumber>/g) || []).length, 4);
   const traced = new Set(r.trace.map((x) => x.uxmlId));
   for (const c of doc.components) assert.ok(traced.has(c.id), `trace lacks ${c.id}`);
   const olet = r.trace.find((x) => x.uxmlType === 'OLET');
@@ -181,6 +300,26 @@ test('registry: "UXML <-> CII" sits after XML->CII(2019); a .cii input names sta
   assert.equal(blocked.ok, false);
   assert.deepEqual(blocked.outputs.map((o) => o.name), ['WT01_C2_uxml_cii.audit.json', 'WT01_C2_uxml_cii.trace.csv']);
   assert.equal(JSON.parse(blocked.outputs[0].text).diagnostics.filter((d) => d.severity === 'error')[0].uxmlId, 'S-06');
+});
+
+test('registry success path (review r1 B1/N7): the worker gets the UXML values, not enrichment defaults', async () => {
+  const { getConverterById } = await imp('tabs/model-converters/converter-registry.js');
+  const conv = getConverterById('uxml_cii');
+  const jobs = [];
+  const workerRunner = { runJob: async (job) => { jobs.push(job); return { outputs: [{ name: 'WT01_C2_uxml.cii', text: '#$ VERSION' }, { name: 'extra.log', text: '' }] }; } };
+  const input = [{ role: 'primary', name: 'WT01_C2.uxml', bytes: readFileSync(WT01) }];
+  const ok = await conv.run({ inputFiles: input, options: { ...conv.defaults, allowUnwrittenSprings: true }, workerRunner, setStatus: () => {} });
+  assert.equal(ok.ok, true); assert.equal(ok.blocked, false);
+  assert.deepEqual(ok.outputs.map((o) => o.name), ['WT01_C2_uxml.cii', 'WT01_C2_uxml.psi.xml', 'WT01_C2_uxml_cii.trace.csv', 'WT01_C2_uxml_cii.audit.json', 'extra.log']);
+  assert.equal(jobs.length, 1);
+  assert.equal(jobs[0].converterId, 'xml_to_cii');
+  assert.equal(jobs[0].options.createEnrichedXml, false);
+  const sent = new TextDecoder().decode(jobs[0].inputFiles[0].bytes);
+  assert.equal(sent, ok.outputs[1].text, 'the worker gets the PSI XML unchanged');
+  const first = sent.split('<Branch>')[1];
+  for (const re of [/<Pressure1>1500<\/Pressure1>/, /<Temperature1>250<\/Temperature1>/, /<FluidDensity>1000<\/FluidDensity>/, /<WallThickness>8\.18<\/WallThickness>/, /<CorrosionAllowance>1\.5<\/CorrosionAllowance>/]) assert.match(first, re);
+  const none = await conv.run({ inputFiles: input, options: { ...conv.defaults, allowUnwrittenSprings: true }, workerRunner: { runJob: async () => ({ outputs: [] }) }, setStatus: () => {} });
+  assert.equal(none.ok, false); assert.equal(none.blocked, true);
 });
 
 test('docs mirror carries the same converter files', () => {

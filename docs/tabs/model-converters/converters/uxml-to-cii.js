@@ -6,7 +6,10 @@ import { decodeTextUtf8, encodeTextUtf8, baseNameWithoutExtension } from '../cor
 /**
  * Runs "UXML <-> CII". Direction is taken from the file.
  * Parameters: converter context with a primary .uxml (stage 1) file; extras.xmlToCiiDefaults
- *   are the XML->CII(2019) defaults so the CII step runs exactly as that entry does.
+ *   are the XML->CII(2019) defaults. The CII step runs without that entry's browser
+ *   enrichment (createEnrichedXml false): the enrichment replaces process data, wall and
+ *   corrosion allowance from line lists or fixed defaults, and the PSI XML already
+ *   carries the UXML's own values.
  * Outputs: CII (from the XML->CII(2019) engine), the PSI116 XML it was made from,
  *   a trace CSV (UXML id -> PSI row/node) and an audit JSON.
  * Fallback: none. Any error in the UXML->PSI step blocks the CII; the audit and
@@ -73,7 +76,7 @@ export async function run(context, extras = {}) {
     ...context,
     converterId: 'xml_to_cii',
     inputFiles: [{ role: 'primary', name: psiName, bytes: encodeTextUtf8(result.xmlText) }],
-    options: { ...(extras.xmlToCiiDefaults || {}), ...functionOptions(options) },
+    options: { ...(extras.xmlToCiiDefaults || {}), ...functionOptions(options), createEnrichedXml: false },
   });
   const engineOutputs = Array.isArray(ciiResponse?.outputs) ? ciiResponse.outputs : [];
   const ciiOutputs = engineOutputs.filter((o) => /\.cii$/i.test(o?.name || ''));
@@ -83,6 +86,7 @@ export async function run(context, extras = {}) {
   return {
     ...ciiResponse,
     ok: ciiOutputs.length > 0,
+    blocked: ciiOutputs.length === 0,
     outputs: [
       ...ciiOutputs,
       { name: psiName, text: result.xmlText, mime: 'application/xml;charset=utf-8' },

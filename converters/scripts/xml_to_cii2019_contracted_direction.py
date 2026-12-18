@@ -437,9 +437,9 @@ def _contract_short_element_nodes(
     """Contract short positive-node spans while preserving component owners.
 
     preserve_rigid_weight_owners is accepted so this stays a drop-in for
-    base._drop_short_element_nodes (which gained it in 9d6feae26); the
-    contraction below already keeps the owning component by merging, so the
-    flag does not change the result.
+    base._drop_short_element_nodes (callers pass it since f2cc9d3fa, #814)
+    and is otherwise ignored: the contraction below keeps the owning component
+    by merging. Checked on WT01_C2: honouring the flag gives the same CII.
     """
     new_branches: list[base.XmlBranch] = []
     shared = _shared_node_numbers(branches)
