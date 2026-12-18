@@ -13,6 +13,8 @@ const copy=x=>structuredClone(x);
 const plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 export function equalInputs(a,b){if(a===b)return true;if(Array.isArray(a)&&Array.isArray(b))return a.length===b.length&&a.every((x,i)=>equalInputs(x,b[i]));if(plain(a)&&plain(b)){const ak=Object.keys(a).sort(),bk=Object.keys(b).sort();return equalInputs(ak,bk)&&ak.every(k=>equalInputs(a[k],b[k]));}return false;}
 export function mechanismLinks(f){const by={annulus:['pipe','wall'],split:['membrane','ring'],normal:['bolt','bolt'],friction:['slip','slip'],vector:['slip','slip'],penalty:['slip','torque'],installation:['bolt','slip'],augmented:['slip','slip'],constraint:['slip','reversal']};const region=f.input?.region,model=f.input?.model;const pair=f.module==='local'?({ear:['ear','ear'],web:['web','beam'],weld:['weld','weld']})[region]:f.module==='joint'?({hole:['ligament','hole'],gusset:['web','gusset'],fillet:['weld','weld']})[model]:by[f.module];if(!pair)return null;const key=tab(f.module),card=failureData[key]?.cards.find(x=>x[0]===pair[1]);return {method:pair[0],card:pair[1],workspace:key,title:advanced[f.module]?.[0]??card?.[1]??pair[1],section:section[f.module]??null};}
+// The registered case port of one check, for the All inputs tab (same apply/solve the benchmark replay uses).
+export function templatePort(doc,id){return state(doc).ports.get(id);}
 export function connectBenchmarkReport(doc,fn){state(doc).openReport=fn;}
 export function openBenchmarkReport(doc,filter){const s=state(doc);doc.querySelector('[data-workspace-tab="empirical-fea"]')?.click();s.openReport?.(filter);}
 export function connectWorkbookBenchmark(doc,api){state(doc).workbook=api;}

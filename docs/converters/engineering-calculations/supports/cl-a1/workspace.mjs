@@ -11,6 +11,7 @@ import {setupJointContinuum} from './joint-continuum-view.mjs';
 import {setupFrictionContinuum} from './friction-continuum-view.mjs';
 import {setupLocalContinuum} from './local-continuum-view.mjs';
 import {setupFEAGuide} from './fea-guide.mjs';
+import {setupFEAMaster} from './fea-master-view.mjs';
 import {renderMethodology} from './methodology-view.mjs';
 import {renderStructuralCriteria} from './structural-criteria.mjs';
 import {setupContactContinuum} from './contact-continuum-view.mjs';
@@ -264,6 +265,8 @@ setupVectorFriction(document,()=>state);
 setupLocalContinuum(document,()=>state);
 setupJointContinuum(document,()=>state);
 setupFEAGuide(document);
+const useAllHistory=nps=>{const r=applyAllHistory(state,library,{nps,blankBand});if(r.ok){stale();render();try{renderResult();}catch(error){r.message+=' Calculation could not finish: '+error.message;}}return r;};
+setupFEAMaster(document,{getDesign:()=>state,getLibrary:()=>library,useAllHistory});
 mountWorkbenchHandoff(document,()=>state);
 let previousBenchmarkDesign=null;
 setupWorkbookBenchmarks(document,{
@@ -276,7 +279,7 @@ setupWorkbookBenchmarks(document,{
  canRestore:()=>!!previousBenchmarkDesign,getDesign:()=>state,getResult:()=>result
 });
 setupEmpiricalFEABenchmarks(document);
-setupWorkspaceUI(document,{getDesign:()=>state,getLibrary:()=>library,getNominalSizes:()=>nominalSizes,getNominalSizeState:()=>nominalSizeState,chooseNominalSize:(band,value)=>{state.bands[band].nominalSizeHint=value;},useAllHistory:nps=>{const r=applyAllHistory(state,library,{nps,blankBand});if(r.ok){stale();render();try{renderResult();}catch(error){r.message+=' Calculation could not finish: '+error.message;}}return r;}});
+setupWorkspaceUI(document,{getDesign:()=>state,getLibrary:()=>library,getNominalSizes:()=>nominalSizes,getNominalSizeState:()=>nominalSizeState,chooseNominalSize:(band,value)=>{state.bands[band].nominalSizeHint=value;},useAllHistory});
 document.addEventListener('fea-receipt-change',queueIllustrations);
 const included=$('embedded-source-library');
 if(included){
