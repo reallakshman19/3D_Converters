@@ -1,4 +1,5 @@
 /* Actual displacement-driven progressive seat paths, including previous partial paths. */
+const reference='converters/engineering-calculations/supports/pu-a1-fea-core/r10-reference.html';/* R10 solvers retired (fea-core); this receipt probes R10 internals, so it runs on the frozen R10 reference. */
 const fs=require('node:fs'),cp=require('node:child_process'),app="converters/engineering-calculations/supports/pu-a1-r10.html",base="2514ebcc7c935850057ddb06e47b01375ff38175";
 const severe=function severe(current,baseline,fixture){
  const clone=x=>JSON.parse(JSON.stringify(x)),ex=(h,id)=>h.match(new RegExp('<script[^>]*id="'+id+'"[^>]*>([\\s\\S]*?)<\\/script>'))[1],rg=h=>new Function("self","structuredClone",ex(h,"rg-worker-source")+"\nreturn RGSolver;")({},clone),a=rg(current),b=rg(baseline),cases=[],checks=[],test=(id,pass,detail)=>checks.push({id,pass:!!pass,detail});
@@ -21,4 +22,4 @@ const severe=function severe(current,baseline,fixture){
  test("G2-partial-contact checkpoint replay",p.status==="Paused at accepted stage"&&z.checkpointReplay?.ok&&norm(r)===norm(z),z.checkpointReplay);
  return {schema:"progressive-displacement-1",scope:"Actual worker analytical verification, not measured accuracy",cases,transfers,checks,passed:checks.filter(c=>c.pass).length,total:checks.length};
 };
-const r=severe(fs.readFileSync(app,'utf8'),cp.execFileSync('git',['show',base+':'+app],{encoding:'utf8',maxBuffer:5000000}),JSON.parse(fs.readFileSync(__dirname+'/history-fixture.json','utf8')));console.log(JSON.stringify(r,null,2));if(r.passed!==r.total)process.exitCode=1;
+const r=severe(fs.readFileSync(reference,'utf8'),cp.execFileSync('git',['show',base+':'+app],{encoding:'utf8',maxBuffer:5000000}),JSON.parse(fs.readFileSync(__dirname+'/history-fixture.json','utf8')));console.log(JSON.stringify(r,null,2));if(r.passed!==r.total)process.exitCode=1;

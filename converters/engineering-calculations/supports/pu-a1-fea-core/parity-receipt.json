@@ -1,24 +1,34 @@
 {
-  "schema": "PU-A1-fea-core-parity-receipt.v1",
-  "authority": "R10 built-in solver is the reference and stays the result of record. Oracle class: implementation-coupled equivalence; not physical validation.",
+  "schema": "PU-A1-fea-core-parity-receipt.v2",
+  "authority": "fea-core is the PU-A1 solver of record. R10 (frozen copy of commit 7673b3e) is the reference it is compared with. Oracle class: implementation-coupled equivalence; not physical validation.",
   "app": {
     "path": "converters/engineering-calculations/supports/pu-a1-r10.html",
-    "r10WorkerSha256": "da21fccfc6986b2b60f99db902117f3ac6dbd0ba96f58e1a4f1dbe75207c1241"
+    "workerSha256": "346e56121d1b1c437625b8ef2679d97dbecea3ce8d04b20f3b616da02960e77b"
+  },
+  "reference": {
+    "path": "converters/engineering-calculations/supports/pu-a1-fea-core/r10-reference.html",
+    "commit": "7673b3e",
+    "sha256": {
+      "rg-worker-source": "da21fccfc6986b2b60f99db902117f3ac6dbd0ba96f58e1a4f1dbe75207c1241",
+      "pl-worker-source": "ded8c27553b0a9b7ad7b3c94cccf959952495a6109b1a87a547607520cebd943",
+      "pl-math-source": "6173930f2e96c9b92cdfd0b4495385d952eed91013039410b87abd5aea165f86",
+      "pl-coupled-source": "9ec4278691051b1e65a7f7fa2e31203a33831a11b79a6b84d99c94ec4bf2230c"
+    }
   },
   "engine": {
     "bundle": {
       "engine": "fea-core",
-      "version": "0.4.1",
+      "version": "0.6.0",
       "repository": "reallakshman19/Advanced_Analysis",
-      "commit": "03dfbddc6d47b4723c3e6da200f80add030e8e98",
+      "commit": "7cc1267a37730616557b05977adb2aca02322b1a",
       "entry": "adapters/pu-a1/run.js"
     },
     "adapter": {
       "id": "fea-core-adapter-pu-a1-ubolt",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "source": "PU-A1 R10 RG-01 (3D_Converters PR460 pu-a1-r10.html; coupled and progressive seat from head beb1680; terminal biaxial screen event from head 4c66f4f)"
     },
-    "classicSha256": "6de2b4f018f1486272d8ed0375fa152a5faf6d2c5ff8a9da5f401569a246de4d"
+    "classicSha256": "a3880d5c4c21d5c0783ba831e66729e07be72492d8085b49a968bd9bd31776cc"
   },
   "stepFields": [
     "stage",
@@ -58,6 +68,28 @@
     "slipping",
     "frictionSlipping"
   ],
+  "preloadFields": {
+    "exact": [
+      "termination",
+      "completed",
+      "strengthExceeded",
+      "cutbacks",
+      "kind"
+    ],
+    "tolerance": {
+      "F": 0.001,
+      "F0": 0.001,
+      "target": 0.001,
+      "angle": 0.000001,
+      "dx": 0.000001,
+      "initialDraw": 0.000001,
+      "finalDraw": 0.000001,
+      "torque": 0.1,
+      "maxStress": 0.0001,
+      "targetError_pct": 0.000001
+    },
+    "installedStateForces_N": 0.001
+  },
   "result": "PASS",
   "failedCases": [],
   "cases": [
@@ -67,8 +99,6 @@
       "expected": "PASS",
       "note": null,
       "status": "PASS",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -115,8 +145,6 @@
       "expected": "PASS",
       "note": null,
       "status": "PASS",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -163,8 +191,6 @@
       "expected": "PASS",
       "note": null,
       "status": "PASS",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -211,8 +237,6 @@
       "expected": "PASS",
       "note": null,
       "status": "PASS",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -259,8 +283,6 @@
       "expected": "PASS",
       "note": null,
       "status": "PASS",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -307,8 +329,6 @@
       "expected": "PASS",
       "note": null,
       "status": "PASS",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -355,8 +375,6 @@
       "expected": "PASS",
       "note": null,
       "status": "PASS",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -403,8 +421,6 @@
       "expected": "PASS",
       "note": null,
       "status": "PASS",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -451,8 +467,6 @@
       "expected": "PASS",
       "note": null,
       "status": "PASS",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -499,8 +513,6 @@
       "expected": "PASS",
       "note": null,
       "status": "PASS",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -547,8 +559,6 @@
       "expected": "PASS",
       "note": null,
       "status": "PASS",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -595,8 +605,6 @@
       "expected": "PASS",
       "note": null,
       "status": "PASS",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -643,8 +651,6 @@
       "expected": "PASS",
       "note": null,
       "status": "PASS",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -691,8 +697,6 @@
       "expected": "PASS",
       "note": null,
       "status": "PASS",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -739,8 +743,6 @@
       "expected": "PASS",
       "note": "No strip or rod stiffness entered: R10 keeps the rigid axial seat and warns; fea-core does the same.",
       "status": "PASS",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -787,8 +789,6 @@
       "expected": "PASS",
       "note": "No strip or rod stiffness entered: R10 keeps the rigid axial seat and warns; fea-core does the same.",
       "status": "PASS",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -835,8 +835,6 @@
       "expected": "PASS",
       "note": null,
       "status": "PASS",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -885,8 +883,6 @@
       "expected": "PASS",
       "note": null,
       "status": "PASS",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -935,8 +931,6 @@
       "expected": "PASS",
       "note": null,
       "status": "PASS",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -985,8 +979,6 @@
       "expected": "PASS",
       "note": null,
       "status": "PASS",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -1035,8 +1027,6 @@
       "expected": "PASS",
       "note": null,
       "status": "PASS",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -1085,8 +1075,6 @@
       "expected": "PASS",
       "note": null,
       "status": "PASS",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -1135,8 +1123,6 @@
       "expected": "PASS",
       "note": null,
       "status": "PASS",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -1185,8 +1171,6 @@
       "expected": "PASS",
       "note": null,
       "status": "PASS",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -1235,8 +1219,6 @@
       "expected": "PASS",
       "note": null,
       "status": "PASS",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -1285,8 +1267,6 @@
       "expected": "PASS",
       "note": null,
       "status": "PASS",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -1335,8 +1315,6 @@
       "expected": "PASS",
       "note": null,
       "status": "PASS",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -1385,8 +1363,6 @@
       "expected": "FAIL",
       "note": "Same 250 steps, stages, active sets and cutbacks; at one rotation step the elastic energy and dissipation differ by 1.4e-5 N·mm (limit 1e-5) on about 500 N·mm, from round-off after R10's terminal biaxial screen event.",
       "status": "FAIL",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -1454,8 +1430,6 @@
       "expected": "FAIL",
       "note": "Soft seat with small opposed tilts: R10's seat solve does not resolve the first micrometre of seat travel, so the two solvers cut the first installation increment back a different number of times (R10 4, fea-core 5). Both end in the same state (fea-core's own test, PR 248).",
       "status": "FAIL",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -1595,8 +1569,6 @@
       "expected": "FAIL",
       "note": "Soft seat with small unequal tilts: same first-touch rounding as progressive-small-opposed; R10 takes 84 steps and 12 cutbacks, fea-core 72 and 6. Both end in the same state (fea-core's own test, PR 248).",
       "status": "FAIL",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -1736,8 +1708,6 @@
       "expected": "PASS",
       "note": null,
       "status": "PASS",
-      "reason": null,
-      "r10ResultUnchangedByShadow": true,
       "summary": {
         "r10Status": "Completed selected path",
         "feaCoreStatus": "Completed selected path",
@@ -1843,5 +1813,1039 @@
         "status": "FAIL"
       }
     ]
-  }
+  },
+  "preload": [
+    {
+      "path": "Rigid reference | seat none | preload target",
+      "status": "PASS",
+      "maxDifference": {
+        "F": 2.363253770454321e-8,
+        "F0": 3.623995326051954e-9,
+        "target": 0,
+        "angle": 1.7754686609805503e-12,
+        "dx": 9.867107131356079e-15,
+        "initialDraw": 1.0547118733938987e-14,
+        "finalDraw": 2.3314683517128287e-15,
+        "torque": 7.562395154536716e-11,
+        "maxStress": 4.899902705801651e-11,
+        "targetError_pct": 1.5755025136362136e-9,
+        "installedState.forces": 2.363253770454321e-8
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Rigid reference | seat none | preload turn",
+      "status": "PASS",
+      "maxDifference": {
+        "F": 3.742798071471043e-9,
+        "F0": 3.623995326051954e-9,
+        "target": 0,
+        "angle": 0,
+        "dx": 0,
+        "initialDraw": 1.0547118733938987e-14,
+        "finalDraw": 1.0547118733938987e-14,
+        "torque": 1.1977085989656189e-11,
+        "maxStress": 5.3523407927968947e-11,
+        "targetError_pct": 0,
+        "installedState.forces": 3.742798071471043e-9
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Rigid reference | seat none | preload unknown",
+      "status": "PASS",
+      "maxDifference": {
+        "F": 0,
+        "F0": 0,
+        "target": 0,
+        "angle": 0,
+        "dx": 0,
+        "initialDraw": 0,
+        "finalDraw": 0,
+        "torque": 0,
+        "maxStress": 0,
+        "targetError_pct": 0,
+        "installedState.forces": 0
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Rigid reference | seat none | RG replay of installed state, unchanged",
+      "status": "PASS",
+      "replay": {
+        "r10": true,
+        "page": true,
+        "r10ReceiptOnPage": true
+      },
+      "maxDifference": {
+        "payload_kN": 0,
+        "vertical_kN": 0,
+        "commandTorque_Nmm": 0,
+        "theta_deg": 2.2576148849678956e-12,
+        "tx": 2.4208207053538766e-12,
+        "ty": 1.3383461006100106e-12,
+        "leg_N": 0.000003259745653849677,
+        "rawLeg_N": 0.000003259745653849677,
+        "guideForce_N": 7.046446057756839e-7,
+        "seatGap_mm": 0,
+        "guideOffset_mm": 0,
+        "draw_mm": 1.3877787807814457e-17,
+        "maxStress_MPa": 3.6751448106997486e-8,
+        "memberStress_MPa": 0,
+        "upper_Nmm": 0.000007206437658169307,
+        "lower_Nmm": 9.651945447330945e-7,
+        "actuator_Nmm": 0,
+        "work_Nmm": 4.459792535271845e-10,
+        "energy_Nmm": 4.949214371663402e-10,
+        "dissipation_Nmm": 4.431709882978994e-17,
+        "forceError_N": 1.5405108319874574e-7,
+        "momentError_Nmm": 0.00000731189620362116,
+        "energy.work": 1.1823431123048067e-11,
+        "energy.recoverable": 1.0594192190183094e-10,
+        "energy.dissipation": 3.723271378365187e-17
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Rigid reference | seat none | RG replay of installed state, input changed",
+      "status": "PASS",
+      "replay": {
+        "r10": false,
+        "page": false,
+        "r10ReceiptOnPage": false
+      },
+      "maxDifference": {
+        "payload_kN": 0,
+        "vertical_kN": 0,
+        "commandTorque_Nmm": 0,
+        "theta_deg": 1.5311303657242203e-12,
+        "tx": 1.4282120408201648e-12,
+        "ty": 3.640962531470393e-12,
+        "leg_N": 0.000015827423112568795,
+        "rawLeg_N": 0.000015827423112568795,
+        "guideForce_N": 0.0000012517989844695876,
+        "seatGap_mm": 0,
+        "guideOffset_mm": 0,
+        "draw_mm": 2.6467335267899017e-11,
+        "maxStress_MPa": 9.61287334177996e-8,
+        "memberStress_MPa": 0,
+        "upper_Nmm": 0.0000105366125353612,
+        "lower_Nmm": 0.000001841988819251128,
+        "actuator_Nmm": 0.0006390747427689005,
+        "work_Nmm": 6.73933868711174e-8,
+        "energy_Nmm": 3.4028346362902084e-8,
+        "dissipation_Nmm": 7.480103421971172e-17,
+        "forceError_N": 2.531619302751503e-7,
+        "momentError_Nmm": 0.000639074736910042,
+        "energy.work": 1.2528289516922086e-10,
+        "energy.recoverable": 9.974598924600286e-11,
+        "energy.dissipation": 7.340756407253907e-17
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Rigid reference | seat coupled | preload target",
+      "status": "PASS",
+      "maxDifference": {
+        "F": 2.363253770454321e-8,
+        "F0": 3.623995326051954e-9,
+        "target": 0,
+        "angle": 1.7754686609805503e-12,
+        "dx": 9.867107131356079e-15,
+        "initialDraw": 1.0547118733938987e-14,
+        "finalDraw": 2.3314683517128287e-15,
+        "torque": 7.562395154536716e-11,
+        "maxStress": 4.899902705801651e-11,
+        "targetError_pct": 1.5755025136362136e-9,
+        "installedState.forces": 2.363253770454321e-8
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Rigid reference | seat coupled | preload turn",
+      "status": "PASS",
+      "maxDifference": {
+        "F": 3.742798071471043e-9,
+        "F0": 3.623995326051954e-9,
+        "target": 0,
+        "angle": 0,
+        "dx": 0,
+        "initialDraw": 1.0547118733938987e-14,
+        "finalDraw": 1.0547118733938987e-14,
+        "torque": 1.1977085989656189e-11,
+        "maxStress": 5.3523407927968947e-11,
+        "targetError_pct": 0,
+        "installedState.forces": 3.742798071471043e-9
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Rigid reference | seat coupled | preload unknown",
+      "status": "PASS",
+      "maxDifference": {
+        "F": 0,
+        "F0": 0,
+        "target": 0,
+        "angle": 0,
+        "dx": 0,
+        "initialDraw": 0,
+        "finalDraw": 0,
+        "torque": 0,
+        "maxStress": 0,
+        "targetError_pct": 0,
+        "installedState.forces": 0
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Rigid reference | seat coupled | RG replay of installed state, unchanged",
+      "status": "PASS",
+      "replay": {
+        "r10": true,
+        "page": true,
+        "r10ReceiptOnPage": true
+      },
+      "maxDifference": {
+        "payload_kN": 0,
+        "vertical_kN": 0,
+        "commandTorque_Nmm": 0,
+        "theta_deg": 2.2576148849678956e-12,
+        "tx": 2.4208207053538766e-12,
+        "ty": 1.3383461006100106e-12,
+        "leg_N": 0.000003259745653849677,
+        "rawLeg_N": 0.000003259745653849677,
+        "guideForce_N": 7.046446057756839e-7,
+        "seatGap_mm": 0,
+        "guideOffset_mm": 0,
+        "draw_mm": 1.3877787807814457e-17,
+        "maxStress_MPa": 3.6751448106997486e-8,
+        "memberStress_MPa": 0,
+        "upper_Nmm": 0.000007206437658169307,
+        "lower_Nmm": 9.651945447330945e-7,
+        "actuator_Nmm": 0,
+        "work_Nmm": 4.459792535271845e-10,
+        "energy_Nmm": 4.949214371663402e-10,
+        "dissipation_Nmm": 4.431709882978994e-17,
+        "forceError_N": 1.5405108319874574e-7,
+        "momentError_Nmm": 0.00000731189620362116,
+        "energy.work": 1.1823431123048067e-11,
+        "energy.recoverable": 1.0594192190183094e-10,
+        "energy.dissipation": 3.723271378365187e-17
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Rigid reference | seat coupled | RG replay of installed state, input changed",
+      "status": "PASS",
+      "replay": {
+        "r10": false,
+        "page": false,
+        "r10ReceiptOnPage": false
+      },
+      "maxDifference": {
+        "payload_kN": 0,
+        "vertical_kN": 0,
+        "commandTorque_Nmm": 0,
+        "theta_deg": 1.5311303657242203e-12,
+        "tx": 1.4282120408201648e-12,
+        "ty": 3.640962531470393e-12,
+        "leg_N": 0.000015827423112568795,
+        "rawLeg_N": 0.000015827423112568795,
+        "guideForce_N": 0.0000012517989844695876,
+        "seatGap_mm": 0,
+        "guideOffset_mm": 0,
+        "draw_mm": 2.6467335267899017e-11,
+        "maxStress_MPa": 9.61287334177996e-8,
+        "memberStress_MPa": 0,
+        "upper_Nmm": 0.0000105366125353612,
+        "lower_Nmm": 0.000001841988819251128,
+        "actuator_Nmm": 0.0006390747427689005,
+        "work_Nmm": 6.73933868711174e-8,
+        "energy_Nmm": 3.4028346362902084e-8,
+        "dissipation_Nmm": 7.480103421971172e-17,
+        "forceError_N": 2.531619302751503e-7,
+        "momentError_Nmm": 0.000639074736910042,
+        "energy.work": 1.2528289516922086e-10,
+        "energy.recoverable": 9.974598924600286e-11,
+        "energy.dissipation": 7.340756407253907e-17
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Rigid reference | seat progressive | preload target",
+      "status": "PASS",
+      "maxDifference": {
+        "F": 2.363253770454321e-8,
+        "F0": 3.623995326051954e-9,
+        "target": 0,
+        "angle": 1.7754686609805503e-12,
+        "dx": 9.867107131356079e-15,
+        "initialDraw": 1.0547118733938987e-14,
+        "finalDraw": 2.3314683517128287e-15,
+        "torque": 7.562395154536716e-11,
+        "maxStress": 4.899902705801651e-11,
+        "targetError_pct": 1.5755025136362136e-9,
+        "installedState.forces": 2.363253770454321e-8
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Rigid reference | seat progressive | preload turn",
+      "status": "PASS",
+      "maxDifference": {
+        "F": 3.742798071471043e-9,
+        "F0": 3.623995326051954e-9,
+        "target": 0,
+        "angle": 0,
+        "dx": 0,
+        "initialDraw": 1.0547118733938987e-14,
+        "finalDraw": 1.0547118733938987e-14,
+        "torque": 1.1977085989656189e-11,
+        "maxStress": 5.3523407927968947e-11,
+        "targetError_pct": 0,
+        "installedState.forces": 3.742798071471043e-9
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Rigid reference | seat progressive | preload unknown",
+      "status": "PASS",
+      "maxDifference": {
+        "F": 0,
+        "F0": 0,
+        "target": 0,
+        "angle": 0,
+        "dx": 0,
+        "initialDraw": 0,
+        "finalDraw": 0,
+        "torque": 0,
+        "maxStress": 0,
+        "targetError_pct": 0,
+        "installedState.forces": 0
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Rigid reference | seat progressive | RG replay of installed state, unchanged",
+      "status": "PASS",
+      "replay": {
+        "r10": true,
+        "page": true,
+        "r10ReceiptOnPage": true
+      },
+      "maxDifference": {
+        "payload_kN": 0,
+        "vertical_kN": 0,
+        "commandTorque_Nmm": 0,
+        "theta_deg": 2.2576148849678956e-12,
+        "tx": 2.4208207053538766e-12,
+        "ty": 1.3383461006100106e-12,
+        "leg_N": 0.000003259745653849677,
+        "rawLeg_N": 0.000003259745653849677,
+        "guideForce_N": 7.046446057756839e-7,
+        "seatGap_mm": 0,
+        "guideOffset_mm": 0,
+        "draw_mm": 1.3877787807814457e-17,
+        "maxStress_MPa": 3.6751448106997486e-8,
+        "memberStress_MPa": 0,
+        "upper_Nmm": 0.000007206437658169307,
+        "lower_Nmm": 9.651945447330945e-7,
+        "actuator_Nmm": 0,
+        "work_Nmm": 4.459792535271845e-10,
+        "energy_Nmm": 4.949214371663402e-10,
+        "dissipation_Nmm": 4.431709882978994e-17,
+        "forceError_N": 1.5405108319874574e-7,
+        "momentError_Nmm": 0.00000731189620362116,
+        "energy.work": 1.1823431123048067e-11,
+        "energy.recoverable": 1.0594192190183094e-10,
+        "energy.dissipation": 3.723271378365187e-17
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Rigid reference | seat progressive | RG replay of installed state, input changed",
+      "status": "PASS",
+      "replay": {
+        "r10": false,
+        "page": false,
+        "r10ReceiptOnPage": false
+      },
+      "maxDifference": {
+        "payload_kN": 0,
+        "vertical_kN": 0,
+        "commandTorque_Nmm": 0,
+        "theta_deg": 1.5311303657242203e-12,
+        "tx": 1.4282120408201648e-12,
+        "ty": 3.640962531470393e-12,
+        "leg_N": 0.000015827423112568795,
+        "rawLeg_N": 0.000015827423112568795,
+        "guideForce_N": 0.0000012517989844695876,
+        "seatGap_mm": 0,
+        "guideOffset_mm": 0,
+        "draw_mm": 2.6467335267899017e-11,
+        "maxStress_MPa": 9.61287334177996e-8,
+        "memberStress_MPa": 0,
+        "upper_Nmm": 0.0000105366125353612,
+        "lower_Nmm": 0.000001841988819251128,
+        "actuator_Nmm": 0.0006390747427689005,
+        "work_Nmm": 6.73933868711174e-8,
+        "energy_Nmm": 3.4028346362902084e-8,
+        "dissipation_Nmm": 7.480103421971172e-17,
+        "forceError_N": 2.531619302751503e-7,
+        "momentError_Nmm": 0.000639074736910042,
+        "energy.work": 1.2528289516922086e-10,
+        "energy.recoverable": 9.974598924600286e-11,
+        "energy.dissipation": 7.340756407253907e-17
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Rigid reference | seat ring | preload target",
+      "status": "PASS",
+      "maxDifference": {
+        "F": 5.341985342965927e-8,
+        "F0": 9.518623755866429e-8,
+        "target": 0,
+        "angle": 2.2247093056648737e-11,
+        "dx": 1.2359557821639555e-13,
+        "initialDraw": 1.023348072948238e-13,
+        "finalDraw": 2.1260770921571748e-14,
+        "torque": 1.709441477260043e-10,
+        "maxStress": 1.3974457147014618e-9,
+        "targetError_pct": 3.5613235619773976e-9,
+        "installedState.forces": 5.341985342965927e-8
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Rigid reference | seat ring | preload turn",
+      "status": "PASS",
+      "maxDifference": {
+        "F": 9.518623755866429e-8,
+        "F0": 9.518623755866429e-8,
+        "target": 0,
+        "angle": 0,
+        "dx": 0,
+        "initialDraw": 1.023348072948238e-13,
+        "finalDraw": 1.023348072948238e-13,
+        "torque": 3.045959040548496e-10,
+        "maxStress": 1.5996448610167135e-10,
+        "targetError_pct": 0,
+        "installedState.forces": 9.518623755866429e-8
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Rigid reference | seat ring | preload unknown",
+      "status": "PASS",
+      "maxDifference": {
+        "F": 0,
+        "F0": 0,
+        "target": 0,
+        "angle": 0,
+        "dx": 0,
+        "initialDraw": 0,
+        "finalDraw": 0,
+        "torque": 0,
+        "maxStress": 0,
+        "targetError_pct": 0,
+        "installedState.forces": 0
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Rigid reference | seat ring | RG replay of installed state, unchanged",
+      "status": "PASS",
+      "replay": {
+        "r10": true,
+        "page": true,
+        "r10ReceiptOnPage": true
+      },
+      "maxDifference": {
+        "payload_kN": 0,
+        "vertical_kN": 0,
+        "commandTorque_Nmm": 0,
+        "theta_deg": 1.6072037364173175e-12,
+        "tx": 1.4621416057070125e-12,
+        "ty": 2.7887692155559307e-12,
+        "leg_N": 0.000003284495733169024,
+        "rawLeg_N": 0.000003284495733169024,
+        "guideForce_N": 0.0000016469875845359638,
+        "seatGap_mm": 0,
+        "guideOffset_mm": 0,
+        "draw_mm": 2.7755575615628914e-17,
+        "maxStress_MPa": 2.8839956200954475e-8,
+        "memberStress_MPa": 0,
+        "upper_Nmm": 0.000012243819583090954,
+        "lower_Nmm": 0.0000011663958048302447,
+        "actuator_Nmm": 0,
+        "work_Nmm": 3.403215487196576e-10,
+        "energy_Nmm": 3.14742010232294e-10,
+        "dissipation_Nmm": 5.471547866963223e-17,
+        "forceError_N": 3.2601370026119115e-7,
+        "momentError_Nmm": 0.000012639813570913816,
+        "energy.work": 3.369109435880091e-10,
+        "energy.recoverable": 2.6147972675971687e-10,
+        "energy.dissipation": 4.5265919838448055e-17
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Rigid reference | seat ring | RG replay of installed state, input changed",
+      "status": "PASS",
+      "replay": {
+        "r10": false,
+        "page": false,
+        "r10ReceiptOnPage": false
+      },
+      "maxDifference": {
+        "payload_kN": 0,
+        "vertical_kN": 0,
+        "commandTorque_Nmm": 0,
+        "theta_deg": 2.142106587596504e-12,
+        "tx": 1.5643754195694692e-12,
+        "ty": 6.114830863879206e-12,
+        "leg_N": 0.000011250178431509994,
+        "rawLeg_N": 0.000011250178431509994,
+        "guideForce_N": 0.0000025008359898492927,
+        "seatGap_mm": 0,
+        "guideOffset_mm": 0,
+        "draw_mm": 2.024122536248285e-11,
+        "maxStress_MPa": 1.3937502529870471e-7,
+        "memberStress_MPa": 0,
+        "upper_Nmm": 0.000012139065802330151,
+        "lower_Nmm": 0.0000026221191546937916,
+        "actuator_Nmm": 0.00041301253873417856,
+        "work_Nmm": 5.034962669014931e-8,
+        "energy_Nmm": 3.313817842354183e-8,
+        "dissipation_Nmm": 2.1299679873724352e-17,
+        "forceError_N": 9.678830198724583e-7,
+        "momentError_Nmm": 0.00041301254954847247,
+        "energy.work": 3.2599700716673397e-10,
+        "energy.recoverable": 2.879119165299926e-10,
+        "energy.dissipation": 1.869914391318089e-17
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Flexible beam | seat none | preload target",
+      "status": "PASS",
+      "maxDifference": {
+        "F": 5.805532055092044e-9,
+        "F0": 5.892843546462245e-9,
+        "target": 0,
+        "angle": 4.11581879689038e-12,
+        "dx": 2.2863655413374318e-14,
+        "initialDraw": 2.6832702726409252e-14,
+        "finalDraw": 4.093947403305265e-15,
+        "torque": 1.857802800486752e-11,
+        "maxStress": 1.453237530313345e-10,
+        "targetError_pct": 3.8703547033946957e-10,
+        "installedState.forces": 5.805532055092044e-9
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Flexible beam | seat none | preload turn",
+      "status": "PASS",
+      "maxDifference": {
+        "F": 1.3259295883472078e-8,
+        "F0": 5.892843546462245e-9,
+        "target": 0,
+        "angle": 0,
+        "dx": 0,
+        "initialDraw": 2.6832702726409252e-14,
+        "finalDraw": 2.6832702726409252e-14,
+        "torque": 4.242961537670453e-11,
+        "maxStress": 3.526299252598619e-10,
+        "targetError_pct": 0,
+        "installedState.forces": 1.3259295883472078e-8
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Flexible beam | seat none | preload unknown",
+      "status": "PASS",
+      "maxDifference": {
+        "F": 0,
+        "F0": 0,
+        "target": 0,
+        "angle": 0,
+        "dx": 0,
+        "initialDraw": 0,
+        "finalDraw": 0,
+        "torque": 0,
+        "maxStress": 0,
+        "targetError_pct": 0,
+        "installedState.forces": 0
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Flexible beam | seat none | RG replay of installed state, unchanged",
+      "status": "PASS",
+      "replay": {
+        "r10": true,
+        "page": true,
+        "r10ReceiptOnPage": true
+      },
+      "maxDifference": {
+        "payload_kN": 0,
+        "vertical_kN": 0,
+        "commandTorque_Nmm": 0,
+        "theta_deg": 1.352938811330362e-12,
+        "tx": 1.270831855547383e-12,
+        "ty": 2.100257467940736e-12,
+        "leg_N": 0.0000033092453577410197,
+        "rawLeg_N": 0.0000033092453577410197,
+        "guideForce_N": 0.0000011583684624838497,
+        "seatGap_mm": 0,
+        "guideOffset_mm": 0,
+        "draw_mm": 1.3877787807814457e-17,
+        "maxStress_MPa": 4.9053124229203604e-8,
+        "memberStress_MPa": 1.3075069915657878e-9,
+        "upper_Nmm": 0.000012261168194527272,
+        "lower_Nmm": 7.59685406137578e-7,
+        "actuator_Nmm": 0,
+        "work_Nmm": 3.0036062526050955e-10,
+        "energy_Nmm": 3.778666268772213e-10,
+        "dissipation_Nmm": 1.0757759684341293e-16,
+        "forceError_N": 3.2171194780753756e-7,
+        "momentError_Nmm": 0.000013021055610185073,
+        "energy.work": 1.5022294519440038e-10,
+        "energy.recoverable": 1.6761703136580763e-10,
+        "energy.dissipation": 1.0394968572038423e-16
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Flexible beam | seat none | RG replay of installed state, input changed",
+      "status": "PASS",
+      "replay": {
+        "r10": false,
+        "page": false,
+        "r10ReceiptOnPage": false
+      },
+      "maxDifference": {
+        "payload_kN": 0,
+        "vertical_kN": 0,
+        "commandTorque_Nmm": 0,
+        "theta_deg": 1.658975149095021e-12,
+        "tx": 1.6071220959937293e-12,
+        "ty": 3.6343532350269214e-12,
+        "leg_N": 0.00001018266448227223,
+        "rawLeg_N": 0.00001018266448227223,
+        "guideForce_N": 9.154002853506427e-7,
+        "seatGap_mm": 0,
+        "guideOffset_mm": 0,
+        "draw_mm": 2.129676990314522e-11,
+        "maxStress_MPa": 8.214856350718946e-8,
+        "memberStress_MPa": 8.464846601441423e-10,
+        "upper_Nmm": 0.00000943592021940276,
+        "lower_Nmm": 7.280319209712616e-7,
+        "actuator_Nmm": 0.0007961000798987188,
+        "work_Nmm": 3.030103812307061e-8,
+        "energy_Nmm": 3.259855674286882e-8,
+        "dissipation_Nmm": 1.9293593233342633e-16,
+        "forceError_N": 5.928217271883524e-7,
+        "momentError_Nmm": 0.0007961000800377083,
+        "energy.work": 1.0842882147699129e-10,
+        "energy.recoverable": 1.1314682524243835e-10,
+        "energy.dissipation": 1.9383694069492603e-16
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Flexible beam | seat coupled | preload target",
+      "status": "PASS",
+      "maxDifference": {
+        "F": 1.1227712093386799e-8,
+        "F0": 9.576297088642605e-9,
+        "target": 0,
+        "angle": 3.582911745070305e-12,
+        "dx": 1.990074771640593e-14,
+        "initialDraw": 1.4183099139586375e-14,
+        "finalDraw": 7.077671781985373e-15,
+        "torque": 3.5928593433709466e-11,
+        "maxStress": 7.987210892679286e-11,
+        "targetError_pct": 7.485141395591199e-10,
+        "installedState.forces": 1.1227712093386799e-8
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Flexible beam | seat coupled | preload turn",
+      "status": "PASS",
+      "maxDifference": {
+        "F": 1.6942635738814715e-8,
+        "F0": 9.576297088642605e-9,
+        "target": 0,
+        "angle": 2.4980018054066022e-15,
+        "dx": 1.3877787807814457e-17,
+        "initialDraw": 1.4183099139586375e-14,
+        "finalDraw": 1.4183099139586375e-14,
+        "torque": 5.4216187095335044e-11,
+        "maxStress": 3.6216896148744127e-10,
+        "targetError_pct": 0,
+        "installedState.forces": 1.6942635738814715e-8
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Flexible beam | seat coupled | preload unknown",
+      "status": "PASS",
+      "maxDifference": {
+        "F": 0,
+        "F0": 0,
+        "target": 0,
+        "angle": 0,
+        "dx": 0,
+        "initialDraw": 0,
+        "finalDraw": 0,
+        "torque": 0,
+        "maxStress": 0,
+        "targetError_pct": 0,
+        "installedState.forces": 0
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Flexible beam | seat coupled | RG replay of installed state, unchanged",
+      "status": "PASS",
+      "replay": {
+        "r10": true,
+        "page": true,
+        "r10ReceiptOnPage": true
+      },
+      "maxDifference": {
+        "payload_kN": 0,
+        "vertical_kN": 0,
+        "commandTorque_Nmm": 0,
+        "theta_deg": 5.259807346613687e-13,
+        "tx": 6.19607230106789e-13,
+        "ty": 3.6438560502283224e-13,
+        "leg_N": 0.00000200005615624832,
+        "rawLeg_N": 0.00000200005615624832,
+        "guideForce_N": 9.411775465650862e-7,
+        "seatGap_mm": 0,
+        "guideOffset_mm": 0,
+        "draw_mm": 0,
+        "maxStress_MPa": 5.839922678774201e-8,
+        "memberStress_MPa": 4.757527705123721e-10,
+        "upper_Nmm": 0.0000032066636777017266,
+        "lower_Nmm": 6.900344260429847e-7,
+        "actuator_Nmm": 0,
+        "work_Nmm": 9.36495325731812e-11,
+        "energy_Nmm": 1.092246293410426e-10,
+        "dissipation_Nmm": 1.9333540819629704e-16,
+        "forceError_N": 6.744870352974006e-8,
+        "momentError_Nmm": 0.0000025166680375221517,
+        "seatFeedback.displacement_mm": 9.331702077730597e-13,
+        "seatFeedback.force_N": 2.0609832063200884e-8,
+        "energy.work": 6.87805368215777e-12,
+        "energy.recoverable": 3.1519675758318044e-11,
+        "energy.dissipation": 1.8284868185450075e-16
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Flexible beam | seat coupled | RG replay of installed state, input changed",
+      "status": "PASS",
+      "replay": {
+        "r10": false,
+        "page": false,
+        "r10ReceiptOnPage": false
+      },
+      "maxDifference": {
+        "payload_kN": 0,
+        "vertical_kN": 0,
+        "commandTorque_Nmm": 0,
+        "theta_deg": 8.612125769469348e-13,
+        "tx": 8.51993822714725e-13,
+        "ty": 3.639415158129822e-12,
+        "leg_N": 0.00003238585850340314,
+        "rawLeg_N": 0.00003238585850340314,
+        "guideForce_N": 0.000003761918435429834,
+        "seatGap_mm": 0,
+        "guideOffset_mm": 0,
+        "draw_mm": 3.274185089718884e-11,
+        "maxStress_MPa": 3.679238673726104e-7,
+        "memberStress_MPa": 8.322622591094841e-10,
+        "upper_Nmm": 0.0000012998773399885977,
+        "lower_Nmm": 4.4786574449062755e-7,
+        "actuator_Nmm": 0.002046964911099621,
+        "work_Nmm": 1.2168533203293919e-7,
+        "energy_Nmm": 3.008341309396201e-8,
+        "dissipation_Nmm": 1.7802008226779935e-16,
+        "forceError_N": 6.885538378471022e-7,
+        "momentError_Nmm": 0.00204696491552811,
+        "seatFeedback.displacement_mm": 1.757399781254776e-12,
+        "seatFeedback.force_N": 3.8813595892861485e-8,
+        "energy.work": 1.390674242429668e-10,
+        "energy.recoverable": 1.2451550901459996e-10,
+        "energy.dissipation": 1.7094851492721868e-16
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Flexible beam | seat progressive | preload target",
+      "status": "PASS",
+      "maxDifference": {
+        "F": 1.1227712093386799e-8,
+        "F0": 9.576297088642605e-9,
+        "target": 0,
+        "angle": 3.582911745070305e-12,
+        "dx": 1.990074771640593e-14,
+        "initialDraw": 1.4183099139586375e-14,
+        "finalDraw": 7.077671781985373e-15,
+        "torque": 3.5928593433709466e-11,
+        "maxStress": 7.987210892679286e-11,
+        "targetError_pct": 7.485141395591199e-10,
+        "installedState.forces": 1.1227712093386799e-8
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Flexible beam | seat progressive | preload turn",
+      "status": "PASS",
+      "maxDifference": {
+        "F": 1.6942635738814715e-8,
+        "F0": 9.576297088642605e-9,
+        "target": 0,
+        "angle": 2.4980018054066022e-15,
+        "dx": 1.3877787807814457e-17,
+        "initialDraw": 1.4183099139586375e-14,
+        "finalDraw": 1.4183099139586375e-14,
+        "torque": 5.4216187095335044e-11,
+        "maxStress": 3.6216896148744127e-10,
+        "targetError_pct": 0,
+        "installedState.forces": 1.6942635738814715e-8
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Flexible beam | seat progressive | preload unknown",
+      "status": "PASS",
+      "maxDifference": {
+        "F": 0,
+        "F0": 0,
+        "target": 0,
+        "angle": 0,
+        "dx": 0,
+        "initialDraw": 0,
+        "finalDraw": 0,
+        "torque": 0,
+        "maxStress": 0,
+        "targetError_pct": 0,
+        "installedState.forces": 0
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Flexible beam | seat progressive | RG replay of installed state, unchanged",
+      "status": "PASS",
+      "replay": {
+        "r10": true,
+        "page": true,
+        "r10ReceiptOnPage": true
+      },
+      "maxDifference": {
+        "payload_kN": 0,
+        "vertical_kN": 0,
+        "commandTorque_Nmm": 0,
+        "theta_deg": 5.259807346613687e-13,
+        "tx": 6.19607230106789e-13,
+        "ty": 3.6438560502283224e-13,
+        "leg_N": 0.00000200005615624832,
+        "rawLeg_N": 0.00000200005615624832,
+        "guideForce_N": 9.411775465650862e-7,
+        "seatGap_mm": 0,
+        "guideOffset_mm": 0,
+        "draw_mm": 0,
+        "maxStress_MPa": 5.839922678774201e-8,
+        "memberStress_MPa": 4.757527705123721e-10,
+        "upper_Nmm": 0.0000032066636777017266,
+        "lower_Nmm": 6.900344260429847e-7,
+        "actuator_Nmm": 0,
+        "work_Nmm": 9.36495325731812e-11,
+        "energy_Nmm": 1.092246293410426e-10,
+        "dissipation_Nmm": 1.9333540819629704e-16,
+        "forceError_N": 6.744870352974006e-8,
+        "momentError_Nmm": 0.0000025166680375221517,
+        "seatFeedback.displacement_mm": 9.331702077730597e-13,
+        "seatFeedback.force_N": 2.0609832063200884e-8,
+        "energy.work": 6.87805368215777e-12,
+        "energy.recoverable": 3.1604940886609256e-11,
+        "energy.dissipation": 1.8284868185450075e-16
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Flexible beam | seat progressive | RG replay of installed state, input changed",
+      "status": "PASS",
+      "replay": {
+        "r10": false,
+        "page": false,
+        "r10ReceiptOnPage": false
+      },
+      "maxDifference": {
+        "payload_kN": 0,
+        "vertical_kN": 0,
+        "commandTorque_Nmm": 0,
+        "theta_deg": 8.612125769469348e-13,
+        "tx": 8.51993822714725e-13,
+        "ty": 3.639415158129822e-12,
+        "leg_N": 0.00003238585850340314,
+        "rawLeg_N": 0.00003238585850340314,
+        "guideForce_N": 0.000003761918435429834,
+        "seatGap_mm": 0,
+        "guideOffset_mm": 0,
+        "draw_mm": 3.274185089718884e-11,
+        "maxStress_MPa": 3.679238673726104e-7,
+        "memberStress_MPa": 8.322622591094841e-10,
+        "upper_Nmm": 0.0000012998773399885977,
+        "lower_Nmm": 4.4786574449062755e-7,
+        "actuator_Nmm": 0.002046964911099621,
+        "work_Nmm": 1.2168533203293919e-7,
+        "energy_Nmm": 3.008341309396201e-8,
+        "dissipation_Nmm": 1.7802008226779935e-16,
+        "forceError_N": 6.885538378471022e-7,
+        "momentError_Nmm": 0.00204696491552811,
+        "seatFeedback.displacement_mm": 1.757399781254776e-12,
+        "seatFeedback.force_N": 3.8813595892861485e-8,
+        "energy.work": 1.390674242429668e-10,
+        "energy.recoverable": 1.2451550901459996e-10,
+        "energy.dissipation": 1.7094851492721868e-16
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Flexible beam | seat ring | preload target",
+      "status": "PASS",
+      "maxDifference": {
+        "F": 9.790892363525927e-8,
+        "F0": 6.45114823782933e-8,
+        "target": 0,
+        "angle": 2.7002400315723207e-11,
+        "dx": 1.5001888620247428e-13,
+        "initialDraw": 1.8127166434567243e-13,
+        "finalDraw": 3.1252778143198157e-14,
+        "torque": 3.13308490262898e-10,
+        "maxStress": 3.1637910069548525e-9,
+        "targetError_pct": 6.527261575683994e-9,
+        "installedState.forces": 9.790892363525927e-8
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Flexible beam | seat ring | preload turn",
+      "status": "PASS",
+      "maxDifference": {
+        "F": 6.45114823782933e-8,
+        "F0": 6.45114823782933e-8,
+        "target": 0,
+        "angle": 0,
+        "dx": 0,
+        "initialDraw": 1.8127166434567243e-13,
+        "finalDraw": 1.8127166434567243e-13,
+        "torque": 2.06436645555641e-10,
+        "maxStress": 8.182183819371858e-10,
+        "targetError_pct": 0,
+        "installedState.forces": 6.45114823782933e-8
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Flexible beam | seat ring | preload unknown",
+      "status": "PASS",
+      "maxDifference": {
+        "F": 0,
+        "F0": 0,
+        "target": 0,
+        "angle": 0,
+        "dx": 0,
+        "initialDraw": 0,
+        "finalDraw": 0,
+        "torque": 0,
+        "maxStress": 0,
+        "targetError_pct": 0,
+        "installedState.forces": 0
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Flexible beam | seat ring | RG replay of installed state, unchanged",
+      "status": "PASS",
+      "replay": {
+        "r10": true,
+        "page": true,
+        "r10ReceiptOnPage": true
+      },
+      "maxDifference": {
+        "payload_kN": 0,
+        "vertical_kN": 0,
+        "commandTorque_Nmm": 0,
+        "theta_deg": 3.0272394833941174e-12,
+        "tx": 2.2952889588978564e-12,
+        "ty": 2.568639745348378e-12,
+        "leg_N": 0.000003483689852146199,
+        "rawLeg_N": 0.000003483689852146199,
+        "guideForce_N": 0.0000016973687593235809,
+        "seatGap_mm": 0,
+        "guideOffset_mm": 0,
+        "draw_mm": 2.7755575615628914e-17,
+        "maxStress_MPa": 4.892094551678383e-8,
+        "memberStress_MPa": 9.003748857594474e-10,
+        "upper_Nmm": 0.000012757567674270831,
+        "lower_Nmm": 0.000002945454525615787,
+        "actuator_Nmm": 0,
+        "work_Nmm": 7.648282007721718e-10,
+        "energy_Nmm": 8.382698979403358e-10,
+        "dissipation_Nmm": 1.4269717465743187e-16,
+        "forceError_N": 3.180374072207868e-7,
+        "momentError_Nmm": 0.000012427533414793857,
+        "energy.work": 2.5272584025515243e-10,
+        "energy.recoverable": 1.787157088983804e-10,
+        "energy.dissipation": 1.3114732560286709e-16
+      },
+      "mismatches": []
+    },
+    {
+      "path": "Flexible beam | seat ring | RG replay of installed state, input changed",
+      "status": "PASS",
+      "replay": {
+        "r10": false,
+        "page": false,
+        "r10ReceiptOnPage": false
+      },
+      "maxDifference": {
+        "payload_kN": 0,
+        "vertical_kN": 0,
+        "commandTorque_Nmm": 0,
+        "theta_deg": 3.153836566904822e-12,
+        "tx": 3.6389051494278846e-12,
+        "ty": 4.575506640236426e-12,
+        "leg_N": 0.000007700378773733974,
+        "rawLeg_N": 0.000007700378773733974,
+        "guideForce_N": 0.0000012438682119864097,
+        "seatGap_mm": 0,
+        "guideOffset_mm": 0,
+        "draw_mm": 1.3078316207781882e-11,
+        "maxStress_MPa": 9.18570464136792e-8,
+        "memberStress_MPa": 1.1374297059774108e-9,
+        "upper_Nmm": 0.000015262161468854174,
+        "lower_Nmm": 0.000001995176035052282,
+        "actuator_Nmm": 0.0005165761031756406,
+        "work_Nmm": 3.414561433601193e-8,
+        "energy_Nmm": 1.7881291114463238e-8,
+        "dissipation_Nmm": 1.3821085092916946e-16,
+        "forceError_N": 6.48999173852351e-7,
+        "momentError_Nmm": 0.0005165760879169851,
+        "energy.work": 1.4764509614906274e-9,
+        "energy.recoverable": 1.4189254216034897e-9,
+        "energy.dissipation": 1.3766705948316049e-16
+      },
+      "mismatches": []
+    }
+  ]
 }

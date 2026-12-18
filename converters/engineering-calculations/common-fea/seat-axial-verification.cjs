@@ -1,4 +1,5 @@
 /* Actual RG/PL worker replay and independent annular-strip quadrature. */
+const reference='converters/engineering-calculations/supports/pu-a1-fea-core/r10-reference.html';/* R10 solvers retired (fea-core); this receipt probes R10 internals, so it runs on the frozen R10 reference. */
 const fs=require('node:fs'),cp=require('node:child_process');
 const app='converters/engineering-calculations/supports/pu-a1-r10.html',base='0342be2a94905eeb3d8618ed1f2fc549a4b34fe7';
 const verification=function verification(current,baseline,fixture){
@@ -29,5 +30,5 @@ const verification=function verification(current,baseline,fixture){
  let invalid=input(0);invalid.materials.seatCoupling='Coupled axial compliance';invalid.materials.transverseSeatK=null;let bad=next.run(invalid),bq=bad.final?.sectionAudit?.seatFeedback;test('CF5-invalid input warns, no invented stiffness; open seat zero when observed',bad.status==='Completed selected path'&&bq?.active===false&&bad.warnings.some(x=>x.includes('Requested coupled seat unassessed'))&&runs.some(x=>x.open>0),{invalid:bq?.reason,openObservations:runs.reduce((v,x)=>v+x.open,0)});
  return {schema:'seat-axial-compliance-verification-1',checks,runs,component,passed:checks.filter(x=>x.pass).length,total:checks.length};
 };
-const r=verification(fs.readFileSync(app,'utf8'),cp.execFileSync('git',['show',base+':'+app],{encoding:'utf8',maxBuffer:5000000}),JSON.parse(fs.readFileSync(__dirname+'/history-fixture.json','utf8')));
+const r=verification(fs.readFileSync(reference,'utf8'),cp.execFileSync('git',['show',base+':'+app],{encoding:'utf8',maxBuffer:5000000}),JSON.parse(fs.readFileSync(__dirname+'/history-fixture.json','utf8')));
 console.log(JSON.stringify(r,null,2));if(r.passed!==r.total)process.exitCode=1;

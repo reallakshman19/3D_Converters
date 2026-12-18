@@ -1,0 +1,171 @@
+{
+  "schema": "FeaCoreBundleManifest.v1",
+  "engine": {
+    "name": "fea-core",
+    "version": "0.6.0"
+  },
+  "source": {
+    "repository": "reallakshman19/Advanced_Analysis",
+    "pullRequest": 262,
+    "branch": "feat/fea-core-pu-a1-app-model",
+    "commit": "7cc1267a37730616557b05977adb2aca02322b1a",
+    "package": "packages/fea-core",
+    "entry": "adapters/pu-a1/run.js"
+  },
+  "operators": [
+    {
+      "module": "src/nonlinear/path-driver.js",
+      "export": "PATH_DRIVER",
+      "id": "fea-core-staged-path",
+      "version": "1.0.0"
+    },
+    {
+      "module": "src/kernels/friction-return.js",
+      "export": "FRICTION_ALGORITHM",
+      "id": "fea-core-friction-return",
+      "version": "1.0.0"
+    },
+    {
+      "module": "adapters/pu-a1/run.js",
+      "export": "UBOLT_ADAPTER",
+      "id": "fea-core-adapter-pu-a1-ubolt",
+      "version": "1.3.0"
+    }
+  ],
+  "exports": [
+    "UBOLT_ADAPTER",
+    "runUBolt",
+    "validateCase",
+    "toSI",
+    "preloadTargets",
+    "createUBoltModel",
+    "appView",
+    "installedStateSignature",
+    "installedStateReceipt",
+    "checkInstalledState",
+    "stateView",
+    "stateToSI",
+    "seatComplianceView",
+    "seatProfileView",
+    "corotationalBeam2D"
+  ],
+  "modules": [
+    {
+      "path": "src/errors.js",
+      "bytes": 566,
+      "gitBlob": "0f035c9bf90ad488fc3b11adbf672e9b8cae9532",
+      "sha256": "83491619fd2f77954352bc11b8fd1c095c77ed1d5c9ad77a1292655e8422c708"
+    },
+    {
+      "path": "src/nonlinear/lu.js",
+      "bytes": 2125,
+      "gitBlob": "0b4a99d8864440be8f2dd08edc6e24278f6f3dee",
+      "sha256": "12283d718396d174424bdc13dc77832b411d1e552548c5dcb37fa7195e6a7ddd"
+    },
+    {
+      "path": "src/nonlinear/checkpoint-codec.js",
+      "bytes": 1073,
+      "gitBlob": "bb3686bd5015830c8d36d31e2a7efc1342bea38d",
+      "sha256": "3b517b95997eaf2113b7e32b80518d9bc854b9f39e251e2a24016939efdf1afb"
+    },
+    {
+      "path": "src/nonlinear/path-driver.js",
+      "bytes": 13791,
+      "gitBlob": "99c793410362f50262e85df80aaecfe7170a2493",
+      "sha256": "b30697ba1c51bebe9a7d2b6f6c619748db924267ccfef8c994b1d2492ee16833"
+    },
+    {
+      "path": "adapters/pu-a1/input.js",
+      "bytes": 8656,
+      "gitBlob": "a13aa63f2fb5d4fdb1d0a3e41f22f5ab2e52b0c6",
+      "sha256": "e90812239969a02879f9045b096d0f68e82830d0de721f0146ed0ea530b1648f"
+    },
+    {
+      "path": "src/kernels/annular-seat.js",
+      "bytes": 4320,
+      "gitBlob": "ce6e3a9a3be75733d5d4858208cad816d0f3c92c",
+      "sha256": "bd7a19f1030acbacdcfa1d9db26e71f609726582d97c26f83984f896f6491f8b"
+    },
+    {
+      "path": "src/kernels/seat-compliance.js",
+      "bytes": 8008,
+      "gitBlob": "9ecf8bfc622a39e64a7e696f263daeb772ce4f1f",
+      "sha256": "1fb324ad2901a8f6537353fd85769592e3c35270228351e73d0254500c0b8191"
+    },
+    {
+      "path": "src/kernels/corotational-beam.js",
+      "bytes": 3602,
+      "gitBlob": "58a9ff78f981990bd42b1653460af9e4178ccf8c",
+      "sha256": "63c9a667aa160a55521055417dc48b81b4371cb6f887560850a31d4d78d7fb44"
+    },
+    {
+      "path": "src/kernels/friction-return.js",
+      "bytes": 7789,
+      "gitBlob": "66e78f6cf1a2cd0db9d26c6cef907f923a5edf75",
+      "sha256": "c75162e949e11e87736ccfcb7ce47ee7d6c33d8c6f00c0778bb3646323aee98b"
+    },
+    {
+      "path": "src/kernels/ring-modes.js",
+      "bytes": 7014,
+      "gitBlob": "dcbd6bbe60c975a2c9cbba9e20574522aea2fd91",
+      "sha256": "c852d545d8719aac7a35521963ae6a18ca6f4bbce66c6bb0cdb7c50f93229eda"
+    },
+    {
+      "path": "adapters/pu-a1/seat.js",
+      "bytes": 3813,
+      "gitBlob": "3073e7540cb9df3ca485fb4696ff3d5dde76b2a4",
+      "sha256": "27cf8b765231853b68077e5819fd800fcab965966b1f637ae41c6879032b0e4e"
+    },
+    {
+      "path": "adapters/pu-a1/ubolt-model.js",
+      "bytes": 31958,
+      "gitBlob": "fbf17b150ccf325aa9a59017595d58fa9647925b",
+      "sha256": "5a05c17cdccb244a8ad6e67b1e86dbd93682dd27ee9b8e201021ba5983983c24"
+    },
+    {
+      "path": "adapters/pu-a1/views.js",
+      "bytes": 9262,
+      "gitBlob": "75eee4b10188f028796e36035d67d2277be55b8b",
+      "sha256": "393243e9083819ae0aa5c180dfad249f8afbe2ef124c905f716560984fb4fab4"
+    },
+    {
+      "path": "adapters/pu-a1/app-model.js",
+      "bytes": 5023,
+      "gitBlob": "5dcdd470d50ff5c4e5a3639c2139c3b8369d3cff",
+      "sha256": "469c0c8039d5aaac59da6bf2149e8c8fd1166c6ddfb95197bfe8da417b9495b9"
+    },
+    {
+      "path": "adapters/pu-a1/installed-state.js",
+      "bytes": 5971,
+      "gitBlob": "30f3dc8fecf2750a9a2fb942ab833e91fbfe63ef",
+      "sha256": "6d57a9d5aa702d64ff76123df8d4f5851aeda78a65d92731250968c4e2947c2c"
+    },
+    {
+      "path": "adapters/pu-a1/run.js",
+      "bytes": 19589,
+      "gitBlob": "7073978685d14bb870c66e4f348d6dc68be0e6af",
+      "sha256": "19255bdc654e2b6f5f7e8faf9a0e2cf2ea742ead3eea2e432ee5d1d704abf1aa"
+    }
+  ],
+  "outputs": {
+    "classic": {
+      "file": "fea-core-pu-a1.js",
+      "global": "FeaCorePuA1",
+      "bytes": 137544,
+      "sha256": "a3880d5c4c21d5c0783ba831e66729e07be72492d8085b49a968bd9bd31776cc"
+    },
+    "esm": {
+      "file": "fea-core-pu-a1.mjs",
+      "export": "FeaCorePuA1",
+      "bytes": 137570,
+      "sha256": "7718c3f430a3ae788e321b4268bd87b521e6c337e5a830eca041f0e542feedd2"
+    }
+  },
+  "builder": {
+    "script": "scripts/build-fea-core-bundle.mjs",
+    "sha256": "dbf98cae750737d076a429ffd91e3de0899f7f403dd3cfec30f8dc0e8b7e0c51",
+    "concatenator": "scripts/fea-core-bundle/concat.mjs",
+    "concatenatorSha256": "91e37585f834dcc8e74cfa99673e16c6976e413ae355492d41b4cd533527c7e9",
+    "method": "dependency-free ES-module concatenation; output does not depend on the Node.js version"
+  }
+}
