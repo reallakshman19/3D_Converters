@@ -25,7 +25,7 @@ function handDoc(edit = (d) => d) {
   const anchor = (cid, role, x, y, z) => { const id = `${cid}:${role}`; d.anchors.push({ id, componentId: cid, role, point: { x, y, z } }); return id; };
   const port = (cid, role, anchorRole, to) => d.ports.push({ id: `${cid}:${role}`, componentId: cid, role, anchorId: `${cid}:${anchorRole}`, connectsTo: to });
   const pipe = (id, a, b, from, to) => { comp(id, 'PIPE', { 'CATALOGUE-FIELD-SOURCES': PIPE_CAT }); anchor(id, 'EP1', ...a); anchor(id, 'EP2', ...b); port(id, 'PIPE_END_1', 'EP1', from); port(id, 'PIPE_END_2', 'EP2', to); };
-  const support = (id, kind, host, station, p, extra = {}) => { comp(id, 'SUPPORT'); anchor(id, 'SUPPORT_POINT', ...p); d.supports.push({ id: `${id}:SUPPORT`, componentId: id, supportAnchorId: `${id}:SUPPORT_POINT`, supportKind: kind, hostCandidates: [{ componentId: host, stationMm: station }], restraint: { kind, gap: null, stiffness: null, ...extra } }); };
+  const support = (id, kind, host, station, p, extra = {}) => { comp(id, 'SUPPORT'); anchor(id, 'SUPPORT_POINT', ...p); d.supports.push({ id: `${id}:SUPPORT`, componentId: id, supportAnchorId: `${id}:SUPPORT_POINT`, supportKind: kind, hostCandidates: [{ componentId: host, stationMm: station }], restraint: { kind, gap: null, stiffness: null, ...(kind === 'REST' ? { unilateral: true } : {}), ...extra } }); };
   pipe('P1', [0, 0, 0], [1000, 0, 0], 'ENDPOINT', 'F1:FLANGE_END_1');
   comp('F1', 'FLANGE', { WEIGHT: 10 }); anchor('F1', 'EP1', 1000, 0, 0); anchor('F1', 'EP2', 1100, 0, 0);
   port('F1', 'FLANGE_END_1', 'EP1', 'P1:PIPE_END_2'); port('F1', 'FLANGE_END_2', 'EP2', 'P2:PIPE_END_1');
@@ -48,10 +48,11 @@ function rows(xml) {
 test('hand model: exact PSI rows, node numbers, restraints and process values', () => {
   const r = convertUxmlToPsiXml(handDoc(), { sourceName: 'hand.uxml', dateTime: 'x' });
   assert.equal(r.releaseBlocked, false, JSON.stringify(r.diagnostics));
-  assert.deepEqual(r.diagnostics, []);
+  assert.deepEqual(r.diagnostics.map((d) => d.code), ['UXML_CII_MATERIAL_GENERIC']);
   const got = rows(r.xmlText).map((x) => [x.type, x.ep, x.node, x.pos, x.restraints.join('+')]);
   assert.deepEqual(got, [
     ['BRAN', 1, 10, '0 0 0', 'ANC@0'], // the end anchor sits on the branch start node
+    ['ATTA', 0, 15, '250 0 0', ''], // a free node, so the engine keeps the start anchor (one restraint block per element)
     ['ATTA', 0, 20, '500 0 0', '+Y@0'],
     ['FLAN', 1, 30, '1000 0 0', ''],
     ['FLAN', 2, 40, '1100 0 0', ''],
@@ -70,11 +71,11 @@ test('hand model: exact PSI rows, node numbers, restraints and process values', 
   // Flange: Rigid=2 and the weight on its end row (Endpoint 2), as XML->CII(2019) reads them.
   assert.match(r.xmlText, /<NodeNumber>40<\/NodeNumber>\s*<NodeName><\/NodeName>\s*<Endpoint>2<\/Endpoint>\s*<Rigid>2<\/Rigid>\s*<ComponentType>FLAN<\/ComponentType>\s*<Weight>10<\/Weight>/);
   assert.match(r.xmlText, /<NodeNumber>30<\/NodeNumber>\s*<NodeName><\/NodeName>\s*<Endpoint>1<\/Endpoint>\s*<ComponentType>FLAN<\/ComponentType>\s*<Weight>0<\/Weight>/);
-  assert.deepEqual(r.summary, { components: 8, placedComponents: 8, branches: 1, rows: 9, numberedRows: 7, restraints: 3, errors: 0, warnings: 0 });
+  assert.deepEqual(r.summary, { components: 8, placedComponents: 8, branches: 1, rows: 10, numberedRows: 8, restraints: 3, errors: 0, warnings: 1 });
 });
 
 test('break checks: each fault is named and blocks the CII', () => {
-  const codes = (doc, opts) => { const r = convertUxmlToPsiXml(doc, opts); return { blocked: r.releaseBlocked, codes: r.diagnostics.map((d) => `${d.severity}:${d.code}`) }; };
+  const codes = (doc, opts) => { const r = convertUxmlToPsiXml(doc, opts); return { blocked: r.releaseBlocked, codes: r.diagnostics.map((d) => `${d.severity}:${d.code}`).filter((c) => c !== 'warning:UXML_CII_MATERIAL_GENERIC') }; };
   // A spring needs hanger design data: blocked unless explicitly allowed, then listed.
   const spring = () => handDoc((d) => { d.supports.find((s) => s.componentId === 'SR').restraint.kind = 'SPRING'; });
   assert.deepEqual(codes(spring()), { blocked: true, codes: ['error:UXML_CII_RESTRAINT_KIND_NOT_WRITTEN'] });
@@ -100,7 +101,7 @@ const find = (d, id) => d.components.find((c) => c.id === id);
 const anc = (d, id) => d.anchors.find((a) => a.id === id);
 const sup = (d, id) => d.supports.find((s) => s.componentId === id);
 const run1 = (doc, opts) => convertUxmlToPsiXml(doc, { dateTime: 'x', ...opts });
-const codesOf = (r) => r.diagnostics.map((d) => `${d.severity}:${d.code}`);
+const codesOf = (r) => r.diagnostics.map((d) => `${d.severity}:${d.code}`).filter((c) => c !== 'warning:UXML_CII_MATERIAL_GENERIC');
 // Tee model: P1 -> T1 run -> P2; T1 branch -> flange F2 -> P5 (a smaller pipe).
 function teeDoc(edit = (d) => d) {
   const d = handDoc((h) => {
@@ -192,16 +193,16 @@ test('review r1 M5/M7/M8: restraint directions, support points on the axis, supp
   has((d) => { Object.assign(sup(d, 'SG').restraint, { frame: 'PIPE', direction: 'AXIAL' }); }, 'error:UXML_CII_RESTRAINT_DIRECTION_NOT_WRITTEN');
   has((d) => { sup(d, 'SR').restraint.stiffness = 5000; }, 'error:UXML_CII_RESTRAINT_STIFFNESS_NOT_WRITTEN');
   const twoWay = run1(handDoc((d) => { Object.assign(sup(d, 'SR').restraint, { frame: 'GLOBAL', direction: 'Z', unilateral: false }); }));
-  assert.deepEqual(types(twoWay), ['10:ANC', '20:Y', '60:GUI']);
+  assert.deepEqual(types(twoWay), ['10:ANC', '20:Z', '60:GUI']); // bare Z = AVEVA up; the engine writes CII Y (code 3)
   // A bottom-of-pipe point is written on the centreline (warned); 3 m off blocks; a wrong station blocks.
   const bop = run1(handDoc((d) => { anc(d, 'SR:SUPPORT_POINT').point.z = -84.15; }));
   assert.deepEqual(codesOf(bop), ['warning:UXML_CII_SUPPORT_POINT_OFF_AXIS']);
-  assert.equal(rows(bop.xmlText)[1].pos, '500 0 0');
+  assert.equal(rows(bop.xmlText).find((x) => x.node === 20).pos, '500 0 0');
   has((d) => { anc(d, 'SR:SUPPORT_POINT').point.y = 3000; }, 'error:UXML_CII_SUPPORT_NOT_HOSTED');
   has((d) => { sup(d, 'SR').hostCandidates[0].stationMm = 200; }, 'error:UXML_CII_SUPPORT_STATION_MISMATCH');
   // Bend zone of E1 (radius 200): tangent points (1800,0,0) and (2000,200,0), corner (2000,0,0).
   const addSup = (d, id, host, station, p) => { d.components.push({ id, type: 'SUPPORT', rawAttributes: {} }); d.anchors.push({ id: `${id}:SUPPORT_POINT`, componentId: id, role: 'SUPPORT_POINT', point: { x: p[0], y: p[1], z: p[2] } });
-    d.supports.push({ id: `${id}:SUPPORT`, componentId: id, supportAnchorId: `${id}:SUPPORT_POINT`, supportKind: 'REST', hostCandidates: [{ componentId: host, stationMm: station }], restraint: { kind: 'REST' } }); };
+    d.supports.push({ id: `${id}:SUPPORT`, componentId: id, supportAnchorId: `${id}:SUPPORT_POINT`, supportKind: 'REST', hostCandidates: [{ componentId: host, stationMm: station }], restraint: { kind: 'REST', unilateral: true } }); };
   has((d) => addSup(d, 'SZ', 'P2', 800, [1900, 0, 0]), 'error:UXML_CII_POINT_IN_BEND');
   has((d) => addSup(d, 'SZ', 'P3', 100, [2000, 100, 0]), 'error:UXML_CII_POINT_IN_BEND');
   const onCorner = run1(handDoc((d) => addSup(d, 'SZ', 'P2', 900, [2000, 0, 0])));
@@ -209,6 +210,104 @@ test('review r1 M5/M7/M8: restraint directions, support points on the axis, supp
   assert.deepEqual(types(onCorner), ['10:ANC', '20:+Y', '50:+Y', '60:GUI']);
   const atTangent = run1(handDoc((d) => addSup(d, 'SZ', 'P2', 700, [1800, 0, 0])));
   assert.deepEqual(codesOf(atTangent), []);
+});
+
+// ---------- round 2 review ----------
+const python = spawnSync('python', ['--version'], { encoding: 'utf8' }).status === 0 ? 'python' : null;
+/** Runs the PSI XML through XML->CII(2019) (as the app does with createEnrichedXml false) and reads the CII back. */
+function ciiOf(xmlText) {
+  const dir = mkdtempSync(join(tmpdir(), 'uxml-cii-'));
+  const xml = join(dir, 'm.psi.xml'); const cii = join(dir, 'm.cii');
+  writeFileSync(xml, xmlText);
+  const run = spawnSync(python, [join(root, 'converters/scripts/xml_to_cii2019_contracted_direction.py'), '--input', xml, '--output', cii, '--coords-mode', 'first', '--weight-scale', '10'], { encoding: 'utf8', maxBuffer: 1 << 26 });
+  assert.equal(run.status, 0, run.stderr.split('\n').slice(-4).join('\n'));
+  const lines = readFileSync(cii, 'utf8').split(/\r?\n/);
+  const section = (name) => { const i = lines.indexOf(`#$ ${name}`); return lines.slice(i + 1, lines.findIndex((l, k) => k > i && l.startsWith('#$'))); };
+  const block = section('ELEMENTS');
+  const els = [];
+  for (let i = 0; i < block.length; i += 15) els.push({ v: block[i].trim().split(/\s+/).map(Number), wall: +block[i + 1].trim().split(/\s+/)[0], od: +block[i].trim().split(/\s+/)[5], ca: +block[i + 1].trim().split(/\s+/)[2], insul: +block[i + 1].trim().split(/\s+/)[1] });
+  const restraints = section('RESTRANT').map((l) => l.trim().split(/\s+/)).filter((v) => v.length === 6 && +v[0] > 0 && +v[1] > 0).map((v) => `${+v[0]}:${+v[1]}`);
+  const rigid = section('RIGID').map((l) => +l.trim().split(/\s+/)[0]);
+  return { els, restraints, rigid };
+}
+
+test('review r2 NB1/NB2 through the engine: start anchor kept, two-way rest vertical, line stop', { skip: !python && 'python not found' }, () => {
+  const hand = ciiOf(run1(handDoc()).xmlText);
+  assert.deepEqual(hand.restraints, ['10:1', '20:14', '60:8']);
+  assert.deepEqual(hand.rigid, [100]);
+  const twoWay = ciiOf(run1(handDoc((d) => { Object.assign(sup(d, 'SR').restraint, { frame: 'GLOBAL', direction: 'Z', unilateral: false }); })).xmlText);
+  assert.deepEqual(twoWay.restraints, ['10:1', '20:3', '60:8']); // CII Y (3), vertical
+  const lim = ciiOf(run1(handDoc((d) => { Object.assign(sup(d, 'SG').restraint, { kind: 'LINESTOP' }); sup(d, 'SG').supportKind = 'LINESTOP'; })).xmlText);
+  assert.deepEqual(lim.restraints, ['10:1', '20:14', '60:9']);
+  // Document order no longer decides whether the anchor survives: P3 listed first starts the walk there.
+  const flipped = run1(handDoc((d) => { const i = d.components.findIndex((c) => c.id === 'P3'); d.components.unshift(...d.components.splice(i, 1));
+    find(d, 'P3').bore = 200; addSupport(d, 'SE', 'ANCHOR', 'P3', 1500, [2000, 1500, 0]); }));
+  assert.deepEqual(codesOf(flipped), []);
+  const fl = ciiOf(flipped.xmlText);
+  assert.ok(fl.restraints.includes(`${rows(flipped.xmlText)[0].node}:1`), fl.restraints.join());
+  // The tee model: branch elements carry the branch pipe section, wall and CA.
+  const tee = ciiOf(run1(teeDoc()).xmlText);
+  const small = tee.els.filter((e) => e.od === 114.3);
+  assert.equal(small.length, 3);
+  assert.ok(small.every((e) => e.wall === 6.02 && e.ca === 1), JSON.stringify(small));
+});
+function addSupport(d, id, kind, host, station, p) {
+  d.components.push({ id, type: 'SUPPORT', rawAttributes: {} });
+  d.anchors.push({ id: `${id}:SUPPORT_POINT`, componentId: id, role: 'SUPPORT_POINT', point: { x: p[0], y: p[1], z: p[2] } });
+  d.supports.push({ id: `${id}:SUPPORT`, componentId: id, supportAnchorId: `${id}:SUPPORT_POINT`, supportKind: kind, hostCandidates: [{ componentId: host, stationMm: station }], restraint: { kind, ...(kind === 'REST' ? { unilateral: true } : {}) } });
+}
+
+test('review r2 NM1-NM5 and nits: values from the pipe, materials, reducers, flanged ends, weight 0, tolerances', () => {
+  const has = (doc, code, opts) => { const r = run1(doc, opts); assert.ok(codesOf(r).includes(code), `${code}: ${codesOf(r).join()}`); return r; };
+  // NM1: a flange without CA takes the pipe's (and says so); the pipe span before it keeps CA 1.
+  const noCa = has(handDoc((d) => { delete find(d, 'F1').rawAttributes['CORROSION-ALLOWANCE']; }), 'warning:UXML_CII_COMPONENT_VALUES_FROM_PIPE');
+  assert.ok([...noCa.xmlText.matchAll(/<CorrosionAllowance>([^<]*)</g)].every((m) => m[1] === '1'));
+  // NM2: a later pipe of an unmapped material blocks (every mapped name is material 1 today); spellings of A106-B are read.
+  has(handDoc((d) => { find(d, 'P3').rawAttributes.MATERIAL = 'A312-TP316L'; }), 'error:UXML_CII_MATERIAL_NOT_MAPPED');
+  for (const m of ['ASTM A106 Grade B', 'SA-106-B', 'A106-B SMLS', 'API 5L-B']) {
+    assert.deepEqual(codesOf(run1(handDoc((d) => { for (const c of d.components) c.rawAttributes.MATERIAL = m; }))), [], m);
+  }
+  // NM3: an equal tee's branch through a reducer, and reducer -> flange -> pipe on a run.
+  const SMALL = JSON.stringify({ odMm: { sourceValue: 114.3 }, wallThicknessMm: { sourceValue: 6.02 } });
+  const teeRed = run1(teeDoc((d) => {
+    find(d, 'F2').type = 'REDUCER'; d.ports.filter((p) => p.componentId === 'F2').forEach((p) => { p.role = p.role.replace('FLANGE', 'REDUCER'); p.id = p.id.replace('FLANGE', 'REDUCER'); });
+    d.ports.find((p) => p.id === 'T1:TEE_BRANCH_OUT').connectsTo = 'F2:REDUCER_END_1'; d.ports.find((p) => p.id === 'P5:PIPE_END_1').connectsTo = 'F2:REDUCER_END_2';
+  }));
+  assert.deepEqual(codesOf(teeRed), []);
+  assert.match(teeRed.xmlText.split('<Branch>')[2], /<ComponentType>REDU<\/ComponentType>[\s\S]*<OutsideDiameter>168\.3<\/OutsideDiameter>[\s\S]*<OutsideDiameter>114\.3<\/OutsideDiameter>/);
+  const redFlange = run1(handDoc((d) => {
+    d.components.push({ id: 'R1', type: 'REDUCER', bore: 150, pipelineRef: 'HAND', rawAttributes: { ...PROC } });
+    d.anchors.push({ id: 'R1:EP1', componentId: 'R1', role: 'EP1', point: { x: 2000, y: 1500, z: 0 } }, { id: 'R1:EP2', componentId: 'R1', role: 'EP2', point: { x: 2000, y: 1650, z: 0 } });
+    d.ports.find((p) => p.id === 'P3:PIPE_END_2').connectsTo = 'R1:REDUCER_END_1';
+    d.ports.push({ id: 'R1:REDUCER_END_1', componentId: 'R1', role: 'REDUCER_END_1', anchorId: 'R1:EP1', connectsTo: 'P3:PIPE_END_2' }, { id: 'R1:REDUCER_END_2', componentId: 'R1', role: 'REDUCER_END_2', anchorId: 'R1:EP2', connectsTo: 'F9:FLANGE_END_1' });
+    d.components.push({ id: 'F9', type: 'FLANGE', bore: 100, pipelineRef: 'HAND', rawAttributes: { ...PROC, WEIGHT: 4 } });
+    d.anchors.push({ id: 'F9:EP1', componentId: 'F9', role: 'EP1', point: { x: 2000, y: 1650, z: 0 } }, { id: 'F9:EP2', componentId: 'F9', role: 'EP2', point: { x: 2000, y: 1750, z: 0 } });
+    d.ports.push({ id: 'F9:FLANGE_END_1', componentId: 'F9', role: 'FLANGE_END_1', anchorId: 'F9:EP1', connectsTo: 'R1:REDUCER_END_2' }, { id: 'F9:FLANGE_END_2', componentId: 'F9', role: 'FLANGE_END_2', anchorId: 'F9:EP2', connectsTo: 'P8:PIPE_END_1' });
+    d.components.push({ id: 'P8', type: 'PIPE', bore: 100, pipelineRef: 'HAND', rawAttributes: { ...PROC, 'CATALOGUE-FIELD-SOURCES': SMALL } });
+    d.anchors.push({ id: 'P8:EP1', componentId: 'P8', role: 'EP1', point: { x: 2000, y: 1750, z: 0 } }, { id: 'P8:EP2', componentId: 'P8', role: 'EP2', point: { x: 2000, y: 2500, z: 0 } });
+    d.ports.push({ id: 'P8:PIPE_END_1', componentId: 'P8', role: 'PIPE_END_1', anchorId: 'P8:EP1', connectsTo: 'F9:FLANGE_END_2' }, { id: 'P8:PIPE_END_2', componentId: 'P8', role: 'PIPE_END_2', anchorId: 'P8:EP2', connectsTo: 'ENDPOINT' });
+  }));
+  assert.deepEqual(codesOf(redFlange), []);
+  // NM4: flanges at both open ends (nozzle to nozzle) start and end the line.
+  const flanged = run1(handDoc((d) => {
+    d.components.push({ id: 'F0', type: 'FLANGE', bore: 200, pipelineRef: 'HAND', rawAttributes: { ...PROC, WEIGHT: 10 } });
+    d.anchors.push({ id: 'F0:EP1', componentId: 'F0', role: 'EP1', point: { x: -100, y: 0, z: 0 } }, { id: 'F0:EP2', componentId: 'F0', role: 'EP2', point: { x: 0, y: 0, z: 0 } });
+    d.ports.push({ id: 'F0:FLANGE_END_1', componentId: 'F0', role: 'FLANGE_END_1', anchorId: 'F0:EP1', connectsTo: 'ENDPOINT' }, { id: 'F0:FLANGE_END_2', componentId: 'F0', role: 'FLANGE_END_2', anchorId: 'F0:EP2', connectsTo: 'P1:PIPE_END_1' });
+    d.ports.find((p) => p.id === 'P1:PIPE_END_1').connectsTo = 'F0:FLANGE_END_2';
+    d.supports = d.supports.filter((s) => s.componentId !== 'SA'); d.components = d.components.filter((c) => c.id !== 'SA');
+  }));
+  assert.deepEqual(codesOf(flanged), []);
+  assert.deepEqual(rows(flanged.xmlText).slice(0, 3).map((x) => [x.type, x.ep, x.node, x.pos]), [['BRAN', 1, 10, '-100 0 0'], ['FLAN', 1, -1, '-100 0 0'], ['FLAN', 2, 20, '0 0 0']]);
+  if (python) assert.deepEqual(ciiOf(flanged.xmlText).rigid, [100, 100]); // both flanges weigh in
+  // NM5: a flange of weight 0 blocks; a gasket may weigh 0.
+  has(handDoc((d) => { find(d, 'F1').rawAttributes.WEIGHT = 0; }), 'error:UXML_CII_RIGID_WEIGHT_ZERO');
+  // N-a: 0.1 mm off line is not a corner; N-b: a radius that does not fit the tangent points blocks.
+  assert.deepEqual(codesOf(run1(straight((d) => { anc(d, 'P3:EP2').point.y = 0.1; }))), []);
+  has(handDoc((d) => { find(d, 'E1').rawAttributes['BEND-RADIUS-MM'] = 500; }), 'error:UXML_CII_ELBOW_GEOMETRY');
+  has(handDoc((d) => { anc(d, 'E1:EP1').point.y = 50; }), 'error:UXML_CII_ELBOW_GEOMETRY');
+  // N-c: a REST with no one-way flag is named; N-e: gaps need lengths in mm.
+  has(handDoc((d) => { delete sup(d, 'SR').restraint.unilateral; }), 'warning:UXML_CII_REST_ASSUMED_ONE_WAY');
+  has(handDoc((d) => { d.units.length = 'IN'; }), 'error:UXML_CII_UNITS_NOT_MM');
 });
 
 function wt01Doc() {
@@ -226,9 +325,9 @@ test('WT01_C2 editor export: every component placed; spring blocks by default', 
 
   const r = convertUxmlToPsiXml(doc, { sourceName: 'WT01_C2.uxml', allowUnwrittenSprings: true });
   assert.equal(r.releaseBlocked, false);
-  assert.deepEqual(r.summary, { components: 36, placedComponents: 36, branches: 4, rows: 52, numberedRows: 31, restraints: 11, errors: 0, warnings: 6 });
+  assert.deepEqual(r.summary, { components: 36, placedComponents: 36, branches: 4, rows: 52, numberedRows: 31, restraints: 11, errors: 0, warnings: 7 });
   // Warnings name what is not carried in full: olet export, olet + 2 gasket weights, the spring, insulation density.
-  assert.deepEqual(r.diagnostics.map((d) => d.code).sort(), ['UXML_CII_INSULATION_DENSITY_REPLACED', 'UXML_CII_OLET_READ_FROM_EP1_EP2', 'UXML_CII_RESTRAINT_KIND_NOT_WRITTEN',
+  assert.deepEqual(r.diagnostics.map((d) => d.code).sort(), ['UXML_CII_INSULATION_DENSITY_REPLACED', 'UXML_CII_MATERIAL_GENERIC', 'UXML_CII_OLET_READ_FROM_EP1_EP2', 'UXML_CII_RESTRAINT_KIND_NOT_WRITTEN',
     'UXML_CII_WEIGHT_NOT_CARRIED', 'UXML_CII_WEIGHT_NOT_CARRIED', 'UXML_CII_WEIGHT_NOT_CARRIED']);
   assert.equal((r.xmlText.match(/<MaterialNumber>1<\/MaterialNumber>/g) || []).length, 4);
   const traced = new Set(r.trace.map((x) => x.uxmlId));
@@ -242,7 +341,6 @@ test('WT01_C2 editor export: every component placed; spring blocks by default', 
   assert.deepEqual(names, ['/WT01-A/B1', '/WT01-B1/B2', '/WT01-A/B3', '/WT01-B2/B4']);
 });
 
-const python = spawnSync('python', ['--version'], { encoding: 'utf8' }).status === 0 ? 'python' : null;
 test('WT01_C2 through the XML->CII(2019) engine: CII nodes sit on the UXML points', { skip: !python && 'python not found' }, () => {
   const r = convertUxmlToPsiXml(wt01Doc(), { sourceName: 'WT01_C2.uxml', allowUnwrittenSprings: true, dateTime: 'x' });
   const dir = mkdtempSync(join(tmpdir(), 'uxml-cii-'));

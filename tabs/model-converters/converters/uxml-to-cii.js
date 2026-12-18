@@ -26,10 +26,6 @@ function isCii(name, text) {
   return /\.cii$/i.test(String(name || '')) || /^\s*#\$\s*VERSION/.test(String(text || '').slice(0, 200));
 }
 
-function functionOptions(options) {
-  return Object.fromEntries(Object.entries(options || {}).filter(([, v]) => typeof v === 'function'));
-}
-
 export async function run(context, extras = {}) {
   const primary = primaryInput(context);
   const text = decodeTextUtf8(primary.bytes);
@@ -76,7 +72,8 @@ export async function run(context, extras = {}) {
     ...context,
     converterId: 'xml_to_cii',
     inputFiles: [{ role: 'primary', name: psiName, bytes: encodeTextUtf8(result.xmlText) }],
-    options: { ...(extras.xmlToCiiDefaults || {}), ...functionOptions(options), createEnrichedXml: false },
+    // No popup callbacks: with createEnrichedXml false the XML->CII(2019) runner never calls them.
+    options: { ...(extras.xmlToCiiDefaults || {}), createEnrichedXml: false },
   });
   const engineOutputs = Array.isArray(ciiResponse?.outputs) ? ciiResponse.outputs : [];
   const ciiOutputs = engineOutputs.filter((o) => /\.cii$/i.test(o?.name || ''));
