@@ -141,7 +141,7 @@ function runCiiToUxml(context, primary, text) {
   const summaryLine = `CII read: ${s.elements} element(s) -> ${s.components} component(s): ${s.pipes} pipe(s), ${s.elbows} elbow(s), ${s.tees} tee(s), ${s.olets} olet(s), ${s.reducers} reducer(s), ${s.rigids} rigid(s), ${s.supports} support(s).`;
   if (result.releaseBlocked) {
     context.setStatus?.(`CII -> UXML blocked: ${s.errors} error(s). See the audit; no UXML was written.`, 'warn');
-    return { ok: false, blocked: true, outputs: [auditOutput, traceOutput], logs: { stdout: [summaryLine, 'No UXML written: the CII has errors listed below.'], stderr: diagLines } };
+    return { ok: false, blocked: true, blockedMessage: 'UXML <-> CII blocked; no UXML was written (see the audit).', outputs: [auditOutput, traceOutput], logs: { stdout: [summaryLine, 'No UXML written: the CII has errors listed below.'], stderr: diagLines } };
   }
   context.setStatus?.(`CII -> UXML done: ${stem}.uxml (${s.warnings} warning(s) in the audit).`, 'ok');
   return {

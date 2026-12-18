@@ -377,6 +377,7 @@ test('registry: a .cii input runs CII -> UXML in the browser; blocked files give
   const bad = await c.run({ inputFiles: [{ role: 'primary', name: 'bad.cii', bytes: enc(cii(hand1((x) => { x.elements[0].od = 0; }))) }], options: {} });
   assert.deepEqual([bad.ok, bad.blocked, bad.outputs.map((o) => o.name)], [false, true, ['bad_cii_uxml.audit.json', 'bad_cii_uxml.trace.csv']]);
   assert.equal(JSON.parse(bad.outputs[0].text).direction, 'CII -> UXML');
+  assert.match(bad.blockedMessage, /no UXML was written/);
 });
 
 test('docs mirror carries the stage 2 files', () => {
