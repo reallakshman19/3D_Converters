@@ -14,6 +14,9 @@ const imp = (rel) => import(pathToFileURL(join(root, rel)).href);
 const { convertUxmlToPsiXml } = await imp('converters/uxml-cii/uxml-to-psi-xml.js');
 const { fromUxmlXml } = await imp('vendor/from-uxml-xml.js');
 const WT01 = join(root, 'tests/fixtures/uxml-cii/WT01_C2.uxml');
+// Engine runs get their own temp folder (the engine writes <stem>_final_enriched.xml to the system temp
+// folder, so parallel test files would overwrite each other's file) and write no .pyc.
+const engineEnv = (dir) => ({ ...process.env, PYTHONDONTWRITEBYTECODE: '1', TMP: dir, TEMP: dir, TMPDIR: dir });
 const WT01_SHA256 = '1c0e054500db018a9daae0ae6b2bd31bb837131d436994ed80e4b70b1088d95c';
 
 // ---------- a tiny hand-made model with exact expected rows ----------
@@ -219,7 +222,7 @@ function ciiOf(xmlText) {
   const dir = mkdtempSync(join(tmpdir(), 'uxml-cii-'));
   const xml = join(dir, 'm.psi.xml'); const cii = join(dir, 'm.cii');
   writeFileSync(xml, xmlText);
-  const run = spawnSync(python, [join(root, 'converters/scripts/xml_to_cii2019_contracted_direction.py'), '--input', xml, '--output', cii, '--coords-mode', 'first', '--weight-scale', '10'], { encoding: 'utf8', maxBuffer: 1 << 26 });
+  const run = spawnSync(python, [join(root, 'converters/scripts/xml_to_cii2019_contracted_direction.py'), '--input', xml, '--output', cii, '--coords-mode', 'first', '--weight-scale', '10'], { encoding: 'utf8', maxBuffer: 1 << 26, env: engineEnv(dir) });
   assert.equal(run.status, 0, run.stderr.split('\n').slice(-4).join('\n'));
   const lines = readFileSync(cii, 'utf8').split(/\r?\n/);
   const section = (name) => { const i = lines.indexOf(`#$ ${name}`); return lines.slice(i + 1, lines.findIndex((l, k) => k > i && l.startsWith('#$'))); };
@@ -492,7 +495,7 @@ test('WT01_C2 through the XML->CII(2019) engine: CII nodes sit on the UXML point
   const dir = mkdtempSync(join(tmpdir(), 'uxml-cii-'));
   const xml = join(dir, 'wt01.psi.xml'); const cii = join(dir, 'wt01.cii');
   writeFileSync(xml, r.xmlText);
-  const run = spawnSync(python, [join(root, 'converters/scripts/xml_to_cii2019_contracted_direction.py'), '--input', xml, '--output', cii, '--coords-mode', 'first', '--weight-scale', '10'], { encoding: 'utf8', maxBuffer: 1 << 26 });
+  const run = spawnSync(python, [join(root, 'converters/scripts/xml_to_cii2019_contracted_direction.py'), '--input', xml, '--output', cii, '--coords-mode', 'first', '--weight-scale', '10'], { encoding: 'utf8', maxBuffer: 1 << 26, env: engineEnv(dir) });
   assert.equal(run.status, 0, run.stderr.split('\n').slice(-4).join('\n'));
   assert.ok(existsSync(cii));
   const lines = readFileSync(cii, 'utf8').split(/\r?\n/);
@@ -525,12 +528,12 @@ test('WT01_C2 through the XML->CII(2019) engine: CII nodes sit on the UXML point
   const rigid = lines.slice(gi + 1, lines.findIndex((l, i) => i > gi && l.startsWith('#$'))).map((l) => +l.trim().split(/\s+/)[0]);
   assert.deepEqual(rigid, [177, 1440, 177]);
   const syntax = join(dir, 'syntax.json');
-  assert.equal(spawnSync(python, [join(root, 'converters/scripts/cii_syntax_check_2019.py'), '--input', cii, '--output', syntax], { encoding: 'utf8' }).status, 0);
+  assert.equal(spawnSync(python, [join(root, 'converters/scripts/cii_syntax_check_2019.py'), '--input', cii, '--output', syntax], { encoding: 'utf8', env: engineEnv(dir) }).status, 0);
   const report = JSON.parse(readFileSync(syntax, 'utf8'));
   assert.equal(report.ok, true); assert.deepEqual(report.errors, []);
 });
 
-test('registry: "UXML <-> CII" sits after XML->CII(2019); a .cii input names stage 2', async () => {
+test('registry: "UXML <-> CII" sits after XML->CII(2019); a .cii input goes to CII -> UXML', async () => {
   const { CONVERTERS, getConverterById } = await imp('tabs/model-converters/converter-registry.js');
   const ids = CONVERTERS.map((c) => c.id);
   assert.equal(ids[ids.indexOf('uxml_cii') - 1], 'xml_to_cii');
@@ -539,7 +542,8 @@ test('registry: "UXML <-> CII" sits after XML->CII(2019); a .cii input names sta
   assert.equal(conv.group, 'CAESAR II');
   const adapter = readFileSync(join(root, 'tabs/model-converters/legacy-adapter.js'), 'utf8');
   assert.match(adapter, /'xml_to_cii',\r?\n  'uxml_cii',\r?\n  'cii_syntax_check_2019',/);
-  await assert.rejects(conv.run({ inputFiles: [{ role: 'primary', name: 'a.cii', bytes: new TextEncoder().encode('#$ VERSION\n') }], options: {} }), /stage 2/);
+  const notCii = await conv.run({ inputFiles: [{ role: 'primary', name: 'a.cii', bytes: new TextEncoder().encode('#$ VERSION\n') }], options: {} });
+  assert.deepEqual([notCii.blocked, JSON.parse(notCii.outputs[0].text).direction], [true, 'CII -> UXML']);
   const blocked = await conv.run({ inputFiles: [{ role: 'primary', name: 'WT01_C2.uxml', bytes: readFileSync(WT01) }], options: { ...conv.defaults } });
   assert.equal(blocked.ok, false);
   assert.deepEqual(blocked.outputs.map((o) => o.name), ['WT01_C2_uxml_cii.audit.json', 'WT01_C2_uxml_cii.trace.csv']);
