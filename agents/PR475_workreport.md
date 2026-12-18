@@ -1,4 +1,4 @@
-# CL-A1 opt-in fea-core shadow check — Work Report
+# PR475 — CL-A1 opt-in fea-core shadow check Work Report
 
 ## PR Mission Control
 
@@ -8,6 +8,7 @@
 | Branch | `feat/cl-a1-fea-core-opt-in` |
 | Base commit | `main@855dacb` |
 | Engine | Advanced_Analysis `main@af90dc07d9cb21dbc11844445a41b2e6006d67eb`, fea-core 0.5.1, entry `packages/fea-core/adapters/cl-a1/index.js` |
+| PR number | `#475` |
 | PR status | DRAFT. Merge only on the owner's yes. |
 | Engineering status | No CL-A1 solver changed. The only change to an existing file is two lines in `cl-a1/workspace.mjs` (and its docs mirror) that mount the panel. |
 | Validation status | Node tests pass. Not run in a real browser (none in this runtime). |
