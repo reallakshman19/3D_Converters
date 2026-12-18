@@ -1,5 +1,5 @@
 {
-  "lastId": 1284,
+  "lastId": 1300,
   "entries": [
     {
       "id": 1,
@@ -8988,6 +8988,118 @@
       "file": "converters/engineering-calculations/supports/pu-a1-fea-core/parity-receipt.json",
       "context": "fea-core 0.4.1 receipt",
       "backupFile": "1284_converters_engineering_calculations_supports_pu_a1_fea_core_parity_receipt_json.bak"
+    },
+    {
+      "id": 1285,
+      "timestamp": "2026-12-18 12:11:20",
+      "file": "scripts/build-fea-core-bundle.mjs",
+      "context": "R10 retirement: embed fea-core bundle in rg-worker-source",
+      "backupFile": "1285_scripts_build_fea_core_bundle_mjs.bak"
+    },
+    {
+      "id": 1286,
+      "timestamp": "2026-12-18 12:11:20",
+      "file": "converters/engineering-calculations/supports/pu-a1-r10.html",
+      "context": "R10 retirement: page switched to fea-core",
+      "backupFile": "1286_converters_engineering_calculations_supports_pu_a1_r10_html.bak"
+    },
+    {
+      "id": 1287,
+      "timestamp": "2026-12-18 12:11:35",
+      "file": "converters/engineering-calculations/common-fea/sync-pu-a1.py",
+      "context": "R10 retirement: COMMON-FEA counts",
+      "backupFile": "1287_converters_engineering_calculations_common_fea_sync_pu_a1_py.bak"
+    },
+    {
+      "id": 1288,
+      "timestamp": "2026-12-18 12:20:07",
+      "file": "converters/engineering-calculations/common-fea/seat-axial-verification.cjs",
+      "context": "R10 retirement: repoint receipt",
+      "backupFile": "1288_converters_engineering_calculations_common_fea_seat_axial_verification_cjs.bak"
+    },
+    {
+      "id": 1289,
+      "timestamp": "2026-12-18 12:20:07",
+      "file": "converters/engineering-calculations/common-fea/seat-interoperability-verification.cjs",
+      "context": "R10 retirement: repoint receipt",
+      "backupFile": "1289_converters_engineering_calculations_common_fea_seat_interoperability_verification_cjs.bak"
+    },
+    {
+      "id": 1290,
+      "timestamp": "2026-12-18 12:20:07",
+      "file": "converters/engineering-calculations/common-fea/progressive-displacement-verification.cjs",
+      "context": "R10 retirement: repoint receipt",
+      "backupFile": "1290_converters_engineering_calculations_common_fea_progressive_displacement_verification_cjs.bak"
+    },
+    {
+      "id": 1291,
+      "timestamp": "2026-12-18 12:20:08",
+      "file": "converters/engineering-calculations/common-fea/friction-contract-verification.cjs",
+      "context": "R10 retirement: repoint receipt",
+      "backupFile": "1291_converters_engineering_calculations_common_fea_friction_contract_verification_cjs.bak"
+    },
+    {
+      "id": 1292,
+      "timestamp": "2026-12-18 12:20:08",
+      "file": "converters/engineering-calculations/common-fea/coupled-mechanics-verification.cjs",
+      "context": "R10 retirement: repoint receipt",
+      "backupFile": "1292_converters_engineering_calculations_common_fea_coupled_mechanics_verification_cjs.bak"
+    },
+    {
+      "id": 1293,
+      "timestamp": "2026-12-18 12:20:08",
+      "file": "converters/engineering-calculations/common-fea/terminal-biaxial-verification.cjs",
+      "context": "R10 retirement: repoint receipt",
+      "backupFile": "1293_converters_engineering_calculations_common_fea_terminal_biaxial_verification_cjs.bak"
+    },
+    {
+      "id": 1294,
+      "timestamp": "2026-12-18 12:20:08",
+      "file": "converters/engineering-calculations/common-fea/progressive-seat-verification.cjs",
+      "context": "R10 retirement: repoint receipt",
+      "backupFile": "1294_converters_engineering_calculations_common_fea_progressive_seat_verification_cjs.bak"
+    },
+    {
+      "id": 1295,
+      "timestamp": "2026-12-18 12:20:15",
+      "file": "converters/engineering-calculations/common-fea/scaling-cross-app.cjs",
+      "context": "R10 retirement: repoint receipt",
+      "backupFile": "1295_converters_engineering_calculations_common_fea_scaling_cross_app_cjs.bak"
+    },
+    {
+      "id": 1296,
+      "timestamp": "2026-12-18 12:20:15",
+      "file": "converters/engineering-calculations/supports/pu-a1-fea-core/shadow-parity.js",
+      "context": "R10 retirement: compare library",
+      "backupFile": "1296_converters_engineering_calculations_supports_pu_a1_fea_core_shadow_parity_js.bak"
+    },
+    {
+      "id": 1297,
+      "timestamp": "2026-12-18 12:20:15",
+      "file": "converters/engineering-calculations/supports/pu-a1-fea-core/parity-check.mjs",
+      "context": "R10 retirement",
+      "backupFile": "1297_converters_engineering_calculations_supports_pu_a1_fea_core_parity_check_mjs.bak"
+    },
+    {
+      "id": 1298,
+      "timestamp": "2026-12-18 12:26:17",
+      "file": "converters/engineering-calculations/supports/pu-a1-external/mechanism-verification.js",
+      "context": "R10 retirement: match page",
+      "backupFile": "1298_converters_engineering_calculations_supports_pu_a1_external_mechanism_verification_js.bak"
+    },
+    {
+      "id": 1299,
+      "timestamp": "2026-12-18 12:27:59",
+      "file": "agents/pu-a1-b5b-preload-falsifiers.mjs",
+      "context": "R10 retirement: PL worker from rg-worker-source",
+      "backupFile": "1299_agents_pu_a1_b5b_preload_falsifiers_mjs.bak"
+    },
+    {
+      "id": 1300,
+      "timestamp": "2026-12-18 12:29:56",
+      "file": "converters/engineering-calculations/supports/pu-a1-fea-core/parity-receipt.json",
+      "context": "R10 retirement",
+      "backupFile": "1300_converters_engineering_calculations_supports_pu_a1_fea_core_parity_receipt_json.bak"
     }
   ]
 }

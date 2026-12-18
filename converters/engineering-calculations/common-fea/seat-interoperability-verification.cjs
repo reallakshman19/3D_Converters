@@ -1,4 +1,5 @@
 /* Actual complete PL draw and RG transfer replay; no simulated worker. */
+const reference='converters/engineering-calculations/supports/pu-a1-fea-core/r10-reference.html';/* R10 solvers retired (fea-core); this receipt probes R10 internals, so it runs on the frozen R10 reference. */
 const fs=require('node:fs'),cp=require('node:child_process');
 const app="converters/engineering-calculations/supports/pu-a1-r10.html",base="bee2239c23dc096bc98aebe88498adceda840a59",cl="fd451cd6b88b4f8eda8f34b025f0c9eac3e829be";
 const get=(ref,p)=>cp.execFileSync('git',['show',ref+':'+p],{encoding:'utf8',maxBuffer:5000000});
@@ -36,5 +37,5 @@ const verify=function verify(current,baseline,fixture,friction,clContact,clVecto
  test("GF2-pinned CL-A1 contract histories and explicit tangent discrepancy",fixtures.every(x=>x.forceDelta<1e-8&&x.plasticDelta<1e-8&&x.energyDelta<1e-8)&&histories.every(x=>x.maxDelta<1e-8)&&fixtures[0].vectorTangentDifference===k&&fixtures[3].vectorTangentDifference===null,{fixtures,histories,adoption:false});
  return {schema:"seat-interoperability-1",scope:"Actual worker paths, independent fixed-cap contract comparison, no measured benchmark or CL-A1 adoption claim",runs,checks,passed:checks.filter(x=>x.pass).length,total:checks.length};
 };
-const r=verify(fs.readFileSync(app,'utf8'),get(base,app),JSON.parse(fs.readFileSync(__dirname+'/history-fixture.json','utf8')),fs.readFileSync(__dirname+'/friction-contract.js','utf8'),get(cl,"converters/engineering-calculations/supports/cl-a1/coupled-contact.mjs"),get(cl,"converters/engineering-calculations/supports/cl-a1/vector-friction.mjs"));
+const r=verify(fs.readFileSync(reference,'utf8'),get(base,app),JSON.parse(fs.readFileSync(__dirname+'/history-fixture.json','utf8')),fs.readFileSync(__dirname+'/friction-contract.js','utf8'),get(cl,"converters/engineering-calculations/supports/cl-a1/coupled-contact.mjs"),get(cl,"converters/engineering-calculations/supports/cl-a1/vector-friction.mjs"));
 console.log(JSON.stringify(r,null,2));if(r.passed!==r.total)process.exitCode=1;

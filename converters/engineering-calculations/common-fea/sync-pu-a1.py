@@ -5,7 +5,10 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 SOURCE=HERE/"contact-mechanics.js"
 APP=HERE.parent/"supports"/"pu-a1-r10.html"
-COUNTS={"coulomb":3,"transverseSeat":2,"progressiveSeatProfile":2,"progressiveSeatDisplacement":2,"seatAxialCompliance":2,"auditAcceptedPath":2,"signedRodFibres":2,"terminalBiaxialStress":2,"externalIncrementWork":2,"ringSampleGrid":2,"historyCodec":1,"memberEquilibriumAudit":2,"tangentPlan":2,"fixedCapFriction":2,"auditFrictionHistory":2,"coupledFrictionDirection":2,"condensedSeatTangent":2,"auditCoupling":2}
+# PU-A1 keeps one copy of each app-side block, in rg-worker-source. The solver
+# blocks (coulomb, seat compliance and progressive seat, history codec, member
+# equilibrium, tangent plan, increment work) moved to fea-core with R10's retirement.
+COUNTS={"transverseSeat":1,"auditAcceptedPath":1,"signedRodFibres":1,"terminalBiaxialStress":1,"ringSampleGrid":1,"fixedCapFriction":1,"auditFrictionHistory":1,"coupledFrictionDirection":1,"condensedSeatTangent":1,"auditCoupling":1}
 
 def synchronize(current,source):
     for name,count in COUNTS.items():

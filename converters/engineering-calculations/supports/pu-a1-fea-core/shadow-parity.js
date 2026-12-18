@@ -1,16 +1,16 @@
-/* PU-A1 R10 to fea-core shadow parity (classic worker script).
-   Inlined into pu-a1-r10.html by scripts/build-fea-core-bundle.mjs and
-   appended to the R10 worker after rg-worker-source and the fea-core bundle
-   only when "Shadow parity check on fea-core" is ticked.
-   Authority: R10's built-in solver stays the result of record. fea-core runs
-   the same case through the PU-A1 adapter with R10's own design screens and
-   is compared step by step; nothing in the R10 result is replaced.
+/* PU-A1 R10 to fea-core parity comparison (test library).
+   PU-A1 now runs fea-core as its only solver; the R10 solvers were retired.
+   This library compares a run of the frozen R10 reference (r10-reference.html,
+   R10 as of commit 7673b3e) with the page's fea-core run, step by step, with
+   the same fields and limits as fea-core's own parity tests. Used by
+   parity-check.mjs and by the common-fea receipts that compared an older R10
+   commit with the page. It is not loaded by the page.
    Oracle class: implementation-coupled equivalence (fea-core's adapter was
    ported from R10). Agreement shows the two solvers give the same path; it is
    not physical validation. */
 const RGFeaCoreParity = (() => {
   const SCHEMA = 'PU-A1-fea-core-shadow-parity.v1';
-  const AUTHORITY = 'R10 built-in solver remains the result of record; fea-core is a shadow comparison only.';
+  const AUTHORITY = 'fea-core is the PU-A1 solver of record; R10 is a frozen reference used only for this comparison.';
   // Same fields and limits as fea-core's own full-model and seat parity tests (Advanced_Analysis PRs 247 and 248).
   const STEP_FIELDS = ['stage', 'payload_kN', 'vertical_kN', 'commandTorque_Nmm', 'theta_deg', 'tx', 'ty', 'leg_N', 'rawLeg_N', 'guideForce_N', 'seatOpen', 'guideSide', 'seatGap_mm', 'guideOffset_mm', 'draw_mm', 'active', 'slipping', 'frictionSlipping', 'maxStress_MPa', 'memberStress_MPa', 'upper_Nmm', 'lower_Nmm', 'actuator_Nmm', 'work_Nmm', 'energy_Nmm', 'dissipation_Nmm', 'forceError_N', 'momentError_Nmm'];
   const EXACT = ['stage', 'seatOpen', 'guideSide', 'active', 'slipping', 'frictionSlipping'];
@@ -82,7 +82,7 @@ const RGFeaCoreParity = (() => {
      side has an active seat (R10 keeps them in sectionAudit.seatFeedback). */
   function compareSeat(acc, where, r10Step, feaStep, tol) {
     const a = r10Step.sectionAudit?.seatFeedback;
-    const b = feaStep.seatFeedback;
+    const b = feaStep.seatFeedback ?? feaStep.sectionAudit?.seatFeedback;
     if (!a?.active && !b?.active) return;
     if (!a?.active || !b?.active) { acc.mismatch({ ...where, field: 'seatFeedback.active', r10: !!a?.active, feaCore: !!b?.active, difference: null, limit: 'exact' }); return; }
     for (const k of ['displacement_mm', 'force_N']) compareValue(acc, where, `seatFeedback.${k}`, a[k], b[k], tol);
@@ -145,20 +145,4 @@ const RGFeaCoreParity = (() => {
   return Object.freeze({ SCHEMA, STEP_FIELDS, EXACT, tolerances, notComparable, compareRuns, r10Screens, shadow });
 })();
 
-/* Worker entry: same R10 call and messages as rg-worker-source, then the
-   shadow comparison is attached as result.feaCoreParity. */
-if (typeof self === 'object' && self && typeof RGSolver === 'object' && typeof postMessage === 'function') {
-  self.onmessage = (e) => {
-    const { case: c, inputHash, revision, historyOptions } = e.data;
-    let result;
-    try {
-      result = RGSolver.run(c, (p) => postMessage({ progress: p, inputHash, revision }), historyOptions || {});
-    } catch (err) {
-      postMessage({ result: { status: 'Calculation error — inputs retained', warnings: [String(err)], steps: [] }, inputHash, revision });
-      return;
-    }
-    postMessage({ progress: { stage: 'fea-core shadow parity run', accepted: result.steps?.length ?? 0, cutbacks: result.cutbacks ?? 0 }, inputHash, revision });
-    result.feaCoreParity = RGFeaCoreParity.shadow(c, result, historyOptions || {});
-    postMessage({ result, inputHash, revision });
-  };
-}
+if (typeof module === 'object' && module && module.exports) module.exports = RGFeaCoreParity;

@@ -1,7 +1,7 @@
 function benchmark(w){
 if(typeof w!=='string'||!w.includes('function carrierAudit('))throw Error('Production worker missing');
 const get=(a,b)=>w.slice(w.indexOf("function "+a+"("),w.indexOf("function "+b+"("));
-const {carrierAudit,transverseSeat,sectionChecks}=new Function(get("carrierAudit","sectionChecks")+get("transverseSeat","hardwareAudit")+get("sectionChecks","ringFeedback")+";return {carrierAudit,transverseSeat,sectionChecks}")();
+const {carrierAudit,transverseSeat,sectionChecks}=new Function(get("carrierAudit","sectionChecks")+get("transverseSeat","hardwareAudit")+get("sectionChecks","screens")+";return {carrierAudit,transverseSeat,sectionChecks}")();
 const pi=Math.PI,rel=(a,b)=>Math.abs(a-b)/Math.max(Math.abs(b),1e-12),rows=[],checks=[];
 const check=(id,pass)=>checks.push({id,pass:!!pass});
 // Explicit analytical test fixtures; no default or experimental-input claims.
@@ -34,7 +34,7 @@ let inv=0,ar=0;const dx=2*a/16384;for(let j=0;j<16384;j++){const x=-a+(j+.5)*dx,
 const rn=ar/inv,ec=r-rn,coef=curved?Math.max(Math.abs(rn/(r-a)-1),Math.abs(rn/(r+a)-1))/(A*ec):a/I,ref=Math.hypot(Math.abs(N)/A+Math.abs(M)*coef,Math.sqrt(3)*4*Math.abs(V)/(3*A));
 rows.push({id:"SECTION-"+(i+1),method:"sectionChecks",quantity:key+" nominal elastic stress",unit:"MPa",inputs:{d,N,V,M,r,studyStress_MPa:150},reference:ref,app:out.stress_MPa,error_pct:100*(out.stress_MPa/ref-1),basis:"independent nominal section action"});check("section-"+key,rel(out.stress_MPa,ref)<1e-5);}
 // C02 member beam: use the real corotational beam law, comparing small-displacement cantilever tip reactions.
-const beam=new Function("const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));"+get("beam","coulomb")+";return beam")();
+const beam=new Function("self",w+";return RG.beam")({});
 for(const [i,[L,E,b,h,F]] of [[500,200000,40,60,100],[750,193000,50,80,200],[1000,210000,60,100,300]].entries()){
  const A=b*h,I=b*h**3/12,delta=F*L**3/(3*E*I),theta=F*L**2/(2*E*I),a=beam([0,0,0],[L,delta,theta],{L,E,A,I,d:h,phi:0});
  const app=Math.abs(a.f[4]),ref=F;

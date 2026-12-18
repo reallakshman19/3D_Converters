@@ -1,12 +1,13 @@
 {
   "schema": "FeaCoreBundlePin.v1",
   "repository": "reallakshman19/Advanced_Analysis",
-  "pullRequest": 251,
-  "branch": "fea-core/speed-contact-beam-kernels",
-  "commit": "03dfbddc6d47b4723c3e6da200f80add030e8e98",
+  "pullRequest": 262,
+  "branch": "main",
+  "commit": "7cc1267a37730616557b05977adb2aca02322b1a",
   "packagePath": "packages/fea-core",
   "entry": "adapters/pu-a1/run.js",
   "global": "FeaCorePuA1",
-  "bundleFolder": "converters/engineering-calculations/supports/fea-core/0.4.1-03dfbdd",
-  "note": "Pinned to the newest fea-core draft (PR 251 head, speed-only change stacked on PR 248), which is not merged. To take a newer engine, change commit and bundleFolder and rebuild; keep older bundle folders for replay."
+  "bundleFolder": "converters/engineering-calculations/supports/fea-core/0.6.0-7cc1267",
+  "note": "Pinned to fea-core 0.6.0 (Advanced_Analysis PR 262, merged to main as 75db2e8 on Dec 18 2026), which adds the app-unit model and installed-state transfer PU-A1 needs to run on fea-core alone. The pinned commit 7cc1267 is that PR's head and is part of main. To take a newer engine, change commit and bundleFolder and rebuild; keep older bundle folders for replay.",
+  "mergeCommit": "75db2e8c41c12005e26314c09a6fd4297b08065c"
 }
