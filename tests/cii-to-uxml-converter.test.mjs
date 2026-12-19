@@ -390,10 +390,10 @@ const zUpHand = (codes45, code50) => hand1((x) => {
 });
 test('review r1 B2: restraint axes follow the vertical axis, Y up and Z up', () => {
   const up = (m) => restraintsOf(conv(cii(m)));
-  assert.deepEqual(up(zUpHand([15, 4, 2, 13, 16, 3], 14)), { 'A-1': ['ANCHOR '], 'CII-45': ['REST Z one-way', 'REST Z', 'RESTRAINT X', 'RESTRAINT +X one-way', 'RESTRAINT -X one-way', 'RESTRAINT Y'], 'CII-50': ['RESTRAINT +Y one-way'] });
-  assert.deepEqual(up(zUpHand([18], 17)), { 'A-1': ['ANCHOR '], 'CII-45': ['RESTRAINT -Z one-way'], 'CII-50': ['RESTRAINT -Y one-way'] });
+  assert.deepEqual(up(zUpHand([15, 4, 2, 13, 16, 3], 14)), { 'A-1': ['ANCHOR '], 'CII-45': ['REST Z one-way', 'REST Z', 'RESTRAINT X', 'RESTRAINT X+ one-way', 'RESTRAINT X- one-way', 'RESTRAINT Y'], 'CII-50': ['RESTRAINT Y+ one-way'] });
+  assert.deepEqual(up(zUpHand([18], 17)), { 'A-1': ['ANCHOR '], 'CII-45': ['RESTRAINT Z- one-way'], 'CII-50': ['RESTRAINT Y- one-way'] });
   assert.deepEqual(up(hand1((x) => { x.restraints[1] = [14, 3, 2, 13, 16, 4].map((type) => ({ node: 45, type })); x.restraints[2] = [15, 17, 18].map((type) => ({ node: 50, type })); })),
-    { 'A-1': ['ANCHOR '], 'CII-45': ['REST Z one-way', 'REST Z', 'RESTRAINT X', 'RESTRAINT +X one-way', 'RESTRAINT -X one-way', 'RESTRAINT Y'], 'CII-50': ['RESTRAINT -Y one-way', 'RESTRAINT -Z one-way', 'RESTRAINT +Y one-way'] });
+    { 'A-1': ['ANCHOR '], 'CII-45': ['REST Z one-way', 'REST Z', 'RESTRAINT X', 'RESTRAINT X+ one-way', 'RESTRAINT X- one-way', 'RESTRAINT Y'], 'CII-50': ['RESTRAINT Y- one-way', 'RESTRAINT Z- one-way', 'RESTRAINT Y+ one-way'] });
 });
 test('review r1 B2 through the engine: a Z-up model comes back as the same model, Y up', { skip: !python && 'python not found' }, () => {
   for (const m of [zUpHand([15, 4, 2, 13, 16, 3], 14), zUpHand([18], 17)]) {
@@ -764,6 +764,118 @@ test('review r2: what must block blocks, and unit tables, sizes and SIF types ar
 
 test('review r2 through the engine: SIF types 1-6 come back as they were', { skip: !python && 'python not found' }, () => {
   for (const type of [1, 2, 3, 4, 5, 6]) allBack(viaEngine(readCii(cii(rigidAtBranch((x) => { x.sifs[0][0].type = type; })))).c);
+});
+
+/** Straight pipes 10-20-30-..., 1000 mm each, with one set of values per pipe. */
+const pipesOf = (sets, more = {}) => ({ elements: sets.map((v, i) => ({ from: 10 * (i + 1), to: 10 * (i + 2), d: [1000, 0, 0], ...v })), coords: [[10, 0, 0, 0]], ...more });
+/** A 1000 mm line whose large end is listed last, so the walk meets 10-20 before 20-30: the change is at node 20. */
+const againstOrder = (edit) => {
+  const big = { od: 219.1, wall: 8.18 };
+  const m = {
+    elements: [{ from: 20, to: 30, d: [1000, 0, 0], material: 102, ca: 3, insul: 50 }, { from: 10, to: 20, d: [1000, 0, 0] }, { from: 5, to: 10, d: [200, 0, 0], ...big, ptr: { reducer: 1 } }, { from: 1, to: 5, d: [1000, 0, 0], ...big }],
+    reducers: [{ od2: 168.3, wall2: 7.11 }], coords: [[1, 0, 0, 0]],
+  };
+  edit(m);
+  return m;
+};
+test('review r3 B1 through the engine: material, CA and insulation that change along a line stay on their element', { skip: !python && 'python not found' }, () => {
+  const layouts = {
+    'plain joints': pipesOf([{ material: 1 }, { material: 102 }, { material: 102 }, { material: 1 }]),
+    'CA alone': pipesOf([{ ca: 1 }, { ca: 3 }]),
+    'insulation alone': pipesOf([{ insul: 0 }, { insul: 50 }]),
+    'a changed pipe right before a rigid': pipesOf([{ ca: 1 }, { ca: 3, insul: 20, material: 102 }, { d: [400, 0, 0], ptr: { rigid: 1 } }, {}], { rigids: [500] }),
+    'a rest, against the file order': againstOrder((x) => { x.restraints = [[{ node: 20, type: 14 }]]; x.elements[0].ptr = { restraint: 1 }; }),
+    'a weldolet, against the file order': againstOrder((x) => { x.sifs = [[{ node: 20, type: 5 }]]; x.elements[0].ptr = { sif: 1 }; x.elements.push({ from: 20, to: 60, d: [0, 0, -500], od: 60.3, wall: 3.91, material: 321 }); }),
+    'a tee': { ...pipesOf([{ material: 1, ca: 1 }, { material: 102, ca: 3 }]), sifs: [[{ node: 20, type: 3 }]], elements: [{ from: 10, to: 20, d: [1000, 0, 0], ptr: { sif: 1 } }, { from: 20, to: 30, d: [1000, 0, 0], material: 102, ca: 3 }, { from: 20, to: 40, d: [0, 0, -700], material: 321, ca: 0, insul: 80 }] },
+    'a rigid that ends on a tee': rigidAtBranch((x) => { Object.assign(x.elements[1], { material: 321, ca: 2, insul: 30 }); Object.assign(x.elements[2], { material: 102 }); }),
+    'a rigid, a bend and restrained ends': hand1((x) => { [1, 321, 102, 103, 104].forEach((v, i) => Object.assign(x.elements[i], { material: v, ca: i, insul: 10 * i })); }),
+    'an anchored start': pipesOf([{ material: 321, ca: 2, ptr: { restraint: 1 } }, { material: 102, ca: 1 }], { restraints: [[{ node: 10, type: 1, friction: 0 }, { node: 20, type: 14 }]] }),
+  };
+  for (const [name, m] of Object.entries(layouts)) {
+    const { s1, c } = viaEngine(readCii(cii(m)));
+    assert.deepEqual([name, c.uncoveredA, c.extraB, c.values, c.restraints.missing, c.rigids.missing, c.sifs.missing], [name, [], [], [], [], [], []]);
+    // All of it is back, so nothing is reported as replaced.
+    assert.deepEqual([name, codes(s1).filter((x) => /PROCESS_VARIES|COMPONENT_VALUES/.test(x))], [name, []]);
+  }
+});
+
+test('review r3 M1: a pipe added to a UXML read from a CII states its own material', { skip: !python && 'python not found' }, () => {
+  const doc = fromUxmlXml(toUxmlXml(conv(cii({ ...pipesOf([{ material: 1 }, { material: 321, d: [400, 0, 0], ptr: { rigid: 1 } }, {}]), rigids: [500] })).doc));
+  const added = doc.components.filter((c) => c.type === 'PIPE').at(-1);
+  for (const k of Object.keys(added.rawAttributes)) if (/^CII-/.test(k)) delete added.rawAttributes[k];
+  Object.assign(added.rawAttributes, { MATERIAL: 'A106-B', 'CATALOGUE-FIELD-SOURCES': JSON.stringify({ odMm: { sourceValue: 168.3 }, wallThicknessMm: { sourceValue: 7.11 } }) });
+  const r = convertUxmlToPsiXml(doc, { sourceName: 'h.uxml', dateTime: 'x' });
+  assert.deepEqual(codes(r, 'error'), []);
+  assert.deepEqual(readCii(H.runEngine(python, root, r.xmlText)).elements.map((e) => e.materialNumber), [1, 321, 1]);
+});
+
+test('review r3 M2 and nits: named limits, names, COORDS spacing, material 0, trace nodes', { skip: !python && 'python not found' }, () => {
+  const s1of = (m) => convertUxmlToPsiXml(fromUxmlXml(toUxmlXml(conv(cii(m)).doc)), { sourceName: 'h.uxml', dateTime: 'x' });
+  const small = { od: 60.3, wall: 3.91 };
+  const bypass = (type) => ({
+    elements: [{ from: 10, to: 20, d: [1000, 0, 0], ptr: { sif: 1 } }, { from: 20, to: 30, d: [2000, 0, 0], ptr: { sif: 2 } }, { from: 30, to: 40, d: [1000, 0, 0] }, { from: 20, to: 50, d: [0, 0, -800], ...small }, { from: 50, to: 60, d: [2000, 0, 0], ...small }, { from: 60, to: 30, d: [0, 0, 800], ...small }],
+    sifs: [[{ node: 20, type }], [{ node: 30, type }]], coords: [[10, 0, 0, 0]],
+  });
+  assert.deepEqual(codes(s1of(bypass(5)), 'error'), ['UXML_CII_OLET_TO_OLET']);
+  assert.deepEqual(codes(s1of(bypass(3)), 'error'), []);
+  // A name on a node without a restraint is named; a support's name is not.
+  const named = conv(cii(hand1((x) => { x.nodenames.push({ from: 'PLAIN-30', to: '' }); x.elements[2].ptr.nodename = 2; })));
+  assert.match(named.diagnostics.find((d) => d.code === 'CII_UXML_NODE_NAME_NOT_CARRIED').message, /^1 .*30 \(PLAIN-30\)/);
+  assert.ok(!codes(conv(cii(hand1()))).includes('CII_UXML_NODE_NAME_NOT_CARRIED'));
+  // COORDS: four numbers apart are read as they stand, whatever the spacing; touching ones by their columns.
+  const coordsRow = (text) => { const lines = cii(hand1()).split('\n'); const i = lines.indexOf('#$ COORDS'); lines[i + 2] = text; return readCii(lines.join('\n')).coords[0]; };
+  assert.deepEqual(coordsRow('             10  0.0000          0.0000          -100500.00'), { node: 10, x: 0, y: 0, z: -100500 });
+  assert.deepEqual(coordsRow('10 1 2 3'), { node: 10, x: 1, y: 2, z: 3 });
+  assert.deepEqual(coordsRow('             10  500000.0000   12345.6780-1000500.0000'), { node: 10, x: 500000, y: 12345.678, z: -1000500 });
+  // A rigid with material 0 takes the line's, with a message.
+  const zero = s1of(hand1((x) => { x.elements[1].material = 0; }));
+  assert.match(zero.diagnostics.find((d) => d.code === 'UXML_CII_COMPONENT_MATERIAL_FROM_LINE').message, /^1 .*el2/);
+  assert.ok(!codes(s1of(hand1())).includes('UXML_CII_COMPONENT_MATERIAL_FROM_LINE'));
+  // A support on a tee: one node, in the trace as in the CII, with its restraint once.
+  const rest = viaEngine(readCii(cii(hand2((x) => { x.restraints = [[{ node: 20, type: 14 }]]; x.elements[0].ptr = { restraint: 1 }; }))));
+  allBack(rest.c, ['reducers']);
+  assert.equal(String(rest.s1.trace.find((x) => x.uxmlType === 'SUPPORT').node), String(rest.b.restraints[0].slots[0].node));
+  // An olet joins its branch to the header when pieces are counted.
+  assert.ok(!codes(s1of(hand2())).includes('UXML_CII_PIECES_FROM_CII'));
+  // A rigid with the line's OD and its own wall keeps it.
+  allBack(viaEngine(readCii(cii(hand1((x) => { x.elements[1].wall = 12.7; })))).c);
+});
+
+test('editor hand-off: one certain host per support, and directions in the words the editor reads', () => {
+  // RESTRAINT_DIRECTIONS of GLB-PCF-2.5-Editor core/engineering/support-restraints.js (02b25046). It reads no direction from +X,
+  // and it attaches a support only when exactly one host is EXPLICIT_ENGINEERING (or EXACT_SOURCE).
+  const words = ['X', 'Y', 'Z', 'AXIAL', 'LATERAL', 'LATERAL_2'].flatMap((d) => [d, `${d}+`, `${d}-`]);
+  const TYPES = [2, 3, 4, 8, 9, 13, 14, 15, 16, 17, 18];
+  const line = (izup, at) => conv(cii(pipesOf([...TYPES.map((_, i) => ({ ptr: { restraint: i + 1 } })), {}], { izup, restraints: TYPES.map((type, i) => [{ node: 10 * (i + at), type }]) })));
+  const said = (r) => r.doc.supports.map((s) => s.restraint.direction);
+  assert.deepEqual(said(line(0, 2)), ['X', 'Z', 'Y', 'LATERAL', 'AXIAL', 'X+', 'Z', 'Y-', 'X-', 'Z-', 'Y+']);
+  assert.deepEqual(said(line(1, 2)), ['X', 'Y', 'Z', 'LATERAL', 'AXIAL', 'X+', 'Y+', 'Z', 'X-', 'Y-', 'Z-']);
+  for (const r of [line(0, 2), line(1, 2)]) for (const d of said(r)) assert.ok(words.includes(d), d);
+  // The certain host is the pipe that carries the restraint, at its end (at 2) or at its start (at 1); the other pipe there is named too.
+  for (const at of [1, 2]) line(0, at).doc.supports.forEach((s, i) => {
+    const hosts = s.hostCandidates.map((h) => [h.componentId.match(/el(\d+)$/)[1], h.confidence]);
+    const other = at === 2 ? i + 2 : i;
+    assert.deepEqual(hosts, [[String(i + 1), 'EXPLICIT_ENGINEERING'], ...(other ? [[String(other), 'TOPOLOGY_INFERRED']] : [])]);
+  });
+  // A station is on its pipe: never past its end, not even by rounding (the editor refuses such a host).
+  for (const name of ['RMS-BLOW-1.step10.cii', 'BM2.step10.cii']) {
+    const d = conv(readFileSync(FIX(name), 'latin1')).doc;
+    const length = (id) => { const [a, b] = ['EP1', 'EP2'].map((role) => anchor(d, id, role)); return Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z); };
+    const past = d.supports.flatMap((s) => s.hostCandidates.filter((h) => !(h.stationMm >= 0 && h.stationMm <= length(h.componentId))).map((h) => `${s.componentId} on ${h.componentId}`));
+    assert.deepEqual([name, d.supports.length > 20, past], [name, true, []]);
+  }
+  // The other way: a sign that disagrees with one-way, or one that comes first, is not guessed.
+  const doc = line(0, 2).doc;
+  const with_ = (restraint) => { const d = structuredClone(doc); Object.assign(d.supports[5].restraint, restraint); return codes(convertUxmlToPsiXml(d, { sourceName: 'h.uxml', dateTime: 'x' }), 'error'); };
+  assert.deepEqual(with_({}), []);
+  for (const bad of [{ direction: '+X' }, { direction: 'X' }, { unilateral: false }]) assert.deepEqual(with_(bad), ['UXML_CII_RESTRAINT_DIRECTION_NOT_WRITTEN'], JSON.stringify(bad));
+  // Rigids on every side of a tee: the support sits on a rigid's face, and its restraint moves to the tee's row. It is written once.
+  const round = rigidAtBranch((x) => {
+    x.restraints = [[{ node: 30, type: 14 }]]; x.elements[1].ptr.restraint = 1; x.rigids.push(700, 300);
+    Object.assign(x.elements[2], { d: [300, 0, 0], ptr: { rigid: 2 } }); x.elements[3].ptr = { rigid: 3 };
+  });
+  const held = convertUxmlToPsiXml(conv(cii(round)).doc, { sourceName: 'h.uxml', dateTime: 'x' });
+  assert.deepEqual([held.xmlText.match(/<Restraint>/g).length, held.summary.restraints], [1, 1]);
 });
 
 test('docs mirror carries the stage 2 files', () => {

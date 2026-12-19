@@ -322,15 +322,15 @@ export function readCii(text) {
   }
   if (unusedOf('nodename').length) issue('warning', 'CII_NODENAME_NOT_USED', `${unusedOf('nodename').length} NODENAME record(s) belong to no element; those names are not carried.`);
 
-  // COORDS: a count, then node x y z in the fixed layout (wide numbers touch), else separated by spaces.
+  // COORDS: a count, then node x y z. Four numbers apart are read as they stand; wide numbers touch and are read by their columns.
   const coords = sections.COORDS || [];
   const count = Number((coords[0] || '').trim() || 0);
   if (!Number.isInteger(count) || count < 0) issue('error', 'CII_FIELD_UNREADABLE', 'COORDS: the count is not a whole number.');
   else {
     if (coords.length > count + 1) issue('error', 'CII_SECTION_COUNT_MISMATCH', `COORDS: ${coords.length - 1} row(s), but its count states ${count}.`);
     for (let i = 1; i <= count; i++) {
-      const fixed = [0, 1, 2, 3].map((k) => toNumber(field(coords[i] || '', k)));
-      const parts = fixed.every(Number.isFinite) ? fixed : (coords[i] || '').trim().split(/\s+/).map(toNumber);
+      const apart = (coords[i] || '').trim().split(/\s+/).map(toNumber);
+      const parts = apart.length === 4 && apart.every(Number.isFinite) ? apart : [0, 1, 2, 3].map((k) => toNumber(field(coords[i] || '', k)));
       if (parts.length < 4 || parts.slice(0, 4).some((v) => !Number.isFinite(v))) { issue('error', 'CII_FIELD_UNREADABLE', `COORDS record ${i} is incomplete.`); continue; }
       model.coords.push({ node: parts[0], x: mm(parts[1]), y: mm(parts[2]), z: mm(parts[3]) });
     }

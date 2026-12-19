@@ -64,11 +64,14 @@ function cosinesFit([axis, sign], cosines) {
   if (cosines.some((v, i) => i !== axis && Math.abs(v) > COSINE_TOL)) return false;
   return sign <= 0 || cosines[axis] > 0;
 }
-/** The UXML restraint for an axis code: up (or two-way vertical) is a REST, the rest name their axis. */
+/**
+ * The UXML restraint for an axis code: up (or two-way vertical) is a REST, the rest name their axis. The sign
+ * follows the letter (X+): the editor (GLB-PCF-2.5-Editor) reads no direction from +X.
+ */
 function axisRestraint([axis, sign], izup) {
   const [name, flip] = UXML_AXES[izup][axis];
   if (name === 'Z' && sign * flip >= 0) return { kind: 'REST', frame: 'GLOBAL', direction: 'Z', unilateral: sign !== 0 };
-  return { kind: 'RESTRAINT', frame: 'GLOBAL', direction: `${sign === 0 ? '' : sign * flip > 0 ? '+' : '-'}${name}`, unilateral: sign !== 0 };
+  return { kind: 'RESTRAINT', frame: 'GLOBAL', direction: `${name}${sign === 0 ? '' : sign * flip > 0 ? '+' : '-'}`, unilateral: sign !== 0 };
 }
 
 const r6 = (v) => Math.round(v * 1e6) / 1e6 + 0; // + 0 turns -0 into 0
@@ -533,9 +536,15 @@ export function convertCiiToUxml(model, options = {}) {
     const p = pos.get(n);
     if (bendAt.has(n)) atBendEnd.push(n);
     // Host: a pipe ending at the node, else the rigid or reducer ending there (a support on a flange face).
-    const endsAt = (c) => ['EP1', 'EP2'].some((role) => { const a = doc.anchors.find((x) => x.id === `${c.id}:${role}`); return a && dist(a.point, p) <= POS_TOL_MM; });
+    const endOf = (c, role) => doc.anchors.find((x) => x.id === `${c.id}:${role}`)?.point;
+    const endsAt = (c) => ['EP1', 'EP2'].find((role) => endOf(c, role) && dist(endOf(c, role), p) <= POS_TOL_MM);
+    // Not rounded: the editor refuses a station past the pipe's end, by however little.
+    const stationOn = (c) => (endsAt(c) === 'EP1' ? 0 : dist(endOf(c, 'EP1'), endOf(c, 'EP2')));
     const hosts = (at.get(n) || []).map((ref) => compOf.get(ref.el.index)).filter((c) => c && endsAt(c));
-    const host = hosts.find((c) => c.type === 'PIPE') || hosts[0];
+    // One host is certain, or the editor leaves the support loose: the pipe whose element carries the restraint
+    // (a guide or limit stop takes its direction from it), else another pipe ending here.
+    const carrier = compOf.get(slots[0].el.index);
+    const host = hosts.find((c) => c === carrier && c.type === 'PIPE') || hosts.find((c) => c.type === 'PIPE') || hosts[0];
     if (!host) { diag('error', 'CII_UXML_SUPPORT_NOT_HOSTED', `Node ${n}: no element component ends at the restraint node.`); continue; }
     const restraints = [];
     for (const s of slots) {
@@ -563,7 +572,7 @@ export function convertCiiToUxml(model, options = {}) {
     const [first, ...more] = restraints;
     doc.supports.push({
       id: c.supportId, componentId: c.id, supportAnchorId: `${c.id}:SUPPORT_POINT`, supportKind: first.kind,
-      hostCandidates: hosts.map((h) => ({ componentId: h.id, segmentId: `${h.id}:SEG`, stationMm: r6(dist(doc.anchors.find((x) => x.id === `${h.id}:EP1`).point, p)), distanceMm: 0, confidence: 'EXPLICIT_ENGINEERING' })).sort((a, b) => (a.componentId === host.id ? -1 : b.componentId === host.id ? 1 : 0)),
+      hostCandidates: [host, ...hosts.filter((h) => h !== host)].map((h) => ({ componentId: h.id, segmentId: `${h.id}:SEG`, stationMm: stationOn(h), distanceMm: 0, confidence: h === host ? 'EXPLICIT_ENGINEERING' : 'TOPOLOGY_INFERRED' })),
       restraint: { ...first, ...(more.length ? { additionalRestraints: more } : {}) }, diagnostics: [],
     });
     trace.push({ ciiElement: slots[0].el.index, ciiNodes: `${n}`, uxmlId: c.id, uxmlType: 'SUPPORT', position: posText(p), note: restraints.map((r) => `${r.kind}${r.direction ? ' ' + r.direction : ''}${r.unilateral ? ' one-way' : ''} (CII ${r.ciiRestraintCode})`).join(' + ') });
@@ -576,6 +585,9 @@ export function convertCiiToUxml(model, options = {}) {
   if (unusedRows.length) diag('warning', 'CII_UXML_TRACE_ROWS_NOT_USED', `${unusedRows.length} trace row(s) lie on the model but name no component of that kind in the CII: ${some(unusedRows.map((l) => `${l.type} ${l.id}`), 8)}.`);
 
   // ---- named losses ----
+  const restrained = new Set(els.flatMap((e) => (e.ptr.restraint > 0 ? model.restraints[e.ptr.restraint - 1].slots.map((s) => s.node) : [])));
+  const namesLost = [...nameOf].filter(([n]) => !restrained.has(n)).map(([n, name]) => `${n} (${name})`);
+  if (namesLost.length) diag('warning', 'CII_UXML_NODE_NAME_NOT_CARRIED', `${namesLost.length} node name(s) are on nodes without a restraint; UXML names supports and components, so they are not carried: ${some(namesLost)}.`);
   if (model.izup === 1) diag('warning', 'CII_UXML_Z_UP', 'The CII is Z up. UXML is Z up too, but UXML -> CII always writes a Y-up CII: the same model, with other axis names in its numbers and restraints.');
   diag('warning', 'CII_UXML_MATERIAL_NAME_UNKNOWN', 'A CII holds material numbers, not names: MATERIAL is blank and CII-MATERIAL-NUMBER carries the number.');
   if (els.some((e) => e.reals.slice(27, 30).some((v) => v !== 0) || e.reals.slice(32).some((v) => v !== 0))) diag('warning', 'CII_UXML_ELEMENT_VALUES_NOT_CARRIED', 'Some elements carry values beyond OD, wall, insulation, corrosion, T1-T9, P1-P9 and the two densities (for example modulus, Poisson ratio or hydro pressure); they are not carried.');
