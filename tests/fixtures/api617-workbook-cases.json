@@ -1,0 +1,705 @@
+{
+ "master": {
+  "source": {
+   "workbook": "API-617-Result Check-MASTER.xlsx",
+   "repository": "reallakshman19/CRF-4-1",
+   "path": "Enhanced stress report/API-617-Result Check-MASTER.xlsx",
+   "sheet": "Sheet1",
+   "rows": "individual 27+, combined 52+, Dc C44, limits row 50"
+  },
+  "allowableMultiplier": 3.24,
+  "suction": {
+   "nominalDiameterMm": 200,
+   "positionM": [
+    0,
+    0,
+    0
+   ]
+  },
+  "discharge": {
+   "nominalDiameterMm": 150,
+   "positionM": [
+    -0.433,
+    0,
+    0.284
+   ]
+  },
+  "combinedEquivalentDiameterMm": 236.66666666666666,
+  "cases": [
+   {
+    "loadCase": "7 (OPE W+T4+P1+H)",
+    "suction": {
+     "forceN": [
+      216,
+      -7293,
+      -2491
+     ],
+     "momentNm": [
+      -404,
+      -6841,
+      -3676
+     ],
+     "individualPercent": 46.17135287790429
+    },
+    "discharge": {
+     "forceN": [
+      3460,
+      -6734,
+      -95
+     ],
+     "momentNm": [
+      -488,
+      11224,
+      920
+     ],
+     "individualPercent": 75.52769110648732
+    },
+    "combined": {
+     "row": 52,
+     "label": "7 (OPE W+T4+P1+H)",
+     "FcN": 14729.46370374699,
+     "McNm": 5423.765022071383,
+     "componentPercentSigned": [
+      29.776079990409443,
+      -45.16766810280982,
+      -10.408817790142777,
+      5.409748463681819,
+      56.453649630393,
+      1.6945303255849469
+     ],
+     "workbookResultantPercent_1p6": 75.5598931752545
+    }
+   },
+   {
+    "loadCase": "8 (OPE W+T4+P1+H)",
+    "suction": {
+     "forceN": [
+      -390,
+      -2943,
+      -2712
+     ],
+     "momentNm": [
+      -2243,
+      -2693,
+      1040
+     ],
+     "individualPercent": 22.83667427751073
+    },
+    "discharge": {
+     "forceN": [
+      2746,
+      -4619,
+      123
+     ],
+     "momentNm": [
+      -29,
+      6778,
+      -744
+     ],
+     "individualPercent": 48.71134490104284
+    },
+    "combined": {
+     "row": 53,
+     "label": "8 (OPE W+T4+P1+H)",
+     "FcN": 8332.91671625248,
+     "McNm": 5511.956599019444,
+     "componentPercentSigned": [
+      19.083907632591036,
+      -24.350032522524266,
+      -10.420892984794914,
+      -5.090334236675701,
+      52.14493979838076,
+      24.343878689178126
+     ],
+     "workbookResultantPercent_1p6": 55.36719165505737
+    }
+   },
+   {
+    "loadCase": "9 (OPE W+T4+P1+H)",
+    "suction": {
+     "forceN": [
+      -19,
+      4686,
+      3221
+     ],
+     "momentNm": [
+      2425,
+      3454,
+      207
+     ],
+     "individualPercent": 29.357825053538996
+    },
+    "discharge": {
+     "forceN": [
+      -1668,
+      1041,
+      1460
+     ],
+     "momentNm": [
+      1939,
+      -3123,
+      2807
+     ],
+     "individualPercent": 28.488639731581273
+    },
+    "combined": {
+     "row": 54,
+     "label": "9 (OPE W+T4+P1+H)",
+     "FcN": 7586.584145714064,
+     "McNm": 4833.356457863313,
+     "componentPercentSigned": [
+      -13.664920278514888,
+      18.441237272744836,
+      18.841328722219004,
+      21.56759587940167,
+      5.189638281359337,
+      27.177108116934058
+     ],
+     "workbookResultantPercent_1p6": 49.45315519264632
+    }
+   },
+   {
+    "loadCase": "10 (OPE W+T4+P1+H)",
+    "suction": {
+     "forceN": [
+      1769,
+      -5016,
+      2064
+     ],
+     "momentNm": [
+      4270,
+      -6908,
+      -9186
+     ],
+     "individualPercent": 54.39713898577389
+    },
+    "discharge": {
+     "forceN": [
+      -1117,
+      -3088,
+      2313
+     ],
+     "momentNm": [
+      1833,
+      11337,
+      12617
+     ],
+     "individualPercent": 86.00549339325296
+    },
+    "combined": {
+     "row": 55,
+     "label": "10 (OPE W+T4+P1+H)",
+     "FcN": 9233.528523809302,
+     "McNm": 9879.319368837156,
+     "componentPercentSigned": [
+      5.281285134316365,
+      -26.09530065624658,
+      17.617708997469038,
+      37.0030662747942,
+      54.214336000949984,
+      50.554346858022555
+     ],
+     "workbookResultantPercent_1p6": 80.83109797289478
+    }
+   },
+   {
+    "loadCase": "11 (OPE W+T4+P1+H)",
+    "suction": {
+     "forceN": [
+      1176,
+      -906,
+      1909
+     ],
+     "momentNm": [
+      2546,
+      -4409,
+      -3556
+     ],
+     "individualPercent": 26.207174041590335
+    },
+    "discharge": {
+     "forceN": [
+      -642,
+      -2195,
+      1766
+     ],
+     "momentNm": [
+      1556,
+      7000,
+      7921
+     ],
+     "individualPercent": 55.284779037813315
+    },
+    "combined": {
+     "row": 56,
+     "label": "11 (OPE W+T4+P1+H)",
+     "FcN": 4838.076270585241,
+     "McNm": 7788.017437456403,
+     "componentPercentSigned": [
+      4.325469726571992,
+      -9.985380964341147,
+      14.792113448868797,
+      25.05068047550585,
+      33.64579224821982,
+      56.35748395825115
+     ],
+     "workbookResultantPercent_1p6": 55.841248994521045
+    }
+   },
+   {
+    "loadCase": "12 (OPE W+T4+P1+H)",
+    "suction": {
+     "forceN": [
+      -1343,
+      1250,
+      -2621
+     ],
+     "momentNm": [
+      -3488,
+      4950,
+      4630
+     ],
+     "individualPercent": 32.82696741480432
+    },
+    "discharge": {
+     "forceN": [
+      204,
+      402,
+      1191
+     ],
+     "momentNm": [
+      1714,
+      -3903,
+      -2819
+     ],
+     "individualPercent": 26.030083908528777
+    },
+    "combined": {
+     "row": 57,
+     "label": "12 (OPE W+T4+P1+H)",
+     "FcN": 2464.0058847332325,
+     "McNm": 2978.4563258340722,
+     "componentPercentSigned": [
+      -9.226048723905429,
+      5.319525750755102,
+      -5.755842784185681,
+      -10.009754401143384,
+      17.183003168059848,
+      17.355772697007097
+     ],
+     "workbookResultantPercent_1p6": 23.337103683004813
+    }
+   },
+   {
+    "loadCase": "13 (OPE W+T4+P1+H)",
+    "suction": {
+     "forceN": [
+      -1666,
+      -2336,
+      -584
+     ],
+     "momentNm": [
+      -105,
+      852,
+      4909
+     ],
+     "individualPercent": 23.847195179327244
+    },
+    "discharge": {
+     "forceN": [
+      902,
+      -2014,
+      -453
+     ],
+     "momentNm": [
+      -1466,
+      1272,
+      -1470
+     ],
+     "individualPercent": 18.661763475740116
+    },
+    "combined": {
+     "row": 58,
+     "label": "13 (OPE W+T4+P1+H)",
+     "FcN": 4536.690974708328,
+     "McNm": 4934.900557537204,
+     "componentPercentSigned": [
+      -6.188499758616108,
+      -14.007225796479842,
+      -4.17399228475563,
+      -5.296130895581255,
+      23.156301555190826,
+      45.70850880652781
+     ],
+     "workbookResultantPercent_1p6": 40.132490518549034
+    }
+   },
+   {
+    "loadCase": "14 (OPE W+T4+P1+H)",
+    "suction": {
+     "forceN": [
+      -420,
+      -2847,
+      -2618
+     ],
+     "momentNm": [
+      -2156,
+      -2819,
+      1088
+     ],
+     "individualPercent": 22.6390652197367
+    },
+    "discharge": {
+     "forceN": [
+      3036,
+      -4679,
+      124
+     ],
+     "momentNm": [
+      -16,
+      6571,
+      -2001
+     ],
+     "individualPercent": 49.69529003937658
+    },
+    "combined": {
+     "row": 59,
+     "label": "14 (OPE W+T4+P1+H)",
+     "FcN": 8348.902203283975,
+     "McNm": 4872.283848053293,
+     "componentPercentSigned": [
+      21.189941581858296,
+      -24.23411065386374,
+      -10.038511820810552,
+      -4.469869503076878,
+      49.49209257350789,
+      11.800779079778277
+     ],
+     "workbookResultantPercent_1p6": 52.114988482962644
+    }
+   },
+   {
+    "loadCase": "15 (OPE W+T4+P1+H)",
+    "suction": {
+     "forceN": [
+      -422,
+      -3026,
+      -2978
+     ],
+     "momentNm": [
+      -2526,
+      -2522,
+      1105
+     ],
+     "individualPercent": 23.788311485111656
+    },
+    "discharge": {
+     "forceN": [
+      2398,
+      -4473,
+      203
+     ],
+     "momentNm": [
+      40,
+      6915,
+      652
+     ],
+     "individualPercent": 48.113198757696374
+    },
+    "combined": {
+     "row": 60,
+     "label": "15 (OPE W+T4+P1+H)",
+     "FcN": 8236.516375264484,
+     "McNm": 6462.786184260315,
+     "componentPercentSigned": [
+      16.00585801443119,
+      -24.14716925236835,
+      -11.169555053227457,
+      -6.444626809335386,
+      54.72994092225741,
+      39.164016014182046
+     ],
+     "workbookResultantPercent_1p6": 59.966887818738115
+    }
+   },
+   {
+    "loadCase": "16 (OPE W+T4+P1+H)",
+    "suction": {
+     "forceN": [
+      -212,
+      -3255,
+      -3208
+     ],
+     "momentNm": [
+      -2745,
+      -2670,
+      421
+     ],
+     "individualPercent": 25.028547802782185
+    },
+    "discharge": {
+     "forceN": [
+      4246,
+      -6335,
+      -1289
+     ],
+     "momentNm": [
+      -1422,
+      7574,
+      -4670
+     ],
+     "individualPercent": 66.77306460434394
+    },
+    "combined": {
+     "row": 61,
+     "label": "16 (OPE W+T4+P1+H)",
+     "FcN": 11334.207735876382,
+     "McNm": 6220.635337741152,
+     "componentPercentSigned": [
+      32.67592673593898,
+      -30.880297790400384,
+      -18.100716783554553,
+      -12.55274798444385,
+      58.86279586583031,
+      -15.966947423777835
+     ],
+     "workbookResultantPercent_1p6": 68.71563536602619
+    }
+   },
+   {
+    "loadCase": "17 (OPE W+T4+P1+H)",
+    "suction": {
+     "forceN": [
+      -651,
+      -2547,
+      -2260
+     ],
+     "momentNm": [
+      -1805,
+      -2576,
+      1895
+     ],
+     "individualPercent": 21.306710910951757
+    },
+    "discharge": {
+     "forceN": [
+      1558,
+      -2908,
+      1637
+     ],
+     "momentNm": [
+      1478,
+      5717,
+      2244
+     ],
+     "individualPercent": 40.19524929618819
+    },
+    "combined": {
+     "row": 62,
+     "label": "17 (OPE W+T4+P1+H)",
+     "FcN": 5564.872235730125,
+     "McNm": 6914.681991323172,
+     "componentPercentSigned": [
+      7.346818430713102,
+      -17.565383153976445,
+      -2.507615422760615,
+      2.6446726126103193,
+      45.5095084205928,
+      57.234627275850215
+     ],
+     "workbookResultantPercent_1p6": 53.676728482801096
+    }
+   },
+   {
+    "loadCase": "18 (OPE W+T4+P1+H)",
+    "suction": {
+     "forceN": [
+      -390,
+      -2943,
+      -2712
+     ],
+     "momentNm": [
+      -2243,
+      -2693,
+      1040
+     ],
+     "individualPercent": 22.83667427751073
+    },
+    "discharge": {
+     "forceN": [
+      2746,
+      -4619,
+      123
+     ],
+     "momentNm": [
+      -29,
+      6778,
+      -744
+     ],
+     "individualPercent": 48.71134490104284
+    },
+    "combined": {
+     "row": 63,
+     "label": "18 (OPE W+T4+P1+H)",
+     "FcN": 8332.91671625248,
+     "McNm": 5511.956599019444,
+     "componentPercentSigned": [
+      19.083907632591036,
+      -24.350032522524266,
+      -10.420892984794914,
+      -5.090334236675701,
+      52.14493979838076,
+      24.343878689178126
+     ],
+     "workbookResultantPercent_1p6": 55.36719165505737
+    }
+   },
+   {
+    "loadCase": "19 (OPE W+T4+P1+H)",
+    "suction": {
+     "forceN": [
+      -329,
+      -747,
+      -1925
+     ],
+     "momentNm": [
+      -2013,
+      -190,
+      967
+     ],
+     "individualPercent": 12.933021426054085
+    },
+    "discharge": {
+     "forceN": [
+      988,
+      -1302,
+      -86
+     ],
+     "momentNm": [
+      83,
+      857,
+      -1955
+     ],
+     "individualPercent": 15.08085203343333
+    },
+    "combined": {
+     "row": 64,
+     "label": "19 (OPE W+T4+P1+H)",
+     "FcN": 2945.641356309352,
+     "McNm": 1855.5437978921434,
+     "componentPercentSigned": [
+      5.3379860483350985,
+      -6.59788635792809,
+      -8.094405481816366,
+      -8.271265654753574,
+      9.652128367919047,
+      -4.497987624633678
+     ],
+     "workbookResultantPercent_1p6": 19.092174992823402
+    }
+   }
+  ]
+ },
+ "metricKgWorkbook": {
+  "source": {
+   "workbook": "API 617 calculation spread sheet.xls",
+   "repository": "reallakshman19/CRF-4-1",
+   "path": "Stress tool box/API 617/API 617 calculation spread sheet.xls",
+   "sheets": "Input data (rows 41-47, shaft X, multiplier f = BC28), Code compliance (AR32:AR38 individual, S68:AM68 components, AB82 combined)",
+   "units": "workbook works in kg and kgm with g = 9.81 and NEMA-in-metric constants 2.98, 0.887, 2.23, 1.785, 1.355, 0.68 (x f)"
+  },
+  "nemaMultiplierF": 6.0,
+  "shaftAxis": "X",
+  "nozzles": [
+   {
+    "id": "S1",
+    "nominalDiameterMm": 300,
+    "forceN": [
+     20,
+     127,
+     -93
+    ],
+    "momentNm": [
+     46,
+     -74,
+     107
+    ],
+    "offsetToBalancePointMm": [
+     0,
+     0,
+     0
+    ],
+    "individualPercent": 0.7552019574070643
+   },
+   {
+    "id": "D1",
+    "nominalDiameterMm": 200,
+    "forceN": [
+     19,
+     -10,
+     3
+    ],
+    "momentNm": [
+     85,
+     -30,
+     53
+    ],
+    "offsetToBalancePointMm": [
+     313,
+     0,
+     -380
+    ],
+    "individualPercent": 0.3866989904266054
+   },
+   {
+    "id": "S2",
+    "nominalDiameterMm": 200,
+    "forceN": [
+     185,
+     318,
+     -671
+    ],
+    "momentNm": [
+     -502,
+     19,
+     -234
+    ],
+    "offsetToBalancePointMm": [
+     537,
+     0,
+     0
+    ],
+    "individualPercent": 3.903301888329491
+   },
+   {
+    "id": "D2",
+    "nominalDiameterMm": 150,
+    "forceN": [
+     6,
+     24,
+     18
+    ],
+    "momentNm": [
+     -35,
+     -17,
+     61
+    ],
+    "offsetToBalancePointMm": [
+     730,
+     0,
+     -380
+    ],
+    "individualPercent": 0.4160298996526971
+   }
+  ],
+  "componentPercent": [
+   1.4705072505112669,
+   1.1672685288017228,
+   2.360551866725602,
+   1.7214859634289137,
+   3.6590571364173297,
+   1.6525753414805597
+  ],
+  "combinedPercent": 4.937571529716939
+ }
+}

@@ -93,10 +93,10 @@ test('hand case: force at 1 m from the resolution point adds r x F to the combin
   assert.equal(result.ok, true, JSON.stringify(result.errors));
   const combined = result.intermediates.combined;
   close(combined.combinedMomentNm[2], 1000);
-  close(combined.areaEquivalentDiameterIn, Math.sqrt(12 ** 2 + 8 ** 2));
-  close(combined.combinedEquivalentDiameterIn, (18 + Math.sqrt(208)) / 3);
-  close(result.intermediates.individual[1].equivalentDiameterIn, 8);
-  close(result.intermediates.individual[0].equivalentDiameterIn, (16 + 12) / 3);
+  close(combined.areaEquivalentDiameter, Math.sqrt(12 ** 2 + 8 ** 2));
+  close(combined.combinedEquivalentDiameter, (18 + Math.sqrt(208)) / 3);
+  close(result.intermediates.individual[1].equivalentDiameter, 8);
+  close(result.intermediates.individual[0].equivalentDiameter, (16 + 12) / 3);
 });
 
 test('rotating the model leaves the result unchanged when the centerline is rotated with it', () => {
