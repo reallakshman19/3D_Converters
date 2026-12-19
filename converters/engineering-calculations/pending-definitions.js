@@ -13,7 +13,6 @@ const PENDING = Object.freeze([
   ['VIB.CAVITATION.FLASHING', 'VIB', 'Cavitation / Flashing Screening', 429],
   ['VIB.SURGE.MOMENTUM', 'VIB', 'Surge / Momentum Load Screening', 429],
   ['VIB.SLUG.TIME_HISTORY', 'VIB', 'Slug Load / Time-History Assessment', 429],
-  ['RELIEF.GAS.REACTION_FORCE', 'RELIEF', 'Gas / Vapour Relief Reaction Force', 430],
   ['RELIEF.LIQUID.REACTION_FORCE', 'RELIEF', 'Liquid Relief Reaction Force', 430],
   ['SUPPORT.TRUNNION.LOCAL_STRESS', 'SUPPORT', 'Trunnion Local Stress Assessment', 431],
   ['SUPPORT.WELDED_SHOE.CHECK', 'SUPPORT', 'Welded Shoe Assessment', 431],

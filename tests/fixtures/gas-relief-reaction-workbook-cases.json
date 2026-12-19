@@ -1,0 +1,30 @@
+{
+ "source": {
+  "repository": "reallakshman19/CRF-4-1",
+  "rvcalc": "Extended calc2/RVCalc -Metric.xlsx (byte-identical to Enhanced stress report/extended calc/RVCalc - Revised.xlsx); sheets Imperial and Metric, inputs U8:U15, results O30, AT30, O33, AT33, O36, AT36",
+  "gasFlowRevA": "Enhanced stress report/extended calc/Relief_Valve_Reaction_Force_Gas_Flow_Calculation _ Rev A.xls; sheet RVALVE, inputs G16:G30, results C56:C59 (lbf)"
+ },
+ "cases": [
+  {
+   "id": "RVCALC_IMPERIAL",
+   "note": "Exact API 520 Part II US customary form (366). F3 uses R = 1545.3/M and g = 32.2.",
+   "inputs": {"massFlowRate": 101663, "reliefTemperature": 335, "specificHeatRatio": 1.29, "molecularWeight": 6.52, "setPressure": 262, "atmosphericPressure": 14.7, "dischargeExitArea": 78.53981633974483, "closedSystemFlowArea": 11.05, "dynamicLoadFactor": 2},
+   "inputUnits": {"massFlowRate": "lb/hr", "reliefTemperature": "F", "setPressure": "psig", "atmosphericPressure": "psia", "dischargeExitArea": "in2", "closedSystemFlowArea": "in2"},
+   "expected": {"unitForce": "lbf", "momentumForce": 2301.5931747594555, "exitPressure_psig": 8.016894930203776, "pressureForce": 629.6454554332361, "openSystemForce": 2931.2386301926917, "closedSystemForce": 1525.6171392256024, "dynamicForce": 4603.186349518911}
+  },
+  {
+   "id": "RVCALC_METRIC",
+   "note": "Metric sheet rounds the API constants to 129 (kg/s) and 36; exit pressure is below atmospheric so F2 = 0.",
+   "inputs": {"massFlowRate": 3670, "reliefTemperature": 110, "specificHeatRatio": 1.3169292, "molecularWeight": 20.02, "setPressure": 7500, "atmosphericPressure": 101.325, "dischargeExitArea": 8107.319665559963, "closedSystemFlowArea": 71, "dynamicLoadFactor": 2},
+   "inputUnits": {"massFlowRate": "kg/h", "reliefTemperature": "C", "setPressure": "kPa", "atmosphericPressure": "kPa", "dischargeExitArea": "mm2", "closedSystemFlowArea": "mm2"},
+   "expected": {"unitForce": "N", "momentumForce": 433.7410079101353, "exitPressure_kPag": -60.51129218871571, "pressureForce": 0, "openSystemForce": 433.7410079101353, "closedSystemForce": 306.41861678700076, "dynamicForce": 867.4820158202706}
+  },
+  {
+   "id": "GAS_FLOW_REV_A",
+   "note": "F1 and F4 by API 520; F3 with valve inlet flow area and R = 1544/M, g = 32.2. The sheet's own F2 uses a different method and is not compared.",
+   "inputs": {"massFlowRate": 2694.1996233521654, "reliefTemperature": 523, "specificHeatRatio": 1.4, "molecularWeight": 28, "setPressure": 72.3, "atmosphericPressure": 14.7, "dischargeExitArea": 0.307, "closedSystemFlowArea": 4.227327074670425, "dynamicLoadFactor": 2},
+   "inputUnits": {"massFlowRate": "lb/hr", "reliefTemperature": "R", "setPressure": "psig", "atmosphericPressure": "psia", "dischargeExitArea": "in2", "closedSystemFlowArea": "in2"},
+   "expected": {"unitForce": "lbf", "momentumForce": 24.29846905821101, "closedSystemForce": 1.3639690591072835, "dynamicForce": 48.59693811642202}
+  }
+ ]
+}
