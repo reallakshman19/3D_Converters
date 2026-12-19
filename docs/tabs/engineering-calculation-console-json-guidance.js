@@ -1,4 +1,13 @@
 const GUIDANCE = Object.freeze({
+  'EQUIP.NEMA_SM23.LOAD_CHECK': Object.freeze({
+    nozzles: Object.freeze({
+      help: 'One entry per connected nozzle, in the piping model axes: id, nominalSizeIn (NPS, inches), positionMm [x, y, z] from the resolution point, forceN [Fx, Fy, Fz] and momentNm [Mx, My, Mz] acting on the nozzle.',
+      example: Object.freeze([
+        Object.freeze({ id: 'Exhaust', nominalSizeIn: 24, positionMm: [0, 0, 0], forceN: [1949, 4337, -5038], momentNm: [-13315, -15188, 920] }),
+        Object.freeze({ id: 'Inlet', nominalSizeIn: 20, positionMm: [-500, 0, -650], forceN: [14480, -12169, -6954], momentNm: [-8256, 6271, -8114] }),
+      ]),
+    }),
+  }),
   'PIPE.B313.MATERIAL_DESIGN': Object.freeze({
     material: Object.freeze({
       help: 'Optional material identity object. Prefer the separate Material ID or Material family fields when they are sufficient.',
