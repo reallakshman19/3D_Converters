@@ -8,9 +8,9 @@
   "entry": "adapters/cl-a1/index.js"
  },
  "corpus": "quick",
- "cases": 17,
+ "cases": 19,
  "tally": {
-  "IDENTICAL": 13,
+  "IDENTICAL": 15,
   "PASS": 2,
   "NOT_CONVERGED": 2
  },
@@ -316,7 +316,7 @@
    "id": "r50-fill-nps-0.5-normal",
    "check": "normal",
    "clA1": {
-    "hash": "e9dd71c911ce76dc"
+    "hash": "ab7b7bafbd613468"
    },
    "solver": "cl-normal",
    "verdict": "IDENTICAL",
@@ -343,7 +343,7 @@
    "id": "r50-fill-nps-8-annulus",
    "check": "annulus",
    "clA1": {
-    "hash": "c201f4c667885ad2"
+    "hash": "0f927fa674e86f02"
    },
    "solver": "cl-pressure",
    "verdict": "IDENTICAL",
@@ -397,7 +397,7 @@
    "id": "r50-fill-nps-8-normal",
    "check": "normal",
    "clA1": {
-    "hash": "0c62e2540b085352"
+    "hash": "a66be8ca479d2dc4"
    },
    "solver": "cl-normal",
    "verdict": "IDENTICAL",
@@ -424,7 +424,7 @@
    "id": "r50-fill-nps-8-friction",
    "check": "friction",
    "clA1": {
-    "hash": "c756ea3425dd3ed4"
+    "hash": "6509ef9f640a2cd5"
    },
    "solver": "cl-rotation",
    "verdict": "NOT_CONVERGED",
@@ -451,7 +451,7 @@
    "id": "r50-fill-nps-8-vector",
    "check": "vector",
    "clA1": {
-    "hash": "2a2efb35e4cd9241"
+    "hash": "30050e1497604520"
    },
    "solver": "cl-combined",
    "verdict": "NOT_CONVERGED",
@@ -468,18 +468,73 @@
     }
    },
    "values": 2240,
-   "identical": 2238,
+   "identical": 2237,
    "mismatches": 0,
-   "pathDifferences": 1,
-   "maxRelativeDifference": 6.164556088901832e-12,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0.00006410523423778681,
    "listed": [
     {
-     "path": "steps[].innerCount[1]",
-     "clA1": 11,
-     "feaCore": 14,
-     "limit": "within 2 iterations"
+     "path": "steps[].capResidual[1]",
+     "clA1": 0.00006933998542109148,
+     "feaCore": 0.0001334452196588783,
+     "difference": 0.00006410523423778681,
+     "limit": "zero to the case: within 2.3e-4"
     }
    ]
+  },
+  {
+   "id": "r50-fill-nps-8-local",
+   "check": "local",
+   "clA1": {
+    "hash": "82a89adadbfa03c5"
+   },
+   "solver": "cl-local",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 35915,
+   "identical": 35915,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-8-joint",
+   "check": "joint",
+   "clA1": {
+    "hash": "7f27f024097826e4"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19226,
+   "identical": 19226,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
   }
  ]
 }

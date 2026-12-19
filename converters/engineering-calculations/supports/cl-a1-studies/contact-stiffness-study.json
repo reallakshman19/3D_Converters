@@ -1,0 +1,3737 @@
+{
+ "schema": "CL-A1-contact-stiffness-study.v1",
+ "knLevels": [
+  100,
+  300,
+  1000,
+  3000,
+  10000,
+  30000,
+  100000
+ ],
+ "cases": 52,
+ "tally": [
+  {
+   "kn": 100,
+   "converged": 23,
+   "of": 52,
+   "normal": 17,
+   "friction": 3,
+   "vector": 3
+  },
+  {
+   "kn": 300,
+   "converged": 28,
+   "of": 52,
+   "normal": 20,
+   "friction": 7,
+   "vector": 1
+  },
+  {
+   "kn": 1000,
+   "converged": 32,
+   "of": 52,
+   "normal": 20,
+   "friction": 10,
+   "vector": 2
+  },
+  {
+   "kn": 3000,
+   "converged": 34,
+   "of": 52,
+   "normal": 20,
+   "friction": 10,
+   "vector": 4
+  },
+  {
+   "kn": 10000,
+   "converged": 37,
+   "of": 52,
+   "normal": 19,
+   "friction": 11,
+   "vector": 7
+  },
+  {
+   "kn": 30000,
+   "converged": 35,
+   "of": 52,
+   "normal": 19,
+   "friction": 11,
+   "vector": 5
+  },
+  {
+   "kn": 100000,
+   "converged": 36,
+   "of": 52,
+   "normal": 20,
+   "friction": 10,
+   "vector": 6
+  }
+ ],
+ "rows": [
+  {
+   "id": "r50-fill-nps-0.5-normal",
+   "check": "normal",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": true,
+     "key": 5618.457399,
+     "boltForce": 5376.377993,
+     "peakVM": 151.8864657
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "key": 9181.857181,
+     "boltForce": 8875.162859,
+     "peakVM": 250.7296021
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "key": 11980.28207,
+     "boltForce": 11721.00188,
+     "peakVM": 331.1265589
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "key": 13354.12424,
+     "boltForce": 13158.46907,
+     "peakVM": 371.7360195
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "key": 14017.6602,
+     "boltForce": 13875.66605,
+     "peakVM": 391.9973394
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "key": 14205.97525,
+     "boltForce": 14116.71327,
+     "peakVM": 398.8070932
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "key": 14292.42233,
+     "boltForce": 14240.80148,
+     "peakVM": 402.3126724
+    }
+   ],
+   "relativeChange": [
+    0.3880913972,
+    0.2335858933,
+    0.1028777436,
+    0.04733571442,
+    0.0132560452,
+    0.006048455468
+   ]
+  },
+  {
+   "id": "r50-fill-nps-0.75-normal",
+   "check": "normal",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": true,
+     "key": 5375.85228,
+     "boltForce": 5165.189939,
+     "peakVM": 162.26313
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "key": 7679.78568,
+     "boltForce": 7459.482273,
+     "peakVM": 234.337741
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "key": 9164.774736,
+     "boltForce": 8998.452875,
+     "peakVM": 282.6841115
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "key": 9826.35753,
+     "boltForce": 9699.73614,
+     "peakVM": 304.7147472
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "key": 10083.20309,
+     "boltForce": 10000.30163,
+     "peakVM": 314.1569358
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "key": 10162.2311,
+     "boltForce": 10111.53231,
+     "peakVM": 317.6512193
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "key": 10199.41115,
+     "boltForce": 10170.52845,
+     "peakVM": 319.504568
+    }
+   ],
+   "relativeChange": [
+    0.2999997,
+    0.1620322483,
+    0.06732736846,
+    0.02547261596,
+    0.007776639718,
+    0.003645313387
+   ]
+  },
+  {
+   "id": "r50-fill-nps-1-normal",
+   "check": "normal",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "key": 4800.604116,
+     "boltForce": 4635.512484,
+     "peakVM": 162.1977566
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "key": 6143.345203,
+     "boltForce": 5999.840337,
+     "peakVM": 209.9358675
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "key": 6929.530891,
+     "boltForce": 6823.463388,
+     "peakVM": 238.7546377
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "key": 7238.424734,
+     "boltForce": 7159.887339,
+     "peakVM": 250.5261933
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "key": 7344.49465,
+     "boltForce": 7298.046254,
+     "peakVM": 255.3604072
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "key": 7387.040018,
+     "boltForce": 7359.190977,
+     "peakVM": 257.4998758
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "key": 7409.486033,
+     "boltForce": 7393.473759,
+     "peakVM": 258.6994387
+    }
+   ],
+   "relativeChange": [
+    null,
+    0.1134543882,
+    0.04267418041,
+    0.01444209861,
+    0.00575946088,
+    0.003029361942
+   ]
+  },
+  {
+   "id": "r50-fill-nps-1-friction",
+   "check": "friction",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -13441.07836,
+     "normal": 6165.812326
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -13451.43644,
+     "normal": 6996.330907
+    },
+    {
+     "kn": 3000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -4558.793264,
+     "normal": 7299.802564
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -4558.793264,
+     "normal": 7386.791279
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -4558.793264,
+     "normal": 7417.729178
+    }
+   ],
+   "relativeChange": [
+    null,
+    0.0007700352335,
+    null,
+    null,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "r50-fill-nps-1-vector",
+   "check": "vector",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 1000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 3000,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -4558.793264,
+     "normal": 7299.802564,
+     "axialForce": -1635.600742
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -4558.793264,
+     "normal": 7386.791279,
+     "axialForce": -1635.600742
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -4558.793264,
+     "normal": 7417.729178,
+     "axialForce": -1635.600742
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    null,
+    null,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "r50-fill-nps-1.5-normal",
+   "check": "normal",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": true,
+     "key": 3270.918242,
+     "boltForce": 3189.27615,
+     "peakVM": 131.0765797
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "key": 3694.289234,
+     "boltForce": 3632.035303,
+     "peakVM": 149.2736105
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "key": 3900.94765,
+     "boltForce": 3855.776213,
+     "peakVM": 158.4691744
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "key": 3958.29802,
+     "boltForce": 3930.223452,
+     "peakVM": 161.5288936
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "key": 3986.050784,
+     "boltForce": 3970.064752,
+     "peakVM": 163.1663376
+    },
+    {
+     "kn": 30000,
+     "converged": false,
+     "key": 3998.366414,
+     "boltForce": 3988.73178,
+     "peakVM": 163.9335368
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "key": 4004.921305,
+     "boltForce": 3999.644402,
+     "peakVM": 164.3820365
+    }
+   ],
+   "relativeChange": [
+    0.1146014741,
+    0.05297646483,
+    0.01448864378,
+    0.006962471254,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "r50-fill-nps-1.5-friction",
+   "check": "friction",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 1000,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -13941.70138,
+     "normal": 3925.833362
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -13941.70138,
+     "normal": 3985.887319
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -13941.70138,
+     "normal": 4003.384535
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -13941.70138,
+     "normal": 4009.544914
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    null,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "r50-fill-nps-1.5-vector",
+   "check": "vector",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 1000,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -6664.730346,
+     "normal": 3925.833362,
+     "axialForce": -1144.960431
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -6766.492013,
+     "normal": 3985.887319,
+     "axialForce": -1162.476923
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -6796.140046,
+     "normal": 4003.384538,
+     "axialForce": -1167.580509
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -6806.578335,
+     "normal": 4009.544913,
+     "axialForce": -1169.377368
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    null,
+    0.01503905817,
+    0.004362481173,
+    0.001533558932
+   ]
+  },
+  {
+   "id": "r50-fill-nps-2-normal",
+   "check": "normal",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": true,
+     "key": 2469.428479,
+     "boltForce": 2419.411274,
+     "peakVM": 107.4711755
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "key": 2672.331374,
+     "boltForce": 2634.255657,
+     "peakVM": 117.0146453
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "key": 2753.311551,
+     "boltForce": 2728.46333,
+     "peakVM": 121.1993862
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "key": 2779.446352,
+     "boltForce": 2764.445527,
+     "peakVM": 122.7977292
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "key": 2793.116082,
+     "boltForce": 2784.670205,
+     "peakVM": 123.6961171
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "key": 2799.326255,
+     "boltForce": 2794.381296,
+     "peakVM": 124.1274875
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "key": 2802.886054,
+     "boltForce": 2800.15433,
+     "peakVM": 124.3839279
+    }
+   ],
+   "relativeChange": [
+    0.07592729591,
+    0.02941191925,
+    0.009402880175,
+    0.004894078727,
+    0.00221845274,
+    0.001270047705
+   ]
+  },
+  {
+   "id": "r50-fill-nps-2-friction",
+   "check": "friction",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -24489.81222,
+     "normal": 2707.552484
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -25081.68027,
+     "normal": 2772.988421
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -25295.65049,
+     "normal": 2796.644609
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -25357.45703,
+     "normal": 2803.477835
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -25379.16072,
+     "normal": 2805.87736
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    0.02359762359,
+    0.008458775159,
+    0.002437410815,
+    0.0008551776097
+   ]
+  },
+  {
+   "id": "r50-fill-nps-2-vector",
+   "check": "vector",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -7058.185623,
+     "normal": 2707.552484,
+     "axialForce": -777.7992892
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -7228.491251,
+     "normal": 2772.988421,
+     "axialForce": -796.5998436
+    },
+    {
+     "kn": 10000,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -7290.056388,
+     "normal": 2796.644609,
+     "axialForce": -803.3965911
+    },
+    {
+     "kn": 30000,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -7307.839517,
+     "normal": 2803.477835,
+     "axialForce": -805.3598741
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -7314.084125,
+     "normal": 2805.87736,
+     "axialForce": -806.0492918
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    0.02356032844,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "r50-fill-nps-3-normal",
+   "check": "normal",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": true,
+     "key": 2873.463849,
+     "boltForce": 2819.386204,
+     "peakVM": 75.36143108
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "key": 3060.895252,
+     "boltForce": 3019.70437,
+     "peakVM": 80.71588151
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "key": 3127.245483,
+     "boltForce": 3101.537529,
+     "peakVM": 82.90325972
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "key": 3149.756591,
+     "boltForce": 3134.274809,
+     "peakVM": 83.77831836
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "key": 3161.200645,
+     "boltForce": 3152.49392,
+     "peakVM": 84.26531028
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "key": 3166.267541,
+     "boltForce": 3161.1822,
+     "peakVM": 84.49754566
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "key": 3169.131342,
+     "boltForce": 3166.325156,
+     "peakVM": 84.63501547
+    }
+   ],
+   "relativeChange": [
+    0.06123417744,
+    0.02121682847,
+    0.007146935755,
+    0.003620160592,
+    0.001600274119,
+    0.0009036548792
+   ]
+  },
+  {
+   "id": "r50-fill-nps-3-friction",
+   "check": "friction",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -41156.67239,
+     "normal": 3086.364634
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -41913.76237,
+     "normal": 3143.139285
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -42185.36695,
+     "normal": 3163.507084
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -42263.61601,
+     "normal": 3169.375029
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -42291.07181,
+     "normal": 3171.433957
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    0.01806304033,
+    0.00643836002,
+    0.001851452085,
+    0.0006492103138
+   ]
+  },
+  {
+   "id": "r50-fill-nps-3-vector",
+   "check": "vector",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 1000,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -16694.28383,
+     "normal": 3086.364634,
+     "axialForce": -846.3167488
+    },
+    {
+     "kn": 3000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -17110.49056,
+     "normal": 3163.507084,
+     "axialForce": -867.4806817
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -17142.14702,
+     "normal": 3169.375029,
+     "axialForce": -869.090574
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -17153.25445,
+     "normal": 3171.433957,
+     "axialForce": -869.6554491
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    null,
+    null,
+    0.001846703331,
+    0.000647540677
+   ]
+  },
+  {
+   "id": "r50-fill-nps-4-normal",
+   "check": "normal",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": true,
+     "key": 3979.010439,
+     "boltForce": 3911.451574,
+     "peakVM": 56.09135962
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "key": 4164.112708,
+     "boltForce": 4113.625826,
+     "peakVM": 58.99059738
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "key": 4221.948688,
+     "boltForce": 4192.010303,
+     "peakVM": 60.11465375
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "key": 4243.694404,
+     "boltForce": 4225.806974,
+     "peakVM": 60.59930785
+    },
+    {
+     "kn": 10000,
+     "converged": false,
+     "key": 4254.88481,
+     "boltForce": 4244.641885,
+     "peakVM": 60.86940598
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "key": 4259.517041,
+     "boltForce": 4253.644891,
+     "peakVM": 60.99851172
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "key": 4262.210004,
+     "boltForce": 4258.98116,
+     "peakVM": 61.07503538
+    }
+   ],
+   "relativeChange": [
+    0.04445179129,
+    0.01369888274,
+    0.005124241741,
+    null,
+    null,
+    0.0006318231616
+   ]
+  },
+  {
+   "id": "r50-fill-nps-4-friction",
+   "check": "friction",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -71740.70743,
+     "normal": 4184.351557
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -72658.98368,
+     "normal": 4237.910976
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -72985.95906,
+     "normal": 4256.982156
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -73079.92185,
+     "normal": 4262.462632
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -73112.86596,
+     "normal": 4264.384134
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    0.01263816535,
+    0.004479976481,
+    0.001285753838,
+    0.0004505925129
+   ]
+  },
+  {
+   "id": "r50-fill-nps-4-vector",
+   "check": "vector",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 1000,
+     "converged": false,
+     "accepted": 3,
+     "steps": 4,
+     "key": -35570.89223,
+     "normal": 4184.351556,
+     "axialForce": -1090.134903
+    },
+    {
+     "kn": 3000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -36187.46672,
+     "normal": 4256.982156,
+     "axialForce": -1109.065632
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -36233.98985,
+     "normal": 4262.462632,
+     "axialForce": -1110.494101
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -36250.30118,
+     "normal": 4264.384134,
+     "axialForce": -1110.994935
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    null,
+    null,
+    0.001283963764,
+    0.0004499639857
+   ]
+  },
+  {
+   "id": "r50-fill-nps-6-normal",
+   "check": "normal",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "key": 3233.698584,
+     "boltForce": 3188.654885,
+     "peakVM": 37.36074065
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "key": 3299.531066,
+     "boltForce": 3269.884761,
+     "peakVM": 38.31248655
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "key": 3324.548701,
+     "boltForce": 3307.527486,
+     "peakVM": 38.75353769
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "key": 3334.65113,
+     "boltForce": 3324.589792,
+     "peakVM": 38.9534528
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "key": 3339.920664,
+     "boltForce": 3334.328331,
+     "peakVM": 39.06755702
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "key": 3342.318113,
+     "boltForce": 3339.066156,
+     "peakVM": 39.12306902
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "key": 3344.206332,
+     "boltForce": 3341.906594,
+     "peakVM": 39.15634978
+    }
+   ],
+   "relativeChange": [
+    null,
+    0.007525122129,
+    0.003029531008,
+    0.001577742267,
+    0.0007173012619,
+    0.0005646239534
+   ]
+  },
+  {
+   "id": "r50-fill-nps-6-friction",
+   "check": "friction",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -81871.92897,
+     "normal": 3243.094829
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -83660.4467,
+     "normal": 3313.941244
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -84185.89446,
+     "normal": 3334.755176
+    },
+    {
+     "kn": 10000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -84424.50535,
+     "normal": 3344.206987
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -84443.12071,
+     "normal": 3344.944373
+    }
+   ],
+   "relativeChange": [
+    null,
+    0.02137829525,
+    0.006241517814,
+    null,
+    null,
+    0.0002204485083
+   ]
+  },
+  {
+   "id": "r50-fill-nps-6-vector",
+   "check": "vector",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -52705.77801,
+     "normal": 3243.094829,
+     "axialForce": -744.5125132
+    },
+    {
+     "kn": 1000,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -53856.77388,
+     "normal": 3313.941244,
+     "axialForce": -760.7804016
+    },
+    {
+     "kn": 3000,
+     "converged": false,
+     "accepted": 3,
+     "steps": 4,
+     "key": -54194.91992,
+     "normal": 3334.755176,
+     "axialForce": -765.5597815
+    },
+    {
+     "kn": 10000,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -54314.27621,
+     "normal": 3342.101957,
+     "axialForce": -767.2467837
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -54348.47461,
+     "normal": 3344.206986,
+     "axialForce": -767.7301508
+    },
+    {
+     "kn": 100000,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -54360.45425,
+     "normal": 3344.944373,
+     "axialForce": -767.8994735
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "r50-fill-nps-8-normal",
+   "check": "normal",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": true,
+     "key": 2319.350187,
+     "boltForce": 2293.84869,
+     "peakVM": 28.54138216
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "key": 2345.455506,
+     "boltForce": 2329.922621,
+     "peakVM": 28.99023472
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "key": 2358.571298,
+     "boltForce": 2349.796987,
+     "peakVM": 29.23752298
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "key": 2364.341607,
+     "boltForce": 2359.192424,
+     "peakVM": 29.35442641
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "key": 2367.657926,
+     "boltForce": 2364.720834,
+     "peakVM": 29.42321406
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "key": 2369.142125,
+     "boltForce": 2367.46755,
+     "peakVM": 29.45739027
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "key": 2370.049577,
+     "boltForce": 2369.135613,
+     "peakVM": 29.47814527
+    }
+   ],
+   "relativeChange": [
+    0.01113017021,
+    0.005560905456,
+    0.002440556383,
+    0.001400674888,
+    0.0006264710691,
+    0.0003828831299
+   ]
+  },
+  {
+   "id": "r50-fill-nps-8-friction",
+   "check": "friction",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -76616.37414,
+     "normal": 2331.245219
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -77529.16631,
+     "normal": 2359.019209
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -77793.97255,
+     "normal": 2367.076603
+    },
+    {
+     "kn": 10000,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -77887.08257,
+     "normal": 2369.909709
+    },
+    {
+     "kn": 30000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 100000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    0.003403942893,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "r50-fill-nps-8-vector",
+   "check": "vector",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 5,
+     "steps": 6,
+     "key": -56583.72602,
+     "normal": 2331.245219,
+     "axialForce": -471.5297243
+    },
+    {
+     "kn": 1000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 3000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 10000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 30000,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -57541.778,
+     "normal": 2370.720415,
+     "axialForce": -479.5150371
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -57548.66764,
+     "normal": 2371.004292,
+     "axialForce": -479.5724621
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "r50-fill-nps-10-normal",
+   "check": "normal",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "key": 2793.375913,
+     "boltForce": 2765.560196,
+     "peakVM": 22.31606558
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "key": 2818.490749,
+     "boltForce": 2801.66724,
+     "peakVM": 22.60742284
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "key": 2831.022768,
+     "boltForce": 2821.538048,
+     "peakVM": 22.76776585
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "key": 2836.489101,
+     "boltForce": 2830.931912,
+     "peakVM": 22.84356752
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "key": 2839.911241,
+     "boltForce": 2836.459251,
+     "peakVM": 22.88816913
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "key": 2841.052383,
+     "boltForce": 2839.208008,
+     "peakVM": 22.91034961
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "key": 2841.872144,
+     "boltForce": 2840.876876,
+     "peakVM": 22.92381617
+    }
+   ],
+   "relativeChange": [
+    null,
+    0.004426675455,
+    0.001927147542,
+    0.001205016534,
+    0.0004016617247,
+    0.0002884580862
+   ]
+  },
+  {
+   "id": "r50-fill-nps-10-friction",
+   "check": "friction",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -114924.2357,
+     "normal": 2805.425014
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -115993.6612,
+     "normal": 2831.530848
+    },
+    {
+     "kn": 3000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -116411.492,
+     "normal": 2841.730552
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -116442.5623,
+     "normal": 2842.489009
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -116453.4408,
+     "normal": 2842.754565
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    null,
+    null,
+    0.0002668294083,
+    0.00009341501569
+   ]
+  },
+  {
+   "id": "r50-fill-nps-10-vector",
+   "check": "vector",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -93580.8049,
+     "normal": 2831.530849,
+     "axialForce": -501.9102711
+    },
+    {
+     "kn": 3000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -93917.8882,
+     "normal": 2841.730552,
+     "axialForce": -503.7183681
+    },
+    {
+     "kn": 30000,
+     "converged": false,
+     "accepted": 3,
+     "steps": 4,
+     "key": -93942.95399,
+     "normal": 2842.489009,
+     "axialForce": -503.8528197
+    },
+    {
+     "kn": 100000,
+     "converged": false,
+     "accepted": 5,
+     "steps": 6,
+     "key": -93951.73014,
+     "normal": 2842.754565,
+     "axialForce": -503.8998946
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "r50-fill-nps-12-normal",
+   "check": "normal",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": true,
+     "key": 2249.136686,
+     "boltForce": 2230.474719,
+     "peakVM": 18.51573223
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "key": 2264.642082,
+     "boltForce": 2253.433997,
+     "peakVM": 18.70632298
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "key": 2272.572007,
+     "boltForce": 2266.291985,
+     "peakVM": 18.81306038
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "key": 2276.124678,
+     "boltForce": 2272.456751,
+     "peakVM": 18.86423565
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "key": 2278.142503,
+     "boltForce": 2276.119664,
+     "peakVM": 18.89464241
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "key": 2279.642521,
+     "boltForce": 2277.949389,
+     "peakVM": 18.90983142
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "key": 2279.896588,
+     "boltForce": 2279.066566,
+     "peakVM": 18.91910539
+    }
+   ],
+   "relativeChange": [
+    0.006846731377,
+    0.003489405385,
+    0.001560842002,
+    0.0008857325639,
+    0.0006580057997,
+    0.0001114379491
+   ]
+  },
+  {
+   "id": "r50-fill-nps-12-friction",
+   "check": "friction",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -107875.2166,
+     "normal": 2220.339953
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -109803.2763,
+     "normal": 2260.024211
+    },
+    {
+     "kn": 1000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 3000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -110763.4215,
+     "normal": 2279.786383
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -110783.395,
+     "normal": 2280.197488
+    },
+    {
+     "kn": 100000,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -110790.3874,
+     "normal": 2280.34141
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    null,
+    null,
+    0.0001802932651,
+    null
+   ]
+  },
+  {
+   "id": "r50-fill-nps-12-vector",
+   "check": "vector",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 3,
+     "steps": 4,
+     "key": -91786.57859,
+     "normal": 2220.339953,
+     "axialForce": -349.9662578
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -93427.06623,
+     "normal": 2260.024211,
+     "axialForce": -356.2214133
+    },
+    {
+     "kn": 1000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 3000,
+     "converged": false,
+     "accepted": 5,
+     "steps": 6,
+     "key": -94184.57206,
+     "normal": 2278.348684,
+     "axialForce": -359.1097766
+    },
+    {
+     "kn": 10000,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -94244.00447,
+     "normal": 2279.786384,
+     "axialForce": -359.336392
+    },
+    {
+     "kn": 30000,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -94260.99885,
+     "normal": 2280.197488,
+     "axialForce": -359.4011915
+    },
+    {
+     "kn": 100000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "r50-fill-nps-14-normal",
+   "check": "normal",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": true,
+     "key": 2474.400661,
+     "boltForce": 2455.975594,
+     "peakVM": 16.51499613
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "key": 2489.392712,
+     "boltForce": 2478.359515,
+     "peakVM": 16.66551487
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "key": 2497.248737,
+     "boltForce": 2491.032875,
+     "peakVM": 16.75073579
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "key": 2500.763683,
+     "boltForce": 2497.160264,
+     "peakVM": 16.79193889
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "key": 2502.801696,
+     "boltForce": 2500.820058,
+     "peakVM": 16.81654886
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "key": 2505.575166,
+     "boltForce": 2502.651826,
+     "peakVM": 16.82886642
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "key": 2505.133317,
+     "boltForce": 2503.775871,
+     "peakVM": 16.83642497
+    }
+   ],
+   "relativeChange": [
+    0.006022372817,
+    0.003145872049,
+    0.001405549042,
+    0.0008142926398,
+    0.001106919496,
+    0.000176346336
+   ]
+  },
+  {
+   "id": "r50-fill-nps-14-friction",
+   "check": "friction",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -130792.4248,
+     "normal": 2452.051459
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -132666.0675,
+     "normal": 2487.177868
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -133334.5884,
+     "normal": 2499.711069
+    },
+    {
+     "kn": 3000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 10000,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -133594.2506,
+     "normal": 2504.579126
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -133613.5251,
+     "normal": 2504.940478
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -133620.2725,
+     "normal": 2505.066975
+    }
+   ],
+   "relativeChange": [
+    null,
+    0.005013859555,
+    null,
+    null,
+    null,
+    0.00005049682862
+   ]
+  },
+  {
+   "id": "r50-fill-nps-14-vector",
+   "check": "vector",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -113998.5742,
+     "normal": 2452.051459,
+     "axialForce": -360.6127753
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 1000,
+     "converged": false,
+     "accepted": 3,
+     "steps": 4,
+     "key": -116214.309,
+     "normal": 2499.711069,
+     "axialForce": -367.6220021
+    },
+    {
+     "kn": 3000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -116440.6289,
+     "normal": 2504.579126,
+     "axialForce": -368.3379403
+    },
+    {
+     "kn": 30000,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 100000,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "r50-fill-nps-16-normal",
+   "check": "normal",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": true,
+     "key": 2307.531218,
+     "boltForce": 2292.619742,
+     "peakVM": 15.69214663
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "key": 2318.965686,
+     "boltForce": 2310.107107,
+     "peakVM": 15.89004629
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "key": 2325.046976,
+     "boltForce": 2320.10909,
+     "peakVM": 16.00905328
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "key": 2327.917777,
+     "boltForce": 2324.980495,
+     "peakVM": 16.06894184
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "key": 2329.517968,
+     "boltForce": 2327.904665,
+     "peakVM": 16.10558528
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "key": 2330.296462,
+     "boltForce": 2329.375587,
+     "peakVM": 16.12423301
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "key": 2333.524866,
+     "boltForce": 2330.272786,
+     "peakVM": 16.13570982
+    }
+   ],
+   "relativeChange": [
+    0.004930848295,
+    0.002615555756,
+    0.001233205497,
+    0.0006869193636,
+    0.0003340750899,
+    0.00138348815
+   ]
+  },
+  {
+   "id": "r50-fill-nps-16-friction",
+   "check": "friction",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -139879.8496,
+     "normal": 2294.616955
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 1000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -142043.6742,
+     "normal": 2330.112765
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -142096.7322,
+     "normal": 2330.983139
+    },
+    {
+     "kn": 30000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -142117.208,
+     "normal": 2331.319029
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    null,
+    0.0003733935269,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "r50-fill-nps-16-vector",
+   "check": "vector",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 1000,
+     "converged": false,
+     "accepted": 3,
+     "steps": 4,
+     "key": -127310.6312,
+     "normal": 2327.629559,
+     "axialForce": -308.3328308
+    },
+    {
+     "kn": 3000,
+     "converged": false,
+     "accepted": 5,
+     "steps": 6,
+     "key": -127446.4509,
+     "normal": 2330.112765,
+     "axialForce": -308.6617755
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -127494.0562,
+     "normal": 2330.98314,
+     "axialForce": -308.7770719
+    },
+    {
+     "kn": 30000,
+     "converged": false,
+     "accepted": 3,
+     "steps": 4,
+     "key": -127507.6643,
+     "normal": 2331.231937,
+     "axialForce": -308.8100296
+    },
+    {
+     "kn": 100000,
+     "converged": false,
+     "accepted": 3,
+     "steps": 4,
+     "key": -127512.4278,
+     "normal": 2331.319029,
+     "axialForce": -308.8215665
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "r50-fill-nps-18-normal",
+   "check": "normal",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": true,
+     "key": 2013.54314,
+     "boltForce": 2001.991163,
+     "peakVM": 15.45242999
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "key": 2021.9054,
+     "boltForce": 2015.066907,
+     "peakVM": 15.62118129
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "key": 2026.400939,
+     "boltForce": 2022.597249,
+     "peakVM": 15.72290348
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "key": 2028.736151,
+     "boltForce": 2026.282121,
+     "peakVM": 15.77417606
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "key": 2029.798596,
+     "boltForce": 2028.50224,
+     "peakVM": 15.80558352
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "key": 2030.344896,
+     "boltForce": 2029.620866,
+     "peakVM": 15.82157562
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "key": 2037.166313,
+     "boltForce": 2030.300162,
+     "peakVM": 15.83141045
+    }
+   ],
+   "relativeChange": [
+    0.004135831479,
+    0.002218484464,
+    0.001151067377,
+    0.000523423852,
+    0.000269067586,
+    0.003348483114
+   ]
+  },
+  {
+   "id": "r50-fill-nps-18-friction",
+   "check": "friction",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -137528.8019,
+     "normal": 2006.255316
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -138660.8743,
+     "normal": 2022.769865
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -139061.5154,
+     "normal": 2028.614375
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -139176.4099,
+     "normal": 2030.290443
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -139216.6678,
+     "normal": 2030.877721
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -139228.1744,
+     "normal": 2031.045578
+    },
+    {
+     "kn": 100000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    }
+   ],
+   "relativeChange": [
+    0.008164324693,
+    0.00288103505,
+    0.0008255314251,
+    0.000289174426,
+    0.00008264562866,
+    null
+   ]
+  },
+  {
+   "id": "r50-fill-nps-18-vector",
+   "check": "vector",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 3,
+     "steps": 4,
+     "key": -127028.7371,
+     "normal": 2022.769865,
+     "axialForce": -243.293687
+    },
+    {
+     "kn": 1000,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 3000,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 10000,
+     "converged": false,
+     "accepted": 5,
+     "steps": 6,
+     "key": -127537.9051,
+     "normal": 2030.877721,
+     "axialForce": -244.2688843
+    },
+    {
+     "kn": 30000,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 100000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "r50-fill-nps-20-normal",
+   "check": "normal",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": true,
+     "key": 2344.092454,
+     "boltForce": 2329.601147,
+     "peakVM": 19.96932971
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "key": 2351.254329,
+     "boltForce": 2342.650493,
+     "peakVM": 20.17453487
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "key": 2354.691504,
+     "boltForce": 2349.896736,
+     "peakVM": 20.29692561
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "key": 2356.256854,
+     "boltForce": 2353.353065,
+     "peakVM": 20.3581999
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "key": 2356.970664,
+     "boltForce": 2355.401832,
+     "peakVM": 20.39558206
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "key": 2357.321696,
+     "boltForce": 2356.424072,
+     "peakVM": 20.41457177
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "key": 2361.47959,
+     "boltForce": 2357.04284,
+     "peakVM": 20.42624213
+    }
+   ],
+   "relativeChange": [
+    0.003045980569,
+    0.00145971351,
+    0.0006643375901,
+    0.0003028506086,
+    0.0001489113686,
+    0.00176071562
+   ]
+  },
+  {
+   "id": "r50-fill-nps-20-friction",
+   "check": "friction",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -178891.965,
+     "normal": 2347.663583
+    },
+    {
+     "kn": 1000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 3000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -179640.4559,
+     "normal": 2357.486297
+    },
+    {
+     "kn": 30000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 100000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "r50-fill-nps-20-vector",
+   "check": "vector",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -165038.2498,
+     "normal": 2327.666743,
+     "axialForce": -255.8102955
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 1000,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -166958.0965,
+     "normal": 2354.743894,
+     "axialForce": -258.7860813
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -167102.0856,
+     "normal": 2356.774691,
+     "axialForce": -259.0092663
+    },
+    {
+     "kn": 10000,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 30000,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 100000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "r50-fill-nps-24-normal",
+   "check": "normal",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": true,
+     "key": 1892.923051,
+     "boltForce": 1883.203985,
+     "peakVM": 19.35981818
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "key": 1897.196434,
+     "boltForce": 1891.468768,
+     "peakVM": 19.51914887
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "key": 1899.310731,
+     "boltForce": 1896.128796,
+     "peakVM": 19.61468934
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "key": 1900.227202,
+     "boltForce": 1898.377502,
+     "peakVM": 19.66269775
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "key": 1901.024196,
+     "boltForce": 1899.718941,
+     "peakVM": 19.69204568
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "key": 1901.031024,
+     "boltForce": 1900.392445,
+     "peakVM": 19.70697854
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "key": 1914.657704,
+     "boltForce": 1900.792316,
+     "peakVM": 19.71612769
+    }
+   ],
+   "relativeChange": [
+    0.002252472608,
+    0.001113191731,
+    0.000482295485,
+    0.0004192445323,
+    0.000003591735176,
+    0.007117031922
+   ]
+  },
+  {
+   "id": "r50-fill-nps-24-friction",
+   "check": "friction",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -172470.5605,
+     "normal": 1884.924158
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -173466.3677,
+     "normal": 1895.807297
+    },
+    {
+     "kn": 1000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -173918.2423,
+     "normal": 1900.745818
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -173953.487,
+     "normal": 1901.131003
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -173963.5592,
+     "normal": 1901.241085
+    },
+    {
+     "kn": 100000,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -173967.085,
+     "normal": 1901.279617
+    }
+   ],
+   "relativeChange": [
+    0.005740635566,
+    null,
+    null,
+    0.000202609908,
+    0.00005789833254,
+    null
+   ]
+  },
+  {
+   "id": "r50-fill-nps-24-vector",
+   "check": "vector",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -163886.6111,
+     "normal": 1884.924158,
+     "axialForce": -176.1749187
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 1000,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 3000,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 10000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 30000,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 100000,
+     "converged": false,
+     "accepted": 3,
+     "steps": 4,
+     "key": -165308.6527,
+     "normal": 1901.279617,
+     "axialForce": -177.7035877
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "r50-fill-nps-30-normal",
+   "check": "normal",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": true,
+     "key": 1474.704245,
+     "boltForce": 1468.6701,
+     "peakVM": 18.7268616
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "key": 1477.104862,
+     "boltForce": 1473.526483,
+     "peakVM": 18.84572903
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "key": 1478.299,
+     "boltForce": 1476.309114,
+     "peakVM": 18.91740068
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "key": 1478.809328,
+     "boltForce": 1477.667169,
+     "peakVM": 18.95354511
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "key": 1481.212184,
+     "boltForce": 1478.479189,
+     "peakVM": 18.97566788
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "key": 1479.817002,
+     "boltForce": 1478.893659,
+     "peakVM": 18.98696441
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "key": 1479.559243,
+     "boltForce": 1479.145742,
+     "peakVM": 18.9939162
+    }
+   ],
+   "relativeChange": [
+    0.001625217723,
+    0.0008077783994,
+    0.000345093847,
+    0.001622222681,
+    0.0009419190681,
+    0.0001741830237
+   ]
+  },
+  {
+   "id": "r50-fill-nps-36-normal",
+   "check": "normal",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": true,
+     "key": 1316.967242,
+     "boltForce": 1312.497599,
+     "peakVM": 18.21177645
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "key": 1318.608841,
+     "boltForce": 1315.990361,
+     "peakVM": 18.30600244
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "key": 1319.685749,
+     "boltForce": 1318.014089,
+     "peakVM": 18.36303223
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "key": 1319.891001,
+     "boltForce": 1319.011296,
+     "peakVM": 18.39187377
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "key": 1320.085917,
+     "boltForce": 1319.613083,
+     "peakVM": 18.40956674
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "key": 1322.8946,
+     "boltForce": 1319.914407,
+     "peakVM": 18.41857162
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "key": 1321.50588,
+     "boltForce": 1320.10267,
+     "peakVM": 18.42414204
+    }
+   ],
+   "relativeChange": [
+    0.001244947667,
+    0.0008160336662,
+    0.0001555067804,
+    0.0001476540258,
+    0.002123134375,
+    0.001049758613
+   ]
+  },
+  {
+   "id": "r50-fill-nps-42-normal",
+   "check": "normal",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": true,
+     "key": 1117.806353,
+     "boltForce": 1114.550882,
+     "peakVM": 17.82096569
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "key": 1118.91945,
+     "boltForce": 1117.016816,
+     "peakVM": 17.89866296
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "key": 1119.872114,
+     "boltForce": 1118.456115,
+     "peakVM": 17.94580953
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "key": 1119.97545,
+     "boltForce": 1119.16983,
+     "peakVM": 17.96969785
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "key": 1120.005745,
+     "boltForce": 1119.601984,
+     "peakVM": 17.98436708
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "key": 1127.217356,
+     "boltForce": 1119.814556,
+     "peakVM": 17.99181086
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "key": 1123.825833,
+     "boltForce": 1119.95297,
+     "peakVM": 17.99645083
+    }
+   ],
+   "relativeChange": [
+    0.0009947963636,
+    0.0008506899923,
+    0.00009226630816,
+    0.0000270489684,
+    0.006397711108,
+    0.003008756902
+   ]
+  },
+  {
+   "id": "r50-fill-nps-42-friction",
+   "check": "friction",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -178627.7575,
+     "normal": 1117.121685
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -179058.5803,
+     "normal": 1119.816012
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -179090.5758,
+     "normal": 1120.016109
+    },
+    {
+     "kn": 10000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 30000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -179106.0977,
+     "normal": 1120.113182
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    0.0001786554086,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "r50-fill-nps-42-vector",
+   "check": "vector",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -175564.5245,
+     "normal": 1117.121685,
+     "axialForce": -61.79912932
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 1000,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 3000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 10000,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 30000,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -176033.5608,
+     "normal": 1120.106176,
+     "axialForce": -61.96423123
+    },
+    {
+     "kn": 100000,
+     "converged": false,
+     "accepted": 3,
+     "steps": 4,
+     "key": -176034.6618,
+     "normal": 1120.113182,
+     "axialForce": -61.96461878
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "r50-fill-nps-48-normal",
+   "check": "normal",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": true,
+     "key": 970.4295097,
+     "boltForce": 967.947297,
+     "peakVM": 17.46826381
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "key": 971.2223012,
+     "boltForce": 969.7757772,
+     "peakVM": 17.53399444
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "key": 971.6469861,
+     "boltForce": 970.8507333,
+     "peakVM": 17.57397047
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "key": 972.4719777,
+     "boltForce": 971.3831343,
+     "peakVM": 17.5942307
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "key": 972.2166463,
+     "boltForce": 971.7083646,
+     "peakVM": 17.6066968
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "key": 972.0731908,
+     "boltForce": 971.8728842,
+     "peakVM": 17.61305598
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "key": 980.4049012,
+     "boltForce": 971.9704858,
+     "peakVM": 17.61695355
+    }
+   ],
+   "relativeChange": [
+    0.000816282224,
+    0.0004370773605,
+    0.0008483448561,
+    0.0002625591337,
+    0.0001475550748,
+    0.008498234138
+   ]
+  },
+  {
+   "id": "r50-fill-nps-48-friction",
+   "check": "friction",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 3,
+     "steps": 4,
+     "key": -177386.8718,
+     "normal": 970.1223506
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 1000,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 3000,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 10000,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 30000,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 100000,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "r50-fill-nps-48-vector",
+   "check": "vector",
+   "trialKn": 100,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 5,
+     "steps": 6,
+     "key": -175046.5128,
+     "normal": 970.1223506,
+     "axialForce": -47.12008314
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 1000,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -175366.8689,
+     "normal": 971.8977913,
+     "axialForce": -47.20631851
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -175390.6457,
+     "normal": 972.029564,
+     "axialForce": -47.21271892
+    },
+    {
+     "kn": 10000,
+     "converged": false,
+     "accepted": 3,
+     "steps": 4,
+     "key": -175398.969,
+     "normal": 972.0756931,
+     "axialForce": -47.21495942
+    },
+    {
+     "kn": 30000,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 100000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  }
+ ]
+}

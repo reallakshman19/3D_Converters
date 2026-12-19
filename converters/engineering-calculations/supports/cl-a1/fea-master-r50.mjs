@@ -2,6 +2,7 @@
 // Drawing and historical values come through the same live-design transfer each check already uses.
 // Anything R50 does not hold is either an R50 FEA trial constant (labelled as such) or left blank.
 import {liveDesignTransfer} from './fea-live-design.mjs';
+import {stdWall,SHOE_HEIGHT,RECTANGULAR_WEB} from './fea-master-sourced.mjs';
 export const SOURCE={
  drawing:'R50 drawing',pressure:'R50 historical pressure (pmin)',friction:'R50 historical friction',loads:'R50 workbook loads',
  limit:'R50 historical limit (S275), not a project allowable',trial:'R50 FEA trial value, not your actual value',
@@ -17,11 +18,12 @@ export const R50_TRIAL={
 export const TRIAL_WALL=.10; // R50 annulus trials: wall = 10% of the outer radius
 // Inputs R50 cannot supply; shown by name so they are never guessed.
 export const R50_GAPS=[
- ['pipeRi','Actual pipe wall thickness (the trial uses 10% of the outer radius)'],
+ ['pipeRi','Actual pipe wall thickness (STD from your workbook where it lists the size; otherwise a trial or assumed wall)'],
  ['localLength','Free length of the ear, web or weld strip'],
- ['jointLength','Free length of the joint plate'],['tipDepth','Gusset tip depth'],
+ ['jointLength','Free length of the joint plate'],['tipDepth','Gusset tip depth (assumed rectangular web; needs CL-S1/CL-S2)'],
  ['ear','Ear lever, thickness and root width (no R50 ear data)']
 ];
+const ASSUMED='Assumption';
 const tryTransfer=(design,kind,options,current)=>{try{return liveDesignTransfer(design,kind,{band:0,...options},current).patch;}catch{return {};}};
 const pos=v=>typeof v==='number'&&Number.isFinite(v)&&v>0;
 const num=v=>typeof v==='number'&&Number.isFinite(v);
@@ -35,7 +37,8 @@ export function r50Master(design){
  if(design?.bands?.[0]?.linkedInputs?.nps==null)return {values,sources,gaps:R50_GAPS,ok:false,message:'Choose an R50 pipe size first, so its drawing and historical data can be loaded.'};
  const ann=tryTransfer(design,'fea',{pressure:'pmin'}),split=tryTransfer(design,'fea-split',{pressure:'pmin'}),fric=tryTransfer(design,'fea-friction');
  put('pipeRo',ann.ro,SOURCE.drawing);
- if(pos(ann.ri))put('pipeRi',ann.ri,SOURCE.drawing);else if(pos(ann.ro))put('pipeRi',ann.ro*(1-TRIAL_WALL),SOURCE.trial+' (wall 10% of Rₒ)');
+ const wall=pos(ann.ro)?stdWall(2*ann.ro):null;
+ if(pos(ann.ri))put('pipeRi',ann.ri,SOURCE.drawing);else if(wall)put('pipeRi',ann.ro-wall.wall,wall.source);else if(pos(ann.ro))put('pipeRi',ann.ro*(1-TRIAL_WALL),SOURCE.trial+' (wall 10% of Rₒ)');
  put('pipePo',ann.po,SOURCE.pressure);put('clampPi',split.pi,SOURCE.pressure);
  put('clampRi',split.ri,SOURCE.drawing+' (clamp ID / 2)');put('clampRo',split.ro,SOURCE.drawing+' (clamp ID / 2 + band thickness)');put('width',split.width,SOURCE.drawing);
  put('fLeft',split.fLeft,SOURCE.ideal);put('fRight',split.fRight,SOURCE.ideal);
@@ -50,9 +53,10 @@ export function r50Master(design){
   put('jointModel','gusset',SOURCE.drawing+' (shoe web as gusset)');put('jointDepth',web.depth,SOURCE.drawing+' (shoe plate width)');put('jointWidth',web.width,SOURCE.drawing+' (shoe plate thickness)');
   for(const k of ['Fx','Fy','M'])put('joint'+k,web[k],SOURCE.loads+' (whole assembly at the plate end)');
   put('jointLimit',lim.section,limitSrc);
+  put('localLength',SHOE_HEIGHT.value,SHOE_HEIGHT.source);put('jointLength',SHOE_HEIGHT.value,SHOE_HEIGHT.source);put('tipDepth',web.depth,RECTANGULAR_WEB);
  }
  put('integration','segment',SOURCE.view);
  for(const [k,v] of Object.entries(R50_TRIAL))if(!(k in values))put(k,v,SOURCE.trial);
- const gaps=R50_GAPS.filter(([k])=>k==='ear'||!(k in values)||sources[k].startsWith(SOURCE.trial));
+ const gaps=R50_GAPS.filter(([k])=>k==='ear'||!(k in values)||sources[k].startsWith(SOURCE.trial)||sources[k].startsWith(ASSUMED));
  return {values,sources,gaps,ok:true,message:'Filled from R50 for NPS '+design.bands[0].linkedInputs.nps+'. Values marked as an R50 FEA trial are not your actual values.'};
 }
