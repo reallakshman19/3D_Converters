@@ -21,7 +21,6 @@ const PENDING = Object.freeze([
   ['EQUIP.API617.LOAD_CHECK', 'EQUIP', 'API 617 Load Check', 432],
   ['EQUIP.NEMA_SM23.LOAD_CHECK', 'EQUIP', 'NEMA SM23 Load Check', 432],
   ['FLANGE.LEAKAGE.CHECK', 'FLANGE', 'Flange Leakage Assessment', 433],
-  ['FLANGE.GRE.CHECK', 'FLANGE', 'GRE Flange Assessment', 433],
   ['HAZARD.BLAST.SCREENING', 'HAZARD', 'Blast Screening', 434],
 ]);
 
