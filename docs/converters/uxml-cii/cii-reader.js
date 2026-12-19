@@ -179,8 +179,10 @@ export function readCii(text) {
   }
   if (['compoundLength', 'diameter', 'wall'].some((q) => conv[q] !== undefined && conv[q] !== conv.length)) issue('error', 'CII_UNITS_MIXED_LENGTH', `Units "${labels[0] || '?'}": length, diameter and wall thickness are in different units; this reader takes one length unit.`);
   if (issues.some((i) => i.severity === 'error')) return model;
-  // 0 means "not set" for temperatures and pressures in CAESAR and stays 0.
-  const toC = tempLabel === 'F' ? (v) => (v === 0 ? 0 : (v - 32) * 5 / 9) : (v) => v;
+  // 0 means "not set" for temperatures and pressures in CAESAR and stays 0. 32 F is 0 C, which
+  // would then read as "not set": named, not carried.
+  let freezing = 0;
+  const toC = tempLabel === 'F' ? (v) => { if (v === 32) freezing += 1; return v === 0 ? 0 : (v - 32) * 5 / 9; } : (v) => v;
   const mm = (v) => v * conv.length;
   model.units.converted = { length: 'mm', force: 'N', pressure: 'kPa', temperature: 'C', density: 'kg/m3', stiffness: 'N/cm' };
 
@@ -309,6 +311,7 @@ export function readCii(text) {
     model.elements.push(element);
   }
 
+  if (freezing) issue('warning', 'CII_TEMPERATURE_ZERO_C', `${freezing} temperature(s) of 32 F are 0 C, which CAESAR II and the UXML read as "not set"; not carried.`);
   if (partial.bend.length) issue('warning', 'CII_BEND_DATA_NOT_CARRIED', `The bend(s) on element(s) ${some(partial.bend)} state a fitting thickness other than the pipe's, or a K factor; not carried.`);
   // Unused records are judged only when every element was read (an unreadable one hides its pointers).
   const allRead = model.elements.length === elementCount;
@@ -319,14 +322,15 @@ export function readCii(text) {
   }
   if (unusedOf('nodename').length) issue('warning', 'CII_NODENAME_NOT_USED', `${unusedOf('nodename').length} NODENAME record(s) belong to no element; those names are not carried.`);
 
-  // COORDS: a count, then node x y z (whitespace separated).
+  // COORDS: a count, then node x y z in the fixed layout (wide numbers touch), else separated by spaces.
   const coords = sections.COORDS || [];
   const count = Number((coords[0] || '').trim() || 0);
   if (!Number.isInteger(count) || count < 0) issue('error', 'CII_FIELD_UNREADABLE', 'COORDS: the count is not a whole number.');
   else {
     if (coords.length > count + 1) issue('error', 'CII_SECTION_COUNT_MISMATCH', `COORDS: ${coords.length - 1} row(s), but its count states ${count}.`);
     for (let i = 1; i <= count; i++) {
-      const parts = (coords[i] || '').trim().split(/\s+/).map(toNumber);
+      const fixed = [0, 1, 2, 3].map((k) => toNumber(field(coords[i] || '', k)));
+      const parts = fixed.every(Number.isFinite) ? fixed : (coords[i] || '').trim().split(/\s+/).map(toNumber);
       if (parts.length < 4 || parts.slice(0, 4).some((v) => !Number.isFinite(v))) { issue('error', 'CII_FIELD_UNREADABLE', `COORDS record ${i} is incomplete.`); continue; }
       model.coords.push({ node: parts[0], x: mm(parts[1]), y: mm(parts[2]), z: mm(parts[3]) });
     }

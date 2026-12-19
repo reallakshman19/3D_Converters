@@ -90,7 +90,7 @@ function cover(s, others, tol) {
  * Returns counts of what does not match; `values` lists element value differences. Compared: OD,
  * wall, CA, insulation, T1-T9, P1-P9, fluid density, material number and reducer sizes on every
  * span; restraints (code, gap, friction, rigid or not), rigids (weight), bends (radius), reducers
- * (which span, angle), SIF types and node names by position. Not compared: insulation density (the
+ * (which span, angle, the two walls), SIF types and node names by position. Not compared: insulation density (the
  * engine writes its own; stage 1 warns) and rigid types (`rigidTypes` lists them; the engine writes none).
  */
 export function compareCii(a, b, { tol = 1 } = {}) {
@@ -103,9 +103,9 @@ export function compareCii(a, b, { tol = 1 } = {}) {
     for (const o of by) {
       const diffs = [];
       // A reducer may be walked the other way round: its two ODs are compared as a pair.
-      const red = (m, e) => (e.ptr.reducer > 0 ? [e.od, m.reducers[e.ptr.reducer - 1].od2].sort((x, y) => x - y) : null);
+      const red = (m, e) => (e.ptr.reducer > 0 ? [[e.od, e.wall], [m.reducers[e.ptr.reducer - 1].od2, m.reducers[e.ptr.reducer - 1].wall2 || e.wall]].sort((x, y) => x[0] - y[0]).flat() : null);
       const ra = red(a, s.e); const rb = red(b, o.e);
-      if (ra && rb) { if (!close(ra[0], rb[0]) || !close(ra[1], rb[1])) diffs.push(`reducer ${ra.join('/')} vs ${rb.join('/')}`); }
+      if (ra && rb) { if (ra.some((v, i) => !close(v, rb[i]))) diffs.push(`reducer ${ra.join('/')} vs ${rb.join('/')}`); }
       else if (!close(s.e.od, o.e.od)) diffs.push(`od ${s.e.od}/${o.e.od}`);
       for (const k of ['wall', 'ca', 'insul']) if (!close(s.e[k], o.e[k]) && !(ra && rb && k === 'wall')) diffs.push(`${k} ${s.e[k]}/${o.e[k]}`);
       for (let i = 0; i < 9; i++) {

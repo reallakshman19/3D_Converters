@@ -55,11 +55,14 @@ const AXIS_CODES = Object.freeze({ 2: [0, 0], 3: [1, 0], 4: [2, 0], 13: [0, 1], 
 // The file's X, Y, Z axes in UXML (E, N, U): [axis, sign], for Y up and for Z up.
 const UXML_AXES = Object.freeze({ 0: [['X', 1], ['Z', 1], ['Y', -1]], 1: [['X', 1], ['Y', 1], ['Z', 1]] });
 const COSINE_TOL = 1e-3;
-/** An axis code's direction cosines name its own axis (0,0,0: not stated). Two-way ignores the sign. */
+/**
+ * An axis code's direction cosines name its own axis (0,0,0: not stated). Their sign matters only for
+ * the + codes: files write a - code (16-18) with +1 (CAESAR benchmarks) or -1 (XML->CII(2019)).
+ */
 function cosinesFit([axis, sign], cosines) {
   if (cosines.every((v) => Math.abs(v) <= COSINE_TOL)) return true;
   if (cosines.some((v, i) => i !== axis && Math.abs(v) > COSINE_TOL)) return false;
-  return sign === 0 || cosines[axis] > 0;
+  return sign <= 0 || cosines[axis] > 0;
 }
 /** The UXML restraint for an axis code: up (or two-way vertical) is a REST, the rest name their axis. */
 function axisRestraint([axis, sign], izup) {
@@ -135,6 +138,8 @@ export function convertCiiToUxml(model, options = {}) {
   for (const e of els) for (const end of ['from', 'to']) { if (!at.has(e[end])) at.set(e[end], []); at.get(e[end]).push({ el: e, end }); }
   const cii = new Map(); // node -> CII-frame position
   const conflicts = new Set();
+  let widest = 0;
+  const clash = (node, gap) => { conflicts.add(node); widest = Math.max(widest, gap); };
   const place = (startNode, p) => {
     const stack = [startNode];
     cii.set(startNode, p);
@@ -144,7 +149,7 @@ export function convertCiiToUxml(model, options = {}) {
         const other = end === 'from' ? el.to : el.from;
         const s = end === 'from' ? 1 : -1;
         const q = { x: cii.get(n).x + s * el.delta[0], y: cii.get(n).y + s * el.delta[1], z: cii.get(n).z + s * el.delta[2] };
-        if (cii.has(other)) { if (dist(cii.get(other), q) > POS_TOL_MM) conflicts.add(other); continue; }
+        if (cii.has(other)) { const gap = dist(cii.get(other), q); if (gap > POS_TOL_MM) clash(other, gap); continue; }
         cii.set(other, q); stack.push(other);
       }
     }
@@ -154,10 +159,10 @@ export function convertCiiToUxml(model, options = {}) {
   }
   for (const c of model.coords) {
     if (!at.has(c.node)) { diag('error', 'CII_UXML_COORDS_NODE_UNKNOWN', `COORDS names node ${c.node}, which no element uses.`); continue; }
-    if (cii.has(c.node)) { if (dist(cii.get(c.node), c) > POS_TOL_MM) conflicts.add(c.node); continue; }
+    if (cii.has(c.node)) { const gap = dist(cii.get(c.node), c); if (gap > POS_TOL_MM) clash(c.node, gap); continue; }
     place(c.node, { x: c.x, y: c.y, z: c.z });
   }
-  if (conflicts.size) diag('error', 'CII_UXML_NODE_POSITION_CONFLICT', `Node(s) ${[...conflicts].slice(0, 8).join(', ')} are reached at two positions more than ${POS_TOL_MM} mm apart (deltas and COORDS disagree).`);
+  if (conflicts.size) diag('error', 'CII_UXML_NODE_POSITION_CONFLICT', `Node(s) ${[...conflicts].slice(0, 8).join(', ')} are reached at two positions up to ${fmt(widest)} mm apart (at most ${POS_TOL_MM} mm is read): a loop that does not close, or COORDS that disagree with the element lengths.`);
   const unplaced = [...at.keys()].filter((n) => !cii.has(n));
   if (unplaced.length) diag('error', 'CII_UXML_NODE_NOT_PLACED', `${unplaced.length} node(s) have no path to a COORDS node: ${unplaced.slice(0, 8).join(', ')}.`);
   if (diagnostics.some((d) => d.severity === 'error')) return done();
@@ -194,12 +199,13 @@ export function convertCiiToUxml(model, options = {}) {
     if (rec?.from && !nameOf.has(e.from)) nameOf.set(e.from, rec.from);
     if (rec?.to && !nameOf.has(e.to)) nameOf.set(e.to, rec.to);
   }
-  // A node's SIF type: a stated type wins over 0 (unspecified); two different stated types block.
+  // A node's SIF type: a stated type wins over 0 (unspecified); two different ones at a branch block.
   const sifAt = new Map();
+  const sifConflict = new Map();
   for (const e of els) {
     for (const s of (e.ptr.sif > 0 ? model.sifs[e.ptr.sif - 1].slots : [])) {
       const had = sifAt.get(s.node);
-      if (had > 0 && s.type > 0 && had !== s.type) diag('error', 'CII_UXML_SIF_CONFLICT', `Node ${s.node} has two SIF types, ${had} and ${s.type}.`);
+      if (had > 0 && s.type > 0 && had !== s.type) sifConflict.set(s.node, `${had} and ${s.type}`);
       if (!(had > 0)) sifAt.set(s.node, s.type);
     }
   }
@@ -326,7 +332,8 @@ export function convertCiiToUxml(model, options = {}) {
   const plainSifs = []; const emptySifs = [];
   for (const [n, list] of at) {
     const sif = sifAt.get(n);
-    if (list.length <= 2) { if (sif !== undefined) (sif === 0 ? emptySifs : plainSifs).push(sif === 0 ? n : `${n} (type ${sif})`); continue; }
+    if (list.length <= 2) { if (sif !== undefined) (sif === 0 ? emptySifs : plainSifs).push(sif === 0 ? n : `${n} (type ${sifConflict.get(n) || sif})`); continue; }
+    if (sifConflict.has(n)) { diag('error', 'CII_UXML_SIF_CONFLICT', `Node ${n} has two SIF types, ${sifConflict.get(n)}.`); continue; }
     if (list.length > 3) { diag('error', 'CII_UXML_NODE_DEGREE', `Node ${n} joins ${list.length} elements; at most three (a tee) are written.`); continue; }
     if (bendAt.has(n)) { diag('error', 'CII_UXML_BEND_AT_BRANCH', `Node ${n} is a bend corner and a branch point.`); continue; }
     const away = list.map((ref) => ({ ref, u: unit(sub(pos.get(ref.end === 'from' ? ref.el.to : ref.el.from), pos.get(n))) }));
@@ -358,7 +365,7 @@ export function convertCiiToUxml(model, options = {}) {
     const [p, q] = list.map(sectionAt);
     if (Math.abs(p.od - q.od) > SECTION_TOL_MM || Math.abs(p.wall - q.wall) > SECTION_TOL_MM) steps.push(`${n} (${fmt(p.od)}x${fmt(p.wall)} to ${fmt(q.od)}x${fmt(q.wall)})`);
   }
-  if (steps.length) diag('warning', 'CII_UXML_SECTION_CHANGE_WITHOUT_REDUCER', `${steps.length} node(s) change OD or wall with no reducer there: ${some(steps)}. Written as stated; UXML -> CII will refuse such a joint.`);
+  if (steps.length) diag('warning', 'CII_UXML_SECTION_CHANGE_WITHOUT_REDUCER', `${steps.length} node(s) change OD or wall with no reducer there: ${some(steps)}. Written as stated; UXML -> CII refuses such a joint between two pipes, and writes the pipe's wall where only a reducer's second wall differs.`);
   // A bend corner must have exactly one element after it.
   for (const [n, { el }] of bendAt) {
     if ((at.get(n) || []).length !== 2) diag('error', 'CII_UXML_BEND_AT_BRANCH', `Bend at node ${n} (element ${el.from}-${el.to}) has ${(at.get(n) || []).length - 1} element(s) after it; exactly one is needed.`);
@@ -569,6 +576,7 @@ export function convertCiiToUxml(model, options = {}) {
   if (unusedRows.length) diag('warning', 'CII_UXML_TRACE_ROWS_NOT_USED', `${unusedRows.length} trace row(s) lie on the model but name no component of that kind in the CII: ${some(unusedRows.map((l) => `${l.type} ${l.id}`), 8)}.`);
 
   // ---- named losses ----
+  if (model.izup === 1) diag('warning', 'CII_UXML_Z_UP', 'The CII is Z up. UXML is Z up too, but UXML -> CII always writes a Y-up CII: the same model, with other axis names in its numbers and restraints.');
   diag('warning', 'CII_UXML_MATERIAL_NAME_UNKNOWN', 'A CII holds material numbers, not names: MATERIAL is blank and CII-MATERIAL-NUMBER carries the number.');
   if (els.some((e) => e.reals.slice(27, 30).some((v) => v !== 0) || e.reals.slice(32).some((v) => v !== 0))) diag('warning', 'CII_UXML_ELEMENT_VALUES_NOT_CARRIED', 'Some elements carry values beyond OD, wall, insulation, corrosion, T1-T9, P1-P9 and the two densities (for example modulus, Poisson ratio or hydro pressure); they are not carried.');
   return done();

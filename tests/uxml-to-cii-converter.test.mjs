@@ -585,6 +585,11 @@ test('editor UXML: the additions for UXML read from a CII stay off', () => {
   // A support that names a flange first and a pipe second still goes on the pipe.
   const both = run1(handDoc((d) => { anc(d, 'SR:SUPPORT_POINT').point.x = 1000; sup(d, 'SR').hostCandidates = [{ componentId: 'F1' }, { componentId: 'P1', stationMm: 1000 }]; }));
   assert.equal(both.trace.find((x) => x.uxmlId === 'SR').psiType, 'ATTA');
+  // A port role only a rigid read from a CII has does not let an editor's UNKNOWN component through.
+  const unknown = (d) => { const c = find(d, 'F1'); c.type = 'UNKNOWN'; d.ports.filter((p) => p.componentId === 'F1').forEach((p, i) => { p.role = `RIGID_END_${i + 1}`; }); };
+  assert.equal(run1(handDoc(unknown)).releaseBlocked, true);
+  // Material numbers are written per branch, not per node.
+  assert.doesNotMatch(run1(handDoc()).xmlText, /<MaterialCode>/);
   // Rigid weight and tee description: kg as stated, and no TEEDESC.
   assert.match(run1(handDoc()).xmlText, /<ComponentType>FLAN<\/ComponentType>\s*<Weight>10<\/Weight>/);
   assert.doesNotMatch(run1(teeDoc()).xmlText, /TEEDESC/);
@@ -595,6 +600,8 @@ test('all nine temperature and pressure cases are written (editor UXML too)', ()
   for (const t of ['<Temperature1>200<', '<Temperature2>180<', '<Temperature3>-100000<', '<Temperature9>-20<', '<Pressure1>1000<', '<Pressure2>0<', '<Pressure3>750<']) assert.ok(r.xmlText.includes(t), t);
   const varies = run1(handDoc((d) => { find(d, 'P3').rawAttributes['TEMPERATURE-2'] = 90; }));
   assert.deepEqual(codesOf(varies), ['warning:UXML_CII_PROCESS_VARIES']);
+  const text = run1(handDoc((d) => { Object.assign(find(d, 'P1').rawAttributes, { 'TEMPERATURE-2': '309 C', 'PRESSURE-2': '12 bar' }); }));
+  assert.match(text.diagnostics.find((d) => d.code === 'UXML_CII_PROCESS_VALUE_UNREADABLE').message, /^2 .*P1 TEMPERATURE-2 "309 C", P1 PRESSURE-2 "12 bar"/);
 });
 
 test('docs mirror carries the same converter files', () => {

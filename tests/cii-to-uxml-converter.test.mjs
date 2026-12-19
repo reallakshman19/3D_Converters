@@ -60,13 +60,14 @@ function cii(m) {
   for (const e of els) {
     const r = new Array(53).fill(0);
     Object.assign(r, { 0: e.from, 1: e.to, 2: e.d[0], 3: e.d[1], 4: e.d[2], 5: e.od ?? 168.3, 6: e.wall ?? 7.11, 7: e.insul ?? 0, 8: e.ca ?? 1, 9: e.T1 ?? 200, 18: e.P1 ?? 1000, ...Object.fromEntries((e.T || []).map((v, i) => [9 + i, v])), ...Object.fromEntries((e.P || []).map((v, i) => [18 + i, v])), 30: (e.insulDensity ?? 0) / 1e6, 31: (e.fluid ?? 900) / 1e6 });
+    Object.assign(r, e.raw || {});
     for (let i = 0; i < 9; i++) out.push(row(r.slice(i * 6, i * 6 + (i === 8 ? 5 : 6))));
     const p = e.ptr || {};
     out.push(`${''.padStart(11)}0${' '.repeat(501)}`, text100(e.line ?? '/HAND/B1'), '             -1           -1',
       row([p.bend || 0, p.rigid || 0, p.expjt || 0, p.restraint || 0, 0, 0]), row([0, 0, p.offsets || 0, 0, p.sif || 0, p.nodename || 0]), row([p.reducer || 0, 0, p.equipment || 0]));
   }
   out.push('#$ AUX_DATA', '#$ NODENAME', ...(m.nodenames || []).map((n) => `  ${n.from.padEnd(26)}${n.to.padEnd(25)}`));
-  out.push('#$ BEND', ...(m.bends || []).flatMap((b) => [row([b.radius, 1, -2.0202, b.mid ?? 0, 0, 0]), row([0, 0, b.miters ?? 0, b.fitting ?? 0, 0, 0]), row([0, 0])]));
+  out.push('#$ BEND', ...(m.bends || []).flatMap((b) => [row([b.radius, 1, -2.0202, b.mid ?? 0, 0, 0]), row([...(b.third ?? [0, 0]), b.miters ?? 0, b.fitting ?? 0, 0, 0]), row([0, 0])]));
   out.push('#$ RIGID', ...(m.rigids || []).map((w) => row([w.n ?? w, w.type ?? 0])), '#$ EXPJT');
   out.push('#$ RESTRANT', ...(m.restraints || []).flatMap((slots) => Array.from({ length: 6 }, (_, i) => {
     const s = slots[i];
@@ -75,7 +76,7 @@ function cii(m) {
   }).flat()));
   out.push('#$ DISPLMNT', '#$ FORCMNT', '#$ UNIFORM', '#$ WIND', '#$ OFFSETS', '#$ ALLOWBLS');
   out.push('#$ SIF&TEES', ...(m.sifs || []).flatMap((slots) => [row([slots[0].node, slots[0].type, slots[0].pad ?? 0, 0, 0, 0]), ...Array(4).fill(row([0, 0, 0, 0, 0, 0])), row([slots[1]?.node ?? 0, slots[1]?.type ?? 0, 0, 0, 0, 0]), ...Array(4).fill(row([0, 0, 0, 0, 0, 0]))]));
-  out.push('#$ REDUCERS', ...(m.reducers || []).map((r) => row([r.od2, r.wall2 ?? 0, r.alpha ?? 10, 0, 0])), '#$ FLANGES', '#$ EQUIPMNT', ...(m.equipment || []).flatMap(() => Array(6).fill(row([1, 0, 0, 0, 0, 0]))), '#$ MISCEL_1');
+  out.push('#$ REDUCERS', ...(m.reducers || []).map((r) => row([r.od2, r.wall2 ?? 0, r.alpha ?? 10, ...(r.knuckle ?? [0, 0])])), '#$ FLANGES', '#$ EQUIPMNT', ...(m.equipment || []).flatMap(() => Array(6).fill(row([1, 0, 0, 0, 0, 0]))), '#$ MISCEL_1');
   for (let i = 0; i < els.length; i += 6) out.push(row(els.slice(i, i + 6).map((e) => e.material ?? 1)));
   out.push('#$ UNITS', ...(m.units || SI_UNITS), '#$ COORDS', row([(m.coords || []).length]), ...(m.coords || []).map((c) => row(c)));
   return `${out.join('\n')}\n`;
@@ -404,8 +405,8 @@ test('review r1 B2 through the engine: a Z-up model comes back as the same model
 
 test('review r1 B3: a skewed restraint blocks; its own axis, either way round, or no cosines is read', () => {
   const at45 = (type, cos) => conv(cii(hand1((x) => { x.restraints[1] = [{ node: 45, type, cos }]; })));
-  for (const [type, cos] of [[2, [0.707107, 0, 0.707107]], [14, [0, 0.9, 0.4359]], [3, [0, 0, 1]], [14, [0, -1, 0]]]) assert.deepEqual(codes(at45(type, cos), 'error'), ['CII_UXML_RESTRAINT_SKEWED'], `${type} ${cos}`);
-  for (const [type, cos] of [[2, [-1, 0, 0]], [17, [0, 1, 0]], [14, [0, 0, 0]]]) assert.equal(at45(type, cos).releaseBlocked, false, `${type} ${cos}`);
+  for (const [type, cos] of [[2, [0.707107, 0, 0.707107]], [14, [0, 0.9, 0.4359]], [3, [0, 0, 1]], [14, [0, -1, 0]], [18, [0, 0.0872, -0.9962]], [17, [0, -0.9962, 0.0872]]]) assert.deepEqual(codes(at45(type, cos), 'error'), ['CII_UXML_RESTRAINT_SKEWED'], `${type} ${cos}`);
+  for (const [type, cos] of [[2, [-1, 0, 0]], [17, [0, 1, 0]], [14, [0, 0, 0]], [16, [-1, 0, 0]], [16, [1, 0, 0]], [17, [0, -1, 0]], [18, [0, 0, -1]], [18, [0, 0, 1]]]) assert.equal(at45(type, cos).releaseBlocked, false, `${type} ${cos}`);
 });
 
 test('review r1 M1: a tee or weldolet at the small end of a reducer takes the small size', () => {
@@ -617,6 +618,152 @@ test('registry: a .cii input runs CII -> UXML in the browser; blocked files give
   const audit = JSON.parse(junk.outputs[2].text);
   assert.ok(audit.diagnostics.some((d) => d.code === 'CII_UXML_TRACE_UNREADABLE'));
   assert.equal(audit.summary.warnings, audit.diagnostics.filter((d) => d.severity === 'warning').length);
+});
+
+/** 10-20 pipe, 20-30 rigid (5000 N) that ends on a branch node, 30-40 pipe, 30-50 branch. */
+const rigidAtBranch = (edit = (m) => m) => {
+  const m = {
+    elements: [{ from: 10, to: 20, d: [1000, 0, 0] }, { from: 20, to: 30, d: [400, 0, 0], ptr: { rigid: 1, sif: 1 } }, { from: 30, to: 40, d: [1000, 0, 0] }, { from: 30, to: 50, d: [0, 0, -500], od: 60.3, wall: 3.91 }],
+    rigids: [{ n: 5000, type: 1 }], sifs: [[{ node: 30, type: 3 }]], coords: [[10, 0, 0, 0]],
+  };
+  return edit(m) || m;
+};
+const rigidsOf = (b) => b.elements.filter((e) => e.ptr.rigid).map((e) => [e.from, e.to, b.rigids[e.ptr.rigid - 1].weightN]);
+test('review r2 B1 through the engine: a rigid that ends on a tee, an olet or a closed loop keeps its record and weight', { skip: !python && 'python not found' }, () => {
+  const layouts = {
+    tee: rigidAtBranch(),
+    'tee with a named support': rigidAtBranch((x) => { x.restraints = [[{ node: 30, type: 14, gap: 2 }]]; x.elements[1].ptr.restraint = 1; x.nodenames = [{ from: '', to: 'PS-30' }]; x.elements[1].ptr.nodename = 1; }),
+    weldolet: rigidAtBranch((x) => { x.sifs[0][0].type = 5; }),
+    'flanges on both sides': rigidAtBranch((x) => { x.rigids.push({ n: 700, type: 2 }); x.elements[2] = { from: 30, to: 40, d: [300, 0, 0], ptr: { rigid: 2 } }; }),
+    'rigids all round, with a support': rigidAtBranch((x) => {
+      x.rigids.push({ n: 700, type: 2 }, { n: 800, type: 2 });
+      x.elements[2] = { from: 30, to: 40, d: [300, 0, 0], ptr: { rigid: 2 } }; x.elements[3].ptr = { rigid: 3 };
+      x.restraints = [[{ node: 30, type: 14, gap: 2 }]]; x.nodenames = [{ from: '', to: 'PS-31' }]; Object.assign(x.elements[1].ptr, { restraint: 1, nodename: 1 });
+    }),
+    'branch of one rigid': rigidAtBranch((x) => { x.rigids.push({ n: 800, type: 2 }); x.elements[3].ptr = { rigid: 2 }; }),
+    'crossover on a second header': {
+      elements: [{ from: 10, to: 20, d: [1000, 0, 0], ptr: { sif: 1 } }, { from: 20, to: 30, d: [1000, 0, 0] }, { from: 20, to: 60, d: [0, 0, -600] }, { from: 60, to: 70, d: [0, 0, -400], ptr: { rigid: 1, sif: 2 } }, { from: 40, to: 70, d: [1000, 0, 0] }, { from: 70, to: 80, d: [1000, 0, 0] }],
+      rigids: [{ n: 5000, type: 1 }], sifs: [[{ node: 20, type: 3 }], [{ node: 70, type: 3 }]], coords: [[10, 0, 0, 0]],
+    },
+  };
+  for (const [name, m] of Object.entries(layouts)) {
+    const { b, c } = viaEngine(readCii(cii(m)));
+    allBack(c);
+    assert.deepEqual(rigidsOf(b).map((r) => r[2]), m.rigids.map((r) => r.n), name);
+  }
+  // The trace follows the node that stays, also where the rigid closes a loop.
+  const cross = viaEngine(readCii(cii(layouts['crossover on a second header'])));
+  const [[from, to]] = rigidsOf(cross.b);
+  assert.equal(cross.s1.trace.find((x) => x.uxmlType === 'VALVE').node, `${from}/${to}`);
+  // Rigids only, from the open end on: the first one's own size starts the line.
+  const only = viaEngine(readCii(cii({ elements: [{ from: 10, to: 20, d: [300, 0, 0], ptr: { rigid: 1 } }, { from: 20, to: 30, d: [400, 0, 0], ptr: { rigid: 2 } }], rigids: [100, 200], coords: [[10, 0, 0, 0]] })));
+  allBack(only.c);
+});
+
+test('review r2 M1-M3 through the engine: its own restraint signs, own materials and plant coordinates', { skip: !python && 'python not found' }, () => {
+  for (const type of [16, 17, 18]) {
+    const { b, c } = viaEngine(readCii(cii(hand1((x) => { x.restraints[1] = [{ node: 45, type, cos: [16, 17, 18].map((k) => (k === type ? -1 : 0)) }]; }))));
+    allBack(c);
+    assert.deepEqual(codes(convertCiiToUxml(b, { sourceName: 'b.cii' }), 'error'), [], `type ${type} is read back`);
+  }
+  // Every element keeps its own material; a rigid's other process values are named.
+  const own = viaEngine(readCii(cii(hand1((x) => { [1, 321, 102, 102, 103].forEach((v, i) => { x.elements[i].material = v; }); }))));
+  allBack(own.c);
+  assert.ok(!codes(own.s1).includes('UXML_CII_PROCESS_VARIES'));
+  for (const set of [{ T1: 350 }, { P1: 9000 }, { fluid: 100 }]) {
+    const hot = viaEngine(readCii(cii(hand1((x) => { Object.assign(x.elements[1], set); }))));
+    assert.equal(hot.c.values.length, 1);
+    assert.match(hot.s1.diagnostics.find((d) => d.code === 'UXML_CII_PROCESS_VARIES').message, /1 rigid\(s\) or reducer\(s\).*el2/);
+  }
+  // A reducer's own wall.
+  const thick = viaEngine(readCii(cii(hand2((x) => { x.elements[3].wall = 9; }))));
+  allBack(thick.c, ['reducers']);
+  const far = viaEngine(readCii(cii(hand1((x) => { x.coords = [[10, 500000, 12345.678, -1000500]]; }))));
+  allBack(far.c);
+  assert.deepEqual(far.b.coords[0], { node: 10, x: 500000, y: 12345.678, z: -1000500 });
+});
+
+test('review r2 nits: values that change on the way are named', () => {
+  const s1of = (m) => convertUxmlToPsiXml(fromUxmlXml(toUxmlXml(conv(cii(m)).doc)), { sourceName: 'h.uxml', dateTime: 'x' });
+  const english = (edit) => readCii(cii(hand1((x) => { x.units = METRIC_F_UNITS; edit(x); })));
+  assert.ok(english((x) => { x.elements[0].T = [100, 32]; }).issues.some((i) => i.code === 'CII_TEMPERATURE_ZERO_C'));
+  assert.ok(!english((x) => { x.elements[0].T = [100, 33]; }).issues.some((i) => i.code === 'CII_TEMPERATURE_ZERO_C'));
+  // Two SIF types at a node without a branch: not carried anyway, so named only.
+  const plain = conv(cii(hand1((x) => { x.sifs = [[{ node: 45, type: 7 }, { node: 45, type: 8 }]]; x.elements[3].ptr.sif = 1; })));
+  assert.deepEqual(codes(plain, 'error'), []);
+  assert.match(plain.diagnostics.find((d) => d.code === 'CII_UXML_SIF_NOT_CARRIED').message, /45 \(type 7 and 8\)/);
+  // A loop that does not close says so, with its gap.
+  const loop = conv(cii({ elements: [{ from: 10, to: 20, d: [1000, 0, 0] }, { from: 20, to: 30, d: [0, 0, 1000] }, { from: 30, to: 40, d: [-1000, 0, 0] }, { from: 40, to: 10, d: [0, 0, -1008.4] }], coords: [[10, 0, 0, 0]] }));
+  assert.equal(loop.releaseBlocked, true);
+  assert.match(loop.diagnostics.find((d) => d.severity === 'error').message, /8\.4 mm.*a loop that does not close/);
+  // Pieces are counted by connection: a closed crossover is one, two separate lines are two.
+  const two = s1of({ elements: [{ from: 10, to: 20, d: [1000, 0, 0] }, { from: 30, to: 40, d: [1000, 0, 0] }], coords: [[10, 0, 0, 0], [30, 0, 0, 5000]] });
+  assert.match(two.diagnostics.find((d) => d.code === 'UXML_CII_PIECES_FROM_CII').message, /has 2 unconnected/);
+  assert.ok(!codes(s1of(rigidAtBranch())).includes('UXML_CII_PIECES_FROM_CII'));
+  // Reducer walls, a rigid short enough to be merged, the reducer record, lost types, a Z-up model.
+  const red = s1of(hand2((x) => { x.reducers[0].wall2 = 9; }));
+  for (const code of ['UXML_CII_REDUCER_WALL_REPLACED', 'UXML_CII_REDUCER_RECORD_MAY_MOVE']) assert.ok(codes(red).includes(code), code);
+  assert.ok(!codes(s1of(hand2())).includes('UXML_CII_REDUCER_WALL_REPLACED'));
+  assert.match(s1of(hand1((x) => { x.elements[1].d = [5, 0, 0]; })).diagnostics.find((d) => d.code === 'UXML_CII_WEIGHT_NOT_CARRIED').message, /100 kg/);
+  assert.ok(codes(s1of(rigidAtBranch())).includes('UXML_CII_RIGID_TYPE_NOT_WRITTEN'));
+  assert.ok(codes(s1of(hand2((x) => { x.sifs[0][0].type = 14; x.sifs[1][0].type = 14; }))).includes('UXML_CII_SIF_TYPE_NOT_WRITTEN'));
+  assert.ok(codes(conv(cii(hand1((x) => { x.izup = 1; x.restraints[1][0].type = 15; })))).includes('CII_UXML_Z_UP'));
+  // A change of any pressure case between pipes is named.
+  assert.ok(codes(s1of(hand1((x) => { x.elements[4].P = [1000, 0, 5]; }))).includes('UXML_CII_PROCESS_VARIES'));
+});
+
+test('review r2: what must block blocks, and unit tables, sizes and SIF types are read as stated', () => {
+  const counted = (control) => readCii(cii(hand1((x) => { x.control = control; }))).issues.filter((i) => i.severity === 'error').map((i) => i.code);
+  assert.ok(counted({ HANGERS: 1 }).includes('CII_HANGER_NOT_SUPPORTED'));
+  const offsets = cii(hand1()).split('\n'); offsets[offsets.indexOf('#$ CONTROL') + 3] = row([0, 0, 1, 0, 0, 0]);
+  assert.ok(readCii(offsets.join('\n')).issues.some((i) => i.severity === 'error' && i.code === 'CII_OFFSETS_NOT_SUPPORTED'));
+  // Loads the UXML has no place for: named by section.
+  for (const [at, what] of [[0, /uniform loads/], [1, /wind/]]) {
+    const lines = cii(hand1()).split('\n'); lines[lines.indexOf('#$ CONTROL') + 3] = row([at === 0 ? 1 : 0, at === 1 ? 1 : 0, 0, 0, 0, 0]);
+    assert.ok(readCii(lines.join('\n')).issues.some((i) => what.test(i.message)), String(what));
+  }
+  const unused = (edit) => readCii(cii(edit)).issues.filter((i) => i.severity === 'error').map((i) => i.code);
+  assert.deepEqual(unused(hand2((x) => { x.elements[4].ptr.sif = 0; })), ['CII_RECORD_NOT_USED']);
+  // A rigid's own size is not the header's: the olet's tap and the tee take the pipe's.
+  const fat = (type) => conv(cii(rigidAtBranch((x) => { Object.assign(x.elements[1], { od: 219.1, wall: 8.18 }); x.sifs[0][0].type = type; })));
+  assert.equal(anchor(fat(5).doc, byType(fat(5).doc, 'OLET')[0].id, 'EP1').y, 84.15);
+  assert.equal(byType(fat(3).doc, 'TEE')[0].derived.engineeringGeometry.odMm, 168.3);
+  for (const type of [4, 5, 15, 16]) assert.equal(byType(conv(cii(hand2((x) => { x.sifs[1][0].type = type; }))).doc, 'OLET').length, 1, `type ${type}`);
+  // A trace 20 mm off the model does not fit it.
+  assert.deepEqual(codes(traced(hand1(), ['"F1","FLANGE","FLAN","","1000 20 1000 -> 1500 20 1000",""']), 'error'), ['CII_UXML_TRACE_MISMATCH']);
+  // MPa and kN: the same model in other units, and mixed length units are refused.
+  const label = (at, text, k, factor) => SI_UNITS.map((l, i) => (i === at ? `  ${text}` : i === Math.floor(k / 6) ? row(l.match(/.{1,13}/g) && l.trim().split(/\s+/).map((v, j) => (j === k % 6 ? factor : v))) : l));
+  const mpa = readCii(cii(hand1((x) => { x.units = label(14, 'MPa', 8, '0.00689476'); x.elements.forEach((e) => { e.P1 = 1; }); })));
+  assert.deepEqual([mpa.issues, mpa.elements[0].pressures[0]], [[], 1000]);
+  const kn = readCii(cii(hand1((x) => { x.units = label(7, 'kN', 1, '0.00444822'); x.rigids = [0.980665]; })));
+  assert.deepEqual([kn.issues, Math.round(kn.rigids[0].weightN * 1000) / 1000], [[], 980.665]);
+  assert.ok(readCii(cii(hand1((x) => { x.units = label(25, 'cm.', 19, '2.54'); }))).issues.some((i) => i.severity === 'error'));
+  // Data named: knuckle radii, weightless rigids, the 0.01 mm wall, values beyond the ones carried; a reducer with no second wall.
+  assert.ok(codes(conv(cii(hand1((x) => { x.rigids = [0]; })))).includes('CII_UXML_RIGID_WEIGHTLESS'));
+  assert.ok(codes(conv(cii(hand1((x) => { x.elements.forEach((e) => { e.wall = 0.01; }); })))).includes('CII_UXML_WALL_PLACEHOLDER'));
+  const noWall = byType(conv(cii(hand2((x) => { x.reducers[0].wall2 = 0; }))).doc, 'REDUCER')[0].derived.engineeringGeometry;
+  assert.ok(Object.values(noWall).every((v) => v > 0), JSON.stringify(noWall));
+  assert.deepEqual(readCii(cii(hand1((x) => { x.bends[0].third = [45, 38]; }))).bends[0].points.map((q) => q.node), [39, 38]);
+  assert.ok(codes(conv(cii(hand2((x) => { x.reducers[0].knuckle = [25, 0]; })))).includes('CII_REDUCER_DATA_NOT_CARRIED'));
+  assert.ok(codes(conv(cii(hand1((x) => { x.elements[0].raw = { 28: 2.03e8 }; })))).includes('CII_UXML_ELEMENT_VALUES_NOT_CARRIED'));
+  // A trace valve does not name a flange pair; the CII's own weight is kept beside the kg.
+  assert.deepEqual(codes(traced(hand1((x) => { x.rigids = [{ n: 980.665, type: 3 }]; }), ['"V1","VALVE","VALV","","1000 0 1000 -> 1500 0 1000",""']), 'error'), ['CII_UXML_TRACE_MISMATCH']);
+  const kept = conv(cii(hand1())).doc;
+  assert.deepEqual(kept.components.filter((c) => c.rawAttributes['CII-ELEMENT-TYPE'] === 'RIGID').map((c) => [c.rawAttributes.WEIGHT, c.rawAttributes['CII-RIGID-WEIGHT-N']]), [[100, 980.665]]);
+  kept.components[0].rawAttributes.NOTE = 'A&B <1>';
+  assert.equal(fromUxmlXml(toUxmlXml(kept)).components[0].rawAttributes.NOTE, 'A&B <1>');
+  assert.doesNotMatch(toUxmlXml(kept), /&(?!amp;|lt;|gt;|quot;|apos;|#)/); // a strict XML reader refuses a bare &
+  // A wall step alone is named.
+  assert.match(conv(cii(hand1((x) => { x.elements[4].wall = 9; }))).diagnostics.find((d) => d.code === 'CII_UXML_SECTION_CHANGE_WITHOUT_REDUCER').message, /45 \(168\.3x7\.11 to 168\.3x9\)/);
+  // A support between a rigid and a pipe goes on the pipe; & in a name survives the writer.
+  const held = conv(cii(hand1((x) => { x.restraints[0] = [{ node: 30, type: 14 }]; x.elements[0].ptr.restraint = 0; x.elements[1].ptr.restraint = 1; x.nodenames = [{ from: '', to: 'A&B <1>' }]; x.elements[0].ptr.nodename = 0; x.elements[1].ptr.nodename = 1; })));
+  const s30 = held.doc.supports.find((s) => s.componentId === 'A&B <1>');
+  assert.equal(held.doc.components.find((c) => c.id === s30.hostCandidates[0].componentId).type, 'PIPE');
+  assert.ok(fromUxmlXml(toUxmlXml(held.doc)).supports.some((s) => s.componentId === 'A&B <1>'));
+});
+
+test('review r2 through the engine: SIF types 1-6 come back as they were', { skip: !python && 'python not found' }, () => {
+  for (const type of [1, 2, 3, 4, 5, 6]) allBack(viaEngine(readCii(cii(rigidAtBranch((x) => { x.sifs[0][0].type = type; })))).c);
 });
 
 test('docs mirror carries the stage 2 files', () => {
