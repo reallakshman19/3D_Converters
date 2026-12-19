@@ -1,166 +1,57 @@
-# PR482 — T4 Thermowell Wall Modifier
+# Gas / vapour relief valve reaction force — Work Report
 
-## Recovery Header
+## PR Mission Control
 
-```text
-HANDOVER_READINESS: READY
-PR_RECOVERY_STATE: RECOVERABLE
-TAKEOVER_AUTHORITY: WRITE_ALLOWED
-PR_HEAD_OBSERVED: 6f3efd84441b0a0a26f15d567715cc8d54a81ef7
-REPORT_BASIS_HEAD: 6f3efd84441b0a0a26f15d567715cc8d54a81ef7
-MAIN_HEAD_LAST_CHECKED: 36748e381012bb52ba720cc288101948115721bb
-MERGE_BASE: 36748e381012bb52ba720cc288101948115721bb
-REPORT_SYNC: CURRENT
-APPENDIX_A_STATUS: CURRENT
-GROUNDING_EPOCH: GE-PR482-003
-CURRENT_STAGE: Stage 4 — exact-Git validation / handover — COMPLETE
-CURRENT_BLOCKER: CONTROLLED_SOURCE_RECONCILIATION_REQUIRED
-HIGHEST_RISK: promoting a secondary-source schedule-band candidate without exact controlled-Git reconciliation
-EXACT_NEXT_ACTION: when the exact controlled EI PDF/provider is reachable, execute #470 DocumentEvidence for T4.2.2/Table T4-1 and reconcile the four categorical rows; otherwise make no further engineering mutation in PR #482.
-```
+| Field | Current state |
+|---|---|
+| Mission | Move `RELIEF.GAS.REACTION_FORCE` from a blocked placeholder to a runnable registry entry (API 520 Part II open discharge, closed-system and dynamic forces), benchmarked against the RVCalc and Gas Flow Rev A workbooks. |
+| Branch | `feat/eng-calc-gas-relief` |
+| Base commit | `main@c0e8c59` |
+| PR number | `#482` (draft) |
+| Owner decision | 19 Dec 2026: "start with 1" (GRE → NEMA SM23 + API 617 → gas relief). |
+| Merge | Owner only, merge commit. Same registry lines as PR #481: rebase whichever merges second. |
+| Solver changes | New kernel only. No existing solver or default changed. |
+| Authority | BENCHMARK_ONLY; `codeCompliance=false`, `designAuthority=false`. Load calculation: no checks, `assessment=null`. |
+| Validation | Focused Node tests PASS (7/7). Real browser NOT_RUN. |
 
-Work intent: `VALIDATE / HANDOVER`
-Criticality: `ENGINEERING_CRITICAL`
-PR: #482
-Branch: `agent/vibration-t4-wall-modifier`
-Source issue: #450
-Base: `main@36748e381012bb52ba720cc288101948115721bb`
-PR state: `DRAFT / OPEN / MERGEABLE / UNMERGED / MERGE NOT AUTHORIZED`
-Coordination: `SAFE`
+## What changed
 
-## Handover in 60 Seconds
+| File | Why |
+|---|---|
+| `relief/gas-reaction.js` (new, 98 lines, no imports) | F1, P2, F2 by API 520 Part II US customary equations from SI inputs; F3 = W²·(8314.46/M)·T/(Ps·A); F4 = DLF·F1; governing case. |
+| `adapters/relief-gas-reaction.js` (new, 136 lines) | Registry adapter: 9 scalar inputs with units (mass flow, temperature, k, MW, set pressure gauge, atmospheric absolute, exit area, closed-system flow area, DLF), 8 outputs, warning when P2 ≤ atmospheric. |
+| `default-registry.js`, `index.js`, `pending-definitions.js` | Register, export, remove placeholder (stale issue #430 label). |
+| `docs/…` mirror (5 files) | Byte-identical copies; test checks it. |
+| `tests/relief-gas-reaction-registry.test.mjs`, `tests/fixtures/gas-relief-reaction-workbook-cases.json` (new) | Three workbook cases, hand case, fail-closed, docs parity. |
+| `tests/engineering-calculation-core.test.mjs` | Gas relief removed from expected-blocked list. |
 
-- Table T4-1 is independently reproduced in multiple EI AVIFF 2nd-edition copies at T4.2.2 / printed page 87.
-- Exact candidate rows are:
-  - `SCHEDULE_160_OR_GREATER`: FM 0.96; 4-way welded gusset FM 0.98
-  - `SCHEDULE_80_TO_LT_160`: FM 0.93; gusset FM 0.96
-  - `SCHEDULE_40_TO_LT_80`: FM 0.85; gusset FM 0.93
-  - `LESS_THAN_SCHEDULE_40`: FM 0.42; gusset FM 0.85
-- Source describes 4-way welded gusset plates at 90-degree intervals around the connection.
-- Schedule bands are categorical. Interpolation, nearest-band fallback, and implicit `STD` mapping are forbidden.
-- Independent worked example: 14-inch Schedule STD parent pipe, actual wall 9.5 mm < Schedule 40 wall 11.1 mm, therefore `LESS_THAN_SCHEDULE_40` and `FM=0.42` without gussets.
-- No thermowell-named workbook was located in the pinned CRF repository, so no workbook-cell provenance was invented.
-- Candidate/provenance/test exact Git blobs pass 5/5 locally.
-- Controlled-Git DocumentEvidence reconciliation remains NOT_RUN/BLOCKED_ENVIRONMENT.
-- No production resolver, thermowell equations/geometry, ASME PTC data, authority promotion, or master publication exists in this PR.
+## Sourced vs assumed
 
-## Exact candidate artifacts
+| Item | Basis |
+|---|---|
+| F1 = (W/366)·√(kT/((k+1)M)), P2 = W/(366·A)·√(T/(k(k+1)M)) − Patm, F2 = P2·A | RVCalc `Imperial` O30, AT30, O33 (API 520 Part II form) |
+| F3 = W²RT/(Ps·A) | RVCalc AT33 (orifice area) and Gas Flow Rev A F3 (valve inlet area); workbook method |
+| F4 = 2·F1 | RVCalc AT36, Gas Flow Rev A F4; factor made a required input |
+| Set pressure without overpressure | RVCalc note 1 |
+| Not used | Gas Flow Rev A F2 (different method); `9.4_AIV Closed RV Calc.xls` (AIV PWL, not reaction force) |
 
-```text
-candidate CSV      695d1c806f6a1f6fbcf9171d5aaff28eb1e295dd
-provenance receipt 89e44892f359dd4326638f15aa8be12c019dd981
-focused test       00a11fa5a48ba64537fc6a1c553c867d4e5fabfd
-implementation head 6f3efd84441b0a0a26f15d567715cc8d54a81ef7
-```
+## Evidence
 
-## Mission / acceptance disposition
+| Check | STATUS | ORACLE |
+|---|---|---|
+| RVCalc Imperial F1, P2, F2, F1+F2, F4 at 1e-12 | PASS | Independent (workbook) |
+| RVCalc Imperial F3 within 0.1 % (sheet R = 1545.3/M, g = 32.2) | PASS | Independent, constant rounding |
+| RVCalc Metric F1, F4 within 0.4 % (129), P2 within 0.2 % (36), F2 = 0, F3 at 1e-5 | PASS | Independent, constant rounding |
+| Gas Flow Rev A F1, F4 at 1e-12; F3 within 0.2 % (R = 1544/M) | PASS | Independent |
+| Hand case F3 = ρv²A | PASS | Closed form |
+| Missing DLF → INPUT_REQUIRED; k ≤ 1 → INPUT_INVALID | PASS | Behavioural |
+| Wider engineering suites | 13 FAIL, same set as main | Pre-existing |
+| Real browser | NOT_RUN | No browser in runtime |
 
-Mission: recover `EI_AVIFF.T4.WALL_MODIFIER.v1` as a governed categorical candidate while preserving controlled-source and authority boundaries.
+## Highest risk
 
-Completed:
-1. four Table T4-1 bands recovered;
-2. both plain and 4-way-gusset FM columns retained;
-3. stable row/source locators added;
-4. unknown band fails `NOT_READY`;
-5. interpolation/nearest fallback prohibited;
-6. worked-example FM 0.42 independently replayed;
-7. exact-Git focused regression PASS 5/5;
-8. no publication/runtime/authority integration added.
+F3 and F4 are workbook methods, not API 520 equations; the limitations text says so and DLF is user supplied.
 
-Blocked/deferred:
-- exact controlled-Git DocumentEvidence reconciliation;
-- final qualification/promotion;
-- thermowell geometry taxonomy/natural-frequency method and product integration, which remain separate scope.
+## EXACT_NEXT_ACTION
 
-## Source state
-
-Controlled EI:
-```text
-repository = reallaksh19/Common
-commit     = fb549185b9b27edc2379734240320a85c5bef9f6
-path       = EI - AVIFF Guidelines 2nd Edition.pdf
-blob       = 9d3eccc56429411e17c07a579bdebbd13cb0bdc5
-size       = 10348594
-section    = T4.2.2
-printed page = 87
-execution  = BLOCKED_ENVIRONMENT
-```
-
-Independent secondary EI copies: `PASS` as `AUTHORITATIVE_REFERENCE` corroboration only; not a substitute for controlled source.
-
-Pinned CRF project search:
-```text
-repository = reallaksh19/CRF-4-1
-commit     = 68dc8e1fa2ef67073c59b3afc56f1bf40953d535
-thermowell-named workbook located = false
-workbook cell provenance claimed = false
-```
-
-## Authority / publication state
-
-```text
-engineeringAuthority  = NONE
-screeningAuthority    = NOT_AUTHORIZED
-designAuthority       = false
-masterValuesPublished = false
-publicationState      = CANDIDATE
-qualificationStatus   = NOT_QUALIFIED
-qualificationBlocker  = CONTROLLED_SOURCE_RECONCILIATION_REQUIRED
-```
-
-## Validation Ledger
-
-| Check | STATUS | OBSERVATION | ORACLE | Basis / limitation |
-|---|---|---|---|---|
-| live main/PR grounding | PASS | REMOTE_EXECUTION | NONE | current main unchanged |
-| Table T4-1 row corroboration | PASS | SOURCE_INSPECTION | AUTHORITATIVE_REFERENCE | secondary EI copies |
-| worked-example FM 0.42 | PASS | SOURCE_INSPECTION | AUTHORITATIVE_REFERENCE | independent source example |
-| exact candidate/provenance/test blob identity | PASS | ARTIFACT_INSPECTION | NONE | SHA-1s above |
-| exact-Git focused regression | PASS 5/5 | LOCAL_EXECUTION | AUTHORITATIVE_REFERENCE + IMPLEMENTATION_COUPLED | test executed against bytes matching Git blobs |
-| PR changed-file audit | PASS | REMOTE_EXECUTION | NONE | exactly four expected files |
-| GitHub commit status contexts | NOT_RUN | REMOTE_EXECUTION | NONE | GitHub returned zero contexts |
-| controlled DocumentEvidence reconciliation | NOT_RUN | NOT_OBSERVED | AUTHORITATIVE_REFERENCE | provider/PDF unavailable |
-| active publication/authority | NOT_APPLICABLE | NOT_OBSERVED | AUTHORITATIVE_REFERENCE | explicitly outside current scope |
-
-Focused test coverage:
-1. exact four T4-1 rows;
-2. explicit gusset-column selection;
-3. unknown schedule band => `NOT_READY`;
-4. worked example selects `< Schedule 40` => `FM=0.42`;
-5. provenance/publication/authority remains fail-closed.
-
-Negative assurance:
-- intentionally added: candidate CSV + provenance receipt + focused regression;
-- intentionally not added: numeric interpolation, nearest/default mapping, production resolver, thermowell equations/geometry, ASME PTC data, T2.9/T3/SBC/charts, workflows/dependencies, authority changes.
-
-## Changed-File Ledger
-
-| File | Purpose | Engineering-sensitive | Validation |
-|---|---|---:|---|
-| `agents/PR482_workreport.md` | recovery/handover | yes | current |
-| `docs/Masters/Vibration/ei-aviff-t4-wall-modifier.candidate.csv` | Table T4-1 candidate | yes | PASS 5/5 |
-| `ValidationRecords/VibrationMasters/ei-aviff-t4-wall-modifier-candidate-v1.json` | provenance / source-role / authority receipt | yes | PASS 5/5 |
-| `tests/vibration-t4-wall-modifier-candidate.test.mjs` | focused row/boundary/worked-example regression | yes | PASS 5/5 |
-
-Actual PR changed-file audit: exactly these four files.
-
-## Appendix A — Implementation Takeover Qualification
-
-`APPENDIX_A_STATUS: CURRENT`
-
-Any future engineering mutation must re-ground and prove:
-- exact controlled T4-1 evidence lineage;
-- categorical schedule-band semantics remain unchanged;
-- no interpolation/nearest/default mapping is introduced;
-- both gusset states reconcile to controlled source;
-- minimal patch does not silently broaden into thermowell method/runtime authority.
-
-## Next-Agent Handover
-
-Do not redo Table T4-1 recovery or 5/5 candidate validation.
-Do not add T3/SBC/chart work to this PR.
-If controlled EI DocumentEvidence becomes reachable, reconcile the four rows and update qualification state only from that evidence.
-Otherwise leave PR #482 draft/open/unmerged and continue issue #450 in a separate SBC T3 table/rule workstream.
-
-Handover readiness: `READY`.
-No merge is authorized.
+Owner reviews PR #482; on "merge", rebase on main if PR #481 merged first, then merge with a merge commit.
