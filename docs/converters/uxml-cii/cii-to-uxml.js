@@ -21,6 +21,7 @@
  *   anything written but not carried in full is a named warning.
  */
 import { readCii } from './cii-reader.js';
+import { axesBlock } from '../../vendor/uxml-axes/uxml-axes.mjs';
 
 export const CII_TO_UXML_SCHEMA = 'cii-to-uxml/v1';
 const POS_TOL_MM = 1;
@@ -116,7 +117,9 @@ export function convertCiiToUxml(model, options = {}) {
   const project = source.replace(/\.[^.]+$/, '').replace(/[^\w.-]+/g, '_') || 'cii';
   const doc = {
     schemaVersion: 'uxml-topology-v1', profile: 'UXML-TOPOLOGY-FULL',
-    header: { projectId: '', modelId: project, createdBy: 'cii-to-uxml', createdAt: options.createdAt || new Date().toISOString(), purpose: 'cross-repo-piping-exchange', notes: `Converted from ${source}` },
+    header: { projectId: '', modelId: project, createdBy: 'cii-to-uxml', createdAt: options.createdAt || new Date().toISOString(), purpose: 'cross-repo-piping-exchange', notes: `Converted from ${source}`,
+      // Contract uxml-axes/1: always stored Z up; this says which way was up in the CII. A CII states no north.
+      axes: axesBlock(`CII ${model.version ?? ''}`.trim(), model.izup === 1 ? '+Z' : '+Y') },
     units: { coordinates: 'MM', bore: 'MM', length: 'MM', weight: 'KG', pressure: 'kPa', temperature: 'C', rotation: 'DEGREES' },
     adapter: { name: 'cii-to-uxml', version: '1', schema: 'piping-adapter/v1', importSessionId: '', idNamespace: 'CII', datasetVersions: {} },
     sources: [], mappings: [], pipelines: [], components: [], anchors: [], ports: [], segments: [], supports: [], topologyHints: [], rayEvidence: [], lossContract: [], diagnostics: [],
@@ -551,15 +554,16 @@ export function convertCiiToUxml(model, options = {}) {
       if (s.cnode !== 0) { diag('error', 'CII_UXML_RESTRAINT_CNODE', `Node ${n}: restraint type ${s.type} connects to node ${s.cnode}; connected restraints are not written.`); continue; }
       const code = Math.round(s.type);
       const stiff = s.stiffness > 0 && s.stiffness < RIGID_STIFFNESS ? s.stiffness : null;
-      const common = { gap: s.gap !== 0 ? s.gap : null, stiffness: stiff, ...(stiff !== null ? { stiffnessUnit: 'N/cm' } : {}), frictionCoefficient: s.friction, ciiRestraintCode: code };
-      if (code === 1) restraints.push({ kind: 'ANCHOR', frame: 'GLOBAL', direction: '', ...common });
-      else if (code === 8) restraints.push({ kind: 'GUIDE', frame: 'PIPE', direction: 'LATERAL', ...common });
-      else if (code === 9) restraints.push({ kind: 'LINESTOP', frame: 'PIPE', direction: 'AXIAL', ...common });
+      // UXML holds stiffness in N/mm; a CII in N/cm.
+      const common = { gap: s.gap !== 0 ? s.gap : null, stiffness: stiff === null ? null : stiff / 10, frictionCoefficient: s.friction, ciiRestraintCode: code };
+      if (code === 1) restraints.push({ kind: 'ANCHOR', frame: 'GLOBAL', direction: '', unilateral: false, ...common });
+      else if (code === 8) restraints.push({ kind: 'GUIDE', frame: 'PIPE', direction: 'LATERAL', unilateral: false, ...common });
+      else if (code === 9) restraints.push({ kind: 'LINESTOP', frame: 'PIPE', direction: 'AXIAL', unilateral: false, ...common });
       else if (AXIS_CODES[code]) {
         if (cosinesFit(AXIS_CODES[code], s.cosines)) restraints.push({ ...axisRestraint(AXIS_CODES[code], model.izup), ...common });
         else diag('error', 'CII_UXML_RESTRAINT_SKEWED', `Node ${n}: restraint type ${code} names a global axis, but its direction cosines are ${s.cosines.join(', ')}; a skewed restraint is not written.`);
       } else diag('error', 'CII_UXML_RESTRAINT_TYPE_NOT_MAPPED', `Node ${n}: CII restraint type ${code} is not written (anchor, guide, limit and the X/Y/Z axes are).`);
-      if (stiff !== null) diag('warning', 'CII_UXML_RESTRAINT_STIFFNESS', `Node ${n}: restraint type ${code} has stiffness ${stiff} N/cm; written as stated (stage 1 writes rigid restraints only).`);
+      if (stiff !== null) diag('warning', 'CII_UXML_RESTRAINT_STIFFNESS', `Node ${n}: restraint type ${code} has stiffness ${stiff} N/cm; written as ${stiff / 10} N/mm (stage 1 writes rigid restraints only).`);
     }
     if (!restraints.length) continue;
     const name = nameOf.get(n) || slots.find((s) => s.tag)?.tag || `CII-${n}`;

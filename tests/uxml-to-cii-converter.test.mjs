@@ -13,6 +13,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const imp = (rel) => import(pathToFileURL(join(root, rel)).href);
 const { convertUxmlToPsiXml } = await imp('converters/uxml-cii/uxml-to-psi-xml.js');
 const { fromUxmlXml } = await imp('vendor/from-uxml-xml.js');
+const AXES = (await imp('vendor/uxml-axes/uxml-axes.mjs')).axesBlock('hand', '+Z');
 const WT01 = join(root, 'tests/fixtures/uxml-cii/WT01_C2.uxml');
 // Engine runs get their own temp folder (the engine writes <stem>_final_enriched.xml to the system temp
 // folder, so parallel test files would overwrite each other's file) and write no .pyc.
@@ -23,7 +24,7 @@ const WT01_SHA256 = '1c0e054500db018a9daae0ae6b2bd31bb837131d436994ed80e4b70b108
 const PROC = { 'TEMPERATURE-1': 200, 'PRESSURE-1': 1000, 'CORROSION-ALLOWANCE': 1, 'INSULATION-THICKNESS': 0, 'FLUID-DENSITY-KG-M3': 900, MATERIAL: 'A106-B' };
 const PIPE_CAT = JSON.stringify({ odMm: { sourceValue: 168.3 }, wallThicknessMm: { sourceValue: 7.11 } });
 function handDoc(edit = (d) => d) {
-  const d = { units: { coordinates: 'MM', pressure: 'kPa', temperature: 'C', weight: 'KG' }, components: [], anchors: [], ports: [], supports: [] };
+  const d = { header: { axes: AXES }, units: { coordinates: 'MM', pressure: 'kPa', temperature: 'C', weight: 'KG' }, components: [], anchors: [], ports: [], supports: [] };
   const comp = (id, type, raw = {}) => d.components.push({ id, type, bore: 150, pipelineRef: 'HAND', rawAttributes: { ...PROC, ...raw } });
   const anchor = (cid, role, x, y, z) => { const id = `${cid}:${role}`; d.anchors.push({ id, componentId: cid, role, point: { x, y, z } }); return id; };
   const port = (cid, role, anchorRole, to) => d.ports.push({ id: `${cid}:${role}`, componentId: cid, role, anchorId: `${cid}:${anchorRole}`, connectsTo: to });
@@ -320,7 +321,7 @@ const S114 = JSON.stringify({ odMm: { sourceValue: 114.3 }, wallThicknessMm: { s
 const S60 = JSON.stringify({ odMm: { sourceValue: 60.3 }, wallThicknessMm: { sourceValue: 3.91 } });
 /** A small model from parts; ports name their partner as "<id>:<ROLE>". */
 function model(build) {
-  const d = { units: { coordinates: 'MM', pressure: 'kPa', temperature: 'C', weight: 'KG' }, components: [], anchors: [], ports: [], supports: [] };
+  const d = { header: { axes: AXES }, units: { coordinates: 'MM', pressure: 'kPa', temperature: 'C', weight: 'KG' }, components: [], anchors: [], ports: [], supports: [] };
   const h = {
     comp: (id, type, raw = {}, extra = {}) => d.components.push({ id, type, bore: 150, pipelineRef: 'HAND', rawAttributes: { ...PROC, ...raw }, ...extra }),
     anchor: (cid, role, p) => d.anchors.push({ id: `${cid}:${role}`, componentId: cid, role, point: { x: p[0], y: p[1], z: p[2] } }),
@@ -474,7 +475,8 @@ test('WT01_C2 editor export: every component placed; spring blocks by default', 
 
   const r = convertUxmlToPsiXml(doc, { sourceName: 'WT01_C2.uxml', allowUnwrittenSprings: true });
   assert.equal(r.releaseBlocked, false);
-  assert.deepEqual(r.summary, { components: 36, placedComponents: 36, branches: 4, rows: 52, numberedRows: 31, restraints: 11, errors: 0, warnings: 7 });
+  assert.deepEqual(r.summary, { components: 36, placedComponents: 36, branches: 4, rows: 52, numberedRows: 31, restraints: 11, errors: 0, warnings: 8 });
+  assert.ok(r.diagnostics.some((d) => d.code === 'UXML_CII_AXES_NOT_STATED')); // the editor does not write header.axes yet
   // Warnings name what is not carried in full: olet export, olet + 2 gasket weights, the spring, insulation density.
   assert.deepEqual(r.diagnostics.map((d) => d.code).sort(), ['UXML_CII_INSULATION_DENSITY_REPLACED', 'UXML_CII_MATERIAL_GENERIC', 'UXML_CII_OLET_READ_FROM_EP1_EP2', 'UXML_CII_RESTRAINT_KIND_NOT_WRITTEN',
     'UXML_CII_WEIGHT_NOT_CARRIED', 'UXML_CII_WEIGHT_NOT_CARRIED', 'UXML_CII_WEIGHT_NOT_CARRIED']);

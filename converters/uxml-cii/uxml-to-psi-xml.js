@@ -15,6 +15,7 @@
  *   wrong is reported with a code; errors set releaseBlocked so no CII is written
  *   from this XML. Warnings name what is written but not carried in full.
  */
+import { UxmlAxesError, readAxes } from '../../vendor/uxml-axes/uxml-axes.mjs';
 
 const XML_NS = 'http://aveva.com/pipeStress116.xsd';
 const COINCIDENT_MM = 0.5;
@@ -178,6 +179,14 @@ export function convertUxmlToPsiXml(doc, options = {}) {
   }
   let nextNode = nodeStart;
   const takeNode = () => { const n = nextNode; nextNode += nodeStep; return n; };
+
+  // Contract uxml-axes/1: the file is stored Z up, or it is refused. Older files do not say; they are read as Z up.
+  try {
+    if (!readAxes(doc).stated) diag('warning', 'UXML_CII_AXES_NOT_STATED', 'The UXML does not state its vertical axis (header.axes); it is read as Z up.');
+  } catch (error) {
+    if (!(error instanceof UxmlAxesError)) throw error;
+    diag('error', `UXML_CII_${error.code}`, `The UXML's coordinates cannot be trusted: ${error.message}.`);
+  }
 
   const units = doc.units || {};
   // The reader fills unit defaults; the units the file itself states decide the "assumed" warnings.
@@ -954,7 +963,7 @@ function supportRestraints(support, diag, options, readFromCii) {
     const type = kind === 'RESTRAINT' && !readFromCii ? undefined : restraintType(r, kind);
     if (type === undefined) {
       const severity = kind === 'SPRING' && options.allowUnwrittenSprings === true ? 'warning' : 'error';
-      diag(severity, 'UXML_CII_RESTRAINT_KIND_NOT_WRITTEN', `Support ${support.componentId}: ${kind || 'unknown'} restraint is not written (needs hanger design data).`, { uxmlId: support.componentId });
+      diag(severity, 'UXML_CII_RESTRAINT_KIND_NOT_WRITTEN', `Support ${support.componentId}: ${kind || 'unknown'} restraint is not written (${t(r.reason) || 'needs hanger design data'}).`, { uxmlId: support.componentId });
       continue;
     }
     if (type === null) {
@@ -965,7 +974,7 @@ function supportRestraints(support, diag, options, readFromCii) {
       diag('warning', 'UXML_CII_REST_ASSUMED_ONE_WAY', `Support ${support.componentId}: REST states no one-way flag; written one-way up (+Y).`, { uxmlId: support.componentId });
     }
     if (num(r.stiffness) !== null) {
-      diag('error', 'UXML_CII_RESTRAINT_STIFFNESS_NOT_WRITTEN', `Support ${support.componentId}: stiffness ${r.stiffness} has no stated unit; only rigid restraints are written.`, { uxmlId: support.componentId });
+      diag('error', 'UXML_CII_RESTRAINT_STIFFNESS_NOT_WRITTEN', `Support ${support.componentId}: stiffness ${r.stiffness} N/mm is not written; only rigid restraints are.`, { uxmlId: support.componentId });
       continue;
     }
     out.push({

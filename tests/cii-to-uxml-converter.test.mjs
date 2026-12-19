@@ -178,7 +178,7 @@ test('hand model 1: positions (Y up -> E,N,U), pipe, rigid, elbow tangents and s
   assert.equal(d.ports.filter((p) => p.componentId === elbow.id).length, 0); // the editor's elbows have no ports
   const sup = Object.fromEntries(d.supports.map((s) => [s.componentId, s]));
   assert.deepEqual(Object.keys(sup), ['A-1', 'CII-45', 'CII-50']);
-  assert.deepEqual(sup['A-1'].restraint, { kind: 'ANCHOR', frame: 'GLOBAL', direction: '', gap: null, stiffness: null, frictionCoefficient: 0, ciiRestraintCode: 1 });
+  assert.deepEqual(sup['A-1'].restraint, { kind: 'ANCHOR', frame: 'GLOBAL', direction: '', unilateral: false, gap: null, stiffness: null, frictionCoefficient: 0, ciiRestraintCode: 1 });
   assert.deepEqual([sup['CII-45'].restraint.kind, sup['CII-45'].restraint.direction, sup['CII-45'].restraint.unilateral], ['REST', 'Z', true]);
   assert.deepEqual(anchor(d, 'CII-45', 'SUPPORT_POINT'), { x: 2500, y: 800, z: 1000 });
   assert.equal(sup['CII-45'].hostCandidates[0].stationMm, 800);
@@ -498,7 +498,10 @@ test('review r1 M10 and nits: data not carried is named, conflicts block', () =>
   has(hand1((x) => { x.bends[0].miters = 3; }), 'warning', 'CII_UXML_MITER_NOT_CARRIED');
   has(hand1((x) => { x.bends[0].fitting = 12; }), 'warning', 'CII_BEND_DATA_NOT_CARRIED');
   assert.ok(!codes(conv(cii(hand1((x) => { x.bends[0].fitting = 7.11; })))).includes('CII_BEND_DATA_NOT_CARRIED')); // the pipe's own wall
-  has(hand1((x) => { x.restraints[1][0].stiffness = 5000; }), 'warning', 'CII_UXML_RESTRAINT_STIFFNESS');
+  const spring = conv(cii(hand1((x) => { x.restraints[1][0].stiffness = 5000; })));
+  assert.ok(codes(spring).includes('CII_UXML_RESTRAINT_STIFFNESS'));
+  const held = spring.doc.supports.map((s) => s.restraint).find((r) => r.stiffness !== null);
+  assert.deepEqual([held.stiffness, 'stiffnessUnit' in held], [500, false]); // 5000 N/cm in N/mm, the unit of every UXML
   has({ elements: [], coords: [] }, 'error', 'CII_NO_ELEMENTS');
   has(hand1((x) => { x.rigids = [-500]; }), 'error', 'CII_VALUE_NEGATIVE');
   has(hand1((x) => { x.elements[0].insul = -50; }), 'error', 'CII_VALUE_NEGATIVE');
@@ -884,4 +887,46 @@ test('docs mirror carries the stage 2 files', () => {
     const b = readFileSync(join(root, 'docs', rel), 'utf8').replace(/\r\n/g, '\n');
     assert.equal(a, b, `docs/${rel} differs`);
   }
+});
+
+// ---------- contract uxml-axes/1 (vendor/uxml-axes, copied unchanged from XML_Compare_Utilities uxml/axes) ----------
+const A = await imp('vendor/uxml-axes/uxml-axes.mjs');
+const PSI = await imp('converters/uxml-cii/uxml-to-psi-xml.js');
+const { toUxmlXml: writeUxml } = await imp('converters/uxml-cii/uxml-writer.js');
+
+test('the UXML says which way was up in the CII, and follows the contract', () => {
+  for (const izup of [0, 1]) {
+    const { doc } = conv(cii(hand1((x) => { x.izup = izup; })));
+    const back = fromUxmlXml(writeUxml(doc)); // through the file, as another app gets it
+    assert.deepEqual(back.header.axes, { version: 'uxml-axes/1', stored: { id: 'PSI116_XYZ_MM', up: '+Z', unit: 'mm' },
+      source: { format: `CII ${readCii(cii(hand1())).version}`, up: izup ? '+Z' : '+Y', map: izup ? 'X,Y,Z' : 'X,-Z,Y', plantNorth: null } });
+    assert.deepEqual(A.problems(back), []);
+  }
+  for (const name of ['RMS-BLOW-1', 'BM2']) {
+    const r = conv(readFileSync(join(root, `tests/fixtures/uxml-cii/${name}.step10.cii`), 'latin1'));
+    assert.deepEqual(A.problems(r.doc), [], name);
+  }
+});
+
+test('every restraint code gives the row the shared module gives', () => {
+  for (const izup of [0, 1]) for (const type of [1, 2, 3, 4, 8, 9, 13, 14, 15, 16, 17, 18]) {
+    const r = conv(cii(hand1((x) => { x.izup = izup; x.restraints[1] = [{ ...x.restraints[1][0], type, stiffness: undefined }]; })));
+    const got = r.doc.supports.find((s) => s.componentId === 'CII-45').restraint, want = A.rowFromCii(type, null, izup ? '+Z' : '+Y');
+    assert.deepEqual([got.kind, got.frame, got.direction || null, got.unilateral], [want.kind, want.frame, want.direction, want.unilateral], `${izup} ${type}`);
+  }
+});
+
+test('UXML -> CII refuses a file whose axes cannot be trusted, and says when a file does not state them', () => {
+  const good = conv(cii(hand1())).doc;
+  const run = (edit) => { const d = structuredClone(good); edit(d.header, d); return PSI.convertUxmlToPsiXml(d, { statedUnits: d.units }); };
+  const found = (r) => r.diagnostics.filter((d) => /AXES/.test(d.code)).map((d) => `${d.severity}:${d.code}`);
+  assert.deepEqual(found(run(() => {})), []);
+  const silent = run((h) => { delete h.axes; });
+  assert.deepEqual([found(silent), silent.releaseBlocked], [['warning:UXML_CII_AXES_NOT_STATED'], false]);
+  for (const [edit, code] of [
+    [(h) => { h.axes.stored.up = '+Y'; }, 'AXES_STORED_NOT_Z_UP'], [(h) => { h.axes.source.map = 'X,Z,Y'; }, 'AXES_MAP_WRONG'],
+    [(h) => { h.axes.version = 'uxml-axes/2'; }, 'AXES_VERSION_UNKNOWN'], [(h, d) => { delete h.axes; d.sources = [{ format: 'CAESARII_INPUTXML' }]; }, 'AXES_MISSING_INPUTXML'],
+  ]) { const r = run(edit); assert.deepEqual([found(r), r.releaseBlocked], [[`error:UXML_CII_${code}`], true]); }
+  const named = run((h, d) => { Object.assign(d.supports[0].restraint, { kind: 'NOT_CONVERTED', reason: 'RESTRAINT_TYPE_UNKNOWN: InputXML type 31' }); });
+  assert.ok(named.releaseBlocked && named.diagnostics.some((d) => /InputXML type 31/.test(d.message)));
 });
