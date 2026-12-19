@@ -18,7 +18,6 @@ const PENDING = Object.freeze([
   ['SUPPORT.TRUNNION.LOCAL_STRESS', 'SUPPORT', 'Trunnion Local Stress Assessment', 431],
   ['SUPPORT.WELDED_SHOE.CHECK', 'SUPPORT', 'Welded Shoe Assessment', 431],
   ['EQUIP.API610.NOZZLE_LOADS', 'EQUIP', 'API 610 Nozzle Load Check', 432],
-  ['EQUIP.API617.LOAD_CHECK', 'EQUIP', 'API 617 Load Check', 432],
   ['FLANGE.LEAKAGE.CHECK', 'FLANGE', 'Flange Leakage Assessment', 433],
   ['HAZARD.BLAST.SCREENING', 'HAZARD', 'Blast Screening', 434],
 ]);
