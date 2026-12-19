@@ -1,214 +1,62 @@
-# PR481 — T2.9 Valve Recovery Factors
+# API 617 nozzle load check — Work Report
 
-## Recovery Header
+## PR Mission Control
 
-```text
-HANDOVER_READINESS: READY
-PR_RECOVERY_STATE: RECOVERABLE
-TAKEOVER_AUTHORITY: WRITE_ALLOWED
+| Field | Current state |
+|---|---|
+| Mission | Move `EQUIP.API617.LOAD_CHECK` from a blocked placeholder to a runnable registry entry (Annex E SI form), reusing the NEMA SM23 kernel, benchmarked against both API 617 workbooks. |
+| Branch | `feat/eng-calc-api617` |
+| Base commit | `main@c0e8c59` (after PR #480 NEMA SM23) |
+| PR number | `#481` (draft) |
+| Owner decision | 19 Dec 2026: "start with 1"; PRs #479, #480 merged on "Merge PR 479/480". |
+| Merge | Owner only, merge commit. |
+| Solver changes | NEMA kernel generalised to coefficient bases; NEMA results unchanged (20-case benchmark passes). No existing default changed. |
+| Authority | BENCHMARK_ONLY; `codeCompliance=false`, `designAuthority=false`, `governingEligible=false`. |
+| Validation | Focused Node tests PASS (60/60 incl. GRE, NEMA). Real browser NOT_RUN. |
 
-PR_HEAD_OBSERVED: bcb1649401131e5b6c9a89b99a5dd7d08d52c16b
-REPORT_BASIS_HEAD: bcb1649401131e5b6c9a89b99a5dd7d08d52c16b
-MAIN_HEAD_LAST_CHECKED: 36748e381012bb52ba720cc288101948115721bb
-MERGE_BASE: 36748e381012bb52ba720cc288101948115721bb
-REPORT_SYNC: CURRENT
-APPENDIX_A_STATUS: CURRENT
-GROUNDING_EPOCH: GE-PR481-003
-CURRENT_STAGE: Stage 5 — exact-Git validation / handover — COMPLETE
-CURRENT_BLOCKER: CONTROLLED_SOURCE_RECONCILIATION_REQUIRED
-HIGHEST_RISK: presenting secondary-publication FL rows as controlled-source-qualified values
-EXACT_NEXT_ACTION: when the exact controlled EI PDF/provider becomes reachable, run #470 DocumentEvidence for T2.9.2 and reconcile the four candidate rows; otherwise make no further engineering mutation in PR #481.
-```
+## What changed
 
-Work intent: `VALIDATE / HANDOVER`
-Criticality: `ENGINEERING_CRITICAL`
-PR: #481
-Branch: `agent/vibration-t29-valve-recovery-factors`
-Source issue: #450
-Base: `main@36748e381012bb52ba720cc288101948115721bb`
-PR state: `DRAFT / OPEN / UNMERGED / MERGE NOT AUTHORIZED`
-Coordination: `SAFE`
+| File | Why |
+|---|---|
+| `equipment/nema-sm23.js` | `NOZZLE_LOAD_BASES` (NEMA_SM23_USC, API617_SI), `calculateNozzleLoadsOnBasis`, `calculateApi617NozzleLoads`; neutral result field names (`equivalentDiameter`, `combinedEquivalentDiameter`, `resultantForce`). Still no imports. |
+| `adapters/equipment-nozzle-loads.js` (new) | Shared builder for both nozzle-load adapters (inputs, outputs, checks, axis rotation). |
+| `adapters/equipment-nema-sm23.js` | Now a config on the builder; same id, inputs, outputs and limitations text. |
+| `adapters/equipment-api617.js` (new) | API 617 config: DN mm sizes, `allowableMultiplier` (required). |
+| `default-registry.js`, `index.js`, `pending-definitions.js` | Register, export, remove placeholder. |
+| `tabs/engineering-calculation-console-json-guidance.js` | Nozzle table help/example for API 617. |
+| `docs/…` mirror | Byte-identical copies; tests check them. |
+| `tests/equipment-api617-registry.test.mjs`, `tests/fixtures/api617-workbook-cases.json` (new) | Two-workbook benchmark, hand case, NEMA cross-check, fail-closed, docs parity. |
+| `tests/equipment-nema-sm23-registry.test.mjs` | Two intermediate field names renamed (values unchanged). |
+| `tests/engineering-calculation-core.test.mjs` | API 617 removed from expected-blocked list. |
 
-## Handover in 60 Seconds
+## Sourced vs assumed
 
-### Current truth
-- #470 remains the canonical controlled-source DocumentEvidence architecture.
-- #471 remains separate/frozen T2.8 work.
-- Every workbook under the Owner-specified `CRF-4-1@68dc8e1.../Extended calc2` root was inventoried.
-- `Extended calc2/FIV.xlsx` was decoded and proven to be T2.8 valve-transient content, not T2.9.
-- The sibling `KS-PR-CAL-0089 Vibration Assessment - Cavitation & Flashing Calculation V and V.xlsx` was decoded and proven to be a `Coversheet`/`Checklist` verification shell, not a numerical FL workbook.
-- No complete T2.9 FL table exists in the inspected Git workbook cells; no cell locator was invented.
-- EI AVIFF 2nd edition T2.9.2 printed page 69 is independently reproduced by four secondary copies with the same rows:
-  - Ball = 0.60
-  - Butterfly = 0.62
-  - Globe = 0.90
-  - Gate = 0.60
-- Candidate CSV, provenance receipt, and focused test are committed.
-- Exact Git blobs pass 5/5 locally.
-- Unknown valve type fails closed as `NOT_READY`.
-- Candidate remains `NOT_QUALIFIED / CANDIDATE`; controlled-Git reconciliation is still required.
-- No production resolver/calculator consumes this candidate.
+| Item | Value | Basis |
+|---|---|---|
+| Individual | FR + 1.09·MR ≤ 54.1·De | Master workbook M27/O27; = 1.85 × NEMA in SI within 0.2 % |
+| Combined | Fc + 1.64·Mc ≤ 40.4·Dc | Metric-kg workbook N80 (1.64); master X52 uses **1.6** (deviation, see below) |
+| Components | 16.1 / 40.5 / 32.4 / 24.6 / 12.3 / 12.3 Dc | Master M50:Y50 |
+| De, Dc | DN ≤ 200 → DN else (400+DN)/3; Dc ≤ 230 → Dc else (460+Dc)/3 | Master note S5:S6, C44; kg sheet U32 |
+| Workbook deviations | master uses 1.6·Mc; master AN/AP y-offset terms have wrong sign (no effect, Dy = 0) | Recorded, kernel uses 1.64 and r × F |
+| Multiplier | user input; workbooks used 3.24 (API) / 6 (NEMA) | project values |
 
-## Exact candidate artifacts
+## Evidence
 
-```text
-candidate CSV     d5ec83db5b778fad426accc30e8ec4f80537614b
-provenance receipt df8b78af3d8e5d96e5f7fe0c00c2b74a7ef2ff4f
-focused test       024e7edb0a76f8a4ef05f644f67b74b53441fd03
-implementation head bcb1649401131e5b6c9a89b99a5dd7d08d52c16b
-```
+| Check | STATUS | ORACLE |
+|---|---|---|
+| Master 13 load cases: individual %, Fc, Mc, 6 components %, Dc at 1e-12 | PASS | Independent (workbook cached values) |
+| Master combined resultant recomputed with 1.64 from workbook Fc, Mc at 1e-12; ≥ workbook 1.6 value | PASS | Independent inputs, Annex E coefficient |
+| Metric-kg workbook (4 nozzles, f = 6): 11 values within 0.5 % (max 0.34 %) | PASS | Independent, constant-rounding tolerance |
+| Hand case DN 150 at 100 % | PASS | Closed form |
+| API vs 1.85 × NEMA (8 in / DN 200) ratio in (1, 1.02) | PASS | Cross-method |
+| NEMA 20-case benchmark after refactor | PASS | Regression |
+| Wider engineering suites | 13 FAIL, same set as main | Pre-existing |
+| Real browser | NOT_RUN | No browser in runtime |
 
-## Mission / acceptance disposition
+## Highest risk
 
-Mission: recover `EI_AVIFF.T2.9.VALVE_RECOVERY_FACTORS.v1` as a governed candidate while preserving controlled-source and authority boundaries.
+The 1.64 vs 1.6 combined coefficient: anyone comparing with the master workbook will see up to 1.8 % higher combined utilization here. Stated in the PR and the report.
 
-Completed:
-1. owner-requested workbook root audited;
-2. false workbook-source candidates ruled out with actual ZIP/XML evidence;
-3. four literal EI T2.9.2 FL rows recovered from independent publication copies;
-4. source/applicability provenance captured;
-5. unknown valve behavior fail-closed;
-6. independent Globe delta replay passes;
-7. exact Git candidate regression passes 5/5;
-8. no authority/publication/runtime integration added.
+## EXACT_NEXT_ACTION
 
-Blocked/deferred:
-- exact controlled-Git DocumentEvidence reconciliation;
-- final qualification/promotion;
-- full T2.9 decision-logic integration, which is a separate follow-on scope.
-
-## Source evidence
-
-### Owner-requested workbook root
-```text
-repository = reallaksh19/CRF-4-1
-commit     = 68dc8e1fa2ef67073c59b3afc56f1bf40953d535
-root       = Extended calc2
-```
-
-### FIV workbook negative finding
-```text
-path = Extended calc2/FIV.xlsx
-blob = bc0aedbefac54c1a2e5d643e76c047cb890bf14d
-size = 154500
-sharedStrings count = 179
-sharedStrings CRC32 = fe58bb23
-sheet5 uncompressed bytes = 136883
-sheet5 CRC32 = df699df1
-sheet5 title = APP C - Liquid or Multiphase Valve Opening
-finding = T2.8 valve transient workbook; no T2.9/FL table label
-```
-
-### Cavitation/flashing sibling negative finding
-```text
-path = Enhanced stress report/extended calc/KS-PR-CAL-0089 Vibration Assessment - Cavitation & Flashing Calculation V and V.xlsx
-blob = 8c6c3e9771675d9463ed15361ff0f6035dab8c87
-size = 903076
-workbook sheets = Coversheet | Checklist
-sharedStrings count = 54
-sharedStrings CRC32 = 89e74d7b
-finding = verification/checklist shell; no numerical FL table in workbook cells
-```
-
-### Independent EI secondary evidence
-```text
-publication = Guidelines for the Avoidance of Vibration Induced Fatigue Failure in Process Pipework, 2nd edition
-section = T2.9.2
-printed page = 69
-copies checked = 4
-rows = Ball 0.60 | Butterfly 0.62 | Globe 0.90 | Gate 0.60
-valve equation = delta = FL^2 * (P1 - 0.96 * Pv)
-role = navigation/reconciliation only until controlled Git object executes
-```
-
-Controlled source remains:
-```text
-repository = reallaksh19/Common
-commit     = fb549185b9b27edc2379734240320a85c5bef9f6
-path       = EI - AVIFF Guidelines 2nd Edition.pdf
-blob       = 9d3eccc56429411e17c07a579bdebbd13cb0bdc5
-size       = 10348594
-execution  = BLOCKED_ENVIRONMENT
-```
-
-## Authority / publication state
-
-```text
-engineeringAuthority = NONE
-screeningAuthority   = NOT_AUTHORIZED
-designAuthority      = false
-masterValuesPublished = false
-publicationState      = CANDIDATE
-qualificationStatus   = NOT_QUALIFIED
-qualificationBlocker  = CONTROLLED_SOURCE_RECONCILIATION_REQUIRED
-```
-
-## Engineering decisions / risks
-
-| ID | Type | Status | Summary |
-|---|---|---|---|
-| DEC-001 | Decision | ACCEPTED | #470 remains canonical controlled-source architecture. |
-| DEC-002 | Decision | SUPERSEDED | Four rows must not be described as workbook-derived; requested workbook audit did not contain the table. |
-| DEC-003 | Decision | ACCEPTED | Unknown valve type => `NOT_READY`; nearest/generic FL fallback forbidden. |
-| DEC-004 | Decision | ACCEPTED | FL lookup and full cavitation/flashing decision logic are separate artifacts/scopes. |
-| DEC-005 | Decision | ACCEPTED | Four EI rows are secondary-source candidate values pending exact controlled-source reconciliation. |
-| RISK-001 | Risk | RESOLVED | FIV hidden-table misclassification eliminated by source inspection. |
-| RISK-002 | Risk | ACTIVE | Secondary/publication copies must not be promoted to controlled authority. |
-
-## Validation ledger
-
-| Check | STATUS | OBSERVATION | ORACLE | Basis / limitation |
-|---|---|---|---|---|
-| live main/PR grounding | PASS | REMOTE_EXECUTION | NONE | current main unchanged |
-| requested workbook inventory | PASS | SOURCE_INSPECTION | NONE | exact pinned Git tree |
-| FIV ZIP/XML target classification | PASS | SOURCE_INSPECTION | NONE | target ruled out |
-| cavitation sibling workbook classification | PASS | SOURCE_INSPECTION | NONE | target table absent |
-| independent EI FL row corroboration | PASS | SOURCE_INSPECTION | AUTHORITATIVE_REFERENCE | 4 secondary copies; not controlled Git object |
-| exact candidate/provenance blob identity | PASS | ARTIFACT_INSPECTION | NONE | Git blob SHA-1s above |
-| exact-Git focused regression | PASS 5/5 | LOCAL_EXECUTION | AUTHORITATIVE_REFERENCE + IMPLEMENTATION_COUPLED | candidate/provenance/test bytes match Git blobs |
-| GitHub commit status contexts | NOT_RUN | REMOTE_EXECUTION | NONE | GitHub returned zero status contexts |
-| controlled DocumentEvidence reconciliation | NOT_RUN | NOT_OBSERVED | AUTHORITATIVE_REFERENCE | provider/PDF unavailable |
-| active publication / authority | NOT_APPLICABLE | NOT_OBSERVED | AUTHORITATIVE_REFERENCE | explicitly outside current authority |
-
-Focused test coverage:
-1. exactly four EI FL rows;
-2. unknown valve types fail `NOT_READY`;
-3. Globe `FL=0.9` reproduces `delta=11050579.7424 Pa` for the independent example;
-4. negative workbook findings are preserved without invented source cells;
-5. publication/authority state stays fail-closed.
-
-Negative assurance:
-- intentionally added: candidate table + provenance + focused regression;
-- intentionally not added: production lookup/resolver, full T2.9 decision logic, workflows, dependencies, T2.8/T4/T3/SBC changes, authority promotion.
-
-## Changed-file ledger
-
-| File | Purpose | Engineering-sensitive | Validation |
-|---|---|---:|---|
-| `agents/PR481_workreport.md` | recovery/handover | yes | current |
-| `docs/Masters/Vibration/ei-aviff-t29-valve-recovery-factors.candidate.csv` | four FL candidate rows | yes | PASS 5/5 |
-| `ValidationRecords/VibrationMasters/ei-aviff-t29-valve-recovery-candidate-v1.json` | provenance / source-role / authority receipt | yes | PASS 5/5 |
-| `tests/vibration-t29-workbook-candidate.test.mjs` | focused independent/replay regression | yes | PASS 5/5 |
-
-Actual PR changed-file audit: exactly these four files.
-
-## Appendix A — Implementation Takeover Qualification
-
-`APPENDIX_A_STATUS: CURRENT`
-
-Any future engineering mutation must re-ground and prove:
-- exact controlled T2.9.2 evidence lineage;
-- no public/workbook source is being substituted for controlled authority;
-- four row values and valve equation reconcile exactly;
-- unknown valve remains fail-closed;
-- minimal patch does not silently introduce full decision-logic/runtime authority.
-
-## Next-Agent Handover
-
-Do not redo the workbook audits or secondary-source four-row recovery.
-Do not add T4/T3/SBC work to this PR.
-If exact controlled EI DocumentEvidence becomes reachable, reconcile the four rows and update qualification state only from that evidence.
-Otherwise leave PR #481 draft/open/unmerged and continue issue #450 in a separate T4 workstream.
-
-Handover readiness: `READY`.
-No merge is authorized.
+Owner reviews PR #481; on "merge", merge with a merge commit. Then gas relief reaction on a new branch from main.
