@@ -15,6 +15,7 @@
  *   wrong is reported with a code; errors set releaseBlocked so no CII is written
  *   from this XML. Warnings name what is written but not carried in full.
  */
+import { UxmlAxesError, readAxes } from '../../vendor/uxml-axes/uxml-axes.mjs';
 
 const XML_NS = 'http://aveva.com/pipeStress116.xsd';
 const COINCIDENT_MM = 0.5;
@@ -28,6 +29,12 @@ const ENGINE_CONTRACT_MM = 6;
 // XML->CII(2019) writes its own insulation density (patched script, insulationDensityDefault).
 const ENGINE_INSULATION_DENSITY = 210;
 const ENGINE_INSULATION_MIN_MM = 50;
+// XML->CII(2019) as the app runs it writes a rigid's N as kg x 10. A rigid read from a CII holds
+// true kg (N / 9.80665), so its PSI weight is scaled to give the CII's own N back.
+const ENGINE_WEIGHT_SCALE = 10;
+const G = 9.80665;
+// SIF&TEES types XML->CII(2019) reads from a tee's description (TEEDESC), for a UXML read from a CII.
+const SIF_DESCRIPTIONS = Object.freeze({ 1: 'REINFORCED FABRICATED TEE', 2: 'UNREINFORCED FABRICATED TEE', 3: 'WELDING TEE', 4: 'SWEEPOLET', 5: 'WELDOLET', 6: 'EXTRUDED WELDING TEE' });
 
 export const UXML_TO_PSI_SCHEMA = 'uxml-to-psi-xml/v1';
 
@@ -38,8 +45,10 @@ const RUN_PORTS = Object.freeze({
   VALVE: ['VALVE_END_1', 'VALVE_END_2'],
   REDUCER: ['REDUCER_END_1', 'REDUCER_END_2'],
   TEE: ['TEE_RUN_IN', 'TEE_RUN_OUT'],
+  // A rigid read from a CII (cii-to-uxml.js): its type is not known, so it is UNKNOWN with RIGID ends.
+  UNKNOWN: ['RIGID_END_1', 'RIGID_END_2'],
 });
-const TWO_END_TYPES = Object.freeze({ FLANGE: 'FLAN', GASKET: 'GASK', VALVE: 'VALV', REDUCER: 'REDU' });
+const TWO_END_TYPES = Object.freeze({ FLANGE: 'FLAN', GASKET: 'GASK', VALVE: 'VALV', REDUCER: 'REDU', UNKNOWN: 'RIGID' });
 const BRANCH_OUT_ROLES = ['TEE_BRANCH_OUT', 'OLET_BRANCH_OUT'];
 // CAESAR II material numbers this converter writes; any other material blocks.
 const MATERIAL_NUMBERS = Object.freeze({ A106B: 1, A53B: 1, API5LB: 1 });
@@ -76,6 +85,11 @@ function materialKey(name) {
     .replace(/[^A-Z0-9]/g, '');
 }
 function materialNumber(name) { return MATERIAL_NUMBERS[materialKey(name)] ?? null; }
+/** A CAESAR II material number stated by a UXML read from a CII (CII-MATERIAL-NUMBER). */
+function statedMaterialNumber(comp) { const n = num(attr(comp, 'CII-MATERIAL-NUMBER')); return Number.isInteger(n) && n > 0 ? n : null; }
+const fromCii = (comp) => t(attr(comp, 'CII-ELEMENT-TYPE')) !== '';
+/** The run ports of a component; an UNKNOWN has them only when it is a rigid read from a CII. */
+const runPortsOf = (comp) => (comp && (comp.type !== 'UNKNOWN' || fromCii(comp)) ? RUN_PORTS[comp.type] : undefined);
 /** Distance of point q from the line through a with unit direction u. */
 function offLine(q, a, u) { const v = sub(q, a); const s = dot(v, u); return len({ x: v.x - u.x * s, y: v.y - u.y * s, z: v.z - u.z * s }); }
 
@@ -118,15 +132,18 @@ function teeRun(comp) { return { od: geom(comp, 'odMm'), wall: geom(comp, 'wallT
 function teeBranch(comp) { return { od: geom(comp, 'branchOdMm'), wall: geom(comp, 'branchWallThicknessMm') }; }
 const MAX_BEND_DEG = 170;
 
-/** Pipe OD/wall from its catalogue; components take the OD of the pipe they join. */
+/** Pipe OD/wall from its catalogue; a pipe read from a CII has none and uses its engineering geometry. */
 function pipeSection(comp) {
-  return { od: catValue(comp, 'odMm'), wall: catValue(comp, 'wallThicknessMm') };
+  if (!fromCii(comp)) return { od: catValue(comp, 'odMm'), wall: catValue(comp, 'wallThicknessMm') };
+  return { od: catValue(comp, 'odMm') ?? geom(comp, 'odMm'), wall: catValue(comp, 'wallThicknessMm') ?? geom(comp, 'wallThicknessMm') };
 }
 
+const CASES = Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9]);
 function processFields(comp) {
+  const temperatures = CASES.map((i) => num(attr(comp, `TEMPERATURE-${i}`)));
+  const pressures = CASES.map((i) => num(attr(comp, `PRESSURE-${i}`)));
   return {
-    t1: num(attr(comp, 'TEMPERATURE-1')),
-    p1: num(attr(comp, 'PRESSURE-1')),
+    temperatures, pressures, t1: temperatures[0], p1: pressures[0],
     ca: num(attr(comp, 'CORROSION-ALLOWANCE')),
     insul: num(attr(comp, 'INSULATION-THICKNESS')),
     fluidDensity: num(attr(comp, 'FLUID-DENSITY-KG-M3')),
@@ -136,7 +153,8 @@ function processFields(comp) {
     rating: t(attr(comp, 'RATING')),
   };
 }
-const PROCESS_KEYS = ['t1', 'p1', 'ca', 'insul', 'fluidDensity', 'insulDensity'];
+const sameCases = (a, b) => a.every((v, i) => v === b[i]);
+const PROCESS_KEYS = ['ca', 'insul', 'fluidDensity', 'insulDensity'];
 
 // XML->CII(2019) copies Pressure1 into the CII unchanged and the CII states KPa,
 // so pressures are written in kPa (and labelled kPa).
@@ -162,6 +180,14 @@ export function convertUxmlToPsiXml(doc, options = {}) {
   let nextNode = nodeStart;
   const takeNode = () => { const n = nextNode; nextNode += nodeStep; return n; };
 
+  // Contract uxml-axes/1: the file is stored Z up, or it is refused. Older files do not say; they are read as Z up.
+  try {
+    if (!readAxes(doc).stated) diag('warning', 'UXML_CII_AXES_NOT_STATED', 'The UXML does not state its vertical axis (header.axes); it is read as Z up.');
+  } catch (error) {
+    if (!(error instanceof UxmlAxesError)) throw error;
+    diag('error', `UXML_CII_${error.code}`, `The UXML's coordinates cannot be trusted: ${error.message}.`);
+  }
+
   const units = doc.units || {};
   // The reader fills unit defaults; the units the file itself states decide the "assumed" warnings.
   const stated = options.statedUnits || units;
@@ -179,6 +205,7 @@ export function convertUxmlToPsiXml(doc, options = {}) {
   const elbows = (doc.components || []).filter((c) => c.type === 'ELBOW');
   const olets = (doc.components || []).filter((c) => c.type === 'OLET');
   const supportsByPipe = new Map();
+  const supportsAtFace = new Map();
   const placed = new Set();
   const pipeEnds = (pipe) => {
     const a = portPoint(ix, ix.portsByComp.get(pipe.id)?.PIPE_END_1);
@@ -187,7 +214,7 @@ export function convertUxmlToPsiXml(doc, options = {}) {
   };
 
   for (const c of doc.components || []) {
-    for (const role of RUN_PORTS[c.type] || []) {
+    for (const role of runPortsOf(c) || []) {
       const port = ix.portsByComp.get(c.id)?.[role];
       if (port && !t(port.connectsTo)) diag('warning', 'UXML_CII_PORT_NOT_CONNECTED', `${c.type} ${c.id} port ${role} has no connection; written as an open end.`, { uxmlId: c.id });
     }
@@ -201,6 +228,11 @@ export function convertUxmlToPsiXml(doc, options = {}) {
     let hit = null;
     for (const host of s.hostCandidates || []) {
       const pipe = ix.components.get(host?.componentId);
+      // Read from a CII, a support on the end face of a flange, valve, rigid or reducer goes on that end's row.
+      const face = fromCii(comp) && pipe && pipe.type !== 'PIPE' && pipe.type !== 'TEE' && runPortsOf(pipe)
+        ? runPortsOf(pipe).find((role) => { const q = portPoint(ix, ix.portsByComp.get(pipe.id)?.[role]); return q && dist(q, point) <= COINCIDENT_MM; })
+        : null;
+      if (face) { hit = { face: true, comp: pipe, point: portPoint(ix, ix.portsByComp.get(pipe.id)[face]) }; break; }
       const ends = pipe?.type === 'PIPE' ? pipeEnds(pipe) : null;
       if (!ends) continue;
       const station = dot(sub(point, ends.a), sub(ends.b, ends.a)) / ends.L;
@@ -213,7 +245,12 @@ export function convertUxmlToPsiXml(doc, options = {}) {
       hit = { pipe, station: along, centre, off, stated: num(host.stationMm) };
       break;
     }
-    if (!hit) { diag('error', 'UXML_CII_SUPPORT_NOT_HOSTED', `Support ${s.componentId}: no host pipe passes within its radius of the support point.`, { uxmlId: s.componentId }); continue; }
+    if (!hit) { diag('error', 'UXML_CII_SUPPORT_NOT_HOSTED', `Support ${s.componentId}: no host pipe passes within its radius of the support point${fromCii(comp) ? ', and no host component ends there' : ''}.`, { uxmlId: s.componentId }); continue; }
+    if (hit.face) {
+      if (!supportsAtFace.has(hit.comp.id)) supportsAtFace.set(hit.comp.id, []);
+      supportsAtFace.get(hit.comp.id).push({ kind: 'SUPPORT', support: s, comp, point: hit.point });
+      continue;
+    }
     if (hit.stated !== null && Math.abs(hit.stated - hit.station) > STATION_TOL_MM) {
       diag('error', 'UXML_CII_SUPPORT_STATION_MISMATCH', `Support ${s.componentId}: station ${fmt(hit.stated)} mm does not match its point (${fmt(hit.station)} mm along ${hit.pipe.id}).`, { uxmlId: s.componentId });
       continue;
@@ -258,7 +295,7 @@ export function convertUxmlToPsiXml(doc, options = {}) {
 
   // Walk the run from a port without writing anything: the exit port of a component.
   const runExit = (comp, role) => {
-    const pair = RUN_PORTS[comp?.type];
+    const pair = runPortsOf(comp);
     if (!pair || !pair.includes(role)) return null;
     return ix.portsByComp.get(comp.id)?.[pair[1 - pair.indexOf(role)]] || null;
   };
@@ -302,16 +339,60 @@ export function convertUxmlToPsiXml(doc, options = {}) {
   }
 
   const branches = [];
+  const teeCentre = new Map(); // tee id -> its centre row (or the number kept for it)
+  const branchWalked = new Set(); // tees whose branch was walked from its far end
+  const loopsClosed = new Set();
+  /** The numbered node a CII loop closes on, or null. */
+  function loopTarget(comp, port, byBranch, current) {
+    if (byBranch) {
+      const cp = anchorPoint(ix, comp.id, 'CP');
+      if (!cp) return null;
+      if (!teeCentre.has(comp.id)) teeCentre.set(comp.id, { number: takeNode(), pos: cp, reserved: true });
+      branchWalked.add(comp.id);
+      return teeCentre.get(comp.id);
+    }
+    const p = portPoint(ix, port);
+    if (!p) return null;
+    const row = [...branches.flatMap((b) => b.rows), ...current.rows].find((r) => r.numbered && dist(r.pos, p) <= COINCIDENT_MM);
+    // A row already at the closing point would make a zero-length element: not written.
+    if (!row || (current.lastNumbered && dist(current.lastNumbered, row.pos) <= COINCIDENT_MM)) return null;
+    return row;
+  }
+  /** Groups of run components joined by ports (and olets on their header pipe). */
+  function countPieces() {
+    const up = new Map();
+    const find = (x) => { while (up.get(x) !== x) x = up.get(x); return x; };
+    const isRun = (c) => c && (c.type === 'OLET' || runPortsOf(c));
+    for (const c of doc.components || []) if (isRun(c)) up.set(c.id, c.id);
+    const join = (a, b) => { if (up.has(a) && up.has(b)) up.set(find(a), find(b)); };
+    for (const p of doc.ports || []) if (!isOpenEnd(p)) join(p.componentId, ix.ports.get(p.connectsTo)?.componentId);
+    for (const [pipeId, list] of oletsByPipe) for (const e of list) join(pipeId, e.comp.id);
+    return [...up.keys()].filter((x) => find(x) === x).length;
+  }
+  const readFromCii = (doc.components || []).some(fromCii);
   const queue = [];
   const visited = new Set();
   const unmappedMaterials = new Set();
+  const zeroStated = new Set();
+  const sharpCorners = new Set();
+
+  /** The tee description that gives the engine the CII's own SIF type back ('' for editor UXML and type 0). */
+  const sifLost = [];
+  function sifText(comp) {
+    const type = fromCii(comp) ? num(attr(comp, 'CII-SIF-TYPE')) : null;
+    if (type && !SIF_DESCRIPTIONS[type]) sifLost.push(`${comp.id} (${type})`);
+    return SIF_DESCRIPTIONS[type] || '';
+  }
+  const typesLost = [];
+  const reducersFromCii = [];
+  const noMaterial = [];
 
   function rowBase(comp, od, wall, proc) {
     return { od, wall, ca: proc.ca, insul: proc.insul, refNo: comp?.id || '', ownValues: comp?.type !== 'PIPE' && comp?.type !== 'SUPPORT' };
   }
 
   function placeSupport(branch, e, host, base) {
-    const restraints = supportRestraints(e.support, diag, options);
+    const restraints = supportRestraints(e.support, diag, options, fromCii(e.comp));
     placed.add(e.support.componentId);
     const row = host
       ? Object.assign(host, { restraints: [...(host.restraints || []), ...restraints], name: host.name || e.support.componentId })
@@ -320,12 +401,17 @@ export function convertUxmlToPsiXml(doc, options = {}) {
   }
 
   function walk(startPort, startRow, startPoint) {
-    const branch = { name: '', rows: [], proc: null, lastNumbered: null, uxmlIds: [] };
+    const branch = { name: '', rows: [], proc: null, lastNumbered: null, uxmlIds: [], components: [] };
     let current = startPort;
     let firstPipe = null;
     let prevOut = startPoint || null;
     let pendingElbow = null;
     branch.push = (row) => {
+      // Read from a CII, a row states the material, CA and insulation of the element that ends there.
+      if (branch.span) {
+        row.span ??= branch.span;
+        if (row.numbered && row.materialCode === undefined && row.span.material) row.materialCode = row.span.material;
+      }
       if (row.numbered) {
         if (row.number === undefined) row.number = takeNode();
         branch.lastNumbered = row.pos;
@@ -335,13 +421,32 @@ export function convertUxmlToPsiXml(doc, options = {}) {
       return row;
     };
     const push = branch.push;
+    const spanOf = (material, proc) => ({ material, ca: proc.ca, insul: proc.insul });
+    /**
+     * Read from a CII, a rigid or a supported pipe can end on the very node of a tee, an olet or a closed
+     * loop. The engine keeps one row per point, so the row that stays takes over that end: its number,
+     * Rigid flag, weight, restraints and name. Returns those fields (empty when none ends at pos).
+     */
+    const takeEnd = (pos, number) => {
+      const end = branch.lastNumberedRow;
+      if (!readFromCii || !(end?.rigidFromCii || end?.type === 'ATTA') || dist(end.pos, pos) > COINCIDENT_MM) return number === undefined ? {} : { number };
+      const { rigid, weight, restraints, name } = end;
+      const kept = number ?? end.number;
+      if (kept !== end.number) for (const t of trace) if (String(t.node) === String(end.number)) t.node = kept; else if (String(t.node).endsWith(`/${end.number}`)) t.node = String(t.node).replace(/\d+$/, kept);
+      if (end.type === 'ATTA') branch.rows.splice(branch.rows.indexOf(end), 1);
+      else Object.assign(end, { numbered: false, rigid: undefined, weight: 0, restraints: undefined, name: '' });
+      return { number: kept, rigid, weight, ...(restraints ? { restraints } : {}), ...(name ? { name } : {}) };
+    };
     let lastSection = { od: startRow?.od ?? null, wall: startRow?.wall ?? null };
     let runStart = null; // where the current straight run began (line start or an elbow corner)
     let lineProc = startRow?.parentProc || null;
     // The section at the start: a tee's exported branch size, else the first section along the
     // run (a pipe through flanges, gaskets and valves, or a reducer's facing end). Never guessed.
     const down = sectionFrom(startPort);
-    const startSection = startRow?.inheritSection || down || { od: null, wall: null };
+    // Read from a CII, a line of rigids only starts with its first rigid's own size.
+    const firstComp = ix.components.get(ix.ports.get(startPort)?.componentId);
+    const ownStart = !down && fromCii(firstComp) && geom(firstComp, 'odMm') !== null ? { od: geom(firstComp, 'odMm'), wall: geom(firstComp, 'wallThicknessMm') } : null;
+    const startSection = startRow?.inheritSection || down || ownStart || { od: null, wall: null };
     const startLabel = startRow?.refNo || ix.ports.get(startPort)?.componentId || startPort;
     if (startRow?.inheritSection && down && Math.abs(down.od - startRow.inheritSection.od) > COINCIDENT_MM) {
       diag('error', 'UXML_CII_BRANCH_SECTION_MISMATCH', `Branch out of ${startLabel}: the tee states branch OD ${fmt(startRow.inheritSection.od)} mm but the branch line starts at ${fmt(down.od)} mm.`, { uxmlId: startLabel });
@@ -357,9 +462,26 @@ export function convertUxmlToPsiXml(doc, options = {}) {
       if (!port) { diag('error', 'UXML_CII_PORT_MISSING', `Port ${current} is referenced but not defined.`); break; }
       const comp = ix.components.get(port.componentId);
       if (!comp) { diag('error', 'UXML_CII_PORT_MISSING', `Port ${current} names component ${port.componentId}, which is not defined.`); break; }
-      if (visited.has(comp.id)) { diag('error', 'UXML_CII_LOOP_NOT_SUPPORTED', `The route reaches ${comp.type} ${comp.id} a second time (a closed loop); loops are not written.`, { uxmlId: comp.id }); break; }
-      const pair = RUN_PORTS[comp.type];
-      if (comp.type === 'TEE' && port.role === 'TEE_BRANCH_OUT') { diag('error', 'UXML_CII_TEE_ENTERED_BY_BRANCH', `Tee ${comp.id} is entered by its branch port; the route must reach a tee by its run.`, { uxmlId: comp.id }); break; }
+      const byBranch = comp.type === 'TEE' && port.role === 'TEE_BRANCH_OUT';
+      if (visited.has(comp.id) || byBranch) {
+        // Read from a CII, a closed loop or a tee met from its branch side is written: the branch ends
+        // on the node already written there (or the tee centre's number, kept for when its run is walked).
+        const target = fromCii(comp) ? loopTarget(comp, port, byBranch, branch) : null;
+        if (target) {
+          push({ type: 'BRAN', endpoint: 2, numbered: true, ...takeEnd(target.pos, target.number), pos: target.pos, conn: 'BRAN', ...rowBase(comp, lastSection.od, lastSection.wall, processFields(comp)) });
+          loopsClosed.add(comp.id);
+          break;
+        }
+        if (byBranch && !visited.has(comp.id)) diag('error', 'UXML_CII_TEE_ENTERED_BY_BRANCH', `Tee ${comp.id} is entered by its branch port; the route must reach a tee by its run.`, { uxmlId: comp.id });
+        else diag('error', 'UXML_CII_LOOP_NOT_SUPPORTED', `The route reaches ${comp.type} ${comp.id} a second time (a closed loop); loops are not written.`, { uxmlId: comp.id });
+        break;
+      }
+      const pair = runPortsOf(comp);
+      if (readFromCii && port.role === 'OLET_BRANCH_OUT') {
+        branchWalked.add(comp.id);
+        diag('error', 'UXML_CII_OLET_TO_OLET', `The line out of ${startLabel} ends on the branch side of olet ${comp.id}: a line between two olets (a bypass, for example) cannot be written yet.`, { uxmlId: comp.id });
+        break;
+      }
       if (!pair || !pair.includes(port.role)) { diag('error', 'UXML_CII_RUN_PORT_UNKNOWN', `${comp.type} ${comp.id} entered by unknown port ${port.role}.`, { uxmlId: comp.id }); break; }
       visited.add(comp.id); placed.add(comp.id); branch.uxmlIds.push(comp.id);
       const exitPort = runExit(comp, port.role);
@@ -372,10 +494,17 @@ export function convertUxmlToPsiXml(doc, options = {}) {
       // is taken over the whole straight run so far, so rounding in short pieces does not add up.
       const runDir = runStart && dist(pIn, runStart) > COINCIDENT_MM ? unit(sub(pIn, runStart)) : null;
       if (runDir && dist(pIn, pOut) > COINCIDENT_MM && (offLine(pOut, runStart, runDir) > COINCIDENT_MM || dot(sub(pOut, pIn), runDir) <= 0)) {
-        diag('error', 'UXML_CII_CORNER_WITHOUT_ELBOW', `${comp.type} ${comp.id} turns at ${posText(pIn)} with no elbow.`, { uxmlId: comp.id });
+        // A CII may turn without a bend (a sharp corner, an eccentric offset): read from a CII it is kept.
+        if (fromCii(comp)) {
+          sharpCorners.add(comp.id); runStart = pIn;
+          // Pipes are implicit: the corner needs its own node, else the two spans become one straight one.
+          if (!branch.lastNumbered || dist(branch.lastNumbered, pIn) > COINCIDENT_MM) push({ type: 'ATTA', endpoint: 0, numbered: true, pos: pIn, ...rowBase(comp, lastSection.od, lastSection.wall, processFields(comp)), ownValues: false });
+        }
+        else diag('error', 'UXML_CII_CORNER_WITHOUT_ELBOW', `${comp.type} ${comp.id} turns at ${posText(pIn)} with no elbow.`, { uxmlId: comp.id });
       }
       if (!runStart) runStart = pIn;
       const proc = processFields(comp);
+      let spanBefore = null; // the values of the element before this pipe
       if (!branch.rows.length && comp.type !== 'PIPE') {
         // A line that starts at a flange, valve, reducer or tee face (a nozzle): BRAN row first.
         lastSection = startSection;
@@ -383,19 +512,26 @@ export function convertUxmlToPsiXml(doc, options = {}) {
         push({ type: 'BRAN', endpoint: 1, numbered: true, pos: pIn, rigid: '1', conn: 'CLOS', ...rowBase(comp, lastSection.od, lastSection.wall, proc) });
       }
       if (comp.type === 'PIPE') {
-        const mat = materialNumber(proc.material);
+        const mat = materialNumber(proc.material) ?? (t(proc.material) ? null : statedMaterialNumber(comp));
         if (mat === null) {
-          if (!unmappedMaterials.has(proc.material)) { unmappedMaterials.add(proc.material); diag('error', 'UXML_CII_MATERIAL_NOT_MAPPED', `Pipe ${comp.id}: material "${proc.material}" has no CAESAR II material number here (known: A106-B, A53-B, API 5L-B).`, { uxmlId: comp.id }); }
+          if (!unmappedMaterials.has(proc.material)) { unmappedMaterials.add(proc.material); diag('error', 'UXML_CII_MATERIAL_NOT_MAPPED', `Pipe ${comp.id}: material "${proc.material}" has no CAESAR II material number here (known: A106-B, A53-B, API 5L-B${fromCii(comp) ? ', or a stated CII-MATERIAL-NUMBER' : ''}).`, { uxmlId: comp.id }); }
         } else {
-          if (branch.materialNumber !== undefined && branch.materialNumber !== mat && !branch.materialChanged) {
+          if (!readFromCii && branch.materialNumber !== undefined && branch.materialNumber !== mat && !branch.materialChanged) {
             branch.materialChanged = true;
             diag('error', 'UXML_CII_MATERIAL_CHANGES_IN_BRANCH', `Pipe ${comp.id}: material "${proc.material}" differs from the earlier pipes of its branch; one branch carries one material.`, { uxmlId: comp.id });
           }
           if (branch.materialNumber === undefined) branch.materialNumber = mat;
         }
+        if (readFromCii) {
+          spanBefore = branch.span;
+          branch.span = spanOf(mat, proc);
+          // Pipes are implicit: where the values change at a plain joint, the pipe before it needs its own end row.
+          const changed = spanBefore && ['material', 'ca', 'insul'].some((k) => spanBefore[k] !== branch.span[k]);
+          if (changed && dist(branch.lastNumbered, pIn) > COINCIDENT_MM) push({ type: 'ATTA', endpoint: 0, numbered: true, pos: pIn, span: spanBefore, ...rowBase(comp, lastSection.od, lastSection.wall, proc), ownValues: false });
+        }
         lineProc = proc;
         if (!branch.proc) branch.proc = proc;
-        else if (!branch.procVaries && PROCESS_KEYS.some((k) => branch.proc[k] !== proc[k])) {
+        else if (!branch.procVaries && (PROCESS_KEYS.some((k) => !(readFromCii && (k === 'ca' || k === 'insul')) && branch.proc[k] !== proc[k]) || !sameCases(branch.proc.temperatures, proc.temperatures) || !sameCases(branch.proc.pressures, proc.pressures))) {
           branch.procVaries = true;
           diag('warning', 'UXML_CII_PROCESS_VARIES', `Pipe ${comp.id} has process data different from the first pipe of its branch; the branch is written with the first pipe's values.`, { uxmlId: comp.id });
         }
@@ -403,8 +539,8 @@ export function convertUxmlToPsiXml(doc, options = {}) {
 
       if (comp.type === 'PIPE') {
         const sec = pipeSection(comp);
-        if (sec.od === null) diag('error', 'UXML_CII_PIPE_OD_MISSING', `Pipe ${comp.id} has no catalogue OD.`, { uxmlId: comp.id });
-        if (sec.wall === null) diag('error', 'UXML_CII_PIPE_WALL_MISSING', `Pipe ${comp.id} has no catalogue wall thickness.`, { uxmlId: comp.id });
+        if (sec.od === null) diag('error', 'UXML_CII_PIPE_OD_MISSING', `Pipe ${comp.id} has no catalogue ${fromCii(comp) ? 'or engineering ' : ''}OD.`, { uxmlId: comp.id });
+        if (sec.wall === null) diag('error', 'UXML_CII_PIPE_WALL_MISSING', `Pipe ${comp.id} has no catalogue ${fromCii(comp) ? 'or engineering ' : ''}wall thickness.`, { uxmlId: comp.id });
         lastSection = sec;
         if (!firstPipe) firstPipe = comp;
         if (!branch.rows.length) {
@@ -446,6 +582,8 @@ export function convertUxmlToPsiXml(doc, options = {}) {
           }
         }
         const atCorner = [];
+        // An olet on the start of a pipe ends the element before it. (A support there goes on the row that is there.)
+        const endsBefore = (e) => (spanBefore && e.along <= COINCIDENT_MM ? { span: spanBefore } : {});
         for (const e of events) {
           const id = e.kind === 'SUPPORT' ? e.support.componentId : e.comp.id;
           const inBendIn = e.along > COINCIDENT_MM && e.along < tangentIn - COINCIDENT_MM;
@@ -471,7 +609,7 @@ export function convertUxmlToPsiXml(doc, options = {}) {
             placed.add(e.comp.id);
             push({ type: 'OLET', endpoint: 1, numbered: false, pos: c, ...rowBase(e.comp, sec.od, sec.wall, proc) });
             push({ type: 'OLET', endpoint: 3, numbered: false, pos: e.branchPoint, ...rowBase(e.comp, sec.od, sec.wall, proc) });
-            const centre = push({ type: 'OLET', endpoint: 0, numbered: true, pos: c, ...rowBase(e.comp, sec.od, sec.wall, proc) });
+            const centre = push({ type: 'OLET', endpoint: 0, numbered: true, ...takeEnd(c), pos: c, sifText: sifText(e.comp), ...endsBefore(e), ...rowBase(e.comp, sec.od, sec.wall, proc) });
             push({ type: 'OLET', endpoint: 2, numbered: false, pos: c, ...rowBase(e.comp, sec.od, sec.wall, proc) });
             trace.push({ uxmlId: e.comp.id, uxmlType: 'OLET', psiType: 'OLET', node: centre.number, position: posText(c), note: `weight not carried; header ${comp.id} at ${fmt(e.station)} mm` });
             queue.push({ port: e.outPort?.connectsTo, centre, via: e.comp.id, branchPoint: e.branchPoint, parent: { proc, materialNumber: branch.materialNumber, ref: comp.pipelineRef } });
@@ -518,21 +656,27 @@ export function convertUxmlToPsiXml(doc, options = {}) {
         if (w) diag('warning', 'UXML_CII_WEIGHT_NOT_CARRIED', `Tee ${comp.id}: weight ${fmt(w)} kg is not carried (XML->CII(2019) weighs rigid elements only).`, { uxmlId: comp.id });
         push({ type: 'TEE', endpoint: 1, numbered: false, pos: pIn, ...rowBase(comp, lastSection.od, lastSection.wall, proc) });
         push({ type: 'TEE', endpoint: 3, numbered: false, pos: bp, ...rowBase(comp, lastSection.od, lastSection.wall, proc) });
-        const centre = push({ type: 'TEE', endpoint: 0, numbered: true, pos: cp, ...rowBase(comp, lastSection.od, lastSection.wall, proc) });
+        const reserved = teeCentre.get(comp.id);
+        // XML->CII(2019) sets the weight of a TEE row to 0 but keeps an OLET row's, and writes the same SIF record
+        // for both: a centre that carries a rigid's end is written as OLET.
+        const held = takeEnd(cp, reserved?.number);
+        const centre = push({ type: held.rigid === '2' ? 'OLET' : 'TEE', endpoint: 0, numbered: true, pos: cp, sifText: sifText(comp), ...held, ...rowBase(comp, lastSection.od, lastSection.wall, proc) });
+        teeCentre.set(comp.id, centre);
         push({ type: 'TEE', endpoint: 2, numbered: false, pos: pOut, ...rowBase(comp, lastSection.od, lastSection.wall, proc) });
-        trace.push({ uxmlId: comp.id, uxmlType: 'TEE', psiType: 'TEE', node: centre.number, position: posText(cp), note: `bore ${comp.bore}/${comp.branchBore ?? '?'}` });
+        trace.push({ uxmlId: comp.id, uxmlType: 'TEE', psiType: centre.type, node: centre.number, position: posText(cp), note: `bore ${comp.bore}/${comp.branchBore ?? '?'}` });
         // The branch size as the editor exports it; else an equal tee (branch bore stated equal to the run).
         const stated = known(teeBranch(comp));
         const equalTee = num(comp.branchBore) !== null && num(comp.branchBore) === num(comp.bore);
         const inheritSection = stated ? { ...stated } : (equalTee ? { ...lastSection } : null);
-        queue.push({ port: bpPort?.connectsTo, centre, via: comp.id, branchPoint: bp, inheritSection, parent: { proc: lineProc || proc, materialNumber: branch.materialNumber, ref: firstPipe?.pipelineRef ?? comp.pipelineRef } });
+        if (!branchWalked.has(comp.id)) queue.push({ port: bpPort?.connectsTo, centre, via: comp.id, branchPoint: bp, inheritSection, parent: { proc: lineProc || proc, materialNumber: branch.materialNumber, ref: firstPipe?.pipelineRef ?? comp.pipelineRef } });
       } else {
         pendingElbow = null;
         const code = TWO_END_TYPES[comp.type];
         const w = weightOf(comp);
         let odIn = lastSection.od; let wallIn = lastSection.wall;
         let odOut = odIn; let wallOut = wallIn;
-        let alpha = null;
+        let ownWallIn = null;
+        let alpha = null; let alphaFrom = 'from ODs and length';
         if (comp.type === 'REDUCER') {
           // Ends as exported (EP1 large, EP2 small), checked against the line on each side.
           const ends = reducerEnds(comp);
@@ -544,24 +688,61 @@ export function convertUxmlToPsiXml(doc, options = {}) {
           else if (statedIn.od !== null && Math.abs(statedIn.od - odIn) > COINCIDENT_MM) diag('error', 'UXML_CII_REDUCER_SECTION_MISMATCH', `Reducer ${comp.id}: it states ${fmt(statedIn.od)} mm at the end it is entered by, but the line there is ${fmt(odIn)} mm.`, { uxmlId: comp.id });
           odOut = statedOut.od ?? after?.od ?? null; wallOut = statedOut.wall ?? after?.wall ?? null;
           if (statedOut.od !== null && after && Math.abs(after.od - statedOut.od) > COINCIDENT_MM) diag('error', 'UXML_CII_REDUCER_SECTION_MISMATCH', `Reducer ${comp.id}: it states ${fmt(statedOut.od)} mm at its outlet, but the line after it is ${fmt(after.od)} mm.`, { uxmlId: comp.id });
+          if (fromCii(comp)) {
+            // Its own wall on its first row; after it the line's wall, which the next element needs.
+            ownWallIn = statedIn.wall;
+            if (after && wallOut !== null && Math.abs(after.wall - wallOut) > 0.05) {
+              diag('warning', 'UXML_CII_REDUCER_WALL_REPLACED', `Reducer ${comp.id}: its second wall ${fmt(wallOut)} mm is written as ${fmt(after.wall)} mm, the wall of the line after it.`, { uxmlId: comp.id });
+              wallOut = after.wall;
+            }
+          }
           const L = dist(pIn, pOut);
           if (odIn === null || odOut === null || L <= 0) diag('error', 'UXML_CII_REDUCER_SIZES_MISSING', `Reducer ${comp.id}: OD on one side or its length is unknown.`, { uxmlId: comp.id });
-          else alpha = Math.atan(Math.abs(odIn - odOut) / 2 / L) * 180 / Math.PI;
+          else {
+            const stated = fromCii(comp) ? num(attr(comp, 'CII-REDUCER-ALPHA')) : null;
+            if (stated > 0) alphaFrom = 'as the CII states';
+            alpha = stated > 0 ? stated : Math.atan(Math.abs(odIn - odOut) / 2 / L) * 180 / Math.PI;
+          }
           lastSection = { od: odOut, wall: wallOut };
         } else if (w === null) {
           diag('error', 'UXML_CII_RIGID_WEIGHT_MISSING', `${comp.type} ${comp.id} has no weight; a rigid element is not written with 0.`, { uxmlId: comp.id });
+        } else if (w === 0 && comp.type !== 'GASKET' && fromCii(comp)) {
+          zeroStated.add(comp.id);
         } else if (w === 0 && comp.type !== 'GASKET') {
           diag('error', 'UXML_CII_RIGID_WEIGHT_ZERO', `${comp.type} ${comp.id} has weight 0; a rigid element is not written with 0.`, { uxmlId: comp.id });
         } else if (comp.type === 'GASKET' && w > 0 && dist(pIn, pOut) <= ENGINE_CONTRACT_MM) {
           diag('warning', 'UXML_CII_WEIGHT_NOT_CARRIED', `Gasket ${comp.id}: XML->CII(2019) merges spans of ${ENGINE_CONTRACT_MM} mm or less, so its ${fmt(w)} kg is not in the CII.`, { uxmlId: comp.id });
         }
+        const isCii = fromCii(comp);
+        if (isCii) {
+          if (comp.type !== 'REDUCER' && num(attr(comp, 'CII-RIGID-TYPE')) > 0) typesLost.push(comp.id);
+          if (comp.type === 'REDUCER') reducersFromCii.push(comp.id);
+          else if (w > 0 && dist(pIn, pOut) <= ENGINE_CONTRACT_MM) diag('warning', 'UXML_CII_WEIGHT_NOT_CARRIED', `Rigid ${comp.id}: XML->CII(2019) merges spans of ${ENGINE_CONTRACT_MM} mm or less, so its ${fmt(w)} kg is not in the CII.`, { uxmlId: comp.id });
+          branch.components.push({ id: comp.id, proc });
+        }
+        const psiWeight = w !== null && fromCii(comp) ? w * G / ENGINE_WEIGHT_SCALE : w;
         const startNumbered = !branch.lastNumbered || dist(branch.lastNumbered, pIn) > COINCIDENT_MM;
+        const rowBefore = branch.lastNumberedRow;
         // XML->CII(2019) treats an element as RIGID when its end row has Rigid=2 and
         // takes the RIGID weight from that end row; reducers are not rigid (Rigid=1, as PSI).
         const rigidEnd = comp.type === 'REDUCER' ? '1' : '2';
-        const r1 = push({ type: code, endpoint: 1, numbered: startNumbered, pos: pIn, alpha, ...rowBase(comp, odIn, wallIn, proc) });
-        const r2 = push({ type: code, endpoint: 2, numbered: true, pos: pOut, rigid: rigidEnd, weight: rigidEnd === '2' ? (w ?? 0) : 0, alpha, ...rowBase(comp, odOut, wallOut, proc) });
-        trace.push({ uxmlId: comp.id, uxmlType: comp.type, psiType: code, node: [r1.number ?? -1, r2.number].join('/'), position: `${posText(pIn)} -> ${posText(pOut)}`, note: `${rigidEnd === '2' ? `rigid, weight ${w ?? '?'} kg` : 'not rigid'}${alpha !== null ? `, alpha ${fmt(alpha)} deg (from ODs and length)` : ''}` });
+        // A rigid read from a CII keeps its own size (a small valve on a larger line): the element takes
+        // its OD from its first row; the row after it stays on the line's section.
+        const own = comp.type !== 'REDUCER' && isCii && geom(comp, 'odMm') !== null ? { od: geom(comp, 'odMm'), wall: geom(comp, 'wallThicknessMm') ?? wallIn } : { od: odIn, wall: ownWallIn ?? wallIn };
+        const r1 = push({ type: code, endpoint: 1, numbered: startNumbered, pos: pIn, alpha, ...rowBase(comp, own.od, own.wall, proc) });
+        // When the first row shares the node before it, that node starts this element: it carries the size.
+        if (!startNumbered && rowBefore && (own.od !== odIn || (isCii && own.wall !== wallIn))) { rowBefore.od = own.od; rowBefore.wall = own.wall; }
+        if (readFromCii) {
+          const stated = statedMaterialNumber(comp);
+          if (isCii && stated === null) noMaterial.push(comp.id);
+          branch.span = spanOf(stated ?? branch.span?.material, proc);
+        }
+        const r2 = push({ type: code, rigidFromCii: isCii && rigidEnd === '2', endpoint: 2, numbered: true, pos: pOut, rigid: rigidEnd, weight: rigidEnd === '2' ? (psiWeight ?? 0) : 0, alpha, ...rowBase(comp, odOut, wallOut, proc) });
+        for (const e of supportsAtFace.get(comp.id) || []) {
+          const host = dist(e.point, pOut) <= COINCIDENT_MM ? r2 : (r1.numbered ? r1 : rowBefore);
+          placeSupport(branch, e, host, rowBase(comp, odIn, wallIn, proc));
+        }
+        trace.push({ uxmlId: comp.id, uxmlType: comp.type, psiType: code, node: [r1.number ?? -1, r2.number].join('/'), position: `${posText(pIn)} -> ${posText(pOut)}`, note: `${rigidEnd === '2' ? `rigid, weight ${w ?? '?'} kg` : 'not rigid'}${alpha !== null ? `, alpha ${fmt(alpha)} deg (${alphaFrom})` : ''}` });
       }
       if (isOpenEnd(exitPort)) {
         const last = branch.rows[branch.rows.length - 1];
@@ -572,6 +753,9 @@ export function convertUxmlToPsiXml(doc, options = {}) {
       }
       current = exitPort.connectsTo;
     }
+    // Read from a CII, a branch without a pipe has the values of its own first component.
+    if (!branch.proc && branch.components.length) branch.proc = branch.components[0].proc;
+    if (branch.materialNumber === undefined) branch.materialNumber = branch.span?.material;
     if (!branch.proc && startRow?.parentProc) {
       // A tee/olet stub with no pipe (a flanged vent or instrument connection): header values.
       branch.proc = startRow.parentProc;
@@ -580,6 +764,9 @@ export function convertUxmlToPsiXml(doc, options = {}) {
     }
     const proc = branch.proc || processFields(firstPipe);
     branch.proc = proc;
+    // Temperature, pressure and fluid density are written per branch: a rigid's or reducer's own are named.
+    const other = branch.components.filter((c) => c.proc.fluidDensity !== proc.fluidDensity || !sameCases(c.proc.temperatures, proc.temperatures) || !sameCases(c.proc.pressures, proc.pressures)).map((c) => c.id);
+    if (other.length) diag('warning', 'UXML_CII_PROCESS_VARIES', `${other.length} rigid(s) or reducer(s) have temperatures, pressures or a fluid density different from their branch; written with the branch's values: ${other.slice(0, 5).join(', ')}${other.length > 5 ? ', ...' : ''}.`);
     branch.name = `/${t(firstPipe?.pipelineRef ?? startRow?.parentRef) || 'UXML'}/B${branches.length + 1}`;
     if (branch.rows.length < 2) diag('error', 'UXML_CII_BRANCH_TOO_SHORT', `Branch ${branch.name} has fewer than two points and is not written correctly.`);
     branches.push(branch);
@@ -590,7 +777,7 @@ export function convertUxmlToPsiXml(doc, options = {}) {
   // Any run component's open port can start a line (a flanged nozzle end included).
   const openStarts = [];
   for (const c of doc.components || []) {
-    for (const role of RUN_PORTS[c.type] || []) {
+    for (const role of runPortsOf(c) || []) {
       const port = ix.portsByComp.get(c.id)?.[role];
       if (port && isOpenEnd(port)) openStarts.push({ comp: c, port });
     }
@@ -601,16 +788,26 @@ export function convertUxmlToPsiXml(doc, options = {}) {
   const mainStart = openStarts.find((s) => !branchSide.has(s.comp.id)) || openStarts[0];
   if (!mainStart) diag('error', 'UXML_CII_NO_OPEN_END', 'No open end to start the route from.');
   else startFrom(mainStart.port);
-  while (queue.length) {
-    const job = queue.shift();
-    if (!job.port || job.port === 'ENDPOINT') { diag('error', 'UXML_CII_BRANCH_NOT_CONNECTED', `Branch out of ${job.via} is not connected to a pipe.`, { uxmlId: job.via }); continue; }
+  function runJob(job) {
+    if (branchWalked.has(job.via)) return; // walked from its far end (a loop)
+    if (!job.port || job.port === 'ENDPOINT') { diag('error', 'UXML_CII_BRANCH_NOT_CONNECTED', `Branch out of ${job.via} is not connected to a pipe.`, { uxmlId: job.via }); return; }
     const c = job.centre;
     walk(job.port, { type: 'BRAN', endpoint: 1, numbered: true, number: c.number, pos: c.pos, rigid: '1', conn: '', od: null, wall: null, refNo: job.via, inheritSection: job.inheritSection || null,
       parentProc: job.parent?.proc || null, parentMaterial: job.parent?.materialNumber, parentRef: job.parent?.ref }, job.branchPoint);
   }
-  // Islands: route pieces not reached from the main start.
-  for (const s of openStarts) {
-    if (!visited.has(s.comp.id)) { diag('error', 'UXML_CII_ISLAND', `${s.comp.type} ${s.comp.id} is not connected to the main route.`, { uxmlId: s.comp.id }); startFrom(s.port); }
+  while (queue.length) runJob(queue.shift());
+  // Islands: route pieces not reached from the main start, each started on a run end when it has one.
+  // A CII may hold several pieces; read from a CII an island is written and named, not blocked.
+  const islandStarts = readFromCii ? [...openStarts.filter((s) => !branchSide.has(s.comp.id)), ...openStarts.filter((s) => branchSide.has(s.comp.id))] : openStarts;
+  for (const s of islandStarts) {
+    if (visited.has(s.comp.id)) continue;
+    if (!fromCii(s.comp)) diag('error', 'UXML_CII_ISLAND', `${s.comp.type} ${s.comp.id} is not connected to the main route.`, { uxmlId: s.comp.id });
+    startFrom(s.port);
+    while (readFromCii && queue.length) runJob(queue.shift());
+  }
+  if (readFromCii) {
+    const pieces = countPieces();
+    if (pieces > 1) diag('warning', 'UXML_CII_PIECES_FROM_CII', `The model read from a CII has ${pieces} unconnected pieces; each is written as its own branches.`);
   }
   // CA and insulation: XML->CII(2019) takes an element's values from its end row, so a
   // component row without them takes the adjoining pipe's (named in one warning).
@@ -621,8 +818,9 @@ export function convertUxmlToPsiXml(doc, options = {}) {
   for (const b of branches) {
     let line = { ca: b.proc.ca, insul: b.proc.insul };
     for (const r of b.rows) {
-      const firstEnd = r.ownValues && r.endpoint === 1 && ['FLAN', 'GASK', 'VALV', 'REDU'].includes(r.type);
-      const lineRow = r.type === 'TEE' || r.type === 'OLET';
+      if (r.span) { r.ca = r.span.ca; r.insul = r.span.insul; }
+      const firstEnd = !r.span && r.ownValues && r.endpoint === 1 && ['FLAN', 'GASK', 'VALV', 'REDU', 'RIGID'].includes(r.type);
+      const lineRow = !r.span && (r.type === 'TEE' || r.type === 'OLET');
       if (firstEnd || lineRow) {
         if (lineRow && ((r.ca !== null && r.ca !== undefined && r.ca !== line.ca) || (r.insul !== null && r.insul !== undefined && r.insul !== line.insul))) valuesNotCarried.add(r.refNo);
         r.ca = line.ca; r.insul = line.insul;
@@ -634,9 +832,17 @@ export function convertUxmlToPsiXml(doc, options = {}) {
           if (r.ownValues && r.type !== 'BRAN' && line[k] !== null && line[k] !== undefined) valuesFromPipe.add(r.refNo);
         }
       }
-      if (!r.ownValues) line = { ca: r.ca ?? line.ca, insul: r.insul ?? line.insul };
+      if (!r.ownValues || r.span) line = { ca: r.ca ?? line.ca, insul: r.insul ?? line.insul };
     }
   }
+  if (loopsClosed.size) diag('warning', 'UXML_CII_LOOPS_FROM_CII', `${loopsClosed.size} closed loop(s) or tee(s) met from the branch side, read from a CII, are written by ending the branch on the node already there: ${[...loopsClosed].slice(0, 5).join(', ')}${loopsClosed.size > 5 ? ', ...' : ''}.`);
+  for (const [id, row] of teeCentre) if (row.reserved) diag('error', 'UXML_CII_TEE_RUN_NOT_WALKED', `Tee ${id} was reached from its branch side but its run was never walked.`, { uxmlId: id });
+  if (sharpCorners.size) diag('warning', 'UXML_CII_CORNER_FROM_CII', `${sharpCorners.size} component(s) read from a CII turn without an elbow (a sharp corner or an offset, as the CII states it): ${[...sharpCorners].slice(0, 5).join(', ')}${sharpCorners.size > 5 ? ', ...' : ''}.`);
+  if (zeroStated.size) diag('warning', 'UXML_CII_RIGID_WEIGHT_ZERO_STATED', `${zeroStated.size} rigid element(s) read from a CII state weight 0 and are written with 0: ${[...zeroStated].slice(0, 5).join(', ')}${zeroStated.size > 5 ? ', ...' : ''}.`);
+  if (reducersFromCii.length) diag('warning', 'UXML_CII_REDUCER_RECORD_MAY_MOVE', `${reducersFromCii.length} reducer(s): XML->CII(2019) can write a reducer's REDUCERS record on the pipe before it; check them in the CII: ${reducersFromCii.slice(0, 5).join(', ')}${reducersFromCii.length > 5 ? ', ...' : ''}.`);
+  if (noMaterial.length) diag('warning', 'UXML_CII_COMPONENT_MATERIAL_FROM_LINE', `${noMaterial.length} rigid(s) or reducer(s) read from a CII state material 0; written with the line's material: ${noMaterial.slice(0, 5).join(', ')}${noMaterial.length > 5 ? ', ...' : ''}.`);
+  if (sifLost.length) diag('warning', 'UXML_CII_SIF_TYPE_NOT_WRITTEN', `${sifLost.length} tee(s) or olet(s) read from a CII have a SIF type XML->CII(2019) cannot write; written as type 0: ${sifLost.slice(0, 5).join(', ')}${sifLost.length > 5 ? ', ...' : ''}.`);
+  if (typesLost.length) diag('warning', 'UXML_CII_RIGID_TYPE_NOT_WRITTEN', `${typesLost.length} rigid(s) read from a CII state a type (valve, flange); XML->CII(2019) writes every rigid without one: ${typesLost.slice(0, 5).join(', ')}${typesLost.length > 5 ? ', ...' : ''}.`);
   if (valuesNotCarried.size) diag('warning', 'UXML_CII_COMPONENT_VALUES_NOT_CARRIED', `Tee/olet corrosion allowance or insulation differs from the line and is not carried (the line's is written): ${[...valuesNotCarried].slice(0, 5).join(', ')}${valuesNotCarried.size > 5 ? ', ...' : ''}.`);
   if (valuesFromPipe.size) diag('warning', 'UXML_CII_COMPONENT_VALUES_FROM_PIPE', `${valuesFromPipe.size} component(s) state no corrosion allowance or insulation; written with the adjoining pipe's values: ${[...valuesFromPipe].slice(0, 5).join(', ')}${valuesFromPipe.size > 5 ? ', ...' : ''}.`);
   // XML->CII(2019) gives each element one restraint block: a restraint on a line's first node
@@ -664,7 +870,7 @@ export function convertUxmlToPsiXml(doc, options = {}) {
     const number = nodeStep >= 2 && !usedNumbers.has(half) ? half : takeNode();
     usedNumbers.add(number);
     const pos = lerp(first.pos, nextPoint.pos, 0.5);
-    b.rows.splice(at, 0, { type: 'ATTA', endpoint: 0, numbered: true, number, pos, od: first.od, wall: first.wall, ca: first.ca, insul: first.insul, refNo: '' });
+    b.rows.splice(at, 0, { type: 'ATTA', endpoint: 0, numbered: true, number, pos, od: first.od, wall: first.wall, ca: (nextNumbered?.span ? nextNumbered : first).ca, insul: (nextNumbered?.span ? nextNumbered : first).insul, refNo: '' });
     trace.push({ uxmlId: '', uxmlType: '(free node)', psiType: 'ATTA', node: number, position: posText(pos), note: `keeps the restraint on start node ${first.number} (one restraint block per element)` });
   }
   for (const c of doc.components || []) {
@@ -673,6 +879,10 @@ export function convertUxmlToPsiXml(doc, options = {}) {
   // Backstop: no row is written without a section.
   const unsized = new Set(branches.flatMap((b) => b.rows).filter((r) => r.od === null || r.od === undefined || r.wall === null || r.wall === undefined).map((r) => r.refNo));
   for (const id of unsized) diag('error', 'UXML_CII_ROW_SECTION_MISSING', `${id}: a row has no OD or wall.`, { uxmlId: id });
+  // Cases 2-9 that are stated but are not numbers (T1 and P1 are named below).
+  const unreadable = [];
+  for (const c of pipes) for (const key of ['TEMPERATURE', 'PRESSURE']) for (const i of CASES.slice(1)) { const v = t(attr(c, `${key}-${i}`)); if (v !== '' && num(v) === null) unreadable.push(`${c.id} ${key}-${i} "${v}"`); }
+  if (unreadable.length) diag('warning', 'UXML_CII_PROCESS_VALUE_UNREADABLE', `${unreadable.length} temperature(s) or pressure(s) are not numbers and are written as not set: ${unreadable.slice(0, 5).join(', ')}${unreadable.length > 5 ? ', ...' : ''}.`);
   // Process data and material per branch.
   const insulationReplaced = [];
   for (const b of branches) {
@@ -718,6 +928,8 @@ export function convertUxmlToPsiXml(doc, options = {}) {
  *   AVEVA frame, Z up, so the CII gets Y).
  *   GUIDE: PIPE LATERAL (or none) -> GUI.  LINESTOP: PIPE AXIAL (or none) -> LIM.
  *   ANCHOR: any -> ANC.
+ *   RESTRAINT (read from a CII): GLOBAL X/Y/Z two-way -> the bare letter; one-way X+, X-, ... (the sign after
+ *   the letter, as the editor has it) -> the signed CAESAR axis (X+ -> +X, UXML Y+ -> -Z, UXML Z- -> -Y).
  */
 function restraintType(r, kind) {
   const dir = t(r.direction).toUpperCase();
@@ -730,18 +942,28 @@ function restraintType(r, kind) {
   }
   if (kind === 'GUIDE') return (!dir || dir === 'LATERAL') && (!frame || frame === 'PIPE') ? 'GUI' : null;
   if (kind === 'LINESTOP') return (!dir || dir === 'AXIAL') && (!frame || frame === 'PIPE') ? 'LIM' : null;
+  if (kind === 'RESTRAINT') {
+    // A global axis restraint (as read from a CII). Two-way: the bare axis letter (AVEVA frame, as UXML).
+    // One-way: the signed CAESAR axis (CAESAR Y is UXML Z, CAESAR Z is UXML -Y).
+    if (frame && frame !== 'GLOBAL') return null;
+    const m = /^([XYZ])([+-]?)$/.exec(dir);
+    if (!m) return null;
+    if (r.unilateral === false) return m[2] ? null : m[1];
+    if (r.unilateral !== true || !m[2]) return null;
+    return { 'X+': '+X', 'X-': '-X', 'Y+': '-Z', 'Y-': '+Z', 'Z+': '+Y', 'Z-': '-Y' }[dir];
+  }
   return undefined;
 }
 
-function supportRestraints(support, diag, options) {
+function supportRestraints(support, diag, options, readFromCii) {
   const out = [];
   const list = [support.restraint, ...(support.restraint?.additionalRestraints || [])].filter(Boolean);
   for (const r of list) {
     const kind = t(r.kind || support.supportKind).toUpperCase();
-    const type = restraintType(r, kind);
+    const type = kind === 'RESTRAINT' && !readFromCii ? undefined : restraintType(r, kind);
     if (type === undefined) {
       const severity = kind === 'SPRING' && options.allowUnwrittenSprings === true ? 'warning' : 'error';
-      diag(severity, 'UXML_CII_RESTRAINT_KIND_NOT_WRITTEN', `Support ${support.componentId}: ${kind || 'unknown'} restraint is not written (needs hanger design data).`, { uxmlId: support.componentId });
+      diag(severity, 'UXML_CII_RESTRAINT_KIND_NOT_WRITTEN', `Support ${support.componentId}: ${kind || 'unknown'} restraint is not written (${t(r.reason) || 'needs hanger design data'}).`, { uxmlId: support.componentId });
       continue;
     }
     if (type === null) {
@@ -752,7 +974,7 @@ function supportRestraints(support, diag, options) {
       diag('warning', 'UXML_CII_REST_ASSUMED_ONE_WAY', `Support ${support.componentId}: REST states no one-way flag; written one-way up (+Y).`, { uxmlId: support.componentId });
     }
     if (num(r.stiffness) !== null) {
-      diag('error', 'UXML_CII_RESTRAINT_STIFFNESS_NOT_WRITTEN', `Support ${support.componentId}: stiffness ${r.stiffness} has no stated unit; only rigid restraints are written.`, { uxmlId: support.componentId });
+      diag('error', 'UXML_CII_RESTRAINT_STIFFNESS_NOT_WRITTEN', `Support ${support.componentId}: stiffness ${r.stiffness} N/mm is not written; only rigid restraints are.`, { uxmlId: support.componentId });
       continue;
     }
     out.push({
@@ -792,8 +1014,8 @@ function writePsi(branches, options) {
   ];
   for (const b of branches) {
     const p = b.proc || {};
-    const temps = Array.from({ length: 9 }, (_, i) => tag(`Temperature${i + 1}`, i === 0 && p.t1 !== null && p.t1 !== undefined ? fmt(p.t1) : '-100000', ''));
-    const press = Array.from({ length: 9 }, (_, i) => tag(`Pressure${i + 1}`, i === 0 && p.p1 !== null && p.p1 !== undefined ? fmt(p.p1 * options.pressureFactor) : '0', ''));
+    const temps = Array.from({ length: 9 }, (_, i) => tag(`Temperature${i + 1}`, p.temperatures?.[i] !== null && p.temperatures?.[i] !== undefined ? fmt(p.temperatures[i]) : '-100000', ''));
+    const press = Array.from({ length: 9 }, (_, i) => tag(`Pressure${i + 1}`, p.pressures?.[i] !== null && p.pressures?.[i] !== undefined ? fmt(p.pressures[i] * options.pressureFactor) : '0', ''));
     lines.push('<Branch>', tag('Branchname', b.name, ''), '<Temperature>', ...temps, '</Temperature>', '<Pressure>', ...press, '</Pressure>',
       tag('MaterialNumber', b.materialNumber ?? 0, ''), tag('InsulationDensity', p.insulDensity ?? 0, ''), tag('FluidDensity', p.fluidDensity ?? 0, ''));
     for (const r of b.rows) {
@@ -816,7 +1038,9 @@ function writePsi(branches, options) {
         tag('Position', posText(r.pos)),
         tag('BendRadius', r.bendRadius ?? 0));
       if (r.bendType !== undefined) lines.push(tag('BendType', r.bendType));
+      if (r.materialCode) lines.push(tag('MaterialCode', r.materialCode));
       lines.push(tag('SIF', 0));
+      if (r.sifText) lines.push(tag('TEEDESC', r.sifText));
       for (const rs of r.restraints || []) {
         lines.push('        <Restraint>', tag('Type', rs.type, '          '), tag('Stiffness', rs.stiffness, '          '), tag('Gap', rs.gap, '          '), tag('Friction', rs.friction, '          '), '        </Restraint>');
       }

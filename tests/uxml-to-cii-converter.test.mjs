@@ -13,14 +13,18 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const imp = (rel) => import(pathToFileURL(join(root, rel)).href);
 const { convertUxmlToPsiXml } = await imp('converters/uxml-cii/uxml-to-psi-xml.js');
 const { fromUxmlXml } = await imp('vendor/from-uxml-xml.js');
+const AXES = (await imp('vendor/uxml-axes/uxml-axes.mjs')).axesBlock('hand', '+Z');
 const WT01 = join(root, 'tests/fixtures/uxml-cii/WT01_C2.uxml');
+// Engine runs get their own temp folder (the engine writes <stem>_final_enriched.xml to the system temp
+// folder, so parallel test files would overwrite each other's file) and write no .pyc.
+const engineEnv = (dir) => ({ ...process.env, PYTHONDONTWRITEBYTECODE: '1', TMP: dir, TEMP: dir, TMPDIR: dir });
 const WT01_SHA256 = '1c0e054500db018a9daae0ae6b2bd31bb837131d436994ed80e4b70b1088d95c';
 
 // ---------- a tiny hand-made model with exact expected rows ----------
 const PROC = { 'TEMPERATURE-1': 200, 'PRESSURE-1': 1000, 'CORROSION-ALLOWANCE': 1, 'INSULATION-THICKNESS': 0, 'FLUID-DENSITY-KG-M3': 900, MATERIAL: 'A106-B' };
 const PIPE_CAT = JSON.stringify({ odMm: { sourceValue: 168.3 }, wallThicknessMm: { sourceValue: 7.11 } });
 function handDoc(edit = (d) => d) {
-  const d = { units: { coordinates: 'MM', pressure: 'kPa', temperature: 'C', weight: 'KG' }, components: [], anchors: [], ports: [], supports: [] };
+  const d = { header: { axes: AXES }, units: { coordinates: 'MM', pressure: 'kPa', temperature: 'C', weight: 'KG' }, components: [], anchors: [], ports: [], supports: [] };
   const comp = (id, type, raw = {}) => d.components.push({ id, type, bore: 150, pipelineRef: 'HAND', rawAttributes: { ...PROC, ...raw } });
   const anchor = (cid, role, x, y, z) => { const id = `${cid}:${role}`; d.anchors.push({ id, componentId: cid, role, point: { x, y, z } }); return id; };
   const port = (cid, role, anchorRole, to) => d.ports.push({ id: `${cid}:${role}`, componentId: cid, role, anchorId: `${cid}:${anchorRole}`, connectsTo: to });
@@ -219,7 +223,7 @@ function ciiOf(xmlText) {
   const dir = mkdtempSync(join(tmpdir(), 'uxml-cii-'));
   const xml = join(dir, 'm.psi.xml'); const cii = join(dir, 'm.cii');
   writeFileSync(xml, xmlText);
-  const run = spawnSync(python, [join(root, 'converters/scripts/xml_to_cii2019_contracted_direction.py'), '--input', xml, '--output', cii, '--coords-mode', 'first', '--weight-scale', '10'], { encoding: 'utf8', maxBuffer: 1 << 26 });
+  const run = spawnSync(python, [join(root, 'converters/scripts/xml_to_cii2019_contracted_direction.py'), '--input', xml, '--output', cii, '--coords-mode', 'first', '--weight-scale', '10'], { encoding: 'utf8', maxBuffer: 1 << 26, env: engineEnv(dir) });
   assert.equal(run.status, 0, run.stderr.split('\n').slice(-4).join('\n'));
   const lines = readFileSync(cii, 'utf8').split(/\r?\n/);
   const section = (name) => { const i = lines.indexOf(`#$ ${name}`); return lines.slice(i + 1, lines.findIndex((l, k) => k > i && l.startsWith('#$'))); };
@@ -317,7 +321,7 @@ const S114 = JSON.stringify({ odMm: { sourceValue: 114.3 }, wallThicknessMm: { s
 const S60 = JSON.stringify({ odMm: { sourceValue: 60.3 }, wallThicknessMm: { sourceValue: 3.91 } });
 /** A small model from parts; ports name their partner as "<id>:<ROLE>". */
 function model(build) {
-  const d = { units: { coordinates: 'MM', pressure: 'kPa', temperature: 'C', weight: 'KG' }, components: [], anchors: [], ports: [], supports: [] };
+  const d = { header: { axes: AXES }, units: { coordinates: 'MM', pressure: 'kPa', temperature: 'C', weight: 'KG' }, components: [], anchors: [], ports: [], supports: [] };
   const h = {
     comp: (id, type, raw = {}, extra = {}) => d.components.push({ id, type, bore: 150, pipelineRef: 'HAND', rawAttributes: { ...PROC, ...raw }, ...extra }),
     anchor: (cid, role, p) => d.anchors.push({ id: `${cid}:${role}`, componentId: cid, role, point: { x: p[0], y: p[1], z: p[2] } }),
@@ -471,7 +475,8 @@ test('WT01_C2 editor export: every component placed; spring blocks by default', 
 
   const r = convertUxmlToPsiXml(doc, { sourceName: 'WT01_C2.uxml', allowUnwrittenSprings: true });
   assert.equal(r.releaseBlocked, false);
-  assert.deepEqual(r.summary, { components: 36, placedComponents: 36, branches: 4, rows: 52, numberedRows: 31, restraints: 11, errors: 0, warnings: 7 });
+  assert.deepEqual(r.summary, { components: 36, placedComponents: 36, branches: 4, rows: 52, numberedRows: 31, restraints: 11, errors: 0, warnings: 8 });
+  assert.ok(r.diagnostics.some((d) => d.code === 'UXML_CII_AXES_NOT_STATED')); // the editor does not write header.axes yet
   // Warnings name what is not carried in full: olet export, olet + 2 gasket weights, the spring, insulation density.
   assert.deepEqual(r.diagnostics.map((d) => d.code).sort(), ['UXML_CII_INSULATION_DENSITY_REPLACED', 'UXML_CII_MATERIAL_GENERIC', 'UXML_CII_OLET_READ_FROM_EP1_EP2', 'UXML_CII_RESTRAINT_KIND_NOT_WRITTEN',
     'UXML_CII_WEIGHT_NOT_CARRIED', 'UXML_CII_WEIGHT_NOT_CARRIED', 'UXML_CII_WEIGHT_NOT_CARRIED']);
@@ -492,7 +497,7 @@ test('WT01_C2 through the XML->CII(2019) engine: CII nodes sit on the UXML point
   const dir = mkdtempSync(join(tmpdir(), 'uxml-cii-'));
   const xml = join(dir, 'wt01.psi.xml'); const cii = join(dir, 'wt01.cii');
   writeFileSync(xml, r.xmlText);
-  const run = spawnSync(python, [join(root, 'converters/scripts/xml_to_cii2019_contracted_direction.py'), '--input', xml, '--output', cii, '--coords-mode', 'first', '--weight-scale', '10'], { encoding: 'utf8', maxBuffer: 1 << 26 });
+  const run = spawnSync(python, [join(root, 'converters/scripts/xml_to_cii2019_contracted_direction.py'), '--input', xml, '--output', cii, '--coords-mode', 'first', '--weight-scale', '10'], { encoding: 'utf8', maxBuffer: 1 << 26, env: engineEnv(dir) });
   assert.equal(run.status, 0, run.stderr.split('\n').slice(-4).join('\n'));
   assert.ok(existsSync(cii));
   const lines = readFileSync(cii, 'utf8').split(/\r?\n/);
@@ -525,12 +530,12 @@ test('WT01_C2 through the XML->CII(2019) engine: CII nodes sit on the UXML point
   const rigid = lines.slice(gi + 1, lines.findIndex((l, i) => i > gi && l.startsWith('#$'))).map((l) => +l.trim().split(/\s+/)[0]);
   assert.deepEqual(rigid, [177, 1440, 177]);
   const syntax = join(dir, 'syntax.json');
-  assert.equal(spawnSync(python, [join(root, 'converters/scripts/cii_syntax_check_2019.py'), '--input', cii, '--output', syntax], { encoding: 'utf8' }).status, 0);
+  assert.equal(spawnSync(python, [join(root, 'converters/scripts/cii_syntax_check_2019.py'), '--input', cii, '--output', syntax], { encoding: 'utf8', env: engineEnv(dir) }).status, 0);
   const report = JSON.parse(readFileSync(syntax, 'utf8'));
   assert.equal(report.ok, true); assert.deepEqual(report.errors, []);
 });
 
-test('registry: "UXML <-> CII" sits after XML->CII(2019); a .cii input names stage 2', async () => {
+test('registry: "UXML <-> CII" sits after XML->CII(2019); a .cii input goes to CII -> UXML', async () => {
   const { CONVERTERS, getConverterById } = await imp('tabs/model-converters/converter-registry.js');
   const ids = CONVERTERS.map((c) => c.id);
   assert.equal(ids[ids.indexOf('uxml_cii') - 1], 'xml_to_cii');
@@ -539,7 +544,8 @@ test('registry: "UXML <-> CII" sits after XML->CII(2019); a .cii input names sta
   assert.equal(conv.group, 'CAESAR II');
   const adapter = readFileSync(join(root, 'tabs/model-converters/legacy-adapter.js'), 'utf8');
   assert.match(adapter, /'xml_to_cii',\r?\n  'uxml_cii',\r?\n  'cii_syntax_check_2019',/);
-  await assert.rejects(conv.run({ inputFiles: [{ role: 'primary', name: 'a.cii', bytes: new TextEncoder().encode('#$ VERSION\n') }], options: {} }), /stage 2/);
+  const notCii = await conv.run({ inputFiles: [{ role: 'primary', name: 'a.cii', bytes: new TextEncoder().encode('#$ VERSION\n') }], options: {} });
+  assert.deepEqual([notCii.blocked, JSON.parse(notCii.outputs[0].text).direction], [true, 'CII -> UXML']);
   const blocked = await conv.run({ inputFiles: [{ role: 'primary', name: 'WT01_C2.uxml', bytes: readFileSync(WT01) }], options: { ...conv.defaults } });
   assert.equal(blocked.ok, false);
   assert.deepEqual(blocked.outputs.map((o) => o.name), ['WT01_C2_uxml_cii.audit.json', 'WT01_C2_uxml_cii.trace.csv']);
@@ -564,6 +570,40 @@ test('registry success path (review r1 B1/N7): the worker gets the UXML values, 
   for (const re of [/<Pressure1>1500<\/Pressure1>/, /<Temperature1>250<\/Temperature1>/, /<FluidDensity>1000<\/FluidDensity>/, /<WallThickness>8\.18<\/WallThickness>/, /<CorrosionAllowance>1\.5<\/CorrosionAllowance>/]) assert.match(first, re);
   const none = await conv.run({ inputFiles: input, options: { ...conv.defaults, allowUnwrittenSprings: true }, workerRunner: { runJob: async () => ({ outputs: [] }) }, setStatus: () => {} });
   assert.equal(none.ok, false); assert.equal(none.blocked, true);
+});
+
+// ---------- what stage 2 added applies only to UXML read from a CII ----------
+test('editor UXML: the additions for UXML read from a CII stay off', () => {
+  const geometryOnly = (d) => { const c = find(d, 'P2'); c.rawAttributes['CATALOGUE-FIELD-SOURCES'] = ''; c.derived = { engineeringGeometry: { odMm: 168.3, wallThicknessMm: 7.11 } }; };
+  const onFace = (d) => { anc(d, 'SR:SUPPORT_POINT').point.x = 1000; sup(d, 'SR').hostCandidates = [{ componentId: 'F1', stationMm: 0 }]; };
+  const axis = (d) => { Object.assign(sup(d, 'SR').restraint, { kind: 'RESTRAINT', frame: 'GLOBAL', direction: 'X', unilateral: false }); };
+  const cases = [[geometryOnly, 'P2', 'error:UXML_CII_PIPE_OD_MISSING'], [onFace, 'SR', 'error:UXML_CII_SUPPORT_NOT_HOSTED'], [axis, 'SR', 'error:UXML_CII_RESTRAINT_KIND_NOT_WRITTEN']];
+  for (const [edit, id, code] of cases) {
+    assert.ok(codesOf(run1(handDoc(edit))).includes(code), code);
+    // The same model marked as read from a CII is written.
+    const marked = run1(handDoc((d) => { edit(d); find(d, id).rawAttributes = { ...find(d, id).rawAttributes, 'CII-ELEMENT-TYPE': 'X' }; }));
+    assert.equal(marked.releaseBlocked, false, codesOf(marked).join());
+  }
+  // A support that names a flange first and a pipe second still goes on the pipe.
+  const both = run1(handDoc((d) => { anc(d, 'SR:SUPPORT_POINT').point.x = 1000; sup(d, 'SR').hostCandidates = [{ componentId: 'F1' }, { componentId: 'P1', stationMm: 1000 }]; }));
+  assert.equal(both.trace.find((x) => x.uxmlId === 'SR').psiType, 'ATTA');
+  // A port role only a rigid read from a CII has does not let an editor's UNKNOWN component through.
+  const unknown = (d) => { const c = find(d, 'F1'); c.type = 'UNKNOWN'; d.ports.filter((p) => p.componentId === 'F1').forEach((p, i) => { p.role = `RIGID_END_${i + 1}`; }); };
+  assert.equal(run1(handDoc(unknown)).releaseBlocked, true);
+  // Material numbers are written per branch, not per node.
+  assert.doesNotMatch(run1(handDoc()).xmlText, /<MaterialCode>/);
+  // Rigid weight and tee description: kg as stated, and no TEEDESC.
+  assert.match(run1(handDoc()).xmlText, /<ComponentType>FLAN<\/ComponentType>\s*<Weight>10<\/Weight>/);
+  assert.doesNotMatch(run1(teeDoc()).xmlText, /TEEDESC/);
+});
+test('all nine temperature and pressure cases are written (editor UXML too)', () => {
+  const r = run1(handDoc((d) => { for (const c of d.components) Object.assign(c.rawAttributes, { 'TEMPERATURE-2': 180, 'TEMPERATURE-9': -20, 'PRESSURE-3': 750 }); }));
+  assert.deepEqual(codesOf(r), []);
+  for (const t of ['<Temperature1>200<', '<Temperature2>180<', '<Temperature3>-100000<', '<Temperature9>-20<', '<Pressure1>1000<', '<Pressure2>0<', '<Pressure3>750<']) assert.ok(r.xmlText.includes(t), t);
+  const varies = run1(handDoc((d) => { find(d, 'P3').rawAttributes['TEMPERATURE-2'] = 90; }));
+  assert.deepEqual(codesOf(varies), ['warning:UXML_CII_PROCESS_VARIES']);
+  const text = run1(handDoc((d) => { Object.assign(find(d, 'P1').rawAttributes, { 'TEMPERATURE-2': '309 C', 'PRESSURE-2': '12 bar' }); }));
+  assert.match(text.diagnostics.find((d) => d.code === 'UXML_CII_PROCESS_VALUE_UNREADABLE').message, /^2 .*P1 TEMPERATURE-2 "309 C", P1 PRESSURE-2 "12 bar"/);
 });
 
 test('docs mirror carries the same converter files', () => {

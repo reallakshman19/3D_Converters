@@ -9582,7 +9582,7 @@ export function renderModelConvertersTab(container) {
       } else if (selectedConverter !== 'pcf_continuity_check') {
         setStatus(`Completed: ${output.name}`, 'ok');
       }
-      notify({ level: response.blocked ? 'warning' : 'success', title: 'Converter', message: response.blocked ? `${converter.label} blocked; no CII was emitted.` : `${converter.label} completed.` });
+      notify({ level: response.blocked ? 'warning' : 'success', title: 'Converter', message: response.blocked ? (response.blockedMessage || `${converter.label} blocked; no CII was emitted.`) : `${converter.label} completed.` });
       emit(response.blocked ? RuntimeEvents.MODEL_CONVERTER_ERROR : RuntimeEvents.MODEL_CONVERTER_SUCCESS, { converterId: selectedConverter, output: output.name });
 
       const stpOut = outputs.find((o) => {
