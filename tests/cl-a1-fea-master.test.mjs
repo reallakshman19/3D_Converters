@@ -63,10 +63,11 @@ test('R50 fill gives the pipe ring check every input, each with its source',()=>
   assert.equal(r.values.localLength,100);assert.equal(r.values.jointLength,100);assert.match(r.sources.localLength,/Shoe height E = 100 mm/);
   assert.equal(r.values.tipDepth,r.values.jointDepth);assert.match(r.sources.tipDepth,/^Assumption: rectangular shoe web/);
   assert.deepEqual(r.gaps.map(g=>g[0]),['tipDepth','ear']);
+  assert.equal(r.values.kn,3000);assert.match(r.sources.kn,/Steel-on-steel joint stiffness/);
  }
  const big=r50Master(r50Design(42));
- assert.equal(big.ok,true);assert.ok(Math.abs(big.values.pipeRi-(big.values.pipeRo-9.525))<1e-9);assert.match(big.sources.pipeRi,/^Assumption: ASME B36.10M STD/);
- assert.ok(big.gaps.some(g=>g[0]==='pipeRi'));
+ assert.equal(big.ok,true);assert.ok(Math.abs(big.values.pipeRi-(big.values.pipeRo-9.525))<1e-9);assert.match(big.sources.pipeRi,/^ASME B36.10M STD wall 0.375 in/);
+ assert.ok(!big.gaps.some(g=>g[0]==='pipeRi'));
  const r=r50Master(r50Design(8));
  assert.equal(r.values.pipeRo,109.55);assert.equal(r.values.clampRi,110.3);assert.equal(r.values.localLimit,245);assert.equal(r.sources.localLimit,SOURCE.limit);
  assert.equal(r50Master({bands:[{}]}).ok,false);

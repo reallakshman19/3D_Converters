@@ -7,9 +7,10 @@
 | Mission | Fill the CL-A1 "All inputs" values that R50 lacked with values from the owner's source files, each with its source, and study the contact penalty stiffness that stops most slip cases. |
 | Branch | `feat/cl-a1-sourced-inputs` |
 | Base commit | `main@e92871f` |
+| PR number | `#478` |
 | PR status | DRAFT. Merge only on the owner's yes. |
-| Owner decisions | 19 Dec 2026: "pipe sch consider as STD"; "ok proceed" to option 1 (sourced values + stiffness study, no default change). |
-| Solver changes | None. No solver file and no solver default changed. The R50 trial `kn = 100` is unchanged. |
+| Owner decisions | 19 Dec 2026: "pipe sch consider as STD"; "ok proceed" to option 1 (sourced values + stiffness study); "ok, show basis in repo with source links" to the 3,000 N/mm³ contact stiffness pick. |
+| Solver changes | None. No solver file changed. The fill-time contact stiffness kₙ is now 3,000 N/mm³ (was the R50 trial 100), with a published basis. |
 | Validation status | Node tests pass (see Evidence). Not run in a real browser (none in this runtime). |
 
 ## What changed
@@ -24,6 +25,12 @@
   - gusset tip depth = web depth, labelled "Assumption: rectangular shoe web". No supplied file shows the gusset
     shape; drawing note 7 refers to CL-S1/CL-S2, not supplied. Assumed values stay listed under "check or enter".
 - Docs mirror: both modules copied to `docs/` (byte-identical; test checks it).
+- `cl-a1/INPUT_BASIS.md`: every sourced value with its source; web sources linked; owner files cited by document,
+  sheet and cell (public repo, so no Drive links); remaining assumptions listed.
+- Fill-time kₙ = 3,000 N/mm³ (`CONTACT_STIFFNESS` in `fea-master-sourced.mjs`): measured steel-on-steel joint
+  stiffness 2,110–8,800 N/mm³ at 1.9–6.3 MPa (Materials 2023, PMC10004469) and the Huang 1993 power law
+  (2,740 N/mm³ at 0.75 MPa, 6,340 N/mm³ at 3 MPa). `kn` removed from `R50_TRIAL`.
+- NPS 42/48 wall 9.525 mm now cited to ASME B36.10M STD (0.375 in) instead of labelled an assumption.
 - New `supports/cl-a1-studies/contact-stiffness-study.mjs` + `contact-stiffness-study.json` (study only).
 - `supports/cl-a1-fea-core/parity-receipt*.json` regenerated, because the "Fill from R50" corpus now holds the
   sourced values and 24 more web/gusset cases.
@@ -33,7 +40,8 @@
 | Input | Value | Source | Kind |
 |---|---|---|---|
 | Pipe wall | STD 2.77–9.525 mm by OD | torque A2 xlsx `Pipe Sch`!M12:M47 | direct; schedule chosen by owner |
-| Pipe wall NPS 42, 48 | 9.525 mm | ASME B36.10M STD | assumption, not in owner files |
+| Pipe wall NPS 42, 48 | 9.525 mm | ASME B36.10M STD (0.375 in) | published standard, not in owner files |
+| Contact stiffness kₙ | 3,000 N/mm³ | measured steel joint stiffness; see INPUT_BASIS.md | published test data, owner-chosen |
 | Web strip / joint plate free length | 100 mm | `Clamped Shoe p1&2`!J14 / row 14; Clamp.pdf p.6 | direct (shoe height), applied as free length |
 | Web depth | 250 / 300 / 400 mm (unchanged R50) | equals "MINI. SHOE LENGTH 200°" in drawing -0022 Rev 01 | confirms R50 |
 | Gusset tip depth | = web depth | none | assumption (rectangular web) |
@@ -49,12 +57,11 @@ because "Fill from R50" fills the shoe web strip, not the ear strip.
 
 - `node --test tests/cl-a1-fea-master.test.mjs`: 6/6 pass (fill test now asserts the STD wall cell, 100 mm lengths,
   the labelled tip-depth assumption, the NPS 42 assumed wall, and all seven checks ready for NPS 6 and 8).
-- Quick parity corpus regenerated: 19 cases, IDENTICAL 15, PASS 2, NOT_CONVERGED 2.
-- Full parity corpus regenerated: 261 cases, IDENTICAL 216, PASS 12, NEAR_ZERO 1, NOT_CONVERGED 31, FAIL 1.
-  The FAIL is `r50-fill-nps-42-vector`, newly converging with the sourced wall: both codes converge and agree to
-  1.09e-7 relative against the 1e-7 limit (axial drive at step 5), with inner Newton counts 11 vs 3 and 10 vs 7.
-  CL-A1's solvers are unchanged; tolerance not loosened. Reported for the fea-core parity work, not fixed here.
-- `node --test tests/cl-a1-fea-core-shadow.test.mjs`: 8/8 pass (quick corpus matches its receipt).
+- Quick parity corpus regenerated (kₙ 3,000): 19 cases, IDENTICAL 15, PASS 3, NOT_CONVERGED 1.
+- Full parity corpus regenerated (kₙ 3,000): 261 cases, IDENTICAL 219, PASS 17, NEAR_ZERO 1, PATH_DIFFERS 3,
+  NOT_CONVERGED 21, FAIL 0. The three PATH_DIFFERS (NPS 2 shift-and-twist, NPS 18 and 24 twist) agree to ≤ 1.1e-9 with
+  inner Newton counts differing by more than 2. The earlier FAIL (NPS 42 shift-and-twist at kₙ 100) is gone.
+- `node --test tests/cl-a1-fea-core-shadow.test.mjs tests/cl-a1-fea-master.test.mjs`: 14/14 pass; study `--check` matches.
 - Stiffness study, 52 "Fill from R50" slip cases, CL-A1's own solvers:
 
 | kn (N/mm³) | 100 | 300 | 1000 | 3000 | 10000 | 30000 | 100000 |
@@ -68,12 +75,11 @@ because "Fill from R50" fills the shoe web strip, not the ear strip.
 
 ## Not done / open
 
-- Fill-time kn unchanged (100). Raising it to 10000 is a default change and waits for the owner.
-- Remaining non-convergence at kn = 10000 (15 cases) is solver step control, not inputs; not coded.
-- Gusset shape (CL-S1/CL-S2) and NPS 42/48 wall from owner files still missing. Installation closure (1 mm),
-  split clearance (3 mm), penalty values and the twist history remain labelled R50 trial values.
+- Remaining non-convergence at kₙ = 3,000 (18 of 52 slip cases) is solver step control, not inputs; not coded.
+- Gusset shape (CL-S1/CL-S2) still missing. Contact stiffness basis is bare steel, not the SS/DSS foil. Installation
+  closure (1 mm), split clearance (3 mm), kₜ, split springs and the twist history remain labelled R50 trial values.
 - Not tried in a real browser.
 
 ## EXACT_NEXT_ACTION
 
-Wait for the owner's decision on the fill-time kn (option: 10000 N/mm³) and on merging this draft.
+Wait for the owner's word on merging this draft. Do not merge without it.

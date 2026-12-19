@@ -2,16 +2,17 @@
 // Drawing and historical values come through the same live-design transfer each check already uses.
 // Anything R50 does not hold is either an R50 FEA trial constant (labelled as such) or left blank.
 import {liveDesignTransfer} from './fea-live-design.mjs';
-import {stdWall,SHOE_HEIGHT,RECTANGULAR_WEB} from './fea-master-sourced.mjs';
+import {stdWall,SHOE_HEIGHT,RECTANGULAR_WEB,CONTACT_STIFFNESS} from './fea-master-sourced.mjs';
 export const SOURCE={
  drawing:'R50 drawing',pressure:'R50 historical pressure (pmin)',friction:'R50 historical friction',loads:'R50 workbook loads',
  limit:'R50 historical limit (S275), not a project allowable',trial:'R50 FEA trial value, not your actual value',
  ideal:'Ideal balanced cut force p × R × b',view:'Check default'
 };
 // Constants the R50 FEA evidence trials used (embedded report); none is a measured property.
+// The R50 trials used kn = 100 N/mm³; the fill now uses the sourced CONTACT_STIFFNESS instead.
 export const R50_TRIAL={
  pipeE:210000,pipeNu:.3,pipePi:0,clampE:210000,clampNu:.3,clampPo:0,profile:'uniform',pipeMode:'free-fit',
- splitGap:3,kn:100,kLeft:1e5,kRight:1e5,closeLeft:1,closeRight:1,kt:100,capTolerance:1e-4,
+ splitGap:3,kLeft:1e5,kRight:1e5,closeLeft:1,closeRight:1,kt:100,capTolerance:1e-4,
  history:[0,.0002,.001,0,-.001,0],path:[[0,0],[.0002,.02],[.001,.1],[0,0],[-.001,-.1],[0,0]],
  localNx:80,localNy:12,jointMesh:8,mode:'stress',annNt:96,annNr:8,splitNt:48,splitNr:8,contactNt:12,contactNr:2,contactPipeNr:2
 };
@@ -55,7 +56,7 @@ export function r50Master(design){
   put('jointLimit',lim.section,limitSrc);
   put('localLength',SHOE_HEIGHT.value,SHOE_HEIGHT.source);put('jointLength',SHOE_HEIGHT.value,SHOE_HEIGHT.source);put('tipDepth',web.depth,RECTANGULAR_WEB);
  }
- put('integration','segment',SOURCE.view);
+ put('integration','segment',SOURCE.view);put('kn',CONTACT_STIFFNESS.value,CONTACT_STIFFNESS.source);
  for(const [k,v] of Object.entries(R50_TRIAL))if(!(k in values))put(k,v,SOURCE.trial);
  const gaps=R50_GAPS.filter(([k])=>k==='ear'||!(k in values)||sources[k].startsWith(SOURCE.trial)||sources[k].startsWith(ASSUMED));
  return {values,sources,gaps,ok:true,message:'Filled from R50 for NPS '+design.bands[0].linkedInputs.nps+'. Values marked as an R50 FEA trial are not your actual values.'};

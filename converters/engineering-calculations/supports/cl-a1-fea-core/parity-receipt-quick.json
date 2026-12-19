@@ -11,8 +11,8 @@
  "cases": 19,
  "tally": {
   "IDENTICAL": 15,
-  "PASS": 2,
-  "NOT_CONVERGED": 2
+  "PASS": 3,
+  "NOT_CONVERGED": 1
  },
  "rows": [
   {
@@ -316,7 +316,7 @@
    "id": "r50-fill-nps-0.5-normal",
    "check": "normal",
    "clA1": {
-    "hash": "ab7b7bafbd613468"
+    "hash": "421fb3e1303a44da"
    },
    "solver": "cl-normal",
    "verdict": "IDENTICAL",
@@ -397,7 +397,7 @@
    "id": "r50-fill-nps-8-normal",
    "check": "normal",
    "clA1": {
-    "hash": "a66be8ca479d2dc4"
+    "hash": "e1c6134632af1dd5"
    },
    "solver": "cl-normal",
    "verdict": "IDENTICAL",
@@ -424,61 +424,114 @@
    "id": "r50-fill-nps-8-friction",
    "check": "friction",
    "clA1": {
-    "hash": "6509ef9f640a2cd5"
+    "hash": "1e8a093526c144d7"
    },
    "solver": "cl-rotation",
-   "verdict": "NOT_CONVERGED",
+   "verdict": "PASS",
    "convergence": {
     "clA1": {
-     "converged": false,
-     "accepted": 1,
-     "steps": 2
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
     },
     "feaCore": {
-     "converged": false,
-     "accepted": 1,
-     "steps": 2
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
     }
    },
-   "values": 1992,
-   "identical": 1992,
+   "values": 5117,
+   "identical": 5092,
    "mismatches": 0,
    "pathDifferences": 0,
-   "maxRelativeDifference": 0,
+   "maxRelativeDifference": 2.7755575615628914e-17,
    "listed": []
   },
   {
    "id": "r50-fill-nps-8-vector",
    "check": "vector",
    "clA1": {
-    "hash": "30050e1497604520"
+    "hash": "39a6b479805b5d92"
    },
    "solver": "cl-combined",
    "verdict": "NOT_CONVERGED",
    "convergence": {
     "clA1": {
      "converged": false,
-     "accepted": 1,
-     "steps": 2
+     "accepted": 2,
+     "steps": 3
     },
     "feaCore": {
      "converged": false,
-     "accepted": 1,
-     "steps": 2
+     "accepted": 3,
+     "steps": 4
     }
    },
-   "values": 2240,
-   "identical": 2237,
-   "mismatches": 0,
+   "values": 1361,
+   "identical": 1360,
+   "mismatches": 30,
    "pathDifferences": 0,
-   "maxRelativeDifference": 0.00006410523423778681,
+   "maxRelativeDifference": 0,
    "listed": [
     {
-     "path": "steps[].capResidual[1]",
-     "clA1": 0.00006933998542109148,
-     "feaCore": 0.0001334452196588783,
-     "difference": 0.00006410523423778681,
-     "limit": "zero to the case: within 2.3e-4"
+     "path": "steps[].rotation",
+     "clA1": 3,
+     "feaCore": 4,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].axial",
+     "clA1": 3,
+     "feaCore": 4,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].outer",
+     "clA1": 3,
+     "feaCore": 4,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].innerCount",
+     "clA1": 3,
+     "feaCore": 4,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].capResidual",
+     "clA1": 3,
+     "feaCore": 4,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].residual",
+     "clA1": 2,
+     "feaCore": 3,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].normal",
+     "clA1": 2,
+     "feaCore": 3,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].torque",
+     "clA1": 2,
+     "feaCore": 3,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].driveMoment",
+     "clA1": 2,
+     "feaCore": 3,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].interfaceMomentDefect",
+     "clA1": 2,
+     "feaCore": 3,
+     "limit": "same length"
     }
    ]
   },

@@ -72,7 +72,7 @@
   {
    "id": "r50-fill-nps-0.5-normal",
    "check": "normal",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -136,7 +136,7 @@
   {
    "id": "r50-fill-nps-0.75-normal",
    "check": "normal",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -200,7 +200,7 @@
   {
    "id": "r50-fill-nps-1-normal",
    "check": "normal",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -264,7 +264,7 @@
   {
    "id": "r50-fill-nps-1-friction",
    "check": "friction",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -335,7 +335,7 @@
   {
    "id": "r50-fill-nps-1-vector",
    "check": "vector",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -413,7 +413,7 @@
   {
    "id": "r50-fill-nps-1.5-normal",
    "check": "normal",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -477,7 +477,7 @@
   {
    "id": "r50-fill-nps-1.5-friction",
    "check": "friction",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -548,7 +548,7 @@
   {
    "id": "r50-fill-nps-1.5-vector",
    "check": "vector",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -626,7 +626,7 @@
   {
    "id": "r50-fill-nps-2-normal",
    "check": "normal",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -690,7 +690,7 @@
   {
    "id": "r50-fill-nps-2-friction",
    "check": "friction",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -761,7 +761,7 @@
   {
    "id": "r50-fill-nps-2-vector",
    "check": "vector",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -839,7 +839,7 @@
   {
    "id": "r50-fill-nps-3-normal",
    "check": "normal",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -903,7 +903,7 @@
   {
    "id": "r50-fill-nps-3-friction",
    "check": "friction",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -974,7 +974,7 @@
   {
    "id": "r50-fill-nps-3-vector",
    "check": "vector",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -1052,7 +1052,7 @@
   {
    "id": "r50-fill-nps-4-normal",
    "check": "normal",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -1116,7 +1116,7 @@
   {
    "id": "r50-fill-nps-4-friction",
    "check": "friction",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -1187,7 +1187,7 @@
   {
    "id": "r50-fill-nps-4-vector",
    "check": "vector",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -1265,7 +1265,7 @@
   {
    "id": "r50-fill-nps-6-normal",
    "check": "normal",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -1329,7 +1329,7 @@
   {
    "id": "r50-fill-nps-6-friction",
    "check": "friction",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -1400,7 +1400,7 @@
   {
    "id": "r50-fill-nps-6-vector",
    "check": "vector",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -1478,7 +1478,7 @@
   {
    "id": "r50-fill-nps-8-normal",
    "check": "normal",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -1542,7 +1542,7 @@
   {
    "id": "r50-fill-nps-8-friction",
    "check": "friction",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -1613,7 +1613,7 @@
   {
    "id": "r50-fill-nps-8-vector",
    "check": "vector",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -1691,7 +1691,7 @@
   {
    "id": "r50-fill-nps-10-normal",
    "check": "normal",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -1755,7 +1755,7 @@
   {
    "id": "r50-fill-nps-10-friction",
    "check": "friction",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -1826,7 +1826,7 @@
   {
    "id": "r50-fill-nps-10-vector",
    "check": "vector",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -1904,7 +1904,7 @@
   {
    "id": "r50-fill-nps-12-normal",
    "check": "normal",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -1968,7 +1968,7 @@
   {
    "id": "r50-fill-nps-12-friction",
    "check": "friction",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -2039,7 +2039,7 @@
   {
    "id": "r50-fill-nps-12-vector",
    "check": "vector",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -2117,7 +2117,7 @@
   {
    "id": "r50-fill-nps-14-normal",
    "check": "normal",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -2181,7 +2181,7 @@
   {
    "id": "r50-fill-nps-14-friction",
    "check": "friction",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -2252,7 +2252,7 @@
   {
    "id": "r50-fill-nps-14-vector",
    "check": "vector",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -2330,7 +2330,7 @@
   {
    "id": "r50-fill-nps-16-normal",
    "check": "normal",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -2394,7 +2394,7 @@
   {
    "id": "r50-fill-nps-16-friction",
    "check": "friction",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -2465,7 +2465,7 @@
   {
    "id": "r50-fill-nps-16-vector",
    "check": "vector",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -2543,7 +2543,7 @@
   {
    "id": "r50-fill-nps-18-normal",
    "check": "normal",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -2607,7 +2607,7 @@
   {
    "id": "r50-fill-nps-18-friction",
    "check": "friction",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -2678,7 +2678,7 @@
   {
    "id": "r50-fill-nps-18-vector",
    "check": "vector",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -2756,7 +2756,7 @@
   {
    "id": "r50-fill-nps-20-normal",
    "check": "normal",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -2820,7 +2820,7 @@
   {
    "id": "r50-fill-nps-20-friction",
    "check": "friction",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -2891,7 +2891,7 @@
   {
    "id": "r50-fill-nps-20-vector",
    "check": "vector",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -2969,7 +2969,7 @@
   {
    "id": "r50-fill-nps-24-normal",
    "check": "normal",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -3033,7 +3033,7 @@
   {
    "id": "r50-fill-nps-24-friction",
    "check": "friction",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -3104,7 +3104,7 @@
   {
    "id": "r50-fill-nps-24-vector",
    "check": "vector",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -3182,7 +3182,7 @@
   {
    "id": "r50-fill-nps-30-normal",
    "check": "normal",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -3246,7 +3246,7 @@
   {
    "id": "r50-fill-nps-36-normal",
    "check": "normal",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -3310,7 +3310,7 @@
   {
    "id": "r50-fill-nps-42-normal",
    "check": "normal",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -3374,7 +3374,7 @@
   {
    "id": "r50-fill-nps-42-friction",
    "check": "friction",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -3445,7 +3445,7 @@
   {
    "id": "r50-fill-nps-42-vector",
    "check": "vector",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -3523,7 +3523,7 @@
   {
    "id": "r50-fill-nps-48-normal",
    "check": "normal",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -3587,7 +3587,7 @@
   {
    "id": "r50-fill-nps-48-friction",
    "check": "friction",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
@@ -3658,7 +3658,7 @@
   {
    "id": "r50-fill-nps-48-vector",
    "check": "vector",
-   "trialKn": 100,
+   "trialKn": 3000,
    "runs": [
     {
      "kn": 100,
