@@ -1,0 +1,23 @@
+{
+ "source": {
+  "repository": "reallakshman19/CRF-4-1",
+  "ithaca": "Stress tool box/Liquid Relief/ITHACA - Liquid Relief.xls; sheet 'Liquid relief', inputs K15, J17 (orifice table Z35:AB52), K19, K21, K23, K27, K31, R31; results N29, F40, H43, H45. R = G/8.05·√((Ps−Pout+1)/ρ), Rv = 0.707·R, Rh = DLF·0.707·R",
+  "revA": "Enhanced stress report/extended calc/Relief Valve Reaction Force - Liquid Flow Calculation _ Rev A.xls; sheet RVALVE, inputs H14:H20, results H21, F56, F58, F59. R = (G/8.0498)·√((Ps−PD)/ρ)·DLF, Rh = Rv = 0.70710678·R"
+ },
+ "cases": [
+  {
+   "id": "ITHACA_04_RV_346",
+   "note": "Sheet pressure difference is gauge Dp + 1 bar (20 barg set, 0 barg outlet -> 21 bar), so it is entered as 21 bara inlet and 0 bara discharge. Sheet constants 8.05 (exact 3600/sqrt(2e5) = 8.0498) and 0.707.",
+   "inputs": {"requiredMassFlowRate": 187401, "requiredOrificeArea": 2100, "selectedOrificeArea": 2800, "inletPressure": 21, "dischargePressure": 0, "density": 850, "dynamicLoadFactor": 2, "componentAngle": 45},
+   "inputUnits": {"requiredMassFlowRate": "kg/h", "requiredOrificeArea": "mm2", "selectedOrificeArea": "mm2", "inletPressure": "bara", "dischargePressure": "bara"},
+   "expected": {"actualMassFlowRate_kg_h": 249868, "steadyForce_N": 4878.82167715798, "steadyVerticalForce_N": 3449.32692575069, "dynamicHorizontalForce_N": 6898.65385150139}
+  },
+  {
+   "id": "LIQUID_FLOW_REV_A",
+   "note": "Reaction force includes DLF; Rh = Rv = 0.70710678 x R. Sheet constant 8.0498.",
+   "inputs": {"requiredMassFlowRate": 1864, "requiredOrificeArea": 0.2124, "selectedOrificeArea": 0.307, "inletPressure": 87, "dischargePressure": 0, "density": 1000, "dynamicLoadFactor": 2, "componentAngle": 45},
+   "inputUnits": {"requiredMassFlowRate": "kg/h", "requiredOrificeArea": "in2", "selectedOrificeArea": "in2", "inletPressure": "bara", "dischargePressure": "bara"},
+   "expected": {"actualMassFlowRate_kg_h": 2694.19962335217, "dynamicForce_N": 197.439618298059, "dynamicHorizontalForce_N": 139.610892739169, "dynamicVerticalForce_N": 139.610892739169}
+  }
+ ]
+}
