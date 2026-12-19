@@ -1,168 +1,57 @@
-# PR484 — SBC T3 Non-Curve Master Recovery
+# Liquid relief valve reaction force — Work Report
 
-## Recovery Header
+## PR Mission Control
 
-```text
-HANDOVER_READINESS: READY
-PR_RECOVERY_STATE: RECOVERABLE
-TAKEOVER_AUTHORITY: WRITE_ALLOWED
-PR_HEAD_OBSERVED: 1e374d14e6fe442b6b6f7690278d8f566a355653
-REPORT_BASIS_HEAD: 1e374d14e6fe442b6b6f7690278d8f566a355653
-MAIN_HEAD_LAST_CHECKED: 36748e381012bb52ba720cc288101948115721bb
-MERGE_BASE: 36748e381012bb52ba720cc288101948115721bb
-REPORT_SYNC: CURRENT
-APPENDIX_A_STATUS: CURRENT
-GROUNDING_EPOCH: GE-PR484-003
-CURRENT_STAGE: Stage 5 — exact-Git validation / handover — COMPLETE
-CURRENT_BLOCKER: CONTROLLED_SOURCE_RECONCILIATION_REQUIRED
-HIGHEST_RISK: promoting secondary-source EI candidates without exact controlled-Git reconciliation or mixing later figure digitization into this PR
-EXACT_NEXT_ACTION: leave PR #484 frozen; continue issue #450 in a separate Figures T3-1...T3-4 digitization PR. If controlled DocumentEvidence becomes reachable, reconcile these non-curve rows separately without adding chart data here.
-```
+| Field | Current state |
+|---|---|
+| Mission | Move `RELIEF.LIQUID.REACTION_FORCE` from a blocked placeholder to a runnable registry entry (Bernoulli velocity + momentum force, dynamic force, components), benchmarked against the ITHACA Liquid Relief and AMEC Liquid Flow Rev A workbooks. |
+| Branch | `feat/eng-calc-liquid-relief` |
+| Base commit | `main@199a0d5` |
+| PR number | `#484` (draft) |
+| Owner decision | 19 Dec 2026: "Start liquid relief". |
+| Merge | Owner only, merge commit. |
+| Solver changes | New kernel only. No existing solver or default changed. |
+| Authority | BENCHMARK_ONLY; `codeCompliance=false`, `designAuthority=false`. Load calculation: no checks, `assessment=null`. |
+| Validation | Focused Node tests PASS (7/7). Real browser NOT_RUN. |
 
-Work intent: `VALIDATE / HANDOVER`
-Criticality: `ENGINEERING_CRITICAL`
-PR: #484
-Branch: `agent/vibration-t3-sbc-tables`
-Source issue: #450
-Base: `main@36748e381012bb52ba720cc288101948115721bb`
-PR state: `DRAFT / OPEN / MERGEABLE / UNMERGED / MERGE NOT AUTHORIZED`
-Coordination: `SAFE`
+## What changed
 
-## Handover in 60 Seconds
+| File | Why |
+|---|---|
+| `relief/liquid-reaction.js` (new, no imports) | G = Gr·A/Ar; v = √(2(Ps−PD)/ρ); R = G·v; DLF·R; components at θ. |
+| `relief/LIQUID_REACTION_BASIS.md` (new) | Method basis, public sources, workbook differences. |
+| `adapters/relief-liquid-reaction.js` (new) | 8 required inputs with units, 9 outputs, warning when selected orifice < required. |
+| `default-registry.js`, `index.js`, `pending-definitions.js` | Register, export, remove placeholder (stale issue #430 label). |
+| `docs/…` mirror (5 files) | Byte-identical copies; test checks it. |
+| `tests/relief-liquid-reaction-registry.test.mjs`, `tests/fixtures/liquid-relief-reaction-workbook-cases.json` (new) | Two workbook cases, hand case, fail-closed, warning, docs parity. |
+| `tests/engineering-calculation-core.test.mjs` | Liquid relief removed from expected-blocked list. |
 
-- Five non-curve EI AVIFF T3 SBC master families are now represented as governed candidates: geometry scores, location scores, fitting span factors, first-span limits, and between-main-lines limits.
-- All seven engineering/test artifacts are byte-identical to the branch-visible Git blobs and the focused suite passes 7/7.
-- Geometry: 35 exact Flowchart T3-3 source rows across fitting type, branch length, valve/flange category, parent schedule, and minimum SBC diameter; `LOFGEOM` is the arithmetic mean of five scores.
-- Location: 13 Flowchart T3-9/C.1.10 rows plus precedence rules; D.6 Bend 0.9 + Schedule 40 0.7 independently reproduces `LOFLOC=0.8`.
-- Table T3-1 fitting span factors: 15 exact fitting rows.
-- Tables T3-2/T3-3: eight exact SBC-size rows each.
-- D.5 independently reproduces `LOFGEOM=0.66`; D.7/D.8 independently reproduce the 0.7/0.2 minimum-span dispositions.
-- Project `CRF-4-1/.../SBC.xls` is deliberately `NOT_USED_AS_EI_SOURCE`; observed older MTD/JIP lineage and EI-documented method changes make filename similarity insufficient for authority.
-- Figures T3-1...T3-4 are explicitly excluded. No curve point, interpolation, or fit exists in this PR.
-- Controlled EI DocumentEvidence reconciliation remains `NOT_RUN / BLOCKED_ENVIRONMENT`.
-- No production SBC calculator/resolver, workflow, dependency, active-master publication, or authority promotion was added.
+## Sourced vs assumed
 
-## Exact artifact identities
+| Item | Basis |
+|---|---|
+| v = √(2ΔP/ρ), R = G·v | ITHACA F40 (G/8.05·√(ΔP/ρ)) and Rev A F56 (G/8.0498·√(ΔP/ρ)·DLF); Rev A "Theory" section (Bernoulli + momentum). 8.0498 = 3600/√(2·10⁵). |
+| No API equation | API 520 Part II covers gas/vapour only (public note in basis file). |
+| G = Gr·A/Ar | ITHACA N29, Rev A H21 |
+| DLF, discharge pressure, angle | Required inputs, no defaults; workbook 2.0, 0 bara, 45° in help |
+| ITHACA ΔP | Sheet uses gauge Dp + 1 bar (outlet as 0 bara): entered as 21 bara / 0 bara |
+| Not ported | CRF misc calc exit pressure thrust and velocity/flow modes (no source or benchmark) |
 
-```text
-geometry scores      c51598394189cdcb613cbd0876a1cd3176d99bbf
-location scores      02c6be2025b7536c784c915dc3d1b029e9b5ec37
-fitting span factors 1c21cd7c856cd9656c50aeb0c6a0d5fc1e0dd319
-first-span limits    9da7aa1b4df520ad000bae4a034da2460a899629
-between-main limits  86dd78e684c3497ae968c69abf276cc69ccb07f1
-provenance receipt   3a0823184f8bf2b698c204d5076183fa6a5ff17e
-focused test         b8ad2c430c5f01e927a0c53361874c3979604e4d
-implementation head  1e374d14e6fe442b6b6f7690278d8f566a355653
-```
+## Evidence
 
-## Source / authority state
+| Check | STATUS | ORACLE |
+|---|---|---|
+| ITHACA G exact; R within 3e-5 (8.05); Rv, Rh within 2e-4 (0.707) | PASS | Independent (workbook) |
+| Rev A G exact; R, Rh, Rv within 1e-5 (8.0498) | PASS | Independent (workbook) |
+| Hand case R = ρAjv² = ṁv | PASS | Closed form |
+| Missing DLF → INPUT_REQUIRED; PD ≥ Ps, θ > 90, barg on absolute input → fail | PASS | Behavioural |
+| Wider engineering suites | 21 FAIL, same set as main (211 vs 204 pass) | Pre-existing |
+| Real browser | NOT_RUN | No browser in runtime |
 
-Controlled source:
-```text
-repository = reallaksh19/Common
-commit     = fb549185b9b27edc2379734240320a85c5bef9f6
-path       = EI - AVIFF Guidelines 2nd Edition.pdf
-blob       = 9d3eccc56429411e17c07a579bdebbd13cb0bdc5
-size       = 10348594
-execution  = BLOCKED_ENVIRONMENT
-```
+## Highest risk
 
-Secondary EI locators used for navigation/reconciliation:
-```text
-geometry scoring     = Flowchart T3-3 printed page 74 + Appendix C
-location scoring     = Flowchart T3-9 printed page 80 + Appendix C.1.10
-fitting span factors = Table T3-1 printed page 81
-first span limits    = Table T3-2 printed page 81
-between-main limits  = Table T3-3 printed page 82
-```
+Bernoulli with no losses and the workbooks' 0 bara discharge overstate the force (conservative). The method is a workbook method with no Code equation behind it; the limitations text says so.
 
-Project workbook disposition:
-```text
-repository = reallaksh19/CRF-4-1
-commit     = 68dc8e1fa2ef67073c59b3afc56f1bf40953d535
-path       = Extended calc2/AIV FIV/SBC.xls
-blob       = 69c02f600f84647ececdbf08e1f86fc8dc3fc723
-size       = 91648
-status     = NOT_USED_AS_EI_SOURCE
-```
+## EXACT_NEXT_ACTION
 
-Authority/publication remains:
-```text
-engineeringAuthority  = NONE
-screeningAuthority    = NOT_AUTHORIZED
-designAuthority       = false
-masterValuesPublished = false
-publicationState      = CANDIDATE
-qualificationStatus   = NOT_QUALIFIED
-qualificationBlocker  = CONTROLLED_SOURCE_RECONCILIATION_REQUIRED
-```
-
-## Key source semantics retained
-
-Geometry:
-- arithmetic mean of five scores;
-- branch-length bands are non-overlapping machine bands preserving source `up to` boundaries;
-- valve/flange scoring separates `< ANSI 900` from `>= ANSI 900`;
-- between listed pipe schedules, use the lower standard schedule;
-- unknown geometry fails `NOT_READY`.
-
-Location:
-- fixed support within +/-2D overrides other location candidates;
-- otherwise select highest applicable non-fixed location score; otherwise Mid Span;
-- unknown main-line LOF yields assessment LOF 1.0 and `LOFLOC=1`;
-- known main-line LOF >=1 yields `LOFLOC=1`; otherwise average location and parent-schedule scores;
-- unknown location fails `NOT_READY`.
-
-Span rules:
-- fitting-factor handling for later maximum-span curves is `actual span / factor`;
-- fitting-factor handling for minimum-span tables is `actual span * factor`;
-- modified span below minimum => geometry component 0.7; at/above => 0.2;
-- Figures T3-1...T3-4 remain excluded and `curveDataIncluded=false`.
-
-## Validation Ledger
-
-| Check | STATUS | OBSERVATION | ORACLE | Basis / limitation |
-|---|---|---|---|---|
-| live main / PR grounding | PASS | REMOTE_EXECUTION | NONE | main unchanged at `36748e38...`; PR mergeable/draft |
-| branch-visible Git blob identities | PASS | ARTIFACT_INSPECTION | NONE | all seven SHA-1s match local validated bytes |
-| geometry/source-row recovery | PASS | SOURCE_INSPECTION | AUTHORITATIVE_REFERENCE | secondary EI copies; controlled object still pending |
-| location/rule recovery | PASS | SOURCE_INSPECTION | AUTHORITATIVE_REFERENCE | secondary EI copies |
-| T3-1/T3-2/T3-3 row recovery | PASS | SOURCE_INSPECTION | AUTHORITATIVE_REFERENCE | secondary EI copies |
-| exact-Git focused regression | PASS 7/7 | LOCAL_EXECUTION | AUTHORITATIVE_REFERENCE + IMPLEMENTATION_COUPLED | executed against local bytes whose Git blob hashes match branch blobs |
-| D.5/D.6/D.7/D.8 source examples | PASS | LOCAL_EXECUTION + SOURCE_INSPECTION | AUTHORITATIVE_REFERENCE | independent source expected values |
-| changed-file audit | PASS | REMOTE_EXECUTION | NONE | exactly report + seven planned artifacts = 8 files |
-| inline review threads | PASS | REMOTE_EXECUTION | NONE | zero threads |
-| GitHub commit status contexts | NOT_RUN | REMOTE_EXECUTION | NONE | GitHub returned zero contexts |
-| controlled DocumentEvidence reconciliation | NOT_RUN | NOT_OBSERVED | AUTHORITATIVE_REFERENCE | provider/PDF unavailable |
-| active publication / authority | NOT_APPLICABLE | NOT_OBSERVED | AUTHORITATIVE_REFERENCE | outside current scope |
-
-Numerical note: JS floating representation produced `0.6599999999999999` for the exact D.5 arithmetic; the regression uses an explicit `1e-12` representation tolerance. No source value or engineering expected value was altered.
-
-## Changed-File Ledger
-
-| File | Purpose | Engineering-sensitive | Validation |
-|---|---|---:|---|
-| `agents/PR484_workreport.md` | recovery/handover | yes | current |
-| `docs/Masters/Vibration/ei-aviff-t3-sbc-geometry-scores.candidate.csv` | Flowchart T3-3 scores | yes | PASS 7/7 |
-| `docs/Masters/Vibration/ei-aviff-t3-sbc-location-scores.candidate.csv` | T3-9/C.1.10 scores | yes | PASS 7/7 |
-| `docs/Masters/Vibration/ei-aviff-t3-sbc-fitting-span-factors.candidate.csv` | Table T3-1 | yes | PASS 7/7 |
-| `docs/Masters/Vibration/ei-aviff-t3-sbc-first-span-limits.candidate.csv` | Table T3-2 | yes | PASS 7/7 |
-| `docs/Masters/Vibration/ei-aviff-t3-sbc-between-main-lines-limits.candidate.csv` | Table T3-3 | yes | PASS 7/7 |
-| `ValidationRecords/VibrationMasters/ei-aviff-t3-sbc-non-curve-candidate-v1.json` | provenance/rules/authority | yes | PASS 7/7 |
-| `tests/vibration-t3-sbc-non-curve-candidate.test.mjs` | focused independent/replay regression | yes | PASS 7/7 |
-
-## Appendix A — Implementation Takeover Qualification
-
-`APPENDIX_A_STATUS: CURRENT`
-
-Any future mutation in #484 must re-ground and prove exact controlled source lineage without introducing curve data. The legitimate remaining mutation is controlled-source reconciliation only; T3 figure digitization belongs in a separate PR.
-
-## Next-Agent Handover
-
-Do not redo the five non-curve source families or 7/7 validation.
-Do not add Figures T3-1...T3-4 to this PR.
-If controlled EI DocumentEvidence becomes reachable, reconcile these rows/rules and update qualification state only from that evidence.
-Otherwise keep #484 draft/open/unmerged and continue with a separate figure-digitization PR.
-
-Handover readiness: `READY`.
-No merge is authorized.
+Owner reviews PR #484; on "merge", mark ready and merge with a merge commit.
