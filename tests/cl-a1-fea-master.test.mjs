@@ -54,17 +54,20 @@ test('a check receives only the inputs its own choices use',()=>{
  assert.deepEqual(F.checksUsing('pipeRo'),['Pipe wall','Clamp ring','Bolt seating','Twist slip','Shift and twist slip']);
 });
 test('R50 fill gives the pipe ring check every input, each with its source',()=>{
- for(const nps of [6,8]){
+ for(const [nps,wall,row] of [[6,7.112,27],[8,8.1788,28]]){
   const r=r50Master(r50Design(nps)),ann=F.caseFromMaster('annulus',r.values);
   assert.equal(r.ok,true);assert.deepEqual(Object.keys(ann).sort(),['E','mode','nr','nt','nu','pi','po','ri','ro']);
-  assert.equal(r.sources.pipeRo,SOURCE.drawing);assert.match(r.sources.pipeRi,/R50 FEA trial/);
-  assert.ok(Math.abs(ann.ri-.9*ann.ro)<1e-9);assert.equal(ann.po,.75);assert.equal(r.sources.pipePo,SOURCE.pressure);
-  for(const id of ['annulus','split','normal','friction','vector'])assert.equal(checkStatus(id,r.values).ready,true,id+' NPS '+nps);
-  assert.deepEqual(checkStatus('local',r.values).missing,['localLength']);
-  assert.deepEqual(checkStatus('joint',r.values).missing,['jointLength']);
-  assert.deepEqual(checkStatus('joint',{...r.values,jointLength:100}).missing,['tipDepth']);
-  assert.deepEqual(r.gaps.map(g=>g[0]),['pipeRi','localLength','jointLength','tipDepth','ear']);
+  assert.equal(r.sources.pipeRo,SOURCE.drawing);assert.match(r.sources.pipeRi,new RegExp(`'Pipe Sch'!M${row}: STD wall`));
+  assert.ok(Math.abs(ann.ri-(ann.ro-wall))<1e-9);assert.equal(ann.po,.75);assert.equal(r.sources.pipePo,SOURCE.pressure);
+  for(const id of F.CHECKS.map(c=>c[0]))assert.equal(checkStatus(id,r.values).ready,true,id+' NPS '+nps);
+  assert.equal(r.values.localLength,100);assert.equal(r.values.jointLength,100);assert.match(r.sources.localLength,/Shoe height E = 100 mm/);
+  assert.equal(r.values.tipDepth,r.values.jointDepth);assert.match(r.sources.tipDepth,/^Assumption: rectangular shoe web/);
+  assert.deepEqual(r.gaps.map(g=>g[0]),['tipDepth','ear']);
+  assert.equal(r.values.kn,3000);assert.match(r.sources.kn,/Steel-on-steel joint stiffness/);
  }
+ const big=r50Master(r50Design(42));
+ assert.equal(big.ok,true);assert.ok(Math.abs(big.values.pipeRi-(big.values.pipeRo-9.525))<1e-9);assert.match(big.sources.pipeRi,/^ASME B36.10M STD wall 0.375 in/);
+ assert.ok(!big.gaps.some(g=>g[0]==='pipeRi'));
  const r=r50Master(r50Design(8));
  assert.equal(r.values.pipeRo,109.55);assert.equal(r.values.clampRi,110.3);assert.equal(r.values.localLimit,245);assert.equal(r.sources.localLimit,SOURCE.limit);
  assert.equal(r50Master({bands:[{}]}).ok,false);
@@ -75,7 +78,7 @@ test('the R50-filled cases solve with the unchanged solvers',()=>{
  const ann=solvers.annulus(F.caseFromMaster('annulus',m));assert.ok(ann.peakVM>0&&ann.residual<1e-8);
 });
 test('All inputs and its modules ship identically in both workspace copies',async()=>{
- for(const f of ['fea-master-fields.mjs','fea-master-r50.mjs','fea-master-view.mjs','benchmark-template-links.mjs','continuum-fea-view.mjs','split-continuum-view.mjs','contact-continuum-view.mjs']){
+ for(const f of ['fea-master-fields.mjs','fea-master-r50.mjs','fea-master-sourced.mjs','fea-master-view.mjs','benchmark-template-links.mjs','continuum-fea-view.mjs','split-continuum-view.mjs','contact-continuum-view.mjs']){
   const path='converters/engineering-calculations/supports/cl-a1/'+f;
   assert.deepEqual(await readFile(new URL('../'+path,import.meta.url)),await readFile(new URL('../docs/'+path,import.meta.url)),f);
  }

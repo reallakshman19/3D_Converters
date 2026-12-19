@@ -8,13 +8,13 @@
   "entry": "adapters/cl-a1/index.js"
  },
  "corpus": "full",
- "cases": 237,
+ "cases": 261,
  "tally": {
-  "IDENTICAL": 194,
-  "PASS": 14,
+  "IDENTICAL": 219,
+  "PASS": 17,
   "NEAR_ZERO": 1,
-  "NOT_CONVERGED": 26,
-  "PATH_DIFFERS": 2
+  "NOT_CONVERGED": 21,
+  "PATH_DIFFERS": 3
  },
  "rows": [
   {
@@ -4209,7 +4209,7 @@
    "id": "r50-fill-nps-0.5-normal",
    "check": "normal",
    "clA1": {
-    "hash": "e9dd71c911ce76dc"
+    "hash": "421fb3e1303a44da"
    },
    "solver": "cl-normal",
    "verdict": "IDENTICAL",
@@ -4236,7 +4236,7 @@
    "id": "r50-fill-nps-0.75-normal",
    "check": "normal",
    "clA1": {
-    "hash": "ef5a67a524ac743f"
+    "hash": "15a7b25f789f7069"
    },
    "solver": "cl-normal",
    "verdict": "IDENTICAL",
@@ -4263,7 +4263,7 @@
    "id": "r50-fill-nps-1-annulus",
    "check": "annulus",
    "clA1": {
-    "hash": "91c88f055a4c29a7"
+    "hash": "de275aed2e2e8be7"
    },
    "solver": "cl-pressure",
    "verdict": "IDENTICAL",
@@ -4317,7 +4317,7 @@
    "id": "r50-fill-nps-1-normal",
    "check": "normal",
    "clA1": {
-    "hash": "9afca957e234e1a1"
+    "hash": "763d19d9cdd40dd4"
    },
    "solver": "cl-normal",
    "verdict": "IDENTICAL",
@@ -4344,7 +4344,7 @@
    "id": "r50-fill-nps-1-friction",
    "check": "friction",
    "clA1": {
-    "hash": "ae78e786ebe983ea"
+    "hash": "005fa630562cba21"
    },
    "solver": "cl-rotation",
    "verdict": "NOT_CONVERGED",
@@ -4371,7 +4371,7 @@
    "id": "r50-fill-nps-1-vector",
    "check": "vector",
    "clA1": {
-    "hash": "1952f8523d7b3430"
+    "hash": "72623ea617f02ce2"
    },
    "solver": "cl-combined",
    "verdict": "NOT_CONVERGED",
@@ -4391,20 +4391,20 @@
    "identical": 2237,
    "mismatches": 0,
    "pathDifferences": 1,
-   "maxRelativeDifference": 0.00005991683503096744,
+   "maxRelativeDifference": 0.0000063585235659957635,
    "listed": [
     {
      "path": "steps[].innerCount[1]",
-     "clA1": 14,
-     "feaCore": 19,
+     "clA1": 19,
+     "feaCore": 24,
      "limit": "within 2 iterations"
     },
     {
      "path": "steps[].capResidual[1]",
-     "clA1": 0.0001211481186387797,
-     "feaCore": 0.00006123128360781225,
-     "difference": 0.00005991683503096744,
-     "limit": "zero to the case: within 3.9e-4"
+     "clA1": 0.000012819223316159032,
+     "feaCore": 0.000006460699750163269,
+     "difference": 0.0000063585235659957635,
+     "limit": "zero to the case: within 7.1e-4"
     }
    ]
   },
@@ -4412,7 +4412,7 @@
    "id": "r50-fill-nps-1.5-annulus",
    "check": "annulus",
    "clA1": {
-    "hash": "475887a9dfe4d721"
+    "hash": "3e7c6fc7c36defcb"
    },
    "solver": "cl-pressure",
    "verdict": "IDENTICAL",
@@ -4466,7 +4466,7 @@
    "id": "r50-fill-nps-1.5-normal",
    "check": "normal",
    "clA1": {
-    "hash": "27de4a8651214338"
+    "hash": "f26f0e53df800b33"
    },
    "solver": "cl-normal",
    "verdict": "IDENTICAL",
@@ -4493,61 +4493,122 @@
    "id": "r50-fill-nps-1.5-friction",
    "check": "friction",
    "clA1": {
-    "hash": "77fe9b700ad24d8c"
+    "hash": "c1c9f0b2e3e0916e"
    },
    "solver": "cl-rotation",
-   "verdict": "NOT_CONVERGED",
+   "verdict": "PASS",
    "convergence": {
     "clA1": {
-     "converged": false,
-     "accepted": 2,
-     "steps": 3
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
     },
     "feaCore": {
-     "converged": false,
-     "accepted": 2,
-     "steps": 3
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
     }
    },
-   "values": 2618,
-   "identical": 2618,
+   "values": 5117,
+   "identical": 5101,
    "mismatches": 0,
    "pathDifferences": 0,
-   "maxRelativeDifference": 0,
+   "maxRelativeDifference": 3.469446951953614e-18,
    "listed": []
   },
   {
    "id": "r50-fill-nps-1.5-vector",
    "check": "vector",
    "clA1": {
-    "hash": "0113ed1e989cc915"
+    "hash": "f729faa4ee3f95f4"
    },
    "solver": "cl-combined",
    "verdict": "NOT_CONVERGED",
    "convergence": {
     "clA1": {
-     "converged": false,
-     "accepted": 1,
-     "steps": 2
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
     },
     "feaCore": {
      "converged": false,
-     "accepted": 1,
-     "steps": 2
+     "accepted": 4,
+     "steps": 5
     }
    },
-   "values": 2240,
-   "identical": 2238,
-   "mismatches": 0,
+   "values": 1360,
+   "identical": 1358,
+   "mismatches": 32,
    "pathDifferences": 0,
-   "maxRelativeDifference": 8.492552432235075e-13,
-   "listed": []
+   "maxRelativeDifference": 0,
+   "listed": [
+    {
+     "path": "steps[].rotation",
+     "clA1": 6,
+     "feaCore": 5,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].axial",
+     "clA1": 6,
+     "feaCore": 5,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].outer",
+     "clA1": 6,
+     "feaCore": 5,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].innerCount",
+     "clA1": 6,
+     "feaCore": 5,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].capResidual",
+     "clA1": 6,
+     "feaCore": 5,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].residual",
+     "clA1": 6,
+     "feaCore": 4,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].normal",
+     "clA1": 6,
+     "feaCore": 4,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].torque",
+     "clA1": 6,
+     "feaCore": 4,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].driveMoment",
+     "clA1": 6,
+     "feaCore": 4,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].interfaceMomentDefect",
+     "clA1": 6,
+     "feaCore": 4,
+     "limit": "same length"
+    }
+   ]
   },
   {
    "id": "r50-fill-nps-2-annulus",
    "check": "annulus",
    "clA1": {
-    "hash": "2e822bff4eea530a"
+    "hash": "5a2319e9060cb1ba"
    },
    "solver": "cl-pressure",
    "verdict": "IDENTICAL",
@@ -4601,7 +4662,7 @@
    "id": "r50-fill-nps-2-normal",
    "check": "normal",
    "clA1": {
-    "hash": "3e089dc161e91ee5"
+    "hash": "9b2f8219bc23659b"
    },
    "solver": "cl-normal",
    "verdict": "IDENTICAL",
@@ -4628,69 +4689,122 @@
    "id": "r50-fill-nps-2-friction",
    "check": "friction",
    "clA1": {
-    "hash": "ff3634b4164d4a5d"
+    "hash": "09672c2293fd4f1c"
    },
    "solver": "cl-rotation",
-   "verdict": "NOT_CONVERGED",
+   "verdict": "PASS",
    "convergence": {
     "clA1": {
-     "converged": false,
-     "accepted": 2,
-     "steps": 3
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
     },
     "feaCore": {
-     "converged": false,
-     "accepted": 2,
-     "steps": 3
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
     }
    },
-   "values": 2618,
-   "identical": 2618,
+   "values": 5117,
+   "identical": 5099,
    "mismatches": 0,
    "pathDifferences": 0,
-   "maxRelativeDifference": 0,
+   "maxRelativeDifference": 6.938893903907228e-18,
    "listed": []
   },
   {
    "id": "r50-fill-nps-2-vector",
    "check": "vector",
    "clA1": {
-    "hash": "acd960c13175d2f6"
+    "hash": "81aa16b7288d04e9"
    },
    "solver": "cl-combined",
-   "verdict": "NOT_CONVERGED",
+   "verdict": "PATH_DIFFERS",
    "convergence": {
     "clA1": {
-     "converged": false,
-     "accepted": 1,
-     "steps": 2
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
     },
     "feaCore": {
-     "converged": false,
-     "accepted": 1,
-     "steps": 2
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
     }
    },
-   "values": 2240,
-   "identical": 2237,
+   "values": 6604,
+   "identical": 4141,
    "mismatches": 0,
-   "pathDifferences": 0,
-   "maxRelativeDifference": 0.00003672494582369056,
+   "pathDifferences": 1,
+   "maxRelativeDifference": 8.526097454732313e-12,
    "listed": [
     {
-     "path": "steps[].capResidual[1]",
-     "clA1": 0.00007436347445032256,
-     "feaCore": 0.000037638528626632,
-     "difference": 0.00003672494582369056,
-     "limit": "zero to the case: within 2.4e-4"
+     "path": "steps[].innerCount[2]",
+     "clA1": 4,
+     "feaCore": 7,
+     "limit": "within 2 iterations"
     }
    ]
+  },
+  {
+   "id": "r50-fill-nps-2-local",
+   "check": "local",
+   "clA1": {
+    "hash": "5458ba6ff6d5b22d"
+   },
+   "solver": "cl-local",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 35915,
+   "identical": 35915,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-2-joint",
+   "check": "joint",
+   "clA1": {
+    "hash": "557dc0b677b6af27"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19226,
+   "identical": 19226,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
   },
   {
    "id": "r50-fill-nps-3-annulus",
    "check": "annulus",
    "clA1": {
-    "hash": "5608b25d7026de8c"
+    "hash": "26a02decfe2ef114"
    },
    "solver": "cl-pressure",
    "verdict": "IDENTICAL",
@@ -4744,7 +4858,7 @@
    "id": "r50-fill-nps-3-normal",
    "check": "normal",
    "clA1": {
-    "hash": "f076c6c0cff1415a"
+    "hash": "2c6ad756174dba3e"
    },
    "solver": "cl-normal",
    "verdict": "IDENTICAL",
@@ -4771,61 +4885,176 @@
    "id": "r50-fill-nps-3-friction",
    "check": "friction",
    "clA1": {
-    "hash": "415fd66dea7a9dab"
+    "hash": "948efcc0ed72f0ce"
    },
    "solver": "cl-rotation",
-   "verdict": "NOT_CONVERGED",
+   "verdict": "PASS",
    "convergence": {
     "clA1": {
-     "converged": false,
-     "accepted": 1,
-     "steps": 2
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
     },
     "feaCore": {
-     "converged": false,
-     "accepted": 1,
-     "steps": 2
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
     }
    },
-   "values": 1992,
-   "identical": 1992,
+   "values": 5117,
+   "identical": 4674,
    "mismatches": 0,
    "pathDifferences": 0,
-   "maxRelativeDifference": 0,
+   "maxRelativeDifference": 2.9466264612286364e-11,
    "listed": []
   },
   {
    "id": "r50-fill-nps-3-vector",
    "check": "vector",
    "clA1": {
-    "hash": "19f913acdeb11b5f"
+    "hash": "551e075afeb80e12"
    },
    "solver": "cl-combined",
    "verdict": "NOT_CONVERGED",
    "convergence": {
     "clA1": {
      "converged": false,
-     "accepted": 1,
-     "steps": 2
+     "accepted": 2,
+     "steps": 3
     },
     "feaCore": {
-     "converged": false,
-     "accepted": 1,
-     "steps": 2
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
     }
    },
-   "values": 2240,
-   "identical": 2238,
+   "values": 1360,
+   "identical": 1358,
+   "mismatches": 32,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": [
+    {
+     "path": "steps[].rotation",
+     "clA1": 3,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].axial",
+     "clA1": 3,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].outer",
+     "clA1": 3,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].innerCount",
+     "clA1": 3,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].capResidual",
+     "clA1": 3,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].residual",
+     "clA1": 2,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].normal",
+     "clA1": 2,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].torque",
+     "clA1": 2,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].driveMoment",
+     "clA1": 2,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].interfaceMomentDefect",
+     "clA1": 2,
+     "feaCore": 6,
+     "limit": "same length"
+    }
+   ]
+  },
+  {
+   "id": "r50-fill-nps-3-local",
+   "check": "local",
+   "clA1": {
+    "hash": "6c107a8519921d57"
+   },
+   "solver": "cl-local",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 35915,
+   "identical": 35915,
    "mismatches": 0,
    "pathDifferences": 0,
-   "maxRelativeDifference": 5.899130467966474e-14,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-3-joint",
+   "check": "joint",
+   "clA1": {
+    "hash": "11cbd729c73c6006"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19226,
+   "identical": 19226,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
    "listed": []
   },
   {
    "id": "r50-fill-nps-4-annulus",
    "check": "annulus",
    "clA1": {
-    "hash": "cab01ceaae5a752d"
+    "hash": "63559e10132f8b7d"
    },
    "solver": "cl-pressure",
    "verdict": "IDENTICAL",
@@ -4879,7 +5108,7 @@
    "id": "r50-fill-nps-4-normal",
    "check": "normal",
    "clA1": {
-    "hash": "4e28d0befb4c1387"
+    "hash": "aaff8c70e4941f36"
    },
    "solver": "cl-normal",
    "verdict": "IDENTICAL",
@@ -4906,81 +5135,176 @@
    "id": "r50-fill-nps-4-friction",
    "check": "friction",
    "clA1": {
-    "hash": "36a41c6666365947"
+    "hash": "051a6ecd63fccaeb"
    },
    "solver": "cl-rotation",
-   "verdict": "NOT_CONVERGED",
+   "verdict": "PASS",
    "convergence": {
     "clA1": {
-     "converged": false,
-     "accepted": 1,
-     "steps": 2
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
     },
     "feaCore": {
-     "converged": false,
-     "accepted": 1,
-     "steps": 2
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
     }
    },
-   "values": 1992,
-   "identical": 1992,
+   "values": 5117,
+   "identical": 5095,
    "mismatches": 0,
    "pathDifferences": 0,
-   "maxRelativeDifference": 0,
+   "maxRelativeDifference": 1.3877787807814457e-17,
    "listed": []
   },
   {
    "id": "r50-fill-nps-4-vector",
    "check": "vector",
    "clA1": {
-    "hash": "91f12c8b81f09880"
+    "hash": "acc729e70ff959bc"
    },
    "solver": "cl-combined",
    "verdict": "NOT_CONVERGED",
    "convergence": {
     "clA1": {
      "converged": false,
-     "accepted": 1,
-     "steps": 2
+     "accepted": 2,
+     "steps": 3
     },
     "feaCore": {
-     "converged": false,
-     "accepted": 1,
-     "steps": 2
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
     }
    },
-   "values": 2240,
-   "identical": 2237,
-   "mismatches": 0,
-   "pathDifferences": 2,
-   "maxRelativeDifference": 0.00033842251066681516,
+   "values": 1360,
+   "identical": 1358,
+   "mismatches": 32,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
    "listed": [
     {
-     "path": "steps[].outer[1]",
-     "clA1": 9,
+     "path": "steps[].rotation",
+     "clA1": 3,
      "feaCore": 6,
-     "limit": "within 2 iterations"
+     "limit": "same length"
     },
     {
-     "path": "steps[].innerCount[1]",
-     "clA1": 25,
-     "feaCore": 18,
-     "limit": "within 2 iterations"
+     "path": "steps[].axial",
+     "clA1": 3,
+     "feaCore": 6,
+     "limit": "same length"
     },
     {
-     "path": "steps[].capResidual[1]",
-     "clA1": 0.000052271081769541904,
-     "feaCore": 0.00039069359243635703,
-     "difference": 0.00033842251066681516,
-     "limit": "zero to the case: within 4.0e-4"
+     "path": "steps[].outer",
+     "clA1": 3,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].innerCount",
+     "clA1": 3,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].capResidual",
+     "clA1": 3,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].residual",
+     "clA1": 2,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].normal",
+     "clA1": 2,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].torque",
+     "clA1": 2,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].driveMoment",
+     "clA1": 2,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].interfaceMomentDefect",
+     "clA1": 2,
+     "feaCore": 6,
+     "limit": "same length"
     }
    ]
+  },
+  {
+   "id": "r50-fill-nps-4-local",
+   "check": "local",
+   "clA1": {
+    "hash": "190a9a0fa9c3f544"
+   },
+   "solver": "cl-local",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 35915,
+   "identical": 35915,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-4-joint",
+   "check": "joint",
+   "clA1": {
+    "hash": "e8487efe002a03e6"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19226,
+   "identical": 19226,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
   },
   {
    "id": "r50-fill-nps-6-annulus",
    "check": "annulus",
    "clA1": {
-    "hash": "dcda4a26bf9f5845"
+    "hash": "fd4d523844a45c85"
    },
    "solver": "cl-pressure",
    "verdict": "IDENTICAL",
@@ -5034,18 +5358,18 @@
    "id": "r50-fill-nps-6-normal",
    "check": "normal",
    "clA1": {
-    "hash": "7062adad3288161d"
+    "hash": "c7150e70f9a129c6"
    },
    "solver": "cl-normal",
-   "verdict": "NOT_CONVERGED",
+   "verdict": "IDENTICAL",
    "convergence": {
     "clA1": {
-     "converged": false,
+     "converged": true,
      "accepted": null,
      "steps": null
     },
     "feaCore": {
-     "converged": false,
+     "converged": true,
      "accepted": null,
      "steps": null
     }
@@ -5061,75 +5385,176 @@
    "id": "r50-fill-nps-6-friction",
    "check": "friction",
    "clA1": {
-    "hash": "c046aa87e7722b09"
+    "hash": "83220d758b926f29"
    },
    "solver": "cl-rotation",
-   "verdict": "NOT_CONVERGED",
+   "verdict": "PASS",
    "convergence": {
     "clA1": {
-     "converged": false,
-     "accepted": 1,
-     "steps": 2
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
     },
     "feaCore": {
-     "converged": false,
-     "accepted": 1,
-     "steps": 2
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
     }
    },
-   "values": 1992,
-   "identical": 1992,
+   "values": 5117,
+   "identical": 5096,
    "mismatches": 0,
    "pathDifferences": 0,
-   "maxRelativeDifference": 0,
+   "maxRelativeDifference": 1.3877787807814457e-17,
    "listed": []
   },
   {
    "id": "r50-fill-nps-6-vector",
    "check": "vector",
    "clA1": {
-    "hash": "7156e3ca0b147e94"
+    "hash": "30f11050d18ede3f"
    },
    "solver": "cl-combined",
    "verdict": "NOT_CONVERGED",
    "convergence": {
     "clA1": {
      "converged": false,
-     "accepted": 1,
-     "steps": 2
+     "accepted": 3,
+     "steps": 4
     },
     "feaCore": {
      "converged": false,
-     "accepted": 1,
-     "steps": 2
+     "accepted": 5,
+     "steps": 6
     }
    },
-   "values": 2240,
-   "identical": 2237,
-   "mismatches": 0,
-   "pathDifferences": 1,
-   "maxRelativeDifference": 0.0001033504729764836,
+   "values": 1361,
+   "identical": 1360,
+   "mismatches": 30,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
    "listed": [
     {
-     "path": "steps[].innerCount[1]",
-     "clA1": 27,
-     "feaCore": 22,
-     "limit": "within 2 iterations"
+     "path": "steps[].rotation",
+     "clA1": 4,
+     "feaCore": 6,
+     "limit": "same length"
     },
     {
-     "path": "steps[].capResidual[1]",
-     "clA1": 0.00003747008346866656,
-     "feaCore": 0.00014082055644515015,
-     "difference": 0.0001033504729764836,
-     "limit": "zero to the case: within 3.4e-4"
+     "path": "steps[].axial",
+     "clA1": 4,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].outer",
+     "clA1": 4,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].innerCount",
+     "clA1": 4,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].capResidual",
+     "clA1": 4,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].residual",
+     "clA1": 3,
+     "feaCore": 5,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].normal",
+     "clA1": 3,
+     "feaCore": 5,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].torque",
+     "clA1": 3,
+     "feaCore": 5,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].driveMoment",
+     "clA1": 3,
+     "feaCore": 5,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].interfaceMomentDefect",
+     "clA1": 3,
+     "feaCore": 5,
+     "limit": "same length"
     }
    ]
+  },
+  {
+   "id": "r50-fill-nps-6-local",
+   "check": "local",
+   "clA1": {
+    "hash": "190a9a0fa9c3f544"
+   },
+   "solver": "cl-local",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 35915,
+   "identical": 35915,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-6-joint",
+   "check": "joint",
+   "clA1": {
+    "hash": "e8487efe002a03e6"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19226,
+   "identical": 19226,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
   },
   {
    "id": "r50-fill-nps-8-annulus",
    "check": "annulus",
    "clA1": {
-    "hash": "c201f4c667885ad2"
+    "hash": "0f927fa674e86f02"
    },
    "solver": "cl-pressure",
    "verdict": "IDENTICAL",
@@ -5183,7 +5608,7 @@
    "id": "r50-fill-nps-8-normal",
    "check": "normal",
    "clA1": {
-    "hash": "0c62e2540b085352"
+    "hash": "e1c6134632af1dd5"
    },
    "solver": "cl-normal",
    "verdict": "IDENTICAL",
@@ -5210,68 +5635,176 @@
    "id": "r50-fill-nps-8-friction",
    "check": "friction",
    "clA1": {
-    "hash": "c756ea3425dd3ed4"
+    "hash": "1e8a093526c144d7"
    },
    "solver": "cl-rotation",
-   "verdict": "NOT_CONVERGED",
+   "verdict": "PASS",
    "convergence": {
     "clA1": {
-     "converged": false,
-     "accepted": 1,
-     "steps": 2
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
     },
     "feaCore": {
-     "converged": false,
-     "accepted": 1,
-     "steps": 2
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
     }
    },
-   "values": 1992,
-   "identical": 1992,
+   "values": 5117,
+   "identical": 5092,
    "mismatches": 0,
    "pathDifferences": 0,
-   "maxRelativeDifference": 0,
+   "maxRelativeDifference": 2.7755575615628914e-17,
    "listed": []
   },
   {
    "id": "r50-fill-nps-8-vector",
    "check": "vector",
    "clA1": {
-    "hash": "2a2efb35e4cd9241"
+    "hash": "39a6b479805b5d92"
    },
    "solver": "cl-combined",
    "verdict": "NOT_CONVERGED",
    "convergence": {
     "clA1": {
      "converged": false,
-     "accepted": 1,
-     "steps": 2
+     "accepted": 2,
+     "steps": 3
     },
     "feaCore": {
      "converged": false,
-     "accepted": 1,
-     "steps": 2
+     "accepted": 3,
+     "steps": 4
     }
    },
-   "values": 2240,
-   "identical": 2238,
-   "mismatches": 0,
-   "pathDifferences": 1,
-   "maxRelativeDifference": 6.164556088901832e-12,
+   "values": 1361,
+   "identical": 1360,
+   "mismatches": 30,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
    "listed": [
     {
-     "path": "steps[].innerCount[1]",
-     "clA1": 11,
-     "feaCore": 14,
-     "limit": "within 2 iterations"
+     "path": "steps[].rotation",
+     "clA1": 3,
+     "feaCore": 4,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].axial",
+     "clA1": 3,
+     "feaCore": 4,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].outer",
+     "clA1": 3,
+     "feaCore": 4,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].innerCount",
+     "clA1": 3,
+     "feaCore": 4,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].capResidual",
+     "clA1": 3,
+     "feaCore": 4,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].residual",
+     "clA1": 2,
+     "feaCore": 3,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].normal",
+     "clA1": 2,
+     "feaCore": 3,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].torque",
+     "clA1": 2,
+     "feaCore": 3,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].driveMoment",
+     "clA1": 2,
+     "feaCore": 3,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].interfaceMomentDefect",
+     "clA1": 2,
+     "feaCore": 3,
+     "limit": "same length"
     }
    ]
+  },
+  {
+   "id": "r50-fill-nps-8-local",
+   "check": "local",
+   "clA1": {
+    "hash": "82a89adadbfa03c5"
+   },
+   "solver": "cl-local",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 35915,
+   "identical": 35915,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-8-joint",
+   "check": "joint",
+   "clA1": {
+    "hash": "7f27f024097826e4"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19226,
+   "identical": 19226,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
   },
   {
    "id": "r50-fill-nps-10-annulus",
    "check": "annulus",
    "clA1": {
-    "hash": "02dae212518c9ef3"
+    "hash": "b81fcfdc826da81c"
    },
    "solver": "cl-pressure",
    "verdict": "IDENTICAL",
@@ -5325,7 +5858,7 @@
    "id": "r50-fill-nps-10-normal",
    "check": "normal",
    "clA1": {
-    "hash": "ebd8758bd0779aea"
+    "hash": "dcc898129833f241"
    },
    "solver": "cl-normal",
    "verdict": "IDENTICAL",
@@ -5352,95 +5885,284 @@
    "id": "r50-fill-nps-10-friction",
    "check": "friction",
    "clA1": {
-    "hash": "ebe6efe449f1f78c"
+    "hash": "ed29ac06ed8cde2d"
    },
    "solver": "cl-rotation",
    "verdict": "NOT_CONVERGED",
    "convergence": {
     "clA1": {
      "converged": false,
-     "accepted": 4,
-     "steps": 5
+     "accepted": 2,
+     "steps": 3
     },
     "feaCore": {
-     "converged": true,
-     "accepted": 6,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3
+    }
+   },
+   "values": 2618,
+   "identical": 2618,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-10-vector",
+   "check": "vector",
+   "clA1": {
+    "hash": "bb957443181beae4"
+   },
+   "solver": "cl-combined",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 2,
+     "steps": 3
+    },
+    "feaCore": {
+     "converged": false,
+     "accepted": 5,
      "steps": 6
     }
    },
    "values": 1361,
-   "identical": 1358,
+   "identical": 1360,
    "mismatches": 30,
    "pathDifferences": 0,
    "maxRelativeDifference": 0,
    "listed": [
     {
      "path": "steps[].rotation",
-     "clA1": 5,
+     "clA1": 3,
+     "feaCore": 6,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].axial",
+     "clA1": 3,
      "feaCore": 6,
      "limit": "same length"
     },
     {
      "path": "steps[].outer",
-     "clA1": 5,
+     "clA1": 3,
      "feaCore": 6,
      "limit": "same length"
     },
     {
      "path": "steps[].innerCount",
-     "clA1": 5,
+     "clA1": 3,
      "feaCore": 6,
      "limit": "same length"
     },
     {
      "path": "steps[].capResidual",
-     "clA1": 5,
+     "clA1": 3,
      "feaCore": 6,
      "limit": "same length"
     },
     {
      "path": "steps[].residual",
-     "clA1": 4,
-     "feaCore": 6,
+     "clA1": 2,
+     "feaCore": 5,
      "limit": "same length"
     },
     {
      "path": "steps[].normal",
-     "clA1": 4,
-     "feaCore": 6,
+     "clA1": 2,
+     "feaCore": 5,
      "limit": "same length"
     },
     {
      "path": "steps[].torque",
-     "clA1": 4,
-     "feaCore": 6,
+     "clA1": 2,
+     "feaCore": 5,
      "limit": "same length"
     },
     {
      "path": "steps[].driveMoment",
-     "clA1": 4,
-     "feaCore": 6,
+     "clA1": 2,
+     "feaCore": 5,
      "limit": "same length"
     },
     {
      "path": "steps[].interfaceMomentDefect",
-     "clA1": 4,
-     "feaCore": 6,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].sliding",
-     "clA1": 4,
-     "feaCore": 6,
+     "clA1": 2,
+     "feaCore": 5,
      "limit": "same length"
     }
    ]
   },
   {
-   "id": "r50-fill-nps-10-vector",
+   "id": "r50-fill-nps-10-local",
+   "check": "local",
+   "clA1": {
+    "hash": "82a89adadbfa03c5"
+   },
+   "solver": "cl-local",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 35915,
+   "identical": 35915,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-10-joint",
+   "check": "joint",
+   "clA1": {
+    "hash": "7f27f024097826e4"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19226,
+   "identical": 19226,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-12-annulus",
+   "check": "annulus",
+   "clA1": {
+    "hash": "abe836c6091b2af2"
+   },
+   "solver": "cl-pressure",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22669,
+   "identical": 22669,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-12-split",
+   "check": "split",
+   "clA1": {
+    "hash": "85e6c4023a7089da"
+   },
+   "solver": "cl-split",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22781,
+   "identical": 22781,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-12-normal",
+   "check": "normal",
+   "clA1": {
+    "hash": "6822e8cb9f98b136"
+   },
+   "solver": "cl-normal",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 1513,
+   "identical": 1513,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-12-friction",
+   "check": "friction",
+   "clA1": {
+    "hash": "f8df0052543d34d1"
+   },
+   "solver": "cl-rotation",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 2,
+     "steps": 3
+    },
+    "feaCore": {
+     "converged": false,
+     "accepted": 2,
+     "steps": 3
+    }
+   },
+   "values": 2618,
+   "identical": 2618,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-12-vector",
    "check": "vector",
    "clA1": {
-    "hash": "28213626ca60549b"
+    "hash": "ec1e880c69e0ac3b"
    },
    "solver": "cl-combined",
    "verdict": "NOT_CONVERGED",
@@ -5525,10 +6247,64 @@
    ]
   },
   {
-   "id": "r50-fill-nps-12-annulus",
+   "id": "r50-fill-nps-12-local",
+   "check": "local",
+   "clA1": {
+    "hash": "8d6ce68165b9948c"
+   },
+   "solver": "cl-local",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 35915,
+   "identical": 35915,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-12-joint",
+   "check": "joint",
+   "clA1": {
+    "hash": "87b30729824bbd6c"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19226,
+   "identical": 19226,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-14-annulus",
    "check": "annulus",
    "clA1": {
-    "hash": "77ca4836a266219a"
+    "hash": "67465c0cbe7f1d11"
    },
    "solver": "cl-pressure",
    "verdict": "IDENTICAL",
@@ -5552,10 +6328,10 @@
    "listed": []
   },
   {
-   "id": "r50-fill-nps-12-split",
+   "id": "r50-fill-nps-14-split",
    "check": "split",
    "clA1": {
-    "hash": "85e6c4023a7089da"
+    "hash": "1ca656b871de8b47"
    },
    "solver": "cl-split",
    "verdict": "IDENTICAL",
@@ -5579,10 +6355,10 @@
    "listed": []
   },
   {
-   "id": "r50-fill-nps-12-normal",
+   "id": "r50-fill-nps-14-normal",
    "check": "normal",
    "clA1": {
-    "hash": "e114f548aff1116c"
+    "hash": "80340d65c037e63e"
    },
    "solver": "cl-normal",
    "verdict": "IDENTICAL",
@@ -5606,10 +6382,260 @@
    "listed": []
   },
   {
-   "id": "r50-fill-nps-12-friction",
+   "id": "r50-fill-nps-14-friction",
    "check": "friction",
    "clA1": {
-    "hash": "981d153992c24489"
+    "hash": "790fcdad7dcf8c18"
+   },
+   "solver": "cl-rotation",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 2,
+     "steps": 3
+    },
+    "feaCore": {
+     "converged": false,
+     "accepted": 2,
+     "steps": 3
+    }
+   },
+   "values": 2618,
+   "identical": 2618,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-14-vector",
+   "check": "vector",
+   "clA1": {
+    "hash": "5ea339e5436a9912"
+   },
+   "solver": "cl-combined",
+   "verdict": "NOT_CONVERGED",
+   "convergence": {
+    "clA1": {
+     "converged": false,
+     "accepted": 2,
+     "steps": 3
+    },
+    "feaCore": {
+     "converged": false,
+     "accepted": 4,
+     "steps": 5
+    }
+   },
+   "values": 1361,
+   "identical": 1360,
+   "mismatches": 30,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": [
+    {
+     "path": "steps[].rotation",
+     "clA1": 3,
+     "feaCore": 5,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].axial",
+     "clA1": 3,
+     "feaCore": 5,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].outer",
+     "clA1": 3,
+     "feaCore": 5,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].innerCount",
+     "clA1": 3,
+     "feaCore": 5,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].capResidual",
+     "clA1": 3,
+     "feaCore": 5,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].residual",
+     "clA1": 2,
+     "feaCore": 4,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].normal",
+     "clA1": 2,
+     "feaCore": 4,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].torque",
+     "clA1": 2,
+     "feaCore": 4,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].driveMoment",
+     "clA1": 2,
+     "feaCore": 4,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].interfaceMomentDefect",
+     "clA1": 2,
+     "feaCore": 4,
+     "limit": "same length"
+    }
+   ]
+  },
+  {
+   "id": "r50-fill-nps-14-local",
+   "check": "local",
+   "clA1": {
+    "hash": "6a56522c5e000df7"
+   },
+   "solver": "cl-local",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 35915,
+   "identical": 35915,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-14-joint",
+   "check": "joint",
+   "clA1": {
+    "hash": "4b82c741dfd4c890"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19226,
+   "identical": 19226,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-16-annulus",
+   "check": "annulus",
+   "clA1": {
+    "hash": "44df3b31503d1102"
+   },
+   "solver": "cl-pressure",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22669,
+   "identical": 22669,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-16-split",
+   "check": "split",
+   "clA1": {
+    "hash": "ebca07ca56b6a1c4"
+   },
+   "solver": "cl-split",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22781,
+   "identical": 22781,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-16-normal",
+   "check": "normal",
+   "clA1": {
+    "hash": "760f737e87ccfe6a"
+   },
+   "solver": "cl-normal",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 1513,
+   "identical": 1513,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-16-friction",
+   "check": "friction",
+   "clA1": {
+    "hash": "904263517473bad3"
    },
    "solver": "cl-rotation",
    "verdict": "PASS",
@@ -5626,17 +6652,17 @@
     }
    },
    "values": 5117,
-   "identical": 5079,
+   "identical": 5088,
    "mismatches": 0,
    "pathDifferences": 0,
-   "maxRelativeDifference": 2.3909180649841533e-16,
+   "maxRelativeDifference": 2.7755575615628914e-17,
    "listed": []
   },
   {
-   "id": "r50-fill-nps-12-vector",
+   "id": "r50-fill-nps-16-vector",
    "check": "vector",
    "clA1": {
-    "hash": "76ada17706f127bc"
+    "hash": "f853ccc4872c4e14"
    },
    "solver": "cl-combined",
    "verdict": "NOT_CONVERGED",
@@ -5721,10 +6747,64 @@
    ]
   },
   {
-   "id": "r50-fill-nps-14-annulus",
+   "id": "r50-fill-nps-16-local",
+   "check": "local",
+   "clA1": {
+    "hash": "61640462be5ec203"
+   },
+   "solver": "cl-local",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 35915,
+   "identical": 35915,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-16-joint",
+   "check": "joint",
+   "clA1": {
+    "hash": "a0765882fff4ef51"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19226,
+   "identical": 19226,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-18-annulus",
    "check": "annulus",
    "clA1": {
-    "hash": "f476d08983b2267c"
+    "hash": "df348937ab3ccebb"
    },
    "solver": "cl-pressure",
    "verdict": "IDENTICAL",
@@ -5748,10 +6828,10 @@
    "listed": []
   },
   {
-   "id": "r50-fill-nps-14-split",
+   "id": "r50-fill-nps-18-split",
    "check": "split",
    "clA1": {
-    "hash": "1ca656b871de8b47"
+    "hash": "0eb29cb9ee5b2c1f"
    },
    "solver": "cl-split",
    "verdict": "IDENTICAL",
@@ -5775,10 +6855,10 @@
    "listed": []
   },
   {
-   "id": "r50-fill-nps-14-normal",
+   "id": "r50-fill-nps-18-normal",
    "check": "normal",
    "clA1": {
-    "hash": "dfd486067a7c004b"
+    "hash": "170ab3179eb22416"
    },
    "solver": "cl-normal",
    "verdict": "IDENTICAL",
@@ -5802,37 +6882,44 @@
    "listed": []
   },
   {
-   "id": "r50-fill-nps-14-friction",
+   "id": "r50-fill-nps-18-friction",
    "check": "friction",
    "clA1": {
-    "hash": "f1e729a1940c7d10"
+    "hash": "1882b45dca3e9d05"
    },
    "solver": "cl-rotation",
-   "verdict": "NOT_CONVERGED",
+   "verdict": "PATH_DIFFERS",
    "convergence": {
     "clA1": {
-     "converged": false,
-     "accepted": 4,
-     "steps": 5
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
     },
     "feaCore": {
-     "converged": false,
-     "accepted": 4,
-     "steps": 5
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
     }
    },
-   "values": 3870,
-   "identical": 3855,
+   "values": 5117,
+   "identical": 4251,
    "mismatches": 0,
-   "pathDifferences": 0,
-   "maxRelativeDifference": 2.7755575615628914e-17,
-   "listed": []
+   "pathDifferences": 1,
+   "maxRelativeDifference": 7.143296306531208e-10,
+   "listed": [
+    {
+     "path": "steps[].innerCount[4]",
+     "clA1": 3,
+     "feaCore": 6,
+     "limit": "within 2 iterations"
+    }
+   ]
   },
   {
-   "id": "r50-fill-nps-14-vector",
+   "id": "r50-fill-nps-18-vector",
    "check": "vector",
    "clA1": {
-    "hash": "81e3070ed7aae975"
+    "hash": "37c4e51aa75f808a"
    },
    "solver": "cl-combined",
    "verdict": "NOT_CONVERGED",
@@ -5917,12 +7004,12 @@
    ]
   },
   {
-   "id": "r50-fill-nps-16-annulus",
-   "check": "annulus",
+   "id": "r50-fill-nps-18-local",
+   "check": "local",
    "clA1": {
-    "hash": "b3b49c18b2575322"
+    "hash": "22313826ff5d0eb6"
    },
-   "solver": "cl-pressure",
+   "solver": "cl-local",
    "verdict": "IDENTICAL",
    "convergence": {
     "clA1": {
@@ -5936,20 +7023,20 @@
      "steps": null
     }
    },
-   "values": 22669,
-   "identical": 22669,
+   "values": 35915,
+   "identical": 35915,
    "mismatches": 0,
    "pathDifferences": 0,
    "maxRelativeDifference": 0,
    "listed": []
   },
   {
-   "id": "r50-fill-nps-16-split",
-   "check": "split",
+   "id": "r50-fill-nps-18-joint",
+   "check": "joint",
    "clA1": {
-    "hash": "ebca07ca56b6a1c4"
+    "hash": "80e152f30c8b5c15"
    },
-   "solver": "cl-split",
+   "solver": "cl-joint",
    "verdict": "IDENTICAL",
    "convergence": {
     "clA1": {
@@ -5963,356 +7050,18 @@
      "steps": null
     }
    },
-   "values": 22781,
-   "identical": 22781,
+   "values": 19226,
+   "identical": 19226,
    "mismatches": 0,
    "pathDifferences": 0,
    "maxRelativeDifference": 0,
    "listed": []
-  },
-  {
-   "id": "r50-fill-nps-16-normal",
-   "check": "normal",
-   "clA1": {
-    "hash": "ef362fb43da55210"
-   },
-   "solver": "cl-normal",
-   "verdict": "IDENTICAL",
-   "convergence": {
-    "clA1": {
-     "converged": true,
-     "accepted": null,
-     "steps": null
-    },
-    "feaCore": {
-     "converged": true,
-     "accepted": null,
-     "steps": null
-    }
-   },
-   "values": 1513,
-   "identical": 1513,
-   "mismatches": 0,
-   "pathDifferences": 0,
-   "maxRelativeDifference": 0,
-   "listed": []
-  },
-  {
-   "id": "r50-fill-nps-16-friction",
-   "check": "friction",
-   "clA1": {
-    "hash": "68c75c174b11982a"
-   },
-   "solver": "cl-rotation",
-   "verdict": "PASS",
-   "convergence": {
-    "clA1": {
-     "converged": true,
-     "accepted": 6,
-     "steps": 6
-    },
-    "feaCore": {
-     "converged": true,
-     "accepted": 6,
-     "steps": 6
-    }
-   },
-   "values": 5117,
-   "identical": 4253,
-   "mismatches": 0,
-   "pathDifferences": 0,
-   "maxRelativeDifference": 2.511520893830123e-10,
-   "listed": []
-  },
-  {
-   "id": "r50-fill-nps-16-vector",
-   "check": "vector",
-   "clA1": {
-    "hash": "a512005dd5dd8866"
-   },
-   "solver": "cl-combined",
-   "verdict": "NOT_CONVERGED",
-   "convergence": {
-    "clA1": {
-     "converged": false,
-     "accepted": 4,
-     "steps": 5
-    },
-    "feaCore": {
-     "converged": false,
-     "accepted": 1,
-     "steps": 2
-    }
-   },
-   "values": 1361,
-   "identical": 1360,
-   "mismatches": 30,
-   "pathDifferences": 0,
-   "maxRelativeDifference": 0,
-   "listed": [
-    {
-     "path": "steps[].rotation",
-     "clA1": 5,
-     "feaCore": 2,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].axial",
-     "clA1": 5,
-     "feaCore": 2,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].outer",
-     "clA1": 5,
-     "feaCore": 2,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].innerCount",
-     "clA1": 5,
-     "feaCore": 2,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].capResidual",
-     "clA1": 5,
-     "feaCore": 2,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].residual",
-     "clA1": 4,
-     "feaCore": 1,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].normal",
-     "clA1": 4,
-     "feaCore": 1,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].torque",
-     "clA1": 4,
-     "feaCore": 1,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].driveMoment",
-     "clA1": 4,
-     "feaCore": 1,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].interfaceMomentDefect",
-     "clA1": 4,
-     "feaCore": 1,
-     "limit": "same length"
-    }
-   ]
-  },
-  {
-   "id": "r50-fill-nps-18-annulus",
-   "check": "annulus",
-   "clA1": {
-    "hash": "67e37d68b4455c97"
-   },
-   "solver": "cl-pressure",
-   "verdict": "IDENTICAL",
-   "convergence": {
-    "clA1": {
-     "converged": true,
-     "accepted": null,
-     "steps": null
-    },
-    "feaCore": {
-     "converged": true,
-     "accepted": null,
-     "steps": null
-    }
-   },
-   "values": 22669,
-   "identical": 22669,
-   "mismatches": 0,
-   "pathDifferences": 0,
-   "maxRelativeDifference": 0,
-   "listed": []
-  },
-  {
-   "id": "r50-fill-nps-18-split",
-   "check": "split",
-   "clA1": {
-    "hash": "0eb29cb9ee5b2c1f"
-   },
-   "solver": "cl-split",
-   "verdict": "IDENTICAL",
-   "convergence": {
-    "clA1": {
-     "converged": true,
-     "accepted": null,
-     "steps": null
-    },
-    "feaCore": {
-     "converged": true,
-     "accepted": null,
-     "steps": null
-    }
-   },
-   "values": 22781,
-   "identical": 22781,
-   "mismatches": 0,
-   "pathDifferences": 0,
-   "maxRelativeDifference": 0,
-   "listed": []
-  },
-  {
-   "id": "r50-fill-nps-18-normal",
-   "check": "normal",
-   "clA1": {
-    "hash": "ffeb3e0e7730de41"
-   },
-   "solver": "cl-normal",
-   "verdict": "IDENTICAL",
-   "convergence": {
-    "clA1": {
-     "converged": true,
-     "accepted": null,
-     "steps": null
-    },
-    "feaCore": {
-     "converged": true,
-     "accepted": null,
-     "steps": null
-    }
-   },
-   "values": 1513,
-   "identical": 1513,
-   "mismatches": 0,
-   "pathDifferences": 0,
-   "maxRelativeDifference": 0,
-   "listed": []
-  },
-  {
-   "id": "r50-fill-nps-18-friction",
-   "check": "friction",
-   "clA1": {
-    "hash": "dc6cbe9a3067b422"
-   },
-   "solver": "cl-rotation",
-   "verdict": "PASS",
-   "convergence": {
-    "clA1": {
-     "converged": true,
-     "accepted": 6,
-     "steps": 6
-    },
-    "feaCore": {
-     "converged": true,
-     "accepted": 6,
-     "steps": 6
-    }
-   },
-   "values": 5117,
-   "identical": 5084,
-   "mismatches": 0,
-   "pathDifferences": 0,
-   "maxRelativeDifference": 1.8296937654626047e-16,
-   "listed": []
-  },
-  {
-   "id": "r50-fill-nps-18-vector",
-   "check": "vector",
-   "clA1": {
-    "hash": "59e868cdb6b86670"
-   },
-   "solver": "cl-combined",
-   "verdict": "NOT_CONVERGED",
-   "convergence": {
-    "clA1": {
-     "converged": false,
-     "accepted": 1,
-     "steps": 2
-    },
-    "feaCore": {
-     "converged": true,
-     "accepted": 6,
-     "steps": 6
-    }
-   },
-   "values": 1360,
-   "identical": 1358,
-   "mismatches": 32,
-   "pathDifferences": 0,
-   "maxRelativeDifference": 0,
-   "listed": [
-    {
-     "path": "steps[].rotation",
-     "clA1": 2,
-     "feaCore": 6,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].axial",
-     "clA1": 2,
-     "feaCore": 6,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].outer",
-     "clA1": 2,
-     "feaCore": 6,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].innerCount",
-     "clA1": 2,
-     "feaCore": 6,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].capResidual",
-     "clA1": 2,
-     "feaCore": 6,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].residual",
-     "clA1": 1,
-     "feaCore": 6,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].normal",
-     "clA1": 1,
-     "feaCore": 6,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].torque",
-     "clA1": 1,
-     "feaCore": 6,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].driveMoment",
-     "clA1": 1,
-     "feaCore": 6,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].interfaceMomentDefect",
-     "clA1": 1,
-     "feaCore": 6,
-     "limit": "same length"
-    }
-   ]
   },
   {
    "id": "r50-fill-nps-20-annulus",
    "check": "annulus",
    "clA1": {
-    "hash": "3f5c784f3579b069"
+    "hash": "af7478211bed4b4a"
    },
    "solver": "cl-pressure",
    "verdict": "IDENTICAL",
@@ -6366,7 +7115,7 @@
    "id": "r50-fill-nps-20-normal",
    "check": "normal",
    "clA1": {
-    "hash": "1979ddbec814fd95"
+    "hash": "b41d1a25e42d8f58"
    },
    "solver": "cl-normal",
    "verdict": "IDENTICAL",
@@ -6393,7 +7142,7 @@
    "id": "r50-fill-nps-20-friction",
    "check": "friction",
    "clA1": {
-    "hash": "4a317bc75dccd097"
+    "hash": "2bd838e41ac1c5a4"
    },
    "solver": "cl-rotation",
    "verdict": "NOT_CONVERGED",
@@ -6420,95 +7169,88 @@
    "id": "r50-fill-nps-20-vector",
    "check": "vector",
    "clA1": {
-    "hash": "4dd3a79c8df29f87"
+    "hash": "8031bd001ad47cdf"
    },
    "solver": "cl-combined",
-   "verdict": "NOT_CONVERGED",
+   "verdict": "PASS",
    "convergence": {
     "clA1": {
-     "converged": false,
-     "accepted": 4,
-     "steps": 5
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
     },
     "feaCore": {
-     "converged": false,
-     "accepted": 1,
-     "steps": 2
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
     }
    },
-   "values": 1361,
-   "identical": 1360,
-   "mismatches": 30,
+   "values": 6604,
+   "identical": 3523,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 6.59124616570445e-11,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-20-local",
+   "check": "local",
+   "clA1": {
+    "hash": "5b9dc96916661abb"
+   },
+   "solver": "cl-local",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 35915,
+   "identical": 35915,
+   "mismatches": 0,
    "pathDifferences": 0,
    "maxRelativeDifference": 0,
-   "listed": [
-    {
-     "path": "steps[].rotation",
-     "clA1": 5,
-     "feaCore": 2,
-     "limit": "same length"
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-20-joint",
+   "check": "joint",
+   "clA1": {
+    "hash": "b31ba4aef08b8129"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
     },
-    {
-     "path": "steps[].axial",
-     "clA1": 5,
-     "feaCore": 2,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].outer",
-     "clA1": 5,
-     "feaCore": 2,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].innerCount",
-     "clA1": 5,
-     "feaCore": 2,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].capResidual",
-     "clA1": 5,
-     "feaCore": 2,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].residual",
-     "clA1": 4,
-     "feaCore": 1,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].normal",
-     "clA1": 4,
-     "feaCore": 1,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].torque",
-     "clA1": 4,
-     "feaCore": 1,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].driveMoment",
-     "clA1": 4,
-     "feaCore": 1,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].interfaceMomentDefect",
-     "clA1": 4,
-     "feaCore": 1,
-     "limit": "same length"
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
     }
-   ]
+   },
+   "values": 19226,
+   "identical": 19226,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
   },
   {
    "id": "r50-fill-nps-24-annulus",
    "check": "annulus",
    "clA1": {
-    "hash": "2705fc67e91a0156"
+    "hash": "c654077ebef7e031"
    },
    "solver": "cl-pressure",
    "verdict": "IDENTICAL",
@@ -6562,7 +7304,7 @@
    "id": "r50-fill-nps-24-normal",
    "check": "normal",
    "clA1": {
-    "hash": "97d26106f5aa0636"
+    "hash": "f942be0093062e27"
    },
    "solver": "cl-normal",
    "verdict": "IDENTICAL",
@@ -6589,10 +7331,10 @@
    "id": "r50-fill-nps-24-friction",
    "check": "friction",
    "clA1": {
-    "hash": "026fa298fae828e7"
+    "hash": "484a9b6669db863a"
    },
    "solver": "cl-rotation",
-   "verdict": "PASS",
+   "verdict": "PATH_DIFFERS",
    "convergence": {
     "clA1": {
      "converged": true,
@@ -6606,25 +7348,32 @@
     }
    },
    "values": 5117,
-   "identical": 5083,
+   "identical": 4252,
    "mismatches": 0,
-   "pathDifferences": 0,
-   "maxRelativeDifference": 2.7100443304393375e-16,
-   "listed": []
+   "pathDifferences": 1,
+   "maxRelativeDifference": 1.0517978272032675e-9,
+   "listed": [
+    {
+     "path": "steps[].innerCount[4]",
+     "clA1": 3,
+     "feaCore": 6,
+     "limit": "within 2 iterations"
+    }
+   ]
   },
   {
    "id": "r50-fill-nps-24-vector",
    "check": "vector",
    "clA1": {
-    "hash": "9b2dc22cd9d77b63"
+    "hash": "c22a25c16a4ae176"
    },
    "solver": "cl-combined",
    "verdict": "NOT_CONVERGED",
    "convergence": {
     "clA1": {
      "converged": false,
-     "accepted": 2,
-     "steps": 3
+     "accepted": 1,
+     "steps": 2
     },
     "feaCore": {
      "converged": false,
@@ -6632,79 +7381,79 @@
      "steps": 2
     }
    },
-   "values": 1361,
-   "identical": 1360,
-   "mismatches": 30,
-   "pathDifferences": 0,
+   "values": 2240,
+   "identical": 2239,
+   "mismatches": 0,
+   "pathDifferences": 1,
    "maxRelativeDifference": 0,
    "listed": [
     {
-     "path": "steps[].rotation",
-     "clA1": 3,
-     "feaCore": 2,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].axial",
-     "clA1": 3,
-     "feaCore": 2,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].outer",
-     "clA1": 3,
-     "feaCore": 2,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].innerCount",
-     "clA1": 3,
-     "feaCore": 2,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].capResidual",
-     "clA1": 3,
-     "feaCore": 2,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].residual",
-     "clA1": 2,
-     "feaCore": 1,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].normal",
-     "clA1": 2,
-     "feaCore": 1,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].torque",
-     "clA1": 2,
-     "feaCore": 1,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].driveMoment",
-     "clA1": 2,
-     "feaCore": 1,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].interfaceMomentDefect",
-     "clA1": 2,
-     "feaCore": 1,
-     "limit": "same length"
+     "path": "steps[].innerCount[1]",
+     "clA1": 25,
+     "feaCore": 15,
+     "limit": "within 2 iterations"
     }
    ]
+  },
+  {
+   "id": "r50-fill-nps-24-local",
+   "check": "local",
+   "clA1": {
+    "hash": "5b9dc96916661abb"
+   },
+   "solver": "cl-local",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 35915,
+   "identical": 35915,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-24-joint",
+   "check": "joint",
+   "clA1": {
+    "hash": "b31ba4aef08b8129"
+   },
+   "solver": "cl-joint",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 19226,
+   "identical": 19226,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
   },
   {
    "id": "r50-fill-nps-30-normal",
    "check": "normal",
    "clA1": {
-    "hash": "c59757c4636f5d47"
+    "hash": "f4d401dd8e0639bc"
    },
    "solver": "cl-normal",
    "verdict": "IDENTICAL",
@@ -6731,7 +7480,7 @@
    "id": "r50-fill-nps-36-normal",
    "check": "normal",
    "clA1": {
-    "hash": "63c3bc5a730fdb14"
+    "hash": "0ef5d71d30e787ae"
    },
    "solver": "cl-normal",
    "verdict": "IDENTICAL",
@@ -6758,7 +7507,7 @@
    "id": "r50-fill-nps-42-annulus",
    "check": "annulus",
    "clA1": {
-    "hash": "58442eec08253cb0"
+    "hash": "15e24c412c1d1242"
    },
    "solver": "cl-pressure",
    "verdict": "IDENTICAL",
@@ -6812,7 +7561,7 @@
    "id": "r50-fill-nps-42-normal",
    "check": "normal",
    "clA1": {
-    "hash": "8568e164a38b9532"
+    "hash": "9634e5750844e99a"
    },
    "solver": "cl-normal",
    "verdict": "IDENTICAL",
@@ -6839,10 +7588,10 @@
    "id": "r50-fill-nps-42-friction",
    "check": "friction",
    "clA1": {
-    "hash": "9d068733db5dc38b"
+    "hash": "948e34f4dcab4733"
    },
    "solver": "cl-rotation",
-   "verdict": "PATH_DIFFERS",
+   "verdict": "NOT_CONVERGED",
    "convergence": {
     "clA1": {
      "converged": true,
@@ -6850,22 +7599,76 @@
      "steps": 6
     },
     "feaCore": {
-     "converged": true,
-     "accepted": 6,
-     "steps": 6
+     "converged": false,
+     "accepted": 4,
+     "steps": 5
     }
    },
-   "values": 5117,
-   "identical": 4247,
-   "mismatches": 0,
-   "pathDifferences": 1,
-   "maxRelativeDifference": 1.7816290207014169e-9,
+   "values": 1361,
+   "identical": 1358,
+   "mismatches": 30,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
    "listed": [
     {
-     "path": "steps[].innerCount[4]",
-     "clA1": 39,
+     "path": "steps[].rotation",
+     "clA1": 6,
      "feaCore": 5,
-     "limit": "within 2 iterations"
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].outer",
+     "clA1": 6,
+     "feaCore": 5,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].innerCount",
+     "clA1": 6,
+     "feaCore": 5,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].capResidual",
+     "clA1": 6,
+     "feaCore": 5,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].residual",
+     "clA1": 6,
+     "feaCore": 4,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].normal",
+     "clA1": 6,
+     "feaCore": 4,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].torque",
+     "clA1": 6,
+     "feaCore": 4,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].driveMoment",
+     "clA1": 6,
+     "feaCore": 4,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].interfaceMomentDefect",
+     "clA1": 6,
+     "feaCore": 4,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].sliding",
+     "clA1": 6,
+     "feaCore": 4,
+     "limit": "same length"
     }
    ]
   },
@@ -6873,95 +7676,34 @@
    "id": "r50-fill-nps-42-vector",
    "check": "vector",
    "clA1": {
-    "hash": "529cc44d50e6141b"
+    "hash": "1465190592838f22"
    },
    "solver": "cl-combined",
    "verdict": "NOT_CONVERGED",
    "convergence": {
     "clA1": {
      "converged": false,
-     "accepted": 1,
-     "steps": 2
+     "accepted": 2,
+     "steps": 3
     },
     "feaCore": {
-     "converged": true,
-     "accepted": 6,
-     "steps": 6
+     "converged": false,
+     "accepted": 2,
+     "steps": 3
     }
    },
-   "values": 1360,
-   "identical": 1358,
-   "mismatches": 32,
+   "values": 3114,
+   "identical": 2505,
+   "mismatches": 0,
    "pathDifferences": 0,
-   "maxRelativeDifference": 0,
-   "listed": [
-    {
-     "path": "steps[].rotation",
-     "clA1": 2,
-     "feaCore": 6,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].axial",
-     "clA1": 2,
-     "feaCore": 6,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].outer",
-     "clA1": 2,
-     "feaCore": 6,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].innerCount",
-     "clA1": 2,
-     "feaCore": 6,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].capResidual",
-     "clA1": 2,
-     "feaCore": 6,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].residual",
-     "clA1": 1,
-     "feaCore": 6,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].normal",
-     "clA1": 1,
-     "feaCore": 6,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].torque",
-     "clA1": 1,
-     "feaCore": 6,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].driveMoment",
-     "clA1": 1,
-     "feaCore": 6,
-     "limit": "same length"
-    },
-    {
-     "path": "steps[].interfaceMomentDefect",
-     "clA1": 1,
-     "feaCore": 6,
-     "limit": "same length"
-    }
-   ]
+   "maxRelativeDifference": 7.512833524675024e-11,
+   "listed": []
   },
   {
    "id": "r50-fill-nps-48-annulus",
    "check": "annulus",
    "clA1": {
-    "hash": "9e70a953e351a2c6"
+    "hash": "458d6cd38e28b0c7"
    },
    "solver": "cl-pressure",
    "verdict": "IDENTICAL",
@@ -7015,7 +7757,7 @@
    "id": "r50-fill-nps-48-normal",
    "check": "normal",
    "clA1": {
-    "hash": "9df63e4f62cbcb84"
+    "hash": "6035babae106f6a0"
    },
    "solver": "cl-normal",
    "verdict": "IDENTICAL",
@@ -7042,37 +7784,37 @@
    "id": "r50-fill-nps-48-friction",
    "check": "friction",
    "clA1": {
-    "hash": "3dad7f05811a3753"
+    "hash": "25fd758568d32b30"
    },
    "solver": "cl-rotation",
-   "verdict": "PASS",
+   "verdict": "NOT_CONVERGED",
    "convergence": {
     "clA1": {
-     "converged": true,
-     "accepted": 6,
-     "steps": 6
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
     },
     "feaCore": {
-     "converged": true,
-     "accepted": 6,
-     "steps": 6
+     "converged": false,
+     "accepted": 1,
+     "steps": 2
     }
    },
-   "values": 5117,
-   "identical": 5085,
+   "values": 1992,
+   "identical": 1992,
    "mismatches": 0,
    "pathDifferences": 0,
-   "maxRelativeDifference": 1.1102230246251565e-16,
+   "maxRelativeDifference": 0,
    "listed": []
   },
   {
    "id": "r50-fill-nps-48-vector",
    "check": "vector",
    "clA1": {
-    "hash": "7da706f17e4a7722"
+    "hash": "f04ba64c78a1fb8d"
    },
    "solver": "cl-combined",
-   "verdict": "PATH_DIFFERS",
+   "verdict": "NOT_CONVERGED",
    "convergence": {
     "clA1": {
      "converged": true,
@@ -7080,28 +7822,76 @@
      "steps": 6
     },
     "feaCore": {
-     "converged": true,
-     "accepted": 6,
-     "steps": 6
+     "converged": false,
+     "accepted": 2,
+     "steps": 3
     }
    },
-   "values": 6604,
-   "identical": 3534,
-   "mismatches": 0,
-   "pathDifferences": 2,
-   "maxRelativeDifference": 2.8844817545622734e-10,
+   "values": 1360,
+   "identical": 1358,
+   "mismatches": 32,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
    "listed": [
     {
-     "path": "steps[].innerCount[4]",
-     "clA1": 8,
+     "path": "steps[].rotation",
+     "clA1": 6,
      "feaCore": 3,
-     "limit": "within 2 iterations"
+     "limit": "same length"
     },
     {
-     "path": "steps[].innerCount[5]",
-     "clA1": 11,
-     "feaCore": 8,
-     "limit": "within 2 iterations"
+     "path": "steps[].axial",
+     "clA1": 6,
+     "feaCore": 3,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].outer",
+     "clA1": 6,
+     "feaCore": 3,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].innerCount",
+     "clA1": 6,
+     "feaCore": 3,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].capResidual",
+     "clA1": 6,
+     "feaCore": 3,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].residual",
+     "clA1": 6,
+     "feaCore": 2,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].normal",
+     "clA1": 6,
+     "feaCore": 2,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].torque",
+     "clA1": 6,
+     "feaCore": 2,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].driveMoment",
+     "clA1": 6,
+     "feaCore": 2,
+     "limit": "same length"
+    },
+    {
+     "path": "steps[].interfaceMomentDefect",
+     "clA1": 6,
+     "feaCore": 2,
+     "limit": "same length"
     }
    ]
   }
