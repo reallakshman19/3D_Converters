@@ -133,7 +133,6 @@ test('qualification-gated placeholders remain blocked while AIV is active screen
 
   for (const id of [
     'PIPE.EXTERNAL_PRESSURE.CHECK',
-    'PIPE.BRANCH.REINFORCEMENT',
     'PIPE.SHELL_INDENTATION',
     'VIB.CAVITATION.FLASHING',
     'VIB.SBC.SMALL_BORE',
@@ -152,6 +151,7 @@ test('qualification-gated placeholders remain blocked while AIV is active screen
   assert.equal(blockedIds.has('EQUIP.API617.LOAD_CHECK'), false);
   assert.equal(blockedIds.has('RELIEF.GAS.REACTION_FORCE'), false);
   assert.equal(blockedIds.has('RELIEF.LIQUID.REACTION_FORCE'), false);
+  assert.equal(blockedIds.has('PIPE.BRANCH.REINFORCEMENT'), false);
   const aiv = getEngineeringCalculationDefinition('VIB.AIV.ACOUSTIC');
   assert.equal(aiv.authority.qualificationState, 'SCREENING');
   assert.equal(aiv.inputs.find((field) => field.key === 'inventoryCompletenessAttestations')?.type, 'array');
