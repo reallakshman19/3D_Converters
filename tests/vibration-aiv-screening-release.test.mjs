@@ -196,7 +196,8 @@ test('explicit SONIC source is within readiness envelope; unresolved sonic state
   assert.equal(sonic.authority.screeningAuthority, 'AUTHORIZED');
 
   const unresolvedSources = structuredClone(input.sources);
-  unresolvedSources[0].sonicState = 'UNRESOLVED';
+  const targetSourceId = input.relationships[0].sourceCanonicalId;
+  unresolvedSources.find((item) => item.sourceCanonicalId === targetSourceId).sonicState = 'UNRESOLVED';
   const unresolved = buildAivReadiness(input.topology, unresolvedSources, input.assessments, input.relationships);
   assert.equal(unresolved.rows[0].status, 'NOT_READY');
   assert.equal(unresolved.rows[0].missing.some((item) => item.code === 'AIV_SONIC_STATE_UNRESOLVED'), true);
@@ -205,12 +206,14 @@ test('explicit SONIC source is within readiness envelope; unresolved sonic state
 test('workspace routes screening through isolated Engineering Calculation API bridge and exposes no UI equation implementation', async () => {
   const controller = await readFile(new URL('../tabs/vibration-aiv-qualification-tab.js', import.meta.url), 'utf8');
   const execution = await readFile(new URL('../tabs/vibration-aiv-execution.js', import.meta.url), 'utf8');
+  const request = await readFile(new URL('../tabs/vibration-aiv-screening-request.js', import.meta.url), 'utf8');
   const readinessView = await readFile(new URL('../tabs/vibration-aiv-readiness-view.js', import.meta.url), 'utf8');
   const resultView = await readFile(new URL('../tabs/vibration-aiv-result-view.js', import.meta.url), 'utf8');
   assert.match(controller, /createAivExecutionActions/u);
   assert.doesNotMatch(controller, /calculateEngineering\s*\(/u);
-  assert.match(execution, /calculateEngineering\s*\(/u);
-  assert.match(execution, /qualificationMode:\s*'screening'/u);
+  assert.match(execution, /executeAivWithFacilityScenarioCustody/u);
+  assert.match(execution, /calculate:\s*calculateEngineering/u);
+  assert.match(request, /qualificationMode:\s*'screening'/u);
   assert.doesNotMatch(`${controller}\n${execution}`, /Math\.log10|Math\.tanh|470711\.5155|126\.1/u);
   assert.match(readinessView, /data-aiv-action="run-screening"/u);
   assert.match(resultView, /Assessment Screening Results/u);

@@ -43,11 +43,11 @@ test('result view shows validated values only for unchanged controlled benchmark
     benchmark: { loaded: { modified: false } },
     assumptionProfileModified: false,
   });
-  assert.match(validated, /Validated EI D\.2\.3 benchmark results/u);
+  assert.match(validated, /Historical validated EI D\.2\.3 benchmark results/u);
   assert.match(validated, /164\.7/u);
   assert.match(validated, /Full precision: 164\.6851759525391/u);
   assert.match(validated, /Raw PWL \(dB\)/u);
-  assert.match(validated, /Line LOF/u);
+  assert.match(validated, /Reference LOF/u);
   assert.match(validated, />1\.48</u);
   assert.match(validated, /Display precision:/u);
   assert.match(validated, /Export validation package/u);
@@ -56,14 +56,14 @@ test('result view shows validated values only for unchanged controlled benchmark
     benchmark: { loaded: { modified: true } },
     assumptionProfileModified: false,
   });
-  assert.doesNotMatch(tableModified, /Validated EI D\.2\.3 benchmark results/u);
-  assert.match(tableModified, /validation result is not applicable/u);
+  assert.doesNotMatch(tableModified, /Historical validated EI D\.2\.3 benchmark results/u);
+  assert.match(tableModified, /committed benchmark validation is not applicable/u);
 
   const assumptionsModified = renderAivResultShellsHtml({
     benchmark: { loaded: { modified: false } },
     assumptionProfileModified: true,
   });
-  assert.doesNotMatch(assumptionsModified, /Validated EI D\.2\.3 benchmark results/u);
+  assert.doesNotMatch(assumptionsModified, /Historical validated EI D\.2\.3 benchmark results/u);
   assert.match(assumptionsModified, /inputs or assumptions were modified/u);
 });
 

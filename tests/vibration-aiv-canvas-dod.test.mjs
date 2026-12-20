@@ -64,11 +64,12 @@ test('canvas has explicit RESULTS mode in addition to navigate and relationships
   assert.equal(AIV_CANVAS_MODE.RESULTS, 'RESULTS');
   const controller = readFileSync(new URL('../tabs/vibration-aiv-canvas-controller.js', import.meta.url), 'utf8');
   const view = readFileSync(new URL('../tabs/vibration-aiv-canvas-view.js', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../tabs/vibration-aiv-workbench.css', import.meta.url), 'utf8');
   assert.match(controller, /querySelector\('\.aiv-canvas-card'\)/u);
   assert.match(controller, /card\.dataset\.aivCanvasActiveMode = runtime\.relationship\.mode/u);
   assert.match(controller, /button\.setAttribute\('aria-pressed'/u);
   assert.match(view, /data-aiv-canvas-mode="RESULTS"/u);
-  assert.match(view, /data-aiv-canvas-active-mode="RESULTS"/u);
+  assert.match(css, /data-aiv-canvas-active-mode="RESULTS"/u);
 });
 
 test('projection and renderer expose engineering-specific source assessment and infrastructure icons', () => {
@@ -129,7 +130,7 @@ test('workspace renders one selected-detail host and selected records render on 
     assert.match(html, />Provenance</u);
     assert.match(html, /aria-controls=/u);
     assert.match(html, /aria-labelledby=/u);
-    assert.match(html, /No screening result is available yet/u);
+    assert.match(html, /No (?:screening Source|Assessment screening) result|No kernel contribution exists/u);
   }
   assert.match(assessment, />Contributions</u);
   assert.match(assessment, />T2-6</u);

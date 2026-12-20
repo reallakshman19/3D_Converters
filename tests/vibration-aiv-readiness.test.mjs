@@ -211,9 +211,12 @@ test('workspace exposes readiness and qualified screening while keeping equation
   assert.match(html, /Run AIV screening/u);
   assert.match(html, /designAuthority=false/u);
   const controller = sourceText('tabs/vibration-aiv-qualification-tab.js');
+  const execution = sourceText('tabs/vibration-aiv-execution.js');
+  const request = sourceText('tabs/vibration-aiv-screening-request.js');
   const readinessSource = sourceText('converters/vibration/aiv/aiv-readiness.js');
-  assert.match(controller, /calculateEngineering/u);
-  assert.match(controller, /qualificationMode:\s*'screening'/u);
-  assert.doesNotMatch(controller, /Math\.log10|Math\.tanh|470711\.5155|126\.1/u);
+  assert.match(controller, /createAivExecutionActions/u);
+  assert.match(execution, /calculateEngineering/u);
+  assert.match(request, /qualificationMode:\s*'screening'/u);
+  assert.doesNotMatch(`${controller}\n${execution}`, /Math\.log10|Math\.tanh|470711\.5155|126\.1/u);
   assert.doesNotMatch(readinessSource, /Math\.log10|Math\.tanh|470711\.5155|126\.1/u);
 });

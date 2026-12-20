@@ -58,7 +58,7 @@ test('topology visualization never invents physical AIV distance from component 
   assert.equal(model.rows[1].declaredLengthMm, 800);
   assert.equal(model.physicalDistanceMm, null);
   assert.equal(model.distanceStatus, 'NOT_DERIVED_BY_TOPOLOGY_VIEW');
-  assert(model.notes.some((note) => /not derived/u.test(note)));
+  assert(model.notes.some((note) => /never derived|not derived/iu.test(note)));
 });
 
 test('equally short ambiguous certified paths fail closed instead of choosing a convenient branch', () => {
@@ -117,16 +117,16 @@ test('Advanced_Analysis reuse is source-pinned and limited to inline presentatio
   assert.equal(AIV_INLINE_SYMBOL_LINEAGE.geometryAuthority, false);
 });
 
-test('AIV qualification workspace exposes EI coverage gaps without execution controls', () => {
+test('AIV qualification workspace exposes EI coverage gaps and screening readiness controls', () => {
   const html = renderAivQualificationWorkspaceHtml();
   assert.match(html, /VIB\.AIV\.ACOUSTIC/u);
-  assert.match(html, /BLOCKED/u);
+  assert.match(html, /SCREENING QUALIFIED/u);
   assert.match(html, /#441/u);
   assert.match(html, /fb549185b9b27edc2379734240320a85c5bef9f6/u);
   assert.match(html, /ceee15ed5f7f320045d5f3979024e2e8664613f2/u);
   assert.match(html, /Sonic SFF = 6 branch/u);
-  assert.match(html, /GAP/u);
-  assert.doesNotMatch(html, /Run AIV benchmark|Run AIV screening|data-action="calculate"/u);
+  assert.match(html, /AIV-HAND-SONIC-SFF6-001/u);
+  assert.doesNotMatch(html, /Run AIV benchmark|data-action="calculate"/u);
 });
 
 test('AIV UI foundation contains no engineering equations, 3D projection or authoring runtime', () => {
@@ -141,8 +141,11 @@ test('AIV UI foundation contains no engineering equations, 3D projection or auth
   assert.doesNotMatch(combined, /<canvas|createElement\(['"]canvas/iu);
 });
 
-test('registered AIV placeholder points to dedicated qualification issue 441', () => {
+test('registered AIV definition replaces issue 441 placeholder with qualificationIssue 441 metadata', () => {
   const pending = source('converters/engineering-calculations/pending-definitions.js');
-  assert.match(pending, /\['VIB\.AIV\.ACOUSTIC', 'VIB', 'Acoustic-Induced Vibration Screening', 441\]/u);
-  assert.match(pending, /VIBRATION_AIV_QUALIFICATION_WORKSPACE/u);
+  const adapter = source('converters/engineering-calculations/adapters/vibration-aiv.js');
+  assert.doesNotMatch(pending, /'VIB\.AIV\.ACOUSTIC'/u);
+  assert.match(adapter, /id:\s*'VIB\.AIV\.ACOUSTIC'/u);
+  assert.match(adapter, /qualificationIssue:\s*441/u);
+  assert.match(adapter, /VIBRATION_AIV_QUALIFICATION_WORKSPACE/u);
 });

@@ -41,10 +41,13 @@ function eitSummary(state) {
   if (!imported) return '';
   const legacy = imported.importedResults.filter((item) => item.importedResultKind === 'LEGACY_LINE_LEVEL_RESULT').length;
   const modern = imported.importedResults.length - legacy;
+  const sonicColumn = state.tables?.sources?.header?.indexOf('Sonic State') ?? -1;
+  const unresolvedSonic = sonicColumn < 0 ? 0 : (state.tables?.sources?.rows ?? [])
+    .filter((row) => String(row[sonicColumn] ?? '').trim().toUpperCase() === 'UNRESOLVED').length;
   return `<section class="aivq-card aivq-eit-summary">
     <div class="aivq-section-head"><div><h4>Imported EI .eit</h4><p>${esc(imported.title)} · imported results are evidence only until the registered AIV screening calculation is rerun.</p></div><span class="aivq-status gap">REVIEW_REQUIRED</span></div>
-    <div class="aivq-result-summary"><span>AIV lines <strong>${imported.counts.aivLines}</strong></span><span>Sources <strong>${imported.counts.sources}</strong></span><span>Assessments <strong>${imported.counts.assessments}</strong></span><span>Relationships <strong>${imported.counts.relationships}</strong></span><span>Legacy line traces <strong>${legacy}</strong></span><span>Prior assessment traces <strong>${modern}</strong></span></div>
-    <div class="aivq-readiness-note"><strong>Authority boundary:</strong> imported <code>line.aiv</code> values are never current screening authority. Review missing/derived fields, check readiness, then run <code>VIB.AIV.ACOUSTIC</code>.</div>
+    <div class="aivq-result-summary"><span>AIV lines <strong>${imported.counts.aivLines}</strong></span><span>Sources <strong>${imported.counts.sources}</strong></span><span>Assessments <strong>${imported.counts.assessments}</strong></span><span>Relationships <strong>${imported.counts.relationships}</strong></span><span>Legacy line traces <strong>${legacy}</strong></span><span>Prior assessment traces <strong>${modern}</strong></span>${unresolvedSonic ? `<span>Unresolved sonic <strong>${unresolvedSonic}</strong></span>` : ''}</div>
+    <div class="aivq-readiness-note"><strong>Authority boundary:</strong> imported <code>line.aiv</code> values are never current screening authority. Review missing/derived fields, check readiness, then run <code>VIB.AIV.ACOUSTIC</code>.${unresolvedSonic ? ' <button type="button" class="engineering-console-btn" data-aiv-canvas-open-table="sources">Review unresolved Sonic State</button>' : ''}</div>
   </section>`;
 }
 
@@ -170,13 +173,16 @@ function editableRow(table, row, rowIndex, assumptions, masters, filterContext, 
 }
 
 function editableRows(table, assumptions, masters, filterContext, readOnly) {
-  if (!table.rows.length) return `<tr><td colspan="${table.header.length + 1}" class="aivq-empty-row">No rows loaded. Add a row or import a controlled CSV.</td></tr>`;
-  return table.rows.map((row, rowIndex) => editableRow(table, row, rowIndex, assumptions, masters, filterContext, readOnly)).join('');
+  const header = Array.isArray(table?.header) ? table.header : [];
+  const rows = Array.isArray(table?.rows) ? table.rows : [];
+  if (!rows.length) return `<tr><td colspan="${header.length + 1}" class="aivq-empty-row">No rows loaded. Add a row or import a controlled CSV.</td></tr>`;
+  return rows.map((row, rowIndex) => editableRow(table, row, rowIndex, assumptions, masters, filterContext, readOnly)).join('');
 }
 
 function editableTable(title, table, description, assumptions, masters, filterContext, readOnly) {
+  const header = Array.isArray(table?.header) ? table.header : [];
   const disabled = readOnly ? ' disabled' : '';
-  return `<section class="aivq-card aivq-input-table-card"><div class="aivq-section-head"><div><h4>${esc(title)}</h4><p>${esc(description)}</p></div><button type="button" class="engineering-console-btn" data-aiv-table-add="${esc(table.kind)}"${disabled}>Add row</button></div><div class="aivq-input-table-wrap" data-aiv-scroll-key="table-${esc(table.kind)}"><table class="aivq-input-table"><thead><tr>${table.header.map((heading) => `<th>${esc(heading)}</th>`).join('')}<th>Row</th></tr></thead><tbody>${editableRows(table, assumptions, masters, filterContext, readOnly)}</tbody></table></div></section>`;
+  return `<section class="aivq-card aivq-input-table-card"><div class="aivq-section-head"><div><h4>${esc(title)}</h4><p>${esc(description)}</p></div><button type="button" class="engineering-console-btn" data-aiv-table-add="${esc(table.kind)}"${disabled}>Add row</button></div><div class="aivq-input-table-wrap" data-aiv-scroll-key="table-${esc(table.kind)}"><table class="aivq-input-table"><thead><tr>${header.map((heading) => `<th>${esc(heading)}</th>`).join('')}<th>Row</th></tr></thead><tbody>${editableRows(table, assumptions, masters, filterContext, readOnly)}</tbody></table></div></section>`;
 }
 
 function inputAuthorityNotice(state) {

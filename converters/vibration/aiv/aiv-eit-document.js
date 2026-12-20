@@ -52,6 +52,8 @@ function lineRecord(assessmentResult, index, refs) {
     aivLineCaseCandidateAggregationBasis: trace?.aggregationBasis ?? null,
     aivLineCaseCandidateInventoryCompleteness: trace?.assessmentInventoryCompleteness ?? null,
     aivLineCaseCandidateAuthoritative: trace?.authoritativeForScreening === true,
+    aivConfiguredLineCaseTraceLof: importedLine?.aivConfiguredLineCaseTraceLof ?? null,
+    aivConfiguredLineCaseTraceAuthoritative: false,
     aivLegacyConfiguredLineCaseTraceLof: importedLine?.aivConfiguredLineCaseTraceLof ?? null,
     aivLegacyConfiguredLineCaseTraceAuthoritative: false,
   };

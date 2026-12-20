@@ -108,7 +108,10 @@ test('relationship mode ignores assessment-first selection and mode changes clea
 test('production relationship editing stays on the table mutation boundary and contains no geometry-derived engineering path', () => {
   const controller = readFileSync(new URL('../tabs/vibration-aiv-canvas-controller.js', import.meta.url), 'utf8');
   const relationship = readFileSync(new URL('../tabs/vibration-aiv-canvas-relationship.js', import.meta.url), 'utf8');
-  const qualification = readFileSync(new URL('../tabs/vibration-aiv-qualification-tab.js', import.meta.url), 'utf8');
+  const qualification = [
+    readFileSync(new URL('../tabs/vibration-aiv-qualification-tab.js', import.meta.url), 'utf8'),
+    readFileSync(new URL('../tabs/vibration-aiv-table-actions.js', import.meta.url), 'utf8'),
+  ].join('\n');
   const view = readFileSync(new URL('../tabs/vibration-aiv-canvas-view.js', import.meta.url), 'utf8');
   assert(controller.split(/\r?\n/u).length < 300);
   assert(relationship.split(/\r?\n/u).length < 300);

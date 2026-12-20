@@ -8,7 +8,10 @@ import {
   renderAivCanvasRelationshipResultHtml,
   renderAivCanvasSourceResultHtml,
 } from '../tabs/vibration-aiv-canvas-results.js';
-import { renderAivCanvasWorkspaceHtml } from '../tabs/vibration-aiv-canvas-view.js';
+import {
+  renderAivCanvasSelectedDetailHtml,
+  renderAivCanvasWorkspaceHtml,
+} from '../tabs/vibration-aiv-canvas-view.js';
 
 function tables() {
   return {
@@ -109,12 +112,14 @@ test('relationship without a kernel contribution never invents attenuation or po
 });
 
 test('Assessment LOF 0.29 remains visually separate from Line\/Case 1.48 non-authoritative trace', () => {
-  const html = renderAivCanvasWorkspaceHtml({ tables: tables(), screeningResult: result() });
-  assert.match(html, /Assessment LOF/u);
-  assert.match(html, />0\.29</u);
+  const input = { tables: tables(), screeningResult: result() };
+  const html = renderAivCanvasWorkspaceHtml(input);
+  const selected = renderAivCanvasSelectedDetailHtml(input, 'ASSESSMENT:ASSMT-1');
+  assert.match(selected, /Assessment LOF/u);
+  assert.match(selected, />0\.29</u);
+  assert.doesNotMatch(selected, /1\.48/iu);
   assert.match(html, /NON-AUTHORITATIVE FOR SCREENING/u);
   assert.match(html, /LINE-1 \/ CASE-A: 1\.48/u);
-  assert.doesNotMatch(html, /Assessment LOF[^<]*1\.48/iu);
 });
 
 test('canvas result modules contain no AIV equation implementation or numerical-kernel import', () => {
