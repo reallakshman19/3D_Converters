@@ -46,6 +46,7 @@ const FIT_CUSTODY = artifact('engineering/workpacks/VIB-FIT.json', CUSTODY_ROLE)
 const AIV_CUSTODY = artifact('engineering/workpacks/VIB-AIV.json', CUSTODY_ROLE);
 const SBC_CUSTODY = artifact('ValidationRecords/VibrationMasters/ei-aviff-sbc-t3-controlled-pdf-reconciliation-v1.json', CUSTODY_ROLE);
 const T29_CUSTODY = artifact('ValidationRecords/VibrationMasters/ei-aviff-t29-controlled-pdf-reconciliation-v1.json', CUSTODY_ROLE);
+const T28_CUSTODY = artifact('ValidationRecords/VibrationMasters/ei-aviff-t28-controlled-pdf-reconciliation-v1.json', CUSTODY_ROLE);
 const FIT_FAMILIES = Object.freeze([
   family({
     familyId: 'FIT-EI-D2', evidenceClass: 'B1', countsTowardMinimum: true,
@@ -118,6 +119,22 @@ const T29_FAMILIES = Object.freeze([
     oracleCustody: 'INDEPENDENT_BOUNDARY_EQUALITY_ORACLE',
   }),
 ]);
+const T28_FAMILIES = Object.freeze([
+  family({
+    familyId: 'T28-EI-D25-KSCAL90-EIT', evidenceClass: 'B1', countsTowardMinimum: true,
+    engineeringExampleId: 'EI-AVIFF-T28-KSCAL90-EIT-L7-L8-L12', independenceBasis: 'CONTROLLED_PUBLISHED_EXAMPLE',
+    artifactRefs: [artifact('Benchmarks/VibrationSurge/surge-t28-benchmarks-v1.json', 'CONTROLLED_BENCHMARK_SET'), T28_CUSTODY],
+    caseIds: ['KS-CAL-0090-CASE-I-DRY-GAS-STD', 'KS-CAL-0090-CASE-IV-LIQ-CLOSE-BUTTERFLY', 'KS-CAL-0090-CASE-VII-LIQ-OPEN'],
+    oracleCustody: 'CONTROLLED_PUBLISHED_ORACLE',
+  }),
+  family({
+    familyId: 'T28-INDEPENDENT-B2-V1', evidenceClass: 'B2', countsTowardMinimum: true,
+    engineeringExampleId: 'T28-BOUNDARY-GATES-SUITE-V1', independenceBasis: 'INDEPENDENT_ANALYTICAL_DERIVATION',
+    artifactRefs: [artifact('tests/vibration-surge-t28.test.mjs', 'INDEPENDENT_VERIFICATION_SUITE'), T28_CUSTODY],
+    caseIds: ['EIT-LINE-7-PSV-UPSTREAM', 'EIT-LINE-8-PSV-DOWNSTREAM', 'EIT-LINE-12-FCV1002-CLOSURE'],
+    oracleCustody: 'INDEPENDENT_ANALYTICAL_ORACLE',
+  }),
+]);
 const EXECUTABLE = new Map([
   ['fit', {
     capabilityId: 'VIB.FIV.FLOW_TURBULENCE', families: FIT_FAMILIES,
@@ -138,6 +155,11 @@ const EXECUTABLE = new Map([
     capabilityId: 'VIB.CAVITATION.FLASHING', families: T29_FAMILIES,
     branchCoverage: branchCoverage('FROZEN_WITHIN_QUALIFIED_SCOPE', [T29_CUSTODY,
       artifact('tests/vibration-cavitation-t29.test.mjs', 'MATERIAL_BRANCH_COVERAGE')]),
+  }],
+  ['valveTransients', {
+    capabilityId: 'VIB.SURGE.MOMENTUM', families: T28_FAMILIES,
+    branchCoverage: branchCoverage('FROZEN_WITHIN_QUALIFIED_SCOPE', [T28_CUSTODY,
+      artifact('tests/vibration-surge-t28.test.mjs', 'MATERIAL_BRANCH_COVERAGE')]),
   }],
 ]);
 const REGISTRY_MECHANISMS = VIBRATION_MECHANISM_IDS.map((mechanismId) => {

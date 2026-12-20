@@ -5,10 +5,12 @@ const FIT_ID = 'VIB.FIV.FLOW_TURBULENCE';
 const AIV_ID = 'VIB.AIV.ACOUSTIC';
 const SBC_ID = 'VIB.SBC.SMALL_BORE';
 const CAVITATION_ID = 'VIB.CAVITATION.FLASHING';
+const SURGE_ID = 'VIB.SURGE.MOMENTUM';
 const FIT_PRODUCT_SURFACE = 'VIBRATION_INTEGRITY_TABLE_WORKSPACE';
 const AIV_QUALIFICATION_SURFACE = 'VIBRATION_AIV_QUALIFICATION_WORKSPACE';
 const SBC_WORKSPACE_SURFACE = 'VIBRATION_SBC_CONNECTION_WORKSPACE';
 const CAVITATION_WORKSPACE_SURFACE = 'VIBRATION_CAVITATION_WORKSPACE';
+const SURGE_WORKSPACE_SURFACE = 'VIBRATION_SURGE_WORKSPACE';
 
 function statusKind(definition) {
   const state = definitionState(definition);
@@ -48,6 +50,9 @@ function mechanismAction(definition) {
   const cavitationWorkspace = definition.id === CAVITATION_ID
     && executable
     && definition.ui?.productSurface === CAVITATION_WORKSPACE_SURFACE;
+  const surgeWorkspace = definition.id === SURGE_ID
+    && executable
+    && definition.ui?.productSurface === SURGE_WORKSPACE_SURFACE;
   const label = fitWorkspace
     ? 'Open FIT workspace'
     : aivQualification
@@ -56,9 +61,11 @@ function mechanismAction(definition) {
         ? 'Open SBC workspace'
         : cavitationWorkspace
           ? 'Open Cavitation workspace'
-          : executable
-            ? 'Open calculation'
-            : 'View qualification basis';
+          : surgeWorkspace
+            ? 'Open Surge workspace'
+            : executable
+              ? 'Open calculation'
+              : 'View qualification basis';
   return `<button type="button" class="engineering-console-btn ${fitWorkspace ? 'primary' : ''}" data-calc-id="${esc(definition.id)}">${label}</button>`;
 }
 

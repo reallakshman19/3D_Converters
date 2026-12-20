@@ -2,6 +2,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 import {
+  calculateEngineering,
+  getEngineeringCalculationDefinition,
+} from '../converters/engineering-calculations/index.js';
+import { PENDING_ENGINEERING_CALCULATION_DEFINITIONS } from '../converters/engineering-calculations/pending-definitions.js';
+import {
   T28_CLOSURE_VALVE_COEFFICIENTS,
   T28_OPERATION_CASES,
   calculateT28SurgeMomentum,
@@ -17,6 +22,9 @@ test('T2.8 modules stay under 300 lines, use named exports, and match docs mirro
     'converters/vibration/transients/liquid-opening.js',
     'converters/vibration/transients/calculate-t28.js',
     'converters/vibration/transients/index.js',
+    'converters/engineering-calculations/adapters/vibration-surge.js',
+    'tabs/vibration-surge-view.js',
+    'tabs/vibration-surge-workspace.js',
   ]) {
     const src = fs.readFileSync(new URL(rel, ROOT), 'utf8');
     const doc = fs.readFileSync(new URL(`docs/${rel}`, ROOT), 'utf8');
@@ -24,6 +32,30 @@ test('T2.8 modules stay under 300 lines, use named exports, and match docs mirro
     assert(src.split(/\r?\n/u).length < 300, `${rel} exceeds 300 lines`);
     assert.equal(/\bexport\s+default\b/u.test(src), false, `${rel} uses forbidden default export`);
   }
+});
+
+test('VIB.SURGE.MOMENTUM adapter is promoted out of pending and enforces qualification modes', () => {
+  assert.equal(PENDING_ENGINEERING_CALCULATION_DEFINITIONS.some((d) => d.id === 'VIB.SURGE.MOMENTUM'), false);
+  const def = getEngineeringCalculationDefinition('VIB.SURGE.MOMENTUM');
+  assert.equal(def.authority.qualificationState, 'SCREENING');
+  assert.equal(def.ui.productSurface, 'VIBRATION_SURGE_WORKSPACE');
+
+  const strictRun = calculateEngineering({
+    calculationId: 'VIB.SURGE.MOMENTUM',
+    inputs: BENCH.eitLines[2].input,
+    options: { qualificationMode: 'strict' },
+  });
+  assert.equal(strictRun.ok, false);
+  assert.equal(strictRun.errors[0].code, 'ENGINEERING_METHOD_NOT_QUALIFIED');
+
+  const eit12Run = calculateEngineering({
+    calculationId: 'VIB.SURGE.MOMENTUM',
+    inputs: BENCH.eitLines[2].input,
+    options: { qualificationMode: 'screening' },
+  });
+  assert.equal(eit12Run.ok, true);
+  assert(Math.abs(eit12Run.outputs.lof - BENCH.eitLines[2].expectedLof) < 1e-13);
+  assert.equal(eit12Run.qualification.designAuthority, false);
 });
 
 test('KS-PR-CAL-0090 Cases I-IX match all intermediate and LOF values to 1e-11', () => {

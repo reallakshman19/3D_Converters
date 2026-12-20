@@ -32,6 +32,7 @@ const MODULES = [
   {
     code: 'tra', mechanismId: 'valveTransients', label: 'Valve Transient / Surge',
     resultField: 'tra', detailField: 'tra_data', phase: 'SCREEN', scope: 'MAINLINE', specialty: 'TRANSIENT',
+    calculationId: 'VIB.SURGE.MOMENTUM',
   },
   {
     code: 'caf', mechanismId: 'cavitationFlashing', label: 'Cavitation / Flashing',

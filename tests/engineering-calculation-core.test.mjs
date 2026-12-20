@@ -136,7 +136,6 @@ test('qualification-gated placeholders remain blocked while AIV is active screen
     'PIPE.BRANCH.REINFORCEMENT',
     'PIPE.SHELL_INDENTATION',
     'VIB.SLUG.TIME_HISTORY',
-    'VIB.SURGE.MOMENTUM',
     'SUPPORT.TRUNNION.LOCAL_STRESS',
     'SUPPORT.WELDED_SHOE.CHECK',
     'EQUIP.API610.NOZZLE_LOADS',
@@ -146,6 +145,7 @@ test('qualification-gated placeholders remain blocked while AIV is active screen
   assert.equal(blockedIds.has('VIB.AIV.ACOUSTIC'), false);
   assert.equal(blockedIds.has('VIB.SBC.SMALL_BORE'), false);
   assert.equal(blockedIds.has('VIB.CAVITATION.FLASHING'), false);
+  assert.equal(blockedIds.has('VIB.SURGE.MOMENTUM'), false);
   assert.equal(blockedIds.has('HAZARD.BLAST.SCREENING'), false);
   assert.equal(blockedIds.has('FLANGE.GRE.CHECK'), false);
   assert.equal(blockedIds.has('EQUIP.NEMA_SM23.LOAD_CHECK'), false);

@@ -1,0 +1,220 @@
+import {
+  ENGINEERING_CALCULATION_CONTRACT_VERSION,
+  createEngineeringCalculationError,
+} from '../contracts.js';
+import { composeEngineeringQualification } from '../qualification.js';
+import {
+  T28_OPERATION_CASES,
+  calculateT28SurgeMomentum,
+} from '../../vibration/transients/index.js';
+
+const SCREENING_REASONS = Object.freeze([
+  'CONTROLLED_EI_PDF_T28_RECONCILED_2E_P63_TO_68',
+  'KSCAL90_CASES_1_TO_9_AND_EIT_L7_L8_L12_PASS',
+  'D42_APPENDIX_ERRATUM_DOCUMENTED_NOT_SILENCED',
+  'ALL_FOUR_VALVE_OPERATING_CASES_VERIFIED',
+  'DESIGN_AUTHORITY_FALSE',
+]);
+
+function qualification(mode) {
+  const screening = mode === 'screening';
+  return composeEngineeringQualification({
+    method: screening ? 'SCREENING' : 'BENCHMARK_ONLY',
+    data: screening ? 'SCREENING' : 'BENCHMARK_ONLY',
+    designAuthority: false,
+    reasons: SCREENING_REASONS,
+  });
+}
+
+function validateInput(input = {}) {
+  const errors = [];
+  const op = String(input.operationCase || '').trim().toUpperCase();
+  if (!T28_OPERATION_CASES.includes(op)) {
+    errors.push(createEngineeringCalculationError(
+      'INPUT_REQUIRED',
+      `operationCase must be one of ${T28_OPERATION_CASES.join(', ')}.`,
+      {},
+      'operationCase',
+    ));
+  }
+  return {
+    ok: errors.length === 0,
+    errors,
+    applicability: {
+      applicable: errors.length === 0,
+      limitations: [
+        'Screening authority bounded to EI AVIFF 2nd Ed. Module T2.8 (printed pp. 63–68); designAuthority=false.',
+        'Flowchart T2-7 liquid closure applies to Tclose <= 30 s and Lup <= 100 m; Lup > 100 m or Ptotal > Pdesign triggers detailed surge analysis (LOF=1.0).',
+        'Liquid opening requires companion Section T2.9 Cavitation & Flashing screening.',
+      ],
+    },
+  };
+}
+
+function buildChecks(res) {
+  return [
+    {
+      id: 'T28_SURGE_MOMENTUM_BRANCH',
+      title: 'EI AVIFF T2.8 Governing Transient Gate',
+      status: res.lof >= 1.0 ? 'REVIEW' : 'PASS',
+      observed: Number((res.lof ?? 0).toFixed(4)),
+      limit: 1.0,
+      message: `${res.operationCase} evaluated via ${res.branch}.`,
+    },
+    {
+      id: 'T28_SBC_TRIGGER',
+      title: 'EI T3.1 SBC Assessment Trigger (LOF >= 0.3)',
+      status: res.sbcAssessmentTriggered ? 'REVIEW' : 'PASS',
+      observed: res.lof,
+      limit: 0.3,
+      message: res.sbcAssessmentTriggered ? 'Main-line transient LOF >= 0.3 triggers SBC assessment.' : 'Below SBC trigger threshold.',
+    },
+  ];
+}
+
+function domainOutputs(res) {
+  return {
+    lof: res.lof,
+    operationCase: res.operationCase,
+    branch: res.branch,
+    peakForceKn: res.peakForceKn ?? res.initialForceKn ?? 0,
+    limitForceKn: res.limitForceKn ?? null,
+    speedOfSoundMS: res.speedOfSoundMS ?? null,
+    closureAdjustedSurgePa: res.closureAdjustedSurgePa ?? null,
+    pTotalPa: res.pTotalPa ?? null,
+    sbcAssessmentTriggered: res.sbcAssessmentTriggered,
+  };
+}
+
+function calculate(input = {}, runtime = {}) {
+  const mode = runtime.options?.qualificationMode;
+  if (!['benchmark', 'screening'].includes(mode)) {
+    return {
+      ok: false,
+      errors: [createEngineeringCalculationError(
+        'ENGINEERING_METHOD_NOT_QUALIFIED',
+        'Surge & Momentum execution requires explicit qualificationMode=benchmark or qualificationMode=screening.',
+        { allowedQualificationModes: ['benchmark', 'screening'], qualificationIssue: 564 },
+      )],
+      qualification: qualification('screening'),
+    };
+  }
+  const res = calculateT28SurgeMomentum(input);
+  if (!res.ok) {
+    return {
+      ok: false,
+      errors: res.errors.map((err) => createEngineeringCalculationError('INPUT_INVALID', err.message, { domainCode: err.code })),
+      qualification: qualification(mode),
+      evidence: { domainResult: res },
+    };
+  }
+  const screening = mode === 'screening';
+  const warnings = screening ? [{ code: 'SCREENING_ONLY_NOT_DESIGN_AUTHORITY', message: 'EI AVIFF 2nd Ed. T2.8 screening only; design authority remains false.' }] : [];
+  if (res.cavitationFlashingAssessmentRequired) {
+    warnings.push({ code: 'COMPANION_T29_CAVITATION_REQUIRED', message: 'Per EI T2.8.1.2, evaluate Section T2.9 Cavitation & Flashing for liquid valve opening.' });
+  }
+  return {
+    ok: true,
+    outputs: domainOutputs(res),
+    intermediates: {
+      psi: res.psi ?? null,
+      theta: res.theta ?? null,
+      velocityMS: res.velocityMS ?? null,
+      initialPressureSurgePa: res.initialPressureSurgePa ?? null,
+      initialForceKn: res.initialForceKn ?? null,
+      phi: res.phi ?? null,
+      omega: res.omega ?? null,
+      closureAdjustedSurgePa: res.closureAdjustedSurgePa ?? null,
+      pTotalPa: res.pTotalPa ?? null,
+      extentOfExcitation: res.extentOfExcitation,
+    },
+    checks: buildChecks(res),
+    assessment: {
+      outcome: res.branch,
+      disposition: screening ? 'SCREENING' : 'BENCHMARK',
+      screeningAuthority: screening ? 'AUTHORIZED_BOUNDED' : 'NOT_AUTHORIZED',
+      designAuthority: false,
+    },
+    qualification: qualification(mode),
+    applicability: {
+      applicable: true,
+      limitations: [screening ? 'Bounded EI T2.8 screening authority only (designAuthority=false).' : 'Benchmark mode only.', res.extentOfExcitation],
+    },
+    provenance: {
+      domainApi: 'calculateT28SurgeMomentum',
+      methodRevision: 'ei-aviff2-t28-v1',
+      reconciliationReceipt: 'ValidationRecords/VibrationMasters/ei-aviff-t28-controlled-pdf-reconciliation-v1.json',
+    },
+    evidence: { domainResult: res },
+    warnings,
+  };
+}
+
+const inputs = Object.freeze([
+  { key: 'operationCase', label: 'Transient scenario', type: 'enum', values: T28_OPERATION_CASES, required: true, default: 'LIQUID_CLOSURE' },
+  { key: 'outsideDiameterMm', label: 'Outside diameter Dext', type: 'number', quantity: 'length', canonicalUnit: 'mm', minExclusive: 0, default: 273.05 },
+  { key: 'wallThicknessMm', label: 'Wall thickness T', type: 'number', quantity: 'length', canonicalUnit: 'mm', minExclusive: 0, default: 9.271 },
+  { key: 'schedule40ThicknessMm', label: 'Schedule 40 thickness T_sch40', type: 'number', quantity: 'length', canonicalUnit: 'mm', minExclusive: 0, default: 9.271 },
+  { key: 'supportStiffness', label: 'Support arrangement', type: 'enum', values: ['STIFF', 'MEDIUM_STIFF', 'MEDIUM', 'FLEXIBLE'], default: 'FLEXIBLE' },
+  { key: 'massFlowKgS', label: 'Mass flow rate W (kg/s)', type: 'number', quantity: 'dimensionless', canonicalUnit: null, minExclusive: 0 },
+  { key: 'densityKgM3', label: 'Fluid density (kg/m3)', type: 'number', quantity: 'dimensionless', canonicalUnit: null, minExclusive: 0 },
+  { key: 'velocityMS', label: 'Steady fluid velocity v (m/s)', type: 'number', quantity: 'dimensionless', canonicalUnit: null, minExclusive: 0 },
+  { key: 'upstreamPressurePa', label: 'Upstream pressure P1 (Pa abs)', type: 'number', quantity: 'pressure', canonicalUnit: 'Pa', minExclusive: 0 },
+  { key: 'bulkModulusPa', label: 'Bulk modulus K (Pa)', type: 'number', quantity: 'pressure', canonicalUnit: 'Pa', minExclusive: 0 },
+  { key: 'youngsModulusPa', label: 'Pipe Young modulus Eml (Pa)', type: 'number', quantity: 'pressure', canonicalUnit: 'Pa', minExclusive: 0 },
+  { key: 'upstreamLengthM', label: 'Upstream pipe length Lup (m)', type: 'number', quantity: 'length', canonicalUnit: 'm', minExclusive: 0 },
+  { key: 'closureTimeS', label: 'Closure time Tclose (s)', type: 'number', quantity: 'time', canonicalUnit: 's', minExclusive: 0 },
+  { key: 'valveType', label: 'Valve type (Full/Reduced Ball, Butterfly, Globe, Gate)', type: 'string' },
+  { key: 'gamma', label: 'Gas gamma (Cp/Cv)', type: 'number', quantity: 'dimensionless', canonicalUnit: null },
+  { key: 'upstreamTemperatureK', label: 'Upstream temperature Te (K)', type: 'number', quantity: 'dimensionless', canonicalUnit: null },
+  { key: 'molecularWeightKgPerKmol', label: 'Molecular weight Mw (g/mol)', type: 'number', quantity: 'dimensionless', canonicalUnit: null },
+  { key: 'staticPressureDropPa', label: 'Static pressure drop dP (Pa)', type: 'number', quantity: 'pressure', canonicalUnit: 'Pa' },
+]);
+
+export const VIBRATION_SURGE_ENGINEERING_CALCULATION_DEFINITION = Object.freeze({
+  contractVersion: ENGINEERING_CALCULATION_CONTRACT_VERSION,
+  id: 'VIB.SURGE.MOMENTUM',
+  family: 'VIB',
+  name: 'Surge / Momentum Load Screening',
+  shortName: 'Surge & Momentum',
+  methodRevision: 'ei-aviff2-t28-v1',
+  purpose: 'Execute EI AVIFF 2nd Ed. Module T2.8 (Flowcharts T2-6, T2-7, T2-8) screening across Dry Gas Opening/Closure and Liquid Closure/Opening.',
+  authority: Object.freeze({
+    calculationState: 'IMPLEMENTED',
+    qualificationState: 'SCREENING',
+    engineeringAuthority: 'SCREENING',
+    screeningAuthority: 'AUTHORIZED_BOUNDED',
+    designAuthority: false,
+    codeCompliance: false,
+  }),
+  applicability: Object.freeze({
+    description: 'Bounded EI AVIFF 2nd Edition Section T2.8 fast-acting valve surge & momentum change screening.',
+    limitations: Object.freeze([
+      'Bounded screening authority only; designAuthority=false.',
+      'Liquid valve closure applies only for Tclose <= 30 s and Lup <= 100 m.',
+      'Liquid opening requires companion Section T2.9 Cavitation & Flashing check.',
+    ]),
+  }),
+  inputs,
+  outputs: Object.freeze([
+    Object.freeze({ key: 'lof', label: 'Surge / Momentum LOF', type: 'number', quantity: 'dimensionless', canonicalUnit: null }),
+    Object.freeze({ key: 'operationCase', label: 'Transient Case', type: 'string' }),
+    Object.freeze({ key: 'branch', label: 'Flowchart Decision Branch', type: 'string' }),
+    Object.freeze({ key: 'peakForceKn', label: 'Peak Dynamic Force Fmax (kN)', type: 'number', quantity: 'dimensionless', canonicalUnit: null }),
+    Object.freeze({ key: 'limitForceKn', label: 'Limit Force Flim (kN)', type: 'number', quantity: 'dimensionless', canonicalUnit: null }),
+    Object.freeze({ key: 'speedOfSoundMS', label: 'Acoustic Wave Speed c (m/s)', type: 'number', quantity: 'dimensionless', canonicalUnit: null }),
+    Object.freeze({ key: 'closureAdjustedSurgePa', label: 'Closure Surge Psurge', type: 'number', quantity: 'pressure', canonicalUnit: 'Pa' }),
+    Object.freeze({ key: 'sbcAssessmentTriggered', label: 'SBC Triggered (LOF >= 0.3)', type: 'boolean' }),
+  ]),
+  qualificationIssue: 564,
+  ui: Object.freeze({
+    visible: true,
+    productSurface: 'VIBRATION_SURGE_WORKSPACE',
+    executionModes: Object.freeze(['single', 'sandbox', 'batch']),
+    minimumQualificationToShow: 'SCREENING',
+    requiredQualificationMode: 'screening',
+    warning: 'SCREENING ONLY — EI AVIFF 2nd Ed. Module T2.8 (pp. 63–68); designAuthority=false.',
+  }),
+  validateInput,
+  calculate,
+});
