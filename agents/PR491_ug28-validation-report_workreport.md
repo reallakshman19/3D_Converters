@@ -7,6 +7,7 @@
 | Mission | Add `PIPE.EXTERNAL_PRESSURE.CHECK` (UG-28, PR #488) to the calc validation reports from PR #487, so its shield icon, Validation tab and report run its benchmarks live. |
 | Branch | `feat/eng-calc-ug28-validation-report` |
 | Base commit | `main@e69d49b` |
+| PR number | `#491` (draft). |
 | Owner decision | 20 Dec 2026: "wire benchmark with validation report to icons. then start UG-28"; UG-28 to join the report once #487 merged. |
 | Merge | Owner only, merge commit. |
 | Solver changes | None. No kernel, adapter, registry entry, fixture value or default changed. |
