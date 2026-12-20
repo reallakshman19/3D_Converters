@@ -14,7 +14,8 @@ import {
   isEngineeringCalculationExecutable,
   parseEngineeringBatchEditor,
 } from './engineering-calculation-console-model.js';
-import { renderEngineeringCalculationConsoleHtml } from './engineering-calculation-console-view.js?v=20261214-cla1-r02';
+import { renderEngineeringCalculationConsoleHtml } from './engineering-calculation-console-view.js?v=20261220-validation-r01';
+import { createValidationReportLoader, downloadValidationReport } from './engineering-calculation-validation-controller.js';
 import {
   VIBRATION_PROJECT_CHANGED_EVENT,
   VIBRATION_ROADMAP_STATE_EVENT,
@@ -53,7 +54,7 @@ function ensureLinkedStylesheet(selector, href, datasetKey) {
 function ensureStylesheet() {
   ensureLinkedStylesheet(
     'link[data-engineering-console-style="true"]',
-    './tabs/engineering-calculations.css?v=engineering-console-1',
+    './tabs/engineering-calculations.css?v=engineering-console-2',
     'engineeringConsoleStyle',
   );
   ensureLinkedStylesheet(
@@ -116,6 +117,12 @@ export function renderEngineeringCalculationsTab(container, { context = null } =
     projectEvidenceHandoff: initialProjectEvidenceHandoff,
     projectLifecycleHandoff: initialProjectLifecycleHandoff,
   };
+  const validationLoader = createValidationReportLoader({
+    calculate: calculateEngineering,
+    onSettled: (calculationId) => {
+      if (!destroyed && state.activeView === 'validation' && definition.id === calculationId) render();
+    },
+  });
   const roadmapController = createVibrationRoadmapController(container, {
     initialState: context?.vibrationRoadmap ?? {},
   });
@@ -189,12 +196,14 @@ export function renderEngineeringCalculationsTab(container, { context = null } =
 
   function render() {
     cleanupProduct();
+    if (state.activeView === 'validation' && !state.familyLanding) validationLoader.ensure(definition.id);
+    state.validationEntry = validationLoader.get(definition.id);
     container.innerHTML = renderEngineeringCalculationConsoleHtml({ definitions, families, definition, state });
     roadmapController.render({ definition, state });
     mountProductSurface();
   }
 
-  function resetForDefinition(next) {
+  function resetForDefinition(next, view = null) {
     definition = next;
     state.familyLanding = null;
     state.selectedId = next.id;
@@ -202,8 +211,19 @@ export function renderEngineeringCalculationsTab(container, { context = null } =
     state.draft = createEngineeringConsoleDraft(next, context?.calculationId === next.id ? context?.inputs ?? {} : {});
     state.editorErrors = [];
     invalidateEngineeringConsoleExecution(state);
-    state.activeView = isEngineeringCalculationExecutable(next) ? 'results' : 'basis';
+    state.activeView = view ?? (isEngineeringCalculationExecutable(next) ? 'results' : 'basis');
     render();
+  }
+
+  function openValidationReport(calculationId) {
+    const next = getConsoleDefinition(calculationId);
+    if (!next) return;
+    if (next.id === definition.id && !state.familyLanding) {
+      state.activeView = 'validation';
+      render();
+      return;
+    }
+    resetForDefinition(next, 'validation');
   }
 
   function openFamilyLanding(familyId) {
@@ -314,6 +334,11 @@ export function renderEngineeringCalculationsTab(container, { context = null } =
   }
 
   function onClick(event) {
+    const validation = event.target.closest('[data-validation-calc-id]');
+    if (validation) {
+      openValidationReport(validation.dataset.validationCalcId);
+      return;
+    }
     const calc = event.target.closest('[data-calc-id]');
     if (calc) {
       const next = getConsoleDefinition(calc.dataset.calcId);
@@ -346,6 +371,7 @@ export function renderEngineeringCalculationsTab(container, { context = null } =
     else if (action === 'add-current-batch') addCurrentToBatch();
     else if (action === 'run-batch') runBatch();
     else if (action === 'export-package') exportAuditPackage();
+    else if (action === 'export-validation') downloadValidationReport(validationLoader.get(definition.id)?.report);
   }
 
   function exportAuditPackage() {

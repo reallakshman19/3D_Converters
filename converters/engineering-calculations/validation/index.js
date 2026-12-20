@@ -1,0 +1,63 @@
+// Validation report registry: one benchmark suite per calculation, run on demand through the central engine.
+// To add a calculation: write suites/<calc>.js (same shape as the others), add it to VALIDATION_SUITES,
+// and put its benchmark fixture in tests/fixtures (mirrored to docs/tests/fixtures for the Pages build).
+
+import { runValidationSuite } from './runner.js';
+import { API610_VALIDATION_SUITE } from './suites/api610.js';
+import { API617_VALIDATION_SUITE } from './suites/api617.js';
+import { BRANCH_REINFORCEMENT_VALIDATION_SUITE } from './suites/branch-reinforcement.js';
+import { FLANGE_GRE_VALIDATION_SUITE } from './suites/flange-gre.js';
+import { FLANGE_UG44_VALIDATION_SUITE } from './suites/flange-ug44.js';
+import { NEMA_SM23_VALIDATION_SUITE } from './suites/nema-sm23.js';
+import { RELIEF_GAS_VALIDATION_SUITE } from './suites/relief-gas.js';
+import { RELIEF_LIQUID_VALIDATION_SUITE } from './suites/relief-liquid.js';
+
+export { VALIDATION_BASIS_LABELS, VALIDATION_REPORT_VERSION, runValidationSuite } from './runner.js';
+
+export const VALIDATION_SUITES = Object.freeze([
+  FLANGE_GRE_VALIDATION_SUITE,
+  FLANGE_UG44_VALIDATION_SUITE,
+  NEMA_SM23_VALIDATION_SUITE,
+  API617_VALIDATION_SUITE,
+  API610_VALIDATION_SUITE,
+  RELIEF_GAS_VALIDATION_SUITE,
+  RELIEF_LIQUID_VALIDATION_SUITE,
+  BRANCH_REINFORCEMENT_VALIDATION_SUITE,
+]);
+
+// Benchmark fixtures live with the calculation tests; this resolves them from the served app root.
+export const VALIDATION_FIXTURE_BASE = new URL('../../../tests/fixtures/', import.meta.url);
+
+const BY_ID = new Map(VALIDATION_SUITES.map((suite) => [suite.calculationId, suite]));
+
+export function getValidationSuite(calculationId) {
+  return BY_ID.get(calculationId) ?? null;
+}
+
+export function hasValidationReport(calculationId) {
+  return BY_ID.has(calculationId);
+}
+
+export function listValidationSuites() {
+  return VALIDATION_SUITES.map((suite) => ({ calculationId: suite.calculationId, title: suite.title }));
+}
+
+export async function fetchValidationFixture(fileName, fetchImpl = globalThis.fetch) {
+  const response = await fetchImpl(new URL(fileName, VALIDATION_FIXTURE_BASE));
+  if (!response.ok) throw new Error(`Benchmark fixture ${fileName} could not be loaded (HTTP ${response.status}).`);
+  return response.json();
+}
+
+export async function loadValidationFixtures(suite, loadFixture) {
+  const entries = await Promise.all(Object.entries(suite.fixtures ?? {})
+    .map(async ([key, fileName]) => [key, await loadFixture(fileName)]));
+  return Object.fromEntries(entries);
+}
+
+// loadFixture(fileName) -> parsed JSON; calculate(request) -> engine result. Both are passed in explicitly.
+export async function buildValidationReport(calculationId, { loadFixture, calculate }) {
+  const suite = getValidationSuite(calculationId);
+  if (!suite) throw new Error(`No validation report is registered for ${calculationId}.`);
+  const fixtures = await loadValidationFixtures(suite, loadFixture);
+  return runValidationSuite(suite, fixtures, calculate);
+}
