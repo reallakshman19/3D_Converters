@@ -1,0 +1,1760 @@
+{
+ "source": {
+  "workbook": "4.1 NEMA SM23_B-unp.xlsx",
+  "repository": "reallakshman19/CRF-4-1",
+  "path": "Enhanced stress report/extended calc/4.1 NEMA SM23_B-unp.xlsx",
+  "sheet": "NEMA SM-23",
+  "rows": "nozzle blocks start at rows 14, 170, 326, 482 (data rows 14-165 in block 1); combined rows 798-817; limits row 948",
+  "templateRevision": "B (2021-09-29)",
+  "conversionFactors": {
+   "lbfPerN": 0.224808,
+   "lbfFtPerNm": 0.737562
+  }
+ },
+ "modelVerticalAxis": "Y",
+ "equipmentCenterlineAxis": "+Z",
+ "allowableIncreaseFactor": 21.5,
+ "combinedEquivalentDiameterIn": 19.743685418725537,
+ "cases": [
+  {
+   "loadCase": "6(OPE)",
+   "nozzles": [
+    {
+     "node": 10210,
+     "nps": 24,
+     "positionMm": [
+      0,
+      0,
+      0
+     ],
+     "forceN": [
+      1949,
+      4337,
+      -5038
+     ],
+     "momentNm": [
+      -13315,
+      -15188,
+      920
+     ],
+     "individualPercent": 13.663857166535461
+    },
+    {
+     "node": 11740,
+     "nps": 20,
+     "positionMm": [
+      -500,
+      0,
+      -650
+     ],
+     "forceN": [
+      14480,
+      -12169,
+      -6954
+     ],
+     "momentNm": [
+      -8256,
+      6271,
+      -8114
+     ],
+     "individualPercent": 18.063063631098192
+    },
+    {
+     "node": 250,
+     "nps": 20,
+     "positionMm": [
+      0,
+      0,
+      -1630
+     ],
+     "forceN": [
+      5881,
+      -1859,
+      -1318
+     ],
+     "momentNm": [
+      -3317,
+      -4687,
+      -5768
+     ],
+     "individualPercent": 7.950791174081667
+    },
+    {
+     "node": 1720,
+     "nps": 18,
+     "positionMm": [
+      500,
+      0,
+      -1150
+     ],
+     "forceN": [
+      3863,
+      -15647,
+      -1769
+     ],
+     "momentNm": [
+      -5227,
+      23,
+      4478
+     ],
+     "individualPercent": 13.142065912164178
+    }
+   ],
+   "combinedComponentPercent": 82.07953733040925,
+   "combined2FcMcPercent": 66.63153128246987
+  },
+  {
+   "loadCase": "10(OPE)",
+   "nozzles": [
+    {
+     "node": 10210,
+     "nps": 24,
+     "positionMm": [
+      0,
+      0,
+      0
+     ],
+     "forceN": [
+      6175,
+      -340,
+      -8938
+     ],
+     "momentNm": [
+      -22788,
+      -18280,
+      -4675
+     ],
+     "individualPercent": 20.338245649412077
+    },
+    {
+     "node": 11740,
+     "nps": 20,
+     "positionMm": [
+      -500,
+      0,
+      -650
+     ],
+     "forceN": [
+      15056,
+      -12640,
+      -7126
+     ],
+     "momentNm": [
+      -8459,
+      6792,
+      -8483
+     ],
+     "individualPercent": 18.805757223123855
+    },
+    {
+     "node": 250,
+     "nps": 20,
+     "positionMm": [
+      0,
+      0,
+      -1630
+     ],
+     "forceN": [
+      6900,
+      -3445,
+      -1504
+     ],
+     "momentNm": [
+      -2412,
+      -5261,
+      -5900
+     ],
+     "individualPercent": 8.833357040287716
+    },
+    {
+     "node": 1720,
+     "nps": 18,
+     "positionMm": [
+      500,
+      0,
+      -1150
+     ],
+     "forceN": [
+      3793,
+      -15663,
+      -1826
+     ],
+     "momentNm": [
+      -5408,
+      123,
+      4787
+     ],
+     "individualPercent": 13.351067726058554
+    }
+   ],
+   "combinedComponentPercent": 98.56760920585515,
+   "combined2FcMcPercent": 80.13498995125835
+  },
+  {
+   "loadCase": "12(OPE)",
+   "nozzles": [
+    {
+     "node": 10210,
+     "nps": 24,
+     "positionMm": [
+      0,
+      0,
+      0
+     ],
+     "forceN": [
+      2131,
+      3149,
+      -5272
+     ],
+     "momentNm": [
+      -12741,
+      -16130,
+      2174
+     ],
+     "individualPercent": 13.694655905741643
+    },
+    {
+     "node": 11740,
+     "nps": 20,
+     "positionMm": [
+      -500,
+      0,
+      -650
+     ],
+     "forceN": [
+      14454,
+      -12260,
+      -7152
+     ],
+     "momentNm": [
+      -8707,
+      6083,
+      -7742
+     ],
+     "individualPercent": 18.10582427351269
+    },
+    {
+     "node": 250,
+     "nps": 20,
+     "positionMm": [
+      0,
+      0,
+      -1630
+     ],
+     "forceN": [
+      12917,
+      -7845,
+      -637
+     ],
+     "momentNm": [
+      5344,
+      -7915,
+      -16645
+     ],
+     "individualPercent": 18.880093184312898
+    },
+    {
+     "node": 1720,
+     "nps": 18,
+     "positionMm": [
+      500,
+      0,
+      -1150
+     ],
+     "forceN": [
+      4964,
+      -15900,
+      -2243
+     ],
+     "momentNm": [
+      -7257,
+      -617,
+      3481
+     ],
+     "individualPercent": 14.190707153238415
+    }
+   ],
+   "combinedComponentPercent": 86.74067206020796,
+   "combined2FcMcPercent": 81.73002311271996
+  },
+  {
+   "loadCase": "16(OPE)",
+   "nozzles": [
+    {
+     "node": 10210,
+     "nps": 24,
+     "positionMm": [
+      0,
+      0,
+      0
+     ],
+     "forceN": [
+      1544,
+      4811,
+      -2156
+     ],
+     "momentNm": [
+      -2536,
+      -15028,
+      2027
+     ],
+     "individualPercent": 10.496298720110858
+    },
+    {
+     "node": 11740,
+     "nps": 20,
+     "positionMm": [
+      -500,
+      0,
+      -650
+     ],
+     "forceN": [
+      13926,
+      -12114,
+      -6563
+     ],
+     "momentNm": [
+      -7916,
+      5942,
+      -6851
+     ],
+     "individualPercent": 17.12427177171755
+    },
+    {
+     "node": 250,
+     "nps": 20,
+     "positionMm": [
+      0,
+      0,
+      -1630
+     ],
+     "forceN": [
+      5041,
+      -1245,
+      1937
+     ],
+     "momentNm": [
+      9120,
+      -5431,
+      -3243
+     ],
+     "individualPercent": 9.243281700587023
+    },
+    {
+     "node": 1720,
+     "nps": 18,
+     "positionMm": [
+      500,
+      0,
+      -1150
+     ],
+     "forceN": [
+      -638,
+      -15386,
+      151
+     ],
+     "momentNm": [
+      278,
+      1950,
+      9840
+     ],
+     "individualPercent": 14.60002057262178
+    }
+   ],
+   "combinedComponentPercent": 45.118782812225064,
+   "combined2FcMcPercent": 43.56719788354443
+  },
+  {
+   "loadCase": "20(OPE)",
+   "nozzles": [
+    {
+     "node": 10210,
+     "nps": 24,
+     "positionMm": [
+      0,
+      0,
+      0
+     ],
+     "forceN": [
+      5550,
+      65,
+      -6949
+     ],
+     "momentNm": [
+      -15459,
+      -17926,
+      -2712
+     ],
+     "individualPercent": 16.444996164873597
+    },
+    {
+     "node": 11740,
+     "nps": 20,
+     "positionMm": [
+      -500,
+      0,
+      -650
+     ],
+     "forceN": [
+      14408,
+      -12501,
+      -6713
+     ],
+     "momentNm": [
+      -8007,
+      6331,
+      -7173
+     ],
+     "individualPercent": 17.70533792283575
+    },
+    {
+     "node": 250,
+     "nps": 20,
+     "positionMm": [
+      0,
+      0,
+      -1630
+     ],
+     "forceN": [
+      6118,
+      -2838,
+      1771
+     ],
+     "momentNm": [
+      10125,
+      -5972,
+      -3538
+     ],
+     "individualPercent": 10.664261515737962
+    },
+    {
+     "node": 1720,
+     "nps": 18,
+     "positionMm": [
+      500,
+      0,
+      -1150
+     ],
+     "forceN": [
+      -700,
+      -15402,
+      119
+     ],
+     "momentNm": [
+      180,
+      2039,
+      10118
+     ],
+     "individualPercent": 14.784415277068758
+    }
+   ],
+   "combinedComponentPercent": 60.63957971378715,
+   "combined2FcMcPercent": 57.69702983920714
+  },
+  {
+   "loadCase": "22(OPE)",
+   "nozzles": [
+    {
+     "node": 10210,
+     "nps": 24,
+     "positionMm": [
+      0,
+      0,
+      0
+     ],
+     "forceN": [
+      1740,
+      3605,
+      -2408
+     ],
+     "momentNm": [
+      -2007,
+      -15861,
+      3257
+     ],
+     "individualPercent": 10.593818786404185
+    },
+    {
+     "node": 11740,
+     "nps": 20,
+     "positionMm": [
+      -500,
+      0,
+      -650
+     ],
+     "forceN": [
+      13916,
+      -12217,
+      -6682
+     ],
+     "momentNm": [
+      -8095,
+      5831,
+      -6495
+     ],
+     "individualPercent": 17.098677577147498
+    },
+    {
+     "node": 250,
+     "nps": 20,
+     "positionMm": [
+      0,
+      0,
+      -1630
+     ],
+     "forceN": [
+      11813,
+      -7229,
+      -612
+     ],
+     "momentNm": [
+      5097,
+      -7626,
+      -12992
+     ],
+     "individualPercent": 16.34064239406921
+    },
+    {
+     "node": 1720,
+     "nps": 18,
+     "positionMm": [
+      500,
+      0,
+      -1150
+     ],
+     "forceN": [
+      704,
+      -15634,
+      -390
+     ],
+     "momentNm": [
+      -1876,
+      1196,
+      8526
+     ],
+     "individualPercent": 14.00021706687773
+    }
+   ],
+   "combinedComponentPercent": 67.71660139101785,
+   "combined2FcMcPercent": 64.7617969636631
+  },
+  {
+   "loadCase": "34(SUS)",
+   "nozzles": [
+    {
+     "node": 10210,
+     "nps": 24,
+     "positionMm": [
+      0,
+      0,
+      0
+     ],
+     "forceN": [
+      190,
+      8112,
+      -220
+     ],
+     "momentNm": [
+      546,
+      -503,
+      591
+     ],
+     "individualPercent": 4.307657820737966
+    },
+    {
+     "node": 11740,
+     "nps": 20,
+     "positionMm": [
+      -500,
+      0,
+      -650
+     ],
+     "forceN": [
+      590,
+      -858,
+      -1771
+     ],
+     "momentNm": [
+      -11704,
+      -765,
+      -1016
+     ],
+     "individualPercent": 7.805272725508243
+    },
+    {
+     "node": 250,
+     "nps": 20,
+     "positionMm": [
+      0,
+      0,
+      -1630
+     ],
+     "forceN": [
+      1532,
+      3387,
+      544
+     ],
+     "momentNm": [
+      -977,
+      939,
+      -1249
+     ],
+     "individualPercent": 3.017852225276627
+    },
+    {
+     "node": 1720,
+     "nps": 18,
+     "positionMm": [
+      500,
+      0,
+      -1150
+     ],
+     "forceN": [
+      -487,
+      -10467,
+      -1905
+     ],
+     "momentNm": [
+      158,
+      1026,
+      -2658
+     ],
+     "individualPercent": 7.622974179076272
+    }
+   ],
+   "combinedComponentPercent": 26.48123570632674,
+   "combined2FcMcPercent": 16.34304196505849
+  },
+  {
+   "loadCase": "35(SUS)",
+   "nozzles": [
+    {
+     "node": 10210,
+     "nps": 24,
+     "positionMm": [
+      0,
+      0,
+      0
+     ],
+     "forceN": [
+      164,
+      8329,
+      -223
+     ],
+     "momentNm": [
+      596,
+      -518,
+      606
+     ],
+     "individualPercent": 4.4333940005856425
+    },
+    {
+     "node": 11740,
+     "nps": 20,
+     "positionMm": [
+      -500,
+      0,
+      -650
+     ],
+     "forceN": [
+      576,
+      -677,
+      -1795
+     ],
+     "momentNm": [
+      -11919,
+      -794,
+      -1118
+     ],
+     "individualPercent": 7.906884752865451
+    },
+    {
+     "node": 250,
+     "nps": 20,
+     "positionMm": [
+      0,
+      0,
+      -1630
+     ],
+     "forceN": [
+      1511,
+      3538,
+      539
+     ],
+     "momentNm": [
+      -933,
+      930,
+      -1233
+     ],
+     "individualPercent": 3.062613471070091
+    },
+    {
+     "node": 1720,
+     "nps": 18,
+     "positionMm": [
+      500,
+      0,
+      -1150
+     ],
+     "forceN": [
+      -521,
+      -10326,
+      -1948
+     ],
+     "momentNm": [
+      343,
+      1098,
+      -2559
+     ],
+     "individualPercent": 7.522567960974993
+    }
+   ],
+   "combinedComponentPercent": 25.66121971865194,
+   "combined2FcMcPercent": 16.01585845105287
+  },
+  {
+   "loadCase": "36(SUS)",
+   "nozzles": [
+    {
+     "node": 10210,
+     "nps": 24,
+     "positionMm": [
+      0,
+      0,
+      0
+     ],
+     "forceN": [
+      137,
+      8122,
+      -90
+     ],
+     "momentNm": [
+      1119,
+      -509,
+      726
+     ],
+     "individualPercent": 4.55707118971915
+    },
+    {
+     "node": 11740,
+     "nps": 20,
+     "positionMm": [
+      -500,
+      0,
+      -650
+     ],
+     "forceN": [
+      547,
+      -802,
+      -1785
+     ],
+     "momentNm": [
+      -11694,
+      -843,
+      -1029
+     ],
+     "individualPercent": 7.791502843310676
+    },
+    {
+     "node": 250,
+     "nps": 20,
+     "positionMm": [
+      0,
+      0,
+      -1630
+     ],
+     "forceN": [
+      1551,
+      3324,
+      -404
+     ],
+     "momentNm": [
+      -4763,
+      1265,
+      -1166
+     ],
+     "individualPercent": 4.824750582920819
+    },
+    {
+     "node": 1720,
+     "nps": 18,
+     "positionMm": [
+      500,
+      0,
+      -1150
+     ],
+     "forceN": [
+      -149,
+      -10614,
+      -1754
+     ],
+     "momentNm": [
+      -178,
+      555,
+      -2997
+     ],
+     "individualPercent": 7.804106319701153
+    }
+   ],
+   "combinedComponentPercent": 31.72765332014617,
+   "combined2FcMcPercent": 19.14454771002335
+  },
+  {
+   "loadCase": "37(SUS)",
+   "nozzles": [
+    {
+     "node": 10210,
+     "nps": 24,
+     "positionMm": [
+      0,
+      0,
+      0
+     ],
+     "forceN": [
+      113,
+      8339,
+      -93
+     ],
+     "momentNm": [
+      1169,
+      -526,
+      735
+     ],
+     "individualPercent": 4.684708864538118
+    },
+    {
+     "node": 11740,
+     "nps": 20,
+     "positionMm": [
+      -500,
+      0,
+      -650
+     ],
+     "forceN": [
+      533,
+      -620,
+      -1809
+     ],
+     "momentNm": [
+      -11910,
+      -873,
+      -1130
+     ],
+     "individualPercent": 7.8962269700412815
+    },
+    {
+     "node": 250,
+     "nps": 20,
+     "positionMm": [
+      0,
+      0,
+      -1630
+     ],
+     "forceN": [
+      1531,
+      3475,
+      -405
+     ],
+     "momentNm": [
+      -4703,
+      1254,
+      -1154
+     ],
+     "individualPercent": 4.856580234364645
+    },
+    {
+     "node": 1720,
+     "nps": 18,
+     "positionMm": [
+      500,
+      0,
+      -1150
+     ],
+     "forceN": [
+      -184,
+      -10474,
+      -1796
+     ],
+     "momentNm": [
+      9,
+      628,
+      -2896
+     ],
+     "individualPercent": 7.677473785123507
+    }
+   ],
+   "combinedComponentPercent": 30.88470196082282,
+   "combined2FcMcPercent": 18.783108484530764
+  },
+  {
+   "loadCase": "24(OPE)",
+   "nozzles": [
+    {
+     "node": 10210,
+     "nps": 24,
+     "positionMm": [
+      0,
+      0,
+      0
+     ],
+     "forceN": [
+      2739,
+      4096,
+      -4517
+     ],
+     "momentNm": [
+      -14170,
+      -15333,
+      297
+     ],
+     "individualPercent": 13.88968581020357
+    },
+    {
+     "node": 11740,
+     "nps": 20,
+     "positionMm": [
+      -500,
+      0,
+      -650
+     ],
+     "forceN": [
+      15823,
+      -12131,
+      -6594
+     ],
+     "momentNm": [
+      -8695,
+      8599,
+      -9418
+     ],
+     "individualPercent": 19.804225155344067
+    },
+    {
+     "node": 250,
+     "nps": 20,
+     "positionMm": [
+      0,
+      0,
+      -1630
+     ],
+     "forceN": [
+      6534,
+      -2043,
+      -1163
+     ],
+     "momentNm": [
+      -4905,
+      -4725,
+      -6442
+     ],
+     "individualPercent": 8.990391640721544
+    },
+    {
+     "node": 1720,
+     "nps": 18,
+     "positionMm": [
+      500,
+      0,
+      -1150
+     ],
+     "forceN": [
+      5827,
+      -15699,
+      -1359
+     ],
+     "momentNm": [
+      -5563,
+      -2195,
+      3110
+     ],
+     "individualPercent": 13.380902982282606
+    }
+   ],
+   "combinedComponentPercent": 87.0183151591827,
+   "combined2FcMcPercent": 72.06523541398441
+  },
+  {
+   "loadCase": "25(OPE)",
+   "nozzles": [
+    {
+     "node": 10210,
+     "nps": 24,
+     "positionMm": [
+      0,
+      0,
+      0
+     ],
+     "forceN": [
+      1228,
+      4550,
+      -5643
+     ],
+     "momentNm": [
+      -12848,
+      -15033,
+      1368
+     ],
+     "individualPercent": 13.659642086755113
+    },
+    {
+     "node": 11740,
+     "nps": 20,
+     "positionMm": [
+      -500,
+      0,
+      -650
+     ],
+     "forceN": [
+      13133,
+      -12208,
+      -7314
+     ],
+     "momentNm": [
+      -7815,
+      3935,
+      -6799
+     ],
+     "individualPercent": 16.459738201043532
+    },
+    {
+     "node": 250,
+     "nps": 20,
+     "positionMm": [
+      0,
+      0,
+      -1630
+     ],
+     "forceN": [
+      5108,
+      -1639,
+      -1303
+     ],
+     "momentNm": [
+      -1080,
+      -4667,
+      -4738
+     ],
+     "individualPercent": 6.7384378986785345
+    },
+    {
+     "node": 1720,
+     "nps": 18,
+     "positionMm": [
+      500,
+      0,
+      -1150
+     ],
+     "forceN": [
+      1995,
+      -15597,
+      -2212
+     ],
+     "momentNm": [
+      -4972,
+      2210,
+      5719
+     ],
+     "individualPercent": 13.568754099604725
+    }
+   ],
+   "combinedComponentPercent": 76.81030944696843,
+   "combined2FcMcPercent": 61.33537359142348
+  },
+  {
+   "loadCase": "26(OPE)",
+   "nozzles": [
+    {
+     "node": 10210,
+     "nps": 24,
+     "positionMm": [
+      0,
+      0,
+      0
+     ],
+     "forceN": [
+      2739,
+      4096,
+      -4517
+     ],
+     "momentNm": [
+      -14170,
+      -15333,
+      297
+     ],
+     "individualPercent": 13.88968581020357
+    },
+    {
+     "node": 11740,
+     "nps": 20,
+     "positionMm": [
+      -500,
+      0,
+      -650
+     ],
+     "forceN": [
+      15823,
+      -12131,
+      -6594
+     ],
+     "momentNm": [
+      -8695,
+      8599,
+      -9418
+     ],
+     "individualPercent": 19.804225155344067
+    },
+    {
+     "node": 250,
+     "nps": 20,
+     "positionMm": [
+      0,
+      0,
+      -1630
+     ],
+     "forceN": [
+      6534,
+      -2043,
+      -1163
+     ],
+     "momentNm": [
+      -4905,
+      -4725,
+      -6442
+     ],
+     "individualPercent": 8.990391640721544
+    },
+    {
+     "node": 1720,
+     "nps": 18,
+     "positionMm": [
+      500,
+      0,
+      -1150
+     ],
+     "forceN": [
+      5827,
+      -15699,
+      -1359
+     ],
+     "momentNm": [
+      -5563,
+      -2195,
+      3110
+     ],
+     "individualPercent": 13.380902982282606
+    }
+   ],
+   "combinedComponentPercent": 87.0183151591827,
+   "combined2FcMcPercent": 72.06523541398441
+  },
+  {
+   "loadCase": "27(OPE)",
+   "nozzles": [
+    {
+     "node": 10210,
+     "nps": 24,
+     "positionMm": [
+      0,
+      0,
+      0
+     ],
+     "forceN": [
+      1228,
+      4550,
+      -5643
+     ],
+     "momentNm": [
+      -12848,
+      -15033,
+      1368
+     ],
+     "individualPercent": 13.659642086755113
+    },
+    {
+     "node": 11740,
+     "nps": 20,
+     "positionMm": [
+      -500,
+      0,
+      -650
+     ],
+     "forceN": [
+      13133,
+      -12208,
+      -7314
+     ],
+     "momentNm": [
+      -7815,
+      3935,
+      -6799
+     ],
+     "individualPercent": 16.459738201043532
+    },
+    {
+     "node": 250,
+     "nps": 20,
+     "positionMm": [
+      0,
+      0,
+      -1630
+     ],
+     "forceN": [
+      5108,
+      -1639,
+      -1303
+     ],
+     "momentNm": [
+      -1080,
+      -4667,
+      -4738
+     ],
+     "individualPercent": 6.7384378986785345
+    },
+    {
+     "node": 1720,
+     "nps": 18,
+     "positionMm": [
+      500,
+      0,
+      -1150
+     ],
+     "forceN": [
+      1995,
+      -15597,
+      -2212
+     ],
+     "momentNm": [
+      -4972,
+      2210,
+      5719
+     ],
+     "individualPercent": 13.568754099604725
+    }
+   ],
+   "combinedComponentPercent": 76.81030944696843,
+   "combined2FcMcPercent": 61.33537359142348
+  },
+  {
+   "loadCase": "28(OPE)",
+   "nozzles": [
+    {
+     "node": 10210,
+     "nps": 24,
+     "positionMm": [
+      0,
+      0,
+      0
+     ],
+     "forceN": [
+      2466,
+      4149,
+      -4254
+     ],
+     "momentNm": [
+      -10413,
+      -15342,
+      1772
+     ],
+     "individualPercent": 12.612019350090858
+    },
+    {
+     "node": 11740,
+     "nps": 20,
+     "positionMm": [
+      -500,
+      0,
+      -650
+     ],
+     "forceN": [
+      16844,
+      -12269,
+      -7399
+     ],
+     "momentNm": [
+      -9238,
+      9183,
+      -9554
+     ],
+     "individualPercent": 20.79701327763651
+    },
+    {
+     "node": 250,
+     "nps": 20,
+     "positionMm": [
+      0,
+      0,
+      -1630
+     ],
+     "forceN": [
+      6718,
+      -1800,
+      569
+     ],
+     "momentNm": [
+      4219,
+      -5360,
+      -5619
+     ],
+     "individualPercent": 8.701182254482541
+    },
+    {
+     "node": 1720,
+     "nps": 18,
+     "positionMm": [
+      500,
+      0,
+      -1150
+     ],
+     "forceN": [
+      6963,
+      -15604,
+      -2205
+     ],
+     "momentNm": [
+      -6210,
+      -2105,
+      3102
+     ],
+     "individualPercent": 13.928546829056208
+    }
+   ],
+   "combinedComponentPercent": 70.18981286734599,
+   "combined2FcMcPercent": 66.80319637524414
+  },
+  {
+   "loadCase": "29(OPE)",
+   "nozzles": [
+    {
+     "node": 10210,
+     "nps": 24,
+     "positionMm": [
+      0,
+      0,
+      0
+     ],
+     "forceN": [
+      634,
+      5432,
+      -827
+     ],
+     "momentNm": [
+      2132,
+      -14471,
+      2359
+     ],
+     "individualPercent": 10.226614679764161
+    },
+    {
+     "node": 11740,
+     "nps": 20,
+     "positionMm": [
+      -500,
+      0,
+      -650
+     ],
+     "forceN": [
+      11003,
+      -11954,
+      -5729
+     ],
+     "momentNm": [
+      -6579,
+      2716,
+      -4147
+     ],
+     "individualPercent": 13.716536721691911
+    },
+    {
+     "node": 250,
+     "nps": 20,
+     "positionMm": [
+      0,
+      0,
+      -1630
+     ],
+     "forceN": [
+      3364,
+      -683,
+      3301
+     ],
+     "momentNm": [
+      14015,
+      -5466,
+      -880
+     ],
+     "individualPercent": 11.105476172199031
+    },
+    {
+     "node": 1720,
+     "nps": 18,
+     "positionMm": [
+      500,
+      0,
+      -1150
+     ],
+     "forceN": [
+      -8241,
+      -15162,
+      2522
+     ],
+     "momentNm": [
+      6845,
+      6014,
+      16570
+     ],
+     "individualPercent": 21.102083948109826
+    }
+   ],
+   "combinedComponentPercent": 25.702378285592175,
+   "combined2FcMcPercent": 26.80476238282612
+  },
+  {
+   "loadCase": "30(OPE)",
+   "nozzles": [
+    {
+     "node": 10210,
+     "nps": 24,
+     "positionMm": [
+      0,
+      0,
+      0
+     ],
+     "forceN": [
+      1458,
+      6308,
+      -2173
+     ],
+     "momentNm": [
+      -2162,
+      -15112,
+      1897
+     ],
+     "individualPercent": 11.129253654863872
+    },
+    {
+     "node": 11740,
+     "nps": 20,
+     "positionMm": [
+      -500,
+      0,
+      -650
+     ],
+     "forceN": [
+      13716,
+      -9426,
+      -7010
+     ],
+     "momentNm": [
+      -11061,
+      5411,
+      -8260
+     ],
+     "individualPercent": 17.91890568367997
+    },
+    {
+     "node": 250,
+     "nps": 20,
+     "positionMm": [
+      0,
+      0,
+      -1630
+     ],
+     "forceN": [
+      4754,
+      977,
+      1927
+     ],
+     "momentNm": [
+      9968,
+      -5606,
+      -3121
+     ],
+     "individualPercent": 9.507909858090525
+    },
+    {
+     "node": 1720,
+     "nps": 18,
+     "positionMm": [
+      500,
+      0,
+      -1150
+     ],
+     "forceN": [
+      -1422,
+      -12161,
+      -783
+     ],
+     "momentNm": [
+      4205,
+      3572,
+      12041
+     ],
+     "individualPercent": 14.809854717457885
+    }
+   ],
+   "combinedComponentPercent": 41.53056476814592,
+   "combined2FcMcPercent": 34.58187833447297
+  },
+  {
+   "loadCase": "31(OPE)",
+   "nozzles": [
+    {
+     "node": 10210,
+     "nps": 24,
+     "positionMm": [
+      0,
+      0,
+      0
+     ],
+     "forceN": [
+      1630,
+      3314,
+      -2139
+     ],
+     "momentNm": [
+      -2910,
+      -14944,
+      2158
+     ],
+     "individualPercent": 9.920761893692678
+    },
+    {
+     "node": 11740,
+     "nps": 20,
+     "positionMm": [
+      -500,
+      0,
+      -650
+     ],
+     "forceN": [
+      14136,
+      -14802,
+      -6116
+     ],
+     "momentNm": [
+      -4771,
+      6473,
+      -5443
+     ],
+     "individualPercent": 16.72005826748886
+    },
+    {
+     "node": 250,
+     "nps": 20,
+     "positionMm": [
+      0,
+      0,
+      -1630
+     ],
+     "forceN": [
+      5328,
+      -3467,
+      1947
+     ],
+     "momentNm": [
+      8272,
+      -5255,
+      -3365
+     ],
+     "individualPercent": 9.400059372147949
+    },
+    {
+     "node": 1720,
+     "nps": 18,
+     "positionMm": [
+      500,
+      0,
+      -1150
+     ],
+     "forceN": [
+      146,
+      -18611,
+      1086
+     ],
+     "momentNm": [
+      -3649,
+      329,
+      7638
+     ],
+     "individualPercent": 15.448589724099351
+    }
+   ],
+   "combinedComponentPercent": 55.229987355857155,
+   "combined2FcMcPercent": 53.79837794463695
+  },
+  {
+   "loadCase": "32(OPE)",
+   "nozzles": [
+    {
+     "node": 10210,
+     "nps": 24,
+     "positionMm": [
+      0,
+      0,
+      0
+     ],
+     "forceN": [
+      1350,
+      4978,
+      -1016
+     ],
+     "momentNm": [
+      -839,
+      -15477,
+      2357
+     ],
+     "individualPercent": 10.541041814333598
+    },
+    {
+     "node": 11740,
+     "nps": 20,
+     "positionMm": [
+      -500,
+      0,
+      -650
+     ],
+     "forceN": [
+      13694,
+      -11964,
+      -4496
+     ],
+     "momentNm": [
+      -6960,
+      6646,
+      -6615
+     ],
+     "individualPercent": 16.469889138682
+    },
+    {
+     "node": 250,
+     "nps": 20,
+     "positionMm": [
+      0,
+      0,
+      -1630
+     ],
+     "forceN": [
+      4931,
+      -1300,
+      -1966
+     ],
+     "momentNm": [
+      -10620,
+      -4166,
+      -2434
+     ],
+     "individualPercent": 9.526639942761765
+    },
+    {
+     "node": 1720,
+     "nps": 18,
+     "positionMm": [
+      500,
+      0,
+      -1150
+     ],
+     "forceN": [
+      -1411,
+      -15296,
+      3268
+     ],
+     "momentNm": [
+      3357,
+      343,
+      10987
+     ],
+     "individualPercent": 15.651574546758775
+    }
+   ],
+   "combinedComponentPercent": 59.14267835774981,
+   "combined2FcMcPercent": 49.82472264790266
+  },
+  {
+   "loadCase": "33(OPE)",
+   "nozzles": [
+    {
+     "node": 10210,
+     "nps": 24,
+     "positionMm": [
+      0,
+      0,
+      0
+     ],
+     "forceN": [
+      1595,
+      4399,
+      -6583
+     ],
+     "momentNm": [
+      -19255,
+      -12435,
+      3052
+     ],
+     "individualPercent": 15.699136851427618
+    },
+    {
+     "node": 11740,
+     "nps": 20,
+     "positionMm": [
+      -500,
+      0,
+      -650
+     ],
+     "forceN": [
+      13907,
+      -12093,
+      -8328
+     ],
+     "momentNm": [
+      -7681,
+      4999,
+      -6890
+     ],
+     "individualPercent": 17.128668970614022
+    },
+    {
+     "node": 250,
+     "nps": 20,
+     "positionMm": [
+      0,
+      0,
+      -1630
+     ],
+     "forceN": [
+      5374,
+      -1501,
+      -684
+     ],
+     "momentNm": [
+      3001,
+      -4115,
+      -3849
+     ],
+     "individualPercent": 6.588958160646265
+    },
+    {
+     "node": 1720,
+     "nps": 18,
+     "positionMm": [
+      500,
+      0,
+      -1150
+     ],
+     "forceN": [
+      30,
+      -15444,
+      -2675
+     ],
+     "momentNm": [
+      -1760,
+      3593,
+      8715
+     ],
+     "individualPercent": 14.481880670120148
+    }
+   ],
+   "combinedComponentPercent": 74.73133615894115,
+   "combined2FcMcPercent": 58.059212460488
+  }
+ ]
+}
