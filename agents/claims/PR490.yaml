@@ -1,7 +1,10 @@
-id: WIP-VIB-AIV-20261220
+id: PR490
+pr_number: 490
+branch: fix/vib-aiv-remediation
+predecessor_wip: WIP-VIB-AIV-20261220
 criticality: ENGINEERING_CRITICAL
 claim_state: HANDOVER_READY
-predecessor: WIP-VIB-FIT-20261220
+predecessor: PR489
 paths:
   - converters/vibration/topology/graph.js
   - converters/vibration/aiv/aiv-post-discontinuity-evidence-gate.js
