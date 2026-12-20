@@ -7,6 +7,7 @@ import {
   calculateSlugTimeHistory,
   computeTrapezoidalPulseDlf,
 } from '../converters/vibration/slug/index.js';
+import { calculateEngineering } from '../converters/engineering-calculations/index.js';
 
 const ROOT = new URL('../', import.meta.url);
 const BENCH = JSON.parse(fs.readFileSync(new URL('../Benchmarks/VibrationSlug/slug-tha-benchmarks-v1.json', import.meta.url), 'utf8'));
@@ -19,6 +20,9 @@ test('Slug THA modules stay under 300 lines, use named exports, and match docs m
     'converters/vibration/slug/caesar-pulse.js',
     'converters/vibration/slug/calculate-slug.js',
     'converters/vibration/slug/index.js',
+    'converters/engineering-calculations/adapters/vibration-slug.js',
+    'tabs/vibration-slug-view.js',
+    'tabs/vibration-slug-workspace.js',
   ]) {
     const src = fs.readFileSync(new URL(rel, ROOT), 'utf8');
     const doc = fs.readFileSync(new URL(`docs/${rel}`, ROOT), 'utf8');
@@ -92,4 +96,38 @@ test('CAESAR II SDOF trapezoidal pulse DLF matches theoretical step (2.0), trian
   // Short impulsive triangle td/Tn = 0.05 -> DLF ~ pi * td / Tn = 0.157 (actually half area: pi/2 * 0.05 -> area=0.5*td -> max = wn*I = 2*pi*(0.5*td/Tn) = pi*td/Tn = 0.1571)
   const impulseTri = computeTrapezoidalPulseDlf({ rampTimeMs: 2.5, fullLoadTimeMs: 0, naturalFrequencyHz: 10, dampingRatio: 0 });
   assert(Math.abs(impulseTri.dlfMax - Math.PI * 0.05) < 0.01, `impulseTri=${impulseTri.dlfMax}`);
+});
+
+test('VIB.SLUG.TIME_HISTORY registered adapter enforces bounded screening authority and executes Rev A + ITHACA modes', () => {
+  const blockedStrict = calculateEngineering({
+    calculationId: 'VIB.SLUG.TIME_HISTORY',
+    inputs: { mode: 'SINGLE_ELBOW_MOMENTUM', densityKgM3: 900, insideDiameterM: 0.35, velocityMS: 20, elbowAngleDeg: 78, dynamicFactor: 2 },
+    options: { qualificationMode: 'strict' },
+  });
+  assert.equal(blockedStrict.ok, false);
+  assert.equal(blockedStrict.errors[0].code, 'ENGINEERING_METHOD_NOT_QUALIFIED');
+
+  const ithaca = calculateEngineering({
+    calculationId: 'VIB.SLUG.TIME_HISTORY',
+    inputs: { mode: 'SINGLE_ELBOW_MOMENTUM', densityKgM3: 900, insideDiameterM: 0.35, velocityMS: 20, elbowAngleDeg: 78, dynamicFactor: 2 },
+    options: { qualificationMode: 'screening', includeEvidence: true },
+  });
+  assert.equal(ithaca.ok, true);
+  assert.equal(ithaca.outputs.maxTotalForceKn.toFixed(3), '87.189');
+  assert.equal(ithaca.assessment.designAuthority, false);
+  assert.equal(ithaca.assessment.screeningAuthority, 'AUTHORIZED_BOUNDED');
+
+  const longSlug = calculateEngineering({
+    calculationId: 'VIB.SLUG.TIME_HISTORY',
+    inputs: {
+      mode: 'TRAVELING_WAVE_THA',
+      ...BENCH.masterRevA['Time-History - Long Slug'].baseInput,
+      bends: BENCH.masterRevA['Time-History - Long Slug'].bends.map(({ expected, ...b }) => b),
+      naturalFrequencyHz: 14,
+    },
+    options: { qualificationMode: 'screening' },
+  });
+  assert.equal(longSlug.ok, true);
+  assert.equal(longSlug.outputs.maxTotalForceKn.toFixed(3), '11.481');
+  assert.equal(longSlug.outputs.bendCount, 7);
 });

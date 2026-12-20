@@ -47,6 +47,7 @@ const AIV_CUSTODY = artifact('engineering/workpacks/VIB-AIV.json', CUSTODY_ROLE)
 const SBC_CUSTODY = artifact('ValidationRecords/VibrationMasters/ei-aviff-sbc-t3-controlled-pdf-reconciliation-v1.json', CUSTODY_ROLE);
 const T29_CUSTODY = artifact('ValidationRecords/VibrationMasters/ei-aviff-t29-controlled-pdf-reconciliation-v1.json', CUSTODY_ROLE);
 const T28_CUSTODY = artifact('ValidationRecords/VibrationMasters/ei-aviff-t28-controlled-pdf-reconciliation-v1.json', CUSTODY_ROLE);
+const SLUG_CUSTODY = artifact('Benchmarks/VibrationSlug/slug-tha-benchmarks-v1.json', CUSTODY_ROLE);
 const FIT_FAMILIES = Object.freeze([
   family({
     familyId: 'FIT-EI-D2', evidenceClass: 'B1', countsTowardMinimum: true,
@@ -135,7 +136,28 @@ const T28_FAMILIES = Object.freeze([
     oracleCustody: 'INDEPENDENT_ANALYTICAL_ORACLE',
   }),
 ]);
+const SLUG_FAMILIES = Object.freeze([
+  family({
+    familyId: 'SLUG-REVA-ITHACA-V1', evidenceClass: 'B1', countsTowardMinimum: true,
+    engineeringExampleId: 'SLUGFLOW-REVA-AND-ITHACA-BENCHMARKS', independenceBasis: 'CONTROLLED_PUBLISHED_EXAMPLE',
+    artifactRefs: [artifact('Benchmarks/VibrationSlug/slug-tha-benchmarks-v1.json', 'CONTROLLED_BENCHMARK_SET'), SLUG_CUSTODY],
+    caseIds: ['REVA-LONG-SLUG-7-BENDS', 'REVA-SHORT-SLUG-7-BENDS', 'ITHACA-SINGLE-ELBOW-78DEG'],
+    oracleCustody: 'CONTROLLED_PUBLISHED_ORACLE',
+  }),
+  family({
+    familyId: 'SLUG-CAESAR-SDOF-B2-V1', evidenceClass: 'B2', countsTowardMinimum: true,
+    engineeringExampleId: 'CAESAR-II-SDOF-TRAPEZOIDAL-DLF-V1', independenceBasis: 'INDEPENDENT_ANALYTICAL_DERIVATION',
+    artifactRefs: [artifact('tests/vibration-slug-tha.test.mjs', 'INDEPENDENT_VERIFICATION_SUITE'), SLUG_CUSTODY],
+    caseIds: ['CAESAR-SDOF-STEP-DLF-2', 'CAESAR-SDOF-TRI-UNIT', 'CAESAR-SDOF-IMPULSE-ASYMPTOTE'],
+    oracleCustody: 'INDEPENDENT_ANALYTICAL_ORACLE',
+  }),
+]);
 const EXECUTABLE = new Map([
+  ['slugFlow', {
+    capabilityId: 'VIB.SLUG.TIME_HISTORY', families: SLUG_FAMILIES,
+    branchCoverage: branchCoverage('FROZEN_WITHIN_QUALIFIED_SCOPE', [SLUG_CUSTODY,
+      artifact('tests/vibration-slug-tha.test.mjs', 'MATERIAL_BRANCH_COVERAGE')]),
+  }],
   ['fit', {
     capabilityId: 'VIB.FIV.FLOW_TURBULENCE', families: FIT_FAMILIES,
     branchCoverage: branchCoverage('FROZEN_WITHIN_QUALIFIED_SCOPE', [FIT_CUSTODY,

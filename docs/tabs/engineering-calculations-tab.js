@@ -42,6 +42,7 @@ const AIV_CALCULATION_ID = 'VIB.AIV.ACOUSTIC';
 const SBC_CALCULATION_ID = 'VIB.SBC.SMALL_BORE';
 const CAVITATION_CALCULATION_ID = 'VIB.CAVITATION.FLASHING';
 const SURGE_CALCULATION_ID = 'VIB.SURGE.MOMENTUM';
+const SLUG_CALCULATION_ID = 'VIB.SLUG.TIME_HISTORY';
 const BLAST_CALCULATION_ID = 'HAZARD.BLAST.SCREENING';
 const VIBRATION_FAMILY_ID = 'VIB';
 
@@ -211,6 +212,16 @@ export function renderEngineeringCalculationsTab(container, { context = null } =
         productDestroy = typeof maybeDestroy === 'function' ? maybeDestroy : null;
         return;
       }
+      if (definition.id === SLUG_CALCULATION_ID) {
+        const host = container.querySelector('[data-slug-workspace-host]');
+        if (!host) return;
+        const module = await import('./vibration-slug-workspace.js?v=20261220-slug-tha-1');
+        if (destroyed || token !== productToken || definition.id !== SLUG_CALCULATION_ID || state.familyLanding) return;
+        host.innerHTML = '';
+        const maybeDestroy = module.renderSlugWorkspace(host);
+        productDestroy = typeof maybeDestroy === 'function' ? maybeDestroy : null;
+        return;
+      }
       if (definition.id === BLAST_CALCULATION_ID) {
         const host = container.querySelector('[data-blast-workspace-host]');
         if (!host) return;
@@ -230,11 +241,13 @@ export function renderEngineeringCalculationsTab(container, { context = null } =
             ? container.querySelector('[data-cavitation-workspace-host]')
             : definition.id === SURGE_CALCULATION_ID
               ? container.querySelector('[data-surge-workspace-host]')
-              : definition.id === BLAST_CALCULATION_ID
-                ? container.querySelector('[data-blast-workspace-host]')
-                : container.querySelector('[data-aiv-qualification-host]');
+              : definition.id === SLUG_CALCULATION_ID
+                ? container.querySelector('[data-slug-workspace-host]')
+                : definition.id === BLAST_CALCULATION_ID
+                  ? container.querySelector('[data-blast-workspace-host]')
+                  : container.querySelector('[data-aiv-qualification-host]');
       if (!host) return;
-      const name = definition.id === FIT_CALCULATION_ID ? 'Flow-Induced Vibration Screening' : definition.id === SBC_CALCULATION_ID ? 'Small-Bore Connections workspace' : definition.id === CAVITATION_CALCULATION_ID ? 'Cavitation & Flashing workspace' : definition.id === SURGE_CALCULATION_ID ? 'Surge & Momentum workspace' : definition.id === BLAST_CALCULATION_ID ? 'Blast Screening workspace' : 'Acoustic-Induced Vibration qualification';
+      const name = definition.id === FIT_CALCULATION_ID ? 'Flow-Induced Vibration Screening' : definition.id === SBC_CALCULATION_ID ? 'Small-Bore Connections workspace' : definition.id === CAVITATION_CALCULATION_ID ? 'Cavitation & Flashing workspace' : definition.id === SURGE_CALCULATION_ID ? 'Surge & Momentum workspace' : definition.id === SLUG_CALCULATION_ID ? 'Slug Load THA workspace' : definition.id === BLAST_CALCULATION_ID ? 'Blast Screening workspace' : 'Acoustic-Induced Vibration qualification';
       host.innerHTML = `<div class="tab-error"><h3>Could not load ${name}</h3><pre>${String(error?.message || error)}</pre></div>`;
     }
   }

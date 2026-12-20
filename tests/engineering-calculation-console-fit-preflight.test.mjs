@@ -6,6 +6,7 @@ import { VIBRATION_FIT_ENGINEERING_CALCULATION_DEFINITION as fit } from '../conv
 import { VIBRATION_SBC_ENGINEERING_CALCULATION_DEFINITION as sbc } from '../converters/engineering-calculations/adapters/vibration-sbc.js';
 import { VIBRATION_CAVITATION_ENGINEERING_CALCULATION_DEFINITION as cavitation } from '../converters/engineering-calculations/adapters/vibration-cavitation.js';
 import { VIBRATION_SURGE_ENGINEERING_CALCULATION_DEFINITION as surge } from '../converters/engineering-calculations/adapters/vibration-surge.js';
+import { VIBRATION_SLUG_ENGINEERING_CALCULATION_DEFINITION as slug } from '../converters/engineering-calculations/adapters/vibration-slug.js';
 import { PENDING_ENGINEERING_CALCULATION_DEFINITIONS } from '../converters/engineering-calculations/pending-definitions.js';
 import { composeEngineeringQualification } from '../converters/engineering-calculations/qualification.js';
 import {
@@ -18,7 +19,7 @@ import { renderEngineeringCalculationConsoleHtml } from '../tabs/engineering-cal
 
 const controllerSource = fs.readFileSync(new URL('../tabs/engineering-calculations-tab.js', import.meta.url), 'utf8');
 const blockedVibrationDefinitions = PENDING_ENGINEERING_CALCULATION_DEFINITIONS.filter((row) => row.family === 'VIB');
-const definitions = [fit, aiv, sbc, cavitation, surge, ...blockedVibrationDefinitions].sort((left, right) => left.id.localeCompare(right.id));
+const definitions = [fit, aiv, sbc, cavitation, surge, slug, ...blockedVibrationDefinitions].sort((left, right) => left.id.localeCompare(right.id));
 const families = [{ id: 'VIB', label: 'Vibration & Dynamic Screening', count: definitions.length }];
 
 function baseState(definition = fit) {
@@ -58,27 +59,28 @@ test('FIT production lifecycle remains bounded SCREENING engineering authority',
   assert.equal(composed.designAuthority, false);
 });
 
-test('VIB family shows FIT production, AIV screening, SBC screening, Cavitation screening, Surge screening and one blocked mechanism', () => {
+test('VIB family shows FIT production, AIV screening, SBC screening, Cavitation screening, Surge screening, Slug THA screening and zero blocked mechanisms', () => {
   assert.equal(definitions.length, 6);
-  assert.equal(blockedVibrationDefinitions.length, 1);
+  assert.equal(blockedVibrationDefinitions.length, 0);
   const state = { ...baseState(), selectedId: null, familyLanding: 'VIB' };
   const html = renderEngineeringCalculationConsoleHtml({ definitions, families, definition: fit, state });
   assert.match(html, /Vibration &amp; Dynamic Screening/u);
-  assert.match(html, /6 mechanisms · 1 blocked/u);
+  assert.match(html, /6 mechanisms · 0 blocked/u);
   assert.match(html, /Flow-Induced Vibration Screening/u);
   assert.match(html, />PRODUCTION</u);
   assert.match(html, /Programme #429/u);
   assert.match(html, /Screening authority: BOUNDED/u);
   assert.match(html, /Acoustic-Induced Vibration/u);
   assert.match(html, />SCREENING</u);
-  assert.match(html, /5 mechanisms currently carry registered SCREENING authority/u);
+  assert.match(html, /6 mechanisms currently carry registered SCREENING authority/u);
   const landingGrid = html.split('<div class="engineering-vibration-grid">')[1] ?? '';
-  assert.equal((landingGrid.match(/>(?:BLOCKED|RESERVED)</gu) ?? []).length, 1);
+  assert.equal((landingGrid.match(/>(?:BLOCKED|RESERVED)</gu) ?? []).length, 0);
   assert.match(html, /Open FIT workspace/u);
   assert.match(html, /Open AIV qualification workspace/u);
   assert.match(html, /Open SBC workspace/u);
   assert.match(html, /Open Cavitation workspace/u);
   assert.match(html, /Open Surge workspace/u);
+  assert.match(html, /Open Slug THA workspace/u);
 });
 
 test('selecting FIT renders production bounded-screening table workspace', () => {
@@ -108,7 +110,7 @@ test('AIV remains a separate executable SCREENING qualification workspace', () =
 });
 
 test('remaining pending VIB calculators stay non-resolvable and non-executable', () => {
-  assert.equal(blockedVibrationDefinitions.length, 1);
+  assert.equal(blockedVibrationDefinitions.length, 0);
   for (const definition of blockedVibrationDefinitions) {
     assert.equal(isEngineeringCalculationExecutable(definition), false);
     assert.equal(canResolveEngineeringCalculation(definition), false);
