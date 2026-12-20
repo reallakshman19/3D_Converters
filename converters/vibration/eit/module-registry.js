@@ -36,6 +36,7 @@ const MODULES = [
   {
     code: 'caf', mechanismId: 'cavitationFlashing', label: 'Cavitation / Flashing',
     resultField: 'caf', detailField: 'caf_data', phase: 'SCREEN', scope: 'MAINLINE', specialty: 'PROCESS_INSTABILITY',
+    calculationId: 'VIB.CAVITATION.FLASHING',
   },
 ];
 

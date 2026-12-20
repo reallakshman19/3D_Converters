@@ -2,6 +2,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 import {
+  calculateEngineering,
+  getEngineeringCalculationDefinition,
+} from '../converters/engineering-calculations/index.js';
+import { PENDING_ENGINEERING_CALCULATION_DEFINITIONS } from '../converters/engineering-calculations/pending-definitions.js';
+import {
   EI_AVIFF_T29_QUALIFIED_MASTER_ID,
   buildEiAviffT29QualifiedRegistry,
   listT29ValveTypes,
@@ -20,6 +25,9 @@ test('T2.9 modules stay under 300 lines, use named exports, and match docs mirro
     'converters/vibration/masters/ei-aviff-t29-qualified.js',
     'converters/vibration/masters/index.js',
     'converters/vibration/cavitation/t29-method.js',
+    'converters/engineering-calculations/adapters/vibration-cavitation.js',
+    'tabs/vibration-cavitation-view.js',
+    'tabs/vibration-cavitation-workspace.js',
   ]) {
     const src = fs.readFileSync(new URL(rel, ROOT), 'utf8');
     const doc = fs.readFileSync(new URL(`docs/${rel}`, ROOT), 'utf8');
@@ -27,6 +35,31 @@ test('T2.9 modules stay under 300 lines, use named exports, and match docs mirro
     assert(src.split(/\r?\n/u).length < 300, `${rel} exceeds 300 lines`);
     assert.equal(/\bexport\s+default\b/u.test(src), false, `${rel} uses forbidden default export`);
   }
+});
+
+test('VIB.CAVITATION.FLASHING adapter is promoted out of pending and enforces qualification modes', () => {
+  assert.equal(PENDING_ENGINEERING_CALCULATION_DEFINITIONS.some((d) => d.id === 'VIB.CAVITATION.FLASHING'), false);
+  const def = getEngineeringCalculationDefinition('VIB.CAVITATION.FLASHING');
+  assert.equal(def.authority.qualificationState, 'SCREENING');
+  assert.equal(def.ui.productSurface, 'VIBRATION_CAVITATION_WORKSPACE');
+
+  const strictRes = calculateEngineering({
+    calculationId: 'VIB.CAVITATION.FLASHING',
+    inputs: { pressureDropSource: 'VALVE', valveType: 'Globe', upstreamPressure: 6.5, downstreamPressure: 2.5, vapourPressure: 2.0 },
+    options: { qualificationMode: 'strict' },
+  });
+  assert.equal(strictRes.ok, false);
+  assert.equal(strictRes.errors[0].code, 'ENGINEERING_METHOD_NOT_QUALIFIED');
+
+  const cavRes = calculateEngineering({
+    calculationId: 'VIB.CAVITATION.FLASHING',
+    inputs: { pressureDropSource: 'VALVE', valveType: 'Globe', upstreamPressure: 6.5, downstreamPressure: 2.5, vapourPressure: 2.0 },
+    options: { qualificationMode: 'screening' },
+  });
+  assert.equal(cavRes.ok, true);
+  assert.equal(cavRes.outputs.regime, 'CAVITATION');
+  assert.equal(cavRes.outputs.lof, 0.7);
+  assert.equal(cavRes.qualification.designAuthority, false);
 });
 
 test('qualified EI T2.9.2 master seals cleanly and enforces exact 4-row valve table without fallback', async () => {

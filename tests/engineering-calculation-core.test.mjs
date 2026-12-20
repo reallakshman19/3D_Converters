@@ -135,7 +135,6 @@ test('qualification-gated placeholders remain blocked while AIV is active screen
     'PIPE.EXTERNAL_PRESSURE.CHECK',
     'PIPE.BRANCH.REINFORCEMENT',
     'PIPE.SHELL_INDENTATION',
-    'VIB.CAVITATION.FLASHING',
     'VIB.SLUG.TIME_HISTORY',
     'VIB.SURGE.MOMENTUM',
     'SUPPORT.TRUNNION.LOCAL_STRESS',
@@ -146,6 +145,7 @@ test('qualification-gated placeholders remain blocked while AIV is active screen
 
   assert.equal(blockedIds.has('VIB.AIV.ACOUSTIC'), false);
   assert.equal(blockedIds.has('VIB.SBC.SMALL_BORE'), false);
+  assert.equal(blockedIds.has('VIB.CAVITATION.FLASHING'), false);
   assert.equal(blockedIds.has('HAZARD.BLAST.SCREENING'), false);
   assert.equal(blockedIds.has('FLANGE.GRE.CHECK'), false);
   assert.equal(blockedIds.has('EQUIP.NEMA_SM23.LOAD_CHECK'), false);
@@ -159,7 +159,7 @@ test('qualification-gated placeholders remain blocked while AIV is active screen
 
 test('blocked method states fail closed before numerical output', () => {
   const blocked = calculateEngineering({
-    calculationId: 'VIB.CAVITATION.FLASHING',
+    calculationId: 'SUPPORT.TRUNNION.LOCAL_STRESS',
     inputs: { madeUp: 1 },
   });
   assert.equal(blocked.ok, false);
@@ -365,7 +365,7 @@ test('batch execution preserves result isolation and immutability with a genuine
     requests: [
       { calculationId: 'PIPE.B313.THICKNESS', inputs: B313_BENCHMARK_INPUT },
       { calculationId: 'ESTIMATION.WEIGHT.EMPIRICAL', inputs: empiricalInput },
-      { calculationId: 'VIB.CAVITATION.FLASHING', inputs: {} },
+      { calculationId: 'SUPPORT.TRUNNION.LOCAL_STRESS', inputs: {} },
     ],
   });
   assert.equal(batch.ok, false);
@@ -384,7 +384,7 @@ test('mixed batch preserves benchmark FIT, successful empirical, and blocked mec
     requests: [
       fitGasRequest('benchmark'),
       { calculationId: 'ESTIMATION.WEIGHT.EMPIRICAL', inputs: empiricalInput },
-      { calculationId: 'VIB.CAVITATION.FLASHING', inputs: {} },
+      { calculationId: 'SUPPORT.TRUNNION.LOCAL_STRESS', inputs: {} },
     ],
   });
   assert.equal(batch.ok, false);

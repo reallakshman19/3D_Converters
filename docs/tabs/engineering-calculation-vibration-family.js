@@ -4,9 +4,11 @@ import { definitionState, esc, pill } from './engineering-calculation-console-se
 const FIT_ID = 'VIB.FIV.FLOW_TURBULENCE';
 const AIV_ID = 'VIB.AIV.ACOUSTIC';
 const SBC_ID = 'VIB.SBC.SMALL_BORE';
+const CAVITATION_ID = 'VIB.CAVITATION.FLASHING';
 const FIT_PRODUCT_SURFACE = 'VIBRATION_INTEGRITY_TABLE_WORKSPACE';
 const AIV_QUALIFICATION_SURFACE = 'VIBRATION_AIV_QUALIFICATION_WORKSPACE';
 const SBC_WORKSPACE_SURFACE = 'VIBRATION_SBC_CONNECTION_WORKSPACE';
+const CAVITATION_WORKSPACE_SURFACE = 'VIBRATION_CAVITATION_WORKSPACE';
 
 function statusKind(definition) {
   const state = definitionState(definition);
@@ -43,15 +45,20 @@ function mechanismAction(definition) {
   const sbcWorkspace = definition.id === SBC_ID
     && executable
     && definition.ui?.productSurface === SBC_WORKSPACE_SURFACE;
+  const cavitationWorkspace = definition.id === CAVITATION_ID
+    && executable
+    && definition.ui?.productSurface === CAVITATION_WORKSPACE_SURFACE;
   const label = fitWorkspace
     ? 'Open FIT workspace'
     : aivQualification
       ? 'Open AIV qualification workspace'
       : sbcWorkspace
         ? 'Open SBC workspace'
-        : executable
-          ? 'Open calculation'
-          : 'View qualification basis';
+        : cavitationWorkspace
+          ? 'Open Cavitation workspace'
+          : executable
+            ? 'Open calculation'
+            : 'View qualification basis';
   return `<button type="button" class="engineering-console-btn ${fitWorkspace ? 'primary' : ''}" data-calc-id="${esc(definition.id)}">${label}</button>`;
 }
 

@@ -45,6 +45,7 @@ function pendingMechanism(mechanismId) {
 const FIT_CUSTODY = artifact('engineering/workpacks/VIB-FIT.json', CUSTODY_ROLE);
 const AIV_CUSTODY = artifact('engineering/workpacks/VIB-AIV.json', CUSTODY_ROLE);
 const SBC_CUSTODY = artifact('ValidationRecords/VibrationMasters/ei-aviff-sbc-t3-controlled-pdf-reconciliation-v1.json', CUSTODY_ROLE);
+const T29_CUSTODY = artifact('ValidationRecords/VibrationMasters/ei-aviff-t29-controlled-pdf-reconciliation-v1.json', CUSTODY_ROLE);
 const FIT_FAMILIES = Object.freeze([
   family({
     familyId: 'FIT-EI-D2', evidenceClass: 'B1', countsTowardMinimum: true,
@@ -101,6 +102,22 @@ const SBC_FAMILIES = Object.freeze([
   }),
 ]);
 
+const T29_FAMILIES = Object.freeze([
+  family({
+    familyId: 'T29-EI-FLOWCHART-T29', evidenceClass: 'B1', countsTowardMinimum: true,
+    engineeringExampleId: 'EI-AVIFF-T29-FLOWCHART-EIT-L12', independenceBasis: 'CONTROLLED_PUBLISHED_EXAMPLE',
+    artifactRefs: [artifact('Benchmarks/VibrationCavitation/cavitation-t29-benchmarks-v1.json', 'CONTROLLED_BENCHMARK_SET'), T29_CUSTODY],
+    caseIds: ['T29-ARITH-GLOBE-PA', 'T29-CAVITATION-MID', 'T29-FLASHING-VALVE'],
+    oracleCustody: 'CONTROLLED_PUBLISHED_ORACLE',
+  }),
+  family({
+    familyId: 'T29-INDEPENDENT-B2-V1', evidenceClass: 'B2', countsTowardMinimum: true,
+    engineeringExampleId: 'T29-BOUNDARY-EQUALITY-SUITE-V1', independenceBasis: 'INDEPENDENT_ANALYTICAL_DERIVATION',
+    artifactRefs: [artifact('tests/vibration-cavitation-t29.test.mjs', 'INDEPENDENT_VERIFICATION_SUITE'), T29_CUSTODY],
+    caseIds: ['T29-JUST-BELOW-CRITERION', 'T29-EXACT-CRITERION-EQUALITY', 'T29-EXACT-P2-EQUALS-PV', 'T29-FLASHING-RESTRICTION'],
+    oracleCustody: 'INDEPENDENT_BOUNDARY_EQUALITY_ORACLE',
+  }),
+]);
 const EXECUTABLE = new Map([
   ['fit', {
     capabilityId: 'VIB.FIV.FLOW_TURBULENCE', families: FIT_FAMILIES,
@@ -116,6 +133,11 @@ const EXECUTABLE = new Map([
     capabilityId: 'VIB.SBC.SMALL_BORE', families: SBC_FAMILIES,
     branchCoverage: branchCoverage('FROZEN_WITHIN_QUALIFIED_SCOPE', [SBC_CUSTODY,
       artifact('tests/vibration-sbc-qualified-types.test.mjs', 'MATERIAL_BRANCH_COVERAGE')]),
+  }],
+  ['cavitationFlashing', {
+    capabilityId: 'VIB.CAVITATION.FLASHING', families: T29_FAMILIES,
+    branchCoverage: branchCoverage('FROZEN_WITHIN_QUALIFIED_SCOPE', [T29_CUSTODY,
+      artifact('tests/vibration-cavitation-t29.test.mjs', 'MATERIAL_BRANCH_COVERAGE')]),
   }],
 ]);
 const REGISTRY_MECHANISMS = VIBRATION_MECHANISM_IDS.map((mechanismId) => {
