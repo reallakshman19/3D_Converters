@@ -56,6 +56,7 @@ function dataset({ operatingCase, enrichment = [] } = {}) {
     schema: VIBRATION_INTEGRITY_DATASET_SCHEMA,
     authority: 'DATA_ASSEMBLY_ONLY', engineeringAuthority: 'NONE', screeningAuthorized: false,
     exchangeIntegrityStatus: 'DECLARED_NOT_REVERIFIED',
+    exchangeAuthority: { datasetId: 'plant-a' },
     lines: [{ line: 'L-100', elementCanonicalIds: ['CAN-1'] }],
     unassignedElementCanonicalIds: [],
     operatingCases: [operatingCase ?? {
@@ -85,17 +86,22 @@ function benchmarkTableInput(id) {
 }
 
 test('M5 vocab distinguishes wall, process reference condition, support status and span method', () => {
-  assert.deepEqual(FIT_FACILITY_WALL_BASES, ['NOMINAL', 'MIN_SPEC', 'AS_BUILT', 'MEASURED_CURRENT']);
+  assert.deepEqual(FIT_FACILITY_WALL_BASES, ['NOMINAL', 'MIN_SPEC', 'AS_BUILT', 'MEASURED_CURRENT', 'BENCHMARK_REFERENCE']);
   assert.deepEqual(FIT_FACILITY_PROCESS_REFERENCE_BASES, ['ACTUAL', 'STANDARD', 'NORMAL']);
   assert.deepEqual(FIT_FACILITY_SUPPORT_EVIDENCE_STATUSES, [
-    'EFFECTIVE_SUPPORTS_CONFIRMED', 'METHOD_ACCEPTED_PROJECT_STANDARD',
+    'EFFECTIVE_SUPPORTS_CONFIRMED', 'METHOD_ACCEPTED_PROJECT_STANDARD', 'BENCHMARK_REFERENCE',
   ]);
   assert.deepEqual(FIT_FACILITY_SPAN_DETERMINATION_METHODS, [
     'LINE_WALK_EFFECTIVE_SUPPORTS', 'ISOMETRIC_EFFECTIVE_SUPPORTS', 'PROJECT_PIPING_STANDARD',
+    'BENCHMARK_REFERENCE',
   ]);
 });
 
-test('legacy span and legacy support boolean cannot establish M5 support custody', () => {
+function hasWarning(result, field, code) {
+  return result.provenanceWarnings.some((w) => w.field === field && (!code || w.code === code));
+}
+
+test('legacy support boolean cannot establish M5 support custody', () => {
   const result = item(dataset({ enrichment: [
     row(P.WALL_BASIS, 'AS_BUILT'),
     row(P.MAXIMUM_SPAN_BETWEEN_EFFECTIVE_SUPPORTS, 6.1, { unit: 'm' }),
@@ -104,9 +110,12 @@ test('legacy span and legacy support boolean cannot establish M5 support custody
     row(P.DENSITY_BASIS, 'ACTUAL', { caseId: 'NORMAL' }),
     row(P.OPERATING_SCENARIO_COHERENT, true, { caseId: 'NORMAL' }),
   ] }));
-  assert.equal(result.status, 'NOT_READY');
-  assert.equal(result.request, null);
-  assert(result.engineeringBasis.missing.includes('supportEvidenceStatus'));
+  // Audit F02: undeclared support evidence is a provenance warning; the legacy
+  // boolean still never establishes support custody.
+  assert.equal(result.status, 'READY', JSON.stringify(result));
+  assert.equal(result.engineeringBasis.support.evidenceStatus, null);
+  assert.equal(result.engineeringBasis.provenanceState, 'INCOMPLETE');
+  assert(hasWarning(result, 'supportEvidenceStatus', 'PROVENANCE_NOT_DECLARED'));
 });
 
 test('physically confirmed effective supports make explicit liquid basis READY', () => {
@@ -128,14 +137,14 @@ test('D2-style project-standard span is valid without faking physical support co
   assert.equal(result.engineeringBasis.support.spanDeterminationMethod, 'PROJECT_PIPING_STANDARD');
 });
 
-test('support status and span determination method must be mutually coherent', () => {
+test('support status and span determination method mismatch is reported', () => {
   const result = item(dataset({ enrichment: basisEnrichment('NORMAL', {
     supportStatus: 'METHOD_ACCEPTED_PROJECT_STANDARD',
     spanMethod: 'LINE_WALK_EFFECTIVE_SUPPORTS',
   }) }));
-  assert.equal(result.status, 'NOT_READY');
-  assert(result.engineeringBasis.invalid.includes('supportEvidenceStatus'));
-  assert(result.engineeringBasis.reasons.includes('SUPPORT_EVIDENCE_METHOD_MISMATCH'));
+  assert.equal(result.status, 'READY', JSON.stringify(result));
+  assert(hasWarning(result, 'supportEvidenceStatus', 'SUPPORT_EVIDENCE_METHOD_MISMATCH'));
+  assert.equal(result.engineeringBasis.provenanceState, 'INCOMPLETE');
 });
 
 test('STANDARD or NORMAL density reference basis blocks without conversion', () => {
@@ -149,13 +158,19 @@ test('STANDARD or NORMAL density reference basis blocks without conversion', () 
   }
 });
 
-test('explicit velocity requires ACTUAL velocity reference basis', () => {
+test('velocity reference basis: undeclared warns, declared STANDARD still blocks', () => {
   const operatingCase = {
     line: 'L-100', caseId: 'NORMAL', phase: 'LIQUID', source: 'HMB-1',
     velocity: { value: 5.5, unit: 'm/s' }, density: { value: 900, unit: 'kg/m3' },
   };
   const missing = item(dataset({ operatingCase, enrichment: basisEnrichment() }));
-  assert(missing.engineeringBasis.missing.includes('velocityReferenceBasis'));
+  assert.equal(missing.status, 'READY', 'undeclared basis is a warning, not a block');
+  assert(hasWarning(missing, 'velocityReferenceBasis', 'PROCESS_BASIS_NOT_DECLARED_VALUE_USED_AS_ENTERED'));
+  const standard = item(dataset({
+    operatingCase,
+    enrichment: [...basisEnrichment(), row(P.VELOCITY_BASIS, 'STANDARD', { caseId: 'NORMAL' })],
+  }));
+  assert.equal(standard.status, 'NOT_READY', 'a declared non-ACTUAL basis still needs conversion');
   const ready = item(dataset({
     operatingCase,
     enrichment: [...basisEnrichment(), row(P.VELOCITY_BASIS, 'ACTUAL', { caseId: 'NORMAL' })],
@@ -163,7 +178,7 @@ test('explicit velocity requires ACTUAL velocity reference basis', () => {
   assert.equal(ready.status, 'READY', JSON.stringify(ready));
 });
 
-test('component-derived multiphase requires ACTUAL component density reference bases', () => {
+test('component-derived multiphase density bases: undeclared warns, ACTUAL is clean', () => {
   const operatingCase = { line: 'L-100', caseId: 'NORMAL', phase: 'MULTIPHASE', source: 'HMB-MP' };
   const componentRows = [
     row(P.MULTIPHASE_RESOLUTION_MODE, 'COMPONENT_DERIVED', { caseId: 'NORMAL' }),
@@ -173,9 +188,10 @@ test('component-derived multiphase requires ACTUAL component density reference b
     row(P.LIQUID_DENSITY, 900, { caseId: 'NORMAL', unit: 'kg/m3' }),
   ];
   const base = basisEnrichment().filter((entry) => entry.property !== P.DENSITY_BASIS);
-  const blocked = item(dataset({ operatingCase, enrichment: [...base, ...componentRows] }));
-  assert(blocked.engineeringBasis.missing.includes('gasDensityReferenceBasis'));
-  assert(blocked.engineeringBasis.missing.includes('liquidDensityReferenceBasis'));
+  const undeclared = item(dataset({ operatingCase, enrichment: [...base, ...componentRows] }));
+  assert.equal(undeclared.status, 'READY', JSON.stringify(undeclared));
+  assert(hasWarning(undeclared, 'gasDensityReferenceBasis'));
+  assert(hasWarning(undeclared, 'liquidDensityReferenceBasis'));
   const ready = item(dataset({ operatingCase, enrichment: [
     ...base, ...componentRows,
     row(P.GAS_DENSITY_BASIS, 'ACTUAL', { caseId: 'NORMAL' }),
@@ -186,9 +202,14 @@ test('component-derived multiphase requires ACTUAL component density reference b
 
 test('scenario coherence remains exact-case evidence', () => {
   const result = item(dataset({ enrichment: basisEnrichment('DESIGN') }));
-  assert.equal(result.status, 'NOT_READY');
-  assert(result.engineeringBasis.missing.includes('operatingScenarioCoherent'));
-  assert(result.engineeringBasis.missing.includes('densityReferenceBasis'));
+  assert.equal(result.status, 'READY', 'another case attestation is not borrowed, but absence only warns');
+  assert.equal(result.engineeringBasis.scenario.coherent, null);
+  assert(hasWarning(result, 'operatingScenarioCoherent', 'SCENARIO_COHERENCE_NOT_DECLARED'));
+  assert(hasWarning(result, 'densityReferenceBasis'));
+  const incoherent = item(dataset({ enrichment: basisEnrichment().map((entry) => (
+    entry.property === P.OPERATING_SCENARIO_COHERENT ? { ...entry, value: false } : entry)) }));
+  assert.equal(incoherent.status, 'NOT_READY', 'an explicit incoherent declaration still blocks');
+  assert(incoherent.engineeringBasis.invalid.includes('operatingScenarioCoherent'));
 });
 
 test('blocker vocabulary exposes new status and does not retain ambiguous support boolean', () => {
@@ -201,7 +222,7 @@ test('blocker vocabulary exposes new status and does not retain ambiguous suppor
   ]) assert(VIBRATION_FIT_DATA_BLOCKER_FIELDS[field], `missing blocker field ${field}`);
 });
 
-test('controlled benchmark remains blocked while reconciliation records source distinctions', () => {
+test('controlled benchmark reconciliation records source distinctions; missing support status only warns', () => {
   const state = evaluateFitBenchmarkBasisReconciliation();
   assert.equal(state.state, 'BLOCKED_SOURCE_BASIS');
   assert.equal(FIT_BENCHMARK_BASIS_RECONCILIATION.length, 10);
@@ -220,7 +241,21 @@ test('controlled benchmark remains blocked while reconciliation records source d
   const envelope = runVibrationFacilityFitBenchmarkFromTables(
     benchmarkTableInput('EI-D4-FIT-PRODUCED-WATER-10IN'), { allowLimitedExchange: true },
   );
-  assert.equal(envelope.workflow.plan.items[0].status, 'NOT_READY');
-  assert(envelope.workflow.plan.items[0].missing.includes('supportEvidenceStatus'));
-  assert.equal(envelope.workflow.result.rows[0].status, 'NOT_ASSESSED_DATA_INCOMPLETE');
+  assert.equal(envelope.workflow.plan.items[0].status, 'READY');
+  assert.equal(envelope.workflow.result.rows[0].status, 'CALCULATED_BENCHMARK');
+
+  const incompleteInput = benchmarkTableInput('EI-D4-FIT-PRODUCED-WATER-10IN');
+  incompleteInput.enrichmentCsv = incompleteInput.enrichmentCsv
+    .split(/\r?\n/u)
+    .filter((line) => !line.includes(',SUPPORT_EVIDENCE_STATUS,'))
+    .join('\n');
+  const warned = runVibrationFacilityFitBenchmarkFromTables(incompleteInput, { allowLimitedExchange: true });
+  assert.equal(warned.workflow.plan.items[0].status, 'READY');
+  assert(warned.workflow.plan.items[0].provenanceWarnings.some((w) => w.field === 'supportEvidenceStatus'));
+  assert.equal(warned.workflow.result.rows[0].status, 'CALCULATED_BENCHMARK');
+  assert.equal(
+    warned.workflow.result.rows[0].standardLof,
+    envelope.workflow.result.rows[0].standardLof,
+    'removing paperwork does not change the number',
+  );
 });

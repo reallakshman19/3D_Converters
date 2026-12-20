@@ -1,4 +1,3 @@
-import { calculateSbcType3FromUserEngineeringData } from '../converters/vibration/sbc/type3-user-data.js?v=20260815-sbc-pf05-cache-1';
 import {
   addVibrationIdentificationAuthoringRow,
   createVibrationIdentificationAuthoringTable,
@@ -19,41 +18,25 @@ import {
 } from './vibration-integrity-mechanical-controller.js';
 import { renderVibrationIntegrityActivity } from './vibration-integrity-activity-view.js';
 import { renderMechanicalFacilityPanel } from './vibration-integrity-mechanical-view.js';
-import {
-  createSbcConnectionAuthoringUiState,
-  retargetSbcConnectionAuthoringRecord,
-  updateSbcConnectionAuthoringEvidenceRef,
-  updateSbcConnectionAuthoringValue,
-} from './vibration-integrity-sbc-connection-model.js?v=20260819-sbc-connection-authoring-1';
-import {
-  handleSbcType3Change,
-  handleSbcType3Click,
-  openSbcType3FacilityScope,
-} from './vibration-integrity-sbc-type3-controller.js?v=20260815-sbc-pf05-cache-1';
-import {
-  createSbcType3UiState,
-  recordSbcType3UserDataTableMutation,
-} from './vibration-integrity-sbc-type3-state.js?v=20260815-sbc-pf05-cache-1';
-import {
-  createSbcWorkspaceUiState,
-  setSbcWorkspaceScope,
-  setSbcWorkspaceType,
-} from './vibration-integrity-sbc-workspace-model.js?v=20260819-sbc-connection-authoring-1';
+import { createSbcConnectionAuthoringUiState } from './vibration-integrity-sbc-connection-model.js?v=20260819-sbc-connection-authoring-1';
+import { createSbcType3UiState } from './vibration-integrity-sbc-type3-state.js?v=20260815-sbc-pf05-cache-1';
+import { createSbcWorkspaceUiState } from './vibration-integrity-sbc-workspace-model.js?v=20260819-sbc-connection-authoring-1';
 import { renderSbcConnectionWorkspace } from './vibration-integrity-sbc-workspace-view.js?v=20260819-sbc-connection-authoring-1';
 import { VIBRATION_INTEGRITY_UI_CONTRACT } from './vibration-integrity-ui-contract.js?v=20260819-sbc-connection-authoring-1';
 import {
   addSbcT3UserEngineeringDataRows,
-  addSbcType3UserEngineeringDataRows,
   addVibrationUserEngineeringDataRow,
   createVibrationUserEngineeringDataTable,
   deleteVibrationUserEngineeringDataRow,
   updateVibrationUserEngineeringDataCell,
-  vibrationUserEngineeringDataResolverRows,
 } from './vibration-integrity-user-data-model.js';
+import {
+  handleSbcUserDataChange,
+  handleSbcUserDataClick,
+  updateUserDataTable,
+} from './vibration-integrity-user-data-sbc-actions.js';
 import { renderVibrationUserEngineeringData } from './vibration-integrity-user-data-view.js';
 import { renderVibrationIntegrityHtml } from './vibration-integrity-view.js?v=20260815-sbc-pf05-cache-1';
-
-const GENERIC_SBC_AUTHORING_TYPES = new Set(['TYPE_1', 'TYPE_2', 'TYPE_4']);
 
 function esc(value) {
   return String(value ?? '')
@@ -165,51 +148,10 @@ export function renderVibrationIntegrityWithUserData(state) {
   return injectWorkspaceTabs(renderVibrationIntegrityHtml(screeningRenderState(state)), workspaceTabs('screening'));
 }
 
-function updateTable(state, table, render, audit, details = {}) {
-  const before = state.userEngineeringData;
-  state.userEngineeringData = table;
-  recordSbcType3UserDataTableMutation(state, before, table);
-  state.sbcType3Result = null;
-  state.error = null;
-  audit?.('USER_DATA_CHANGED', details, state.sbcType3ScopeId || null);
-  render();
-}
-
 function updateIdentificationTable(state, table, render, audit, details = {}) {
   state.mechanismIdentificationAuthoring = table;
   state.error = null;
   audit?.('MECHANISM_IDENTIFICATION_CHANGED', details, null);
-  render();
-}
-
-function addType3Template(state, hasMass, render, audit) {
-  const scopeId = String(state.sbcType3ScopeId ?? '').trim();
-  if (!scopeId) {
-    state.error = 'Enter an SBC scope / assessment ID before adding Type-3 input rows.';
-    render();
-    return;
-  }
-  updateTable(state, addSbcType3UserEngineeringDataRows(
-    state.userEngineeringData, scopeId, hasMass,
-  ), render, audit, { action: 'SBC_TYPE3_TEMPLATE_ADDED', hasMass });
-}
-
-function evaluateType3(state, render, audit) {
-  try {
-    state.sbcType3Result = calculateSbcType3FromUserEngineeringData({
-      userRows: vibrationUserEngineeringDataResolverRows(state.userEngineeringData),
-      scopeId: state.sbcType3ScopeId,
-    });
-    state.error = null;
-    audit?.('SBC_TYPE3_EVALUATED', {
-      status: state.sbcType3Result?.status ?? null,
-      lof: state.sbcType3Result?.lof ?? null,
-      mode: 'LEGACY_EXPLICIT_INTERMEDIATE',
-    }, state.sbcType3ScopeId || null);
-  } catch (error) {
-    state.sbcType3Result = null;
-    state.error = String(error?.message || error);
-  }
   render();
 }
 
@@ -233,74 +175,10 @@ function handleIdentificationClick(state, event, render, audit) {
   return true;
 }
 
-function openSbcWorkspaceFromFacility(state, event, render, audit) {
-  const scope = event.target.closest('[data-vi-sbc-facility-scope]')?.dataset.viSbcFacilityScope;
-  if (!scope) return false;
-  openSbcType3FacilityScope(state, scope, null, audit);
-  setSbcWorkspaceScope(state, scope);
-  setSbcWorkspaceType(state, 'TYPE_3');
-  state.workspaceTab = 'sbc';
-  render();
-  return true;
-}
-
-function handleSbcWorkspaceTypeClick(state, event, render, audit) {
-  const typeId = event.target.closest('[data-vi-sbc-workspace-type]')?.dataset.viSbcWorkspaceType;
-  if (!typeId) return false;
-  setSbcWorkspaceType(state, typeId);
-  const scope = String(state.sbcWorkspaceScopeId ?? '').trim();
-  if (scope && GENERIC_SBC_AUTHORING_TYPES.has(state.sbcWorkspaceType)) {
-    state.sbcConnectionAuthoringStore = retargetSbcConnectionAuthoringRecord(
-      state.sbcConnectionAuthoringStore, scope, state.sbcWorkspaceType,
-    );
-  }
-  if (state.sbcWorkspaceType === 'TYPE_3' && scope) {
-    openSbcType3FacilityScope(state, scope, null, audit);
-    state.workspaceTab = 'sbc';
-  }
-  state.error = null;
-  audit?.('SBC_TYPE_SELECTED', { typeId: state.sbcWorkspaceType }, scope || null);
-  render();
-  return true;
-}
-
-function handleSbcConnectionAuthoringChange(state, event, render, audit) {
-  const valuePath = event.target.dataset.viSbcConnectionField;
-  const evidencePath = event.target.dataset.viSbcConnectionEvidence;
-  if (!valuePath && !evidencePath) return false;
-  const selectedType = state.sbcWorkspaceType;
-  const scope = String(state.sbcWorkspaceScopeId ?? '').trim();
-  if (!scope || !GENERIC_SBC_AUTHORING_TYPES.has(selectedType)) {
-    state.error = 'Generic SBC connection authoring requires an exact scope and explicit Type 1, Type 2 or Type 4 selection.';
-    render();
-    return true;
-  }
-  try {
-    if (valuePath) {
-      state.sbcConnectionAuthoringStore = updateSbcConnectionAuthoringValue(
-        state.sbcConnectionAuthoringStore, scope, selectedType, valuePath, event.target.value,
-      );
-      audit?.('SBC_CONNECTION_AUTHORING_CHANGED', { action: 'VALUE_CHANGED', path: valuePath, typeId: selectedType }, scope);
-    } else {
-      state.sbcConnectionAuthoringStore = updateSbcConnectionAuthoringEvidenceRef(
-        state.sbcConnectionAuthoringStore, scope, selectedType, evidencePath, event.target.value,
-      );
-      audit?.('SBC_CONNECTION_AUTHORING_CHANGED', { action: 'EVIDENCE_REF_CHANGED', path: evidencePath, typeId: selectedType }, scope);
-    }
-    state.error = null;
-  } catch (error) {
-    state.error = String(error?.message || error);
-  }
-  render();
-  return true;
-}
-
 export function handleVibrationUserDataClick(state, event, render, audit) {
   if (handleVibrationActionCompletionClick(state, event, render, audit)) return true;
   if (handleMechanicalFacilityClick(state, event, render, audit)) return true;
-  if (openSbcWorkspaceFromFacility(state, event, render, audit)) return true;
-  if (handleSbcWorkspaceTypeClick(state, event, render, audit)) return true;
-  if (handleSbcType3Click(state, event, render, audit)) return true;
+  if (handleSbcUserDataClick(state, event, render, audit)) return true;
   if (handleIdentificationClick(state, event, render, audit)) return true;
   const tab = event.target.closest('[data-vi-workspace-tab]')?.dataset.viWorkspaceTab;
   if (tab) {
@@ -310,26 +188,17 @@ export function handleVibrationUserDataClick(state, event, render, audit) {
     render();
     return true;
   }
-  const type3Template = event.target.closest('[data-vi-sbc-type3-template]')?.dataset.viSbcType3Template;
-  if (type3Template) {
-    addType3Template(state, type3Template === 'mass', render, audit);
-    return true;
-  }
-  if (event.target.closest('[data-vi-sbc-type3-evaluate]')) {
-    evaluateType3(state, render, audit);
-    return true;
-  }
   if (event.target.closest('[data-vi-user-data-add-sbc]')) {
-    updateTable(state, addSbcT3UserEngineeringDataRows(state.userEngineeringData), render, audit, { action: 'SBC_ROWS_ADDED' });
+    updateUserDataTable(state, addSbcT3UserEngineeringDataRows(state.userEngineeringData), render, audit, { action: 'SBC_ROWS_ADDED' });
     return true;
   }
   if (event.target.closest('[data-vi-user-data-add]')) {
-    updateTable(state, addVibrationUserEngineeringDataRow(state.userEngineeringData), render, audit, { action: 'ROW_ADDED' });
+    updateUserDataTable(state, addVibrationUserEngineeringDataRow(state.userEngineeringData), render, audit, { action: 'ROW_ADDED' });
     return true;
   }
   const deleteButton = event.target.closest('[data-vi-user-data-delete]');
   if (!deleteButton) return false;
-  updateTable(state, deleteVibrationUserEngineeringDataRow(
+  updateUserDataTable(state, deleteVibrationUserEngineeringDataRow(
     state.userEngineeringData,
     Number(deleteButton.dataset.viUserDataDelete),
   ), render, audit, { action: 'ROW_DELETED', row: Number(deleteButton.dataset.viUserDataDelete) });
@@ -339,22 +208,7 @@ export function handleVibrationUserDataClick(state, event, render, audit) {
 export function handleVibrationUserDataChange(state, event, render, audit) {
   if (handleVibrationActionCompletionChange(state, event, render)) return true;
   if (handleMechanicalFacilityChange(state, event, render, audit)) return true;
-  if (event.target.matches('[data-vi-sbc-workspace-scope]')) {
-    const scope = setSbcWorkspaceScope(state, event.target.value);
-    if (state.sbcWorkspaceType === 'TYPE_3' && scope) {
-      openSbcType3FacilityScope(state, scope, null, audit);
-      state.workspaceTab = 'sbc';
-    }
-    state.error = null;
-    audit?.('SBC_SCOPE_CHANGED', {}, scope || null);
-    render();
-    return true;
-  }
-  if (handleSbcConnectionAuthoringChange(state, event, render, audit)) return true;
-  if (event.target.matches('[data-vi-sbc-type3-scope]')) {
-    setSbcWorkspaceScope(state, event.target.value);
-  }
-  if (handleSbcType3Change(state, event, render, audit)) return true;
+  if (handleSbcUserDataChange(state, event, render, audit)) return true;
   const identificationField = event.target.dataset.viIdentificationCell;
   if (identificationField) {
     const row = Number(event.target.dataset.viIdentificationRow);
@@ -369,7 +223,7 @@ export function handleVibrationUserDataChange(state, event, render, audit) {
   }
   const columnKey = event.target.dataset.viUserDataCell;
   if (!columnKey) return false;
-  updateTable(state, updateVibrationUserEngineeringDataCell(
+  updateUserDataTable(state, updateVibrationUserEngineeringDataCell(
     state.userEngineeringData,
     Number(event.target.dataset.viUserDataRow),
     columnKey,

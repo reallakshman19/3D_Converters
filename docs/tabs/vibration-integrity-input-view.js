@@ -84,6 +84,17 @@ function benchmarkPanel(state) {
   </section>`;
 }
 
+// Audit F07: exports are labelled by result revision, never locked while a run exists.
+function hasExportableRun(state) {
+  return Boolean(state.envelope?.workflow?.register)
+    && ['CURRENT_RESULT', 'STALE_RESULT'].includes(state.resultState);
+}
+
+function exportableEvidenceLabel(state) {
+  if (!hasExportableRun(state)) return 'NO RUN';
+  return state.resultState === 'CURRENT_RESULT' ? 'CURRENT' : 'HISTORICAL (STALE)';
+}
+
 function inputStateFacts(state) {
   const edits = Object.values(state.tables ?? {}).reduce((sum, table) => sum + (table.editCount ?? 0), 0);
   const snapshot = state.runSnapshot?.snapshotHash;
@@ -91,7 +102,7 @@ function inputStateFacts(state) {
   const auditEvents = state.auditLog?.events ?? [];
   const lastAudit = auditEvents[auditEvents.length - 1]?.eventType ?? '—';
   const readiness = state.preflight ? 'CHECKED' : 'NOT CHECKED';
-  const evidence = state.resultState === 'CURRENT_RESULT' ? 'AVAILABLE' : 'LOCKED';
+  const evidence = exportableEvidenceLabel(state);
   return `<div class="vi-import-facts"><span>Working edits: <strong>${esc(edits)}</strong></span><span>Readiness: <strong>${esc(readiness)}</strong></span><span>Result: <strong>${esc(state.resultState ?? 'UNRUN')}</strong></span><span>Evidence: <strong>${esc(evidence)}</strong></span><span>Audit events: <strong>${esc(auditEvents.length)}</strong></span><span>Last audit: <strong class="vi-mono">${esc(lastAudit)}</strong></span>${snapshot ? `<span>Run snapshot: <strong class="vi-mono">${esc(snapshot.slice(0, 16))}…</strong></span>` : ''}${engineering ? `<span>Engineering input: <strong class="vi-mono">${esc(engineering.slice(0, 16))}…</strong></span>` : ''}</div>`;
 }
 
@@ -107,7 +118,7 @@ function importPanel(state) {
       <label class="vi-file-field"><span>Operating cases</span><input type="file" data-vi-file="operating" accept=".csv,text/csv"><span class="vi-file-status">${fileStatus(state.files.operating, state.tables?.operating, 'VibrationOperatingCaseCsv.v1')}</span></label>
       <label class="vi-file-field"><span>Vibration enrichment</span><input type="file" data-vi-file="enrichment" accept=".csv,text/csv"><span class="vi-file-status">${fileStatus(state.files.enrichment, state.tables?.enrichment, 'VibrationEnrichmentCsv.v1')}</span></label>
     </div>${inputStateFacts(state)}
-    <div class="vi-actions"><button type="button" class="vi-btn" data-vi-action="operating-template">Operating-case template</button><button type="button" class="vi-btn" data-vi-action="enrichment-template">Enrichment template</button><label class="vi-check"><input type="checkbox" data-vi-limited${state.allowLimitedExchange ? ' checked' : ''}> Allow limited Elements-only CSV</label><button type="button" class="vi-btn" data-vi-action="preflight"${!state.tables?.topology?.rows?.length || state.busy ? ' disabled' : ''}>${checking ? 'Checking…' : 'Check readiness'}</button><button type="button" class="vi-btn primary" data-vi-action="run"${!state.tables?.topology?.rows?.length || state.busy ? ' disabled' : ''}>${running ? 'Running FIT screening…' : 'Run FIT screening'}</button><button type="button" class="vi-btn" data-vi-action="export"${state.resultState === 'CURRENT_RESULT' ? '' : ' disabled'}>Export register CSV</button><button type="button" class="vi-btn" data-vi-action="export-evidence"${state.resultState === 'CURRENT_RESULT' ? '' : ' disabled'}>Export run evidence JSON</button></div>
+    <div class="vi-actions"><button type="button" class="vi-btn" data-vi-action="operating-template">Operating-case template</button><button type="button" class="vi-btn" data-vi-action="enrichment-template">Enrichment template</button><label class="vi-check"><input type="checkbox" data-vi-limited${state.allowLimitedExchange ? ' checked' : ''}> Allow limited Elements-only CSV</label><button type="button" class="vi-btn" data-vi-action="preflight"${!state.tables?.topology?.rows?.length || state.busy ? ' disabled' : ''}>${checking ? 'Checking…' : 'Check readiness'}</button><button type="button" class="vi-btn primary" data-vi-action="run"${!state.tables?.topology?.rows?.length || state.busy ? ' disabled' : ''}>${running ? 'Running FIT screening…' : 'Run FIT screening'}</button><button type="button" class="vi-btn" data-vi-action="export"${hasExportableRun(state) ? '' : ' disabled'}>${state.resultState === 'STALE_RESULT' ? 'Export register CSV (stale)' : 'Export register CSV'}</button><button type="button" class="vi-btn" data-vi-action="export-evidence"${hasExportableRun(state) ? '' : ' disabled'}>${state.resultState === 'STALE_RESULT' ? 'Export run evidence JSON (stale)' : 'Export run evidence JSON'}</button></div>
     ${topologyLimited ? '<div class="vi-banner warn"><strong>Limited topology input.</strong><span>Execution uses the visible Elements working table. Once a certified XLSX is edited, complete-exchange authority remains downgraded until the source is explicitly reloaded, even if values are reverted.</span></div>' : ''}
   </section>`;
 }

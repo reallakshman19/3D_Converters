@@ -300,35 +300,34 @@ export function createVibrationRoadmapController(container, { initialState = {},
     const workspaceTarget = event.target.closest('[data-vibration-workspace-id]');
     if (workspaceTarget) {
       const requestedWorkspaceId = workspaceTarget.dataset.vibrationWorkspaceId;
-      const actionCode = workspaceTarget.dataset.vibrationWorkflowAction;
-      const route = resolveVibrationCaseActionWorkspace(actionCode);
+      const route = resolveVibrationCaseActionWorkspace(workspaceTarget.dataset.vibrationWorkflowAction);
       if (!route) {
         failNavigation(
           'VIBRATION_ROADMAP_WORKSPACE_ROUTE_UNRESOLVED',
           'Case task is not available in the current workspace view.',
-          { actionCode: actionCode ?? null, requestedWorkspaceId: requestedWorkspaceId ?? null },
+          { actionCode: workspaceTarget.dataset.vibrationWorkflowAction ?? null, requestedWorkspaceId: requestedWorkspaceId ?? null },
         );
         return;
       }
-      if (route.workspaceId !== requestedWorkspaceId) {
-        failNavigation(
-          'VIBRATION_ROADMAP_WORKSPACE_ROUTE_MISMATCH',
-          'Case task routing no longer matches the rendered workspace target.',
-          { actionCode: actionCode ?? null, requestedWorkspaceId, resolvedWorkspaceId: route.workspaceId },
-        );
+      if (route?.workspaceId === workspaceTarget.dataset.vibrationWorkspaceId) {
+        const target = workspaceTab(container, route.workspaceId);
+        if (!target) {
+          failNavigation(
+            'VIBRATION_ROADMAP_WORKSPACE_TARGET_NOT_FOUND',
+            'Case task is not available in the current workspace view.',
+            { actionCode: route.actionCode, workspaceId: route.workspaceId },
+          );
+          return;
+        }
+        clearNavigationDiagnostic();
+        workspaceTab(container, route.workspaceId)?.click();
         return;
       }
-      const target = workspaceTab(container, route.workspaceId);
-      if (!target) {
-        failNavigation(
-          'VIBRATION_ROADMAP_WORKSPACE_TARGET_NOT_FOUND',
-          'Case task is not available in the current workspace view.',
-          { actionCode: route.actionCode, workspaceId: route.workspaceId },
-        );
-        return;
-      }
-      clearNavigationDiagnostic();
-      target.click();
+      failNavigation(
+        'VIBRATION_ROADMAP_WORKSPACE_ROUTE_MISMATCH',
+        'Case task routing no longer matches the rendered workspace target.',
+        { actionCode: workspaceTarget.dataset.vibrationWorkflowAction ?? null, requestedWorkspaceId, resolvedWorkspaceId: route.workspaceId },
+      );
       return;
     }
     const action = event.target.closest('[data-roadmap-action]')?.dataset.roadmapAction;

@@ -73,7 +73,9 @@ function envelope() {
       qualificationMode: 'screening',
       engineeringAuthority: 'SCREENING',
       screeningAuthorized: true,
-      result: { calculationId: 'VIB.FIV.FLOW_TURBULENCE', rows: [] },
+      operatingScenarios: [],
+      register: { rows: [] },
+      result: { calculationId: 'VIB.FIV.FLOW_TURBULENCE', datasetId: 'plant-a', scenarioSetKey: 'VFSK1:test', rows: [] },
     },
   };
 }

@@ -53,10 +53,37 @@ function sha256(value) {
   return `sha256:${createHash('sha256').update(stableJson(value)).digest('hex')}`;
 }
 
+function blankId(value) {
+  return value === null || value === undefined || (typeof value === 'string' && !value.trim());
+}
+
+// Audit F06: a blank, null or missing external dataset ID always becomes a
+// generated LOCAL identity with incomplete provenance; it is never presented
+// as a certified exchange ID and never stops identity creation.
+function limitedDatasetId(dataset, exchange) {
+  if (!blankId(exchange.datasetId)) {
+    return {
+      datasetId: requireText(exchange.datasetId, 'dataset.exchangeAuthority.datasetId'),
+      limitedUnassigned: false,
+    };
+  }
+  const limited = dataset.exchangeComplete !== true
+    && dataset.exchangeIntegrityStatus === 'LIMITED_ELEMENTS_ONLY';
+  const basis = {
+    schema: dataset.schema,
+    sourceFileName: dataset.sourceFileName ?? null,
+    elements: (dataset.elements ?? []).map((item) => [item.canonicalId, item.line ?? null, item.type ?? null]),
+    operatingCases: (dataset.operatingCases ?? []).map((row) => [row.line, row.caseId]),
+  };
+  const prefix = limited ? 'limited-elements' : 'local';
+  return { datasetId: `${prefix}:${sha256(basis).slice(7, 23)}`, limitedUnassigned: true };
+}
+
 function datasetProvenance(dataset) {
   const exchange = dataset.exchangeAuthority ?? {};
-  const datasetId = requireText(exchange.datasetId, 'dataset.exchangeAuthority.datasetId');
+  const { datasetId, limitedUnassigned } = limitedDatasetId(dataset, exchange);
   const missingFields = [];
+  if (limitedUnassigned) missingFields.push('datasetId');
   if (!exchange.datasetVersion) missingFields.push('datasetVersion');
   if (!exchange.sourceHash) missingFields.push('sourceHash');
   return {

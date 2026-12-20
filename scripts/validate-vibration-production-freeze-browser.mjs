@@ -98,6 +98,8 @@ async function runFitBenchmark(page, receipt) {
   await click(page.locator('[data-vi-action="run"]'));
   await page.locator('.vi-workspace-card').waitFor({ state: 'visible', timeout: TIMEOUT });
   await page.waitForFunction(() => document.body.innerText.includes('Benchmark parity PASS'), null, { timeout: TIMEOUT });
+  const workspaceText = await page.locator('.vi-workspace-card').innerText();
+  assert.match(workspaceText, /FIT\s*·\s*[0-9.]+/u);
   const facts = await page.locator('.vi-benchmark-facts').innerText();
   const actual = numberFrom(facts, 'Actual standard LOF:');
   assert.equal(closeEnough(actual, FIT_BENCHMARK.published.standardLof, FIT_BENCHMARK.published.standardLofTolerance), true);
@@ -158,7 +160,7 @@ async function verifyAuthority(page, receipt) {
   const workspace = page.locator('.vi-workspace-card');
   await workspace.waitFor({ state: 'visible', timeout: TIMEOUT });
   const text = await workspace.innerText();
-  assert.match(text, /FIT\s*·\s*[0-9.]+/u);
+  assert.match(text, /0\.276[0-9]*\s+LOF_LT_0_3/u);
   assert.match(text, /Mechanical\s*·\s*0\.4/u);
   assert.doesNotMatch(text, /Mechanical\s*·\s*0\.4\s*·\s*CANDIDATE/u);
   assert.match(text, /Partial screening evidence|Current screening evidence/u);

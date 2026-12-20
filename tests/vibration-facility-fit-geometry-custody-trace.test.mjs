@@ -9,7 +9,7 @@ function source() {
       schema: 'VibrationTableExchange.v1',
       completeExchange: true,
       integrityStatus: 'DECLARED_NOT_REVERIFIED',
-      authority: { canonicalHash: 'sha256:canonical', projectionHash: 'sha256:projection' },
+      authority: { canonicalHash: 'sha256:canonical', projectionHash: 'sha256:projection', datasetId: 'plant-a' },
       elements: [{
         canonicalId: 'CAN-1', line: 'L-1', tag: 'P-1', type: 'PIPE',
         dnInMm: 150, dnOutMm: 150, schedule: 'STD', catalogueAuthority: 'CAT-A',

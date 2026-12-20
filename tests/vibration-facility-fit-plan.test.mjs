@@ -33,6 +33,7 @@ function dataset(overrides = {}) {
     engineeringAuthority: 'NONE',
     screeningAuthorized: false,
     exchangeIntegrityStatus: overrides.exchangeIntegrityStatus ?? 'DECLARED_NOT_REVERIFIED',
+    exchangeAuthority: overrides.exchangeAuthority ?? { datasetId: 'plant-a' },
     lines: overrides.lines ?? [
       { line: 'L-100', elementCanonicalIds: ['CANON-001', 'CANON-002'] },
       { line: 'L-200', elementCanonicalIds: ['CANON-003'] },
@@ -72,8 +73,8 @@ function dataset(overrides = {}) {
       { canonicalId: 'CANON-001', property: P.INSIDE_DIAMETER, value: 154.1, unit: 'mm', source: 'PIPE-DATA' },
       { canonicalId: 'CANON-001', property: P.MAX_UNSUPPORTED_SPAN, value: 6.4, unit: 'm', source: 'LEGACY-SPAN' },
       ...basisRows('CANON-001', 6.4, ['NORMAL', 'DESIGN'], ['NORMAL']),
-      { canonicalId: 'CANON-001', property: P.NATURAL_FREQUENCY, value: 2.5, unit: 'Hz', source: 'MODAL-BASE' },
-      { canonicalId: 'CANON-001', caseId: 'DESIGN', property: P.NATURAL_FREQUENCY, value: 2.2, unit: 'Hz', source: 'MODAL-DESIGN' },
+      { canonicalId: 'CANON-001', property: P.NATURAL_FREQUENCY, value: 2.5, unit: 'Hz', source: 'MODAL-BASE', sourceRevision: '1', recordId: 'FN-BASE', status: 'VERIFIED' },
+      { canonicalId: 'CANON-001', caseId: 'DESIGN', property: P.NATURAL_FREQUENCY, value: 2.2, unit: 'Hz', source: 'MODAL-DESIGN', sourceRevision: '1', recordId: 'FN-DESIGN', status: 'VERIFIED' },
 
       { canonicalId: 'CANON-002', property: P.OUTSIDE_DIAMETER, value: 168.3, unit: 'mm', source: 'PIPE-DATA' },
 

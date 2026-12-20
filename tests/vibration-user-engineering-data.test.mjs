@@ -125,7 +125,7 @@ test('User Engineering Data renders as a separate editable project-input surface
   const html = renderVibrationUserEngineeringData({ userEngineeringData: table });
   assert.match(html, /User Engineering Data/u);
   assert.match(html, /USER_SUPPLIED_PROJECT_INPUT/u);
-  assert.match(html, /NOT_AUTHORIZED/u);
+  assert.match(html, /do not grant screening or design authority/u);
   assert.match(html, /Add SBC T3-1…T3-4 rows/u);
   assert.match(html, /EI_AVIFF\.T3\.SBC\.FIGURE_T3_1/u);
   assert.match(html, /data-vi-user-data-cell=/u);
@@ -137,6 +137,6 @@ test('controller routes visible workspace through the user-data shell', () => {
   assert.match(controllerSource, /renderVibrationIntegrityWithUserData/u);
   assert.match(controllerSource, /handleVibrationUserDataClick/u);
   assert.match(controllerSource, /handleVibrationUserDataChange/u);
-  assert.match(shellSource, /data-vi-workspace-tab="user-data"/u);
+  assert.match(shellSource, /VIBRATION_INTEGRITY_UI_CONTRACT\.workspaceTabs/u);
   assert.match(shellSource, /NOT MASTER \/ SCREENING \/ DESIGN AUTHORITY/u);
 });

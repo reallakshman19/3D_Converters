@@ -126,8 +126,8 @@ test('Type-3 UI exposes explicit mass/no-mass templates and candidate result aut
   });
   assert.match(html, /first span WITH mass/u);
   assert.match(html, /first span WITHOUT mass/u);
-  assert.match(html, /Evaluate Type-3 SBC/u);
-  assert.match(html, /Candidate Type-3 result/u);
-  assert.match(html, /not screening or design authority/iu);
+  assert.match(html, /Evaluate SBC candidate/u);
+  assert.match(html, /SBC CANDIDATE · NOT SCREENING AUTHORITY/u);
+  assert.match(html, /Screening authority:.*NOT AUTHORIZED/u);
   assert.match(html, /SBC LOF/u);
 });

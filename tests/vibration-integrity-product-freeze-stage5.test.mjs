@@ -105,7 +105,7 @@ test('Activity workspace exposes frozen selectors and explicit observational evi
 test('workspace tabs and authority vocabulary are frozen in one UI contract', () => {
   assert.deepEqual(
     VIBRATION_INTEGRITY_UI_CONTRACT.workspaceTabs.map((item) => item.id),
-    ['screening', 'mechanical', 'user-data', 'activity'],
+    ['screening', 'identification', 'mechanical', 'sbc', 'user-data', 'activity'],
   );
   assert.equal(VIBRATION_INTEGRITY_UI_CONTRACT.version, 1);
   assert.ok(VIBRATION_INTEGRITY_UI_CONTRACT.workflowStates.includes('RESULT_STALE'));

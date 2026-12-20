@@ -47,12 +47,16 @@ function projection(selected) {
   });
 }
 
-test('case action routing uses existing identification and screening workspaces only', () => {
+test('case action routing supports identification, screening, and extended FIT workspace tabs', () => {
   assert.equal(resolveVibrationCaseActionWorkspace('AUTHOR_T1_IDENTIFICATION').workspaceId, 'identification');
   assert.equal(resolveVibrationCaseActionWorkspace('REVIEW_NOT_APPLICABLE_EVIDENCE').workspaceId, 'identification');
   assert.equal(resolveVibrationCaseActionWorkspace('COMPLETE_REQUIRED_ASSESSMENTS').workspaceId, 'screening');
   assert.equal(resolveVibrationCaseActionWorkspace('REVIEW_ASSESSMENT_GAPS').workspaceId, 'screening');
   assert.equal(resolveVibrationCaseActionWorkspace('REVIEW_COMPLETE_ASSESSMENT_EVIDENCE').workspaceId, 'screening');
+  assert.equal(resolveVibrationCaseActionWorkspace('COMPLETE_MECHANICAL_ASSESSMENT').workspaceId, 'mechanical');
+  assert.equal(resolveVibrationCaseActionWorkspace('COMPLETE_SBC_ASSESSMENT').workspaceId, 'sbc');
+  assert.equal(resolveVibrationCaseActionWorkspace('AUTHOR_USER_ENGINEERING_DATA').workspaceId, 'user-data');
+  assert.equal(resolveVibrationCaseActionWorkspace('REVIEW_ACTIVITY_AUDIT').workspaceId, 'activity');
   assert.equal(resolveVibrationCaseActionWorkspace('UNSUPPORTED_ACTION'), null);
 });
 

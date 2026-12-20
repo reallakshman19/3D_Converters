@@ -6,10 +6,14 @@ import {
   sbcFacilityScopeId,
 } from '../converters/vibration/sbc/facility.js';
 import { SBC_TYPE3_BLOCKERS } from '../converters/vibration/sbc/type3-user-data.js';
-import { handleVibrationUserDataClick } from '../tabs/vibration-integrity-user-data-shell.js';
+import {
+  createVibrationUserDataUiState,
+  handleVibrationUserDataClick,
+} from '../tabs/vibration-integrity-user-data-shell.js';
 
 const viewSource = readFileSync(new URL('../tabs/vibration-integrity-view.js', import.meta.url), 'utf8');
-const shellSource = readFileSync(new URL('../tabs/vibration-integrity-user-data-shell.js', import.meta.url), 'utf8');
+const matrixContextSource = readFileSync(new URL('../tabs/vibration-integrity-matrix-context.js', import.meta.url), 'utf8');
+const sbcActionsSource = readFileSync(new URL('../tabs/vibration-integrity-user-data-sbc-actions.js', import.meta.url), 'utf8');
 
 function facilityRow() {
   return { line: 'L 100/A', caseId: 'RELIEF CASE', canonicalId: 'CAN/01' };
@@ -71,10 +75,14 @@ test('facility evaluator reuses the existing Type-3 candidate arithmetic unchang
   assert.equal(evaluated.result.authority.designAuthority, false);
 });
 
-test('facility SBC matrix action opens the existing User Engineering Data tab with exact scope', () => {
+test('facility SBC matrix action opens the SBC Type-3 workspace tab with exact scope', () => {
   const scopeId = 'SBC-FACILITY/L-100/NORMAL/CAN-1';
   const state = {
-    workspaceTab: 'screening', sbcType3ScopeId: '', sbcType3Result: { ok: true }, error: 'old',
+    ...createVibrationUserDataUiState(),
+    workspaceTab: 'screening',
+    sbcType3ScopeId: '',
+    sbcType3Result: { ok: true },
+    error: 'old',
   };
   let renders = 0;
   const event = {
@@ -87,8 +95,10 @@ test('facility SBC matrix action opens the existing User Engineering Data tab wi
     },
   };
   assert.equal(handleVibrationUserDataClick(state, event, () => { renders += 1; }), true);
-  assert.equal(state.workspaceTab, 'user-data');
+  assert.equal(state.workspaceTab, 'sbc');
   assert.equal(state.sbcType3ScopeId, scopeId);
+  assert.equal(state.sbcWorkspaceScopeId, scopeId);
+  assert.equal(state.sbcWorkspaceType, 'TYPE_3');
   assert.equal(state.sbcType3Result, null);
   assert.equal(state.error, null);
   assert.equal(renders, 1);
@@ -96,11 +106,10 @@ test('facility SBC matrix action opens the existing User Engineering Data tab wi
 
 test('facility matrix exposes SBC input navigation and separate authority columns', () => {
   assert.match(viewSource, /data-vi-sbc-facility-scope/u);
-  assert.match(viewSource, /userEngineeringDataRows/u);
-  assert.match(viewSource, /Screening governing/u);
-  assert.match(viewSource, /Candidate governing/u);
-  assert.match(viewSource, /SBC CANDIDATE/u);
-  assert.match(shellSource, /openFacilitySbcInputs/u);
-  assert.match(shellSource, /state\.workspaceTab = 'user-data'/u);
-  assert.match(shellSource, /state\.sbcType3ScopeId = scopeId/u);
+  assert.match(matrixContextSource, /userEngineeringDataRows/u);
+  assert.match(viewSource, /Current screening evidence/u);
+  assert.match(viewSource, /Candidate evidence/u);
+  assert.match(sbcActionsSource, /openSbcWorkspaceFromFacility/u);
+  assert.match(sbcActionsSource, /state\.workspaceTab = 'sbc'/u);
+  assert.match(sbcActionsSource, /setSbcWorkspaceScope\(state, scope\)/u);
 });

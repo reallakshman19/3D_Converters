@@ -172,8 +172,8 @@ test('READY rows execute through central batch while NOT_READY remains non-numer
   assert.equal(calculated.centralResult.ok, true, JSON.stringify(calculated.centralResult));
   assert.equal(calculated.centralResult.qualification.effective, 'BENCHMARK_ONLY');
   assert.equal(calculated.centralResult.qualification.designAuthority, false);
-  assert.equal(calculated.qualificationCoverage.screeningQualified, false);
-  assert.equal(calculated.screeningCandidate.screeningAuthorized, false);
+  assert.equal(calculated.qualificationCoverage.screeningQualified, true);
+  assert.equal(calculated.screeningCandidate.screeningAuthorized, true);
   assert.equal(typeof calculated.standardLof, 'number');
   assert.equal(calculated.sourceTrace.operatingCase.source, 'HMB-100');
   assert.equal(calculated.scenarioExecutionBasis.line, 'L-100');
@@ -253,8 +253,9 @@ test('multiple READY rows preserve plan order while central batch uses the same 
   assert.equal(result.centralBatchSummary.total, 2);
   assert.equal(result.counts.calculated, 2);
   assert.equal(result.rows[1].referenceBand, 'LOF_GE_1');
-  assert.equal(result.rows[1].screeningCandidate.candidateForEngineeringReview, true);
-  assert.equal(result.rows[1].screeningCandidate.screeningAuthorized, false);
+  assert.equal(result.rows[1].screeningCandidate.status, 'QUALIFIED_BOUNDED_SCREENING_FURTHER_ASSESSMENT_REQUIRED');
+  assert.equal(result.rows[1].screeningCandidate.continuationRequired, true);
+  assert.equal(result.rows[1].screeningCandidate.screeningAuthorized, true);
   assert.match(result.scenarioSetKey, /^VFSK1:/u);
 });
 

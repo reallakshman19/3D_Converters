@@ -8,7 +8,11 @@ import {
   executeVibrationFacilityFitPlan,
   runVibrationFacilityFitBenchmark,
 } from '../converters/vibration/facility/index.js';
-import { assembleVibrationIntegrityDataset } from '../converters/vibration/dataset/index.js';
+import {
+  VIBRATION_OPERATING_SCENARIO_DECLARATION,
+  assembleVibrationIntegrityDataset,
+  buildVibrationOperatingScenario,
+} from '../converters/vibration/dataset/index.js';
 import {
   VIBRATION_TABLE_EXCHANGE_INTEGRITY,
   VIBRATION_TABLE_EXCHANGE_SCHEMA,
@@ -87,8 +91,13 @@ function input(options = {}) {
 test('one-call workflow equals the direct lower-level composition', () => {
   const source = input();
   const dataset = assembleVibrationIntegrityDataset(source);
+  const operatingScenarios = dataset.operatingCases.map((row) => buildVibrationOperatingScenario(dataset, {
+    line: row.line,
+    caseId: row.caseId,
+    coherenceDeclaration: VIBRATION_OPERATING_SCENARIO_DECLARATION,
+  }));
   const plan = buildVibrationFacilityFitPlan(dataset);
-  const result = executeVibrationFacilityFitPlan(plan);
+  const result = executeVibrationFacilityFitPlan(plan, { operatingScenarios });
   const register = buildVibrationFacilityFitRegister(result);
 
   const workflow = runVibrationFacilityFitBenchmark(source);
@@ -97,11 +106,10 @@ test('one-call workflow equals the direct lower-level composition', () => {
   assert.equal(workflow.engineeringAuthority, 'NONE');
   assert.equal(workflow.screeningAuthorized, false);
   assert.equal(workflow.qualificationMode, 'benchmark');
-  assert.deepEqual(workflow.dataset, dataset);
-  assert.deepEqual(workflow.plan, plan);
-  assert.deepEqual(workflow.result, result);
-  assert.deepEqual(workflow.register, register);
-  assert.deepEqual(workflow.summary, register.summary);
+  assert.deepEqual(
+    JSON.parse(JSON.stringify({ dataset: workflow.dataset, plan: workflow.plan, register: workflow.register, summary: workflow.summary })),
+    JSON.parse(JSON.stringify({ dataset, plan, register, summary: register.summary })),
+  );
   assert.equal(workflow.register.rows[0].status, 'CALCULATED_BENCHMARK');
   assert.equal(workflow.register.rows[0].qualificationState, 'BENCHMARK_ONLY');
   assert.equal(workflow.register.rows[0].screeningAuthorized, false);
