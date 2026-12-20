@@ -30,7 +30,7 @@ test('unified view keeps one SVG and exposes docked inspector plus exact field-l
   assert.match(value, /data-aiv-canvas-inspector-dock/);
   assert.match(value, /data-aiv-canvas-field-key/);
   assert.match(value, /data-aiv-canvas-field-keys/);
-  assert.match(value, /vibration-aiv-canvas-field-link\.js\?v=20260816-aiv-canvas-fields-1/);
+  assert.match(value, /vibration-aiv-canvas-field-link\.js\?v=20260816-aiv-canvas-release-1/);
   assert.match(value, /data-aiv-last-committed-field/);
 });
 
@@ -75,8 +75,8 @@ test('qualification workspace carries committed field identity across authoritat
   const value = await source('tabs/vibration-aiv-qualification-tab.js');
   assert.match(value, /onFieldCommit:\s*\(fieldKey\)/);
   assert.match(value, /lastCommittedAivFieldKey/);
-  assert.match(value, /vibration-aiv-unified-canvas-controller\.js\?v=20260816-aiv-canvas-fields-1/);
-  assert.match(value, /vibration-aiv-unified-canvas-inspector\.js\?v=20260816-aiv-canvas-fields-1/);
+  assert.match(value, /vibration-aiv-unified-canvas-controller\.js\?v=20260818-aiv-canvas-hardening-1/);
+  assert.match(value, /vibration-aiv-unified-canvas-inspector\.js\?v=20260816-aiv-canvas-release-1/);
 });
 
 test('canvas selection no longer scrolls a closed bulk-table disclosure', async () => {

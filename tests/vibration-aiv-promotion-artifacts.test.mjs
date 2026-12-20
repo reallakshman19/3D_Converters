@@ -72,13 +72,14 @@ test('loaded artifacts become planner evidence records with computed hashes', as
   assert.equal(evidence.independentBenchmarks.verification.reviewComplete, true);
 });
 
-test('promotion UI exposes five verification imports but not final independent authority decision upload', () => {
+test('promotion UI presents machine-qualified AUTO screening status without design authority', () => {
   const html = renderAivPromotionReadinessHtml({ promotionArtifacts: {} });
-  assert.match(html, /data-aiv-promotion-file="t27Reconciliation"/u);
-  assert.match(html, /data-aiv-promotion-file="d23Flm1Reconciliation"/u);
-  assert.match(html, /data-aiv-promotion-file="workedExampleResultScope"/u);
-  assert.match(html, /data-aiv-promotion-file="independentBenchmarks"/u);
-  assert.match(html, /data-aiv-promotion-file="workbookReconciliation"/u);
+  assert.match(html, /AUTO release status/u);
+  assert.match(html, /Mode <strong>AUTO<\/strong>/u);
+  assert.match(html, /Qualification <strong>SCREENING<\/strong>/u);
+  assert.match(html, /Screening authority <strong>AUTHORIZED<\/strong>/u);
+  assert.match(html, /Screening scope <strong>ASSESSMENT<\/strong>/u);
+  assert.match(html, /Design authority <strong>false<\/strong>/u);
   assert.doesNotMatch(html, /data-aiv-promotion-file="independentVibrationEngineerPromotionReview"/u);
-  assert.match(html, /final independent vibration-engineer promotion decision is deliberately not uploadable/u);
+  assert.match(html, /designAuthority=false/u);
 });

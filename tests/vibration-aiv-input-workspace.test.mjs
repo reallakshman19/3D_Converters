@@ -66,7 +66,7 @@ test('EI D.2.3 loader populates split source, assessment and relationship workin
   assert.equal(valueFor(loaded.tables.relationships, 0, 'Applicability Disposition'), 'APPLICABLE');
 });
 
-test('controlled D.2.3 relief relationship is readiness-valid but remains non-numerical', () => {
+test('controlled D.2.3 relief relationship is readiness-valid without executing numerical calculation during readiness', () => {
   const loaded = buildLoadedAivD23Benchmark();
   const envelope = readinessFor(loaded);
   assert.equal(envelope.readiness.rows.length, 1);
@@ -81,7 +81,9 @@ test('controlled D.2.3 relief relationship is readiness-valid but remains non-nu
   assert.equal(row.topology.physicalDistanceMm, null);
   assert.equal(row.requestPrepared, false);
   assert.equal(row.numericalExecutionAuthorized, false);
-  assert.equal(envelope.readiness.authority.calculationState, 'BLOCKED');
+  assert.equal(envelope.readiness.authority.calculationState, 'IMPLEMENTED');
+  assert.equal(envelope.readiness.authority.qualificationState, 'SCREENING');
+  assert.equal(envelope.readiness.authority.designAuthority, false);
 });
 
 test('benchmark published references remain distinct from editable input cells', () => {
@@ -113,7 +115,7 @@ test('editable benchmark table mutations are immutable and mark the working tabl
   assert.equal(deleted.rows.length, 2);
 });
 
-test('AIV workspace renders benchmark loader and editable split tables with no numerical run action', () => {
+test('AIV workspace renders benchmark loader, editable split tables, and gated screening action', () => {
   const loaded = buildLoadedAivD23Benchmark();
   const state = {
     files: { ...loaded.files },
@@ -130,10 +132,11 @@ test('AIV workspace renders benchmark loader and editable split tables with no n
   assert.match(html, /CONTROLLED_INPUT_REFERENCE/u);
   assert.match(html, /AIV Sources/u);
   assert.match(html, /AIV Assessments/u);
-  assert.match(html, /Source → Assessment evidence/u);
+  assert.match(html, /Source → Assessment/u);
   assert.match(html, /data-aiv-table-cell="sources"/u);
   assert.match(html, /Check AIV readiness/u);
-  assert.doesNotMatch(html, /Run AIV benchmark|Run AIV screening|data-action="calculate"/u);
+  assert.match(html, /data-aiv-action="run-screening" disabled/u);
+  assert.doesNotMatch(html, /data-action="calculate"/u);
 });
 
 test('modified benchmark state visibly invalidates exact controlled-input identity', () => {
@@ -162,8 +165,9 @@ test('modified benchmark state visibly invalidates exact controlled-input identi
 test('Stage 13 controller and input model contain no AIV numerical engineering logic', () => {
   const combined = [
     sourceText('tabs/vibration-aiv-qualification-tab.js'),
+    sourceText('tabs/vibration-aiv-table-actions.js'),
     sourceText('tabs/vibration-aiv-input-model.js'),
   ].join('\n');
   assert.doesNotMatch(combined, /calculateEngineering(?:Batch)?|calculateAiv|Math\.log|Math\.tanh|sourcePower|combinedPointPwl|t26Intermediates/u);
-  assert.doesNotMatch(combined, /Run AIV benchmark|Run AIV screening|pass|safe/u);
+  assert.doesNotMatch(combined, /Run AIV benchmark|data-aiv-action="run-screening"|\bdesignAuthority:\s*true\b/u);
 });
