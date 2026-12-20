@@ -7,7 +7,8 @@ import {
   createEngineeringCapabilityLifecycle,
 } from '../converters/engineering-calculations/lifecycle.js';
 import { validateEngineeringCalculationDefinition } from '../converters/engineering-calculations/registry.js';
-import { VIBRATION_SBC_RESERVED_ENGINEERING_CALCULATION_DEFINITION } from '../converters/engineering-calculations/adapters/vibration-sbc-reserved.js';
+import { VIBRATION_SBC_ENGINEERING_CALCULATION_DEFINITION } from '../converters/engineering-calculations/adapters/vibration-sbc.js';
+import { ACTIVE_ENGINEERING_CALCULATION_DEFINITIONS } from '../converters/engineering-calculations/default-registry.js';
 import { PENDING_ENGINEERING_CALCULATION_DEFINITIONS } from '../converters/engineering-calculations/pending-definitions.js';
 import { calculateReservedSbc } from '../converters/vibration/sbc/reserved-kernel.js';
 import {
@@ -19,7 +20,6 @@ import {
 import {
   definitionState,
   renderBasis,
-  renderInputForm,
 } from '../tabs/engineering-calculation-console-sections.js';
 import { renderVibrationFamilyLanding } from '../tabs/engineering-calculation-vibration-family.js';
 import { renderEngineeringCalculationConsoleHtml } from '../tabs/engineering-calculation-console-view.js';
@@ -37,7 +37,6 @@ test('engineering capability lifecycle permits only the reserved progression', (
   assert.equal(canTransitionEngineeringCapability('RESERVED', 'QUALIFIED'), true);
   assert.equal(canTransitionEngineeringCapability('QUALIFIED', 'ACTIVE'), true);
   assert.equal(canTransitionEngineeringCapability('ACTIVE', 'DEPRECATED'), true);
-
   assert.equal(canTransitionEngineeringCapability('RESERVED', 'ACTIVE'), false);
   assert.equal(canTransitionEngineeringCapability('QUALIFIED', 'DEPRECATED'), false);
   assert.equal(canTransitionEngineeringCapability('ACTIVE', 'QUALIFIED'), false);
@@ -60,128 +59,81 @@ test('lifecycle separates benchmark readiness from production execution', () => 
   assert.equal(active.productionExecutionAllowed, true);
 });
 
-test('SBC exposes four reserved fill-in-the-blanks implementation slots', () => {
-  assert.equal(SBC_VERTICAL_LIFECYCLE.state, 'RESERVED');
+test('SBC promotes four executable Type 1-4 slots with FIT-only rejected', () => {
+  assert.equal(SBC_VERTICAL_LIFECYCLE.state, 'ACTIVE');
   assert.deepEqual(SBC_TYPE_IDS, ['TYPE_1', 'TYPE_2', 'TYPE_3', 'TYPE_4']);
   for (const typeId of SBC_TYPE_IDS) {
     const slot = SBC_TYPE_IMPLEMENTATION_SLOTS[typeId];
     assert.equal(slot.typeId, typeId);
-    assert.equal(slot.lifecycle.state, 'RESERVED');
-    assert.equal(slot.executionAllowed, false);
+    assert.equal(slot.lifecycle.state, 'ACTIVE');
+    assert.equal(slot.executionAllowed, true);
     assert.equal(slot.benchmarkRequirements.publishedB1.exampleId, B1[typeId]);
     assert.equal(slot.benchmarkRequirements.independentB2.required, true);
-    assert.equal(slot.benchmarkRequirements.independentB2.minimumFamilies, 1);
+    assert.deepEqual(slot.blockedBy, []);
     assert.match(slot.nextImplementationSeam, /calculate-type[1-4]\.js$/u);
   }
   assert.equal(SBC_MAIN_LINE_INPUT_REQUIREMENT.fitOnlyAccepted, false);
   assert.equal(SBC_MAIN_LINE_INPUT_REQUIREMENT.assessmentCompletenessRequired, true);
 });
 
-test('Type-3 reserved slot retains source-conflict and evidence guardrails', () => {
-  const type3 = SBC_TYPE_IMPLEMENTATION_SLOTS.TYPE_3;
-  assert.equal(type3.owningIssues.includes(514), true);
-  assert.equal(type3.blockedBy.includes('SBC_T3_CURVES_BLOCKED_SOURCE_DATA_CONFLICT'), true);
-  assert.equal(type3.blockedBy.includes('EXISTING_TYPE3_CANDIDATE_NOT_PRODUCTION_AUTHORITY'), true);
-});
-
-test('reserved SBC kernel never emits an engineering LOF', () => {
+test('legacy reserved SBC kernel still fails closed if invoked directly', () => {
   for (const typeId of SBC_TYPE_IDS) {
     const result = calculateReservedSbc({ sbcType: typeId, connectionId: 'SBC-C-001' });
     assert.equal(result.ok, false);
     assert.equal(result.status, 'RESERVED');
-    assert.equal(result.executionAllowed, false);
     assert.equal(Object.hasOwn(result, 'lof'), false);
-    assert.equal(result.nextImplementationSeam, SBC_TYPE_IMPLEMENTATION_SLOTS[typeId].nextImplementationSeam);
   }
 });
 
-test('reserved public definition is valid, visible, and fail-closed', () => {
-  assert.equal(validateEngineeringCalculationDefinition(
-    VIBRATION_SBC_RESERVED_ENGINEERING_CALCULATION_DEFINITION,
-  ), true);
-  const definition = VIBRATION_SBC_RESERVED_ENGINEERING_CALCULATION_DEFINITION;
-  assert.equal(definition.id, 'VIB.SBC.SMALL_BORE');
-  assert.equal(definition.lifecycle.state, 'RESERVED');
-  assert.equal(definition.authority.calculationState, 'BLOCKED');
-  assert.deepEqual(definition.ui.executionModes, []);
-  assert.match(definition.ui.blockedReason, /#563/u);
-  assert.equal(definition.applicability.limitations.some((item) => item.includes('#514')), true);
+test('promoted public SBC definition is valid, active under SCREENING, and evaluates Type 1-4', () => {
+  const def = VIBRATION_SBC_ENGINEERING_CALCULATION_DEFINITION;
+  assert.equal(validateEngineeringCalculationDefinition(def), true);
+  assert.equal(def.id, 'VIB.SBC.SMALL_BORE');
+  assert.equal(def.lifecycle.state, 'ACTIVE');
+  assert.equal(def.authority.qualificationState, 'SCREENING');
+  assert.equal(def.authority.screeningAuthority, 'AUTHORIZED_BOUNDED');
+  assert.equal(def.authority.designAuthority, false);
+  assert.equal(ACTIVE_ENGINEERING_CALCULATION_DEFINITIONS.includes(def), true);
+  assert.equal(PENDING_ENGINEERING_CALCULATION_DEFINITIONS.some((d) => d.id === 'VIB.SBC.SMALL_BORE'), false);
 
-  const result = definition.calculate({ sbcType: 'TYPE_1', connectionId: 'SBC-C-001' });
-  assert.equal(result.ok, false);
-  assert.equal(result.errors[0].code, 'ENGINEERING_METHOD_BLOCKED');
-  assert.equal(Object.hasOwn(result, 'outputs'), false);
-  assert.equal(result.evidence.reservedScaffold.status, 'RESERVED');
+  const d5 = def.calculate({
+    sbcType: 'TYPE_1', fittingKey: 'WELDOLET', branchLengthMm: 500, valvePressureClass: 600,
+    valveConfiguration: 'ONE_VALVE_OR_INTEGRAL_DBB', parentSchedule: '120', sbcMinDiameterIn: 1,
+    locationKey: 'MID_SPAN', mainLineStatus: 'QUALIFIED_ASSESSED',
+    mainLineSourceContract: 'QUALIFIED_EI_MAIN_LINE_ASSESSMENT', mainLineSourceRef: 'EI D2', mainLineLof: 1.0,
+  }, { options: { qualificationMode: 'screening' } });
+  assert.equal(d5.ok, true);
+  assert.ok(Math.abs(d5.outputs.sbcLof - 0.66) < 1e-12);
 });
 
-test('pending catalogue contains exactly one specialized SBC reserved definition', () => {
-  const rows = PENDING_ENGINEERING_CALCULATION_DEFINITIONS.filter(
-    (definition) => definition.id === 'VIB.SBC.SMALL_BORE',
-  );
-  assert.equal(rows.length, 1);
-  assert.equal(rows[0], VIBRATION_SBC_RESERVED_ENGINEERING_CALCULATION_DEFINITION);
-  assert.equal(rows[0].qualificationIssue, 563);
-});
+test('generic engineering console & VIB landing render promoted SBC as ACTIVE / SCREENING', () => {
+  const def = VIBRATION_SBC_ENGINEERING_CALCULATION_DEFINITION;
+  assert.equal(definitionState(def), 'ACTIVE');
+  const basisHtml = renderBasis(def, null);
+  assert.match(basisHtml, /SCREENING/u);
+  const landing = renderVibrationFamilyLanding([def]);
+  assert.match(landing, /Open SBC workspace/u);
+  assert.match(landing, /Screening authority: BOUNDED/u);
 
-test('generic engineering console surfaces reserved lifecycle and issue guidance', () => {
-  const definition = VIBRATION_SBC_RESERVED_ENGINEERING_CALCULATION_DEFINITION;
-  assert.equal(definitionState(definition), 'RESERVED');
-
-  const inputHtml = renderInputForm(definition, {});
-  assert.match(inputHtml, /Execution blocked\./u);
-  assert.match(inputHtml, /RESERVED/u);
-  assert.match(inputHtml, /#563/u);
-  assert.doesNotMatch(inputHtml, /RESERVED — RESERVED/u);
-
-  const basisHtml = renderBasis(definition, null);
-  assert.match(basisHtml, /Lifecycle/u);
-  assert.match(basisHtml, /RESERVED/u);
-  assert.match(basisHtml, /Method state/u);
-  assert.match(basisHtml, /BLOCKED/u);
-});
-
-test('vibration family landing renders SBC as RESERVED with issue-linked guidance', () => {
-  const html = renderVibrationFamilyLanding([
-    VIBRATION_SBC_RESERVED_ENGINEERING_CALCULATION_DEFINITION,
-  ]);
-  assert.match(html, /Small-Bore Connection Vibration/u);
-  assert.match(html, /RESERVED/u);
-  assert.match(html, /Issue #563/u);
-  assert.match(html, /issue #514/u);
-  assert.match(html, /View qualification basis/u);
-});
-
-test('engineering console mounts the interactive SBC workspace below the fail-closed API panel', () => {
-  const definition = VIBRATION_SBC_RESERVED_ENGINEERING_CALCULATION_DEFINITION;
-  assert.equal(definition.ui.productSurface, 'VIBRATION_SBC_CONNECTION_WORKSPACE');
   const html = renderEngineeringCalculationConsoleHtml({
-    definitions: [definition],
+    definitions: [def],
     families: [{ id: 'VIB', label: 'Vibration & Dynamic Screening' }],
-    definition,
+    definition: def,
     state: {
-      selectedId: definition.id,
-      familyLanding: null,
-      mode: 'single',
-      qualificationMode: 'strict',
-      draft: createEngineeringConsoleDraft(definition),
-      validation: null,
-      result: null,
-      editorErrors: [],
-      batch: {},
-      activeView: 'results',
+      selectedId: def.id, familyLanding: null, mode: 'single', qualificationMode: 'screening',
+      draft: createEngineeringConsoleDraft(def), validation: null, result: null, editorErrors: [],
+      batch: {}, activeView: 'results',
     },
   });
   assert.match(html, /data-sbc-workspace-host/u);
-  assert.match(html, /data-action="calculate"\s+disabled/u);
-  assert.match(html, /Execution blocked\./u);
+  assert.match(html, /data-action="calculate"/u);
+  assert.doesNotMatch(html, /data-action="calculate"\s+disabled/u);
 });
 
-test('standalone SBC console host switches Type 1..4, evaluates EI D5 (0.66), and toggles User Engineering Data', () => {
+test('standalone SBC console host switches Type 1..4, replays D5/D6/D7/D8 & .eit Line 4, and toggles User Data', () => {
   const listeners = new Map();
   const container = {
-    innerHTML: '',
-    ownerDocument: null,
-    contains: () => false,
+    innerHTML: '', ownerDocument: null, contains: () => false,
     addEventListener(type, fn) { listeners.set(type, fn); },
     removeEventListener(type) { listeners.delete(type); },
   };
@@ -194,21 +146,12 @@ test('standalone SBC console host switches Type 1..4, evaluates EI D5 (0.66), an
     },
   });
   const destroy = renderSbcConsoleWorkspace(container);
-  assert.match(container.innerHTML, /data-vi-sbc-workspace-type="TYPE_1"/u);
-  assert.match(container.innerHTML, /data-vi-workspace-tab="user-data"/u);
-
-  listeners.get('click')({ target: clickTarget({ viSbcWorkspaceType: 'TYPE_1' }) });
-  assert.match(container.innerHTML, /data-vi-sbc-type1-panel/u);
-  listeners.get('click')({ target: clickTarget({ viSbcType1LoadD5: '' }) });
-  listeners.get('click')({ target: clickTarget({ viSbcType1Evaluate: '' }) });
-  assert.match(container.innerHTML, /0\.6600/u);
-  assert.match(container.innerHTML, /NOT SCREENING AUTHORITY/u);
-
-  for (const typeId of ['TYPE_2', 'TYPE_3', 'TYPE_4', 'TYPE_1']) {
-    listeners.get('click')({ target: clickTarget({ viSbcWorkspaceType: typeId }) });
+  for (const [preset, expectedText] of [['D5', '0.6600'], ['EIT4', '0.6600'], ['D6', '0.6958'], ['D7', '0.7000'], ['D8', '0.2000']]) {
+    listeners.get('click')({ target: clickTarget({ viSbcLoadPreset: preset }) });
+    listeners.get('click')({ target: clickTarget({ viSbcScreenEvaluate: '' }) });
+    assert.match(container.innerHTML, new RegExp(expectedText, 'u'));
+    assert.match(container.innerHTML, /SCREENING · AUTHORIZED BOUNDED/u);
   }
-  assert.match(container.innerHTML, /data-vi-sbc-type1-panel/u);
-
   listeners.get('click')({ target: clickTarget({ viWorkspaceTab: 'user-data' }) });
   assert.match(container.innerHTML, /vi-user-engineering-data/u);
   listeners.get('click')({ target: clickTarget({ viWorkspaceTab: 'sbc' }) });

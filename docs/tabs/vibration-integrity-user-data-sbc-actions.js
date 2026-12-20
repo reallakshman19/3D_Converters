@@ -19,6 +19,10 @@ import {
   handleSbcType1Click,
 } from './vibration-integrity-sbc-type1-actions.js';
 import {
+  handleSbcScreeningChange,
+  handleSbcScreeningClick,
+} from './vibration-integrity-sbc-screening-actions.js';
+import {
   addSbcType3UserEngineeringDataRows,
   updateVibrationUserEngineeringDataCell,
   vibrationUserEngineeringDataResolverRows,
@@ -31,6 +35,7 @@ export function updateUserDataTable(state, table, render, audit, details = {}) {
   state.userEngineeringData = table;
   recordSbcType3UserDataTableMutation(state, before, table);
   state.sbcType3Result = null;
+  state.sbcScreenResult = null;
   state.error = null;
   audit?.('USER_DATA_CHANGED', details, state.sbcType3ScopeId || null);
   render();
@@ -54,7 +59,8 @@ function evaluateType3(state, render, audit) {
       userRows: vibrationUserEngineeringDataResolverRows(state.userEngineeringData),
       scopeId: state.sbcType3ScopeId,
     });
-    state.error = null;
+    state.sbcScreenResult = null;
+  state.error = null;
     audit?.('SBC_TYPE3_EVALUATED', {
       status: state.sbcType3Result?.status ?? null,
       lof: state.sbcType3Result?.lof ?? null,
@@ -92,6 +98,7 @@ function handleSbcWorkspaceTypeClick(state, event, render, audit) {
     openSbcType3FacilityScope(state, scope, null, audit);
     state.workspaceTab = 'sbc';
   }
+  state.sbcScreenResult = null;
   state.error = null;
   audit?.('SBC_TYPE_SELECTED', { typeId: state.sbcWorkspaceType }, scope || null);
   render();
@@ -121,7 +128,8 @@ function handleSbcConnectionAuthoringChange(state, event, render, audit) {
       );
       audit?.('SBC_CONNECTION_AUTHORING_CHANGED', { action: 'EVIDENCE_REF_CHANGED', path: evidencePath, typeId: selectedType }, scope);
     }
-    state.error = null;
+    state.sbcScreenResult = null;
+  state.error = null;
   } catch (error) {
     state.error = String(error?.message || error);
   }
@@ -132,6 +140,7 @@ function handleSbcConnectionAuthoringChange(state, event, render, audit) {
 export function handleSbcUserDataClick(state, event, render, audit) {
   if (openSbcWorkspaceFromFacility(state, event, render, audit)) return true;
   if (handleSbcWorkspaceTypeClick(state, event, render, audit)) return true;
+  if (handleSbcScreeningClick(state, event, render, audit)) return true;
   if (handleSbcType1Click(state, event, render, audit)) return true;
   if (handleSbcType3Click(state, event, render, audit)) return true;
   const type3Template = event.target.closest('[data-vi-sbc-type3-template]')?.dataset.viSbcType3Template;
@@ -165,6 +174,7 @@ function handleSbcCurveCellChange(state, event, render, audit) {
 
 export function handleSbcUserDataChange(state, event, render, audit) {
   if (handleSbcCurveCellChange(state, event, render, audit)) return true;
+  if (handleSbcScreeningChange(state, event, render, audit)) return true;
   if (handleSbcType1Change(state, event, render, audit)) return true;
   if (event.target.matches('[data-vi-sbc-workspace-scope]')) {
     const scope = setSbcWorkspaceScope(state, event.target.value);
@@ -172,7 +182,8 @@ export function handleSbcUserDataChange(state, event, render, audit) {
       openSbcType3FacilityScope(state, scope, null, audit);
       state.workspaceTab = 'sbc';
     }
-    state.error = null;
+    state.sbcScreenResult = null;
+  state.error = null;
     audit?.('SBC_SCOPE_CHANGED', {}, scope || null);
     render();
     return true;

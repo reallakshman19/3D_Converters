@@ -23,6 +23,7 @@ const MODULES = [
   {
     code: 'sbc', mechanismId: 'smallBoreConnections', label: 'Small-Bore Connections',
     resultField: 'sbc', detailField: 'sbc_data', phase: 'SCREEN', scope: 'BRANCH_ATTACHMENT', specialty: 'BRANCH_INTEGRITY',
+    calculationId: 'VIB.SBC.SMALL_BORE',
   },
   {
     code: 'thw', mechanismId: 'thermowells', label: 'Thermowell / Intrusive Element',

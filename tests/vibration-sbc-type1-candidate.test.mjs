@@ -38,20 +38,20 @@ test('Type-1 rejects FIT_ONLY main-line contract and missing explicit Location L
   assert(missingLoc.problems.some((p) => p.reason === 'SBC_T1_EXPLICIT_LOCATION_LOF_REQUIRED'));
 });
 
-test('SBC TYPE_1 workspace loads D.5 preset and evaluates 0.6600 candidate LOF via UI actions', () => {
+test('SBC TYPE_1 workspace loads D.5 preset and evaluates 0.6600 bounded screening LOF via UI actions', () => {
   const state = createVibrationUserDataUiState();
   state.sbcWorkspaceType = 'TYPE_1';
   const audits = [];
   const audit = (type, detail, scope) => audits.push({ type, detail, scope });
   let renders = 0;
-  handleSbcUserDataClick(state, fakeEvent({ match: '[data-vi-sbc-type1-load-d5]' }), () => { renders += 1; }, audit);
+  handleSbcUserDataClick(state, fakeEvent({ match: '[data-vi-sbc-load-preset]', dataset: { viSbcLoadPreset: 'D5' } }), () => { renders += 1; }, audit);
   assert.equal(state.sbcWorkspaceScopeId, 'EI-D5-SBC-PRESSURE-TAPPING');
-  handleSbcUserDataClick(state, fakeEvent({ match: '[data-vi-sbc-type1-evaluate]' }), () => { renders += 1; }, audit);
+  handleSbcUserDataClick(state, fakeEvent({ match: '[data-vi-sbc-screen-evaluate]' }), () => { renders += 1; }, audit);
   assert.equal(renders, 2);
   const html = renderSbcConnectionWorkspace(state);
-  assert.match(html, /TYPE-1 CANDIDATE · NOT SCREENING AUTHORITY/u);
+  assert.match(html, /SCREENING · AUTHORIZED BOUNDED/u);
   assert.match(html, /0\.6600/u);
-  handleSbcUserDataChange(state, fakeEvent({ match: '[data-vi-sbc-type1-field]', dataset: { viSbcType1Field: 'locationLof' }, value: '0.5' }), () => { renders += 1; }, audit);
-  assert.equal(state.sbcType1Result, null);
-  assert.equal(audits.some((a) => a.type === 'SBC_TYPE1_EVALUATED'), true);
+  handleSbcUserDataChange(state, fakeEvent({ match: '[data-vi-sbc-screen-field]', dataset: { viSbcScreenField: 'mainLineLof' }, value: '0.5' }), () => { renders += 1; }, audit);
+  assert.equal(state.sbcScreenResult, null);
+  assert.equal(audits.some((a) => a.type === 'SBC_SCREENING_EVALUATED'), true);
 });

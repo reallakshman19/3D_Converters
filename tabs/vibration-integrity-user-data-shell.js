@@ -19,6 +19,7 @@ import {
 import { renderVibrationIntegrityActivity } from './vibration-integrity-activity-view.js';
 import { renderMechanicalFacilityPanel } from './vibration-integrity-mechanical-view.js';
 import { createSbcConnectionAuthoringUiState } from './vibration-integrity-sbc-connection-model.js?v=20260819-sbc-connection-authoring-1';
+import { createSbcScreeningUiState } from './vibration-integrity-sbc-screening-actions.js';
 import { createSbcType1UiState } from './vibration-integrity-sbc-type1-actions.js';
 import { createSbcType3UiState } from './vibration-integrity-sbc-type3-state.js?v=20260815-sbc-pf05-cache-1';
 import { createSbcWorkspaceUiState } from './vibration-integrity-sbc-workspace-model.js?v=20260819-sbc-connection-authoring-1';
@@ -107,6 +108,7 @@ export function createVibrationUserDataUiState() {
   return {
     ...createVibrationActionCompletionUiState(),
     ...createMechanicalFacilityUiState(),
+    ...createSbcScreeningUiState(),
     ...createSbcType1UiState(),
     ...createSbcType3UiState(),
     ...createSbcWorkspaceUiState(),

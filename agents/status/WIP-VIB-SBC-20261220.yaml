@@ -2,7 +2,7 @@ schema: AgentWipStatus.v1
 repository: reallakshman19/3D_Converters
 pr_or_wip: WIP-VIB-SBC-20261220
 predecessor: PR490
-workstream: VIBRATION_SBC_SMALL_BORE_OPTION_A_WORKSPACE
+workstream: VIBRATION_SBC_SMALL_BORE_PR_A_PR_B
 branch: feat/vib-sbc-workspace
 base_commit: 96b8484f45207160da0bef4697279cf472c46466
 agent_state: COMPLETED_READY_FOR_COMMIT_AND_REVIEW
@@ -11,5 +11,5 @@ criticality: ENGINEERING_CRITICAL
 coordination_state: COORDINATION_REQUIRED
 handover_readiness: READY
 report_path: agents/WIP-VIB-SBC-20261220_workreport.md
-current_stage: VERIFICATION_COMPLETE
+current_stage: SBC_PR_B_VERIFIED
 merge_authority: OWNER_ONLY_NOT_GRANTED

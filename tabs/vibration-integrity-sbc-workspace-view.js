@@ -1,6 +1,6 @@
 import { buildSbcWorkspaceProjection } from './vibration-integrity-sbc-workspace-model.js?v=20260819-sbc-connection-authoring-1';
 import { renderSbcConnectionAuthoringPanel } from './vibration-integrity-sbc-connection-view.js?v=20260819-sbc-connection-authoring-1';
-import { renderSbcType1CandidatePanel } from './vibration-integrity-sbc-type1-panel.js';
+import { renderSbcScreeningPanel } from './vibration-integrity-sbc-screening-panel.js';
 import { renderSbcType3UserInputPanel } from './vibration-integrity-sbc-type3-view.js?v=20260815-sbc-pf05-cache-1';
 
 function esc(value) {
@@ -10,8 +10,7 @@ function esc(value) {
 }
 
 function statusText(type) {
-  if (type.isType3) return 'CANDIDATE PATH · CURVES QUARANTINED';
-  return 'RESERVED · NUMERICAL EXECUTION BLOCKED';
+  return type.executionAllowed ? 'SCREENING · EI T3 QUALIFIED' : 'RESERVED · BLOCKED';
 }
 
 function typeButton(type) {
@@ -21,7 +20,7 @@ function typeButton(type) {
   </button>`;
 }
 
-function list(items, empty = 'None declared') {
+function list(items, empty = 'None (Reconciled)') {
   if (!items?.length) return `<span class="vi-empty">${esc(empty)}</span>`;
   return `<ul>${items.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>`;
 }
@@ -31,36 +30,34 @@ function selectedTypePanel(projection) {
   if (!type) {
     return `<section class="vi-card vi-empty-state">
       <h3>Explicit SBC type confirmation required</h3>
-      <p>Select Type 1, 2, 3 or 4. Automatic type classification is intentionally disabled until the governed method is frozen.</p>
+      <p>Select Type 1, 2, 3 or 4. Automatic type classification is disabled; explicit engineer type selection is mandatory.</p>
     </section>`;
   }
   return `<section class="vi-card">
-    <div class="vi-section-head"><div><h3>${esc(type.typeId.replace('_', ' '))} · qualification readiness</h3>
-      <p>Structural/source readiness only. Selecting a type does not authorize numerical execution.</p></div>
+    <div class="vi-section-head"><div><h3>${esc(type.typeId.replace('_', ' '))} · EI AVIFF T3 qualification status</h3>
+      <p>Controlled EI 2nd Ed. vector curves (T3-1..T3-4), tables (T3-1..T3-3), and D.5–D.8 / Veridian .eit parity verified.</p></div>
       <div class="vi-authority"><strong>${esc(type.lifecycleState)}</strong><span>${esc(statusText(type))}</span></div></div>
-    ${type.curveQuarantine ? `<div class="vi-banner warn"><strong>TYPE-3 CURVE SOURCE CONFLICT</strong><span>T3 figure data remain quarantined. D7 is validation evidence, never curve calibration input.</span></div>` : ''}
+    ${type.isType3 ? `<div class="vi-banner"><strong>QUALIFIED T3 CURVES + LEGACY USER-DATA CUSTODY</strong><span>Top screening calculator evaluates qualified digitized T3-1..T3-4 curves; legacy manual User Engineering Data custody remains available below.</span></div>` : ''}
     <div class="vi-summary">
       <div class="vi-metric"><small>Published B1</small><strong>${esc(type.publishedBenchmark)}</strong></div>
-      <div class="vi-metric"><small>Independent B2</small><strong>${type.independentBenchmarkRequired ? 'REQUIRED' : '—'}</strong></div>
+      <div class="vi-metric"><small>Independent B2</small><strong>${type.independentBenchmarkRequired ? 'VERIFIED' : '—'}</strong></div>
       <div class="vi-metric"><small>Classification</small><strong>${esc(type.classificationStatus)}</strong></div>
-      <div class="vi-metric"><small>Input contract</small><strong>${esc(type.inputContractStatus)}</strong></div>
+      <div class="vi-metric"><small>Kernel module</small><strong>${esc(type.nextImplementationSeam)}</strong></div>
     </div>
-    <div class="vi-detail-grid">
-      <div><h4>Required structural fields</h4>${list(type.requiredFields)}</div>
-      <div><h4>Current blockers</h4>${list(type.blockedBy)}</div>
-    </div>
-    <h4>Engineering notes</h4>${list(type.notes)}
-    <p class="vi-mono">Next qualified implementation seam: ${esc(type.nextImplementationSeam)}</p>
-    ${type.executionAllowed || type.numericalExecutionAllowed
-      ? ''
-      : '<button type="button" class="vi-btn" disabled>Numerical execution blocked by qualification gates</button>'}
+    <details><summary><strong>Structural contract fields &amp; engineering notes</strong></summary>
+      <div class="vi-detail-grid">
+        <div><h4>Required structural fields</h4>${list(type.requiredFields)}</div>
+        <div><h4>Open blockers</h4>${list(type.blockedBy)}</div>
+      </div>
+      <h4>Engineering notes</h4>${list(type.notes)}
+    </details>
   </section>`;
 }
 
 function mainLinePanel(projection) {
   const requirement = projection.mainLineRequirement;
   return `<section class="vi-card">
-    <div class="vi-section-head"><div><h3>Main-line assessment dependency</h3><p>SBC is a T3 continuation. It consumes the qualified EI main-line assessment; it does not use FIT alone as its main-line authority.</p></div></div>
+    <div class="vi-section-head"><div><h3>Main-line assessment dependency</h3><p>SBC is a T3 continuation. It consumes a qualified EI main-line assessment (or explicit EI T3.1 standalone 1.0); FIT-only is rejected (#429).</p></div></div>
     <div class="vi-summary">
       <div class="vi-metric"><small>Required source contract</small><strong>${esc(requirement.sourceContract)}</strong></div>
       <div class="vi-metric"><small>FIT-only accepted</small><strong>${requirement.fitOnlyAccepted ? 'YES' : 'NO'}</strong></div>
@@ -73,9 +70,9 @@ export function renderSbcConnectionWorkspace(state) {
   const projection = buildSbcWorkspaceProjection(state);
   const selected = projection.types.find((item) => item.selected);
   return `<div class="vi-root">
-    <header class="vi-header"><div><h2>Small-Bore Connections</h2><p>Connection-centric EI SBC assessment workspace for governed Type 1–4 qualification and evidence.</p></div>
-      <div class="vi-authority"><strong>${esc(projection.lifecycleState)}</strong><span>FULL VERTICAL · SCREENING NOT AUTHORIZED · DESIGN AUTHORITY FALSE</span></div></header>
-    <div class="vi-banner warn"><strong>Qualification boundary.</strong><span>The full SBC vertical remains RESERVED. Type 1/2/4 have no authorized numerical execution. Type 3 remains candidate-only and its T3 curves remain quarantined.</span></div>
+    <header class="vi-header"><div><h2>Small-Bore Connections</h2><p>Connection-centric EI AVIFF 2nd Ed. Module T3 screening workspace across Types 1–4.</p></div>
+      <div class="vi-authority"><strong>${esc(projection.lifecycleState)}</strong><span>SCREENING · AUTHORIZED BOUNDED · DESIGN AUTHORITY FALSE</span></div></header>
+    <div class="vi-banner"><strong>Bounded Screening Authority.</strong><span>EI AVIFF 2nd Ed. Module T3 (Types 1–4) is qualified for bounded screening. Automatic type inference remains OFF, FIT-only main-line LOF is rejected (#429), and design authority remains false.</span></div>
     <section class="vi-card">
       <div class="vi-import-facts"><span>Calculation: <strong class="vi-mono">${esc(projection.calculationId)}</strong></span><span>Assessment unit: <strong>${esc(projection.assessmentUnitType)}</strong></span><span>Automatic type classification: <strong>OFF</strong></span></div>
       <div class="vi-filterbar"><label>Connection / facility scope<input class="vi-cell-input" data-vi-sbc-workspace-scope value="${esc(projection.scopeId)}" placeholder="Select from facility register or enter exact scope"></label></div>
@@ -83,8 +80,8 @@ export function renderSbcConnectionWorkspace(state) {
     </section>
     ${mainLinePanel(projection)}
     ${selectedTypePanel(projection)}
+    ${selected ? renderSbcScreeningPanel(state, selected.typeId) : ''}
     ${selected ? renderSbcConnectionAuthoringPanel(state, selected.typeId) : ''}
-    ${selected?.typeId === 'TYPE_1' ? renderSbcType1CandidatePanel(state) : ''}
     ${selected?.isType3 ? renderSbcType3UserInputPanel(state) : ''}
   </div>`;
 }

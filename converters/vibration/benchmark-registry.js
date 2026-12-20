@@ -44,6 +44,7 @@ function pendingMechanism(mechanismId) {
 
 const FIT_CUSTODY = artifact('engineering/workpacks/VIB-FIT.json', CUSTODY_ROLE);
 const AIV_CUSTODY = artifact('engineering/workpacks/VIB-AIV.json', CUSTODY_ROLE);
+const SBC_CUSTODY = artifact('ValidationRecords/VibrationMasters/ei-aviff-sbc-t3-controlled-pdf-reconciliation-v1.json', CUSTODY_ROLE);
 const FIT_FAMILIES = Object.freeze([
   family({
     familyId: 'FIT-EI-D2', evidenceClass: 'B1', countsTowardMinimum: true,
@@ -83,6 +84,23 @@ const AIV_FAMILIES = Object.freeze([
   }),
 ]);
 
+const SBC_FAMILIES = Object.freeze([
+  family({
+    familyId: 'SBC-EI-D5-D8', evidenceClass: 'B1', countsTowardMinimum: true,
+    engineeringExampleId: 'EI-AVIFF-D5-TO-D8-SBC', independenceBasis: 'CONTROLLED_PUBLISHED_EXAMPLE',
+    artifactRefs: [artifact('Benchmarks/VibrationSBC/sbc-ei-worked-examples-v1.json', 'CONTROLLED_BENCHMARK_SET'), SBC_CUSTODY],
+    caseIds: ['EI-D5-SBC-PRESSURE-TAPPING', 'EI-D6-SBC-BYPASS-LOOP', 'EI-D7-SBC-CHEMICAL-INJECTION', 'EI-D8-SBC-TWO-MAIN-LINES'],
+    oracleCustody: 'CONTROLLED_PUBLISHED_ORACLE',
+  }),
+  family({
+    familyId: 'SBC-INDEPENDENT-B2-V1', evidenceClass: 'B2', countsTowardMinimum: true,
+    engineeringExampleId: 'SBC-INDEPENDENT-ANALYTICAL-SUITE-V1', independenceBasis: 'INDEPENDENT_ANALYTICAL_DERIVATION',
+    artifactRefs: [artifact('tests/vibration-sbc-qualified-types.test.mjs', 'INDEPENDENT_BENCHMARK_MODULE'), SBC_CUSTODY],
+    caseIds: ['SBC-B2-ANSI900-VALVE', 'SBC-B2-FIXED-SUPPORT-OVERRIDE', 'SBC-B2-TYPE2-4-ESCALATION', 'SBC-B2-FIT-ONLY-REJECTION', 'SBC-B2-UNIT-INVARIANCE'],
+    oracleCustody: 'INDEPENDENT_ANALYTICAL_ORACLE',
+  }),
+]);
+
 const EXECUTABLE = new Map([
   ['fit', {
     capabilityId: 'VIB.FIV.FLOW_TURBULENCE', families: FIT_FAMILIES,
@@ -93,6 +111,11 @@ const EXECUTABLE = new Map([
     capabilityId: 'VIB.AIV.ACOUSTIC', families: AIV_FAMILIES,
     branchCoverage: branchCoverage('FROZEN_WITHIN_QUALIFIED_SCOPE', [AIV_CUSTODY,
       artifact('tests/vibration-aiv-independent-benchmarks.test.mjs', 'MATERIAL_BRANCH_COVERAGE')]),
+  }],
+  ['smallBoreConnections', {
+    capabilityId: 'VIB.SBC.SMALL_BORE', families: SBC_FAMILIES,
+    branchCoverage: branchCoverage('FROZEN_WITHIN_QUALIFIED_SCOPE', [SBC_CUSTODY,
+      artifact('tests/vibration-sbc-qualified-types.test.mjs', 'MATERIAL_BRANCH_COVERAGE')]),
   }],
 ]);
 const REGISTRY_MECHANISMS = VIBRATION_MECHANISM_IDS.map((mechanismId) => {

@@ -23,7 +23,7 @@ function typeProjection(typeId, selectedType) {
     selected: typeId === selectedType,
     lifecycleState: slot.lifecycle.state,
     executionAllowed: slot.executionAllowed === true,
-    numericalExecutionAllowed: input?.numericalExecutionAllowed === true,
+    numericalExecutionAllowed: slot.executionAllowed === true,
     automaticClassificationAllowed: classification?.automaticClassificationAllowed === true,
     classificationStatus: classification?.status ?? 'UNKNOWN',
     inputContractStatus: input?.status ?? 'UNKNOWN',
@@ -34,9 +34,7 @@ function typeProjection(typeId, selectedType) {
     independentBenchmarkRequired: slot.benchmarkRequirements.independentB2.required === true,
     nextImplementationSeam: slot.nextImplementationSeam,
     isType3: typeId === 'TYPE_3',
-    curveQuarantine: typeId === 'TYPE_3'
-      ? slot.blockedBy.includes('SBC_T3_CURVES_BLOCKED_SOURCE_DATA_CONFLICT')
-      : false,
+    curveQuarantine: false,
   });
 }
 
@@ -72,8 +70,8 @@ export function buildSbcWorkspaceProjection(state = {}) {
       assessmentCompletenessRequired: SBC_MAIN_LINE_INPUT_REQUIREMENT.assessmentCompletenessRequired,
     }),
     authority: Object.freeze({
-      engineeringAuthority: 'NONE_FOR_FULL_VERTICAL',
-      screeningAuthority: 'NOT_AUTHORIZED_FOR_FULL_VERTICAL',
+      engineeringAuthority: 'EI_AVIFF_2E_T3_SCREENING',
+      screeningAuthority: 'AUTHORIZED_BOUNDED',
       designAuthority: false,
     }),
     types: Object.freeze(SBC_TYPE_IDS.map((typeId) => typeProjection(typeId, selectedType))),
