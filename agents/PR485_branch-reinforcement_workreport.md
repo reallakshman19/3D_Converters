@@ -7,7 +7,7 @@
 | Mission | Move `PIPE.BRANCH.REINFORCEMENT` from a blocked placeholder to a runnable registry entry (B31.3 304.3.3 area replacement, welded branch with or without pad), benchmarked against workbook PEC-EN-VSS-L-3478 Rev 0. |
 | Branch | `feat/eng-calc-branch-reinforcement` |
 | Base commit | `main@c1ab0e8` |
-| PR number | pending (draft) |
+| PR number | `#485` (draft). `agents/PR485_workreport.md` already holds an older, unrelated report (SBC figures), so this one has a suffix. |
 | Owner decision | 19 Dec 2026: "Branch reinforcement". |
 | Merge | Owner only, merge commit. |
 | Solver changes | New kernel only. No existing solver or default changed. |
@@ -63,4 +63,4 @@ extended without the B31.3 text on file. Benchmark-only status and limitations s
 
 ## EXACT_NEXT_ACTION
 
-Owner reviews the PR; on "merge", mark ready and merge with a merge commit.
+Owner reviews PR #485; on "merge", mark ready and merge with a merge commit.
