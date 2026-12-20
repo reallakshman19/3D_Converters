@@ -1,0 +1,562 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceDocument": "FPF1-HC-009 Rev C (Blast Pressures for Caesar Input)",
+  "project": "GREATER STELLA AREA DEVELOPMENT (JU11805D)",
+  "standards": [
+    "DNV-RP-D101 Section 3.11.2.5 / 3.11.2.6 / Table 3-1",
+    "UKOOA Part 1"
+  ],
+  "parameters": {
+    "cd": 1.0,
+    "fdlf": 1.25,
+    "windRefKnM2": 10.0,
+    "odThresholdMm": 300
+  },
+  "sourceAnomaliesDocumented": [
+    "DNV-RP-D101 Table 3-1 rows 10-11 (2.8, 3.0 bar) appear above rows 12-17 (1.6-2.6 bar) in the Excel sheet; implementation sorts strictly ascending by overpressureBar."
+  ],
+  "dnvTable31": [
+    {
+      "overpressureBar": 0.0,
+      "dynamicDragBar": 0.0
+    },
+    {
+      "overpressureBar": 0.2,
+      "dynamicDragBar": 0.02
+    },
+    {
+      "overpressureBar": 0.4,
+      "dynamicDragBar": 0.05
+    },
+    {
+      "overpressureBar": 0.6,
+      "dynamicDragBar": 0.1
+    },
+    {
+      "overpressureBar": 0.8,
+      "dynamicDragBar": 0.15
+    },
+    {
+      "overpressureBar": 1.0,
+      "dynamicDragBar": 0.21
+    },
+    {
+      "overpressureBar": 1.2,
+      "dynamicDragBar": 0.28
+    },
+    {
+      "overpressureBar": 1.4,
+      "dynamicDragBar": 0.36
+    },
+    {
+      "overpressureBar": 1.6,
+      "dynamicDragBar": 0.45
+    },
+    {
+      "overpressureBar": 1.8,
+      "dynamicDragBar": 0.55
+    },
+    {
+      "overpressureBar": 2.0,
+      "dynamicDragBar": 0.65
+    },
+    {
+      "overpressureBar": 2.2,
+      "dynamicDragBar": 0.76
+    },
+    {
+      "overpressureBar": 2.4,
+      "dynamicDragBar": 0.88
+    },
+    {
+      "overpressureBar": 2.6,
+      "dynamicDragBar": 1.0
+    },
+    {
+      "overpressureBar": 2.8,
+      "dynamicDragBar": 1.13
+    },
+    {
+      "overpressureBar": 3.0,
+      "dynamicDragBar": 1.27
+    },
+    {
+      "overpressureBar": 3.2,
+      "dynamicDragBar": 1.41
+    },
+    {
+      "overpressureBar": 3.4,
+      "dynamicDragBar": 1.57
+    },
+    {
+      "overpressureBar": 3.6,
+      "dynamicDragBar": 1.73
+    },
+    {
+      "overpressureBar": 3.8,
+      "dynamicDragBar": 1.88
+    },
+    {
+      "overpressureBar": 4.0,
+      "dynamicDragBar": 2.05
+    }
+  ],
+  "sheets": {
+    "Blast (Peak)": [
+      {
+        "zoneId": "PAR-01",
+        "colF_bar": 0.487,
+        "colI_bar": 0.16233333333333333,
+        "colL_knM2": 60.875,
+        "colP_knM2": 20.291666666666668,
+        "windRefKnM2": 10,
+        "colX_cw": 6.0875,
+        "colAB_cw": 2.029166666666667
+      },
+      {
+        "zoneId": "PAR-02",
+        "colF_bar": 0.359,
+        "colI_bar": 0.11966666666666666,
+        "colL_knM2": 44.875,
+        "colP_knM2": 14.958333333333332,
+        "windRefKnM2": 10,
+        "colX_cw": 4.4875,
+        "colAB_cw": 1.4958333333333331
+      },
+      {
+        "zoneId": "PAR-03",
+        "colF_bar": 0.329,
+        "colI_bar": 0.10966666666666668,
+        "colL_knM2": 41.125,
+        "colP_knM2": 13.708333333333334,
+        "windRefKnM2": 10,
+        "colX_cw": 4.1125,
+        "colAB_cw": 1.3708333333333333
+      },
+      {
+        "zoneId": "PAR-04",
+        "colF_bar": 0.329,
+        "colI_bar": 0.10966666666666668,
+        "colL_knM2": 41.125,
+        "colP_knM2": 13.708333333333334,
+        "windRefKnM2": 10,
+        "colX_cw": 4.1125,
+        "colAB_cw": 1.3708333333333333
+      },
+      {
+        "zoneId": "Z-01",
+        "colF_bar": 0.255,
+        "colI_bar": 0.085,
+        "colL_knM2": 31.874999999999996,
+        "colP_knM2": 10.625000000000002,
+        "windRefKnM2": 10,
+        "colX_cw": 3.1874999999999996,
+        "colAB_cw": 1.0625000000000002
+      },
+      {
+        "zoneId": "Z-02",
+        "colF_bar": 0.183,
+        "colI_bar": 0.061,
+        "colL_knM2": 22.875,
+        "colP_knM2": 7.625,
+        "windRefKnM2": 10,
+        "colX_cw": 2.2875,
+        "colAB_cw": 0.7625
+      },
+      {
+        "zoneId": "Z-03",
+        "colF_bar": 0.138,
+        "colI_bar": 0.046000000000000006,
+        "colL_knM2": 17.25,
+        "colP_knM2": 5.750000000000001,
+        "windRefKnM2": 10,
+        "colX_cw": 1.725,
+        "colAB_cw": 0.5750000000000001
+      },
+      {
+        "zoneId": "Z-04",
+        "colF_bar": 0.29,
+        "colI_bar": 0.09666666666666666,
+        "colL_knM2": 36.25,
+        "colP_knM2": 12.083333333333334,
+        "windRefKnM2": 10,
+        "colX_cw": 3.625,
+        "colAB_cw": 1.2083333333333335
+      },
+      {
+        "zoneId": "Z-05",
+        "colF_bar": 0.6700813284244361,
+        "colI_bar": 0.22336044280814538,
+        "colL_knM2": 83.76016605305452,
+        "colP_knM2": 27.92005535101817,
+        "windRefKnM2": 10,
+        "colX_cw": 8.376016605305452,
+        "colAB_cw": 2.792005535101817
+      },
+      {
+        "zoneId": "Z-06",
+        "colF_bar": 0.013825207390670982,
+        "colI_bar": 0.004608402463556994,
+        "colL_knM2": 1.7281509238338728,
+        "colP_knM2": 0.5760503079446243,
+        "windRefKnM2": 10,
+        "colX_cw": 0.17281509238338727,
+        "colAB_cw": 0.05760503079446243
+      },
+      {
+        "zoneId": "Z-07",
+        "colF_bar": 0.22,
+        "colI_bar": 0.07333333333333333,
+        "colL_knM2": 27.500000000000004,
+        "colP_knM2": 9.166666666666668,
+        "windRefKnM2": 10,
+        "colX_cw": 2.7500000000000004,
+        "colAB_cw": 0.9166666666666667
+      },
+      {
+        "zoneId": "Z-08",
+        "colF_bar": 0.276,
+        "colI_bar": 0.09200000000000001,
+        "colL_knM2": 34.5,
+        "colP_knM2": 11.500000000000002,
+        "windRefKnM2": 10,
+        "colX_cw": 3.45,
+        "colAB_cw": 1.1500000000000001
+      },
+      {
+        "zoneId": "Flare Base",
+        "colF_bar": 0.325,
+        "colI_bar": 0.10833333333333334,
+        "colL_knM2": 40.625,
+        "colP_knM2": 13.541666666666668,
+        "windRefKnM2": 10,
+        "colX_cw": 4.0625,
+        "colAB_cw": 1.3541666666666667
+      },
+      {
+        "zoneId": "Under Deck",
+        "colF_bar": 0.001,
+        "colI_bar": 0.0003333333333333333,
+        "colL_knM2": 0.125,
+        "colP_knM2": 0.041666666666666664,
+        "windRefKnM2": 10,
+        "colX_cw": 0.0125,
+        "colAB_cw": 0.004166666666666667
+      },
+      {
+        "zoneId": "Upper Deck",
+        "colF_bar": 0.171,
+        "colI_bar": 0.057,
+        "colL_knM2": 21.375000000000004,
+        "colP_knM2": 7.125000000000001,
+        "windRefKnM2": 10,
+        "colX_cw": 2.1375,
+        "colAB_cw": 0.7125000000000001
+      }
+    ],
+    "Blast (Average)": [
+      {
+        "zoneId": "PAR-01",
+        "colF_bar": 0.087,
+        "colI_bar": 0.028999999999999998,
+        "colL_knM2": 10.874999999999998,
+        "colP_knM2": 3.6249999999999996,
+        "windRefKnM2": 10,
+        "colX_cw": 1.0875,
+        "colAB_cw": 0.36249999999999993
+      },
+      {
+        "zoneId": "PAR-02",
+        "colF_bar": 0.053,
+        "colI_bar": 0.017666666666666667,
+        "colL_knM2": 6.625,
+        "colP_knM2": 2.2083333333333335,
+        "windRefKnM2": 10,
+        "colX_cw": 0.6625,
+        "colAB_cw": 0.22083333333333335
+      },
+      {
+        "zoneId": "PAR-03",
+        "colF_bar": 0.073,
+        "colI_bar": 0.024333333333333332,
+        "colL_knM2": 9.125,
+        "colP_knM2": 3.0416666666666665,
+        "windRefKnM2": 10,
+        "colX_cw": 0.9125,
+        "colAB_cw": 0.30416666666666664
+      },
+      {
+        "zoneId": "PAR-04",
+        "colF_bar": 0.073,
+        "colI_bar": 0.024333333333333332,
+        "colL_knM2": 9.125,
+        "colP_knM2": 3.0416666666666665,
+        "windRefKnM2": 10,
+        "colX_cw": 0.9125,
+        "colAB_cw": 0.30416666666666664
+      },
+      {
+        "zoneId": "Z-01",
+        "colF_bar": 0.0610567861021317,
+        "colI_bar": 0.0203522620340439,
+        "colL_knM2": 7.632098262766462,
+        "colP_knM2": 2.5440327542554875,
+        "windRefKnM2": 10,
+        "colX_cw": 0.7632098262766462,
+        "colAB_cw": 0.25440327542554875
+      },
+      {
+        "zoneId": "Z-02",
+        "colF_bar": 0.04381722296741216,
+        "colI_bar": 0.014605740989137387,
+        "colL_knM2": 5.4771528709265205,
+        "colP_knM2": 1.8257176236421733,
+        "windRefKnM2": 10,
+        "colX_cw": 0.547715287092652,
+        "colAB_cw": 0.18257176236421732
+      },
+      {
+        "zoneId": "Z-03",
+        "colF_bar": 0.03304249600821245,
+        "colI_bar": 0.011014165336070816,
+        "colL_knM2": 4.130312001026557,
+        "colP_knM2": 1.376770667008852,
+        "windRefKnM2": 10,
+        "colX_cw": 0.41303120010265565,
+        "colAB_cw": 0.1376770667008852
+      },
+      {
+        "zoneId": "Z-04",
+        "colF_bar": 0.06943712929262036,
+        "colI_bar": 0.023145709764206785,
+        "colL_knM2": 8.679641161577544,
+        "colP_knM2": 2.893213720525848,
+        "windRefKnM2": 10,
+        "colX_cw": 0.8679641161577545,
+        "colAB_cw": 0.2893213720525848
+      },
+      {
+        "zoneId": "Z-05",
+        "colF_bar": 0.16044318564958063,
+        "colI_bar": 0.05348106188319354,
+        "colL_knM2": 20.055398206197577,
+        "colP_knM2": 6.685132735399193,
+        "windRefKnM2": 10,
+        "colX_cw": 2.0055398206197577,
+        "colAB_cw": 0.6685132735399193
+      },
+      {
+        "zoneId": "Z-06",
+        "colF_bar": 0.0033102852175286605,
+        "colI_bar": 0.001103428405842887,
+        "colL_knM2": 0.4137856521910826,
+        "colP_knM2": 0.13792855073036087,
+        "windRefKnM2": 10,
+        "colX_cw": 0.04137856521910826,
+        "colAB_cw": 0.013792855073036087
+      },
+      {
+        "zoneId": "Z-07",
+        "colF_bar": 0.084,
+        "colI_bar": 0.028,
+        "colL_knM2": 10.500000000000002,
+        "colP_knM2": 3.5000000000000004,
+        "windRefKnM2": 10,
+        "colX_cw": 1.0500000000000003,
+        "colAB_cw": 0.35000000000000003
+      },
+      {
+        "zoneId": "Z-08",
+        "colF_bar": 0.093,
+        "colI_bar": 0.031,
+        "colL_knM2": 11.625,
+        "colP_knM2": 3.875,
+        "windRefKnM2": 10,
+        "colX_cw": 1.1625,
+        "colAB_cw": 0.3875
+      },
+      {
+        "zoneId": "Flare Base",
+        "colF_bar": 0.083,
+        "colI_bar": 0.02766666666666667,
+        "colL_knM2": 10.375,
+        "colP_knM2": 3.4583333333333335,
+        "windRefKnM2": 10,
+        "colX_cw": 1.0375,
+        "colAB_cw": 0.3458333333333333
+      },
+      {
+        "zoneId": "Under Deck",
+        "colF_bar": 0.0002394383768711047,
+        "colI_bar": 7.981279229036824e-05,
+        "colL_knM2": 0.029929797108888087,
+        "colP_knM2": 0.009976599036296031,
+        "windRefKnM2": 10,
+        "colX_cw": 0.0029929797108888085,
+        "colAB_cw": 0.0009976599036296031
+      },
+      {
+        "zoneId": "Upper Deck",
+        "colF_bar": 0.13,
+        "colI_bar": 0.043333333333333335,
+        "colL_knM2": 16.25,
+        "colP_knM2": 5.416666666666667,
+        "windRefKnM2": 10,
+        "colX_cw": 1.625,
+        "colAB_cw": 0.5416666666666667
+      }
+    ],
+    "Blast (Criticality 2)": [
+      {
+        "zoneId": "PAR-01",
+        "colF_bar": 0.06,
+        "colI_bar": 0.06,
+        "colL_knM2": 15,
+        "colP_knM2": 7.5,
+        "windRefKnM2": 10,
+        "colX_cw": 1.5,
+        "colAB_cw": 0.75
+      },
+      {
+        "zoneId": "PAR-02",
+        "colF_bar": 0.06,
+        "colI_bar": 0.04,
+        "colL_knM2": 12.5,
+        "colP_knM2": 5,
+        "windRefKnM2": 10,
+        "colX_cw": 1.25,
+        "colAB_cw": 0.5
+      },
+      {
+        "zoneId": "PAR-03",
+        "colF_bar": 0.08,
+        "colI_bar": 0.04,
+        "colL_knM2": 15,
+        "colP_knM2": 5,
+        "windRefKnM2": 10,
+        "colX_cw": 1.5,
+        "colAB_cw": 0.5
+      },
+      {
+        "zoneId": "PAR-04",
+        "colF_bar": 0.08,
+        "colI_bar": 0.04,
+        "colL_knM2": 15,
+        "colP_knM2": 5,
+        "windRefKnM2": 10,
+        "colX_cw": 1.5,
+        "colAB_cw": 0.5
+      },
+      {
+        "zoneId": "Z-01",
+        "colF_bar": 0.16,
+        "colI_bar": 0.04,
+        "colL_knM2": 25,
+        "colP_knM2": 5,
+        "windRefKnM2": 10,
+        "colX_cw": 2.5,
+        "colAB_cw": 0.5
+      },
+      {
+        "zoneId": "Z-02",
+        "colF_bar": 0.09,
+        "colI_bar": 0.05,
+        "colL_knM2": 17.5,
+        "colP_knM2": 6.25,
+        "windRefKnM2": 10,
+        "colX_cw": 1.75,
+        "colAB_cw": 0.625
+      },
+      {
+        "zoneId": "Z-03",
+        "colF_bar": 0.07,
+        "colI_bar": 0.05,
+        "colL_knM2": 15.000000000000002,
+        "colP_knM2": 6.25,
+        "windRefKnM2": 10,
+        "colX_cw": 1.5000000000000002,
+        "colAB_cw": 0.625
+      },
+      {
+        "zoneId": "Z-04",
+        "colF_bar": 0.11,
+        "colI_bar": 0.07,
+        "colL_knM2": 22.499999999999996,
+        "colP_knM2": 8.75,
+        "windRefKnM2": 10,
+        "colX_cw": 2.2499999999999996,
+        "colAB_cw": 0.875
+      },
+      {
+        "zoneId": "Z-05",
+        "colF_bar": 0.16,
+        "colI_bar": 0.06,
+        "colL_knM2": 27.500000000000004,
+        "colP_knM2": 7.5,
+        "windRefKnM2": 10,
+        "colX_cw": 2.7500000000000004,
+        "colAB_cw": 0.75
+      },
+      {
+        "zoneId": "Z-06",
+        "colF_bar": null,
+        "colI_bar": null,
+        "colL_knM2": null,
+        "colP_knM2": null,
+        "windRefKnM2": 10,
+        "colX_cw": null,
+        "colAB_cw": null
+      },
+      {
+        "zoneId": "Z-07",
+        "colF_bar": 0.07,
+        "colI_bar": 0.02,
+        "colL_knM2": 11.250000000000002,
+        "colP_knM2": 2.5,
+        "windRefKnM2": 10,
+        "colX_cw": 1.1250000000000002,
+        "colAB_cw": 0.25
+      },
+      {
+        "zoneId": "Z-08",
+        "colF_bar": 0.09,
+        "colI_bar": 0.04,
+        "colL_knM2": 16.25,
+        "colP_knM2": 5,
+        "windRefKnM2": 10,
+        "colX_cw": 1.625,
+        "colAB_cw": 0.5
+      },
+      {
+        "zoneId": "Flare Base",
+        "colF_bar": null,
+        "colI_bar": null,
+        "colL_knM2": null,
+        "colP_knM2": null,
+        "windRefKnM2": 10,
+        "colX_cw": null,
+        "colAB_cw": null
+      },
+      {
+        "zoneId": "Under Deck",
+        "colF_bar": 0.06,
+        "colI_bar": 0.02,
+        "colL_knM2": 10,
+        "colP_knM2": 2.5,
+        "windRefKnM2": 10,
+        "colX_cw": 1,
+        "colAB_cw": 0.25
+      },
+      {
+        "zoneId": "Upper Deck",
+        "colF_bar": 0.07,
+        "colI_bar": 0.02,
+        "colL_knM2": 11.250000000000002,
+        "colP_knM2": 2.5,
+        "windRefKnM2": 10,
+        "colX_cw": 1.1250000000000002,
+        "colAB_cw": 0.25
+      }
+    ]
+  }
+}
