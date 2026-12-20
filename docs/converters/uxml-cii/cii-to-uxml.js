@@ -25,6 +25,7 @@ import { axesBlock } from '../../vendor/uxml-axes/uxml-axes.mjs';
 
 export const CII_TO_UXML_SCHEMA = 'cii-to-uxml/v1';
 const POS_TOL_MM = 1;
+const IN_LINE_COS = Math.cos(Math.PI / 180); // two elements within 1 degree are in line
 const STRAIGHT_COS = -0.99995; // two elements in line (within about 0.6 degrees)
 const MAX_BEND_DEG = 170;
 const RIGID_STIFFNESS = 1e12; // at or above this a CII restraint is rigid
@@ -533,7 +534,23 @@ export function convertCiiToUxml(model, options = {}) {
     }
   }
   if (repeated.size) diag('warning', 'CII_UXML_RESTRAINT_REPEATED', `Node(s) ${some([...repeated])} state the same restraint more than once; written once.`);
-  for (const [n, slots] of restraintsAt) {
+  // A guide (8) or limit stop (9) takes its direction from the element that carries it, and a support has one certain
+  // host: guides carried by elements in different directions at one node are written as two supports.
+  const dirOf = (el) => unit(sub(pos.get(el.to), pos.get(el.from)));
+  const inLine = (a, b) => Math.abs(dot(dirOf(a), dirOf(b))) >= IN_LINE_COS;
+  const supportGroups = [];
+  for (const [n, all] of restraintsAt) {
+    const groups = [{ n, slots: [], aim: null }];
+    for (const s of all) {
+      const aims = [8, 9].includes(Math.round(s.type)) && pos.has(n);
+      let group = aims ? groups.find((g) => !g.aim || inLine(g.aim, s.el)) : groups[0];
+      if (!group) { group = { n, slots: [], aim: null }; groups.push(group); }
+      if (aims) group.aim ??= s.el;
+      group.slots.push(s);
+    }
+    supportGroups.push(...groups);
+  }
+  for (const { n, slots, aim } of supportGroups) {
     if (bendNodes.has(n)) { diag('error', 'CII_UXML_BEND_NODE_RESTRAINT', `Node ${n} is a point on a bend; a restraint there is not written (stage 1 places supports on straight pipe and corners only).`); continue; }
     if (!pos.has(n)) { diag('error', 'CII_UXML_RESTRAINT_NODE_UNKNOWN', `A restraint names node ${n}, which no element uses.`); continue; }
     const p = pos.get(n);
@@ -542,12 +559,19 @@ export function convertCiiToUxml(model, options = {}) {
     const endOf = (c, role) => doc.anchors.find((x) => x.id === `${c.id}:${role}`)?.point;
     const endsAt = (c) => ['EP1', 'EP2'].find((role) => endOf(c, role) && dist(endOf(c, role), p) <= POS_TOL_MM);
     // Not rounded: the editor refuses a station past the pipe's end, by however little.
-    const stationOn = (c) => (endsAt(c) === 'EP1' ? 0 : dist(endOf(c, 'EP1'), endOf(c, 'EP2')));
-    const hosts = (at.get(n) || []).map((ref) => compOf.get(ref.el.index)).filter((c) => c && endsAt(c));
-    // One host is certain, or the editor leaves the support loose: the pipe whose element carries the restraint
-    // (a guide or limit stop takes its direction from it), else another pipe ending here.
-    const carrier = compOf.get(slots[0].el.index);
-    const host = hosts.find((c) => c === carrier && c.type === 'PIPE') || hosts.find((c) => c.type === 'PIPE') || hosts[0];
+    const fromEnds = (c) => ['EP1', 'EP2'].map((role) => dist(endOf(c, role), p));
+    const stationOn = (c) => (fromEnds(c)[0] <= fromEnds(c)[1] ? 0 : dist(endOf(c, 'EP1'), endOf(c, 'EP2')));
+    const ending = (at.get(n) || []).map((ref) => ({ el: ref.el, c: compOf.get(ref.el.index) })).filter((x) => x.c && endsAt(x.c));
+    const hosts = ending.map((x) => x.c);
+    // One host is certain, or the editor leaves the support loose: the pipe whose element carries the restraint, else
+    // another pipe ending here. For a guide or limit stop that pipe must be in line with the element that carries it;
+    // without one the rigid or reducer itself is the host, so the direction stays right. An olet's branch pipe starts on
+    // the header's surface, not at the node; it is still the host of the guide it carries.
+    const carrying = aim ?? slots[0].el;
+    const carrier = compOf.get(carrying.index);
+    const ownsIt = hosts.includes(carrier) || (aim && [aim.from, aim.to].includes(n));
+    const fits = (x) => x.c.type === 'PIPE' && (!aim || inLine(x.el, aim));
+    const host = hosts.length ? (ownsIt && carrier?.type === 'PIPE' ? carrier : null) || ending.find(fits)?.c || (ownsIt && carrier ? carrier : hosts[0]) : null;
     if (!host) { diag('error', 'CII_UXML_SUPPORT_NOT_HOSTED', `Node ${n}: no element component ends at the restraint node.`); continue; }
     const restraints = [];
     for (const s of slots) {
@@ -576,7 +600,7 @@ export function convertCiiToUxml(model, options = {}) {
     const [first, ...more] = restraints;
     doc.supports.push({
       id: c.supportId, componentId: c.id, supportAnchorId: `${c.id}:SUPPORT_POINT`, supportKind: first.kind,
-      hostCandidates: [host, ...hosts.filter((h) => h !== host)].map((h) => ({ componentId: h.id, segmentId: `${h.id}:SEG`, stationMm: stationOn(h), distanceMm: 0, confidence: h === host ? 'EXPLICIT_ENGINEERING' : 'TOPOLOGY_INFERRED' })),
+      hostCandidates: [host, ...hosts.filter((h) => h !== host)].map((h) => ({ componentId: h.id, segmentId: `${h.id}:SEG`, stationMm: stationOn(h), distanceMm: hosts.includes(h) ? 0 : r6(Math.min(...fromEnds(h))), confidence: h === host ? 'EXPLICIT_ENGINEERING' : 'TOPOLOGY_INFERRED' })),
       restraint: { ...first, ...(more.length ? { additionalRestraints: more } : {}) }, diagnostics: [],
     });
     trace.push({ ciiElement: slots[0].el.index, ciiNodes: `${n}`, uxmlId: c.id, uxmlType: 'SUPPORT', position: posText(p), note: restraints.map((r) => `${r.kind}${r.direction ? ' ' + r.direction : ''}${r.unilateral ? ' one-way' : ''} (CII ${r.ciiRestraintCode})`).join(' + ') });

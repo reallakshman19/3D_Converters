@@ -606,6 +606,38 @@ test('all nine temperature and pressure cases are written (editor UXML too)', ()
   assert.match(text.diagnostics.find((d) => d.code === 'UXML_CII_PROCESS_VALUE_UNREADABLE').message, /^2 .*P1 TEMPERATURE-2 "309 C", P1 PRESSURE-2 "12 bar"/);
 });
 
+test('review r4 M2 through the engine: editor flanges keep their weight next to a thin gasket', { skip: !python && 'python not found' }, () => {
+  // P1 2000 mm, flange 100 mm of 30 kg, gasket 3 mm; then an open end, or a pipe with a rest at once.
+  const doc = (gasketKg, after, flange = true) => {
+    const d = handDoc((h) => { for (const k of ['components', 'anchors', 'ports', 'supports']) h[k] = []; });
+    const two = (id, type, a, b, from, to, raw = {}) => {
+      const E = { PIPE: 'PIPE_END', FLANGE: 'FLANGE_END', GASKET: 'GASKET_END' }[type];
+      d.components.push({ id, type, bore: 150, pipelineRef: 'HAND', rawAttributes: { ...PROC, ...(type === 'PIPE' ? { 'CATALOGUE-FIELD-SOURCES': PIPE_CAT } : {}), ...raw } });
+      [[1, a, from], [2, b, to]].forEach(([i, x, link]) => { d.anchors.push({ id: `${id}:EP${i}`, componentId: id, role: `EP${i}`, point: { x, y: 0, z: 0 } }); d.ports.push({ id: `${id}:${E}_${i}`, componentId: id, role: `${E}_${i}`, anchorId: `${id}:EP${i}`, connectsTo: link }); });
+    };
+    two('P1', 'PIPE', 0, 2000, 'ENDPOINT', flange ? 'F1:FLANGE_END_1' : 'G1:GASKET_END_1');
+    if (flange) two('F1', 'FLANGE', 2000, 2100, 'P1:PIPE_END_2', 'G1:GASKET_END_1', { WEIGHT: 30 });
+    two('G1', 'GASKET', flange ? 2100 : 2000, flange ? 2103 : 2003, flange ? 'F1:FLANGE_END_2' : 'P1:PIPE_END_2', after ? 'P2:PIPE_END_1' : 'ENDPOINT', { WEIGHT: gasketKg });
+    if (after) { two('P2', 'PIPE', 2103, 4000, 'G1:GASKET_END_2', 'ENDPOINT'); d.components.push({ id: 'S1', type: 'SUPPORT', rawAttributes: {} }); d.anchors.push({ id: 'S1:P', componentId: 'S1', role: 'SUPPORT_POINT', point: { x: 2103, y: 0, z: 0 } }); d.supports.push({ componentId: 'S1', supportAnchorId: 'S1:P', supportKind: 'REST', hostCandidates: [{ componentId: 'P2', stationMm: 0 }], restraint: { kind: 'REST', frame: 'GLOBAL', direction: 'Z', unilateral: true } }); }
+    return d;
+  };
+  for (const kg of [0, 0.5]) for (const after of [false, true]) {
+    const r = convertUxmlToPsiXml(doc(kg, after), { dateTime: 'x' });
+    assert.deepEqual(codesOf(r), kg ? ['warning:UXML_CII_WEIGHT_NOT_CARRIED'] : []);
+    const c = ciiOf(r.xmlText);
+    assert.deepEqual([kg, after, c.rigid], [kg, after, [300]]);
+  }
+  // A pipe that ends in a thin gasket stays a pipe.
+  assert.deepEqual(ciiOf(convertUxmlToPsiXml(doc(0.5, false, false), { dateTime: 'x' }).xmlText).rigid, []);
+});
+
+test('review r4: process data that differs along an editor line is named', () => {
+  for (const key of ['CORROSION-ALLOWANCE', 'INSULATION-THICKNESS', 'FLUID-DENSITY-KG-M3']) {
+    const r = run1(handDoc((d) => { find(d, 'P2').rawAttributes[key] = 7; }));
+    assert.equal(r.diagnostics.filter((d) => d.code === 'UXML_CII_PROCESS_VARIES').length, 1, key);
+  }
+});
+
 test('docs mirror carries the same converter files', () => {
   for (const rel of ['converters/uxml-cii/uxml-to-psi-xml.js', 'tabs/model-converters/converters/uxml-to-cii.js', 'tabs/model-converters/converter-registry.js', 'tabs/model-converters/legacy-adapter.js', 'converters/scripts/xml_to_cii2019_contracted_direction.py']) {
     const a = readFileSync(join(root, rel), 'utf8').replace(/\r\n/g, '\n');

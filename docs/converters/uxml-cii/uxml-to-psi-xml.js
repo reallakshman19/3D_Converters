@@ -19,6 +19,8 @@ import { UxmlAxesError, readAxes } from '../../vendor/uxml-axes/uxml-axes.mjs';
 
 const XML_NS = 'http://aveva.com/pipeStress116.xsd';
 const COINCIDENT_MM = 0.5;
+const IN_LINE_COS = Math.cos(Math.PI / 180); // two directions within 1 degree are one
+const CERTAIN_HOST = ['EXPLICIT_ENGINEERING', 'EXACT_SOURCE'];
 const OLET_SURFACE_TOL_MM = 2;
 const STATION_TOL_MM = 1;
 const ELBOW_TOL_MM = 1;
@@ -167,6 +169,35 @@ function pressureFactorToKpa(unit) {
   return null;
 }
 
+/** XML->CII(2019)'s own rank of a point among points it joins (_node_priority, xml_to_cii2019_contracted_direction.py). */
+function engineRank({ row, shared, restrained, named, end }) {
+  const fitting = row.type === 'TEE' || row.type === 'OLET';
+  if (shared) return 1000;
+  if (row.type === 'ELBO' && row.bendRadius > 0) return 950;
+  if (fitting && row.endpoint <= 1) return 900;
+  if (row.type === 'REDU') return 850;
+  if (fitting || row.type === 'BRAN') return 800;
+  if (restrained) return 700;
+  if (named) return 600;
+  if (end) return 500;
+  return row.type === 'RIGID' || row.rigid === '2' ? 400 : 0;
+}
+/** The numbered rows of one branch in groups: XML->CII(2019) joins each group into one node and keeps `kept.row`. */
+export function joinedPoints(rows, shared) {
+  const nodes = rows.filter((r) => r.numbered);
+  const written = (p) => ({ x: +fmt(p.x), y: +fmt(p.y), z: +fmt(p.z) });
+  const groups = [];
+  nodes.forEach((row, i) => {
+    const own = { row, shared: shared.has(row.number), restrained: !!row.restraints?.length, named: !!row.name, end: i === 0 || i === nodes.length - 1 };
+    const group = groups[groups.length - 1];
+    if (!group || dist(written(group.kept.row.pos), written(row.pos)) > ENGINE_CONTRACT_MM) { groups.push({ rows: [row], kept: own }); return; }
+    group.rows.push(row);
+    const both = { restrained: group.kept.restrained || own.restrained, named: group.kept.named || own.named };
+    group.kept = { ...(engineRank(own) > engineRank(group.kept) ? own : group.kept), ...both };
+  });
+  return groups;
+}
+
 export function convertUxmlToPsiXml(doc, options = {}) {
   const ix = indexDocument(doc);
   const diagnostics = [];
@@ -221,7 +252,14 @@ export function convertUxmlToPsiXml(doc, options = {}) {
   }
 
   // Supports: projected onto the host pipe's centreline. Stations count from PIPE_END_1.
+  /** The direction of a straight component, end to end. */
+  const axisOf = (c) => {
+    const ends = (runPortsOf(c) || []).map((role) => portPoint(ix, ix.portsByComp.get(c.id)?.[role]));
+    return ends.length === 2 && ends[0] && ends[1] ? unit(sub(ends[1], ends[0])) : null;
+  };
   for (const s of doc.supports || []) {
+    const sure = (s.hostCandidates || []).filter((h) => CERTAIN_HOST.includes(h?.confidence));
+    const sureAxis = sure.length === 1 ? axisOf(ix.components.get(sure[0].componentId)) : null;
     const comp = ix.components.get(s.componentId);
     const point = pointOf(ix.anchors.get(s.supportAnchorId));
     if (!point) { diag('error', 'UXML_CII_SUPPORT_NOT_HOSTED', `Support ${s.componentId} has no point (a coordinate is missing).`, { uxmlId: s.componentId }); continue; }
@@ -248,7 +286,7 @@ export function convertUxmlToPsiXml(doc, options = {}) {
     if (!hit) { diag('error', 'UXML_CII_SUPPORT_NOT_HOSTED', `Support ${s.componentId}: no host pipe passes within its radius of the support point${fromCii(comp) ? ', and no host component ends there' : ''}.`, { uxmlId: s.componentId }); continue; }
     if (hit.face) {
       if (!supportsAtFace.has(hit.comp.id)) supportsAtFace.set(hit.comp.id, []);
-      supportsAtFace.get(hit.comp.id).push({ kind: 'SUPPORT', support: s, comp, point: hit.point });
+      supportsAtFace.get(hit.comp.id).push({ kind: 'SUPPORT', support: s, comp, point: hit.point, axis: sureAxis || axisOf(hit.comp) });
       continue;
     }
     if (hit.stated !== null && Math.abs(hit.stated - hit.station) > STATION_TOL_MM) {
@@ -257,7 +295,7 @@ export function convertUxmlToPsiXml(doc, options = {}) {
     }
     if (hit.off > COINCIDENT_MM) diag('warning', 'UXML_CII_SUPPORT_POINT_OFF_AXIS', `Support ${s.componentId}: its point is ${fmt(hit.off)} mm off the centreline of ${hit.pipe.id}; written on the centreline.`, { uxmlId: s.componentId });
     if (!supportsByPipe.has(hit.pipe.id)) supportsByPipe.set(hit.pipe.id, []);
-    supportsByPipe.get(hit.pipe.id).push({ kind: 'SUPPORT', support: s, comp, station: hit.station, point: hit.centre });
+    supportsByPipe.get(hit.pipe.id).push({ kind: 'SUPPORT', support: s, comp, station: hit.station, point: hit.centre, axis: sureAxis || axisOf(hit.pipe) });
   }
 
   // Olets: the header tap is not port-linked in the editor's export; place it by
@@ -386,6 +424,9 @@ export function convertUxmlToPsiXml(doc, options = {}) {
   const typesLost = [];
   const reducersFromCii = [];
   const noMaterial = [];
+  const aimed = []; // guides and limit stops with the direction the UXML gives them
+  const joinedNode = new Map(); // node number -> the number XML->CII(2019) joins it into
+  const nodeInCii = (number) => { let n = number; while (joinedNode.has(n)) n = joinedNode.get(n); return n; };
 
   function rowBase(comp, od, wall, proc) {
     return { od, wall, ca: proc.ca, insul: proc.insul, refNo: comp?.id || '', ownValues: comp?.type !== 'PIPE' && comp?.type !== 'SUPPORT' };
@@ -397,7 +438,83 @@ export function convertUxmlToPsiXml(doc, options = {}) {
     const row = host
       ? Object.assign(host, { restraints: [...(host.restraints || []), ...restraints], name: host.name || e.support.componentId })
       : branch.push({ type: 'ATTA', endpoint: 0, numbered: true, pos: e.point, name: e.support.componentId, restraints, ...base, refNo: e.support.componentId });
+    if (e.axis && restraints.some((r) => r.type === 'GUI' || r.type === 'LIM')) aimed.push({ id: e.support.componentId, axis: e.axis, row });
     trace.push({ uxmlId: e.support.componentId, uxmlType: 'SUPPORT', psiType: row.type, node: row.number, position: posText(e.point), note: restraints.map((r) => r.type).join('+') || 'no restraint written' });
+  }
+
+  /**
+   * XML->CII(2019) joins numbered points ENGINE_CONTRACT_MM or less apart and keeps one row of them. An element takes
+   * its Rigid flag, weight, CA, insulation and material from its end row and its OD and wall from its first row. So the
+   * row kept must hold the end values of the first point (the element before the short pieces) and the size of the last
+   * one (the element after them), or a short piece gives its values to a whole pipe and a flange loses its weight.
+   * Read from a CII every such group is written as one point; editor UXML is changed only where the result was wrong.
+   * Returns the ids of the short elements that have no element of their own in the CII.
+   */
+  function settleShortSpans() {
+    const count = new Map();
+    for (const r of branches.flatMap((b) => b.rows)) if (r.numbered) count.set(r.number, (count.get(r.number) || 0) + 1);
+    const shared = new Set([...count].filter(([, n]) => n > 1).map(([number]) => number));
+    const kept = new Set(); const lost = new Set();
+    const labelOf = (id) => { const type = ix.components.get(id)?.type || ''; return `${type === 'UNKNOWN' ? 'Rigid' : type.slice(0, 1) + type.slice(1).toLowerCase()} ${id}`.trim(); };
+    const ends = (r) => [r.rigid === '2', r.rigid === '2' ? r.weight : 0, r.ca ?? null, r.insul ?? null, r.materialCode ?? null];
+    const same = (a, b) => a.every((v, i) => v === b[i]);
+    for (const b of branches) {
+      let before = null; // the row kept for the group before this one
+      const groups = joinedPoints(b.rows, shared);
+      groups.forEach((group, g) => {
+        const first = group.rows[0]; const last = group.rows[group.rows.length - 1]; const engineRow = group.kept.row;
+        const endsHere = g > 0; // an element ends on the first point (a line's first point has none)
+        const startsHere = g < groups.length - 1;
+        group.rows.forEach((r, i) => { if (endsHere || i) (i ? lost : kept).add(r.endOf ?? r.span?.id); });
+        const previous = before; before = engineRow;
+        // The engine takes a line's last OD from its end row: that is the OD the last element starts with.
+        const lineEnd = endsHere && engineRow.type === 'BRAN' && engineRow.endpoint === 2;
+        if (readFromCii && lineEnd) engineRow.od = previous.od;
+        if (group.rows.length === 1) return;
+        if (!readFromCii && (!endsHere || same(ends(engineRow), ends(first))) && (!startsHere || (engineRow.od === last.od && engineRow.wall === last.wall)) && (!lineEnd || engineRow.od === previous.od)) return;
+        // A fitting's centre and a node other branches use must stay; else the first point does, which has the end values.
+        const fixed = group.rows.filter((r) => shared.has(r.number) || ['TEE', 'OLET', 'ELBO'].includes(r.type));
+        const row = fixed.length ? engineRow : first;
+        before = row;
+        const size = startsHere ? { od: last.od, wall: last.wall } : (lineEnd ? { od: previous.od } : {});
+        if (row !== first) {
+          const rigid = endsHere && first.rigid === '2';
+          if (rigid && row.type === 'ELBO') {
+            diag('warning', 'UXML_CII_WEIGHT_NOT_CARRIED', `${labelOf(first.endOf ?? first.refNo)} ends ${fmt(dist(first.pos, row.pos))} mm before the corner of ${row.refNo}: XML->CII(2019) joins the two points, so it is written as pipe and its weight is not in the CII.`, { uxmlId: first.endOf ?? first.refNo });
+          } else {
+            Object.assign(row, { rigid: rigid ? '2' : (row.rigid === '2' ? undefined : row.rigid), weight: rigid ? first.weight : 0 });
+            if (rigid && row.type === 'TEE') row.type = 'OLET'; // XML->CII(2019) sets the weight of a TEE row to 0
+          }
+          if (endsHere) Object.assign(row, { ca: first.ca, insul: first.insul, materialCode: first.materialCode });
+        }
+        Object.assign(row, size, { pos: engineRow.pos, name: engineRow.name || group.rows.find((r) => r.name)?.name || '' });
+        for (const r of group.rows) {
+          if (r === row) continue;
+          renumberTrace(r.number, row.number);
+          if (nodeInCii(row.number) !== r.number) joinedNode.set(r.number, row.number);
+          if (fixed.includes(r)) {
+            if (dist(r.pos, row.pos) > COINCIDENT_MM) diag('warning', 'UXML_CII_FITTINGS_JOINED', `${r.refNo} is ${fmt(dist(r.pos, row.pos))} mm from ${row.refNo}: XML->CII(2019) joins points ${ENGINE_CONTRACT_MM} mm or less apart, so both are one node and only one SIF type is written.`, { uxmlId: r.refNo });
+            continue;
+          }
+          if (r.restraints?.length) row.restraints = [...(row.restraints || []), ...r.restraints];
+          if (r.type === 'ATTA') b.rows.splice(b.rows.indexOf(r), 1);
+          else Object.assign(r, { numbered: false, rigid: undefined, weight: 0, restraints: undefined, name: '' });
+        }
+      });
+    }
+    const gone = [...lost].filter((id) => id && !kept.has(id));
+    for (const id of gone) {
+      const comp = ix.components.get(id);
+      const w = comp.type === 'PIPE' ? null : weightOf(comp);
+      if (w > 0) diag('warning', 'UXML_CII_WEIGHT_NOT_CARRIED', `${labelOf(id)}: XML->CII(2019) merges spans of ${ENGINE_CONTRACT_MM} mm or less, so its ${fmt(w)} kg is not in the CII.`, { uxmlId: id });
+    }
+    if (readFromCii && gone.length) diag('warning', 'UXML_CII_SHORT_ELEMENT_JOINED', `${gone.length} element(s) of ${ENGINE_CONTRACT_MM} mm or less are joined to the element next to them by XML->CII(2019), so their own size, material, corrosion allowance, insulation and rigid record are not in the CII: ${gone.slice(0, 5).join(', ')}${gone.length > 5 ? ', ...' : ''}.`);
+    return gone;
+  }
+  /** A node number that is no longer written: its trace rows name the node that stands for it. */
+  function renumberTrace(from, to) {
+    if (from === to) return;
+    for (const row of trace) row.node = typeof row.node === 'number' ? (row.node === from ? to : row.node) : String(row.node).split('/').map((n) => (n === String(from) ? String(to) : n)).join('/');
   }
 
   function walk(startPort, startRow, startPoint) {
@@ -421,7 +538,7 @@ export function convertUxmlToPsiXml(doc, options = {}) {
       return row;
     };
     const push = branch.push;
-    const spanOf = (material, proc) => ({ material, ca: proc.ca, insul: proc.insul });
+    const spanOf = (comp, material, proc) => ({ id: comp.id, material, ca: proc.ca, insul: proc.insul });
     /**
      * Read from a CII, a rigid or a supported pipe can end on the very node of a tee, an olet or a closed
      * loop. The engine keeps one row per point, so the row that stays takes over that end: its number,
@@ -432,7 +549,8 @@ export function convertUxmlToPsiXml(doc, options = {}) {
       if (!readFromCii || !(end?.rigidFromCii || end?.type === 'ATTA') || dist(end.pos, pos) > COINCIDENT_MM) return number === undefined ? {} : { number };
       const { rigid, weight, restraints, name } = end;
       const kept = number ?? end.number;
-      if (kept !== end.number) for (const t of trace) if (String(t.node) === String(end.number)) t.node = kept; else if (String(t.node).endsWith(`/${end.number}`)) t.node = String(t.node).replace(/\d+$/, kept);
+      renumberTrace(end.number, kept);
+      end.number = kept; // the row goes; a guide on it is still looked up by this number
       if (end.type === 'ATTA') branch.rows.splice(branch.rows.indexOf(end), 1);
       else Object.assign(end, { numbered: false, rigid: undefined, weight: 0, restraints: undefined, name: '' });
       return { number: kept, rigid, weight, ...(restraints ? { restraints } : {}), ...(name ? { name } : {}) };
@@ -524,7 +642,7 @@ export function convertUxmlToPsiXml(doc, options = {}) {
         }
         if (readFromCii) {
           spanBefore = branch.span;
-          branch.span = spanOf(mat, proc);
+          branch.span = spanOf(comp, mat, proc);
           // Pipes are implicit: where the values change at a plain joint, the pipe before it needs its own end row.
           const changed = spanBefore && ['material', 'ca', 'insul'].some((k) => spanBefore[k] !== branch.span[k]);
           if (changed && dist(branch.lastNumbered, pIn) > COINCIDENT_MM) push({ type: 'ATTA', endpoint: 0, numbered: true, pos: pIn, span: spanBefore, ...rowBase(comp, lastSection.od, lastSection.wall, proc), ownValues: false });
@@ -710,14 +828,11 @@ export function convertUxmlToPsiXml(doc, options = {}) {
           zeroStated.add(comp.id);
         } else if (w === 0 && comp.type !== 'GASKET') {
           diag('error', 'UXML_CII_RIGID_WEIGHT_ZERO', `${comp.type} ${comp.id} has weight 0; a rigid element is not written with 0.`, { uxmlId: comp.id });
-        } else if (comp.type === 'GASKET' && w > 0 && dist(pIn, pOut) <= ENGINE_CONTRACT_MM) {
-          diag('warning', 'UXML_CII_WEIGHT_NOT_CARRIED', `Gasket ${comp.id}: XML->CII(2019) merges spans of ${ENGINE_CONTRACT_MM} mm or less, so its ${fmt(w)} kg is not in the CII.`, { uxmlId: comp.id });
         }
         const isCii = fromCii(comp);
         if (isCii) {
           if (comp.type !== 'REDUCER' && num(attr(comp, 'CII-RIGID-TYPE')) > 0) typesLost.push(comp.id);
           if (comp.type === 'REDUCER') reducersFromCii.push(comp.id);
-          else if (w > 0 && dist(pIn, pOut) <= ENGINE_CONTRACT_MM) diag('warning', 'UXML_CII_WEIGHT_NOT_CARRIED', `Rigid ${comp.id}: XML->CII(2019) merges spans of ${ENGINE_CONTRACT_MM} mm or less, so its ${fmt(w)} kg is not in the CII.`, { uxmlId: comp.id });
           branch.components.push({ id: comp.id, proc });
         }
         const psiWeight = w !== null && fromCii(comp) ? w * G / ENGINE_WEIGHT_SCALE : w;
@@ -735,9 +850,9 @@ export function convertUxmlToPsiXml(doc, options = {}) {
         if (readFromCii) {
           const stated = statedMaterialNumber(comp);
           if (isCii && stated === null) noMaterial.push(comp.id);
-          branch.span = spanOf(stated ?? branch.span?.material, proc);
+          branch.span = spanOf(comp, stated ?? branch.span?.material, proc);
         }
-        const r2 = push({ type: code, rigidFromCii: isCii && rigidEnd === '2', endpoint: 2, numbered: true, pos: pOut, rigid: rigidEnd, weight: rigidEnd === '2' ? (psiWeight ?? 0) : 0, alpha, ...rowBase(comp, odOut, wallOut, proc) });
+        const r2 = push({ type: code, endOf: comp.id, rigidFromCii: isCii && rigidEnd === '2', endpoint: 2, numbered: true, pos: pOut, rigid: rigidEnd, weight: rigidEnd === '2' ? (psiWeight ?? 0) : 0, alpha, ...rowBase(comp, odOut, wallOut, proc) });
         for (const e of supportsAtFace.get(comp.id) || []) {
           const host = dist(e.point, pOut) <= COINCIDENT_MM ? r2 : (r1.numbered ? r1 : rowBefore);
           placeSupport(branch, e, host, rowBase(comp, odIn, wallIn, proc));
@@ -829,12 +944,14 @@ export function convertUxmlToPsiXml(doc, options = {}) {
       for (const k of ['ca', 'insul']) {
         if (r[k] === null || r[k] === undefined) {
           r[k] = line[k];
-          if (r.ownValues && r.type !== 'BRAN' && line[k] !== null && line[k] !== undefined) valuesFromPipe.add(r.refNo);
+          if ((r.span || (r.ownValues && r.type !== 'BRAN')) && line[k] !== null && line[k] !== undefined) valuesFromPipe.add(r.span ? r.span.id : r.refNo);
         }
       }
       if (!r.ownValues || r.span) line = { ca: r.ca ?? line.ca, insul: r.insul ?? line.insul };
     }
   }
+  const shortLost = settleShortSpans();
+  for (const id of shortLost) zeroStated.delete(id);
   if (loopsClosed.size) diag('warning', 'UXML_CII_LOOPS_FROM_CII', `${loopsClosed.size} closed loop(s) or tee(s) met from the branch side, read from a CII, are written by ending the branch on the node already there: ${[...loopsClosed].slice(0, 5).join(', ')}${loopsClosed.size > 5 ? ', ...' : ''}.`);
   for (const [id, row] of teeCentre) if (row.reserved) diag('error', 'UXML_CII_TEE_RUN_NOT_WALKED', `Tee ${id} was reached from its branch side but its run was never walked.`, { uxmlId: id });
   if (sharpCorners.size) diag('warning', 'UXML_CII_CORNER_FROM_CII', `${sharpCorners.size} component(s) read from a CII turn without an elbow (a sharp corner or an offset, as the CII states it): ${[...sharpCorners].slice(0, 5).join(', ')}${sharpCorners.size > 5 ? ', ...' : ''}.`);
@@ -844,23 +961,27 @@ export function convertUxmlToPsiXml(doc, options = {}) {
   if (sifLost.length) diag('warning', 'UXML_CII_SIF_TYPE_NOT_WRITTEN', `${sifLost.length} tee(s) or olet(s) read from a CII have a SIF type XML->CII(2019) cannot write; written as type 0: ${sifLost.slice(0, 5).join(', ')}${sifLost.length > 5 ? ', ...' : ''}.`);
   if (typesLost.length) diag('warning', 'UXML_CII_RIGID_TYPE_NOT_WRITTEN', `${typesLost.length} rigid(s) read from a CII state a type (valve, flange); XML->CII(2019) writes every rigid without one: ${typesLost.slice(0, 5).join(', ')}${typesLost.length > 5 ? ', ...' : ''}.`);
   if (valuesNotCarried.size) diag('warning', 'UXML_CII_COMPONENT_VALUES_NOT_CARRIED', `Tee/olet corrosion allowance or insulation differs from the line and is not carried (the line's is written): ${[...valuesNotCarried].slice(0, 5).join(', ')}${valuesNotCarried.size > 5 ? ', ...' : ''}.`);
-  if (valuesFromPipe.size) diag('warning', 'UXML_CII_COMPONENT_VALUES_FROM_PIPE', `${valuesFromPipe.size} component(s) state no corrosion allowance or insulation; written with the adjoining pipe's values: ${[...valuesFromPipe].slice(0, 5).join(', ')}${valuesFromPipe.size > 5 ? ', ...' : ''}.`);
+  if (valuesFromPipe.size) diag('warning', 'UXML_CII_COMPONENT_VALUES_FROM_PIPE', `${valuesFromPipe.size} component(s) state no corrosion allowance or insulation; written with the values of the element next to them: ${[...valuesFromPipe].slice(0, 5).join(', ')}${valuesFromPipe.size > 5 ? ', ...' : ''}.`);
   // XML->CII(2019) gives each element one restraint block: a restraint on a line's first node
   // is lost when the next node is restrained too. A free node between them keeps both.
-  const usedNumbers = new Set(branches.flatMap((b) => b.rows).filter((r) => r.numbered).map((r) => r.number));
+  const numberedRows = branches.flatMap((b) => b.rows).filter((r) => r.numbered);
+  const usedNumbers = new Set(numberedRows.map((r) => r.number));
+  // By number, not by row: a tee's restraint can sit on the first row of its branch line.
+  const restrained = new Set(numberedRows.filter((r) => r.restraints?.length).map((r) => r.number));
   for (const b of branches) {
-    const first = b.rows[0];
-    if (!first || first.conn !== 'CLOS' || !first.restraints?.length) continue;
+    const first = b.rows.find((r) => r.numbered);
+    if (!first || b.rows[0].conn !== 'CLOS' || !restrained.has(first.number)) continue;
     // The engine merges nodes within ENGINE_CONTRACT_MM, so the first element ends at the first
     // numbered node beyond that distance.
-    const merged = b.rows.slice(1).filter((r) => r.numbered && dist(r.pos, first.pos) <= ENGINE_CONTRACT_MM);
-    const nextNumbered = b.rows.slice(1).find((r) => r.numbered && dist(r.pos, first.pos) > ENGINE_CONTRACT_MM);
-    if (!nextNumbered?.restraints?.length && !merged.some((r) => r.restraints?.length)) continue;
-    const at = b.rows.findIndex((r, i) => i > 0 && dist(r.pos, first.pos) > COINCIDENT_MM);
+    const start = b.rows.indexOf(first);
+    const merged = b.rows.slice(start + 1).filter((r) => r.numbered && dist(r.pos, first.pos) <= ENGINE_CONTRACT_MM);
+    const nextNumbered = b.rows.slice(start + 1).find((r) => r.numbered && dist(r.pos, first.pos) > ENGINE_CONTRACT_MM);
+    if (!(nextNumbered && restrained.has(nextNumbered.number)) && !merged.some((r) => restrained.has(r.number))) continue;
+    const at = b.rows.findIndex((r, i) => i > start && dist(r.pos, first.pos) > COINCIDENT_MM);
     const nextPoint = at > 0 ? b.rows[at] : null;
     // The free node must sit on straight pipe: nothing but the start before it, and the next
     // point is where a pipe span ends (a support, a branch end, or a component's first end).
-    const straight = nextPoint && b.rows.slice(1, at).every((r) => r.type === 'ATTA')
+    const straight = nextPoint && b.rows.slice(start + 1, at).every((r) => r.type === 'ATTA')
       && (nextPoint.type === 'ATTA' || nextPoint.type === 'BRAN' || nextPoint.endpoint === 1);
     if (merged.length || !straight || dist(nextPoint.pos, first.pos) <= 2 * ENGINE_CONTRACT_MM) {
       diag('error', 'UXML_CII_START_RESTRAINT_CONFLICT', `Branch ${b.name}: the restraint on start node ${first.number} would be lost (the next restrained node shares its element, and no straight pipe of more than ${2 * ENGINE_CONTRACT_MM} mm lies between them for a free node).`);
@@ -870,8 +991,36 @@ export function convertUxmlToPsiXml(doc, options = {}) {
     const number = nodeStep >= 2 && !usedNumbers.has(half) ? half : takeNode();
     usedNumbers.add(number);
     const pos = lerp(first.pos, nextPoint.pos, 0.5);
-    b.rows.splice(at, 0, { type: 'ATTA', endpoint: 0, numbered: true, number, pos, od: first.od, wall: first.wall, ca: (nextNumbered?.span ? nextNumbered : first).ca, insul: (nextNumbered?.span ? nextNumbered : first).insul, refNo: '' });
+    const ended = nextNumbered?.span ? nextNumbered : first; // the values of the pipe the free node divides
+    b.rows.splice(at, 0, { type: 'ATTA', endpoint: 0, numbered: true, number, pos, od: first.od, wall: first.wall, ca: ended.ca, insul: ended.insul, materialCode: ended.materialCode, refNo: '' });
     trace.push({ uxmlId: '', uxmlType: '(free node)', psiType: 'ATTA', node: number, position: posText(pos), note: `keeps the restraint on start node ${first.number} (one restraint block per element)` });
+  }
+  // XML->CII(2019) writes a node's restraints on the first element that ends there (on a line's first node: the one that
+  // leaves it), and a guide or limit stop takes its direction from that element.
+  const elementAt = (number) => {
+    let leaves = null;
+    for (const b of branches) {
+      const nodes = b.rows.filter((r) => r.numbered);
+      for (let i = 1; i < nodes.length; i += 1) {
+        if (nodes[i].number === number) return unit(sub(nodes[i].pos, nodes[i - 1].pos));
+        if (nodes[i - 1].number === number) leaves ??= unit(sub(nodes[i].pos, nodes[i - 1].pos));
+      }
+    }
+    return leaves;
+  };
+  const turned = [...new Set(aimed.filter(({ axis, row }) => {
+    const along = elementAt(nodeInCii(row.number));
+    return along && Math.abs(dot(along, axis)) < IN_LINE_COS;
+  }).map((x) => x.id))];
+  if (turned.length) diag('warning', 'UXML_CII_GUIDE_ON_OTHER_ELEMENT', `${turned.length} guide(s) or limit stop(s) follow another element in the CII than in the UXML, so they act in another direction: XML->CII(2019) writes them on the element that ends at their node. Correct them in the CII: ${turned.slice(0, 5).join(', ')}${turned.length > 5 ? ', ...' : ''}.`);
+  if (readFromCii) {
+    // Nodes without a component of their own (a line's end, a corner, a change of values) are named in the trace too.
+    const named = new Set(trace.flatMap((row) => String(row.node).split('/')));
+    for (const r of branches.flatMap((b) => b.rows)) {
+      if (!r.numbered || joinedNode.has(r.number) || named.has(String(r.number))) continue;
+      named.add(String(r.number));
+      trace.push({ uxmlId: '', uxmlType: '(node)', psiType: r.type, node: r.number, position: posText(r.pos), note: 'a line end, a corner or a change of values' });
+    }
   }
   for (const c of doc.components || []) {
     if (!placed.has(c.id)) diag('error', 'UXML_CII_COMPONENT_NOT_PLACED', `${c.type} ${c.id} is not on the walked route and is not written.`, { uxmlId: c.id });
@@ -963,7 +1112,7 @@ function supportRestraints(support, diag, options, readFromCii) {
     const type = kind === 'RESTRAINT' && !readFromCii ? undefined : restraintType(r, kind);
     if (type === undefined) {
       const severity = kind === 'SPRING' && options.allowUnwrittenSprings === true ? 'warning' : 'error';
-      diag(severity, 'UXML_CII_RESTRAINT_KIND_NOT_WRITTEN', `Support ${support.componentId}: ${kind || 'unknown'} restraint is not written (${t(r.reason) || 'needs hanger design data'}).`, { uxmlId: support.componentId });
+      diag(severity, 'UXML_CII_RESTRAINT_KIND_NOT_WRITTEN', `Support ${support.componentId}: ${kind || 'unknown'} restraint is not written (${t(r.reason) || (kind === 'RESTRAINT' ? 'a restraint on a global axis is written only for a support read from a CII' : 'needs hanger design data')}).`, { uxmlId: support.componentId });
       continue;
     }
     if (type === null) {

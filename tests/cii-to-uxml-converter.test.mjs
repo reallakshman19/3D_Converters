@@ -6,7 +6,9 @@
 //      uxml-v2-transfer/BM2-on/step10.cii at b3527bda, with the header user name blanked).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import { createHash } from 'node:crypto';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -20,6 +22,7 @@ const { convertUxmlToPsiXml, uxmlPsiTraceToCsv } = await imp('converters/uxml-ci
 const { fromUxmlXml } = await imp('vendor/from-uxml-xml.js');
 const { validateUxmlDocument } = await imp('vendor/UxmlValidationGate.js');
 const H = await imp('tests/helpers/cii-roundtrip.mjs');
+const A = await imp('vendor/uxml-axes/uxml-axes.mjs');
 const python = H.findPython();
 const FIX = (name) => join(root, 'tests/fixtures/uxml-cii', name);
 
@@ -881,8 +884,165 @@ test('editor hand-off: one certain host per support, and directions in the words
   assert.deepEqual([held.xmlText.match(/<Restraint>/g).length, held.summary.restraints], [1, 1]);
 });
 
+// ---------- review round 4 ----------
+const X = (from, to, l, more = {}) => ({ from, to, d: [l, 0, 0], ...more });
+const UP = (from, to, l, more = {}) => ({ from, to, d: [0, 0, l], ...more }); // along the CII's Z
+const net = (elements, more = {}) => ({ elements, coords: [[10, 0, 0, 0]], ...more });
+const sizes = (b) => b.elements.map((e) => [Math.round(Math.hypot(...e.delta)), e.od, e.ca, e.insul, e.materialNumber, e.ptr.rigid ? b.rigids[e.ptr.rigid - 1].weightN : null]);
+const said = (r, code) => r.diagnostics.filter((d) => d.code === code).map((d) => d.message);
+
+test('review r4 B1 through the engine: a start support stays when the next support sits on a tee\'s branch', { skip: !python && 'python not found' }, () => {
+  for (const carrier of [0, 1, 2]) for (const start of [1, 8]) {
+    const m = net([X(10, 20, 2000, { ptr: { sif: 1, restraint: 1 } }), X(20, 30, 2000), UP(20, 40, 900)], { sifs: [[{ node: 20, type: 3 }]], restraints: [[{ node: 10, type: start }]] });
+    if (carrier) { m.restraints.push([{ node: 20, type: 14 }]); m.elements[carrier].ptr = { restraint: 2 }; } else m.restraints[0].push({ node: 20, type: 14 });
+    allBack(viaEngine(readCii(cii(m))).c);
+  }
+});
+
+test('review r4 M1 through the engine: a piece of 6 mm or less keeps its values to itself', { skip: !python && 'python not found' }, () => {
+  const rigid = (l, more) => X(0, 0, l, { ptr: { rigid: 1 }, ...more });
+  const line = (...els) => net(els.map((e, i) => ({ ...e, from: 10 * (i + 1), to: 10 * (i + 2) })), { rigids: els.some((e) => e.ptr?.rigid) ? [300] : [] });
+  const P = (l, more) => X(0, 0, l, { ca: 1, insul: 50, material: 1, ...more });
+  const odd = { ca: 3, insul: 0, material: 102 };
+  const base = [168.3, 1, 50, 1, null];
+  for (const [name, m, want] of [
+    ['before a flange', line(P(2000), P(3, odd), rigid(100, { insul: 50 }), P(3000)), [[2003, ...base], [100, 168.3, 1, 50, 1, 300], [3000, ...base]]],
+    ['before a tee', (() => { const m = line(P(2000), P(3, odd), P(3000)); m.elements.push(UP(30, 90, 900, { ca: 1, insul: 50 })); m.elements[1].ptr = { sif: 1 }; m.sifs = [[{ node: 30, type: 3 }]]; return m; })(), [[2003, ...base], [3000, ...base], [900, ...base]]],
+    ['between two pipes', line(P(2000), P(3, odd), P(3000)), [[2000, ...base], [3003, ...base]]],
+    ['at the start', line(P(3, odd), P(2000), P(900, { ca: 2 })), [[2003, ...base], [900, 168.3, 2, 50, 1, null]]],
+    ['at the open end', line(P(2000), P(5.5, odd)), [[2006, ...base]]],
+    ['at 6.5 mm it is an element of its own', line(P(2000), P(6.5, odd), P(3000)), [[2000, ...base], [7, 168.3, 3, 0, 102, null], [3000, ...base]]],
+  ]) {
+    const { s1, b } = viaEngine(readCii(cii(m)));
+    const found = sizes(b);
+    assert.equal(found.length, want.length, `${name}: ${JSON.stringify(found)}`);
+    // The joint may move by the piece's own length; nothing else may change.
+    found.forEach((f, i) => { assert.ok(Math.abs(f[0] - want[i][0]) <= 6, `${name}: ${JSON.stringify(found)}`); assert.deepEqual([name, ...f.slice(1)], [name, ...want[i].slice(1)]); });
+    assert.equal(said(s1, 'UXML_CII_SHORT_ELEMENT_JOINED').length, name.startsWith('at 6.5') ? 0 : 1, name);
+  }
+  // Both ends of a line restrained and a short first piece: the free node takes the long pipe's values, not the piece's.
+  const held = line(P(3, odd), P(2000), P(900));
+  held.restraints = [[{ node: 10, type: 1, friction: 0 }], [{ node: 30, type: 14 }]]; held.elements[0].ptr = { restraint: 1 }; held.elements[1].ptr = { restraint: 2 };
+  const h = viaEngine(readCii(cii(held)));
+  assert.deepEqual(sizes(h.b).map((v) => v.slice(1)), [base, base, base]);
+  assert.deepEqual([h.c.restraints.missing, h.c.restraints.extra], [[], []]);
+  // The same inside a pipe: pieces with the same values are one pipe, and no node is added where nothing changes.
+  const plain = convertUxmlToPsiXml(conv(cii(line(P(1000), P(1000), P(1000)))).doc, { sourceName: 'h', dateTime: 'x' });
+  assert.equal(plain.summary.numberedRows, 2);
+});
+
+test('review r4 M2 through the engine: a flange next to a short piece keeps its weight, size and rigid record', { skip: !python && 'python not found' }, () => {
+  const tee = { sifs: [[{ node: 40, type: 3 }]] };
+  const F = { ptr: { rigid: 1 } };
+  const run = [X(40, 50, 3000), UP(40, 60, 900)];
+  const rigidsIn = (m) => sizes(viaEngine(readCii(cii(m))).b).filter((v) => v[5] !== null).map((v) => [v[0], v[1], v[5]]);
+  const cases = {
+    'a 5 mm pipe, then a tee': [net([X(10, 20, 2000), X(20, 30, 100, F), X(30, 40, 5, { ptr: { sif: 1 } }), ...run], { rigids: [300], ...tee }), [[105, 168.3, 300]]],
+    'a 3 mm rigid of 5 N, then a tee': [net([X(10, 20, 2000), X(20, 30, 100, F), X(30, 40, 3, { ptr: { rigid: 2, sif: 1 } }), ...run], { rigids: [300, 5], ...tee }), [[103, 168.3, 300]]],
+    'a 3 mm rigid of 0 N at the open end of a pipe': [net([X(10, 20, 2000), X(20, 30, 3, F)], { rigids: [0] }), []],
+    'its own size, 5 mm of pipe, an open end': [net([X(10, 20, 2000), X(20, 30, 100, { od: 150, wall: 5, ...F }), X(30, 40, 5)], { rigids: [300] }), [[105, 150, 300]]],
+    'a rest 4 mm after it': [net([X(10, 20, 2000), X(20, 30, 100, F), X(30, 40, 4, { ptr: { restraint: 1 } }), X(40, 50, 2000)], { rigids: [300], restraints: [[{ node: 40, type: 14 }]] }), [[104, 168.3, 300]]],
+    'a 5 mm pipe, then a reducer': [net([X(10, 20, 2000), X(20, 30, 100, F), X(30, 40, 5), X(40, 50, 150, { ptr: { reducer: 1 } }), X(50, 60, 2000, { od: 114.3, wall: 6.02 })], { rigids: [300], reducers: [{ od2: 114.3, wall2: 6.02 }] }), [[105, 168.3, 300]]],
+    'its own size after 5 mm of a branch': [net([X(10, 40, 2000, { ptr: { sif: 1 } }), X(40, 50, 3000), UP(40, 60, 5), UP(60, 70, 100, { od: 150, wall: 5, ...F }), UP(70, 80, 900)], { rigids: [300], ...tee }), [[105, 150, 300]]],
+    'its own size, closing a loop': [net([X(10, 20, 2000, { ptr: { sif: 1 } }), X(20, 30, 2000), X(30, 40, 2000, { ptr: { sif: 2 } }), UP(20, 50, 900, { ptr: { bend: 1 } }), X(50, 60, 2000, { ptr: { bend: 2 } }), UP(60, 70, -800), UP(70, 30, -100, { od: 150, wall: 5, ...F })],
+      { rigids: [300], bends: [{ radius: 228.6, mid: 49 }, { radius: 228.6, mid: 59 }], sifs: [[{ node: 20, type: 3 }], [{ node: 30, type: 3 }]] }), [[100, 150, 300]]],
+  };
+  for (const [name, [m, want]] of Object.entries(cases)) assert.deepEqual([name, rigidsIn(m)], [name, want]);
+  // The support's name stays with its node, and so does its restraint.
+  const rest = viaEngine(readCii(cii(cases['a rest 4 mm after it'][0])));
+  assert.deepEqual([rest.b.nodenames.flatMap((x) => [x.from, x.to]).filter(Boolean).filter((x, i, all) => all.indexOf(x) === i), rest.c.restraints.missing], [['CII-40'], []]);
+  // A rigid that is not in the CII is not said to be written with weight 0.
+  assert.deepEqual(said(viaEngine(readCii(cii(cases['a 3 mm rigid of 0 N at the open end of a pipe'][0]))).s1, 'UXML_CII_RIGID_WEIGHT_ZERO_STATED'), []);
+  // Only the piece that is lost is named: here the 5 N one, not the flange.
+  const { s1 } = viaEngine(readCii(cii(cases['a 3 mm rigid of 5 N, then a tee'][0])));
+  assert.match(said(s1, 'UXML_CII_WEIGHT_NOT_CARRIED').join(), /^Rigid cii:h:el3: .* 0\.51 kg/);
+  // What cannot be kept is named: a flange's weight at the corner of a shallow bend, and two fittings on one node.
+  const bend = viaEngine(readCii(cii(net([X(10, 20, 2000), X(20, 30, 100, F), X(30, 40, 5, { ptr: { bend: 1 } }), { from: 40, to: 50, d: [2000, 0, 70] }], { rigids: [300], bends: [{ radius: 228.6, mid: 39 }] }))));
+  assert.deepEqual([bend.b.rigids.length, said(bend.s1, 'UXML_CII_WEIGHT_NOT_CARRIED').length], [0, 1]);
+  const near = viaEngine(readCii(cii(net([X(10, 20, 2000, { ptr: { sif: 1 } }), X(20, 30, 5, { ptr: { sif: 2 } }), X(30, 40, 2000), UP(20, 50, 900), UP(30, 60, -900)], { sifs: [[{ node: 20, type: 3 }], [{ node: 30, type: 3 }]] }))));
+  assert.match(said(near.s1, 'UXML_CII_FITTINGS_JOINED').join(), /^cii:h:tee30 is 5 mm from cii:h:tee20/);
+  // Every node of the returned CII has a trace row, and no row names a node it lacks.
+  for (const { b, s1: s } of [bend, near, viaEngine(readCii(cii(cases['its own size, closing a loop'][0])))]) {
+    const inCii = new Set(b.elements.flatMap((e) => [e.from, e.to]));
+    const inTrace = new Set(s.trace.flatMap((x) => String(x.node).split('/')).filter((n) => n && n !== '-1').map(Number));
+    assert.deepEqual([...inCii].filter((n) => !inTrace.has(n)).concat([...inTrace].filter((n) => !inCii.has(n))), []);
+  }
+});
+
+test('review r4: the points taken as joined are the ones the engine itself joins', { skip: !python && 'python not found' }, async () => {
+  // Random lines of points 1 to 9 mm apart, of every row type, one of them shared with a second branch.
+  const { joinedPoints } = await imp('converters/uxml-cii/uxml-to-psi-xml.js');
+  let seed = 7;
+  const r = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  const pick = (list) => list[Math.floor(r() * list.length)];
+  const KINDS = [['ATTA', 0], ['ATTA', 0], ['FLAN', 2, '2'], ['VALV', 2, '2'], ['GASK', 1], ['RIGID', 1], ['RIGID', 2, '2'], ['REDU', 2, '1'], ['TEE', 0], ['OLET', 0], ['ELBO', 0]];
+  const models = Array.from({ length: 60 }, () => {
+    let x = 0; const n = 6 + Math.floor(r() * 10);
+    const rows = Array.from({ length: n }, (_, i) => {
+      x += i ? pick([1, 2, 3, 4.5, 5.9, 6, 6.1, 7.5, 9]) : 0;
+      const [type, endpoint, rigid] = i === 0 ? ['BRAN', 1, '1'] : i === n - 1 && r() < 0.5 ? ['BRAN', 2] : pick(KINDS);
+      return { type, endpoint, rigid, numbered: true, number: 10 * (i + 1), refNo: `C${i}`, pos: { x, y: 0, z: 0 }, bendRadius: type === 'ELBO' ? 200 : 0, name: r() < 0.25 ? `S${i}` : '', restraints: r() < 0.25 ? [{ type: 'X' }] : undefined };
+    });
+    return { rows, link: pick(rows) };
+  });
+  const node = (q, at = q.pos) => `<Node><NodeNumber>${q.number}</NodeNumber><NodeName>${q.name || ''}</NodeName><Endpoint>${q.endpoint}</Endpoint>${q.rigid ? `<Rigid>${q.rigid}</Rigid>` : ''}<ComponentType>${q.type}</ComponentType><Weight>1</Weight><ComponentRefNo>${q.refNo}</ComponentRefNo><ConnectionType></ConnectionType><OutsideDiameter>168.3</OutsideDiameter><WallThickness>7</WallThickness><Position>${at.x} ${at.y} ${at.z}</Position><BendRadius>${q.bendRadius || 0}</BendRadius>${(q.restraints || []).map(() => '<Restraint><Type>X</Type><Stiffness>1</Stiffness><Gap>0</Gap><Friction>0</Friction></Restraint>').join('')}</Node>`;
+  const branch = (name, nodes) => `<Branch><Branchname>${name}</Branchname>${nodes}</Branch>`;
+  const dir = mkdtempSync(join(tmpdir(), 'joined-'));
+  models.forEach(({ rows, link }, i) => writeFileSync(join(dir, `${i}.xml`), `<PipeStressExport xmlns="http://aveva.com/pipeStress116.xsd"><Pipe>${branch('/A', rows.map((q) => node(q)).join(''))}${branch('/B', node({ ...link, type: 'BRAN', endpoint: 1, rigid: '1', refNo: 'B', restraints: undefined, name: '' }) + node({ type: 'BRAN', endpoint: 2, number: 9000, refNo: 'B' }, { x: link.pos.x, y: 3000, z: 0 }))}</Pipe></PipeStressExport>`));
+  const code = 'import sys, json\nsys.path.insert(0, sys.argv[1])\nimport xml_to_cii2019_contracted_direction as m\nfrom pathlib import Path\nprint(json.dumps([[n.node_number for n in m.base._parse_xml_document(Path(sys.argv[2]) / f"{i}.xml").branches[0].nodes] for i in range(int(sys.argv[3]))]))';
+  const run = spawnSync(python, ['-c', code, join(root, 'converters/scripts'), dir, String(models.length)], { encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
+  assert.equal(run.status, 0, run.stderr.slice(-400));
+  const engine = JSON.parse(run.stdout.trim().split('\n').at(-1));
+  models.forEach(({ rows, link }, i) => assert.deepEqual([i, joinedPoints(rows, new Set([link.number])).map((g) => g.kept.row.number)], [i, engine[i]]));
+});
+
+test('review r4 M3: a guide or limit stop names the element that carries it, and a turned one is named', () => {
+  const T = { sifs: [[{ node: 30, type: 3 }]] };
+  const guide = (type = 8) => ({ restraints: [[{ node: 30, type }]] });
+  const on = (elements, i) => { elements[i].ptr = { ...elements[i].ptr, restraint: 1 }; return elements; };
+  const rigidRun = () => [X(10, 20, 1000), X(20, 30, 300, { ptr: { rigid: 1, sif: 1 } }), X(30, 40, 300, { ptr: { rigid: 2 } }), X(40, 50, 1000), UP(30, 60, 2000)];
+  const run = (br = {}) => [X(10, 30, 1000, { ptr: { sif: 1 } }), X(30, 40, 1000), UP(30, 60, 2000, br)];
+  const pair = { restraints: [[{ node: 30, type: 8 }], [{ node: 30, type: 9 }]] };
+  const cases = {
+    'a rigid of the run': [net(on(rigidRun(), 1), { rigids: [500, 600], ...T, ...guide() }), ['el2'], 0],
+    'a rigid, with a pipe in line after it': [net(on([X(10, 20, 1000), X(20, 30, 300, { ptr: { rigid: 1 } }), X(30, 40, 1000)], 1), { rigids: [500], ...guide() }), ['el3'], 0],
+    'the rigid before a sharp corner': [net(on([X(10, 20, 1000), X(20, 30, 300, { ptr: { rigid: 1 } }), UP(30, 40, 1000)], 1), { rigids: [500], ...guide(9) }), ['el2'], 0],
+    'the same, with the pipe after the corner first in the file': [net([UP(30, 40, 1000), X(10, 20, 1000), X(20, 30, 300, { ptr: { rigid: 1, restraint: 1 } })], { rigids: [500], ...guide(9) }), ['el3'], 1], // written from the other end, so the engine puts it on the corner pipe
+    'the run pipe': [net(on(run(), 1), { ...T, ...guide() }), ['el2'], 0],
+    'the branch pipe': [net(on(run(), 2), { ...T, ...guide() }), ['el3'], 1],
+    'the branch pipe of an olet, which starts on the header\'s surface': [net(on(run({ od: 60.3, wall: 3.91 }), 2), { sifs: [[{ node: 30, type: 5 }]], ...guide() }), ['el3'], 1],
+    'a rest on the run, the guide on the branch': [net([{ ...run()[0], ptr: { sif: 1, restraint: 1 } }, run()[1], { ...run()[2], ptr: { restraint: 2 } }], { ...T, restraints: [[{ node: 30, type: 14 }], [{ node: 30, type: 8 }]] }), ['el3'], 1],
+    'a guide on the run and a limit stop on the branch': [net([{ ...run()[0], ptr: { sif: 1, restraint: 1 } }, run()[1], { ...run()[2], ptr: { restraint: 2 } }], { ...T, ...pair }), ['el1', 'el3'], 1],
+    'a guide and a limit stop on two pipes in line': [net([X(10, 30, 1000, { ptr: { restraint: 1 } }), X(30, 40, 1000, { ptr: { restraint: 2 } })], pair), ['el1'], 0],
+  };
+  for (const [name, [m, want, turned]] of Object.entries(cases)) {
+    const r = conv(cii(m));
+    assert.deepEqual(codes(r, 'error'), [], name);
+    const certain = r.doc.supports.map((s) => s.hostCandidates.filter((h) => h.confidence === 'EXPLICIT_ENGINEERING').map((h) => h.componentId.split(':').at(-1)));
+    assert.deepEqual([name, certain], [name, want.map((w) => [w])]);
+    assert.deepEqual([name, A.problems(r.doc)], [name, []]);
+    const s1 = convertUxmlToPsiXml(fromUxmlXml(toUxmlXml(r.doc)), { sourceName: 'h', dateTime: 'x' });
+    assert.deepEqual([name, codes(s1, 'error'), said(s1, 'UXML_CII_GUIDE_ON_OTHER_ELEMENT').length], [name, [], turned]);
+  }
+  // The branch pipe of the olet: the support sits at the pipe's start, half the header's OD away from it.
+  const olet = conv(cii(cases['the branch pipe of an olet, which starts on the header\'s surface'][0])).doc.supports[0].hostCandidates[0];
+  assert.deepEqual([olet.stationMm, olet.distanceMm], [0, 84.15]);
+});
+
+test('review r4 m1 and nits: missing values are named, and the message for a restraint that is not from a CII', () => {
+  const r = conv(cii(pipesOf([{ ca: 3, insul: 50 }, {}])));
+  const doc = fromUxmlXml(toUxmlXml(r.doc));
+  const added = doc.components.filter((c) => c.type === 'PIPE').at(-1);
+  for (const k of ['CORROSION-ALLOWANCE', 'INSULATION-THICKNESS']) { delete added.rawAttributes[k]; delete added.derived?.engineeringAttributes?.[k]; }
+  assert.match(said(convertUxmlToPsiXml(doc, { sourceName: 'h', dateTime: 'x' }), 'UXML_CII_COMPONENT_VALUES_FROM_PIPE').join(), /^1 component\(s\) state no .*: cii:hand:el2\.$/);
+  assert.deepEqual(said(convertUxmlToPsiXml(r.doc, { sourceName: 'h', dateTime: 'x' }), 'UXML_CII_COMPONENT_VALUES_FROM_PIPE'), []);
+  const held = conv(cii(pipesOf([{ ptr: { restraint: 1 } }, {}], { restraints: [[{ node: 20, type: 2 }]] }))).doc;
+  for (const c of held.components) for (const k of Object.keys(c.rawAttributes)) if (c.type === 'SUPPORT' && /^CII-/.test(k)) delete c.rawAttributes[k];
+  assert.match(said(convertUxmlToPsiXml(held, { sourceName: 'h', dateTime: 'x' }), 'UXML_CII_RESTRAINT_KIND_NOT_WRITTEN').join(), /global axis is written only for a support read from a CII/);
+});
+
 test('docs mirror carries the stage 2 files', () => {
-  for (const rel of ['converters/uxml-cii/cii-reader.js', 'converters/uxml-cii/cii-to-uxml.js', 'converters/uxml-cii/uxml-writer.js']) {
+  for (const rel of ['converters/uxml-cii/cii-reader.js', 'converters/uxml-cii/cii-to-uxml.js', 'converters/uxml-cii/uxml-writer.js', 'vendor/uxml-axes/uxml-axes.mjs']) {
     const a = readFileSync(join(root, rel), 'utf8').replace(/\r\n/g, '\n');
     const b = readFileSync(join(root, 'docs', rel), 'utf8').replace(/\r\n/g, '\n');
     assert.equal(a, b, `docs/${rel} differs`);
@@ -890,7 +1050,6 @@ test('docs mirror carries the stage 2 files', () => {
 });
 
 // ---------- contract uxml-axes/1 (vendor/uxml-axes, copied unchanged from XML_Compare_Utilities uxml/axes) ----------
-const A = await imp('vendor/uxml-axes/uxml-axes.mjs');
 const PSI = await imp('converters/uxml-cii/uxml-to-psi-xml.js');
 const { toUxmlXml: writeUxml } = await imp('converters/uxml-cii/uxml-writer.js');
 
