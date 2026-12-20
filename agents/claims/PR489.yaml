@@ -1,4 +1,7 @@
-id: WIP-VIB-FIT-20261220
+id: PR489
+pr_number: 489
+branch: fix/vib-fit-remediation
+predecessor_wip: WIP-VIB-FIT-20261220
 criticality: ENGINEERING_CRITICAL
 claim_state: HANDOVER_READY
 paths:
