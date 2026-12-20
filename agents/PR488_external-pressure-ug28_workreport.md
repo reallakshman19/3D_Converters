@@ -9,7 +9,7 @@
 | Base commit | `main@82eeb5e` |
 | PR number | `#488` (draft). |
 | Owner decision | 20 Dec 2026: "then start UG-28" (after the validation-report icons work, PR #487); then "try to get these factor from web, search for web data or similar workbooks". |
-| Merge | Owner only, merge commit. |
+| Merge | Owner said "Merge PR 488" (20 Dec 2026, 08:28Z); merged with a merge commit. |
 | Solver changes | New kernel only. No existing solver or default changed. |
 | Authority | BENCHMARK_ONLY; `codeCompliance=false`, `designAuthority=false`. |
 | Validation | Focused Node tests PASS (12/12). Real browser NOT_RUN. |
@@ -78,4 +78,4 @@ The Factor A equation is an approximation of Fig. G (−8.9 % … +3.5 % on publ
 
 ## EXACT_NEXT_ACTION
 
-Owner reviews the draft PR. After #487 merges, add the UG-28 validation suite. On the owner's "merge", mark ready and merge with a merge commit.
+Merged. After #487 merges, add the UG-28 validation suite (fixture + suite file + index line) in a follow-up PR.
