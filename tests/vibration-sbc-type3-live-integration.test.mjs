@@ -1,5 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {
+  VIBRATION_OPERATING_SCENARIO_DECLARATION,
+  assembleVibrationIntegrityDataset,
+  buildVibrationOperatingScenario,
+} from '../converters/vibration/dataset/index.js';
+import {
+  VIBRATION_TABLE_EXCHANGE_INTEGRITY,
+  VIBRATION_TABLE_EXCHANGE_SCHEMA,
+} from '../converters/vibration/exchange/schema.js';
 import { evaluateSbcFacilityType3, sbcFacilityScopeId } from '../converters/vibration/sbc/facility.js';
 import { buildVibrationMechanismMatrixRow } from '../tabs/vibration-integrity-mechanisms.js';
 import {
@@ -40,14 +49,41 @@ function candidate(scopeId, lof = 0.7) {
   });
 }
 
+function testDataset() {
+  return assembleVibrationIntegrityDataset({
+    exchange: {
+      schema: VIBRATION_TABLE_EXCHANGE_SCHEMA,
+      completeExchange: true,
+      integrityStatus: VIBRATION_TABLE_EXCHANGE_INTEGRITY.DECLARED_NOT_REVERIFIED,
+      authority: { canonicalHash: 'h1', projectionHash: 'h2', sourceHash: 'h3', datasetId: 'ds-sbc', datasetVersion: 'v1' },
+      sourceFileName: 'sbc.xlsx',
+      elements: [{ canonicalId: 'CAN-1', line: 'L-100', type: 'PIPE' }, { canonicalId: 'CAN-2', line: 'L-200', type: 'PIPE' }],
+    },
+    operatingCases: [
+      { caseId: 'NORMAL', line: 'L-100', label: 'Normal', phase: 'GAS', source: 'HMB', sourceRevision: '1', recordId: 'R1', massFlow: { value: 10, unit: 'kg/s' }, density: { value: 8, unit: 'kg/m3' }, pressure: { value: 10, unit: 'barg', reference: 'gauge' }, temperature: { value: 40, unit: 'C' } },
+      { caseId: 'NORMAL', line: 'L-200', label: 'Normal', phase: 'GAS', source: 'HMB', sourceRevision: '1', recordId: 'R2', massFlow: { value: 10, unit: 'kg/s' }, density: { value: 8, unit: 'kg/m3' }, pressure: { value: 10, unit: 'barg', reference: 'gauge' }, temperature: { value: 40, unit: 'C' } },
+    ],
+    enrichment: [],
+  });
+}
+
 function uiState(scopeId) {
-  return {
+  const ds = testDataset();
+  const sA = buildVibrationOperatingScenario(ds, { line: 'L-100', caseId: 'NORMAL', coherenceDeclaration: VIBRATION_OPERATING_SCENARIO_DECLARATION });
+  const sB = buildVibrationOperatingScenario(ds, { line: 'L-200', caseId: 'NORMAL', coherenceDeclaration: VIBRATION_OPERATING_SCENARIO_DECLARATION });
+  const state = {
     ...createSbcType3UiState(),
     workspaceTab: 'screening',
+    resultState: 'CURRENT_RESULT',
+    runSnapshot: { runId: 'RUN-SBC-LIVE-1' },
+    workspace: { rows: [{ line: 'L-100', caseId: 'NORMAL', canonicalId: 'CAN-1', scenarioSetKey: 'SET-SBC' }, { line: 'L-200', caseId: 'NORMAL', canonicalId: 'CAN-2', scenarioSetKey: 'SET-SBC' }] },
+    envelope: { workflow: { operatingScenarios: [sA, sB], result: { datasetId: 'ds-sbc', scenarioSetKey: 'SET-SBC' } } },
     userEngineeringData: createVibrationUserEngineeringDataTable(),
     error: null,
     sbcType3ScopeId: scopeId,
   };
+  openSbcType3FacilityScope(state, scopeId, null, null);
+  return state;
 }
 
 function physicalChange(field, value) {

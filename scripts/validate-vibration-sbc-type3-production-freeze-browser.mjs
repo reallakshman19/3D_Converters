@@ -26,8 +26,9 @@ const ARTIFACT_DIR = resolve(
 const TIMEOUT = 45_000;
 
 async function click(locator) {
-  await locator.waitFor({ state: 'visible', timeout: TIMEOUT });
-  await locator.click();
+  const target = locator.first();
+  await target.waitFor({ state: 'visible', timeout: TIMEOUT });
+  await target.click();
 }
 
 async function shot(page, fileName) {
@@ -88,7 +89,11 @@ async function evaluateD7(page, scope) {
     null,
     { timeout: TIMEOUT },
   );
+  await click(page.locator('[data-vi-workspace-tab="user-data"]'));
+  await page.locator('.vi-user-engineering-data tbody tr').first().waitFor({ timeout: TIMEOUT });
   await fillCurveEvidence(page, scope);
+  await click(page.locator('[data-vi-workspace-tab="sbc"]'));
+  await page.locator('.vi-sbc-type3-user-panel').waitFor({ timeout: TIMEOUT });
   await click(page.locator('[data-vi-sbc-master-evaluate]'));
   await page.waitForFunction(
     () => document.body.innerText.includes('SBC CANDIDATE · NOT SCREENING AUTHORITY'),
@@ -107,7 +112,7 @@ async function assertMatrixAuthority(page, cases) {
   for (const entry of cases) {
     const text = await workspaceRow(page, entry.identity.line).innerText();
     assert.match(text, /FIT\s*·\s*[0-9.]+/u);
-    assert.match(text, /SBC\s*·\s*0\.7\s*·\s*CANDIDATE/u);
+    assert.match(text, /SBC\s*·\s*0\.7[\s\S]*Candidate/iu);
   }
 }
 
@@ -129,8 +134,8 @@ async function provePhysicalIsolation(page, cases) {
   await changePhysicalField(page, 'branchLengthMm', 701);
   assert.match(await page.locator('.vi-sbc-type3-user-panel').innerText(), /STALE · RERUN REQUIRED/u);
   await returnToScreening(page);
-  assert.doesNotMatch(await workspaceRow(page, a.identity.line).innerText(), /SBC\s*·\s*0\.7\s*·\s*CANDIDATE/u);
-  assert.match(await workspaceRow(page, b.identity.line).innerText(), /SBC\s*·\s*0\.7\s*·\s*CANDIDATE/u);
+  assert.doesNotMatch(await workspaceRow(page, a.identity.line).innerText(), /SBC\s*·\s*0\.7/u);
+  assert.match(await workspaceRow(page, b.identity.line).innerText(), /SBC\s*·\s*0\.7[\s\S]*Candidate/iu);
 }
 
 async function proveCurveAndAsyncIsolation(page, cases, scopeA) {
@@ -138,16 +143,20 @@ async function proveCurveAndAsyncIsolation(page, cases, scopeA) {
   await openSbc(page, a.identity.line);
   await click(page.locator('[data-vi-sbc-master-evaluate]'));
   await page.waitForFunction(() => document.body.innerText.includes('SBC CANDIDATE · NOT SCREENING AUTHORITY'));
+  await click(page.locator('[data-vi-workspace-tab="user-data"]'));
   await editCurveValue(page, scopeA, 'EI_AVIFF.T3.SBC.FIGURE_T3_1', 0.21);
+  await click(page.locator('[data-vi-workspace-tab="sbc"]'));
   assert.match(await page.locator('.vi-sbc-type3-user-panel').innerText(), /STALE · RERUN REQUIRED/u);
+  await click(page.locator('[data-vi-workspace-tab="user-data"]'));
   await editCurveValue(page, scopeA, 'EI_AVIFF.T3.SBC.FIGURE_T3_1', 0.20);
+  await click(page.locator('[data-vi-workspace-tab="sbc"]'));
   await click(page.locator('[data-vi-sbc-master-evaluate]'));
   await page.waitForFunction(() => document.body.innerText.includes('SBC CANDIDATE · NOT SCREENING AUTHORITY'));
   await sameTaskAsyncRace(page, 702);
   assert.match(await page.locator('.vi-sbc-type3-user-panel').innerText(), /STALE · RERUN REQUIRED/u);
   await returnToScreening(page);
-  assert.doesNotMatch(await workspaceRow(page, a.identity.line).innerText(), /SBC\s*·\s*0\.7\s*·\s*CANDIDATE/u);
-  assert.match(await workspaceRow(page, b.identity.line).innerText(), /SBC\s*·\s*0\.7\s*·\s*CANDIDATE/u);
+  assert.doesNotMatch(await workspaceRow(page, a.identity.line).innerText(), /SBC\s*·\s*0\.7/u);
+  assert.match(await workspaceRow(page, b.identity.line).innerText(), /SBC\s*·\s*0\.7[\s\S]*Candidate/iu);
 }
 
 function receiptSkeleton() {

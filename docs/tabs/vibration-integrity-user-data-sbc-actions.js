@@ -15,7 +15,12 @@ import {
   setSbcWorkspaceType,
 } from './vibration-integrity-sbc-workspace-model.js?v=20260819-sbc-connection-authoring-1';
 import {
+  handleSbcType1Change,
+  handleSbcType1Click,
+} from './vibration-integrity-sbc-type1-actions.js';
+import {
   addSbcType3UserEngineeringDataRows,
+  updateVibrationUserEngineeringDataCell,
   vibrationUserEngineeringDataResolverRows,
 } from './vibration-integrity-user-data-model.js';
 
@@ -127,6 +132,7 @@ function handleSbcConnectionAuthoringChange(state, event, render, audit) {
 export function handleSbcUserDataClick(state, event, render, audit) {
   if (openSbcWorkspaceFromFacility(state, event, render, audit)) return true;
   if (handleSbcWorkspaceTypeClick(state, event, render, audit)) return true;
+  if (handleSbcType1Click(state, event, render, audit)) return true;
   if (handleSbcType3Click(state, event, render, audit)) return true;
   const type3Template = event.target.closest('[data-vi-sbc-type3-template]')?.dataset.viSbcType3Template;
   if (type3Template) {
@@ -138,7 +144,28 @@ export function handleSbcUserDataClick(state, event, render, audit) {
   return true;
 }
 
+function handleSbcCurveCellChange(state, event, render, audit) {
+  const columnKey = event.target.dataset?.viSbcCurveCell;
+  if (!columnKey) return false;
+  const rowIndex = Number(event.target.dataset?.viSbcCurveRow);
+  try {
+    updateUserDataTable(
+      state,
+      updateVibrationUserEngineeringDataCell(state.userEngineeringData, rowIndex, columnKey, event.target.value),
+      render,
+      audit,
+      { action: 'SBC_CURVE_EVIDENCE_EDITED', rowIndex, columnKey },
+    );
+  } catch (error) {
+    state.error = String(error?.message || error);
+    render();
+  }
+  return true;
+}
+
 export function handleSbcUserDataChange(state, event, render, audit) {
+  if (handleSbcCurveCellChange(state, event, render, audit)) return true;
+  if (handleSbcType1Change(state, event, render, audit)) return true;
   if (event.target.matches('[data-vi-sbc-workspace-scope]')) {
     const scope = setSbcWorkspaceScope(state, event.target.value);
     if (state.sbcWorkspaceType === 'TYPE_3' && scope) {

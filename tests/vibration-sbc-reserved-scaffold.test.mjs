@@ -22,6 +22,9 @@ import {
   renderInputForm,
 } from '../tabs/engineering-calculation-console-sections.js';
 import { renderVibrationFamilyLanding } from '../tabs/engineering-calculation-vibration-family.js';
+import { renderEngineeringCalculationConsoleHtml } from '../tabs/engineering-calculation-console-view.js';
+import { createEngineeringConsoleDraft } from '../tabs/engineering-calculation-console-model.js';
+import { renderSbcConsoleWorkspace } from '../tabs/vibration-sbc-console-host.js';
 
 const B1 = Object.freeze({
   TYPE_1: 'EI_APPENDIX_D5',
@@ -146,4 +149,70 @@ test('vibration family landing renders SBC as RESERVED with issue-linked guidanc
   assert.match(html, /Issue #563/u);
   assert.match(html, /issue #514/u);
   assert.match(html, /View qualification basis/u);
+});
+
+test('engineering console mounts the interactive SBC workspace below the fail-closed API panel', () => {
+  const definition = VIBRATION_SBC_RESERVED_ENGINEERING_CALCULATION_DEFINITION;
+  assert.equal(definition.ui.productSurface, 'VIBRATION_SBC_CONNECTION_WORKSPACE');
+  const html = renderEngineeringCalculationConsoleHtml({
+    definitions: [definition],
+    families: [{ id: 'VIB', label: 'Vibration & Dynamic Screening' }],
+    definition,
+    state: {
+      selectedId: definition.id,
+      familyLanding: null,
+      mode: 'single',
+      qualificationMode: 'strict',
+      draft: createEngineeringConsoleDraft(definition),
+      validation: null,
+      result: null,
+      editorErrors: [],
+      batch: {},
+      activeView: 'results',
+    },
+  });
+  assert.match(html, /data-sbc-workspace-host/u);
+  assert.match(html, /data-action="calculate"\s+disabled/u);
+  assert.match(html, /Execution blocked\./u);
+});
+
+test('standalone SBC console host switches Type 1..4, evaluates EI D5 (0.66), and toggles User Engineering Data', () => {
+  const listeners = new Map();
+  const container = {
+    innerHTML: '',
+    ownerDocument: null,
+    contains: () => false,
+    addEventListener(type, fn) { listeners.set(type, fn); },
+    removeEventListener(type) { listeners.delete(type); },
+  };
+  const clickTarget = (dataset) => ({
+    dataset,
+    closest(selector) {
+      const attr = selector.slice(1, -1).split('=')[0];
+      const key = attr.replace(/^data-/u, '').replace(/-([a-z])/gu, (_, c) => c.toUpperCase());
+      return Object.hasOwn(dataset, key) ? this : null;
+    },
+  });
+  const destroy = renderSbcConsoleWorkspace(container);
+  assert.match(container.innerHTML, /data-vi-sbc-workspace-type="TYPE_1"/u);
+  assert.match(container.innerHTML, /data-vi-workspace-tab="user-data"/u);
+
+  listeners.get('click')({ target: clickTarget({ viSbcWorkspaceType: 'TYPE_1' }) });
+  assert.match(container.innerHTML, /data-vi-sbc-type1-panel/u);
+  listeners.get('click')({ target: clickTarget({ viSbcType1LoadD5: '' }) });
+  listeners.get('click')({ target: clickTarget({ viSbcType1Evaluate: '' }) });
+  assert.match(container.innerHTML, /0\.6600/u);
+  assert.match(container.innerHTML, /NOT SCREENING AUTHORITY/u);
+
+  for (const typeId of ['TYPE_2', 'TYPE_3', 'TYPE_4', 'TYPE_1']) {
+    listeners.get('click')({ target: clickTarget({ viSbcWorkspaceType: typeId }) });
+  }
+  assert.match(container.innerHTML, /data-vi-sbc-type1-panel/u);
+
+  listeners.get('click')({ target: clickTarget({ viWorkspaceTab: 'user-data' }) });
+  assert.match(container.innerHTML, /vi-user-engineering-data/u);
+  listeners.get('click')({ target: clickTarget({ viWorkspaceTab: 'sbc' }) });
+  assert.match(container.innerHTML, /data-vi-sbc-workspace-type="TYPE_1"/u);
+  destroy();
+  assert.equal(listeners.size, 0);
 });

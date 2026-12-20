@@ -95,6 +95,7 @@ export const VIBRATION_SBC_RESERVED_ENGINEERING_CALCULATION_DEFINITION = Object.
   qualificationIssue: SBC_VERTICAL_ISSUES.scaffold,
   ui: Object.freeze({
     visible: true,
+    productSurface: 'VIBRATION_SBC_CONNECTION_WORKSPACE',
     executionModes: Object.freeze([]),
     minimumQualificationToShow: 'IMPLEMENTED',
     lifecycleState: SBC_VERTICAL_LIFECYCLE.state,

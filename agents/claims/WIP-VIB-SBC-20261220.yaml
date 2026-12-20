@@ -1,0 +1,49 @@
+id: WIP-VIB-SBC-20261220
+wip_id: WIP-VIB-SBC-20261220
+branch: feat/vib-sbc-workspace
+predecessor_pr: PR490
+base_commit: 96b8484f45207160da0bef4697279cf472c46466
+criticality: ENGINEERING_CRITICAL
+claim_state: HANDOVER_READY
+coordination_classification: COORDINATION_REQUIRED
+coordination_notes:
+  - Overlaps tabs/engineering-calculation-console-view.js and tabs/engineering-calculations-tab.js with open Draft PR #487; rebase/reconcile before opening/merging stacked SBC PR.
+paths:
+  - converters/engineering-calculations/adapters/vibration-sbc-reserved.js
+  - converters/vibration/sbc/type1/type1-candidate.js
+  - tabs/engineering-calculation-console-view.js
+  - tabs/engineering-calculations-tab.js
+  - tabs/vibration-integrity-audit-log.js
+  - tabs/vibration-integrity-sbc-type1-actions.js
+  - tabs/vibration-integrity-sbc-type1-panel.js
+  - tabs/vibration-integrity-sbc-type3-view.js
+  - tabs/vibration-integrity-sbc-workspace-view.js
+  - tabs/vibration-integrity-tab.js
+  - tabs/vibration-integrity-user-data-sbc-actions.js
+  - tabs/vibration-integrity-user-data-shell.js
+  - tabs/vibration-integrity.css
+  - tabs/vibration-sbc-console-host.js
+  - docs/converters/engineering-calculations/adapters/vibration-sbc-reserved.js
+  - docs/converters/vibration/sbc/type1/type1-candidate.js
+  - docs/tabs/engineering-calculation-console-view.js
+  - docs/tabs/engineering-calculations-tab.js
+  - docs/tabs/vibration-integrity-audit-log.js
+  - docs/tabs/vibration-integrity-sbc-type1-actions.js
+  - docs/tabs/vibration-integrity-sbc-type1-panel.js
+  - docs/tabs/vibration-integrity-sbc-type3-view.js
+  - docs/tabs/vibration-integrity-sbc-workspace-view.js
+  - docs/tabs/vibration-integrity-tab.js
+  - docs/tabs/vibration-integrity-user-data-sbc-actions.js
+  - docs/tabs/vibration-integrity-user-data-shell.js
+  - docs/tabs/vibration-integrity.css
+  - docs/tabs/vibration-sbc-console-host.js
+  - scripts/validate-vibration-sbc-type3-production-freeze-browser.mjs
+  - scripts/validate-vibration-sbc-ui-actions-browser.mjs
+  - tests/vibration-module-boundaries.test.mjs
+  - tests/vibration-sbc-*.test.mjs
+exclusions:
+  - .github/workflows/*
+  - SBC Type 2 and Type 4 numerical solvers (#563; blocked on EI AVIFF 2nd Ed. PDF reconciliation)
+  - SBC T3-1..T3-4 quarantined curves (#514; SOURCE_DATA_CONFLICT preserved)
+  - Automatic Type 1..4 classification and FIT-only main-line authority (#429)
+  - B31.3 PIPE.B313.THICKNESS / PIPE.B313.MATERIAL_DESIGN non-VIB console JSON guidance tests

@@ -31,7 +31,7 @@ import {
   collectIntegrityLifecycleRefs, createIntegrityInitialState, dispatchIntegrityCustomEvent,
   exportIntegrityAuditLog, handleIntegrityCellEdit, handleIntegritySecondaryTableClicks,
   handleIntegrityTemplateDownload, runIntegrityBenchmarkLoad, runIntegrityFileLoad, runIntegrityPreflightCheck,
-} from './vibration-integrity-actions.js';
+} from './vibration-integrity-actions.js?v=20260821-m14-verification-authoring-1';
 
 function applyLifecycleHandoffToState(state, handoffInput) {
   return applyIntegrityLifecycleHandoff(state, handoffInput);

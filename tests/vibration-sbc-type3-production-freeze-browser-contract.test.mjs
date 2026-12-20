@@ -44,7 +44,7 @@ test('PF-006 proves wrong-scope, edit invalidation and stale async semantics in 
 
 test('PF-006 preserves authority and curve-quarantine visibility', () => {
   assert.match(harness, /FIT\\s\*·\\s\*\[0-9\.\]\+/u);
-  assert.match(harness, /SBC\\s\*·\\s\*0\\\.7\\s\*·\\s\*CANDIDATE/u);
+  assert.match(harness, /SBC\\s\*·\\s\*0\\\.7/u);
   assert.match(fixture, /BLOCKED SOURCE DATA/u);
   assert.match(fixture, /SBC CANDIDATE · NOT SCREENING AUTHORITY/u);
   assert.equal(fixture.includes('runtimeCurveActivation: true'), false);

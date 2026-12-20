@@ -64,11 +64,16 @@ function derivedPanel(state, scopeId) {
 }
 
 function evidenceRow(state, scopeId, request, term) {
-  const row = (state.userEngineeringData?.rows ?? []).find((item) => (
+  const rowIndex = (state.userEngineeringData?.rows ?? []).findIndex((item) => (
     item.scopeId === scopeId && item.recordKey === request.recordKey && item.blockerId === request.blockerId
   ));
-  const value = row?.value ? esc(row.value) : '<span class="vi-empty">INPUT REQUIRED</span>';
-  const source = row?.sourceReference ? esc(row.sourceReference) : '<span class="vi-empty">SOURCE REQUIRED</span>';
+  const row = rowIndex >= 0 ? state.userEngineeringData.rows[rowIndex] : null;
+  const value = rowIndex >= 0
+    ? `<input class="vi-cell-input" type="number" step="any" data-vi-sbc-curve-cell="value" data-vi-sbc-curve-row="${rowIndex}" value="${esc(row?.value ?? '')}" placeholder="INPUT REQUIRED">`
+    : '<span class="vi-empty">INPUT REQUIRED</span>';
+  const source = rowIndex >= 0
+    ? `<input class="vi-cell-input" type="text" data-vi-sbc-curve-cell="sourceReference" data-vi-sbc-curve-row="${rowIndex}" value="${esc(row?.sourceReference ?? '')}" placeholder="SOURCE REQUIRED">`
+    : '<span class="vi-empty">SOURCE REQUIRED</span>';
   return `<tr><td><strong>${esc(term)}</strong></td><td>${esc(request.figureId)}</td><td>${esc(request.xValue)} ${esc(request.xUnit)}</td><td>${esc(request.yValue)} ${esc(request.yUnit)}</td><td>${value}</td><td>${source}</td><td><span class="vi-mono">${esc(request.status)}</span></td></tr>`;
 }
 
@@ -78,7 +83,7 @@ function curveEvidencePanel(state, scopeId) {
     ?? null;
   const requests = derivation?.curveRequests ?? [];
   if (!requests.length) return '';
-  return `<section class="vi-card"><div class="vi-section-head"><div><h4>MANUAL EXACT CURVE EVIDENCE REQUIRED</h4><p>D/F/G are project evidence at the exact coordinates below. The T3 curve masters remain blocked and inactive.</p></div></div>
+  return `<section class="vi-card"><div class="vi-section-head"><div><h4>MANUAL EXACT CURVE EVIDENCE REQUIRED</h4><p>D/F/G are project evidence at the exact coordinates below. The T3 curve masters remain blocked and inactive.</p></div><button type="button" class="vi-btn" data-vi-workspace-tab="user-data">Open User Engineering Data table</button></div>
     <div class="vi-banner warn"><strong>BLOCKED SOURCE DATA</strong><span>T3-1..T3-4 are not runtime master authority. Do not interpolate, extrapolate, reconstruct or tune these curves from D7.</span></div>
     <div class="vi-table-wrap"><table class="vi-table"><thead><tr><th>Term</th><th>Figure</th><th>X coordinate</th><th>Y coordinate</th><th>Entered LOF</th><th>Project/source reference</th><th>Curve status</th></tr></thead><tbody>
       ${requests.map((request, index) => evidenceRow(state, scopeId, request, ['D','F','G'][index])).join('')}

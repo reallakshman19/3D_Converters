@@ -4,34 +4,40 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
+const FIT_KEY = '20260821-m14-verification-authoring-1';
 const SBC_WORKSPACE_KEY = '20260819-sbc-connection-authoring-1';
 const SBC_TYPE3_KEY = '20260815-sbc-pf05-cache-1';
-const AIV_KEY = '20260816-aiv-canvas-release-1';
+const GUARD_KEY = '20260820-runtime-scenario-guard-1';
+const AIV_KEY = '20260820-aiv-facility-scenario-1';
 
 function source(path) {
   return readFileSync(`${root}/${path}`, 'utf8');
 }
 
 const WORKSPACE_EDGES = Object.freeze([
-  ['tabs/engineering-calculations-tab.js', `./vibration-integrity-tab.js?v=${SBC_WORKSPACE_KEY}`],
+  ['tabs/engineering-calculations-tab.js', `./vibration-integrity-tab.js?v=${FIT_KEY}`],
+  ['tabs/vibration-integrity-tab.js', `./vibration-integrity-actions.js?v=${FIT_KEY}`],
   ['tabs/vibration-integrity-tab.js', `./vibration-integrity-user-data-shell.js?v=${SBC_WORKSPACE_KEY}`],
+  ['tabs/vibration-integrity-actions.js', `./vibration-integrity-user-data-shell.js?v=${SBC_WORKSPACE_KEY}`],
   ['tabs/vibration-integrity-user-data-shell.js', `./vibration-integrity-sbc-connection-model.js?v=${SBC_WORKSPACE_KEY}`],
   ['tabs/vibration-integrity-user-data-shell.js', `./vibration-integrity-sbc-workspace-model.js?v=${SBC_WORKSPACE_KEY}`],
   ['tabs/vibration-integrity-user-data-shell.js', `./vibration-integrity-sbc-workspace-view.js?v=${SBC_WORKSPACE_KEY}`],
   ['tabs/vibration-integrity-user-data-shell.js', `./vibration-integrity-ui-contract.js?v=${SBC_WORKSPACE_KEY}`],
+  ['tabs/vibration-integrity-user-data-shell.js', `./vibration-integrity-user-data-sbc-actions.js?v=${SBC_WORKSPACE_KEY}`],
   ['tabs/vibration-integrity-sbc-workspace-view.js', `./vibration-integrity-sbc-connection-view.js?v=${SBC_WORKSPACE_KEY}`],
 ]);
 
 const TYPE3_EDGES = Object.freeze([
-  ['tabs/vibration-integrity-user-data-shell.js', `../converters/vibration/sbc/type3-user-data.js?v=${SBC_TYPE3_KEY}`],
-  ['tabs/vibration-integrity-user-data-shell.js', `./vibration-integrity-sbc-type3-controller.js?v=${SBC_TYPE3_KEY}`],
+  ['tabs/vibration-integrity-user-data-sbc-actions.js', `../converters/vibration/sbc/type3-user-data.js?v=${SBC_TYPE3_KEY}`],
+  ['tabs/vibration-integrity-user-data-sbc-actions.js', `./vibration-integrity-sbc-type3-controller.js?v=${SBC_TYPE3_KEY}`],
+  ['tabs/vibration-integrity-user-data-sbc-actions.js', `./vibration-integrity-sbc-type3-state.js?v=${SBC_TYPE3_KEY}`],
   ['tabs/vibration-integrity-user-data-shell.js', `./vibration-integrity-sbc-type3-state.js?v=${SBC_TYPE3_KEY}`],
   ['tabs/vibration-integrity-user-data-shell.js', `./vibration-integrity-view.js?v=${SBC_TYPE3_KEY}`],
 
   ['tabs/vibration-integrity-sbc-type3-controller.js', `../converters/vibration/sbc/type3-master-assisted-candidate.js?v=${SBC_TYPE3_KEY}`],
   ['tabs/vibration-integrity-sbc-type3-controller.js', `../converters/vibration/sbc/type3-master-assisted-derivation.js?v=${SBC_TYPE3_KEY}`],
   ['tabs/vibration-integrity-sbc-type3-controller.js', `./vibration-integrity-sbc-candidate-currentness.js?v=${SBC_TYPE3_KEY}`],
-  ['tabs/vibration-integrity-sbc-type3-controller.js', `./vibration-integrity-sbc-type3-state.js?v=${SBC_TYPE3_KEY}`],
+  ['tabs/vibration-integrity-sbc-type3-controller.js', `./vibration-integrity-sbc-type3-state.js?v=${GUARD_KEY}`],
 
   ['tabs/vibration-integrity-sbc-type3-state.js', `../converters/vibration/sbc/type3-user-data.js?v=${SBC_TYPE3_KEY}`],
   ['tabs/vibration-integrity-sbc-type3-state.js', `./vibration-integrity-sbc-candidate-currentness.js?v=${SBC_TYPE3_KEY}`],
@@ -46,9 +52,9 @@ const TYPE3_EDGES = Object.freeze([
 
   ['tabs/vibration-integrity-view.js', `./vibration-integrity-mechanisms.js?v=${SBC_TYPE3_KEY}`],
   ['tabs/vibration-integrity-mechanisms.js', `../converters/vibration/sbc/facility.js?v=${SBC_TYPE3_KEY}`],
-  ['tabs/vibration-integrity-mechanisms.js', `../converters/vibration/mechanisms/index.js?v=${SBC_TYPE3_KEY}`],
+  ['tabs/vibration-integrity-mechanisms.js', '../converters/vibration/mechanisms/index.js?v=20260818-aiv-integrity-1'],
   ['converters/vibration/mechanisms/index.js', `./sbc.js?v=${SBC_TYPE3_KEY}`],
-  ['converters/vibration/mechanisms/sbc.js', `../sbc/facility.js?v=${SBC_TYPE3_KEY}`],
+  ['converters/vibration/mechanisms/sbc.js', `../sbc/facility.js?v=${GUARD_KEY}`],
   ['converters/vibration/sbc/facility.js', `./type3-user-data.js?v=${SBC_TYPE3_KEY}`],
 ]);
 
