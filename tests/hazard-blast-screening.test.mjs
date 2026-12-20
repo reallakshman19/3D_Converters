@@ -2,6 +2,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 import {
+  calculateEngineering,
+  getEngineeringCalculationDefinition,
+} from '../converters/engineering-calculations/index.js';
+import { PENDING_ENGINEERING_CALCULATION_DEFINITIONS } from '../converters/engineering-calculations/pending-definitions.js';
+import {
   BLAST_REGIMES,
   calculateBlastScreening,
   calculateBlastZone,
@@ -21,6 +26,9 @@ test('blast engine modules stay under 300 lines, use named exports, and match do
     'converters/hazard/blast/sample-sources.js',
     'converters/hazard/blast/calculate.js',
     'converters/hazard/blast/index.js',
+    'converters/engineering-calculations/adapters/hazard-blast.js',
+    'tabs/hazard-blast-view.js',
+    'tabs/hazard-blast-workspace.js',
   ]) {
     const src = fs.readFileSync(new URL(rel, ROOT), 'utf8');
     const doc = fs.readFileSync(new URL(`docs/${rel}`, ROOT), 'utf8');
@@ -28,6 +36,53 @@ test('blast engine modules stay under 300 lines, use named exports, and match do
     assert(src.split(/\r?\n/u).length < 300, `${rel} exceeds 300 lines`);
     assert.equal(/\bexport\s+default\b/u.test(src), false, `${rel} uses forbidden default export`);
   }
+});
+
+test('HAZARD.BLAST.SCREENING adapter is promoted out of pending and enforces custody + qualification modes', () => {
+  assert.equal(PENDING_ENGINEERING_CALCULATION_DEFINITIONS.some((d) => d.id === 'HAZARD.BLAST.SCREENING'), false);
+  const def = getEngineeringCalculationDefinition('HAZARD.BLAST.SCREENING');
+  assert.equal(def.authority.qualificationState, 'SCREENING');
+  assert.equal(def.ui.productSurface, 'HAZARD_BLAST_WORKSPACE');
+
+  const strictRun = calculateEngineering({
+    calculationId: 'HAZARD.BLAST.SCREENING',
+    inputs: { sampleDatasetId: 'SAMPLE_FPF1_HC009_BENCHMARK' },
+    options: { qualificationMode: 'strict' },
+  });
+  assert.equal(strictRun.ok, false);
+  assert.equal(strictRun.errors[0].code, 'ENGINEERING_METHOD_NOT_QUALIFIED');
+
+  const missingRun = calculateEngineering({
+    calculationId: 'HAZARD.BLAST.SCREENING',
+    inputs: { fdlf: 1.25 },
+    options: { qualificationMode: 'screening' },
+  });
+  assert.equal(missingRun.ok, false);
+
+  const fpf1Run = calculateEngineering({
+    calculationId: 'HAZARD.BLAST.SCREENING',
+    inputs: { sampleDatasetId: 'SAMPLE_FPF1_HC009_BENCHMARK', pipeOutsideDiameterMm: 323.9 },
+    options: { qualificationMode: 'screening' },
+  });
+  assert.equal(fpf1Run.ok, true);
+  assert.equal(fpf1Run.assessment.projectTruth, false);
+  assert.equal(fpf1Run.qualification.data, 'BENCHMARK_ONLY');
+  assert.equal(fpf1Run.qualification.designAuthority, false);
+  assert.equal(fpf1Run.outputs.dataQualification, 'BENCHMARK_OR_SAMPLE_ONLY');
+  assert.equal(fpf1Run.outputs.governingZoneId, 'Z-05');
+  assert(Math.abs(fpf1Run.outputs.equivalentWindPressureKnM2 - 27.5) < 1e-11);
+  assert(Math.abs(fpf1Run.outputs.windShapeFactorCw - 2.75) < 1e-11);
+
+  const projectRun = calculateEngineering({
+    calculationId: 'HAZARD.BLAST.SCREENING',
+    inputs: { zoneId: 'PROJ-1', overpressureBar: 0.16, dragBar: 0.04, pipeOutsideDiameterMm: 323.9 },
+    options: { qualificationMode: 'screening' },
+  });
+  assert.equal(projectRun.ok, true);
+  assert.equal(projectRun.assessment.projectTruth, true);
+  assert.equal(projectRun.outputs.dataQualification, 'PROJECT_SUPPLIED_DATA');
+  assert.equal(projectRun.qualification.data, 'SCREENING');
+  assert(Math.abs(projectRun.outputs.equivalentWindPressureKnM2 - 25) < 1e-12);
 });
 
 test('DNV-RP-D101 Table 3-1 sorted piecewise interpolation reproduces all 21 points and fails closed above 4 bar', () => {
