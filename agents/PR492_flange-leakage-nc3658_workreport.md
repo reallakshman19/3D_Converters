@@ -6,6 +6,7 @@
 |---|---|
 | Mission | Finish `FLANGE.LEAKAGE.CHECK`, scoped to ASME III NC-3658.3 only: kernel, registry adapter, benchmarks, basis note with source links, validation report suite. |
 | Branch | `feat/eng-calc-flange-leakage-nc3658` |
+| PR number | `#492` (draft) |
 | Base commit | `main@e69d49b` (after PR #487 validation reports) |
 | Owner decision | 20 Dec 2026: "Merge 487, then flange" (ranking option 1, flange leakage NC-3658.3 only). |
 | Merge | Owner only, merge commit, as on earlier PRs. |
