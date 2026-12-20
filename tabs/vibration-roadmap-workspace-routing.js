@@ -27,6 +27,13 @@ const SCREENING_ACTIONS = new Set([
   'REVIEW_COMPLETE_ASSESSMENT_EVIDENCE',
 ]);
 
+const SUBTAB_ACTIONS = Object.freeze({
+  COMPLETE_MECHANICAL_ASSESSMENT: 'mechanical',
+  COMPLETE_SBC_ASSESSMENT: 'sbc',
+  AUTHOR_USER_ENGINEERING_DATA: 'user-data',
+  REVIEW_ACTIVITY_AUDIT: 'activity',
+});
+
 export function resolveVibrationCaseActionWorkspace(nextActionCode) {
   const actionCode = String(nextActionCode ?? '').trim();
   if (IDENTIFICATION_ACTIONS.has(actionCode)) {
@@ -34,6 +41,10 @@ export function resolveVibrationCaseActionWorkspace(nextActionCode) {
   }
   if (SCREENING_ACTIONS.has(actionCode)) {
     return Object.freeze({ actionCode, workspaceId: 'screening' });
+  }
+  const subtab = SUBTAB_ACTIONS[actionCode];
+  if (subtab) {
+    return Object.freeze({ actionCode, workspaceId: subtab });
   }
   return null;
 }

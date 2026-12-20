@@ -129,7 +129,7 @@ test('advanced flexible-small and flexible-large both have independent screening
   assert.equal(large.support.category, 'FLEXIBLE_LARGE');
   assert.equal(large.qualificationCoverage.advancedCorrelation.evidenceStrength, FIT_QUALIFICATION_EVIDENCE_STRENGTH.INDEPENDENT_HAND_BENCHMARK);
   assert.equal(large.qualificationCoverage.advancedCorrelation.independentHandBenchmarkCoverage, true);
-  assert(large.qualificationCoverage.advancedCorrelation.noIndependentExample, false);
+  assert.equal(large.qualificationCoverage.advancedCorrelation.noIndependentExample, false);
   assert(large.qualificationCoverage.advancedCorrelation.evidenceIds.includes('FIT-HAND-FLEX-LARGE-LOF-120-FN2-009'));
   assert(large.qualificationCoverage.referenceBand.evidenceIds.includes('FIT-HAND-FLEX-LARGE-LOF-120-FN2-009'));
   assertScreeningAuthority(large.qualificationCoverage);

@@ -34,7 +34,7 @@ test('app shell provides generic vertical scrolling to all module surfaces inclu
   // Both requested vibration product surfaces are nested under that generic scroll owner.
   assert.match(consoleViewJs, /data-fit-workspace-host/u);
   assert.match(consoleViewJs, /data-aiv-qualification-host/u);
-  assert.match(fitAdapterJs, /name:\s*'Flow-Induced Vibration Screening — FIT Workbook Reference'/u);
+  assert.match(fitAdapterJs, /name:\s*'Flow-Induced Vibration Screening — FIT'/u);
 
   // Product-local AIV CSS must not reintroduce a competing viewport scroll owner.
   assert.match(aivScrollCss, /\.aivq-root\s*\{/u);

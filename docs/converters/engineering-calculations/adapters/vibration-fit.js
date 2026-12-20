@@ -26,7 +26,7 @@ const QUALIFICATION_REASONS = Object.freeze([
 function qualification(mode) {
   const screening = mode === 'screening';
   return composeEngineeringQualification({
-    method: screening ? 'PRODUCTION_AUTHORIZED' : 'BENCHMARK_ONLY',
+    method: screening ? 'SCREENING' : 'BENCHMARK_ONLY',
     data: screening ? 'SCREENING' : 'BENCHMARK_ONLY',
     designAuthority: false,
     reasons: QUALIFICATION_REASONS,
@@ -250,7 +250,7 @@ export const VIBRATION_FIT_ENGINEERING_CALCULATION_DEFINITION = Object.freeze({
   purpose: 'Execute the production-authorized controlled EI/FIT method for bounded screening with explicit evidence, exclusions and reproducibility.',
   authority: {
     calculationState: 'IMPLEMENTED',
-    qualificationState: 'PRODUCTION_AUTHORIZED',
+    qualificationState: 'SCREENING',
     engineeringAuthority: 'SCREENING',
     screeningAuthority: 'AUTHORIZED_BOUNDED',
     designAuthority: false,
@@ -279,7 +279,7 @@ export const VIBRATION_FIT_ENGINEERING_CALCULATION_DEFINITION = Object.freeze({
     visible: true,
     lifecycleState: 'PRODUCTION',
     executionModes: ['single', 'sandbox', 'batch'],
-    minimumQualificationToShow: 'PRODUCTION_AUTHORIZED',
+    minimumQualificationToShow: 'SCREENING',
     requiredQualificationMode: 'screening',
     productSurface: 'VIBRATION_INTEGRITY_TABLE_WORKSPACE',
     warning: 'PRODUCTION · BOUNDED SCREENING ONLY — design authority remains false.',

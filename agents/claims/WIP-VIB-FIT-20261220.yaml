@@ -1,0 +1,40 @@
+id: WIP-VIB-FIT-20261220
+criticality: ENGINEERING_CRITICAL
+claim_state: HANDOVER_READY
+paths:
+  - converters/engineering-calculations/adapters/vibration-fit.js
+  - converters/vibration/dataset/assemble.js
+  - converters/vibration/dataset/operating-scenario.js
+  - converters/vibration/exchange/parse-shared.js
+  - converters/vibration/exchange/parse-workbook.js
+  - converters/vibration/facility/fit-plan.js
+  - converters/vibration/facility/mechanism-evidence.js
+  - converters/vibration/mechanisms/fit.js
+  - tabs/vibration-integrity-audit-log.js
+  - tabs/vibration-integrity-benchmarks.js
+  - tabs/vibration-integrity-mechanisms.js
+  - tabs/vibration-integrity-tab.js
+  - tabs/vibration-integrity-user-data-shell.js
+  - tabs/vibration-integrity-user-data-sbc-actions.js
+  - tabs/vibration-roadmap-controller.js
+  - tabs/vibration-roadmap-workspace-routing.js
+  - scripts/validate-vibration-production-freeze-browser.mjs
+  - scripts/validate-vibration-fit-ui-actions-browser.mjs
+  - tests/app-content-scroll-layout.test.mjs
+  - tests/engineering-calculation-console-fit-preflight.test.mjs
+  - tests/engineering-calculation-console-static.test.mjs
+  - tests/engineering-calculation-core.test.mjs
+  - tests/vibration-facility-fit-*.test.mjs
+  - tests/vibration-facility-mechanism-evidence.test.mjs
+  - tests/vibration-fit-qualification-coverage.test.mjs
+  - tests/vibration-fit-workpack-drift.test.mjs
+  - tests/vibration-integrity-*.test.mjs
+  - tests/vibration-roadmap-case-action-routing.test.mjs
+  - tests/vibration-sbc-facility-register.test.mjs
+  - tests/vibration-sbc-type3-user-data.test.mjs
+  - tests/vibration-user-engineering-data.test.mjs
+exclusions:
+  - .github/workflows/*
+  - converters/vibration/fit numerical equations and EI coefficients
+  - B31.3 / EMPIRICAL non-VIB tests in engineering-calculation-core.test.mjs
+  - AIV modules in vibration-module-boundaries.test.mjs (deferred to AIV phase)

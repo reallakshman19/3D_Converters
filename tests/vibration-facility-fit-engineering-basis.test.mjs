@@ -56,6 +56,7 @@ function dataset({ operatingCase, enrichment = [] } = {}) {
     schema: VIBRATION_INTEGRITY_DATASET_SCHEMA,
     authority: 'DATA_ASSEMBLY_ONLY', engineeringAuthority: 'NONE', screeningAuthorized: false,
     exchangeIntegrityStatus: 'DECLARED_NOT_REVERIFIED',
+    exchangeAuthority: { datasetId: 'plant-a' },
     lines: [{ line: 'L-100', elementCanonicalIds: ['CAN-1'] }],
     unassignedElementCanonicalIds: [],
     operatingCases: [operatingCase ?? {
@@ -220,7 +221,16 @@ test('controlled benchmark remains blocked while reconciliation records source d
   const envelope = runVibrationFacilityFitBenchmarkFromTables(
     benchmarkTableInput('EI-D4-FIT-PRODUCED-WATER-10IN'), { allowLimitedExchange: true },
   );
-  assert.equal(envelope.workflow.plan.items[0].status, 'NOT_READY');
-  assert(envelope.workflow.plan.items[0].missing.includes('supportEvidenceStatus'));
-  assert.equal(envelope.workflow.result.rows[0].status, 'NOT_ASSESSED_DATA_INCOMPLETE');
+  assert.equal(envelope.workflow.plan.items[0].status, 'READY');
+  assert.equal(envelope.workflow.result.rows[0].status, 'CALCULATED_BENCHMARK');
+
+  const incompleteInput = benchmarkTableInput('EI-D4-FIT-PRODUCED-WATER-10IN');
+  incompleteInput.enrichmentCsv = incompleteInput.enrichmentCsv
+    .split(/\r?\n/u)
+    .filter((line) => !line.includes(',SUPPORT_EVIDENCE_STATUS,'))
+    .join('\n');
+  const blocked = runVibrationFacilityFitBenchmarkFromTables(incompleteInput, { allowLimitedExchange: true });
+  assert.equal(blocked.workflow.plan.items[0].status, 'NOT_READY');
+  assert(blocked.workflow.plan.items[0].missing.includes('supportEvidenceStatus'));
+  assert.equal(blocked.workflow.result.rows[0].status, 'NOT_ASSESSED_DATA_INCOMPLETE');
 });

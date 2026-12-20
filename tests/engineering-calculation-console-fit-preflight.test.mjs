@@ -42,7 +42,7 @@ test('FIT production lifecycle remains bounded SCREENING engineering authority',
   assert.equal(canExecuteEngineeringCalculation(fit, 'screening'), true);
   assert.equal(fit.ui.productSurface, 'VIBRATION_INTEGRITY_TABLE_WORKSPACE');
   assert.equal(fit.ui.lifecycleState, 'PRODUCTION');
-  assert.equal(fit.authority.qualificationState, 'PRODUCTION_AUTHORIZED');
+  assert.equal(fit.authority.qualificationState, 'SCREENING');
   assert.equal(fit.authority.engineeringAuthority, 'SCREENING');
   assert.equal(fit.authority.screeningAuthority, 'AUTHORIZED_BOUNDED');
   assert.equal(fit.authority.designAuthority, false);
@@ -69,7 +69,8 @@ test('VIB family shows FIT production, AIV screening and four blocked mechanisms
   assert.match(html, /Acoustic-Induced Vibration/u);
   assert.match(html, />SCREENING</u);
   assert.match(html, /2 mechanisms currently carry registered SCREENING authority/u);
-  assert.equal((html.match(/>BLOCKED</gu) ?? []).length, 4);
+  const landingGrid = html.split('<div class="engineering-vibration-grid">')[1] ?? '';
+  assert.equal((landingGrid.match(/>(?:BLOCKED|RESERVED)</gu) ?? []).length, 4);
   assert.match(html, /Open FIT workspace/u);
   assert.match(html, /Open AIV qualification workspace/u);
 });

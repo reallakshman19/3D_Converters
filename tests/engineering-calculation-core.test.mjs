@@ -267,31 +267,32 @@ test('AIV rejects non-array inventory attestations at central input normalizatio
   assert(resolved.errors.some((error) => error.field === 'inventoryCompletenessAttestations'));
 });
 
-test('FIT is active only as benchmark-only workbook reference and retains issue #429', () => {
+test('FIT is active with bounded screening qualification and retains issue #429', () => {
   const definition = getEngineeringCalculationDefinition('VIB.FIV.FLOW_TURBULENCE');
   const qualification = getEngineeringCalculationQualification(definition.id);
   assert.equal(definition.id, 'VIB.FIV.FLOW_TURBULENCE');
-  assert.equal(definition.name, 'Flow-Induced Vibration Screening — FIT Workbook Reference');
+  assert.equal(definition.name, 'Flow-Induced Vibration Screening — FIT');
   assert.equal(definition.shortName, 'Flow-Induced Vibration Screening');
-  assert.equal(definition.methodRevision, 'ei-aviff2-fit-reference-v2');
+  assert.equal(definition.methodRevision, 'ei-aviff2-fit-screening-v1');
   assert.equal(definition.authority.calculationState, 'IMPLEMENTED');
-  assert.equal(definition.authority.qualificationState, 'BENCHMARK_ONLY');
+  assert.equal(definition.authority.qualificationState, 'SCREENING');
+  assert.equal(definition.authority.engineeringAuthority, 'SCREENING');
+  assert.equal(definition.authority.screeningAuthority, 'AUTHORIZED_BOUNDED');
   assert.equal(definition.authority.codeCompliance, false);
   assert.equal(definition.qualificationIssue, 429);
   assert.equal(qualification.qualificationIssue, 429);
-  assert.equal(definition.ui.requiredQualificationMode, 'benchmark');
+  assert.equal(definition.ui.requiredQualificationMode, 'screening');
   assert.equal(definition.ui.productSurface, 'VIBRATION_INTEGRITY_TABLE_WORKSPACE');
   assert(definition.inputs.every((field) => field.engineeringDefault === undefined));
 });
 
-test('FIT strict and screening execution fail closed while benchmark mode reproduces retained gas reference', () => {
-  for (const mode of ['strict', 'screening']) {
-    const blocked = calculateEngineering(fitGasRequest(mode));
-    assert.equal(blocked.ok, false);
-    assert.equal(blocked.errors[0].code, 'ENGINEERING_METHOD_NOT_QUALIFIED');
-    assert.equal(blocked.qualification.effective, 'BENCHMARK_ONLY');
-    assert.equal(Object.hasOwn(blocked, 'outputs'), false);
-  }
+test('FIT strict execution fails closed while benchmark and bounded screening modes reproduce gas reference', () => {
+  const blocked = calculateEngineering(fitGasRequest('strict'));
+  assert.equal(blocked.ok, false);
+  assert.equal(blocked.errors[0].code, 'ENGINEERING_METHOD_NOT_QUALIFIED');
+  assert.equal(blocked.qualification.effective, 'SCREENING');
+  assert.equal(Object.hasOwn(blocked, 'outputs'), false);
+
   const result = calculateEngineering(fitGasRequest('benchmark'));
   assert.equal(result.ok, true, JSON.stringify(result));
   nearlyEqual(result.outputs.standardLof, 0.06111973374777248, 1e-12);
@@ -304,6 +305,14 @@ test('FIT strict and screening execution fail closed while benchmark mode reprod
   assert.equal(result.qualification.designAuthority, false);
   assert.equal(result.provenance.engineeringAuthority, 'WORKBOOK_REFERENCE_ONLY');
   assert.equal(result.provenance.sourceWorkbook.gitBlob, 'd7d4c1a773fe1b2e9791f258b2b7a07e95bdc41e');
+
+  const screening = calculateEngineering(fitGasRequest('screening'));
+  assert.equal(screening.ok, true, JSON.stringify(screening));
+  nearlyEqual(screening.outputs.standardLof, result.outputs.standardLof, 1e-12);
+  assert.equal(screening.qualification.effective, 'SCREENING');
+  assert.equal(screening.qualification.designAuthority, false);
+  assert.equal(screening.assessment.screeningAuthority, 'AUTHORIZED_BOUNDED');
+  assert.equal(screening.provenance.engineeringAuthority, 'SCREENING');
 });
 
 test('FIT central Resolve normalizes native workbook units including dynamic viscosity', () => {

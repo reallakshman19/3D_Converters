@@ -216,16 +216,12 @@ function assessmentCoveragePanel(matrixRows) {
 }
 
 function actionLifecycleCell(lifecycle) {
-  if (lifecycle.sourceConflicts.length) {
-    return `<strong>ACTION SOURCE CONFLICT</strong><small class="vi-mono">${esc(lifecycle.sourceConflicts[0].code)}</small>`;
-  }
+  if (lifecycle.sourceConflicts.length) return `<strong>ACTION SOURCE CONFLICT</strong><small class="vi-mono">${esc(lifecycle.sourceConflicts[0].code)}</small>`;
   if (lifecycle.findings.length) {
     const action = lifecycle.currentActions[0];
     return `<strong>Further assessment required</strong><small class="vi-mono">${esc(action.obligation)} · ${esc(action.completionState)}</small>`;
   }
-  if (lifecycle.retainedStaleActions.length) {
-    return '<span class="vi-empty">Retained stale required action</span>';
-  }
+  if (lifecycle.retainedStaleActions.length) return '<span class="vi-empty">Retained stale required action</span>';
   return '<span class="vi-empty">—</span>';
 }
 
@@ -260,7 +256,6 @@ function resultCurrencyBanner(state) {
   if (state.resultState !== 'STALE_RESULT') return '';
   return '<div class="vi-banner warn"><strong>STALE RESULT · rerun required.</strong><span>FIT screening plus facility-scoped Mechanical and SBC candidate values are retained for inspection only and cannot become current governing results until rerun.</span></div>';
 }
-
 function workspaceTable(state) {
   if (!state.workspace) {
     return '<section class="vi-card vi-empty-state"><h3>No facility register yet</h3><p>Inspect or edit the working tables, check readiness if desired, then run FIT screening. Mechanical and SBC inputs attach to the resulting line/case/canonical facility rows.</p></section>';
@@ -284,14 +279,12 @@ function detailPanel(state) {
   const mechanismAssessmentSet = buildSelectedFitMechanismAssessmentSet(state);
   return `<section class="vi-card vi-detail-card"><div class="vi-section-head"><div><h3>${esc(detail.summary.line)} · ${esc(detail.summary.caseId)}</h3><p class="vi-mono">${esc(detail.summary.canonicalId)}</p></div></div><div class="vi-detail-tabs">${renderVibrationIntegrityDetailTabs(state.detailTab)}</div><div class="vi-detail-body">${renderVibrationIntegrityDetailBody(detail, state.detailTab, { mechanismAssessmentSet })}</div></section>`;
 }
-
 function importFacts(state) {
   const imports = state.envelope?.imports;
   if (!imports) return '';
   const snapshot = state.runSnapshot?.snapshotHash;
   return `<div class="vi-import-facts"><span>Topology: <strong>${esc(imports.topologyFormat)}</strong></span><span>Integrity: <strong>${esc(imports.exchangeIntegrityStatus)}</strong></span><span>Operating cases: <strong>${esc(imports.operatingCaseCount)}</strong></span><span>Enrichment rows: <strong>${esc(imports.enrichmentCount)}</strong></span><span>Data blockers: <strong>${esc(imports.dataBlockerCount ?? 0)}</strong></span><span>Active manual inputs: <strong>${esc(imports.activeDataBlockerCount ?? 0)}</strong></span><span>Qualification: <strong>${esc(state.envelope?.qualificationMode ?? '—')}</strong></span><span>Result: <strong>${esc(state.resultState ?? 'UNRUN')}</strong></span>${snapshot ? `<span>Run snapshot: <strong class="vi-mono">${esc(snapshot)}</strong></span>` : ''}</div>`;
 }
-
 export function renderVibrationIntegrityHtml(state) {
   return `<div class="vi-root">
     <header class="vi-header"><div><h2>Vibration Integrity</h2><p>Line-centric EI vibration assessment workspace with completeness-first engineering results and explicit workflow status.</p></div><div class="vi-authority"><strong>EI ASSESSMENT</strong><span>COMPLETENESS FIRST · WORKFLOW STATUS PROJECTION · FIT BOUNDED SCREENING EVIDENCE · MECHANICAL/SBC CANDIDATE · DESIGN AUTHORITY FALSE</span></div></header>

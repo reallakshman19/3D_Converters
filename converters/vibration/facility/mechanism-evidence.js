@@ -178,7 +178,7 @@ function aivEvidence(rows, session, runBasis, current, rejected) {
   if (plan.facilityRunId !== runBasis.runId) {
     rejected.push(excluded('aiv', null, 'AIV_FACILITY_RUN_STALE', session.schema)); return;
   }
-  if (plan.scenarioSetKey !== runBasis.scenarioSetKey || plan.datasetId !== runBasis.datasetId) {
+  if ((plan.facilityScenarioSetKey ?? plan.scenarioSetKey) !== runBasis.scenarioSetKey || plan.datasetId !== runBasis.datasetId) {
     rejected.push(excluded('aiv', null, 'AIV_FACILITY_SCENARIO_SET_STALE', session.schema)); return;
   }
   const byScope = new Map(rows.map((row) => [JSON.stringify([row.line, row.caseId, row.canonicalId]), row]));

@@ -98,3 +98,58 @@ export function assertUniqueExchangeElementIds(elements) {
   }
   return ids;
 }
+
+export function exchangeConnectionFromRow(row, rowIndex) {
+  const details = { sheet: 'Connections', row: rowIndex + 2 };
+  return {
+    canonicalId: requiredExchangeText(row[0], 'Canonical ID', details),
+    elementType: exchangeText(row[1]),
+    portRole: exchangeText(row[2]),
+    portKey: exchangeText(row[3]),
+    nodeId: requiredExchangeText(row[4], 'Node ID', details),
+  };
+}
+
+export function exchangeSourceMappingFromRow(row, rowIndex) {
+  const details = { sheet: 'Source Mapping', row: rowIndex + 2 };
+  return {
+    canonicalId: requiredExchangeText(row[0], 'Canonical ID', details),
+    componentKey: exchangeText(row[1]),
+    entityId: exchangeText(row[2]),
+    sourceEntityId: exchangeText(row[3]),
+    sourcePath: exchangeText(row[4]),
+    sourceNodeKey: exchangeText(row[5]),
+    jsonPointer: exchangeText(row[6]),
+    sourceStatus: exchangeText(row[7]),
+    sourceHash: exchangeText(row[8]),
+  };
+}
+
+function exchangeSourceReference(value, details) {
+  const raw = exchangeText(value);
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw);
+  } catch (cause) {
+    throw vibrationTableExchangeError(
+      'VIBRATION_TABLE_EXCHANGE_INVALID_SOURCE_REFERENCE',
+      'Catalogue Evidence Source Reference must contain valid JSON when present.',
+      { ...details, value: raw, cause: cause?.message ?? String(cause) },
+    );
+  }
+}
+
+export function exchangeCatalogueEvidenceFromRow(row, rowIndex) {
+  const details = { sheet: 'Catalogue Evidence', row: rowIndex + 2 };
+  return {
+    canonicalId: requiredExchangeText(row[0], 'Canonical ID', details),
+    authority: exchangeText(row[1]),
+    catalogueId: exchangeText(row[2]),
+    catalogueVersion: exchangeText(row[3]),
+    catalogueHash: exchangeText(row[4]),
+    sourceHash: exchangeText(row[5]),
+    recordId: exchangeText(row[6]),
+    recordHash: exchangeText(row[7]),
+    sourceReference: exchangeSourceReference(row[8], details),
+  };
+}

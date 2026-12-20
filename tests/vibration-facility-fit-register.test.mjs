@@ -155,6 +155,7 @@ test('facility summary counts bands, candidates and benchmark rows without safet
       LOF_GE_0_5_LT_1: 1,
     },
     candidateForEngineeringReviewCount: 1,
+    screeningCount: 0,
     benchmarkOnlyCount: 2,
   });
   assert.equal(Object.hasOwn(register.summary, 'safeCount'), false);

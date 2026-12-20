@@ -14,7 +14,10 @@ import {
   EXPECTED_EXCHANGE_SHEET_NAMES,
   assertExchangeHeader,
   assertUniqueExchangeElementIds,
+  exchangeCatalogueEvidenceFromRow,
+  exchangeConnectionFromRow,
   exchangeElementFromRow,
+  exchangeSourceMappingFromRow,
   exchangeText,
   requiredExchangeText,
   trimTrailingExchangeRows,
@@ -48,61 +51,6 @@ function sheetBody(workbook, name) {
   }
   assertExchangeHeader(name, rows[0]);
   return rows.slice(1).filter((row) => row.some((cell) => cell !== '' && cell !== null && cell !== undefined));
-}
-
-function connectionFromRow(row, rowIndex) {
-  const details = { sheet: 'Connections', row: rowIndex + 2 };
-  return {
-    canonicalId: requiredExchangeText(row[0], 'Canonical ID', details),
-    elementType: exchangeText(row[1]),
-    portRole: exchangeText(row[2]),
-    portKey: exchangeText(row[3]),
-    nodeId: requiredExchangeText(row[4], 'Node ID', details),
-  };
-}
-
-function sourceMappingFromRow(row, rowIndex) {
-  const details = { sheet: 'Source Mapping', row: rowIndex + 2 };
-  return {
-    canonicalId: requiredExchangeText(row[0], 'Canonical ID', details),
-    componentKey: exchangeText(row[1]),
-    entityId: exchangeText(row[2]),
-    sourceEntityId: exchangeText(row[3]),
-    sourcePath: exchangeText(row[4]),
-    sourceNodeKey: exchangeText(row[5]),
-    jsonPointer: exchangeText(row[6]),
-    sourceStatus: exchangeText(row[7]),
-    sourceHash: exchangeText(row[8]),
-  };
-}
-
-function sourceReference(value, details) {
-  const raw = exchangeText(value);
-  if (!raw) return null;
-  try {
-    return JSON.parse(raw);
-  } catch (cause) {
-    throw vibrationTableExchangeError(
-      'VIBRATION_TABLE_EXCHANGE_INVALID_SOURCE_REFERENCE',
-      'Catalogue Evidence Source Reference must contain valid JSON when present.',
-      { ...details, value: raw, cause: cause?.message ?? String(cause) },
-    );
-  }
-}
-
-function catalogueEvidenceFromRow(row, rowIndex) {
-  const details = { sheet: 'Catalogue Evidence', row: rowIndex + 2 };
-  return {
-    canonicalId: requiredExchangeText(row[0], 'Canonical ID', details),
-    authority: exchangeText(row[1]),
-    catalogueId: exchangeText(row[2]),
-    catalogueVersion: exchangeText(row[3]),
-    catalogueHash: exchangeText(row[4]),
-    sourceHash: exchangeText(row[5]),
-    recordId: exchangeText(row[6]),
-    recordHash: exchangeText(row[7]),
-    sourceReference: sourceReference(row[8], details),
-  };
 }
 
 function metadataFromRows(rows) {
@@ -245,9 +193,9 @@ export function parseVibrationTableExchangeWorkbook(workbook, options = {}) {
   }
   const extra = workbook.SheetNames.filter((name) => !EXPECTED_EXCHANGE_SHEET_NAMES.includes(name));
   const elements = sheetBody(workbook, 'Elements').map(exchangeElementFromRow);
-  const connections = sheetBody(workbook, 'Connections').map(connectionFromRow);
-  const sourceMapping = sheetBody(workbook, 'Source Mapping').map(sourceMappingFromRow);
-  const catalogueEvidence = sheetBody(workbook, 'Catalogue Evidence').map(catalogueEvidenceFromRow);
+  const connections = sheetBody(workbook, 'Connections').map(exchangeConnectionFromRow);
+  const sourceMapping = sheetBody(workbook, 'Source Mapping').map(exchangeSourceMappingFromRow);
+  const catalogueEvidence = sheetBody(workbook, 'Catalogue Evidence').map(exchangeCatalogueEvidenceFromRow);
   const metadata = metadataFromRows(sheetBody(workbook, 'Export Metadata'));
 
   assertMetadata(metadata, elements.length);

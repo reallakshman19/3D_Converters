@@ -14,7 +14,7 @@ function exchange({ complete = true } = {}) {
     sourceFormat: complete ? 'XLSX' : 'CSV_ELEMENTS_ONLY',
     completeExchange: complete,
     integrityStatus: complete ? 'DECLARED_NOT_REVERIFIED' : 'LIMITED_ELEMENTS_ONLY',
-    authority: { canonicalHash: complete ? 'sha256:canonical' : null },
+    authority: { canonicalHash: complete ? 'sha256:canonical' : null, datasetId: complete ? 'plant-a' : null },
     elements: [
       { canonicalId: 'CAN-1', line: 'L-100', tag: 'P-100-A' },
       { canonicalId: 'CAN-2', line: 'L-200', tag: 'P-200-A' },

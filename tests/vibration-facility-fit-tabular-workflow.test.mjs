@@ -59,6 +59,12 @@ function enrichmentCsv() {
   ].join('\n');
 }
 
+function stripVolatileExecution(workflow) {
+  return JSON.parse(JSON.stringify(workflow, (key, value) => (
+    key === 'executionId' || key === 'timestamp' ? undefined : value
+  )));
+}
+
 test('parsed exchange + CSV tables matches direct parsed-data facility workflow', () => {
   const exchange = parsedExchange();
   const operatingCases = parseVibrationOperatingCaseCsv(operatingCaseCsv());
@@ -78,7 +84,7 @@ test('parsed exchange + CSV tables matches direct parsed-data facility workflow'
   assert.equal(tabular.engineeringAuthority, 'NONE');
   assert.equal(tabular.screeningAuthorized, false);
   assert.equal(tabular.qualificationMode, 'benchmark');
-  assert.deepEqual(tabular.workflow, direct);
+  assert.deepEqual(stripVolatileExecution(tabular.workflow), stripVolatileExecution(direct));
   assert.deepEqual(tabular.imports, {
     topologyFormat: 'PARSED_EXCHANGE',
     topologySourceFileName: 'plant-a-3d-edit.xlsx',

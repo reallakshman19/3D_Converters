@@ -110,7 +110,9 @@ export function buildVibrationFacilityFitPlan(datasetInput = {}, options = {}) {
     calculationId: VIBRATION_FACILITY_FIT_CALCULATION_ID,
     qualificationMode,
     datasetSchema: dataset.schema,
-    datasetId: dataset.exchangeAuthority?.datasetId ?? null,
+    datasetId: items.find((item) => item.scenarioBinding?.datasetId)?.scenarioBinding.datasetId
+      ?? dataset.exchangeAuthority?.datasetId
+      ?? null,
     datasetExchangeIntegrityStatus: dataset.exchangeIntegrityStatus ?? null,
     items,
     counts: {

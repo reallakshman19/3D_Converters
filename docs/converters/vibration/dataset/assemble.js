@@ -32,6 +32,12 @@ function buildLines(exchange, operatingCases) {
   }));
 }
 
+function sortElementsByCanonicalId(elements = []) {
+  return [...elements].sort((left, right) => (
+    String(left?.canonicalId ?? '').localeCompare(String(right?.canonicalId ?? ''))
+  ));
+}
+
 function cloneCustodyValue(value) {
   if (Array.isArray(value)) return value.map(cloneCustodyValue);
   if (!value || typeof value !== 'object') return value;
@@ -91,7 +97,7 @@ export function assembleVibrationIntegrityDataset(input = {}, options = {}) {
     exchangeIntegrityStatus: exchange.integrityStatus,
     exchangeAuthority: cloneCustodyValue(exchange.authority),
     sourceFileName: exchange.sourceFileName ?? null,
-    elements: cloneCustodyValue(exchange.elements),
+    elements: cloneCustodyValue(sortElementsByCanonicalId(exchange.elements)),
     catalogueEvidence: cloneCustodyValue(exchange.catalogueEvidence ?? []),
     lines: lineRows,
     unassignedElementCanonicalIds,

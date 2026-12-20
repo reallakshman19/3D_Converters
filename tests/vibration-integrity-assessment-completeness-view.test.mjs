@@ -2,6 +2,10 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 
+const statusViewSource = fs.readFileSync(
+  new URL('../tabs/vibration-integrity-assessment-status-view.js', import.meta.url),
+  'utf8',
+);
 const viewSource = fs.readFileSync(
   new URL('../tabs/vibration-integrity-view.js', import.meta.url),
   'utf8',
@@ -15,7 +19,7 @@ test('FIT register completenessStatus remains subordinate to family EI assessmen
   assert.match(fitRegisterSource, /function completenessStatus\(status\)/u);
   assert.match(fitRegisterSource, /if \(calculatedStatus\(status\)\) return 'CALCULATED'/u);
   assert.match(viewSource, /<th>EI assessment status<\/th><th>FIT row state<\/th>/u);
-  assert.match(viewSource, /assessmentCompletenessCell\(matrix\)/u);
+  assert.match(viewSource, /renderVibrationAssessmentCompletenessCell\(matrix\)/u);
   assert.doesNotMatch(viewSource, /<th>FIT row state<\/th><th>Assessment completeness<\/th>/u);
   assert.doesNotMatch(
     viewSource,
@@ -25,9 +29,9 @@ test('FIT register completenessStatus remains subordinate to family EI assessmen
 
 test('family completeness is the primary visible result and remains fail-closed', () => {
   assert.match(viewSource, /Completeness is the primary assessment result/u);
-  assert.match(viewSource, /EI assessment completeness is primary/u);
-  assert.match(viewSource, /Family completion requires governed identification plus every required assessment/u);
-  assert.match(viewSource, /\['IDENTIFICATION_EVIDENCE_MISSING'\]/u);
+  assert.match(viewSource, /EI assessment completeness remains the primary engineering assessment result/u);
+  assert.match(viewSource, /supporting evidence until required mechanism coverage is complete/u);
+  assert.match(statusViewSource, /\['IDENTIFICATION_EVIDENCE_MISSING'\]/u);
   assert.match(viewSource, /FIT row state/u);
   assert.match(viewSource, /FIT status/u);
   assert.doesNotMatch(viewSource, /coverage:\s*state\./u);

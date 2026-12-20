@@ -74,6 +74,7 @@ function dataset(extra = []) {
     engineeringAuthority: 'NONE',
     screeningAuthorized: false,
     exchangeIntegrityStatus: 'DECLARED_NOT_REVERIFIED',
+    exchangeAuthority: { datasetId: 'plant-a' },
     lines: [{ line: 'L-100', elementCanonicalIds: ['CAN-1'] }],
     unassignedElementCanonicalIds: [],
     operatingCases: [{

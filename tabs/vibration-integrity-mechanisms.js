@@ -57,6 +57,7 @@ function contractAssessment(mechanism, contractSet) {
     implementationState: item.implementationState, resultState: item.resultState,
     facilityScopeId: item.applicability?.facilityScopeId ?? item.request?.facilityScopeId ?? null,
     readiness: item.readiness,
+    evidence: item.evidence ?? null,
   });
 }
 

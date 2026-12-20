@@ -59,6 +59,7 @@ const SIZE_GUARDED_MODULES = Object.freeze([
   'converters/vibration/aiv/aiv-flare-network-table-generator.js',
   'converters/vibration/aiv/aiv-flare-network-topology.js',
   'tabs/vibration-integrity-tab.js',
+  'tabs/vibration-integrity-actions.js',
   'tabs/vibration-integrity-view.js',
   'tabs/vibration-integrity-detail-view.js',
   'tabs/vibration-aiv-input-model.js',

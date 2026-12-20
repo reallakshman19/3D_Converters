@@ -129,12 +129,12 @@ test('Engineering Basis exposes adopted FIT method, errata disposition and proje
   assert.deepEqual(FIT_SOURCE_BASIS_EVIDENCE.officialErrata.corrections.map((item) => item.flowchart), ['T2-5', 'T2-8']);
   assert.equal(FIT_SOURCE_BASIS_EVIDENCE.projectBasis.productReferenceMethod, 'CONFIRMED');
   assert.equal(FIT_SOURCE_BASIS_EVIDENCE.projectBasis.externalProjectOrClientAdoption, 'PROJECT_SPECIFIC_CONFIRMATION_REQUIRED');
-  assert.equal(FIT_SOURCE_BASIS_EVIDENCE.authority.screeningAuthority, 'NOT_AUTHORIZED');
+  assert.equal(FIT_SOURCE_BASIS_EVIDENCE.authority.screeningAuthority, 'AUTHORIZED_BOUNDED');
   const html = renderVibrationIntegrityInputArea(inputState('engineering'));
   assert.match(html, /T2\.2 Flow Induced Turbulence/u);
   assert.match(html, /REVIEWED_NOT_APPLICABLE_TO_FIT_T2_2/u);
   assert.match(html, /PROJECT_SPECIFIC_CONFIRMATION_REQUIRED/u);
-  assert.match(html, /benchmark\/reference status is not screening or design authority/iu);
+  assert.match(html, /qualified for the declared bounded SCREENING scope only; design authority remains false/iu);
   assert.match(html, /Effective-support span/u);
 });
 
