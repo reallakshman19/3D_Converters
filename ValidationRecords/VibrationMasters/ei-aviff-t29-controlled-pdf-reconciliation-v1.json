@@ -1,0 +1,92 @@
+{
+  "schema": "VibrationMasterControlledPdfReconciliation.v1",
+  "masterId": "EI_AVIFF.T2.9.QUALIFIED.v1",
+  "methodId": "VIB.CAVITATION.FLASHING",
+  "controlledSource": {
+    "repository": "reallaksh19/Common",
+    "commit": "fb549185b9b27edc2379734240320a85c5bef9f6",
+    "path": "EI - AVIFF Guidelines 2nd Edition.pdf",
+    "gitBlobSha1": "sha1:9d3eccc56429411e17c07a579bdebbd13cb0bdc5",
+    "sizeBytes": 10348594,
+    "section": "T2.9",
+    "printedPage": 69,
+    "pdfPage": 77,
+    "executionMethod": "PYMUPDF_TEXT_AND_RENDERED_PNG_VERIFIED",
+    "status": "RECONCILED_COMPLETE"
+  },
+  "reconciledConflicts": [
+    {
+      "id": "T29-REC-FL-BALL",
+      "resolution": "CONFIRMED_FROM_CONTROLLED_PDF_PAGE_77",
+      "authoritativeValue": { "valveType": "Ball", "FL": 0.6 },
+      "supersededSynthesis": "Full-bore Ball=0.50 / V-notch=0.75 rejected (not in EI AVIFF 2nd Ed. T2.9.2)."
+    },
+    {
+      "id": "T29-REC-FL-BUTTERFLY",
+      "resolution": "CONFIRMED_FROM_CONTROLLED_PDF_PAGE_77",
+      "authoritativeValue": { "valveType": "Butterfly", "FL": 0.62 },
+      "supersededSynthesis": "Concentric/high-performance variant rows rejected (not in EI AVIFF 2nd Ed. T2.9.2)."
+    },
+    {
+      "id": "T29-REC-FL-GLOBE",
+      "resolution": "CONFIRMED_FROM_CONTROLLED_PDF_PAGE_77",
+      "authoritativeValue": { "valveType": "Globe", "FL": 0.9 },
+      "supersededSynthesis": "Generic Globe=0.9 confirmed as the sole EI T2.9.2 entry."
+    },
+    {
+      "id": "T29-REC-FL-GATE",
+      "resolution": "CONFIRMED_FROM_CONTROLLED_PDF_PAGE_77",
+      "authoritativeValue": { "valveType": "Gate", "FL": 0.6 },
+      "supersededSynthesis": "Omission in synthesis document superseded by EI T2.9.2 table."
+    },
+    {
+      "id": "T29-REC-EQ-PRESSURE-DROP",
+      "resolution": "CONFIRMED_FROM_CONTROLLED_PDF_PAGE_77",
+      "authoritativeFormula": {
+        "valve": "delta = FL^2 * (P1 - 0.96 * Pv)",
+        "nonValve": "delta = P1 - Pv"
+      },
+      "supersededSynthesis": "FF = 0.96 - 0.28 * sqrt(Pv/Pc) rejected (not in EI AVIFF 2nd Ed. T2.9.2)."
+    },
+    {
+      "id": "T29-REC-SIGMA",
+      "resolution": "CONFIRMED_ABSENT_IN_EI_T29",
+      "authoritativeDecision": "EI T2.9 Flowchart T2-9 uses (P1 - P2)/delta >= 1 directly instead of sigma."
+    },
+    {
+      "id": "T29-REC-KC",
+      "resolution": "CONFIRMED_ABSENT_IN_EI_T29",
+      "authoritativeDecision": "Kc = 0.80 * FL^2 is not used by EI AVIFF 2nd Ed. Flowchart T2-9."
+    },
+    {
+      "id": "T29-REC-BRANCHES",
+      "resolution": "CONFIRMED_FROM_FLOWCHART_T2_9_PNG",
+      "authoritativeFlowchart": {
+        "step1": "Is (P1 - P2) / delta >= 1?",
+        "step1No": { "regime": "NO_CAVITATION_OR_FLASHING", "lof": 0.0 },
+        "step1YesStep2": "Is P2 >= Pv?",
+        "step2Yes": { "regime": "CAVITATION", "lof": 0.7 },
+        "step2No": { "regime": "FLASHING", "lof": 1.0 }
+      },
+      "supersededSynthesis": "Synthesis LOF {1.00, 1.00, 0.50, 0.20} rejected against Flowchart T2-9 {0.0, 0.7, 1.0}."
+    },
+    {
+      "id": "T29-REC-PRESSURE-BASIS",
+      "resolution": "CONFIRMED_FROM_CONTROLLED_PDF_PAGE_77",
+      "authoritativeRule": "P1, P2, Pv declared in Pa (absolute physical basis so P2 >= Pv and 0.96*Pv remain thermodynamically consistent; gauge units require explicit atmospheric reference)."
+    }
+  ],
+  "extentOfExcitation": {
+    "section": "T2.9.1",
+    "rule": "Apply main line LOF to pipework up to two partial or full pipe supports both upstream and downstream of flow discontinuity (excluding spring hangers or constant load supports)."
+  },
+  "appendixA": {
+    "A1": 20,
+    "A2": 20,
+    "A3": 20,
+    "A4": 20,
+    "A5": 20,
+    "total": 100,
+    "disposition": "QUALIFIED_FOR_SCREENING_PROMOTION"
+  }
+}

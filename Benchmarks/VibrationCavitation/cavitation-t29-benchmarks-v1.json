@@ -1,0 +1,55 @@
+{
+  "schema": "T29QualificationBenchmarks.v1",
+  "methodId": "VIB.CAVITATION.FLASHING",
+  "reconciliationReceipt": "ValidationRecords/VibrationMasters/ei-aviff-t29-controlled-pdf-reconciliation-v1.json",
+  "eitLine12": {
+    "source": "Energy-Institute-AVIFF---Worked-Examples.eit (Line 12)",
+    "rid": "12",
+    "caf": 0,
+    "caf_data": [{ "lvp": "2", "dsp": "6.5", "usp": "6.5", "itype": "Globe", "itag": "FCV1002" }],
+    "expected": { "fl": 0.9, "deltaPa": 370980, "ratio": 0.0, "regime": "NO_CAVITATION_OR_FLASHING", "lof": 0.0 }
+  },
+  "valveFactors": [
+    { "valveType": "Ball", "fl": 0.6 },
+    { "valveType": "Butterfly", "fl": 0.62 },
+    { "valveType": "Globe", "fl": 0.9 },
+    { "valveType": "Gate", "fl": 0.6 }
+  ],
+  "cases": [
+    {
+      "id": "T29-ARITH-GLOBE-PA",
+      "input": { "pressureDropSource": "VALVE", "valveType": "Globe", "upstreamPressure": 13789500, "downstreamPressure": 13000000, "vapourPressure": 152926, "pressureUnit": "Pa" },
+      "expected": { "deltaPa": 11050579.7424, "regime": "NO_CAVITATION_OR_FLASHING", "lof": 0.0 }
+    },
+    {
+      "id": "T29-JUST-BELOW-CRITERION",
+      "input": { "pressureDropSource": "VALVE", "valveType": "Globe", "upstreamPressure": 6.5, "downstreamPressure": 2.79021, "vapourPressure": 2.0, "pressureUnit": "bara" },
+      "expected": { "regime": "NO_CAVITATION_OR_FLASHING", "lof": 0.0 }
+    },
+    {
+      "id": "T29-EXACT-CRITERION-EQUALITY",
+      "input": { "pressureDropSource": "VALVE", "valveType": "Globe", "upstreamPressure": 6.5, "downstreamPressure": 2.7902, "vapourPressure": 2.0, "pressureUnit": "bara" },
+      "expected": { "regime": "CAVITATION", "lof": 0.7 }
+    },
+    {
+      "id": "T29-CAVITATION-MID",
+      "input": { "pressureDropSource": "VALVE", "valveType": "Globe", "upstreamPressure": 6.5, "downstreamPressure": 2.5, "vapourPressure": 2.0, "pressureUnit": "bara" },
+      "expected": { "regime": "CAVITATION", "lof": 0.7 }
+    },
+    {
+      "id": "T29-EXACT-P2-EQUALS-PV",
+      "input": { "pressureDropSource": "VALVE", "valveType": "Globe", "upstreamPressure": 6.5, "downstreamPressure": 2.0, "vapourPressure": 2.0, "pressureUnit": "bara" },
+      "expected": { "regime": "CAVITATION", "lof": 0.7 }
+    },
+    {
+      "id": "T29-FLASHING-VALVE",
+      "input": { "pressureDropSource": "VALVE", "valveType": "Globe", "upstreamPressure": 6.5, "downstreamPressure": 1.5, "vapourPressure": 2.0, "pressureUnit": "bara" },
+      "expected": { "regime": "FLASHING", "lof": 1.0 }
+    },
+    {
+      "id": "T29-FLASHING-RESTRICTION",
+      "input": { "pressureDropSource": "RESTRICTION", "upstreamPressure": 6.5, "downstreamPressure": 1.5, "vapourPressure": 2.0, "pressureUnit": "bara" },
+      "expected": { "deltaPa": 450000, "regime": "FLASHING", "lof": 1.0 }
+    }
+  ]
+}

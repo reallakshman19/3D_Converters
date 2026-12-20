@@ -37,6 +37,14 @@ export {
   buildEiAviffSbcT3QualifiedRegistry,
 } from './ei-aviff-sbc-t3-qualified.js';
 export {
+  EI_AVIFF_T29_QUALIFIED_MASTER_ID,
+  EI_AVIFF_T29_QUALIFIED_SOURCE,
+  EI_T29_VALVE_RECOVERY_FACTORS,
+  buildEiAviffT29QualifiedRegistry,
+  listT29ValveTypes,
+  resolveT29ValveRecoveryFactor,
+} from './ei-aviff-t29-qualified.js';
+export {
   EI_APPENDIX_B_DEFAULT_USE_POLICY,
   EI_AVIFF_APPENDIX_B_MASTER_IDS,
   EI_AVIFF_APPENDIX_B_SOURCE,
