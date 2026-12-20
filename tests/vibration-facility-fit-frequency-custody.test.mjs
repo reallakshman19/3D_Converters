@@ -98,17 +98,19 @@ test('VIB-M5-FN01: absence of natural frequency does not block the standard FIT 
   assert.equal(result.request.inputs.naturalFrequency, undefined);
 });
 
-test('VIB-M5-FN02: supplied natural frequency requires provenance identity before request creation', () => {
+test('VIB-M5-FN02: frequency without provenance is not used, standard FIT still runs (audit F02)', () => {
   const result = planItem([row(P.NATURAL_FREQUENCY, 2, {
     unit: 'Hz', source: 'USER-ENTRY', caseId: 'NORMAL',
   })]);
-  assert.equal(result.status, 'NOT_READY');
-  assert.equal(result.request, null);
+  assert.equal(result.status, 'READY');
+  assert.equal(result.request.inputs.naturalFrequency, undefined);
+  assert(result.provenanceWarnings.some((w) => w.code === 'NATURAL_FREQUENCY_PROVENANCE_INCOMPLETE'));
+  assert(result.reasons.includes('ENGINEERING_BASIS_PROVENANCE_INCOMPLETE'));
   assert.equal(result.engineeringBasis.frequency.state, 'INCOMPLETE');
   assert(result.engineeringBasis.frequency.missing.includes('naturalFrequency.sourceRevision'));
   assert(result.engineeringBasis.frequency.missing.includes('naturalFrequency.recordId'));
   assert(result.engineeringBasis.frequency.missing.includes('naturalFrequency.status'));
-  assert(result.reasons.includes('NATURAL_FREQUENCY_PROVENANCE_INCOMPLETE'));
+  assert(result.engineeringBasis.reasons.includes('NATURAL_FREQUENCY_PROVENANCE_INCOMPLETE'));
 });
 
 test('VIB-M5-FN03: non-positive supplied natural frequency fails at facility readiness', () => {
@@ -140,15 +142,15 @@ test('VIB-M5-FN05: complete global natural frequency is used only when case-spec
   assert.equal(result.request.inputs.naturalFrequency, 2.1);
 });
 
-test('VIB-M5-FN06: incomplete case-specific evidence shadows a complete global value and fails closed', () => {
+test('VIB-M5-FN06: incomplete case-specific evidence shadows a complete global value; standard-only FIT runs', () => {
   const result = planItem([
     completeFrequency(2.1),
     row(P.NATURAL_FREQUENCY, 2.8, {
       unit: 'Hz', source: 'CASE-ENTRY', caseId: 'NORMAL',
     }),
   ]);
-  assert.equal(result.status, 'NOT_READY');
-  assert.equal(result.request, null);
+  assert.equal(result.status, 'READY');
+  assert.equal(result.request.inputs.naturalFrequency, undefined, 'neither the shadowed global nor the unprovenanced value is used');
   assert.equal(result.engineeringBasis.frequency.selection, 'CASE_SPECIFIC');
   assert.equal(result.engineeringBasis.frequency.observed.value, 2.8);
   assert.equal(result.engineeringBasis.frequency.resolved, null);

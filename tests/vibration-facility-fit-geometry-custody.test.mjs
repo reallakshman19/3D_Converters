@@ -98,36 +98,42 @@ test('G01 dataset preserves exact exchange geometry custody needed by planning',
   assert.deepEqual(dataset.catalogueEvidence[0].sourceReference, record.sourceReference);
 });
 
-test('G02 NOMINAL without same-id catalogue evidence is NOT_READY with no request', () => {
+// Audit F02: missing catalogue custody is a provenance warning. The explicit OD/WT
+// still calculate; catalogue authority is never claimed.
+function assertNoCatalogueCustody(item, field) {
+  assert.equal(item.status, 'READY', JSON.stringify(item));
+  assert.equal(item.request.inputs.outsideDiameter, 168.3);
+  assert.equal(item.engineeringBasis.geometry.catalogueRecordId, null);
+  assert.equal(item.engineeringBasis.geometry.geometrySource, null);
+  assert.equal(item.engineeringBasis.provenanceState, 'INCOMPLETE');
+  assert(item.provenanceWarnings.some((w) => w.field === field && w.code === 'GEOMETRY_PROVENANCE_INCOMPLETE'), field);
+}
+
+test('G02 NOMINAL without same-id catalogue evidence calculates with a custody warning', () => {
   const { item } = planFromExchange(completeExchange());
-  assert.equal(item.status, 'NOT_READY');
-  assert.equal(item.request, null);
-  assert(item.missing.includes('catalogueEvidence'));
-  assert(item.reasons.includes('NOMINAL_GEOMETRY_CATALOGUE_CUSTODY_REQUIRED'));
+  assertNoCatalogueCustody(item, 'catalogueEvidence');
+  assert(item.engineeringBasis.reasons.includes('NOMINAL_GEOMETRY_CATALOGUE_CUSTODY_REQUIRED'));
 });
 
-test('G03 incomplete nominal catalogue identity fails closed', () => {
+test('G03 incomplete nominal catalogue identity never establishes custody', () => {
   for (const field of ['authority', 'catalogueId', 'catalogueVersion', 'catalogueHash', 'recordId', 'recordHash']) {
     const { item } = planFromExchange(completeExchange({
       catalogueEvidence: [catalogueRecord({ [field]: '' })],
     }));
-    assert.equal(item.status, 'NOT_READY', field);
-    assert(item.invalid.includes(`catalogueEvidence.${field}`), field);
+    assertNoCatalogueCustody(item, `catalogueEvidence.${field}`);
   }
   const { item } = planFromExchange(completeExchange({
     catalogueEvidence: [catalogueRecord({ sourceReference: null })],
   }));
-  assert.equal(item.status, 'NOT_READY');
-  assert(item.invalid.includes('catalogueEvidence.sourceReference'));
+  assertNoCatalogueCustody(item, 'catalogueEvidence.sourceReference');
 });
 
-test('G04 Elements/Catalogue authority mismatch fails closed', () => {
+test('G04 Elements/Catalogue authority mismatch is reported and never establishes custody', () => {
   const { item } = planFromExchange(completeExchange({
     catalogueEvidence: [catalogueRecord({ authority: 'OTHER-CATALOGUE' })],
   }));
-  assert.equal(item.status, 'NOT_READY');
-  assert(item.invalid.includes('catalogueEvidence.authority'));
-  assert(item.reasons.includes('NOMINAL_GEOMETRY_CATALOGUE_AUTHORITY_MISMATCH'));
+  assertNoCatalogueCustody(item, 'catalogueEvidence.authority');
+  assert(item.engineeringBasis.reasons.includes('NOMINAL_GEOMETRY_CATALOGUE_AUTHORITY_MISMATCH'));
 });
 
 test('G05 exact nominal catalogue custody permits existing M5 readiness without changing dimensions', () => {
@@ -140,16 +146,15 @@ test('G05 exact nominal catalogue custody permits existing M5 readiness without 
   assert.equal(item.engineeringBasis.authority.designAuthority, false);
 });
 
-test('G06 limited Elements-only exchange cannot establish NOMINAL catalogue custody', () => {
+test('G06 limited Elements-only exchange cannot establish NOMINAL catalogue custody (calculates with warning)', () => {
   const exchange = {
     ...completeExchange(),
     completeExchange: false,
     integrityStatus: VIBRATION_TABLE_EXCHANGE_INTEGRITY.LIMITED_ELEMENTS_ONLY,
   };
   const { item } = planFromExchange(exchange, 'NOMINAL', { allowLimitedExchange: true });
-  assert.equal(item.status, 'NOT_READY');
-  assert.equal(item.request, null);
-  assert(item.reasons.includes('NOMINAL_GEOMETRY_COMPLETE_EXCHANGE_REQUIRED'));
+  assertNoCatalogueCustody(item, 'catalogueEvidence');
+  assert(item.engineeringBasis.reasons.includes('NOMINAL_GEOMETRY_COMPLETE_EXCHANGE_REQUIRED'));
 });
 
 test('G07 DN and schedule remain descriptors and never populate or modify explicit dimensions', () => {

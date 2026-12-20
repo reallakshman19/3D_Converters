@@ -91,9 +91,13 @@ test('support stiffness is deterministically derived from span boundaries instea
     densityKgM3: 965.96,
     massFlowKgS: 150000 / 3600,
     fluidVelocityMS: 4.2,
+    // The fixture's velocity and mass flow disagree (4.2 vs 0.36 m/s); audit F05
+    // requires the governing basis to be explicit. VELOCITY keeps the original basis.
+    flowBasis: 'VELOCITY',
     naturalFrequencyHz: 4,
   });
   assert.equal(result.ok, true, JSON.stringify(result));
+  assert.equal(result.hydraulics.continuity.state, 'CONFLICT_USER_SELECTED_BASIS');
   assert.equal(result.support.stiffness, 'MEDIUM_STIFF');
   assert.equal(result.support.category, 'MEDIUM_STIFF');
   assert.equal(result.advancedEligibility.reason, 'SUPPORT_NOT_FLEXIBLE');

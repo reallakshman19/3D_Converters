@@ -124,6 +124,7 @@ function notAssessedRow(item) {
     missing: Object.freeze([...(item.missing ?? [])]),
     invalid: Object.freeze([...(item.invalid ?? [])]),
     reasons: Object.freeze([...(item.reasons ?? [])]),
+    provenanceWarnings: Object.freeze([...(item.provenanceWarnings ?? [])]),
     sourceTrace: item.sourceTrace ?? null,
     centralResult: null,
   };
@@ -158,6 +159,7 @@ function calculatedRow(item, centralResult, qualificationMode, scenarioExecution
     qualification: centralResult.qualification,
     qualificationCoverage: centralResult.evidence?.qualificationCoverage ?? null,
     screeningCandidate: centralResult.evidence?.screeningCandidate ?? null,
+    provenanceWarnings: Object.freeze([...(item.provenanceWarnings ?? [])]),
     scenarioExecutionBasis,
     sourceTrace: item.sourceTrace ?? null,
     centralResult,
@@ -204,6 +206,7 @@ export function executeVibrationFacilityFitPlan(planInput = {}, options = {}) {
   const calculationFailed = rows.filter((row) => row.status === 'CALCULATION_FAILED').length;
   const notAssessed = rows.filter((row) => row.status === 'NOT_ASSESSED_DATA_INCOMPLETE').length;
   const screening = qualificationMode === 'screening';
+  const provenanceIncomplete = rows.filter((row) => row.provenanceWarnings?.length).length;
 
   return deepFreeze({
     schema: VIBRATION_FACILITY_FIT_RESULT_SCHEMA,
@@ -229,6 +232,11 @@ export function executeVibrationFacilityFitPlan(planInput = {}, options = {}) {
         code: 'FACILITY_ROWS_NOT_ASSESSED',
         message: 'One or more FIT facility rows were not assessed because required input data were incomplete.',
         details: { count: notAssessed },
+      }] : []),
+      ...(provenanceIncomplete ? [{
+        code: 'FACILITY_ROWS_PROVENANCE_INCOMPLETE',
+        message: 'One or more FIT rows have incomplete engineering-basis provenance; numbers were calculated and the gaps are listed per row.',
+        details: { count: provenanceIncomplete },
       }] : []),
       ...(calculationFailed ? [{
         code: 'FACILITY_CALCULATION_FAILURES',

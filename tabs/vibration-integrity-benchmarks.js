@@ -165,14 +165,16 @@ function enrichmentRows(caseData, identity) {
     enrichmentRow(caseData, identity, 'WALL_THICKNESS', input.wt, 'NUMBER', 'm'),
     enrichmentRow(caseData, identity, 'MAX_UNSUPPORTED_SPAN', input.span, 'NUMBER', 'm'),
     enrichmentRow(caseData, identity, 'MAXIMUM_SPAN_BETWEEN_EFFECTIVE_SUPPORTS', input.span, 'NUMBER', 'm'),
-    enrichmentRow(caseData, identity, 'WALL_BASIS', 'AS_BUILT', 'STRING'),
-    enrichmentRow(caseData, identity, 'SPAN_DETERMINATION_METHOD', 'LINE_WALK_EFFECTIVE_SUPPORTS', 'STRING'),
-    enrichmentRow(caseData, identity, 'SUPPORT_EVIDENCE_STATUS', 'EFFECTIVE_SUPPORTS_CONFIRMED', 'STRING'),
+    // Audit F03: benchmark provenance is BENCHMARK_REFERENCE ("as stated in the
+    // worked example"), never an as-built / line-walk field confirmation. Density
+    // and velocity are the operating values the worked example states.
+    enrichmentRow(caseData, identity, 'WALL_BASIS', 'BENCHMARK_REFERENCE', 'STRING'),
+    enrichmentRow(caseData, identity, 'SPAN_DETERMINATION_METHOD', 'BENCHMARK_REFERENCE', 'STRING'),
+    enrichmentRow(caseData, identity, 'SUPPORT_EVIDENCE_STATUS', 'BENCHMARK_REFERENCE', 'STRING'),
     enrichmentRow(caseData, identity, 'FIT_DENSITY_BASIS', 'ACTUAL', 'STRING', '', identity.caseId),
     ...(input.velocity !== undefined
       ? [enrichmentRow(caseData, identity, 'FIT_VELOCITY_BASIS', 'ACTUAL', 'STRING', '', identity.caseId)]
       : []),
-    enrichmentRow(caseData, identity, 'FIT_OPERATING_SCENARIO_COHERENT', true, 'BOOLEAN', '', identity.caseId),
   ];
   if (input.id !== undefined) {
     rows.push(enrichmentRow(caseData, identity, 'INSIDE_DIAMETER', input.id, 'NUMBER', 'm'));
