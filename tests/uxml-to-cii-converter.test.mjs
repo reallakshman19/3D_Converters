@@ -476,9 +476,9 @@ test('WT01_C2 editor export: every component placed; spring blocks by default', 
   const r = convertUxmlToPsiXml(doc, { sourceName: 'WT01_C2.uxml', allowUnwrittenSprings: true });
   assert.equal(r.releaseBlocked, false);
   assert.deepEqual(r.summary, { components: 36, placedComponents: 36, branches: 4, rows: 52, numberedRows: 31, restraints: 11, errors: 0, warnings: 8 });
-  assert.ok(r.diagnostics.some((d) => d.code === 'UXML_CII_AXES_NOT_STATED')); // the editor does not write header.axes yet
   // Warnings name what is not carried in full: olet export, olet + 2 gasket weights, the spring, insulation density.
-  assert.deepEqual(r.diagnostics.map((d) => d.code).sort(), ['UXML_CII_INSULATION_DENSITY_REPLACED', 'UXML_CII_MATERIAL_GENERIC', 'UXML_CII_OLET_READ_FROM_EP1_EP2', 'UXML_CII_RESTRAINT_KIND_NOT_WRITTEN',
+  // The editor does not state the vertical axis (header.axes) yet.
+  assert.deepEqual(r.diagnostics.map((d) => d.code).sort(), ['UXML_CII_AXES_NOT_STATED', 'UXML_CII_INSULATION_DENSITY_REPLACED', 'UXML_CII_MATERIAL_GENERIC', 'UXML_CII_OLET_READ_FROM_EP1_EP2', 'UXML_CII_RESTRAINT_KIND_NOT_WRITTEN',
     'UXML_CII_WEIGHT_NOT_CARRIED', 'UXML_CII_WEIGHT_NOT_CARRIED', 'UXML_CII_WEIGHT_NOT_CARRIED']);
   assert.equal((r.xmlText.match(/<MaterialNumber>1<\/MaterialNumber>/g) || []).length, 4);
   const traced = new Set(r.trace.map((x) => x.uxmlId));
