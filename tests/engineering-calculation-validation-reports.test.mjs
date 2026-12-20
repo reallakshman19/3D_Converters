@@ -30,6 +30,7 @@ const EXPECTED_CASES = Object.freeze({
   'RELIEF.GAS.REACTION_FORCE': 4,
   'RELIEF.LIQUID.REACTION_FORCE': 3,
   'PIPE.BRANCH.REINFORCEMENT': 27,
+  'PIPE.EXTERNAL_PRESSURE.CHECK': 57,
   'FLANGE.LEAKAGE.CHECK': 13,
 });
 
@@ -109,7 +110,7 @@ test('catalog shows a validation icon beside each calc that has a report, and a 
 });
 
 test('docs mirror carries the validation runtime, console wiring and the benchmark fixtures', () => {
-  const suiteFiles = ['units', 'api610', 'api617', 'branch-reinforcement', 'flange-gre', 'flange-ug44', 'nema-sm23', 'relief-gas', 'relief-liquid', 'flange-leakage-nc3658'];
+  const suiteFiles = ['units', 'api610', 'api617', 'branch-reinforcement', 'external-pressure', 'flange-gre', 'flange-ug44', 'nema-sm23', 'relief-gas', 'relief-liquid', 'flange-leakage-nc3658'];
   const files = [
     'converters/engineering-calculations/validation/index.js',
     'converters/engineering-calculations/validation/runner.js',
