@@ -1,0 +1,74 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import test from 'node:test';
+import {
+  T28_CLOSURE_VALVE_COEFFICIENTS,
+  T28_OPERATION_CASES,
+  calculateT28SurgeMomentum,
+} from '../converters/vibration/transients/index.js';
+
+const ROOT = new URL('../', import.meta.url);
+const BENCH = JSON.parse(fs.readFileSync(new URL('../Benchmarks/VibrationSurge/surge-t28-benchmarks-v1.json', import.meta.url), 'utf8'));
+
+test('T2.8 modules stay under 300 lines, use named exports, and match docs mirrors', () => {
+  for (const rel of [
+    'converters/vibration/transients/limit-force.js',
+    'converters/vibration/transients/liquid-closure.js',
+    'converters/vibration/transients/liquid-opening.js',
+    'converters/vibration/transients/calculate-t28.js',
+    'converters/vibration/transients/index.js',
+  ]) {
+    const src = fs.readFileSync(new URL(rel, ROOT), 'utf8');
+    const doc = fs.readFileSync(new URL(`docs/${rel}`, ROOT), 'utf8');
+    assert.equal(src, doc, `${rel} out of sync with docs/${rel}`);
+    assert(src.split(/\r?\n/u).length < 300, `${rel} exceeds 300 lines`);
+    assert.equal(/\bexport\s+default\b/u.test(src), false, `${rel} uses forbidden default export`);
+  }
+});
+
+test('KS-PR-CAL-0090 Cases I-IX match all intermediate and LOF values to 1e-11', () => {
+  assert.deepEqual(T28_OPERATION_CASES, ['DRY_GAS_CLOSURE', 'DRY_GAS_OPENING', 'LIQUID_CLOSURE', 'LIQUID_OPENING']);
+  assert.equal(Object.keys(T28_CLOSURE_VALVE_COEFFICIENTS).length, 5);
+  for (const c of BENCH.kscal90Cases) {
+    const res = calculateT28SurgeMomentum(c.input);
+    assert.equal(res.ok, true, c.id);
+    for (const [k, exp] of Object.entries(c.expected)) {
+      assert(Math.abs(res[k] - exp) < 1e-11, `${c.id}.${k}: ${res[k]} != ${exp}`);
+    }
+  }
+});
+
+test('Veridian .eit Lines 7, 8, and 12 reproduce exact LOF to 1e-13 and Dry Gas Closure returns 0.0', () => {
+  for (const line of BENCH.eitLines) {
+    const res = calculateT28SurgeMomentum(line.input);
+    assert.equal(res.ok, true, line.id);
+    assert(Math.abs(res.lof - line.expectedLof) < 1e-13, `${line.id}: ${res.lof} != ${line.expectedLof}`);
+  }
+  const gasClose = calculateT28SurgeMomentum({ operationCase: 'DRY_GAS_CLOSURE' });
+  assert.equal(gasClose.ok, true);
+  assert.equal(gasClose.lof, 0);
+});
+
+test('Flowchart T2-7 gates: Lup > 100 m, Fmax0 < 1 kN, Ptotal > Pdes, Unknown 1s/in rule, and Tclose > 30 s', () => {
+  const baseClose = { ...BENCH.kscal90Cases[2].input };
+  const lupGt100 = calculateT28SurgeMomentum({ ...baseClose, upstreamLengthM: 100.1 });
+  assert.equal(lupGt100.lof, 1.0);
+  assert.equal(lupGt100.branch, 'UPSTREAM_LENGTH_GT_100M_DETAILED_SURGE');
+
+  const smallF = calculateT28SurgeMomentum({ ...baseClose, velocityMS: 0.01, massFlowKgS: undefined });
+  assert.equal(smallF.lof, 0.0);
+  assert.equal(smallF.branch, 'INITIAL_FORCE_LT_1KN');
+
+  const overDesign = calculateT28SurgeMomentum({ ...baseClose, designPressurePa: 18000000 });
+  assert.equal(overDesign.lof, 1.0);
+  assert.equal(overDesign.branch, 'PTOTAL_EXCEEDS_PIPING_DESIGN_PRESSURE');
+
+  const over30 = calculateT28SurgeMomentum({ ...baseClose, closureTimeS: 30.1 });
+  assert.equal(over30.ok, false);
+  assert.equal(over30.errors[0].code, 'T28_CLOSURE_TIME_EXCEEDS_30S');
+
+  const unknownRule = calculateT28SurgeMomentum({ ...baseClose, valveType: 'UNKNOWN', closureTimeS: null, assumeUnknownValveDefaults: true });
+  assert.equal(unknownRule.ok, true);
+  assert.equal(unknownRule.valveType, 'Globe');
+  assert(Math.abs(unknownRule.closureTimeS - (219.1 / 25.4)) < 1e-12);
+});

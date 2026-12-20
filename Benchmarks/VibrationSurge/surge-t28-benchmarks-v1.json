@@ -1,0 +1,54 @@
+{
+  "schema": "T28SurgeMomentumBenchmarks.v1",
+  "methodId": "VIB.SURGE.MOMENTUM",
+  "reconciliationReceipt": "ValidationRecords/VibrationMasters/ei-aviff-t28-controlled-pdf-reconciliation-v1.json",
+  "kscal90Cases": [
+    {
+      "id": "KS-CAL-0090-CASE-I-DRY-GAS-STD",
+      "input": { "operationCase": "DRY_GAS_OPENING", "massFlowKgS": 14.86, "gamma": 1.33, "upstreamTemperatureK": 410, "molecularWeightKgPerKmol": 21.75, "outsideDiameterMm": 114.3, "wallThicknessMm": 6.0198, "schedule40ThicknessMm": 6.0198, "supportStiffness": "MEDIUM_STIFF" },
+      "expected": { "peakForceKn": 6.285632345932449, "limitForceKn": 1.0613347513992295, "lof": 5.9223843727397725 }
+    },
+    {
+      "id": "KS-CAL-0090-CASE-III-DRY-GAS-SCH80",
+      "input": { "operationCase": "DRY_GAS_OPENING", "massFlowKgS": 14.86, "gamma": 1.33, "upstreamTemperatureK": 410, "molecularWeightKgPerKmol": 21.75, "outsideDiameterMm": 114.3, "wallThicknessMm": 8.5598, "schedule40ThicknessMm": 6.0198, "supportStiffness": "MEDIUM_STIFF" },
+      "expected": { "peakForceKn": 6.285632345932449, "limitForceKn": 1.3843899116879474, "lof": 4.540362720693735 }
+    },
+    {
+      "id": "KS-CAL-0090-CASE-IV-LIQ-CLOSE-BUTTERFLY",
+      "input": { "operationCase": "LIQUID_CLOSURE", "densityKgM3": 1064.4, "massFlowKgS": 102.63, "outsideDiameterMm": 219.1, "wallThicknessMm": 6.35, "schedule40ThicknessMm": 8.178799999999999, "closureTimeS": 8, "upstreamPressurePa": 21950000, "bulkModulusPa": 2340000000, "youngsModulusPa": 180000000000, "upstreamLengthM": 10, "valveType": "Butterfly", "isDownstreamOfPump": true, "designPressurePa": 43100000, "pumpShutInPressurePa": 40400000, "supportStiffness": "MEDIUM_STIFF" },
+      "expected": { "speedOfSoundMS": 1482.375115647842, "initialPressureSurgePa": 4546981.399036861, "initialForceKn": 152.136158118938, "phi": -0.634625, "closureAdjustedSurgePa": 19474.881060598625, "pTotalPa": 18469474.8810606, "peakForceKn": 0.6516045095346836, "limitForceKn": 6.446418679166172, "lof": 0.10108007902753333 }
+    },
+    {
+      "id": "KS-CAL-0090-CASE-V-LIQ-CLOSE-GATE",
+      "input": { "operationCase": "LIQUID_CLOSURE", "densityKgM3": 1064.4, "massFlowKgS": 102.63, "outsideDiameterMm": 219.1, "wallThicknessMm": 20.6248, "schedule40ThicknessMm": 8.178799999999999, "closureTimeS": 8, "upstreamPressurePa": 21950000, "bulkModulusPa": 2340000000, "youngsModulusPa": 180000000000, "upstreamLengthM": 10, "valveType": "Gate", "isDownstreamOfPump": true, "designPressurePa": 43100000, "pumpShutInPressurePa": 40400000, "supportStiffness": "MEDIUM_STIFF" },
+      "expected": { "speedOfSoundMS": 1482.6051680332394, "closureAdjustedSurgePa": 30643.7847548747, "limitForceKn": 17.495150551485093, "lof": 0.04351352764503803 }
+    },
+    {
+      "id": "KS-CAL-0090-CASE-VI-LIQ-CLOSE-GLOBE",
+      "input": { "operationCase": "LIQUID_CLOSURE", "densityKgM3": 1064.4, "massFlowKgS": 102.63, "outsideDiameterMm": 219.1, "wallThicknessMm": 20.6248, "schedule40ThicknessMm": 8.178799999999999, "closureTimeS": 8, "upstreamPressurePa": 21950000, "bulkModulusPa": 2340000000, "youngsModulusPa": 180000000000, "upstreamLengthM": 10, "valveType": "Globe", "isDownstreamOfPump": false, "designPressurePa": 43100000, "supportStiffness": "MEDIUM_STIFF" },
+      "expected": { "closureAdjustedSurgePa": 24935.531411244367, "peakForceKn": 0.619467037446924, "lof": 0.035407928364145455 }
+    },
+    {
+      "id": "KS-CAL-0090-CASE-VII-LIQ-OPEN",
+      "input": { "operationCase": "LIQUID_OPENING", "densityKgM3": 1109, "massFlowKgS": 30.8, "staticPressureDropPa": 34000000, "outsideDiameterMm": 88.9, "wallThicknessMm": 7.62, "schedule40ThicknessMm": 5.4864, "supportStiffness": "MEDIUM" },
+      "expected": { "peakForceKn": 10.793624740960466, "limitForceKn": 0.30155059967508774, "lof": 35.79374324770135 }
+    }
+  ],
+  "eitLines": [
+    {
+      "id": "EIT-LINE-7-PSV-UPSTREAM",
+      "input": { "operationCase": "DRY_GAS_OPENING", "massFlowKgS": 14.856111111111112, "gamma": 1.33, "upstreamTemperatureK": 409.85, "molecularWeightKgPerKmol": 21.75, "outsideDiameterMm": 114.3, "wallThicknessMm": 11.125, "schedule40ThicknessMm": 6.0198, "supportStiffness": "MEDIUM_STIFF" },
+      "expectedLof": 3.7702700564044735
+    },
+    {
+      "id": "EIT-LINE-8-PSV-DOWNSTREAM",
+      "input": { "operationCase": "DRY_GAS_OPENING", "massFlowKgS": 14.856111111111112, "gamma": 1.33, "upstreamTemperatureK": 410.85, "molecularWeightKgPerKmol": 21.75, "outsideDiameterMm": 168.275, "wallThicknessMm": 7.112, "schedule40ThicknessMm": 7.112, "supportStiffness": "MEDIUM_STIFF" },
+      "expectedLof": 1.7739656209456427
+    },
+    {
+      "id": "EIT-LINE-12-FCV1002-CLOSURE",
+      "input": { "operationCase": "LIQUID_CLOSURE", "densityKgM3": 1000, "massFlowKgS": 146.00444444444443, "outsideDiameterMm": 273.05, "wallThicknessMm": 9.271, "schedule40ThicknessMm": 9.271, "closureTimeS": 5, "upstreamPressurePa": 650000, "bulkModulusPa": 2190000000, "youngsModulusPa": 207000000000, "upstreamLengthM": 2, "valveType": "Globe", "isDownstreamOfPump": false, "supportStiffness": "FLEXIBLE" },
+      "expectedLof": 0.057702457517102096
+    }
+  ]
+}

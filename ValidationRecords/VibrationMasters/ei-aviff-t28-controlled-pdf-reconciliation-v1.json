@@ -1,0 +1,50 @@
+{
+  "schema": "VibrationMasterControlledPdfReconciliation.v1",
+  "masterId": "EI_AVIFF.T2.8.SURGE_MOMENTUM.QUALIFIED.v1",
+  "methodId": "VIB.SURGE.MOMENTUM",
+  "controlledSource": {
+    "repository": "reallaksh19/Common",
+    "commit": "fb549185b9b27edc2379734240320a85c5bef9f6",
+    "path": "EI - AVIFF Guidelines 2nd Edition.pdf",
+    "gitBlobSha1": "sha1:9d3eccc56429411e17c07a579bdebbd13cb0bdc5",
+    "sizeBytes": 10348594,
+    "section": "T2.8",
+    "printedPages": [63, 64, 65, 66, 67, 68],
+    "pdfPages": [71, 72, 73, 74, 75, 76],
+    "executionMethod": "PYMUPDF_TEXT_AND_RENDERED_PNG_VERIFIED",
+    "status": "RECONCILED_COMPLETE"
+  },
+  "reconciledMethodClauses": [
+    {
+      "id": "T28-REC-DRY-GAS-CLOSURE",
+      "clause": "T2.8.1 (printed p.63)",
+      "resolution": "Dry gas rapid valve closure is compressed by the gas phase; LOF = 0.0."
+    },
+    {
+      "id": "T28-REC-DRY-GAS-OPENING",
+      "clause": "Flowchart T2-6 (printed p.66)",
+      "resolution": "Fmax = (W / 1000) * sqrt(2 * gamma * R * Te / ((gamma + 1) * Mw)); Flim polynomial; LOF = Fmax / Flim."
+    },
+    {
+      "id": "T28-REC-LIQUID-CLOSURE-C-AND-PSURGE",
+      "clause": "Flowchart T2-7 (printed p.67-68)",
+      "resolution": "c = 1 / sqrt(rho * (1/K + Dext / (1000 * T * Eml))); phi = a / Tclose + b with negative constants valid up to 30 s; Omega = rho * v * Lup * phi / P1; Psurge = P1 * (Omega^2 / 2 + Omega^2 * sqrt(0.25 + 1/Omega^2)). Both KS-PR-CAL-0090.xlsx and Veridian .eit Line 12 (0.057702457517102096) match this exact closed-form expression."
+    },
+    {
+      "id": "T28-REC-D42-APPENDIX-ERRATUM",
+      "clause": "Appendix D.4.2 (Examples PDF p.34-35) vs Flowchart T2-7 & Veridian .eit Line 12",
+      "resolution": "Appendix D.4.2 omitted the 1000 factor inside c (obtaining 1293 instead of 1479.6 m/s) and printed intermediate Psurge = 54084 Pa -> 2.75 kN -> 0.70 LOF; direct evaluation of Flowchart T2-7 gives 4453-4500 Pa -> 0.227 kN -> 0.0577 LOF, matching .eit Line 12 to 2e-17."
+    },
+    {
+      "id": "T28-REC-LIQUID-OPENING",
+      "clause": "Flowchart T2-8 (printed p.68)",
+      "resolution": "Fmax = (1 / 1.58) * W * sqrt((deltaP / 100000) / rho); requires companion T2.9 cavitation/flashing assessment."
+    },
+    {
+      "id": "T28-REC-UNKNOWN-VALVE-DEFAULT",
+      "clause": "T2.8.3.2 Note (printed p.68)",
+      "resolution": "Explicitly opted-in fallback when valve type or Tclose unknown: Globe valve and Tclose = 1 s per inch of pipe diameter."
+    }
+  ],
+  "appendixA": { "A1": 20, "A2": 20, "A3": 20, "A4": 20, "A5": 20, "total": 100 }
+}
