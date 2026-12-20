@@ -245,6 +245,85 @@ test('the same pump gives the same result in Y-up and Z-up models and either sha
   close(yUp.governingUtilization, zUp.governingUtilization);
 });
 
+// Public benchmark: midstreamcalculator.com "API 610 Nozzle Loads Guide" (read 20 Dec 2026),
+// https://midstreamcalculator.com/engineering/pumps/api610-nozzle-loads-fundamentals.html
+// USC Table 5 (lbf, ft·lbf) and a worked example for a 6 NPS top nozzle.
+const LBF = 4.4482216152605;
+const FT_LBF = 1.3558179483314;
+const PUBLISHED_USC = {
+  sizes: [2, 3, 4, 6, 8, 10, 12, 14, 16],
+  TOP: { FX: [160, 240, 320, 560, 850, 1200, 1500, 1600, 1900], FY: [130, 200, 260, 460, 700, 1000, 1200, 1300, 1500], FZ: [200, 300, 400, 700, 1100, 1500, 1800, 2000, 2300] },
+  SIDE: { FX: [160, 240, 320, 560, 850, 1200, 1500, 1600, 1900], FY: [200, 300, 400, 700, 1100, 1500, 1800, 2000, 2300], FZ: [130, 200, 260, 460, 700, 1000, 1200, 1300, 1500] },
+  END: { FX: [200, 300, 400, 700, 1100, 1500, 1800, 2000, 2300], FY: [160, 240, 320, 560, 850, 1200, 1500, 1600, 1900], FZ: [130, 200, 260, 460, 700, 1000, 1200, 1300, 1500] },
+  FR_TOP: [290, 430, 570, 1010, 1560, 2200, 2600, 2900, 3300],
+  MOMENTS: { MX: [340, 700, 980, 1700, 2600, 3700, 4500, 4700, 5400], MY: [170, 350, 500, 870, 1300, 1800, 2200, 2300, 2700], MZ: [260, 530, 740, 1300, 1900, 2800, 3400, 3500, 4000] },
+  MR: [460, 950, 1330, 2310, 3500, 5000, 6100, 6300, 7200],
+};
+
+test('published USC Table 5 matches the SI table within rounding (forces 0.4 %, moments 1 %)', () => {
+  PUBLISHED_USC.sizes.forEach((nps, index) => {
+    for (const orientation of ['TOP', 'SIDE', 'END']) {
+      const si = api610Table5Allowables(nps, orientation);
+      for (const component of ['FX', 'FY', 'FZ']) {
+        const ratio = si[component] / LBF / PUBLISHED_USC[orientation][component][index];
+        assert(Math.abs(ratio - 1) <= 0.004, `NPS ${nps} ${orientation} ${component}: ${ratio}`);
+      }
+      for (const component of ['MX', 'MY', 'MZ']) {
+        const ratio = si[component] / FT_LBF / PUBLISHED_USC.MOMENTS[component][index];
+        assert(Math.abs(ratio - 1) <= 0.01, `NPS ${nps} ${component}: ${ratio}`);
+      }
+      // FR and MR here are root-sum-squares of the SI components: within 1.6 % of the tabulated USC FR and MR (rounded to 10).
+      const fr = si.FR / LBF / PUBLISHED_USC.FR_TOP[index];
+      const mr = si.MR / FT_LBF / PUBLISHED_USC.MR[index];
+      assert(Math.abs(fr - 1) <= 0.016, `NPS ${nps} FR: ${fr}`);
+      assert(Math.abs(mr - 1) <= 0.016, `NPS ${nps} MR: ${mr}`);
+    }
+  });
+});
+
+function publishedExample(fxLbf) {
+  // 6 NPS top nozzle; loads given in pump axes, so a Z-up model with the shaft on X uses them as written.
+  const result = run({
+    modelVerticalAxis: 'Z',
+    pumpArrangement: 'HORIZONTAL',
+    shaftAxis: 'X',
+    allowableMultiplier: 1,
+    nozzles: [{
+      id: 'Top',
+      nominalSizeIn: 6,
+      centerlineAxis: 'Z',
+      forceN: [fxLbf, 200, 400].map((value) => value * LBF),
+      momentNm: [1000, 500, 800].map((value) => value * FT_LBF),
+    }],
+  });
+  assert.equal(result.ok, true, JSON.stringify(result.errors));
+  return result;
+}
+
+test('published worked example: 6 NPS top nozzle passes, FR 538.5 lbf and MR 1374.8 ft·lbf', () => {
+  const result = publishedExample(300);
+  const [nozzle] = result.intermediates.nozzles;
+  assert.equal(nozzle.orientation, 'TOP');
+  const item = (component) => nozzle.components.find((entry) => entry.component === component);
+  close(item('FR').demand / LBF, 538.5, 1e-4);
+  close(item('MR').demand / FT_LBF, 1374.8, 1e-4);
+  // Published allowables (lbf, ft·lbf) and the same ratios within the SI/USC rounding.
+  const published = { FX: 560, FY: 460, FZ: 700, MX: 1700, MY: 870, MZ: 1300 };
+  const applied = { FX: 300, FY: 200, FZ: 400, MX: 1000, MY: 500, MZ: 800 };
+  for (const component of Object.keys(published)) {
+    close(item(component).utilization, applied[component] / published[component], 0.01);
+  }
+  assert.equal(result.outputs.allChecksPass, true);
+});
+
+test('published worked example: FX raised to 900 lbf fails on FX', () => {
+  const result = publishedExample(900);
+  assert.equal(result.outputs.allChecksPass, false);
+  assert.equal(result.outputs.governingComponent, 'FX');
+  close(result.outputs.governingUtilization, 900 / 560, 0.004);
+  assert.equal(result.checks.filter((item) => item.status === 'FAIL').length, 1);
+});
+
 test('fail-closed inputs', () => {
   const base = {
     modelVerticalAxis: 'Y', pumpArrangement: 'HORIZONTAL', shaftAxis: 'X', allowableMultiplier: 1,

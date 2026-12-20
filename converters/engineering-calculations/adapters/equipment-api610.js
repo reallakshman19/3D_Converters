@@ -10,7 +10,7 @@ const NOZZLE_PLACEHOLDER = JSON.stringify([
   { id: 'Discharge', nominalSizeIn: 4, centerlineAxis: 'Y', forceN: [100, 1500, -900], momentNm: [200, 900, -400] },
 ], null, 2);
 
-const REASONS = Object.freeze(['API610_TABLE5_VALUES_FROM_CRF_MASTER_TABLES', 'NO_API610_WORKED_EXAMPLE_ON_FILE', 'PRIMARY_STANDARD_TEXT_NOT_IN_CONTROLLED_PACKAGE', 'NOT_DESIGN_AUTHORITY']);
+const REASONS = Object.freeze(['API610_TABLE5_VALUES_FROM_CRF_MASTER_TABLES', 'PUBLIC_USC_TABLE_AND_WORKED_EXAMPLE_REPRODUCED', 'PRIMARY_STANDARD_TEXT_NOT_IN_CONTROLLED_PACKAGE', 'NOT_DESIGN_AUTHORITY']);
 
 const INPUTS = Object.freeze([
   {
@@ -147,8 +147,8 @@ export const EQUIP_API610_ENGINEERING_CALCULATION_DEFINITION = Object.freeze({
   applicability: Object.freeze({
     description: 'API 610 Table 5 nozzle load check in SI: for each nozzle |FX|, |FY|, |FZ|, FR, |MX|, |MY|, |MZ| and MR in pump axes (X shaft, Y across, Z vertical) against multiplier × Table 5. Top, side or end row is chosen from each nozzle’s centerline.',
     limitations: Object.freeze([
-      'Benchmark-only: Table 5 values copied from the CRF-4-1 misc-calc master tables (NPS 2 to 16, SI); the API 610 text and edition are not on file, and no API 610 worked example or project calc was found to benchmark against.',
-      'FR and MR allowables are the root-sum-square of the tabulated components, as in the CRF calculator; Table 5 also lists FR and MR, rounded.',
+      'Benchmark-only: Table 5 values copied from the CRF-4-1 misc-calc master tables (NPS 2 to 16, SI); cross-checked against a public USC Table 5 and worked example (midstreamcalculator.com); the API 610 text and edition are not on file.',
+      'FR and MR allowables are the root-sum-square of the tabulated components, as in the CRF calculator; they are within 1.6 % of the tabulated USC FR and MR (either side).',
       'Annex F (resultant interaction on each nozzle and loads moved to the pump centre) is not checked.',
       'Vertical in-line pumps use the side-nozzle row with Y along the nozzle centerline and Z along the shaft; confirm against the API 610 figure.',
       'Sizes outside the table are refused; there is no interpolation. Manufacturer limits, if lower, govern and are not checked.',

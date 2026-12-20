@@ -1,7 +1,8 @@
 # API 610 pump nozzle loads — basis note (`EQUIP.API610.NOZZLE_LOADS`)
 
-Status: **BENCHMARK_ONLY**. The API 610 text is not on file, and no API 610 workbook, worked example or project
-calculation was found in CRF-4-1 or the project Drive. Not Code or design authority.
+Status: **BENCHMARK_ONLY**. The API 610 text is not on file, and no API 610 workbook or project calculation was found in
+CRF-4-1 or the project Drive. The values and method are cross-checked against a public USC Table 5 and worked example
+(below). Not Code or design authority.
 
 ## Source of the allowables
 
@@ -21,7 +22,8 @@ the kernel stores only the base set (`equipment/api610.js`, `BASE`). The test ch
 | 14 | 8900, 7120, 5780 | 6370, 4750, 3120 |
 | 16 | 10230, 8450, 6670 | 7320, 5420, 3660 |
 
-Edition: the CRF tables carry no edition label, and the edition could not be confirmed without the standard.
+Edition: the CRF tables carry no edition label. The midstreamcalculator.com guide below cites API 610 12th edition Table 5;
+the SI values here convert to its USC values within 0.4 % (forces) and 1 % (moments), which is the SI/USC rounding.
 
 ## Axes and nozzle rows
 
@@ -55,6 +57,21 @@ the API axis convention above (test `CRF axis-match is right only for shaft-X ty
 
 So the kernel uses an explicit frame (model vertical axis, shaft axis, nozzle centerline) instead. Where the CRF set-up is
 right (types 2, 3, 5 in a Z-up model), the engine reproduces the CRF kernel exactly (18 load cases, factors 1 and 2).
+
+## Public benchmark
+
+midstreamcalculator.com, "API 610 Nozzle Loads Guide" (read 20 Dec 2026):
+https://midstreamcalculator.com/engineering/pumps/api610-nozzle-loads-fundamentals.html
+
+- USC Table 5 for NPS 2 to 16, top/side/end forces, moments, FR and MR. Test: every SI value here converts to the published USC
+  value within 0.4 % (forces) and 1 % (moments); the root-sum-square FR and MR are within 1.6 % of the published FR and MR.
+- Worked example, 6 NPS top nozzle (FX 300, FY 200, FZ 400 lbf; MX 1000, MY 500, MZ 800 ft·lbf): PASS, FR 538.5 lbf and
+  MR 1374.8 ft·lbf reproduced; with FX 900 lbf it fails on FX only, as published.
+- The same page labels FY as vertical and FZ as across. Its own table contradicts that label: the largest force sits on FZ for
+  top nozzles, FY for side nozzles and FX for end nozzles, which is each nozzle's centerline only if Z is vertical. The CRF rows
+  for types 2, 3, 5 and the START-PROF help page agree with Z vertical, so the kernel keeps Z vertical.
+- Other pages checked and not used: knowpipingfield.com (example arithmetic does not add up), reynoldsbauhm.co.uk (values do not
+  match Table 5 and are not split by nozzle orientation), littlepeng.com (input data only).
 
 ## Not covered
 
