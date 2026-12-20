@@ -68,12 +68,51 @@ Reference sources:
 - UG-28 class slides: https://www.slideshare.net/ssuser3f7c9c/external-pressure-calcppt
 - Eng-Tips, Factor A in ASME Section II: https://eng-tips.com/threads/factor-a-in-asme-section-ii-thk-for-external-pressure.500481
 
-## Factor B (not built in)
+## Factor B
 
-Factor B depends on the material chart (CS-1, CS-2, HA-1 …) and temperature. No public tabulation of those charts
-was found, so B is entered by the user. The only built-in rule is the code's elastic one, B = A·E/2, valid where A
-falls left of the material line. An entered B more than 5 % above A·E/2 is flagged, because no chart lies above the
-elastic line (the margin allows for the chart's E differing from the entered E).
+### What the web has, and why no chart table is copied here
+
+Section II-D Subpart 3 (Table G and the material charts CS-1, CS-2, HA-1 …, with their tabular values) is
+copyrighted by ASME. The full tables found on the web are copies of the code book on document-sharing sites, not
+published for reuse, so they are not copied into this public repository. Open-source pressure-vessel projects take the
+same line (e.g. PressureVesselCore's NOTICE: "The source tree excludes ASME publications … extracted tabular and curve
+data", https://github.com/lyullee/pressure-vessel-core). No openly licensed tabulation of the material charts was found.
+
+### Three ways to get B
+
+1. **ENTERED_MATERIAL_CHART**: read B from your licensed Section II-D chart for the material and temperature.
+2. **ELASTIC_LEFT_OF_MATERIAL_LINE**: B = A·E/2 (the code's rule left of the material line).
+3. **DIV2_ANNEX_3D_TANGENT_MODULUS** (chart-free estimate, `external-pressure-material-curve.js`): ASME VIII Div 2
+   Annex 3-D stress-strain curve from E, yield and tensile strength at design temperature and a material class
+   (Table 3-D.1 constants), then the Div 2 4.4.3 tangent-modulus rule: σ with σ/Et(σ) = A, not more than Sy, and
+   B = σ/2. Ported from the public-domain (Unlicense) implementation in thepvguy/calctoys
+   (`src/Cylinder/Calculations/Div2/Div2Annex3_D.py`, `Div2Part4_4_general.py`): https://github.com/thepvguy/calctoys.
+   The secant reading (B = σ/2 at total strain A) was also tried and is 27–30 % above the chart in the plastic range,
+   so it is not offered.
+
+An entered B more than 5 % above A·E/2 is flagged, because no chart lies above the elastic line.
+
+### Check of the Annex 3-D estimate against public chart points (band +2 % / −20 %, set after a first look)
+
+| Set | Material data used | Points | Model vs chart |
+|---|---|---|---|
+| Workbook, CS-2 at 180 °C (A333 Gr 6) | E 192805, Sy 209.49 MPa (workbook), Su 415 MPa (ASTM minimum) | 10 | −0.1 % … −14.9 % |
+| PVEng, HA-1 at 150 °F (SA-240 304) | E 27.65×10⁶ psi (chart elastic slope), Sy 30, Su 75 ksi (ASTM room-temperature minimums) | 7 | −0.6 % … −9.6 % |
+| Class slides, CS-2 at 300 / 500 °F | Not asserted: no yield at temperature given | 3 | +19 % with room-temperature Sy |
+
+The estimate is below the chart (conservative) at every asserted point. The slides show the sensitivity: with
+room-temperature yield instead of yield at 500 °F, B comes out 19 % high, so the yield and tensile strength at
+design temperature must be entered (Section II-D Tables Y-1 and U).
+
+### Chart-free run on the workbook geometry (equation A + Annex 3-D B), for information
+
+| NPS | 2 | 3 | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 | 20 | 24 | 42 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Workbook Pa, bar | 88.7 | 55.5 | 45.9 | 34.0 | 17.6 | 13.8 | 9.9 | 6.5 | 4.3 | 2.9 | 4.3 | 2.6 | 2.0 |
+| Chart-free Pa, bar | 99.2 | 58.2 | 46.6 | 33.9 | 21.9 | 17.7 | 14.4 | 10.1 | 6.9 | 4.9 | 6.2 | 3.6 | 1.6 |
+
+The differences come mainly from the workbook's low Factor A readings (below); NPS 42 is the one column where the
+workbook is higher.
 
 ## Benchmarks (tests/fixtures/external-pressure-ug28-cases.json)
 
@@ -94,5 +133,5 @@ elastic line (the margin allows for the chart's E differing from the entered E).
 
 ## Not covered
 
-Stiffening rings (UG-29/UG-30), cones and formed heads (UG-33), the required-thickness search, and material
-chart data for Factor B.
+Stiffening rings (UG-29/UG-30), cones and formed heads (UG-33), the required-thickness search, and Section II-D
+chart data for Factor B (not copied; see above).

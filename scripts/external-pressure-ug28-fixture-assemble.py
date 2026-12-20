@@ -1,5 +1,5 @@
 # Assembles tests/fixtures/external-pressure-ug28-cases.json: workbook cases from scripts/external-pressure-ug28-workbook-fixture.py
-# plus public worked cases and Factor A references transcribed from the pages listed under sources.
+# plus public worked cases, Factor A references and Factor B chart points transcribed from the pages listed under sources.
 # Usage: python3 -I scripts/external-pressure-ug28-fixture-assemble.py <wb-cases.json> tests/fixtures/external-pressure-ug28-cases.json
 import json, sys
 wb = json.load(open(sys.argv[1]))
@@ -41,6 +41,23 @@ arefs = [
  aref('SLIDES_EX2', SLIDES, 32, 1.75, 0.0045, 'HAND_CHART_READ'),
  aref('SLIDES_EX3', SLIDES, 48.08, 1.81, 0.0022, 'HAND_CHART_READ'),
 ]
+KSI = 6.894757293168361
+def bset(cid, src, chart, temp, material, E, sy, su, cls, unit, pts, asserted, note):
+    k = PSI if unit == 'psi' else 1
+    return {'id': cid, 'source': src, 'chart': chart, 'temperature': temp, 'material': material, 'materialClass': cls,
+            'elasticModulusMPa': E*k, 'yieldStressMPa': sy*k, 'tensileStrengthMPa': su*k, 'asserted': asserted, 'note': note,
+            'points': [{'A': a, 'B_chart_MPa': b*PSI, 'B_chart_psi': b} for a, b in pts]}
+bsets = [
+ bset('WB_CS2_A333_180C', 'WORKBOOK', 'CS-2 (as read in the workbook)', '180 C', 'ASTM A333 Gr 6', 192805, 209.49, 415, 'FERRITIC_STEEL', 'MPa',
+      [(0.0033,12000),(0.0015,11170),(0.00123,10835),(0.00088,10000),(0.00048,6800),(0.00042,6000),(0.00034,4760),(0.00025,3620),(0.00019,2750),(0.00015,2100)], True,
+      'E and Sy at 180 C from the workbook; Su = 415 MPa, the ASTM A333 Gr 6 minimum tensile (not in the workbook). B values are the workbook chart reads.'),
+ bset('PVENG_HA1_304_150F', PVENG, 'HA-1', '150 F', 'SA-240 304', 27.65e6, 30000, 75000, 'AUSTENITIC_STAINLESS_AND_NICKEL_ALLOYS', 'psi',
+      [(0.0001743,2410),(0.0002332,3224),(0.0002537,3507),(0.0002938,4061),(0.0004,5100),(0.0005546,6766),(0.0023854,11367)], True,
+      'Sy 30 ksi and Su 75 ksi are the ASTM A240 304 room-temperature minimums (150 F values not printed in the source). E = 2B/A from the elastic points. B at A = 0.0004 is the head value (5094 to 5107, taken as 5100).'),
+ bset('SLIDES_CS2', SLIDES, 'CS-2', '300 F and 500 F', 'SA-515-70 / unnamed', 27.3e6, 38000, 70000, 'FERRITIC_STEEL', 'psi',
+      [(0.0028,12000),(0.0045,13000),(0.0022,15000)], False,
+      'Not asserted: the slides give no yield at temperature. With room-temperature Sy 38 ksi the model is 19 % above the 500 F reads, which shows that Sy at design temperature must be entered.'),
+]
 doc = {
  'sources': {
   'WORKBOOK': 'reallakshman19/CRF-4-1 (public): Extended calc2/External Pressure Calculation to ASME VIII Div1.xls, sheet EXTERNAL PRESSURE CALCULATION (AMEC, UG-28 July 2001). Generator: scripts/external-pressure-ug28-workbook-fixture.py.',
@@ -60,5 +77,7 @@ doc = {
  'workbookCases': wb,
  'publicWorkedCases': worked,
  'factorAReferences': arefs,
+ 'factorBBand': {'low': -0.20, 'high': 0.02, 'note': 'Annex 3-D tangent-modulus B must be at most 2 % above and at most 20 % below each asserted chart point. Band set after a first comparison (results -0.1 % to -14.9 %).'},
+ 'factorBReferences': bsets,
 }
 json.dump(doc, open(sys.argv[2], 'w'), indent=1)

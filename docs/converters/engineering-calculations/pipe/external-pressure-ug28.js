@@ -1,6 +1,6 @@
 // Allowable external pressure of a cylinder (pipe or shell) by ASME VIII Div 1 UG-28(c), as in the
 // workbook "External Pressure Calculation to ASME VIII Div1.xls" (CRF-4-1, Extended calc2).
-// Self-contained: no imports. Lengths in mm, stresses, modulus and pressure in MPa. Basis and sources:
+// No imports outside this folder. Lengths in mm, stresses, modulus and pressure in MPa. Basis and sources:
 // EXTERNAL_PRESSURE_UG28_BASIS.md.
 //
 //   t     = T̄·(1 − tol%) or T̄ − tol, less corrosion allowance c       wall used for Do/t
@@ -8,14 +8,18 @@
 //   A     Fig. G factor: entered by the user, or the public Windenburg–Trilling / long-cylinder equation
 //         A = min(0.1, max(1.1(t/Do)², 1.21(t/Do)^1.5 / ((1 − ν²)^0.75 (L/Do − 0.45(t/Do)^0.5)))), ν = 0.3
 //         Do/t < 4: A = 1.1/(Do/t)², not more than 0.1 (UG-28(c)(2) Step 1)
-//   B     material chart factor: entered by the user, or B = A·E/2 where A falls left of the material line
+//   B     material chart factor: entered by the user, or B = A·E/2 where A falls left of the material line, or
+//         from the Div 2 Annex 3-D stress-strain curve by the tangent-modulus rule (external-pressure-material-curve.js)
 //   Do/t ≥ 10: Pa = 4B / (3 Do/t)
 //   Do/t < 10: Pa1 = (2.167/(Do/t) − 0.0833)·B, Pa2 = 2S/(Do/t)·(1 − 1/(Do/t)),
 //              S = lesser of 2 × allowable stress and 0.9 × yield at design temperature; Pa = min(Pa1, Pa2)
 
+import { ANNEX_3D_MATERIAL_CLASSES, annex3dFactorB } from './external-pressure-material-curve.js';
+
 export const UG28_EXTERNAL_PRESSURE_METHOD = 'ASME_VIII_1_UG28C_CYLINDER';
 export const UG28_FACTOR_A_METHODS = Object.freeze(['ENTERED_FIG_G', 'WINDENBURG_TRILLING_EQUATION']);
-export const UG28_FACTOR_B_METHODS = Object.freeze(['ENTERED_MATERIAL_CHART', 'ELASTIC_LEFT_OF_MATERIAL_LINE']);
+export const UG28_FACTOR_B_METHODS = Object.freeze(['ENTERED_MATERIAL_CHART', 'ELASTIC_LEFT_OF_MATERIAL_LINE', 'DIV2_ANNEX_3D_TANGENT_MODULUS']);
+export const UG28_MATERIAL_CLASSES = Object.freeze(Object.keys(ANNEX_3D_MATERIAL_CLASSES));
 
 const POISSON = 0.3;
 const A_MAX = 0.1;
@@ -98,12 +102,25 @@ function normalize(input = {}) {
     elasticModulusMPa: optionalPositive(input.elasticModulusMPa, 'elasticModulusMPa'),
     allowableStressMPa: optionalPositive(input.allowableStressMPa, 'allowableStressMPa'),
     yieldStressMPa: optionalPositive(input.yieldStressMPa, 'yieldStressMPa'),
+    tensileStrengthMPa: optionalPositive(input.tensileStrengthMPa, 'tensileStrengthMPa'),
+    materialClass: has(input.materialClass) ? oneOf(input.materialClass, UG28_MATERIAL_CLASSES, 'materialClass') : null,
     ...factorInputs(input),
   };
+  curveInputs(normalized);
   if (normalized.factorBMethod === 'ELASTIC_LEFT_OF_MATERIAL_LINE' && normalized.elasticModulusMPa === null) {
     fail('elasticModulusMPa', 'elasticModulusMPa is required for ELASTIC_LEFT_OF_MATERIAL_LINE (B = A·E/2).');
   }
   return normalized;
+}
+
+function curveInputs(n) {
+  if (n.factorBMethod !== 'DIV2_ANNEX_3D_TANGENT_MODULUS') {
+    if (n.materialClass !== null || n.tensileStrengthMPa !== null) fail('materialClass', 'materialClass and tensileStrengthMPa are used only with DIV2_ANNEX_3D_TANGENT_MODULUS.');
+    return;
+  }
+  for (const key of ['elasticModulusMPa', 'yieldStressMPa', 'tensileStrengthMPa', 'materialClass']) {
+    if (n[key] === null) fail(key, `${key} is required for DIV2_ANNEX_3D_TANGENT_MODULUS.`);
+  }
 }
 
 function wallThickness(n) {
@@ -146,8 +163,14 @@ function factorA(n, g) {
 
 function factorB(n, a) {
   const elastic = n.elasticModulusMPa === null ? null : (a * n.elasticModulusMPa) / 2;
-  if (n.factorBMethod === 'ELASTIC_LEFT_OF_MATERIAL_LINE') return { valueMPa: elastic, source: 'ELASTIC_B_EQUALS_AE_OVER_2', elasticMPa: elastic };
-  return { valueMPa: n.factorBMPa, source: 'ENTERED_MATERIAL_CHART', elasticMPa: elastic };
+  if (n.factorBMethod === 'ELASTIC_LEFT_OF_MATERIAL_LINE') return { valueMPa: elastic, source: 'ELASTIC_B_EQUALS_AE_OVER_2', elasticMPa: elastic, curve: null };
+  if (n.factorBMethod === 'DIV2_ANNEX_3D_TANGENT_MODULUS') {
+    const curve = annex3dFactorB(a, {
+      elasticModulus: n.elasticModulusMPa, yieldStress: n.yieldStressMPa, tensileStrength: n.tensileStrengthMPa, materialClass: n.materialClass,
+    });
+    return { valueMPa: curve.factorB, source: 'DIV2_ANNEX_3D_TANGENT_MODULUS', elasticMPa: elastic, curve };
+  }
+  return { valueMPa: n.factorBMPa, source: 'ENTERED_MATERIAL_CHART', elasticMPa: elastic, curve: null };
 }
 
 function thickWallStress(n) {
@@ -192,6 +215,8 @@ export function calculateUg28ExternalPressure(input) {
     factorBMPa: b.valueMPa,
     factorBSource: b.source,
     factorBElasticMPa: b.elasticMPa,
+    factorBYieldLimited: b.curve ? b.curve.yieldLimited : false,
+    materialCurveTemperatureLimitC: b.curve ? b.curve.parameters.limitC : null,
     factorBAboveElasticLine: b.source === 'ENTERED_MATERIAL_CHART' && b.elasticMPa !== null && b.valueMPa > b.elasticMPa * (1 + B_ELASTIC_MARGIN),
     pressureBranch: p.branch,
     pa1MPa: p.pa1MPa,

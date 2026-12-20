@@ -9,6 +9,7 @@ import {
   listEngineeringCalculations,
 } from '../converters/engineering-calculations/index.js';
 import { ug28FactorAEquation } from '../converters/engineering-calculations/pipe/external-pressure-ug28.js';
+import { annex3dFactorB, annex3dStressStrain } from '../converters/engineering-calculations/pipe/external-pressure-material-curve.js';
 
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/external-pressure-ug28-cases.json', import.meta.url), 'utf8'));
 const ID = PIPE_EXTERNAL_PRESSURE_ENGINEERING_CALCULATION_ID;
@@ -85,6 +86,46 @@ test(`Factor A equation is within the ${fixture.factorAAcceptanceBand * 100} % b
     close(factorA, ref.A, fixture.factorAAcceptanceBand, ref.id);
   }
   close(ug28FactorAEquation(60, 50).factorA, 0.000306, 0.002, 'long cylinder Table G at Do/t 60');
+});
+
+test('Annex 3-D tangent-modulus B lies within the stated band of every asserted public chart point', () => {
+  const { low, high } = fixture.factorBBand;
+  const asserted = fixture.factorBReferences.filter((set) => set.asserted);
+  assert.equal(asserted.reduce((n, set) => n + set.points.length, 0), 17);
+  for (const set of asserted) {
+    const material = { elasticModulus: set.elasticModulusMPa, yieldStress: set.yieldStressMPa, tensileStrength: set.tensileStrengthMPa, materialClass: set.materialClass };
+    for (const point of set.points) {
+      const deviation = annex3dFactorB(point.A, material).factorB / point.B_chart_MPa - 1;
+      assert(deviation <= high && deviation >= low, `${set.id} A=${point.A}: ${(deviation * 100).toFixed(1)} %`);
+    }
+  }
+});
+
+test('Annex 3-D curve: plastic strain at yield is about the 0.2 % offset; B is half the buckling stress and capped at Sy/2', () => {
+  const material = { elasticModulus: 192805, yieldStress: 209.49, tensileStrength: 415, materialClass: 'FERRITIC_STEEL' };
+  const curve = annex3dStressStrain(material);
+  const plastic = curve.strain(209.49) - 209.49 / 192805;
+  assert(plastic > 0.002 && plastic < 0.0022, `plastic strain at Sy ${plastic}`);
+  const capped = annex3dFactorB(0.05, material);
+  assert.equal(capped.yieldLimited, true);
+  close(capped.factorB, 209.49 / 2, 1e-12, 'B = Sy/2');
+  const elastic = annex3dFactorB(0.0001, material);
+  close(elastic.factorB, 0.0001 * 192805 / 2, 0.01, 'elastic B = AE/2 at small A');
+});
+
+test('chart-free route: equation A with Annex 3-D B runs end to end and says what it estimated', () => {
+  const inputs = {
+    ...byId.WB_NPS8_W.inputs, factorAMethod: 'WINDENBURG_TRILLING_EQUATION', factorA: undefined,
+    factorBMethod: 'DIV2_ANNEX_3D_TANGENT_MODULUS', factorB: undefined, tensileStrength: 415, materialClass: 'FERRITIC_STEEL',
+  };
+  const result = run(inputs);
+  assert.equal(result.ok, true, JSON.stringify(result.errors));
+  assert.ok(result.warnings.some((item) => item.code === 'FACTOR_B_FROM_STRESS_STRAIN_CURVE'));
+  assert.ok(result.outputs.allowableExternalPressure > 0);
+  for (const missing of ['tensileStrength', 'materialClass', 'yieldStress', 'elasticModulus']) {
+    assert.equal(run({ ...inputs, [missing]: undefined }).ok, false, `${missing} is required`);
+  }
+  assert.equal(run({ ...byId.WB_NPS8_W.inputs, materialClass: 'FERRITIC_STEEL' }).ok, false, 'materialClass only with the Annex 3-D route');
 });
 
 test('equation route runs without entered A; Do/t < 4, A cap and L/Do limits follow UG-28', () => {

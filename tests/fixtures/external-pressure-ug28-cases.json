@@ -1166,5 +1166,157 @@
    "kind": "HAND_CHART_READ",
    "note": ""
   }
+ ],
+ "factorBBand": {
+  "low": -0.2,
+  "high": 0.02,
+  "note": "Annex 3-D tangent-modulus B must be at most 2 % above and at most 20 % below each asserted chart point. Band set after a first comparison (results -0.1 % to -14.9 %)."
+ },
+ "factorBReferences": [
+  {
+   "id": "WB_CS2_A333_180C",
+   "source": "WORKBOOK",
+   "chart": "CS-2 (as read in the workbook)",
+   "temperature": "180 C",
+   "material": "ASTM A333 Gr 6",
+   "materialClass": "FERRITIC_STEEL",
+   "elasticModulusMPa": 192805,
+   "yieldStressMPa": 209.49,
+   "tensileStrengthMPa": 415,
+   "asserted": true,
+   "note": "E and Sy at 180 C from the workbook; Su = 415 MPa, the ASTM A333 Gr 6 minimum tensile (not in the workbook). B values are the workbook chart reads.",
+   "points": [
+    {
+     "A": 0.0033,
+     "B_chart_MPa": 82.73708751802035,
+     "B_chart_psi": 12000
+    },
+    {
+     "A": 0.0015,
+     "B_chart_MPa": 77.01443896469061,
+     "B_chart_psi": 11170
+    },
+    {
+     "A": 0.00123,
+     "B_chart_MPa": 74.70469527147921,
+     "B_chart_psi": 10835
+    },
+    {
+     "A": 0.00088,
+     "B_chart_MPa": 68.94757293168362,
+     "B_chart_psi": 10000
+    },
+    {
+     "A": 0.00048,
+     "B_chart_MPa": 46.88434959354486,
+     "B_chart_psi": 6800
+    },
+    {
+     "A": 0.00042,
+     "B_chart_MPa": 41.36854375901017,
+     "B_chart_psi": 6000
+    },
+    {
+     "A": 0.00034,
+     "B_chart_MPa": 32.819044715481404,
+     "B_chart_psi": 4760
+    },
+    {
+     "A": 0.00025,
+     "B_chart_MPa": 24.95902140126947,
+     "B_chart_psi": 3620
+    },
+    {
+     "A": 0.00019,
+     "B_chart_MPa": 18.960582556212998,
+     "B_chart_psi": 2750
+    },
+    {
+     "A": 0.00015,
+     "B_chart_MPa": 14.478990315653562,
+     "B_chart_psi": 2100
+    }
+   ]
+  },
+  {
+   "id": "PVENG_HA1_304_150F",
+   "source": "PVENG_2010",
+   "chart": "HA-1",
+   "temperature": "150 F",
+   "material": "SA-240 304",
+   "materialClass": "AUSTENITIC_STAINLESS_AND_NICKEL_ALLOYS",
+   "elasticModulusMPa": 190640.03915610522,
+   "yieldStressMPa": 206.84271879505087,
+   "tensileStrengthMPa": 517.1067969876271,
+   "asserted": true,
+   "note": "Sy 30 ksi and Su 75 ksi are the ASTM A240 304 room-temperature minimums (150 F values not printed in the source). E = 2B/A from the elastic points. B at A = 0.0004 is the head value (5094 to 5107, taken as 5100).",
+   "points": [
+    {
+     "A": 0.0001743,
+     "B_chart_MPa": 16.616365076535754,
+     "B_chart_psi": 2410
+    },
+    {
+     "A": 0.0002332,
+     "B_chart_MPa": 22.2286975131748,
+     "B_chart_psi": 3224
+    },
+    {
+     "A": 0.0002537,
+     "B_chart_MPa": 24.179913827141448,
+     "B_chart_psi": 3507
+    },
+    {
+     "A": 0.0002938,
+     "B_chart_MPa": 27.99960936755672,
+     "B_chart_psi": 4061
+    },
+    {
+     "A": 0.0004,
+     "B_chart_MPa": 35.16326219515865,
+     "B_chart_psi": 5100
+    },
+    {
+     "A": 0.0005546,
+     "B_chart_MPa": 46.64992784557714,
+     "B_chart_psi": 6766
+    },
+    {
+     "A": 0.0023854,
+     "B_chart_MPa": 78.37270615144477,
+     "B_chart_psi": 11367
+    }
+   ]
+  },
+  {
+   "id": "SLIDES_CS2",
+   "source": "API_PREP_SLIDES",
+   "chart": "CS-2",
+   "temperature": "300 F and 500 F",
+   "material": "SA-515-70 / unnamed",
+   "materialClass": "FERRITIC_STEEL",
+   "elasticModulusMPa": 188226.8741034963,
+   "yieldStressMPa": 262.00077714039776,
+   "tensileStrengthMPa": 482.63301052178537,
+   "asserted": false,
+   "note": "Not asserted: the slides give no yield at temperature. With room-temperature Sy 38 ksi the model is 19 % above the 500 F reads, which shows that Sy at design temperature must be entered.",
+   "points": [
+    {
+     "A": 0.0028,
+     "B_chart_MPa": 82.73708751802035,
+     "B_chart_psi": 12000
+    },
+    {
+     "A": 0.0045,
+     "B_chart_MPa": 89.63184481118871,
+     "B_chart_psi": 13000
+    },
+    {
+     "A": 0.0022,
+     "B_chart_MPa": 103.42135939752544,
+     "B_chart_psi": 15000
+    }
+   ]
+  }
  ]
 }
