@@ -1,0 +1,86 @@
+{
+  "schema": "SbcControlledPdfReconciliationReceipt.v1",
+  "calculationId": "VIB.SBC.SMALL_BORE",
+  "issues": [514, 563],
+  "reconciliationStatus": "CONTROLLED_PDF_RECONCILED_SCREENING_QUALIFIED",
+  "controlledPdf": {
+    "repository": "reallaksh19/Common",
+    "commit": "1b31aeb9c63bd075465ad696bb8c19cba471cfb6",
+    "path": "EI - AVIFF Guidelines 2nd Edition.pdf",
+    "blob": "9d3eccc56429411e17c07a579bdebbd13cb0bdc5",
+    "pagesReviewed": {
+      "moduleT3": "78-92 (printed 70-84)",
+      "appendixC": "170-177 (printed 162-169)",
+      "appendixD_SBC": "215-228 (printed 207-220)"
+    }
+  },
+  "veridianCorroboration": {
+    "repository": "reallaksh19/Common",
+    "file": "Energy-Institute-AVIFF---Worked-Examples.eit",
+    "version": 5,
+    "lineRecord": {
+      "rid": "4",
+      "line": "Stream 7",
+      "sbc": "0.66",
+      "lofExact": 0.6599999999999999,
+      "matches": "Example D.5 Type 1 (0.66)"
+    }
+  },
+  "digitizedCurves": {
+    "method": "Direct PDF vector path & marker extraction (PyMuPDF get_drawings + 300 DPI crop inspection)",
+    "standardDiametersIn": [0.25, 0.375, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0],
+    "figures": {
+      "T3-1": {
+        "page": 90,
+        "scope": "FIRST_SPAN_WITH_MASS",
+        "botLof02M": [0.8, 1.0, 1.25, 1.35, 1.5, 1.6, 1.7, 1.8],
+        "midLof04M": [1.4, 1.7, 2.1, 2.3, 2.5, 2.7, 2.9, 3.1],
+        "topLof06M": [1.9, 2.4, 2.9, 3.2, 3.5, 3.7, 4.0, 4.4]
+      },
+      "T3-2": {
+        "page": 91,
+        "scope": "FIRST_SPAN_NO_MASS",
+        "botLof02M": [1.8, 2.0, 2.2, 2.5, 2.8, 3.2, 3.4, 3.9],
+        "midLof04M": [2.6, 3.0, 3.4, 3.8, 4.3, 4.8, 5.2, 5.8],
+        "topLof06M": [3.4, 3.9, 4.4, 4.9, 5.5, 6.3, 6.7, 7.5]
+      },
+      "T3-3": {
+        "page": 91,
+        "scope": "SUBSEQUENT_SPAN_WITH_MASS",
+        "botLof02M": [0.6, 0.8, 1.0, 1.0, 1.1, 1.2, 1.3, 1.4],
+        "midLof04M": [1.1, 1.3, 1.6, 1.7, 1.9, 2.0, 2.2, 2.4],
+        "topLof06M": [1.5, 1.8, 2.3, 2.4, 2.7, 2.9, 3.1, 3.4]
+      },
+      "T3-4": {
+        "page": 92,
+        "scope": "SUBSEQUENT_SPAN_NO_MASS",
+        "botLof02M": [1.4, 1.6, 1.8, 2.0, 2.3, 2.5, 2.7, 3.0],
+        "midLof04M": [2.1, 2.4, 2.7, 3.0, 3.4, 3.8, 4.1, 4.6],
+        "topLof06M": [2.7, 3.1, 3.4, 3.9, 4.4, 4.9, 5.3, 5.9]
+      }
+    }
+  },
+  "errataAndDiscrepancies": [
+    {
+      "id": "EI-T3-4-BOT-LABEL-ERRATUM",
+      "figure": "Figure T3-4 (pdf p. 92 / printed p. 84)",
+      "workedExample": "Example D.7 (pdf p. 223 / printed p. 215)",
+      "description": "Figure T3-4 bottom region caption prints 'LOF = 0.3', whereas worked example D.7 explicitly evaluates 1400 mm @ 1.5\" NB (<= 2.7 m) as LOFGEOM(G) = 0.2.",
+      "resolution": "Runtime screening uses 0.2 for span <= BOT on Figure T3-4 to match EI D.7 worked example and Flowchart T3-1/T3-2/T3-3 band pattern [0.2, 0.4, 0.6, 0.7], while recording diagramBottomLabel = 0.3 in evaluation trace."
+    },
+    {
+      "id": "ADVANCED-ANALYSIS-P0-CURVE-REJECTION",
+      "description": "Superseded Advanced_Analysis@6111ddbc P0_SBC_Master_Data.md thresholds (which caused D7-T3-1/T3-3/T3-4 failures) remain preserved unchanged in ei-aviff-sbc-t3-candidate.js for historical quarantine auditability."
+    },
+    {
+      "id": "CRF-4-1-MTD-EXCLUSION",
+      "description": "reallaksh19/CRF-4-1 Extended calc2/AIV FIV/SBC.xls uses earlier MTD Paper 59/99/2 (Partial Fixed Support = 0.4) and is excluded from EI 2nd Edition master authority."
+    }
+  ],
+  "authority": {
+    "engineeringAuthority": "EI_AVIFF_2E_T3_SCREENING",
+    "screeningAuthority": "AUTHORIZED_BOUNDED_T3_SCREENING",
+    "designAuthority": false,
+    "masterDataAuthority": true
+  }
+}

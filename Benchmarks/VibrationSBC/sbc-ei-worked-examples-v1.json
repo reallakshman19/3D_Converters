@@ -1,0 +1,152 @@
+{
+  "schema": "SbcWorkedExamplesBenchmark.v1",
+  "benchmarkSetId": "EI-AVIFF-2E-SBC-D5-TO-D8",
+  "source": {
+    "repository": "reallaksh19/Common",
+    "commit": "1b31aeb9c63bd075465ad696bb8c19cba471cfb6",
+    "pdf": "EI - AVIFF Guidelines 2nd Edition.pdf",
+    "pdfSha1": "9d3eccc56429411e17c07a579bdebbd13cb0bdc5",
+    "veridianEit": "Energy-Institute-AVIFF---Worked-Examples.eit"
+  },
+  "cases": [
+    {
+      "id": "EI-D5-SBC-PRESSURE-TAPPING",
+      "mechanism": "SMALL_BORE_CONNECTION",
+      "mode": "SBC_FULL_METHOD_PARITY",
+      "sourceLocation": "Appendix D D.5 (Type 1) & .eit Line 4",
+      "family": "B1_PUBLISHED_METHOD_EXAMPLE",
+      "sbcType": "TYPE_1",
+      "input": {
+        "scopeId": "EI-D5-SBC-PRESSURE-TAPPING",
+        "sbcType": "TYPE_1",
+        "fittingKey": "WELDOLET",
+        "branchLengthMm": 500,
+        "valvePressureClass": 600,
+        "valveConfiguration": "ONE_VALVE_OR_INTEGRAL_DBB",
+        "parentSchedule": "120",
+        "sbcMinDiameterIn": 1,
+        "locationKey": "MID_SPAN",
+        "mainLineStatus": "QUALIFIED_ASSESSED",
+        "mainLineSourceContract": "QUALIFIED_EI_MAIN_LINE_ASSESSMENT",
+        "mainLineSourceRef": "EI AVIFF D.2 Example (Stream 7)",
+        "mainLineLof": 1.0,
+        "tonalExcitationPresent": true
+      },
+      "expected": {
+        "lofGeom": 0.66,
+        "lofLoc": 1.0,
+        "sbcModifier": 0.66,
+        "lof": 0.66,
+        "actionBand": "LOF_0_4_TO_LT_0_7",
+        "veridianEitLine4Lof": 0.6599999999999999
+      }
+    },
+    {
+      "id": "EI-D6-SBC-BYPASS-LOOP",
+      "mechanism": "SMALL_BORE_CONNECTION",
+      "mode": "SBC_FULL_METHOD_PARITY",
+      "sourceLocation": "Appendix D D.6 (Type 2)",
+      "family": "B1_PUBLISHED_METHOD_EXAMPLE",
+      "sbcType": "TYPE_2",
+      "input": {
+        "scopeId": "EI-D6-SBC-BYPASS-LOOP",
+        "sbcType": "TYPE_2",
+        "fittingKey": "WELDOLET",
+        "legALengthMm": 900,
+        "legBLengthMm": 1300,
+        "valvePressureClass": 600,
+        "valveConfiguration": "ONE_VALVE_OR_INTEGRAL_DBB",
+        "parentSchedule": "40",
+        "sbcMinDiameterIn": 2,
+        "locationKey": "BEND",
+        "mainLineStatus": "QUALIFIED_ASSESSED",
+        "mainLineSourceContract": "QUALIFIED_EI_MAIN_LINE_ASSESSMENT",
+        "mainLineSourceRef": "EI AVIFF Example D.6 main line",
+        "mainLineLof": 0.49
+      },
+      "expected": {
+        "lofGeomA": 0.7,
+        "lofGeomB": 0.7,
+        "lofGeom": 0.7,
+        "lofLoc": 0.8,
+        "sbcModifier": 0.7,
+        "lof": 0.6958,
+        "publishedRoundedLof": 0.696,
+        "actionBand": "LOF_0_4_TO_LT_0_7"
+      }
+    },
+    {
+      "id": "EI-D7-SBC-CHEMICAL-INJECTION",
+      "mechanism": "SMALL_BORE_CONNECTION",
+      "mode": "SBC_FULL_METHOD_PARITY",
+      "sourceLocation": "Appendix D D.7 (Type 3)",
+      "family": "B1_PUBLISHED_METHOD_EXAMPLE",
+      "sbcType": "TYPE_3",
+      "input": {
+        "scopeId": "EI-D7-SBC-CHEMICAL-INJECTION",
+        "sbcType": "TYPE_3",
+        "fittingKey": "WELDOLET",
+        "branchLengthMm": 700,
+        "valvePressureClass": 600,
+        "valveConfiguration": "ONE_VALVE_OR_INTEGRAL_DBB",
+        "parentSchedule": "120",
+        "sbcMinDiameterIn": 1.5,
+        "firstSpanHasUnsupportedMass": true,
+        "firstSpanLengthMm": 900,
+        "subsequentMassSpanMm": 2300,
+        "subsequentNoMassSpanMm": 1400,
+        "locationKeys": ["BEND", "FIXED_SUPPORT"],
+        "mainLineStatus": "UNKNOWN_OR_STANDALONE_CONSERVATIVE"
+      },
+      "expected": {
+        "c": 0.68,
+        "d": 0.2,
+        "e": 0.7,
+        "firstSpanGeom": 0.7,
+        "firstSpanLoc": 1.0,
+        "firstSpanModifier": 0.7,
+        "f": 0.6,
+        "g": 0.2,
+        "subsequentModifier": 0.6,
+        "sbcModifier": 0.7,
+        "lof": 0.7,
+        "actionBand": "LOF_GE_0_7"
+      }
+    },
+    {
+      "id": "EI-D8-SBC-TWO-MAIN-LINES",
+      "mechanism": "SMALL_BORE_CONNECTION",
+      "mode": "SBC_FULL_METHOD_PARITY",
+      "sourceLocation": "Appendix D D.8 (Type 4)",
+      "family": "B1_PUBLISHED_METHOD_EXAMPLE",
+      "sbcType": "TYPE_4",
+      "input": {
+        "scopeId": "EI-D8-SBC-TWO-MAIN-LINES",
+        "sbcType": "TYPE_4",
+        "fittingKey": "WELDOLET",
+        "legHLengthMm": 1800,
+        "legILengthMm": 1200,
+        "valvePressureClass": 600,
+        "valveConfiguration": "ONE_VALVE_OR_INTEGRAL_DBB",
+        "parentSchedule": "160",
+        "sbcMinDiameterIn": 2,
+        "locationKey": "FIXED_SUPPORT",
+        "mainLineStatus": "QUALIFIED_ASSESSED",
+        "mainLineSourceContract": "QUALIFIED_EI_MAIN_LINE_ASSESSMENT",
+        "mainLineSourceRef": "EI AVIFF Example D.8 parent lines",
+        "mainLineLof": 0.3
+      },
+      "expected": {
+        "lofGeomH": 0.62,
+        "lofGeomI": 0.62,
+        "lofGeomJ": 0.6,
+        "lofGeomK": 0.2,
+        "lofGeom": 0.62,
+        "lofLoc": 0.2,
+        "sbcModifier": 0.2,
+        "lof": 0.2,
+        "actionBand": "LOF_LT_0_4"
+      }
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import { calculateFit as productionCalculateFit } from '../fit/calculate.js';
 import { calculateMechanicalExcitation } from '../mechanical/method.js';
 import { calculateDeadlegStandard } from '../deadleg/method.js';
 import { calculateDryGasRapidOpening } from '../transients/dry-gas-opening.js';
+import { calculateSbcScreening } from '../sbc/calculate-sbc.js';
 
 export const VIBRATION_WORKED_EXAMPLE_VALIDATION_SCHEMA = 'VibrationWorkedExampleValidationRecord.v1';
 
@@ -201,6 +202,25 @@ function validateDeferred(caseData) {
   })], 'DEFERRED');
 }
 
+function validateSbcFullMethod(caseData) {
+  const res = calculateSbcScreening({ sbcType: caseData.sbcType, ...caseData.input });
+  const exp = caseData.expected;
+  if (!res?.ok) {
+    return result(caseData, [Object.freeze({
+      id: 'SBC_EXECUTION', mode: 'CALCULATION_PARITY', expected: 'ok=true',
+      actual: res?.ok ?? null, status: 'FAIL', errors: res?.errors ?? null,
+    })]);
+  }
+  const steps = [
+    numericStep('sbcModifier', exp.sbcModifier, res.sbcModifier, 1e-12),
+    numericStep('lof', exp.lof, res.lof, 1e-12),
+    exactStep('actionBand', exp.actionBand, res.actions?.band),
+  ];
+  if (exp.lofGeom !== undefined) steps.unshift(numericStep('lofGeom', exp.lofGeom, res.lofGeom, 1e-12));
+  if (exp.lofLoc !== undefined) steps.unshift(numericStep('lofLoc', exp.lofLoc, res.lofLoc, 1e-12));
+  return result(caseData, steps);
+}
+
 export function validateVibrationWorkedExampleCase(caseData, dependencies = {}) {
   const calculateFit = dependencies.calculateFit ?? productionCalculateFit;
   switch (caseData.mode) {
@@ -212,6 +232,7 @@ export function validateVibrationWorkedExampleCase(caseData, dependencies = {}) 
     case 'LIQUID_CLOSURE_SOURCE_DISCREPANCY': return validateLiquidClosureDiscrepancy(caseData);
     case 'THERMOWELL_STEP_ARITHMETIC': return validateThermowell(caseData);
     case 'SBC_D5_STEP_ARITHMETIC': return validateSbc(caseData);
+    case 'SBC_FULL_METHOD_PARITY': return validateSbcFullMethod(caseData);
     case 'NO_RETAINED_EXAMPLE': return validateDeferred(caseData);
     default: throw new RangeError(`Unsupported worked-example validation mode: ${caseData.mode}.`);
   }
