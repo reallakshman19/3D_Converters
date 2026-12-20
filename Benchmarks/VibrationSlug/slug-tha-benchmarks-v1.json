@@ -1,0 +1,327 @@
+{
+  "schema": "SlugTimeHistoryBenchmarks.v1",
+  "methodId": "VIB.SLUG.TIME_HISTORY",
+  "masterRevA": {
+    "Time-History - Long Slug": {
+      "baseInput": {
+        "initialSlugVelocityMS": 86.9,
+        "baseOutsideDiameterMm": 219.1,
+        "baseWallThicknessMm": 8.18,
+        "slugDensityKgM3": 33.3,
+        "baseCsaMm2": 32282.61938,
+        "slugLengthM": 100.0
+      },
+      "bends": [
+        {
+          "bendNo": 1,
+          "nodeNo": "120",
+          "outsideDiameterMm": 219.1,
+          "wallThicknessMm": 8.18,
+          "tanToTanMm": null,
+          "bendRadiusMm": 305.0,
+          "bendAngleDeg": 90.0,
+          "expected": {
+            "wDisplayed": 11481.0,
+            "comp1ForceN": 8118.065519,
+            "comp2ForceN": 8118.065519,
+            "tn1Ms": 0.0,
+            "tn2Ms": 6.0,
+            "tn3Ms": 1151.0,
+            "tn4Ms": 1156.0,
+            "rampTimeMs": 6.0,
+            "fullLoadTimeMs": 1145.0
+          }
+        },
+        {
+          "bendNo": 2,
+          "nodeNo": "140",
+          "outsideDiameterMm": 219.1,
+          "wallThicknessMm": 8.18,
+          "tanToTanMm": 4255.0,
+          "bendRadiusMm": 305.0,
+          "bendAngleDeg": 90.0,
+          "expected": {
+            "wDisplayed": 11481.0,
+            "comp1ForceN": 8118.065519,
+            "comp2ForceN": 8118.065519,
+            "tn1Ms": 47.0,
+            "tn2Ms": 53.0,
+            "tn3Ms": 1198.0,
+            "tn4Ms": 1204.0,
+            "rampTimeMs": 6.0,
+            "fullLoadTimeMs": 1145.0
+          }
+        },
+        {
+          "bendNo": 3,
+          "nodeNo": "240",
+          "outsideDiameterMm": 219.1,
+          "wallThicknessMm": 8.18,
+          "tanToTanMm": 22249.0,
+          "bendRadiusMm": 305.0,
+          "bendAngleDeg": 90.0,
+          "expected": {
+            "wDisplayed": 11481.0,
+            "comp1ForceN": 8118.065519,
+            "comp2ForceN": 8118.065519,
+            "tn1Ms": 302.0,
+            "tn2Ms": 307.0,
+            "tn3Ms": 1453.0,
+            "tn4Ms": 1458.0,
+            "rampTimeMs": 6.0,
+            "fullLoadTimeMs": 1145.0
+          }
+        },
+        {
+          "bendNo": 4,
+          "nodeNo": "260",
+          "outsideDiameterMm": 219.1,
+          "wallThicknessMm": 8.18,
+          "tanToTanMm": 3343.0,
+          "bendRadiusMm": 305.0,
+          "bendAngleDeg": 90.0,
+          "expected": {
+            "wDisplayed": 11481.0,
+            "comp1ForceN": 8118.065519,
+            "comp2ForceN": 8118.065519,
+            "tn1Ms": 339.0,
+            "tn2Ms": 344.0,
+            "tn3Ms": 1490.0,
+            "tn4Ms": 1495.0,
+            "rampTimeMs": 6.0,
+            "fullLoadTimeMs": 1145.0
+          }
+        },
+        {
+          "bendNo": 5,
+          "nodeNo": "270",
+          "outsideDiameterMm": 219.1,
+          "wallThicknessMm": 8.18,
+          "tanToTanMm": 3813.0,
+          "bendRadiusMm": 305.0,
+          "bendAngleDeg": 90.0,
+          "expected": {
+            "wDisplayed": 11481.0,
+            "comp1ForceN": 8118.065519,
+            "comp2ForceN": 8118.065519,
+            "tn1Ms": 381.0,
+            "tn2Ms": 387.0,
+            "tn3Ms": 1532.0,
+            "tn4Ms": 1538.0,
+            "rampTimeMs": 6.0,
+            "fullLoadTimeMs": 1145.0
+          }
+        },
+        {
+          "bendNo": 6,
+          "nodeNo": "500",
+          "outsideDiameterMm": 219.1,
+          "wallThicknessMm": 8.18,
+          "tanToTanMm": 128512.0,
+          "bendRadiusMm": 305.0,
+          "bendAngleDeg": 45.0,
+          "expected": {
+            "wDisplayed": 6213.0,
+            "comp1ForceN": 5740.339179,
+            "comp2ForceN": 2377.72634,
+            "tn1Ms": 1861.0,
+            "tn2Ms": 1863.0,
+            "tn3Ms": 3011.0,
+            "tn4Ms": 3014.0,
+            "rampTimeMs": 3.0,
+            "fullLoadTimeMs": 1148.0
+          }
+        },
+        {
+          "bendNo": 7,
+          "nodeNo": "520",
+          "outsideDiameterMm": 219.1,
+          "wallThicknessMm": 8.18,
+          "tanToTanMm": 1120.0,
+          "bendRadiusMm": 305.0,
+          "bendAngleDeg": 90.0,
+          "expected": {
+            "wDisplayed": 11481.0,
+            "comp1ForceN": 8118.065519,
+            "comp2ForceN": 8118.065519,
+            "tn1Ms": 1871.0,
+            "tn2Ms": 1877.0,
+            "tn3Ms": 3022.0,
+            "tn4Ms": 3028.0,
+            "rampTimeMs": 6.0,
+            "fullLoadTimeMs": 1145.0
+          }
+        }
+      ]
+    },
+    "Time-History - Short Slug": {
+      "baseInput": {
+        "initialSlugVelocityMS": 86.9,
+        "baseOutsideDiameterMm": 219.1,
+        "baseWallThicknessMm": 8.18,
+        "slugDensityKgM3": 33.3,
+        "baseCsaMm2": 32282.61938,
+        "slugLengthM": 0.6
+      },
+      "bends": [
+        {
+          "bendNo": 1,
+          "nodeNo": "120",
+          "outsideDiameterMm": 219.1,
+          "wallThicknessMm": 8.18,
+          "tanToTanMm": null,
+          "bendRadiusMm": 305.0,
+          "bendAngleDeg": 90.0,
+          "expected": {
+            "wDisplayed": 11481.0,
+            "comp1ForceN": 8118.065519,
+            "comp2ForceN": 8118.065519,
+            "tn1Ms": 0.0,
+            "tn2Ms": 6.0,
+            "tn3Ms": 7.0,
+            "tn4Ms": 12.0,
+            "rampTimeMs": 6.0,
+            "fullLoadTimeMs": 1.0
+          }
+        },
+        {
+          "bendNo": 2,
+          "nodeNo": "140",
+          "outsideDiameterMm": 219.1,
+          "wallThicknessMm": 8.18,
+          "tanToTanMm": 4255.0,
+          "bendRadiusMm": 305.0,
+          "bendAngleDeg": 90.0,
+          "expected": {
+            "wDisplayed": 11481.0,
+            "comp1ForceN": 8118.065519,
+            "comp2ForceN": 8118.065519,
+            "tn1Ms": 47.0,
+            "tn2Ms": 53.0,
+            "tn3Ms": 54.0,
+            "tn4Ms": 60.0,
+            "rampTimeMs": 6.0,
+            "fullLoadTimeMs": 1.0
+          }
+        },
+        {
+          "bendNo": 3,
+          "nodeNo": "240",
+          "outsideDiameterMm": 219.1,
+          "wallThicknessMm": 8.18,
+          "tanToTanMm": 22249.0,
+          "bendRadiusMm": 305.0,
+          "bendAngleDeg": 90.0,
+          "expected": {
+            "wDisplayed": 11481.0,
+            "comp1ForceN": 8118.065519,
+            "comp2ForceN": 8118.065519,
+            "tn1Ms": 302.0,
+            "tn2Ms": 307.0,
+            "tn3Ms": 309.0,
+            "tn4Ms": 314.0,
+            "rampTimeMs": 6.0,
+            "fullLoadTimeMs": 1.0
+          }
+        },
+        {
+          "bendNo": 4,
+          "nodeNo": "260",
+          "outsideDiameterMm": 219.1,
+          "wallThicknessMm": 8.18,
+          "tanToTanMm": 3343.0,
+          "bendRadiusMm": 305.0,
+          "bendAngleDeg": 90.0,
+          "expected": {
+            "wDisplayed": 11481.0,
+            "comp1ForceN": 8118.065519,
+            "comp2ForceN": 8118.065519,
+            "tn1Ms": 339.0,
+            "tn2Ms": 344.0,
+            "tn3Ms": 346.0,
+            "tn4Ms": 351.0,
+            "rampTimeMs": 6.0,
+            "fullLoadTimeMs": 1.0
+          }
+        },
+        {
+          "bendNo": 5,
+          "nodeNo": "270",
+          "outsideDiameterMm": 219.1,
+          "wallThicknessMm": 8.18,
+          "tanToTanMm": 3813.0,
+          "bendRadiusMm": 305.0,
+          "bendAngleDeg": 90.0,
+          "expected": {
+            "wDisplayed": 11481.0,
+            "comp1ForceN": 8118.065519,
+            "comp2ForceN": 8118.065519,
+            "tn1Ms": 381.0,
+            "tn2Ms": 387.0,
+            "tn3Ms": 388.0,
+            "tn4Ms": 394.0,
+            "rampTimeMs": 6.0,
+            "fullLoadTimeMs": 1.0
+          }
+        },
+        {
+          "bendNo": 6,
+          "nodeNo": "500",
+          "outsideDiameterMm": 219.1,
+          "wallThicknessMm": 8.18,
+          "tanToTanMm": 128512.0,
+          "bendRadiusMm": 305.0,
+          "bendAngleDeg": 45.0,
+          "expected": {
+            "wDisplayed": 6213.0,
+            "comp1ForceN": 5740.339179,
+            "comp2ForceN": 2377.72634,
+            "tn1Ms": 1861.0,
+            "tn2Ms": 1863.0,
+            "tn3Ms": 1868.0,
+            "tn4Ms": 1870.0,
+            "rampTimeMs": 3.0,
+            "fullLoadTimeMs": 4.0
+          }
+        },
+        {
+          "bendNo": 7,
+          "nodeNo": "520",
+          "outsideDiameterMm": 219.1,
+          "wallThicknessMm": 8.18,
+          "tanToTanMm": 1120.0,
+          "bendRadiusMm": 305.0,
+          "bendAngleDeg": 90.0,
+          "expected": {
+            "wDisplayed": 11481.0,
+            "comp1ForceN": 8118.065519,
+            "comp2ForceN": 8118.065519,
+            "tn1Ms": 1871.0,
+            "tn2Ms": 1877.0,
+            "tn3Ms": 1878.0,
+            "tn4Ms": 1884.0,
+            "rampTimeMs": 6.0,
+            "fullLoadTimeMs": 1.0
+          }
+        }
+      ]
+    }
+  },
+  "ithacaElbow": {
+    "lineNumber": "12\"-FDH-3636-006-B46F-N",
+    "input": {
+      "densityKgM3": 900,
+      "insideDiameterM": 0.35,
+      "velocityMS": 20,
+      "elbowAngleDeg": 78,
+      "dynamicFactor": 2.0
+    },
+    "workbookApproxPi3142": {
+      "areaM2": 0.096,
+      "fxKn": 54.88,
+      "fyKn": 67.77,
+      "ka": 1.584176618,
+      "kp": 1.956295201
+    }
+  }
+}
