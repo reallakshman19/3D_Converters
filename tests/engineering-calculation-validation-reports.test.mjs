@@ -30,9 +30,10 @@ const EXPECTED_CASES = Object.freeze({
   'RELIEF.GAS.REACTION_FORCE': 4,
   'RELIEF.LIQUID.REACTION_FORCE': 3,
   'PIPE.BRANCH.REINFORCEMENT': 27,
+  'PIPE.EXTERNAL_PRESSURE.CHECK': 57,
 });
 
-test('each of the eight finished calcs has exactly one registered, runnable validation suite', () => {
+test('each of the nine finished calcs has exactly one registered, runnable validation suite', () => {
   assert.deepEqual(VALIDATION_SUITES.map((suite) => suite.calculationId).sort(), Object.keys(EXPECTED_CASES).sort());
   const available = new Set(listEngineeringCalculations({ availableOnly: true }).map((item) => item.id));
   for (const suite of VALIDATION_SUITES) {
@@ -108,7 +109,7 @@ test('catalog shows a validation icon beside each calc that has a report, and a 
 });
 
 test('docs mirror carries the validation runtime, console wiring and the benchmark fixtures', () => {
-  const suiteFiles = ['units', 'api610', 'api617', 'branch-reinforcement', 'flange-gre', 'flange-ug44', 'nema-sm23', 'relief-gas', 'relief-liquid'];
+  const suiteFiles = ['units', 'api610', 'api617', 'branch-reinforcement', 'external-pressure', 'flange-gre', 'flange-ug44', 'nema-sm23', 'relief-gas', 'relief-liquid'];
   const files = [
     'converters/engineering-calculations/validation/index.js',
     'converters/engineering-calculations/validation/runner.js',
