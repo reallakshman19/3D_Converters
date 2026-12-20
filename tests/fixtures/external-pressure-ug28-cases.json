@@ -1,0 +1,1170 @@
+{
+ "sources": {
+  "WORKBOOK": "reallakshman19/CRF-4-1 (public): Extended calc2/External Pressure Calculation to ASME VIII Div1.xls, sheet EXTERNAL PRESSURE CALCULATION (AMEC, UG-28 July 2001). Generator: scripts/external-pressure-ug28-workbook-fixture.py.",
+  "LIGO_PSI_COMPRESS_1996": "LIGO Vacuum Equipment Final Design Report Vol II Att. 3 Structural Calculations, Process Systems International, 1996, COMPRESS 5.x output: https://dcc-llo.ligo.org/public/0048/C960964/000/C960964-00-V%20%28Att.3%29.pdf",
+  "PVENG_2010": "Pressure Vessel Engineering Ltd, External-Pressure-Calculations (ASME VIII-1 2007 A09), 2010, SA-240 304 HA-1 at 150 F: https://www.slideshare.net/IOANNISTZOURALAS1/externalpressurecalculationspdf",
+  "API_PREP_SLIDES": "API preparatory class slides, UG-28 examples: https://www.slideshare.net/ssuser3f7c9c/external-pressure-calcppt",
+  "ENG_TIPS_TABLE_G": "Eng-Tips thread \"Factor A in ASME Section II\" (Table G values at L/Do = 50): https://eng-tips.com/threads/factor-a-in-asme-section-ii-thk-for-external-pressure.500481"
+ },
+ "units": "inputs in mm, MPa (canonical units of the registry); USC originals kept beside them. psi to MPa = 0.0068947572931683625.",
+ "workbookNotes": [
+  "Workbook B is in psi. Its Do/t >= 10 branch divides by 14.5 (not 14.5038), so Pa differs from exact unit conversion by 0.026 %.",
+  "Workbook Factor A values were read by hand and are 0.46 to 0.67 times the Table G long-cylinder value 1.1/(Do/t)\u00b2 for NPS 2 to 24 and 1.14 times for NPS 42; the workbook case is reproduced with its own A and B.",
+  "designExternalPressure 0.1 MPa (1 bar) is a test value; the workbook has no design pressure."
+ ],
+ "factorAAcceptanceBand": 0.1,
+ "factorAAcceptanceNote": "Equation A must be within 10 % of every public Table G / chart reference. Band fixed before comparison: it is the reading and interpolation precision of the log-log chart.",
+ "workbookCases": [
+  {
+   "id": "WB_NPS2_K",
+   "source": "WORKBOOK_AS_SAVED",
+   "workbookColumn": {
+    "NPS": 2,
+    "schedule": 80,
+    "Do_mm": 60.3,
+    "T_nominal_mm": 5.54,
+    "mill_tol_pct": 12.5,
+    "c_mm": 0,
+    "t_mm": 4.8475,
+    "L_mm": 30500,
+    "Do_t": 12.4394017534812,
+    "L_Do": 50,
+    "A": 0.0033,
+    "B_psi": 12000,
+    "Pa_bar": 88.7058958083148
+   },
+   "material": {
+    "Sy_MPa": 209.49,
+    "Sh_MPa": 137.93,
+    "E_MPa": 192805,
+    "T_C": 180,
+    "S_MPa": 188.541
+   },
+   "inputs": {
+    "outsideDiameter": 60.3,
+    "nominalThickness": 5.54,
+    "millTolerancePercent": 12.5,
+    "corrosionAllowance": 0,
+    "unsupportedLength": 30500,
+    "elasticModulus": 192805,
+    "allowableStress": 137.93,
+    "yieldStress": 209.49,
+    "factorAMethod": "ENTERED_FIG_G",
+    "factorA": 0.0033,
+    "factorBMethod": "ENTERED_MATERIAL_CHART",
+    "designExternalPressure": 0.1,
+    "factorB": 82.73708751802035
+   },
+   "expected": {
+    "Pa_bar": 88.7058958083148,
+    "Do_t": 12.4394017534812,
+    "L_Do": 50,
+    "t_mm": 4.8475
+   }
+  },
+  {
+   "id": "WB_NPS3_N",
+   "source": "WORKBOOK_AS_SAVED",
+   "workbookColumn": {
+    "NPS": 3,
+    "schedule": 40,
+    "Do_mm": 88.9,
+    "T_nominal_mm": 5.49,
+    "mill_tol_pct": 12.5,
+    "c_mm": 0,
+    "t_mm": 4.80375,
+    "L_mm": 30500,
+    "Do_t": 18.5063752276867,
+    "L_Do": 50,
+    "A": 0.0015,
+    "B_psi": 11170,
+    "Pa_bar": 55.5012218300299
+   },
+   "material": {
+    "Sy_MPa": 209.49,
+    "Sh_MPa": 137.93,
+    "E_MPa": 192805,
+    "T_C": 180,
+    "S_MPa": 188.541
+   },
+   "inputs": {
+    "outsideDiameter": 88.9,
+    "nominalThickness": 5.49,
+    "millTolerancePercent": 12.5,
+    "corrosionAllowance": 0,
+    "unsupportedLength": 30500,
+    "elasticModulus": 192805,
+    "allowableStress": 137.93,
+    "yieldStress": 209.49,
+    "factorAMethod": "ENTERED_FIG_G",
+    "factorA": 0.0015,
+    "factorBMethod": "ENTERED_MATERIAL_CHART",
+    "designExternalPressure": 0.1,
+    "factorB": 77.01443896469061
+   },
+   "expected": {
+    "Pa_bar": 55.5012218300299,
+    "Do_t": 18.5063752276867,
+    "L_Do": 50,
+    "t_mm": 4.80375
+   }
+  },
+  {
+   "id": "WB_NPS4_Q",
+   "source": "WORKBOOK_AS_SAVED",
+   "workbookColumn": {
+    "NPS": 4,
+    "schedule": 40,
+    "Do_mm": 114.3,
+    "T_nominal_mm": 6.02,
+    "mill_tol_pct": 12.5,
+    "c_mm": 0,
+    "t_mm": 5.2675,
+    "L_mm": 30500,
+    "Do_t": 21.6990982439487,
+    "L_Do": 50,
+    "A": 0.00123,
+    "B_psi": 10835,
+    "Pa_bar": 45.9153568447622
+   },
+   "material": {
+    "Sy_MPa": 209.49,
+    "Sh_MPa": 137.93,
+    "E_MPa": 192805,
+    "T_C": 180,
+    "S_MPa": 188.541
+   },
+   "inputs": {
+    "outsideDiameter": 114.3,
+    "nominalThickness": 6.02,
+    "millTolerancePercent": 12.5,
+    "corrosionAllowance": 0,
+    "unsupportedLength": 30500,
+    "elasticModulus": 192805,
+    "allowableStress": 137.93,
+    "yieldStress": 209.49,
+    "factorAMethod": "ENTERED_FIG_G",
+    "factorA": 0.00123,
+    "factorBMethod": "ENTERED_MATERIAL_CHART",
+    "designExternalPressure": 0.1,
+    "factorB": 74.70469527147921
+   },
+   "expected": {
+    "Pa_bar": 45.9153568447622,
+    "Do_t": 21.6990982439487,
+    "L_Do": 50,
+    "t_mm": 5.2675
+   }
+  },
+  {
+   "id": "WB_NPS6_T",
+   "source": "WORKBOOK_AS_SAVED",
+   "workbookColumn": {
+    "NPS": 6,
+    "schedule": 40,
+    "Do_mm": 168.3,
+    "T_nominal_mm": 7.11,
+    "mill_tol_pct": 12.5,
+    "c_mm": 0,
+    "t_mm": 6.22125,
+    "L_mm": 30500,
+    "Do_t": 27.0524412296564,
+    "L_Do": 50,
+    "A": 0.00088,
+    "B_psi": 10000,
+    "Pa_bar": 33.9910258774356
+   },
+   "material": {
+    "Sy_MPa": 209.49,
+    "Sh_MPa": 137.93,
+    "E_MPa": 192805,
+    "T_C": 180,
+    "S_MPa": 188.541
+   },
+   "inputs": {
+    "outsideDiameter": 168.3,
+    "nominalThickness": 7.11,
+    "millTolerancePercent": 12.5,
+    "corrosionAllowance": 0,
+    "unsupportedLength": 30500,
+    "elasticModulus": 192805,
+    "allowableStress": 137.93,
+    "yieldStress": 209.49,
+    "factorAMethod": "ENTERED_FIG_G",
+    "factorA": 0.00088,
+    "factorBMethod": "ENTERED_MATERIAL_CHART",
+    "designExternalPressure": 0.1,
+    "factorB": 68.94757293168362
+   },
+   "expected": {
+    "Pa_bar": 33.9910258774356,
+    "Do_t": 27.0524412296564,
+    "L_Do": 50,
+    "t_mm": 6.22125
+   }
+  },
+  {
+   "id": "WB_NPS8_W",
+   "source": "WORKBOOK_AS_SAVED",
+   "workbookColumn": {
+    "NPS": 8,
+    "schedule": 30,
+    "Do_mm": 219.1,
+    "T_nominal_mm": 7.04,
+    "mill_tol_pct": 12.5,
+    "c_mm": 0,
+    "t_mm": 6.16,
+    "L_mm": 30500,
+    "Do_t": 35.5681818181818,
+    "L_Do": 50,
+    "A": 0.00048,
+    "B_psi": 6800,
+    "Pa_bar": 17.5799640116044
+   },
+   "material": {
+    "Sy_MPa": 209.49,
+    "Sh_MPa": 137.93,
+    "E_MPa": 192805,
+    "T_C": 180,
+    "S_MPa": 188.541
+   },
+   "inputs": {
+    "outsideDiameter": 219.1,
+    "nominalThickness": 7.04,
+    "millTolerancePercent": 12.5,
+    "corrosionAllowance": 0,
+    "unsupportedLength": 30500,
+    "elasticModulus": 192805,
+    "allowableStress": 137.93,
+    "yieldStress": 209.49,
+    "factorAMethod": "ENTERED_FIG_G",
+    "factorA": 0.00048,
+    "factorBMethod": "ENTERED_MATERIAL_CHART",
+    "designExternalPressure": 0.1,
+    "factorB": 46.88434959354486
+   },
+   "expected": {
+    "Pa_bar": 17.5799640116044,
+    "Do_t": 35.5681818181818,
+    "L_Do": 50,
+    "t_mm": 6.16
+   }
+  },
+  {
+   "id": "WB_NPS10_Z",
+   "source": "WORKBOOK_AS_SAVED",
+   "workbookColumn": {
+    "NPS": 10,
+    "schedule": 30,
+    "Do_mm": 273.1,
+    "T_nominal_mm": 7.8,
+    "mill_tol_pct": 12.5,
+    "c_mm": 0,
+    "t_mm": 6.825,
+    "L_mm": 30500,
+    "Do_t": 40.014652014652,
+    "L_Do": 50,
+    "A": 0.00042,
+    "B_psi": 6000,
+    "Pa_bar": 13.7880528794555
+   },
+   "material": {
+    "Sy_MPa": 209.49,
+    "Sh_MPa": 137.93,
+    "E_MPa": 192805,
+    "T_C": 180,
+    "S_MPa": 188.541
+   },
+   "inputs": {
+    "outsideDiameter": 273.1,
+    "nominalThickness": 7.8,
+    "millTolerancePercent": 12.5,
+    "corrosionAllowance": 0,
+    "unsupportedLength": 30500,
+    "elasticModulus": 192805,
+    "allowableStress": 137.93,
+    "yieldStress": 209.49,
+    "factorAMethod": "ENTERED_FIG_G",
+    "factorA": 0.00042,
+    "factorBMethod": "ENTERED_MATERIAL_CHART",
+    "designExternalPressure": 0.1,
+    "factorB": 41.36854375901017
+   },
+   "expected": {
+    "Pa_bar": 13.7880528794555,
+    "Do_t": 40.014652014652,
+    "L_Do": 50,
+    "t_mm": 6.825
+   }
+  },
+  {
+   "id": "WB_NPS12_AC",
+   "source": "WORKBOOK_AS_SAVED",
+   "workbookColumn": {
+    "NPS": 12,
+    "schedule": 30,
+    "Do_mm": 323.9,
+    "T_nominal_mm": 8.38,
+    "mill_tol_pct": 12.5,
+    "c_mm": 0,
+    "t_mm": 7.3325,
+    "L_mm": 30500,
+    "Do_t": 44.1732015001705,
+    "L_Do": 50,
+    "A": 0.00034,
+    "B_psi": 4760,
+    "Pa_bar": 9.90874862044125
+   },
+   "material": {
+    "Sy_MPa": 209.49,
+    "Sh_MPa": 137.93,
+    "E_MPa": 192805,
+    "T_C": 180,
+    "S_MPa": 188.541
+   },
+   "inputs": {
+    "outsideDiameter": 323.9,
+    "nominalThickness": 8.38,
+    "millTolerancePercent": 12.5,
+    "corrosionAllowance": 0,
+    "unsupportedLength": 30500,
+    "elasticModulus": 192805,
+    "allowableStress": 137.93,
+    "yieldStress": 209.49,
+    "factorAMethod": "ENTERED_FIG_G",
+    "factorA": 0.00034,
+    "factorBMethod": "ENTERED_MATERIAL_CHART",
+    "designExternalPressure": 0.1,
+    "factorB": 32.819044715481404
+   },
+   "expected": {
+    "Pa_bar": 9.90874862044125,
+    "Do_t": 44.1732015001705,
+    "L_Do": 50,
+    "t_mm": 7.3325
+   }
+  },
+  {
+   "id": "WB_NPS14_AF",
+   "source": "WORKBOOK_AS_SAVED",
+   "workbookColumn": {
+    "NPS": 14,
+    "schedule": 20,
+    "Do_mm": 355.6,
+    "T_nominal_mm": 7.92,
+    "mill_tol_pct": 12.5,
+    "c_mm": 0,
+    "t_mm": 6.93,
+    "L_mm": 30500,
+    "Do_t": 51.3131313131313,
+    "L_Do": 50,
+    "A": 0.00025,
+    "B_psi": 3620,
+    "Pa_bar": 6.48710290524029
+   },
+   "material": {
+    "Sy_MPa": 209.49,
+    "Sh_MPa": 137.93,
+    "E_MPa": 192805,
+    "T_C": 180,
+    "S_MPa": 188.541
+   },
+   "inputs": {
+    "outsideDiameter": 355.6,
+    "nominalThickness": 7.92,
+    "millTolerancePercent": 12.5,
+    "corrosionAllowance": 0,
+    "unsupportedLength": 30500,
+    "elasticModulus": 192805,
+    "allowableStress": 137.93,
+    "yieldStress": 209.49,
+    "factorAMethod": "ENTERED_FIG_G",
+    "factorA": 0.00025,
+    "factorBMethod": "ENTERED_MATERIAL_CHART",
+    "designExternalPressure": 0.1,
+    "factorB": 24.95902140126947
+   },
+   "expected": {
+    "Pa_bar": 6.48710290524029,
+    "Do_t": 51.3131313131313,
+    "L_Do": 50,
+    "t_mm": 6.93
+   }
+  },
+  {
+   "id": "WB_NPS16_AI",
+   "source": "WORKBOOK_AS_SAVED",
+   "workbookColumn": {
+    "NPS": 16,
+    "schedule": 20,
+    "Do_mm": 406.4,
+    "T_nominal_mm": 7.92,
+    "mill_tol_pct": 12.5,
+    "c_mm": 0,
+    "t_mm": 6.93,
+    "L_mm": 30500,
+    "Do_t": 58.6435786435786,
+    "L_Do": 50,
+    "A": 0.00019,
+    "B_psi": 2750,
+    "Pa_bar": 4.3120418137388
+   },
+   "material": {
+    "Sy_MPa": 209.49,
+    "Sh_MPa": 137.93,
+    "E_MPa": 192805,
+    "T_C": 180,
+    "S_MPa": 188.541
+   },
+   "inputs": {
+    "outsideDiameter": 406.4,
+    "nominalThickness": 7.92,
+    "millTolerancePercent": 12.5,
+    "corrosionAllowance": 0,
+    "unsupportedLength": 30500,
+    "elasticModulus": 192805,
+    "allowableStress": 137.93,
+    "yieldStress": 209.49,
+    "factorAMethod": "ENTERED_FIG_G",
+    "factorA": 0.00019,
+    "factorBMethod": "ENTERED_MATERIAL_CHART",
+    "designExternalPressure": 0.1,
+    "factorB": 18.960582556212998
+   },
+   "expected": {
+    "Pa_bar": 4.3120418137388,
+    "Do_t": 58.6435786435786,
+    "L_Do": 50,
+    "t_mm": 6.93
+   }
+  },
+  {
+   "id": "WB_NPS18_AL",
+   "source": "WORKBOOK_AS_SAVED",
+   "workbookColumn": {
+    "NPS": 18,
+    "schedule": 20,
+    "Do_mm": 457,
+    "T_nominal_mm": 7.92,
+    "mill_tol_pct": 12.5,
+    "c_mm": 0,
+    "t_mm": 6.93,
+    "L_mm": 30500,
+    "Do_t": 65.945165945166,
+    "L_Do": 50,
+    "A": 0.00015,
+    "B_psi": 2100,
+    "Pa_bar": 2.92824266203878
+   },
+   "material": {
+    "Sy_MPa": 209.49,
+    "Sh_MPa": 137.93,
+    "E_MPa": 192805,
+    "T_C": 180,
+    "S_MPa": 188.541
+   },
+   "inputs": {
+    "outsideDiameter": 457,
+    "nominalThickness": 7.92,
+    "millTolerancePercent": 12.5,
+    "corrosionAllowance": 0,
+    "unsupportedLength": 30500,
+    "elasticModulus": 192805,
+    "allowableStress": 137.93,
+    "yieldStress": 209.49,
+    "factorAMethod": "ENTERED_FIG_G",
+    "factorA": 0.00015,
+    "factorBMethod": "ENTERED_MATERIAL_CHART",
+    "designExternalPressure": 0.1,
+    "factorB": 14.478990315653562
+   },
+   "expected": {
+    "Pa_bar": 2.92824266203878,
+    "Do_t": 65.945165945166,
+    "L_Do": 50,
+    "t_mm": 6.93
+   }
+  },
+  {
+   "id": "WB_NPS20_AO",
+   "source": "WORKBOOK_AS_SAVED",
+   "workbookColumn": {
+    "NPS": 20,
+    "schedule": "Std",
+    "Do_mm": 508,
+    "T_nominal_mm": 9.53,
+    "mill_tol_pct": 12.5,
+    "c_mm": 0,
+    "t_mm": 8.33875,
+    "L_mm": 30500,
+    "Do_t": 60.9204017388697,
+    "L_Do": 50,
+    "A": 0.0002,
+    "B_psi": 2820,
+    "Pa_bar": 4.2565435786044
+   },
+   "material": {
+    "Sy_MPa": 209.49,
+    "Sh_MPa": 137.93,
+    "E_MPa": 192805,
+    "T_C": 180,
+    "S_MPa": 188.541
+   },
+   "inputs": {
+    "outsideDiameter": 508,
+    "nominalThickness": 9.53,
+    "millTolerancePercent": 12.5,
+    "corrosionAllowance": 0,
+    "unsupportedLength": 30500,
+    "elasticModulus": 192805,
+    "allowableStress": 137.93,
+    "yieldStress": 209.49,
+    "factorAMethod": "ENTERED_FIG_G",
+    "factorA": 0.0002,
+    "factorBMethod": "ENTERED_MATERIAL_CHART",
+    "designExternalPressure": 0.1,
+    "factorB": 19.443215566734782
+   },
+   "expected": {
+    "Pa_bar": 4.2565435786044,
+    "Do_t": 60.9204017388697,
+    "L_Do": 50,
+    "t_mm": 8.33875
+   }
+  },
+  {
+   "id": "WB_NPS24_AR",
+   "source": "WORKBOOK_AS_SAVED",
+   "workbookColumn": {
+    "NPS": 24,
+    "schedule": "Std",
+    "Do_mm": 610,
+    "T_nominal_mm": 9.53,
+    "mill_tol_pct": 12.5,
+    "c_mm": 0,
+    "t_mm": 8.33875,
+    "L_mm": 30500,
+    "Do_t": 73.1524509069105,
+    "L_Do": 50,
+    "A": 0.000135,
+    "B_psi": 2100,
+    "Pa_bar": 2.63973996608253
+   },
+   "material": {
+    "Sy_MPa": 209.49,
+    "Sh_MPa": 137.93,
+    "E_MPa": 192805,
+    "T_C": 180,
+    "S_MPa": 188.541
+   },
+   "inputs": {
+    "outsideDiameter": 610,
+    "nominalThickness": 9.53,
+    "millTolerancePercent": 12.5,
+    "corrosionAllowance": 0,
+    "unsupportedLength": 30500,
+    "elasticModulus": 192805,
+    "allowableStress": 137.93,
+    "yieldStress": 209.49,
+    "factorAMethod": "ENTERED_FIG_G",
+    "factorA": 0.000135,
+    "factorBMethod": "ENTERED_MATERIAL_CHART",
+    "designExternalPressure": 0.1,
+    "factorB": 14.478990315653562
+   },
+   "expected": {
+    "Pa_bar": 2.63973996608253,
+    "Do_t": 73.1524509069105,
+    "L_Do": 50,
+    "t_mm": 8.33875
+   }
+  },
+  {
+   "id": "WB_NPS42_AU",
+   "source": "WORKBOOK_AS_SAVED",
+   "workbookColumn": {
+    "NPS": 42,
+    "schedule": null,
+    "Do_mm": 610,
+    "T_nominal_mm": 9.53,
+    "mill_tol_pct": 12.5,
+    "c_mm": 2,
+    "t_mm": 6.33875,
+    "L_mm": 66666,
+    "Do_t": 96.2334845198186,
+    "L_Do": 50,
+    "A": 0.000135,
+    "B_psi": 2100,
+    "Pa_bar": 2.00661390616167
+   },
+   "material": {
+    "Sy_MPa": 209.49,
+    "Sh_MPa": 137.93,
+    "E_MPa": 192805,
+    "T_C": 180,
+    "S_MPa": 188.541
+   },
+   "inputs": {
+    "outsideDiameter": 610,
+    "nominalThickness": 9.53,
+    "millTolerancePercent": 12.5,
+    "corrosionAllowance": 2,
+    "unsupportedLength": 66666,
+    "elasticModulus": 192805,
+    "allowableStress": 137.93,
+    "yieldStress": 209.49,
+    "factorAMethod": "ENTERED_FIG_G",
+    "factorA": 0.000135,
+    "factorBMethod": "ENTERED_MATERIAL_CHART",
+    "designExternalPressure": 0.1,
+    "factorB": 14.478990315653562
+   },
+   "expected": {
+    "Pa_bar": 2.00661390616167,
+    "Do_t": 96.2334845198186,
+    "L_Do": 50,
+    "t_mm": 6.33875
+   }
+  },
+  {
+   "id": "WB_XXS_2in_thick_wall",
+   "source": "WORKBOOK_RECALCULATED",
+   "workbookColumn": {
+    "NPS": 2,
+    "schedule": 80,
+    "Do_mm": 60.3,
+    "T_nominal_mm": 11.07,
+    "mill_tol_pct": 12.5,
+    "c_mm": 0,
+    "t_mm": 9.68625,
+    "L_mm": 30500,
+    "Do_t": 6.2253193960511,
+    "L_Do": 50,
+    "A": 0.0033,
+    "B_psi": 12000,
+    "Pa_bar": 219.082935136093
+   },
+   "material": {
+    "Sy_MPa": 209.49,
+    "Sh_MPa": 137.93,
+    "E_MPa": 192805,
+    "T_C": 180,
+    "S_MPa": 188.541
+   },
+   "inputs": {
+    "outsideDiameter": 60.3,
+    "nominalThickness": 11.07,
+    "millTolerancePercent": 12.5,
+    "corrosionAllowance": 0,
+    "unsupportedLength": 30500,
+    "elasticModulus": 192805,
+    "allowableStress": 137.93,
+    "yieldStress": 209.49,
+    "factorAMethod": "ENTERED_FIG_G",
+    "factorA": 0.0033,
+    "factorBMethod": "ENTERED_MATERIAL_CHART",
+    "designExternalPressure": 0.1,
+    "factorB": 82.73708751802035
+   },
+   "expected": {
+    "Pa_bar": 219.082935136093,
+    "Do_t": 6.2253193960511,
+    "L_Do": 50,
+    "t_mm": 9.68625
+   }
+  },
+  {
+   "id": "WB_XXS_3in_thick_wall",
+   "source": "WORKBOOK_RECALCULATED",
+   "workbookColumn": {
+    "NPS": 3,
+    "schedule": 40,
+    "Do_mm": 88.9,
+    "T_nominal_mm": 15.24,
+    "mill_tol_pct": 12.5,
+    "c_mm": 0,
+    "t_mm": 13.335,
+    "L_mm": 30500,
+    "Do_t": 6.66666666666667,
+    "L_Do": 50,
+    "A": 0.0015,
+    "B_psi": 11170,
+    "Pa_bar": 186.182069526607
+   },
+   "material": {
+    "Sy_MPa": 209.49,
+    "Sh_MPa": 137.93,
+    "E_MPa": 192805,
+    "T_C": 180,
+    "S_MPa": 188.541
+   },
+   "inputs": {
+    "outsideDiameter": 88.9,
+    "nominalThickness": 15.24,
+    "millTolerancePercent": 12.5,
+    "corrosionAllowance": 0,
+    "unsupportedLength": 30500,
+    "elasticModulus": 192805,
+    "allowableStress": 137.93,
+    "yieldStress": 209.49,
+    "factorAMethod": "ENTERED_FIG_G",
+    "factorA": 0.0015,
+    "factorBMethod": "ENTERED_MATERIAL_CHART",
+    "designExternalPressure": 0.1,
+    "factorB": 77.01443896469061
+   },
+   "expected": {
+    "Pa_bar": 186.182069526607,
+    "Do_t": 6.66666666666667,
+    "L_Do": 50,
+    "t_mm": 13.335
+   }
+  },
+  {
+   "id": "WB_XXS_4in_thick_wall_Pa2_governs",
+   "source": "WORKBOOK_RECALCULATED",
+   "workbookColumn": {
+    "NPS": 4,
+    "schedule": 40,
+    "Do_mm": 114.3,
+    "T_nominal_mm": 17.12,
+    "mill_tol_pct": 12.5,
+    "c_mm": 0,
+    "t_mm": 14.98,
+    "L_mm": 30500,
+    "Do_t": 7.630173564753,
+    "L_Do": 50,
+    "A": 0.00123,
+    "B_psi": 10835,
+    "Pa_bar": 81.9952246126715
+   },
+   "material": {
+    "Sy_MPa": 40,
+    "Sh_MPa": 137.93,
+    "E_MPa": 192805,
+    "T_C": 180,
+    "S_MPa": 36
+   },
+   "inputs": {
+    "outsideDiameter": 114.3,
+    "nominalThickness": 17.12,
+    "millTolerancePercent": 12.5,
+    "corrosionAllowance": 0,
+    "unsupportedLength": 30500,
+    "elasticModulus": 192805,
+    "allowableStress": 137.93,
+    "yieldStress": 40,
+    "factorAMethod": "ENTERED_FIG_G",
+    "factorA": 0.00123,
+    "factorBMethod": "ENTERED_MATERIAL_CHART",
+    "designExternalPressure": 0.1,
+    "factorB": 74.70469527147921
+   },
+   "expected": {
+    "Pa_bar": 81.9952246126715,
+    "Do_t": 7.630173564753,
+    "L_Do": 50,
+    "t_mm": 14.98
+   }
+  },
+  {
+   "id": "WB_elastic_B0_8in",
+   "source": "WORKBOOK_RECALCULATED",
+   "workbookColumn": {
+    "NPS": 8,
+    "schedule": 30,
+    "Do_mm": 219.1,
+    "T_nominal_mm": 7.04,
+    "mill_tol_pct": 12.5,
+    "c_mm": 0,
+    "t_mm": 6.16,
+    "L_mm": 30500,
+    "Do_t": 35.5681818181818,
+    "L_Do": 50,
+    "A": 0.00048,
+    "B_psi": 0,
+    "Pa_bar": 17.3462900958466
+   },
+   "material": {
+    "Sy_MPa": 209.49,
+    "Sh_MPa": 137.93,
+    "E_MPa": 192805,
+    "T_C": 180,
+    "S_MPa": 188.541
+   },
+   "inputs": {
+    "outsideDiameter": 219.1,
+    "nominalThickness": 7.04,
+    "millTolerancePercent": 12.5,
+    "corrosionAllowance": 0,
+    "unsupportedLength": 30500,
+    "elasticModulus": 192805,
+    "allowableStress": 137.93,
+    "yieldStress": 209.49,
+    "factorAMethod": "ENTERED_FIG_G",
+    "factorA": 0.00048,
+    "factorBMethod": "ELASTIC_LEFT_OF_MATERIAL_LINE",
+    "designExternalPressure": 0.1
+   },
+   "expected": {
+    "Pa_bar": 17.3462900958466,
+    "Do_t": 35.5681818181818,
+    "L_Do": 50,
+    "t_mm": 6.16
+   }
+  },
+  {
+   "id": "WB_elastic_B0_24in",
+   "source": "WORKBOOK_RECALCULATED",
+   "workbookColumn": {
+    "NPS": 24,
+    "schedule": "Std",
+    "Do_mm": 610,
+    "T_nominal_mm": 9.53,
+    "mill_tol_pct": 12.5,
+    "c_mm": 0,
+    "t_mm": 8.33875,
+    "L_mm": 30500,
+    "Do_t": 73.1524509069105,
+    "L_Do": 50,
+    "A": 0.000135,
+    "B_psi": 0,
+    "Pa_bar": 2.37209413831967
+   },
+   "material": {
+    "Sy_MPa": 209.49,
+    "Sh_MPa": 137.93,
+    "E_MPa": 192805,
+    "T_C": 180,
+    "S_MPa": 188.541
+   },
+   "inputs": {
+    "outsideDiameter": 610,
+    "nominalThickness": 9.53,
+    "millTolerancePercent": 12.5,
+    "corrosionAllowance": 0,
+    "unsupportedLength": 30500,
+    "elasticModulus": 192805,
+    "allowableStress": 137.93,
+    "yieldStress": 209.49,
+    "factorAMethod": "ENTERED_FIG_G",
+    "factorA": 0.000135,
+    "factorBMethod": "ELASTIC_LEFT_OF_MATERIAL_LINE",
+    "designExternalPressure": 0.1
+   },
+   "expected": {
+    "Pa_bar": 2.37209413831967,
+    "Do_t": 73.1524509069105,
+    "L_Do": 50,
+    "t_mm": 8.33875
+   }
+  }
+ ],
+ "publicWorkedCases": [
+  {
+   "id": "LIGO_B5_corroded",
+   "source": "LIGO_PSI_COMPRESS_1996",
+   "usc": {
+    "Do_in": 31,
+    "t_in": 0.14461,
+    "L_in": 71,
+    "A": 0.000181,
+    "B_psi": 2382.1,
+    "Pa_psi": 14.8162
+   },
+   "note": "Spool B-5 V049-1-057, corroded at 400 F, chart HA-3. L from L/Do = 2.2903.",
+   "inputs": {
+    "outsideDiameter": 787.4,
+    "nominalThickness": 3.6730939999999994,
+    "millTolerancePercent": 0,
+    "corrosionAllowance": 0,
+    "unsupportedLength": 1803.3999999999999,
+    "factorAMethod": "ENTERED_FIG_G",
+    "factorA": 0.000181,
+    "factorBMethod": "ENTERED_MATERIAL_CHART",
+    "factorB": 16.424001348056354,
+    "designExternalPressure": 0.10135293220957492
+   },
+   "expected": {
+    "Pa_psi": 14.8162
+   }
+  },
+  {
+   "id": "LIGO_B5_MAEP",
+   "source": "LIGO_PSI_COMPRESS_1996",
+   "usc": {
+    "Do_in": 31,
+    "t_in": 0.25,
+    "L_in": 71,
+    "A": 0.000404,
+    "B_psi": 4791.6,
+    "Pa_psi": 51.5226
+   },
+   "note": "Spool B-5 maximum allowable external pressure, HA-3 at 400 F.",
+   "inputs": {
+    "outsideDiameter": 787.4,
+    "nominalThickness": 6.35,
+    "millTolerancePercent": 0,
+    "corrosionAllowance": 0,
+    "unsupportedLength": 1803.3999999999999,
+    "factorAMethod": "ENTERED_FIG_G",
+    "factorA": 0.000404,
+    "factorBMethod": "ENTERED_MATERIAL_CHART",
+    "factorB": 33.03691904594553,
+    "designExternalPressure": 0.10135293220957492
+   },
+   "expected": {
+    "Pa_psi": 51.5226
+   }
+  },
+  {
+   "id": "LIGO_B6_corroded",
+   "source": "LIGO_PSI_COMPRESS_1996",
+   "usc": {
+    "Do_in": 48.75,
+    "t_in": 0.15297,
+    "L_in": 43.375,
+    "A": 0.000268,
+    "B_psi": 3540.3,
+    "Pa_psi": 14.8119
+   },
+   "note": "Spool B-6 V049-1-058 (B-7 identical), HA-3 at 400 F.",
+   "inputs": {
+    "outsideDiameter": 1238.25,
+    "nominalThickness": 3.8854379999999997,
+    "millTolerancePercent": 0,
+    "corrosionAllowance": 0,
+    "unsupportedLength": 1101.725,
+    "factorAMethod": "ENTERED_FIG_G",
+    "factorA": 0.000268,
+    "factorBMethod": "ENTERED_MATERIAL_CHART",
+    "factorB": 24.409509245003957,
+    "designExternalPressure": 0.10135293220957492
+   },
+   "expected": {
+    "Pa_psi": 14.8119
+   }
+  },
+  {
+   "id": "LIGO_B6_MAEP",
+   "source": "LIGO_PSI_COMPRESS_1996",
+   "usc": {
+    "Do_in": 48.75,
+    "t_in": 0.25,
+    "L_in": 43.375,
+    "A": 0.000559,
+    "B_psi": 5073.4,
+    "Pa_psi": 34.6899
+   },
+   "note": "Spool B-6 maximum allowable external pressure, HA-3 at 400 F.",
+   "inputs": {
+    "outsideDiameter": 1238.25,
+    "nominalThickness": 6.35,
+    "millTolerancePercent": 0,
+    "corrosionAllowance": 0,
+    "unsupportedLength": 1101.725,
+    "factorAMethod": "ENTERED_FIG_G",
+    "factorA": 0.000559,
+    "factorBMethod": "ENTERED_MATERIAL_CHART",
+    "factorB": 34.97986165116037,
+    "designExternalPressure": 0.10135293220957492
+   },
+   "expected": {
+    "Pa_psi": 34.6899
+   }
+  },
+  {
+   "id": "SLIDES_EX2_SA515_70",
+   "source": "API_PREP_SLIDES",
+   "usc": {
+    "Do_in": 40,
+    "t_in": 1.25,
+    "L_in": 70,
+    "A": 0.0045,
+    "B_psi": 13000,
+    "Pa_psi": 541.66
+   },
+   "note": "SA-515-70 at 500 F, CS-2 chart read by hand.",
+   "inputs": {
+    "outsideDiameter": 1016.0,
+    "nominalThickness": 31.75,
+    "millTolerancePercent": 0,
+    "corrosionAllowance": 0,
+    "unsupportedLength": 1778.0,
+    "factorAMethod": "ENTERED_FIG_G",
+    "factorA": 0.0045,
+    "factorBMethod": "ENTERED_MATERIAL_CHART",
+    "factorB": 89.63184481118871,
+    "designExternalPressure": 0.10135293220957492
+   },
+   "expected": {
+    "Pa_psi": 541.66
+   }
+  },
+  {
+   "id": "SLIDES_EX3_QUIZ",
+   "source": "API_PREP_SLIDES",
+   "usc": {
+    "Do_in": 54,
+    "t_in": 1.123,
+    "L_in": 98,
+    "A": 0.0022,
+    "B_psi": 15000,
+    "Pa_psi": 416.66
+   },
+   "note": "CS-2 at 300 F, chart read by hand; slide rounds Do/t to 48.",
+   "inputs": {
+    "outsideDiameter": 1371.6,
+    "nominalThickness": 28.524199999999997,
+    "millTolerancePercent": 0,
+    "corrosionAllowance": 0,
+    "unsupportedLength": 2489.2,
+    "factorAMethod": "ENTERED_FIG_G",
+    "factorA": 0.0022,
+    "factorBMethod": "ENTERED_MATERIAL_CHART",
+    "factorB": 103.42135939752544,
+    "designExternalPressure": 0.10135293220957492
+   },
+   "expected": {
+    "Pa_psi": 416.66
+   }
+  }
+ ],
+ "factorAReferences": [
+  {
+   "id": "ENGTIPS_DoT60_L50",
+   "source": "ENG_TIPS_TABLE_G",
+   "Do_t": 60,
+   "L_Do": 50,
+   "A": 0.000306,
+   "kind": "TABLE_G_VALUE",
+   "note": "Table G value quoted in the thread."
+  },
+  {
+   "id": "ENGTIPS_DoT80_L50",
+   "source": "ENG_TIPS_TABLE_G",
+   "Do_t": 80,
+   "L_Do": 50,
+   "A": 0.000172,
+   "kind": "TABLE_G_VALUE",
+   "note": "Table G value quoted in the thread."
+  },
+  {
+   "id": "LIGO_B5_corroded",
+   "source": "LIGO_PSI_COMPRESS_1996",
+   "Do_t": 214.3697,
+   "L_Do": 2.2903,
+   "A": 0.000181,
+   "kind": "TABLE_G_INTERPOLATED_BY_COMPRESS",
+   "note": ""
+  },
+  {
+   "id": "LIGO_B5_MAEP",
+   "source": "LIGO_PSI_COMPRESS_1996",
+   "Do_t": 124,
+   "L_Do": 2.2903,
+   "A": 0.000404,
+   "kind": "TABLE_G_INTERPOLATED_BY_COMPRESS",
+   "note": ""
+  },
+  {
+   "id": "LIGO_B6_corroded",
+   "source": "LIGO_PSI_COMPRESS_1996",
+   "Do_t": 318.6899,
+   "L_Do": 0.8897,
+   "A": 0.000268,
+   "kind": "TABLE_G_INTERPOLATED_BY_COMPRESS",
+   "note": ""
+  },
+  {
+   "id": "LIGO_B6_MAEP",
+   "source": "LIGO_PSI_COMPRESS_1996",
+   "Do_t": 195,
+   "L_Do": 0.8897,
+   "A": 0.000559,
+   "kind": "TABLE_G_INTERPOLATED_BY_COMPRESS",
+   "note": ""
+  },
+  {
+   "id": "PVENG_p5",
+   "source": "PVENG_2010",
+   "Do_t": 213.333,
+   "L_Do": 2.485,
+   "A": 0.0001743,
+   "kind": "TABLE_G_LOG_INTERPOLATED",
+   "note": ""
+  },
+  {
+   "id": "PVENG_p10",
+   "source": "PVENG_2010",
+   "Do_t": 284.024,
+   "L_Do": 1.242,
+   "A": 0.0002332,
+   "kind": "TABLE_G_LOG_INTERPOLATED",
+   "note": ""
+  },
+  {
+   "id": "PVENG_p15",
+   "source": "PVENG_2010",
+   "Do_t": 298.137,
+   "L_Do": 0.5,
+   "A": 0.0005546,
+   "kind": "TABLE_G_LOG_INTERPOLATED",
+   "note": ""
+  },
+  {
+   "id": "PVENG_p23",
+   "source": "PVENG_2010",
+   "Do_t": 503.145,
+   "L_Do": 0.073,
+   "A": 0.0023854,
+   "kind": "TABLE_G_LOG_INTERPOLATED",
+   "note": "Half-pipe jacket, L/Do near the bottom of Fig. G."
+  },
+  {
+   "id": "PVENG_p33",
+   "source": "PVENG_2010",
+   "Do_t": 360,
+   "L_Do": 0.688,
+   "A": 0.0002938,
+   "kind": "TABLE_G_LOG_INTERPOLATED",
+   "note": ""
+  },
+  {
+   "id": "PVENG_p38",
+   "source": "PVENG_2010",
+   "Do_t": 311.688,
+   "L_Do": 0.961,
+   "A": 0.0002537,
+   "kind": "TABLE_G_LOG_INTERPOLATED",
+   "note": ""
+  },
+  {
+   "id": "SLIDES_EX1",
+   "source": "API_PREP_SLIDES",
+   "Do_t": 20,
+   "L_Do": 12,
+   "A": 0.0028,
+   "kind": "HAND_CHART_READ",
+   "note": "Slide reads Do/t 18.8 as 20."
+  },
+  {
+   "id": "SLIDES_EX2",
+   "source": "API_PREP_SLIDES",
+   "Do_t": 32,
+   "L_Do": 1.75,
+   "A": 0.0045,
+   "kind": "HAND_CHART_READ",
+   "note": ""
+  },
+  {
+   "id": "SLIDES_EX3",
+   "source": "API_PREP_SLIDES",
+   "Do_t": 48.08,
+   "L_Do": 1.81,
+   "A": 0.0022,
+   "kind": "HAND_CHART_READ",
+   "note": ""
+  }
+ ]
+}
