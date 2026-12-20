@@ -1,0 +1,303 @@
+{
+  "calculationId": "FLANGE.LEAKAGE.CHECK",
+  "description": "NC-3658.3 flanged-joint moment benchmarks. See converters/engineering-calculations/flange/NC3658_3_BASIS.md.",
+  "ithacaSummaryCell": {
+    "cell": "'Flange Leakage'!L53",
+    "meaning": "MIN of operating and design allowable (N·m)",
+    "value": 14888.333436073572
+  },
+  "cases": [
+    {
+      "id": "ITHACA_D15C_NPS3_CL1500_OPERATING_50C",
+      "label": "Spec D15C, NPS 3 Class 1500, A350 LF2, operating 50 °C",
+      "source": "ithaca",
+      "workbookSheet": "Scratch (2)",
+      "workbook": {
+        "spec": "D15C",
+        "nps": 3,
+        "rating": "1500#",
+        "material": "A350 Gr LF2 Cl 1",
+        "temperatureC": 50,
+        "boltCount": 8,
+        "boltDiameterIn": 1.125,
+        "boltRootAreaMm2": 447.09587999999997,
+        "yieldRatioUsed": 0.968
+      },
+      "inputs": {
+        "constantsBasis": "SI_EDITION",
+        "momentCategory": "SUSTAINED_MFS",
+        "boltCircleDiameter": 203.2,
+        "totalBoltRootArea": 3576.7670399999997,
+        "flangeYieldStrength": 242,
+        "boltingAllowableAt38C": 172.4,
+        "ratedPressure": 1,
+        "designPressure": 0,
+        "bendingMoment": 0,
+        "torsionalMoment": 0
+      },
+      "inputNotes": "Bolting allowable (172.4 MPa, B7 per public sources), rated and design pressure and zero moments are not in the workbook; they are entered only so the calc runs. The case checks the allowable moment.",
+      "expected": {
+        "allowableMoment_Nm": 15266.85038783815,
+        "yieldRatio": 0.968
+      }
+    },
+    {
+      "id": "ITHACA_D15C_NPS3_CL1500_DESIGN_60C",
+      "label": "Spec D15C, NPS 3 Class 1500, A350 LF2, design 60 °C",
+      "source": "ithaca",
+      "workbookSheet": "Scratch (2a)",
+      "workbook": {
+        "spec": "D15C",
+        "nps": 3,
+        "rating": "1500#",
+        "material": "A350 Gr LF2 Cl 1",
+        "temperatureC": 60,
+        "boltCount": 8,
+        "boltDiameterIn": 1.125,
+        "boltRootAreaMm2": 447.09587999999997,
+        "yieldRatioUsed": 0.944
+      },
+      "inputs": {
+        "constantsBasis": "SI_EDITION",
+        "momentCategory": "SUSTAINED_MFS",
+        "boltCircleDiameter": 203.2,
+        "totalBoltRootArea": 3576.7670399999997,
+        "flangeYieldStrength": 236,
+        "boltingAllowableAt38C": 172.4,
+        "ratedPressure": 1,
+        "designPressure": 0,
+        "bendingMoment": 0,
+        "torsionalMoment": 0
+      },
+      "inputNotes": "Bolting allowable (172.4 MPa, B7 per public sources), rated and design pressure and zero moments are not in the workbook; they are entered only so the calc runs. The case checks the allowable moment.",
+      "expected": {
+        "allowableMoment_Nm": 14888.333436073572,
+        "yieldRatio": 0.944
+      }
+    },
+    {
+      "id": "ITHACA_S25B_NPS12_CL2500_200C",
+      "label": "Spec S25B, NPS 12 Class 2500, A182 F53, 200 °C (Sy/250 capped at 1)",
+      "source": "ithaca",
+      "workbookSheet": "Scratch",
+      "workbook": {
+        "spec": "S25B",
+        "nps": 12,
+        "rating": "2500#",
+        "material": "A182 F53 UNS S32750",
+        "temperatureC": 200,
+        "boltCount": 12,
+        "boltDiameterIn": 2.75,
+        "boltRootAreaMm2": 2980.6392,
+        "yieldRatioUsed": 1
+      },
+      "inputs": {
+        "constantsBasis": "SI_EDITION",
+        "momentCategory": "SUSTAINED_MFS",
+        "boltCircleDiameter": 619.1,
+        "totalBoltRootArea": 35767.6704,
+        "flangeYieldStrength": 420,
+        "boltingAllowableAt38C": 172.4,
+        "ratedPressure": 1,
+        "designPressure": 0,
+        "bendingMoment": 0,
+        "torsionalMoment": 0
+      },
+      "inputNotes": "Bolting allowable (172.4 MPa, B7 per public sources), rated and design pressure and zero moments are not in the workbook; they are entered only so the calc runs. The case checks the allowable moment.",
+      "expected": {
+        "allowableMoment_Nm": 480519.694958688,
+        "yieldRatio": 1
+      }
+    },
+    {
+      "id": "TRN001_N01_BENDING_5KNM",
+      "label": "N01: 5 kN·m bending, pass",
+      "source": "trn001",
+      "inputs": {
+        "constantsBasis": "SI_EDITION",
+        "momentCategory": "SUSTAINED_MFS",
+        "boltCircleDiameter": 200,
+        "boltCount": 8,
+        "boltRootArea": 0.302,
+        "flangeYieldStrength": 250,
+        "boltingAllowableAt38C": 172.4,
+        "ratedPressure": 5.11,
+        "designPressure": 2,
+        "flangeAxis": "X",
+        "momentX": 0,
+        "momentY": 5,
+        "momentZ": 0
+      },
+      "inputUnits": {
+        "boltRootArea": "in2",
+        "momentX": "kN*m",
+        "momentY": "kN*m",
+        "momentZ": "kN*m"
+      },
+      "expected": {
+        "allowableMoment_kNm": 6.765,
+        "equivalentStress_MPa": 184.78,
+        "utilization": 0.739,
+        "pass": true
+      }
+    },
+    {
+      "id": "TRN001_N02_BENDING_7KNM",
+      "label": "N02: 7 kN·m bending, fail",
+      "source": "trn001",
+      "inputs": {
+        "constantsBasis": "SI_EDITION",
+        "momentCategory": "SUSTAINED_MFS",
+        "boltCircleDiameter": 200,
+        "boltCount": 8,
+        "boltRootArea": 0.302,
+        "flangeYieldStrength": 250,
+        "boltingAllowableAt38C": 172.4,
+        "ratedPressure": 5.11,
+        "designPressure": 2,
+        "flangeAxis": "X",
+        "momentX": 0,
+        "momentY": 7,
+        "momentZ": 0
+      },
+      "inputUnits": {
+        "boltRootArea": "in2",
+        "momentX": "kN*m",
+        "momentY": "kN*m",
+        "momentZ": "kN*m"
+      },
+      "expected": {
+        "allowableMoment_kNm": 6.765,
+        "equivalentStress_MPa": 258.693,
+        "utilization": 1.035,
+        "pass": false
+      }
+    },
+    {
+      "id": "TRN001_N03_TORSION_8KNM",
+      "label": "N03: 8 kN·m torsion (Mx about the flange axis), fail",
+      "source": "trn001",
+      "inputs": {
+        "constantsBasis": "SI_EDITION",
+        "momentCategory": "SUSTAINED_MFS",
+        "boltCircleDiameter": 200,
+        "boltCount": 8,
+        "boltRootArea": 0.302,
+        "flangeYieldStrength": 250,
+        "boltingAllowableAt38C": 172.4,
+        "ratedPressure": 5.11,
+        "designPressure": 2,
+        "flangeAxis": "X",
+        "momentX": 8,
+        "momentY": 0,
+        "momentZ": 0
+      },
+      "inputUnits": {
+        "boltRootArea": "in2",
+        "momentX": "kN*m",
+        "momentY": "kN*m",
+        "momentZ": "kN*m"
+      },
+      "expected": {
+        "allowableMoment_kNm": 6.765,
+        "equivalentStress_MPa": 295.649,
+        "utilization": 1.183,
+        "pass": false,
+        "governingComponent": "TORSION"
+      }
+    },
+    {
+      "id": "TRN001_N04_MISSING_MZ",
+      "label": "N04: Mz missing, must be refused (missing is not zero)",
+      "source": "trn001",
+      "inputs": {
+        "constantsBasis": "SI_EDITION",
+        "momentCategory": "SUSTAINED_MFS",
+        "boltCircleDiameter": 200,
+        "boltCount": 8,
+        "boltRootArea": 0.302,
+        "flangeYieldStrength": 250,
+        "boltingAllowableAt38C": 172.4,
+        "ratedPressure": 5.11,
+        "designPressure": 2,
+        "flangeAxis": "X",
+        "momentX": 0,
+        "momentY": 5
+      },
+      "inputUnits": {
+        "boltRootArea": "in2",
+        "momentX": "kN*m",
+        "momentY": "kN*m",
+        "momentZ": "kN*m"
+      },
+      "expected": {
+        "refusalCode": "INPUT_REQUIRED"
+      }
+    },
+    {
+      "id": "PIPINGTOOLSET_NPS6_CL300_RATIO_1",
+      "label": "NPS 6 Class 300, 12 × 3/4 in bolts, Sy/36,000 = 1",
+      "source": "pipingtoolset",
+      "inputs": {
+        "constantsBasis": "US_CUSTOMARY",
+        "momentCategory": "SUSTAINED_MFS",
+        "boltCircleDiameter": 10.62,
+        "boltCount": 12,
+        "boltRootArea": 0.302,
+        "boltingAllowableAt38C": 25000,
+        "ratedPressure": 635,
+        "designPressure": 450,
+        "bendingMoment": 24000,
+        "torsionalMoment": 0,
+        "flangeYieldStrength": 36000
+      },
+      "inputUnits": {
+        "boltCircleDiameter": "in",
+        "boltRootArea": "in2",
+        "flangeYieldStrength": "psi",
+        "boltingAllowableAt38C": "psi",
+        "ratedPressure": "psig",
+        "designPressure": "psig",
+        "bendingMoment": "lbf*in",
+        "torsionalMoment": "lbf*in"
+      },
+      "expected": {
+        "allowableMoment_inlb": 120272,
+        "totalBoltRootArea_in2": 3.624,
+        "pass": true
+      }
+    },
+    {
+      "id": "PIPINGTOOLSET_NPS6_CL300_RATIO_0_5",
+      "label": "Same joint, Sy/36,000 = 0.5",
+      "source": "pipingtoolset",
+      "inputs": {
+        "constantsBasis": "US_CUSTOMARY",
+        "momentCategory": "SUSTAINED_MFS",
+        "boltCircleDiameter": 10.62,
+        "boltCount": 12,
+        "boltRootArea": 0.302,
+        "boltingAllowableAt38C": 25000,
+        "ratedPressure": 635,
+        "designPressure": 450,
+        "bendingMoment": 24000,
+        "torsionalMoment": 0,
+        "flangeYieldStrength": 18000
+      },
+      "inputUnits": {
+        "boltCircleDiameter": "in",
+        "boltRootArea": "in2",
+        "flangeYieldStrength": "psi",
+        "boltingAllowableAt38C": "psi",
+        "ratedPressure": "psig",
+        "designPressure": "psig",
+        "bendingMoment": "lbf*in",
+        "torsionalMoment": "lbf*in"
+      },
+      "expected": {
+        "allowableMoment_inlb": 60136,
+        "pass": true
+      }
+    }
+  ]
+}

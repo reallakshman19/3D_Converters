@@ -13,7 +13,6 @@ const PENDING = Object.freeze([
   ['VIB.SLUG.TIME_HISTORY', 'VIB', 'Slug Load / Time-History Assessment', 429],
   ['SUPPORT.TRUNNION.LOCAL_STRESS', 'SUPPORT', 'Trunnion Local Stress Assessment', 431],
   ['SUPPORT.WELDED_SHOE.CHECK', 'SUPPORT', 'Welded Shoe Assessment', 431],
-  ['FLANGE.LEAKAGE.CHECK', 'FLANGE', 'Flange Leakage Assessment', 433],
   ['HAZARD.BLAST.SCREENING', 'HAZARD', 'Blast Screening', 434],
 ]);
 

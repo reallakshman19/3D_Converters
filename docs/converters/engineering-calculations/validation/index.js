@@ -7,6 +7,7 @@ import { API610_VALIDATION_SUITE } from './suites/api610.js';
 import { API617_VALIDATION_SUITE } from './suites/api617.js';
 import { BRANCH_REINFORCEMENT_VALIDATION_SUITE } from './suites/branch-reinforcement.js';
 import { FLANGE_GRE_VALIDATION_SUITE } from './suites/flange-gre.js';
+import { FLANGE_LEAKAGE_NC3658_VALIDATION_SUITE } from './suites/flange-leakage-nc3658.js';
 import { FLANGE_UG44_VALIDATION_SUITE } from './suites/flange-ug44.js';
 import { NEMA_SM23_VALIDATION_SUITE } from './suites/nema-sm23.js';
 import { RELIEF_GAS_VALIDATION_SUITE } from './suites/relief-gas.js';
@@ -23,6 +24,7 @@ export const VALIDATION_SUITES = Object.freeze([
   RELIEF_GAS_VALIDATION_SUITE,
   RELIEF_LIQUID_VALIDATION_SUITE,
   BRANCH_REINFORCEMENT_VALIDATION_SUITE,
+  FLANGE_LEAKAGE_NC3658_VALIDATION_SUITE,
 ]);
 
 // Benchmark fixtures live with the calculation tests; this resolves them from the served app root.
