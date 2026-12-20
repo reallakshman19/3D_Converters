@@ -121,11 +121,17 @@ test('FIT run evidence serializer round-trips the governed package', async () =>
   assert.equal(serialized.endsWith('\n'), true);
 });
 
-test('FIT run evidence rejects stale results', async () => {
+test('FIT run evidence labels stale results as historical and rejects unrun state (audit F07)', async () => {
   const state = await currentBenchmarkState();
+  const current = await buildVibrationIntegrityRunEvidence(state);
+  assert.equal(current.exportKind, 'CURRENT_RESULT_EVIDENCE');
+  const stale = await buildVibrationIntegrityRunEvidence({ ...state, resultState: 'STALE_RESULT' });
+  assert.equal(stale.exportKind, 'HISTORICAL_STALE_RESULT_EVIDENCE');
+  assert.equal(stale.resultState, 'STALE_RESULT');
+  assert.equal(stale.run.snapshotHash, current.run.snapshotHash, 'the historical export keeps its run revision');
   await assert.rejects(
-    () => buildVibrationIntegrityRunEvidence({ ...state, resultState: 'STALE_RESULT' }),
-    (error) => error?.code === 'FIT_RUN_EVIDENCE_RESULT_NOT_CURRENT',
+    () => buildVibrationIntegrityRunEvidence({ ...state, resultState: 'UNRUN' }),
+    (error) => error?.code === 'FIT_RUN_EVIDENCE_RESULT_NOT_AVAILABLE',
   );
 });
 

@@ -12,6 +12,7 @@ import {
 } from './applicability.js';
 import { evaluateFitQualificationCoverage } from './qualification-coverage.js';
 import { evaluateFitScreeningCandidateScope } from './screening-candidate.js';
+import { evaluateFitFlowContinuity } from './flow-continuity.js';
 
 function gasViscosityFactor(input) {
   if (input.phase !== 'GAS') return 1;
@@ -113,7 +114,21 @@ export function calculateFit(input = {}) {
     });
   }
 
-  const hydraulics = phaseHydraulics(input);
+  const insideDiameterM = input.insideDiameterM ?? input.outsideDiameterM - 2 * input.wallThicknessM;
+  const continuity = evaluateFitFlowContinuity(input, Math.PI * insideDiameterM ** 2 / 4);
+  if (!continuity.ok) {
+    return Object.freeze({
+      ok: false,
+      errors: Object.freeze([continuity.error]),
+      applicability,
+      flowContinuity: continuity,
+      authority: FIT_REFERENCE_AUTHORITY,
+    });
+  }
+  const hydraulicInput = continuity.selectedBasis === 'MASS_FLOW'
+    ? Object.fromEntries(Object.entries(input).filter(([key]) => key !== 'fluidVelocityMS'))
+    : input;
+  const hydraulics = Object.freeze({ ...phaseHydraulics(hydraulicInput), continuity });
   const sourceTerm = excitation(input, hydraulics);
   const viscosityFactor = gasViscosityFactor(input);
   const demand = sourceTerm.rhoV2 * viscosityFactor;

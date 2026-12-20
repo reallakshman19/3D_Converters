@@ -50,6 +50,9 @@ function domainInput(input) {
     ...(input.liquidDensity !== undefined ? { liquidDensityKgM3: input.liquidDensity } : {}),
     ...(input.fluidVelocity !== undefined ? { fluidVelocityMS: input.fluidVelocity } : {}),
     ...(input.naturalFrequency !== undefined ? { naturalFrequencyHz: input.naturalFrequency } : {}),
+    ...(input.flowBasis !== undefined ? { flowBasis: input.flowBasis } : {}),
+    ...(input.flowContinuityTolerance !== undefined
+      ? { flowContinuityTolerance: input.flowContinuityTolerance } : {}),
   };
 }
 
@@ -76,32 +79,42 @@ function validateInput(input) {
   };
 }
 
+// Audit F01: an absent qualificationMode is the ordinary calculation context.
+// The number is computed and returned as a candidate (no PASS/FAIL, no
+// screening authority). Only an explicit unrecognized mode is rejected.
+const CALCULATION_MODE = 'calculation';
+
+function executionMode(mode) {
+  if (mode === undefined || mode === null || mode === '') return CALCULATION_MODE;
+  return ['benchmark', 'screening'].includes(mode) ? mode : null;
+}
+
 function blockedByMode(mode) {
   return {
     ok: false,
     errors: [createEngineeringCalculationError(
       'ENGINEERING_METHOD_NOT_QUALIFIED',
-      'FIT execution requires explicit qualificationMode=benchmark or qualificationMode=screening.',
+      'FIT qualificationMode must be omitted, benchmark or screening.',
       { allowedQualificationModes: ['benchmark', 'screening'], qualificationIssue: 429, received: mode ?? null },
     )],
     qualification: qualification('screening'),
   };
 }
 
-function blockedScreening(result) {
+function screeningEnvelopeWarning(result) {
   return {
-    ok: false,
-    errors: [createEngineeringCalculationError(
-      'ENGINEERING_METHOD_NOT_QUALIFIED',
-      'FIT input is outside the qualified bounded screening evidence envelope.',
-      {
-        screeningCandidateStatus: result.screeningCandidate?.status ?? null,
-        reasons: result.screeningCandidate?.reasons ?? [],
-      },
-    )],
-    qualification: qualification('screening'),
-    applicability: { applicable: false, limitations: result.applicability?.limitations ?? [] },
+    code: 'OUTSIDE_BOUNDED_SCREENING_EVIDENCE_ENVELOPE',
+    message: 'FIT input is outside the bounded screening evidence envelope; the number is a candidate value without screening authority.',
+    details: {
+      screeningCandidateStatus: result.screeningCandidate?.status ?? null,
+      reasons: result.screeningCandidate?.reasons ?? [],
+    },
   };
+}
+
+function effectiveMode(mode, result) {
+  if (mode === 'screening' && result.screeningCandidate?.screeningAuthorized !== true) return CALCULATION_MODE;
+  return mode;
 }
 
 function outputValues(calculation, assessment) {
@@ -144,6 +157,12 @@ function correlationIds(intermediates) {
 }
 
 function warning(mode) {
+  if (mode === CALCULATION_MODE) {
+    return {
+      code: 'CANDIDATE_CALCULATION_NO_SCREENING_AUTHORITY',
+      message: 'FIT number calculated without a screening qualification context; it is a candidate value with no PASS/FAIL outcome and no screening or design authority.',
+    };
+  }
   return mode === 'screening' ? {
     code: 'PRODUCTION_SCREENING_ONLY_NOT_DESIGN_AUTHORITY',
     message: 'FIT is production-authorized for bounded screening; effective engineering authority remains SCREENING, design authority remains false, and declared exclusions remain fail-closed.',
@@ -151,6 +170,11 @@ function warning(mode) {
     code: 'BENCHMARK_REFERENCE_ONLY',
     message: 'FIT result is running in benchmark mode and does not carry screening or design authority.',
   };
+}
+
+function screeningAuthorityFor(mode) {
+  if (mode === 'screening') return 'AUTHORIZED_BOUNDED';
+  return mode === CALCULATION_MODE ? 'NOT_AUTHORIZED_CANDIDATE' : 'NOT_AUTHORIZED';
 }
 
 function assessmentOutcome(mode, assessment) {
@@ -161,15 +185,15 @@ function assessmentOutcome(mode, assessment) {
 }
 
 function calculate(input, runtime = {}) {
-  const mode = runtime.options?.qualificationMode;
-  if (!['benchmark', 'screening'].includes(mode)) return blockedByMode(mode);
+  const requestedMode = runtime.options?.qualificationMode;
+  const requested = executionMode(requestedMode);
+  if (!requested) return blockedByMode(requestedMode);
   const result = calculateFit(domainInput(input));
-  const currentQualification = qualification(mode);
   if (!result.ok) {
     return {
       ok: false,
       errors: result.errors.map(engineeringError),
-      qualification: currentQualification,
+      qualification: qualification(requested),
       applicability: { applicable: false, limitations: result.applicability?.limitations ?? [] },
       provenance: {
         methodSource: FIT_METHOD_SOURCE_BASIS.source,
@@ -178,9 +202,12 @@ function calculate(input, runtime = {}) {
       },
     };
   }
-  if (mode === 'screening' && result.screeningCandidate?.screeningAuthorized !== true) {
-    return blockedScreening(result);
-  }
+  const mode = effectiveMode(requested, result);
+  const currentQualification = qualification(mode);
+  const extraWarnings = [
+    ...(requested === 'screening' && mode !== 'screening' ? [screeningEnvelopeWarning(result)] : []),
+    ...(result.hydraulics?.continuity?.warning ? [result.hydraulics.continuity.warning] : []),
+  ];
   const assessment = assessFit(result);
   const intermediates = fitIntermediates(result);
   return {
@@ -192,9 +219,10 @@ function calculate(input, runtime = {}) {
       ...assessment,
       outcome: assessmentOutcome(mode, assessment),
       disposition: assessment.status,
-      screeningAuthority: mode === 'screening' ? 'AUTHORIZED_BOUNDED' : 'NOT_AUTHORIZED',
+      screeningAuthority: screeningAuthorityFor(mode),
       designAuthority: false,
     },
+    executionMode: mode,
     qualification: currentQualification,
     applicability: { applicable: true, limitations: result.applicability.limitations },
     provenance: {
@@ -218,7 +246,7 @@ function calculate(input, runtime = {}) {
       sourceWorkbook: FIT_WORKBOOK_SOURCE,
       domainResult: result,
     },
-    warnings: [warning(mode)],
+    warnings: [warning(mode), ...extraWarnings],
   };
 }
 
@@ -238,6 +266,8 @@ const inputs = Object.freeze([
   { key: 'liquidDensity', label: 'Liquid aggregate density', type: 'number', quantity: 'density', canonicalUnit: 'kg/m3', minExclusive: 0 },
   { key: 'fluidVelocity', label: 'Fluid / effective velocity override', type: 'number', quantity: 'velocity', canonicalUnit: 'm/s', min: 0 },
   { key: 'naturalFrequency', label: 'Actual natural frequency', type: 'number', quantity: 'frequency', canonicalUnit: 'Hz', minExclusive: 0 },
+  { key: 'flowBasis', label: 'Governing flow basis when velocity and mass flow disagree', type: 'enum', values: ['VELOCITY', 'MASS_FLOW'] },
+  { key: 'flowContinuityTolerance', label: 'Velocity / mass-flow continuity relative tolerance', type: 'number', quantity: 'dimensionless', canonicalUnit: null, min: 0 },
 ]);
 
 export const VIBRATION_FIT_ENGINEERING_CALCULATION_DEFINITION = Object.freeze({

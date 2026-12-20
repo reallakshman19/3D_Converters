@@ -207,10 +207,12 @@ test('snapshot integrity detects tampering and foreign or identity-less datasets
     () => buildVibrationOperatingScenario({ schema: 'OtherDataset.v1', operatingCases: [] }, selector()),
     (error) => error.code === 'VIBRATION_SCENARIO_DATASET_INVALID',
   );
-  assert.throws(
-    () => buildVibrationOperatingScenario(dataset(cases(), exchange({ datasetId: '' })), selector()),
-    (error) => error.code === 'VIBRATION_SCENARIO_TEXT_REQUIRED',
-  );
+  // Audit F06: a blank external dataset ID becomes a generated LOCAL identity
+  // with incomplete provenance instead of stopping scenario creation.
+  const blank = buildVibrationOperatingScenario(dataset(cases(), exchange({ datasetId: '' })), selector());
+  assert.match(blank.datasetId, /^(local|limited-elements):/u);
+  assert.equal(blank.provenance.status, 'INCOMPLETE');
+  assert.ok(blank.provenance.dataset.missingFields.includes('datasetId'));
 });
 
 test('pressure reference is preserved but never inferred and process actualization stays separate', () => {

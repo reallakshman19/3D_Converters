@@ -196,9 +196,21 @@ function actionLifecycle(state, snapshot, envelope) {
   });
 }
 
+// Audit F07: a STALE_RESULT stays exportable as labelled historical evidence;
+// only an unrun/failed state has no run to export.
+const EXPORTABLE_RESULT_STATES = Object.freeze({
+  CURRENT_RESULT: 'CURRENT_RESULT_EVIDENCE',
+  STALE_RESULT: 'HISTORICAL_STALE_RESULT_EVIDENCE',
+});
+
+export function vibrationIntegrityRunEvidenceExportKind(resultState) {
+  return EXPORTABLE_RESULT_STATES[resultState] ?? null;
+}
+
 export async function buildVibrationIntegrityRunEvidence(state = {}) {
-  if (state.resultState !== 'CURRENT_RESULT') {
-    throw evidenceError('FIT_RUN_EVIDENCE_RESULT_NOT_CURRENT', 'Only a CURRENT_RESULT may be exported as FIT reproducibility evidence.', {
+  const exportKind = vibrationIntegrityRunEvidenceExportKind(state.resultState);
+  if (!exportKind) {
+    throw evidenceError('FIT_RUN_EVIDENCE_RESULT_NOT_AVAILABLE', 'No calculated FIT run is available to export.', {
       resultState: state.resultState ?? 'UNRUN',
     });
   }
@@ -210,6 +222,7 @@ export async function buildVibrationIntegrityRunEvidence(state = {}) {
     calculationId: FIT_CALCULATION_ID,
     qualificationMode: envelope.qualificationMode,
     resultState: state.resultState,
+    exportKind,
     authority: {
       engineeringAuthority: envelope.engineeringAuthority,
       screeningAuthorized: envelope.screeningAuthorized,

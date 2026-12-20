@@ -163,8 +163,12 @@ export function buildFitFacilityPlanItem(
     missing: Object.freeze(uniqueMissing),
     invalid: Object.freeze(uniqueInvalid),
     reasons: Object.freeze(ready
-      ? ['EXPLICIT_FIT_ASSESSMENT_POINT', 'REQUIRED_INPUT_EVIDENCE_AVAILABLE', 'EXPLICIT_ENGINEERING_BASIS_AVAILABLE']
+      ? ['EXPLICIT_FIT_ASSESSMENT_POINT', 'REQUIRED_INPUT_EVIDENCE_AVAILABLE',
+        engineeringBasis.provenanceWarnings.length
+          ? 'ENGINEERING_BASIS_PROVENANCE_INCOMPLETE'
+          : 'EXPLICIT_ENGINEERING_BASIS_AVAILABLE']
       : ['FIT_REQUEST_INPUT_INCOMPLETE', ...engineeringBasis.reasons]),
+    provenanceWarnings: engineeringBasis.provenanceWarnings,
     request: ready ? requestFromEvidence({
       process,
       outsideDiameter,
