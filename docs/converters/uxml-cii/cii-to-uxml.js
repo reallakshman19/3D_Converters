@@ -21,7 +21,11 @@
  *   anything written but not carried in full is a named warning.
  */
 import { readCii } from './cii-reader.js';
+import { projectPsi2014CoincidentLinks } from './cii-psi2014-coincident.js';
 import { axesBlock } from '../../vendor/uxml-axes/uxml-axes.mjs';
+import { sourceBendProjection } from './source-bends.js';
+import { sourceClearanceAttributes } from './source-clearances.js';
+import { markInlineSif } from './source-inline-sif.js';
 
 export const CII_TO_UXML_SCHEMA = 'cii-to-uxml/v1';
 const POS_TOL_MM = 1;
@@ -109,6 +113,9 @@ export function convertCiiTextToUxml(text, options = {}) {
 }
 
 export function convertCiiToUxml(model, options = {}) {
+  const inputElements = model.elements?.length ?? 0;
+  const legacy = model.version === 4.5 ? projectPsi2014CoincidentLinks(model) : null;
+  if (legacy) model = legacy.model;
   const diagnostics = [];
   const trace = [];
   const diag = (severity, code, message, context = {}) => diagnostics.push({ severity, code, message, ...context });
@@ -120,7 +127,7 @@ export function convertCiiToUxml(model, options = {}) {
     schemaVersion: 'uxml-topology-v1', profile: 'UXML-TOPOLOGY-FULL',
     header: { projectId: '', modelId: project, createdBy: 'cii-to-uxml', createdAt: options.createdAt || new Date().toISOString(), purpose: 'cross-repo-piping-exchange', notes: `Converted from ${source}`,
       // Contract uxml-axes/1: always stored Z up; this says which way was up in the CII. A CII states no north.
-      axes: axesBlock(`CII ${model.version ?? ''}`.trim(), model.izup === 1 ? '+Z' : '+Y') },
+      axes: axesBlock(`CII ${options.sourceVersion ?? model.version ?? ''}`.trim(), model.izup === 1 ? '+Z' : '+Y') },
     units: { coordinates: 'MM', bore: 'MM', length: 'MM', weight: 'KG', pressure: 'kPa', temperature: 'C', rotation: 'DEGREES' },
     adapter: { name: 'cii-to-uxml', version: '1', schema: 'piping-adapter/v1', importSessionId: '', idNamespace: 'CII', datasetVersions: {} },
     sources: [], mappings: [], pipelines: [], components: [], anchors: [], ports: [], segments: [], supports: [], topologyHints: [], rayEvidence: [], lossContract: [], diagnostics: [],
@@ -130,6 +137,7 @@ export function convertCiiToUxml(model, options = {}) {
     const count = (type) => doc.components.filter((c) => c.type === type).length;
     return {
       schema: CII_TO_UXML_SCHEMA, doc, diagnostics, trace, releaseBlocked,
+      ...(legacy ? { psi2014: { inputElements, coincidentLinks: legacy.links } } : {}),
       summary: {
         elements: (model.elements || []).length, components: doc.components.length, pipes: count('PIPE'), elbows: count('ELBOW'), tees: count('TEE'), olets: count('OLET'),
         reducers: count('REDUCER'), rigids: doc.components.filter((c) => c.rawAttributes?.['CII-ELEMENT-TYPE'] === 'RIGID').length, supports: doc.supports.length,
@@ -196,11 +204,11 @@ export function convertCiiToUxml(model, options = {}) {
     if (e.ptr.bend > 0 && e.kind !== 'PIPE') diag('error', 'CII_UXML_BEND_ON_COMPONENT', `Element ${e.from}-${e.to} is a ${e.kind.toLowerCase()} with a bend; only a pipe element ends in a bend.`, { element: e.index });
   }
   if (placeholderWalls) diag('warning', 'CII_UXML_WALL_PLACEHOLDER', `${placeholderWalls} element(s) have wall 0.01 mm, the XML->CII(2019) "no wall given" value; written as 0.01.`);
-  if (equalReducers.length) diag('warning', 'CII_UXML_REDUCER_WITHOUT_CHANGE', `${equalReducers.length} reducer record(s) state the element's own OD and wall at both ends, so nothing is reduced; written as pipe: ${some(equalReducers)}. XML->CII(2019) can put a reducer's record on the pipe before the reducer.`);
+  if (equalReducers.length) diag('warning', 'CII_UXML_REDUCER_WITHOUT_CHANGE', `${equalReducers.length} reducer record(s) state the element's own OD and wall at both ends, so nothing is reduced; written as pipe: ${some(equalReducers)}.`);
   if (diagnostics.some((d) => d.severity === 'error')) return done();
 
   // ---- names, SIFs, bend records by node ----
-  const nameOf = new Map();
+  const nameOf = new Map(model.nodeNames);
   for (const e of els) {
     const rec = e.ptr.nodename > 0 ? model.nodenames[e.ptr.nodename - 1] : null;
     if (rec?.from && !nameOf.has(e.from)) nameOf.set(e.from, rec.from);
@@ -336,10 +344,16 @@ export function convertCiiToUxml(model, options = {}) {
 
   // ---- nodes with three elements: tee or olet ----
   const junction = new Map(); // node -> { kind: 'TEE'|'OLET', run: [ref, ref], branch: ref }
-  const plainSifs = []; const emptySifs = [];
+  const inlineSifs = new Map(); const plainSifs = []; const emptySifs = [];
   for (const [n, list] of at) {
     const sif = sifAt.get(n);
-    if (list.length <= 2) { if (sif !== undefined) (sif === 0 ? emptySifs : plainSifs).push(sif === 0 ? n : `${n} (type ${sifConflict.get(n) || sif})`); continue; }
+    if (list.length <= 2) {
+      if (sif === 0) emptySifs.push(n);
+      else if (sifConflict.has(n) || (sif !== undefined && (!Number.isInteger(sif) || sif < 0))) {
+        plainSifs.push(`${n} (type ${sifConflict.get(n) || sif})`);
+      } else if (sif > 0) inlineSifs.set(n, sif);
+      continue;
+    }
     if (sifConflict.has(n)) { diag('error', 'CII_UXML_SIF_CONFLICT', `Node ${n} has two SIF types, ${sifConflict.get(n)}.`); continue; }
     if (list.length > 3) { diag('error', 'CII_UXML_NODE_DEGREE', `Node ${n} joins ${list.length} elements; at most three (a tee) are written.`); continue; }
     if (bendAt.has(n)) { diag('error', 'CII_UXML_BEND_AT_BRANCH', `Node ${n} is a bend corner and a branch point.`); continue; }
@@ -364,6 +378,7 @@ export function convertCiiToUxml(model, options = {}) {
     junction.set(n, { kind, run, section, branch: away[k].ref, branchSection: sectionAt(away[k].ref), branchDir: away[k].u });
   }
   if (plainSifs.length) diag('warning', 'CII_UXML_SIF_NOT_CARRIED', `${plainSifs.length} SIF&TEES record(s) sit on nodes where no branch leaves; their SIF types are not carried: ${some(plainSifs)}.`);
+  if (inlineSifs.size) diag('warning', 'CII_UXML_INLINE_SIF_RETAINED', `${inlineSifs.size} inline SIF type(s) are retained at their CII nodes.`);
   if (emptySifs.length) diag('warning', 'CII_UXML_SIF_EMPTY_NOT_CARRIED', `${emptySifs.length} SIF&TEES record(s) of type 0 (nothing stated) sit on nodes where no branch leaves; not carried: ${some(emptySifs)}.`);
   // A size change between two elements with no reducer or rigid between them.
   const steps = [];
@@ -456,7 +471,15 @@ export function convertCiiToUxml(model, options = {}) {
   if (labels.length && model.rigids.some((r) => r.weightN > 0)) diag('warning', 'CII_UXML_RIGID_WEIGHT_FROM_STAGE1', 'Rigid weights are read as N / 9.80665. A CII made by UXML -> CII holds kg x 10, so its rigids read 2% heavier than in the UXML it was made from.');
   if (diagnostics.some((d) => d.severity === 'error')) return done();
 
+  const anchorIndex = new Map(doc.anchors.map((anchor) => [anchor.id, anchor]));
+  for (const [node, type] of inlineSifs) {
+    const ref = at.get(node)[0];
+    const port = portById.get(endPort.get(`${ref.el.index}:${ref.end}`));
+    markInlineSif(anchorIndex.get(port?.anchorId), type);
+  }
+
   // ---- elbows on bend corners ----
+  const bendProjections = [];
   for (const [n, { el, rec }] of bendAt) {
     const next = at.get(n).find((ref) => ref.el !== el);
     const corner = pos.get(n);
@@ -474,13 +497,20 @@ export function convertCiiToUxml(model, options = {}) {
     if (rec.miters > 1) diag('warning', 'CII_UXML_MITER_NOT_CARRIED', `Bend at node ${n} is a ${rec.miters}-cut miter; written as a smooth elbow.`);
     const tangent = radius * Math.tan(angle * Math.PI / 360);
     const label = labelFor(['ELBOW'], corner);
-    const c = addComponent(uniqueId(label ? label.id : `cii:${project}:bend${n}`), 'ELBOW', el, { raw: { 'CII-ELEMENT-TYPE': 'BEND', 'BEND-RADIUS-MM': radius, ANGLE: r6(angle), 'CII-BEND-NODES': rec.points.map((p) => p.node).join(' ') } });
-    addAnchor(c, 'EP1', add(corner, uIn, -tangent)); addAnchor(c, 'CP', corner); addAnchor(c, 'EP2', add(corner, uOut, tangent));
+    const ep1 = add(corner, uIn, -tangent); const ep2 = add(corner, uOut, tangent);
+    const out = pos.get(next.end === 'from' ? next.el.to : next.el.from);
+    const projection = next.el.kind === 'PIPE' ? sourceBendProjection(angle, rec.miters, pt(corner),
+      [pt(ep1), pt(ep2)], [pt(pos.get(el.from)), pt(out)], POS_TOL_MM) : {};
+    const snap = projection['PIPETOOLS-ELBOW-TOLERANCE-MM'];
+    if (snap > 0) bendProjections.push(`${n} (${snap} mm)`);
+    const c = addComponent(uniqueId(label ? label.id : `cii:${project}:bend${n}`), 'ELBOW', el, { raw: { 'CII-ELEMENT-TYPE': 'BEND', 'BEND-RADIUS-MM': radius, ANGLE: r6(angle), 'CII-BEND-NODES': rec.points.map((p) => p.node).join(' '), ...projection } });
+    addAnchor(c, 'EP1', ep1); addAnchor(c, 'CP', corner); addAnchor(c, 'EP2', ep2);
     el.tangentEnd = tangent;
     next.el[next.end === 'from' ? 'tangentStart' : 'tangentEnd'] = (next.el[next.end === 'from' ? 'tangentStart' : 'tangentEnd'] || 0) + tangent;
     trace.push({ ciiElement: el.index, ciiNodes: `${n}`, uxmlId: c.id, uxmlType: 'ELBOW', position: posText(corner), note: `radius ${fmt(radius)} mm${el.defaultRadius ? ' (CII radius 0: long radius 1.5 x NPS)' : ''}, ${fmt(angle)} deg` });
   }
   const defaults = els.filter((e) => e.defaultRadius).length;
+  if (bendProjections.length) diag('warning', 'CII_UXML_BEND_PROJECTION', `PipeTools receives a local bend fitting tolerance at CII node(s) ${some(bendProjections)}. The exchange keeps the nominal radii and source coordinates.`);
   if (defaults) diag('warning', 'CII_UXML_BEND_RADIUS_DEFAULT', `${defaults} bend(s) state radius 0; written with CAESAR's long radius, 1.5 x the nominal size.`);
   for (const e of els) {
     const t = (e.tangentStart || 0) + (e.tangentEnd || 0);
@@ -576,10 +606,13 @@ export function convertCiiToUxml(model, options = {}) {
     const restraints = [];
     for (const s of slots) {
       if (s.cnode !== 0) { diag('error', 'CII_UXML_RESTRAINT_CNODE', `Node ${n}: restraint type ${s.type} connects to node ${s.cnode}; connected restraints are not written.`); continue; }
+      if (s.stiffness < 0) { diag('error', 'CII_UXML_RESTRAINT_STIFFNESS_INVALID', `Node ${n}: restraint stiffness must be nonnegative.`); continue; }
       const code = Math.round(s.type);
       const stiff = s.stiffness > 0 && s.stiffness < RIGID_STIFFNESS ? s.stiffness : null;
       // UXML holds stiffness in N/mm; a CII in N/cm.
-      const common = { gap: s.gap !== 0 ? s.gap : null, stiffness: stiff === null ? null : stiff / 10, frictionCoefficient: s.friction, ciiRestraintCode: code };
+      const common = { gap: s.gap !== 0 ? s.gap : null, stiffness: stiff === null ? null : stiff / 10,
+        ...(stiff === null ? { ciiRigidStiffnessNPerCm: s.stiffness } : {}),
+        frictionCoefficient: s.friction, ciiRestraintCode: code };
       if (code === 1) restraints.push({ kind: 'ANCHOR', frame: 'GLOBAL', direction: '', unilateral: false, ...common });
       else if (code === 8) restraints.push({ kind: 'GUIDE', frame: 'PIPE', direction: 'LATERAL', unilateral: false, ...common });
       else if (code === 9) restraints.push({ kind: 'LINESTOP', frame: 'PIPE', direction: 'AXIAL', unilateral: false, ...common });
@@ -587,11 +620,13 @@ export function convertCiiToUxml(model, options = {}) {
         if (cosinesFit(AXIS_CODES[code], s.cosines)) restraints.push({ ...axisRestraint(AXIS_CODES[code], model.izup), ...common });
         else diag('error', 'CII_UXML_RESTRAINT_SKEWED', `Node ${n}: restraint type ${code} names a global axis, but its direction cosines are ${s.cosines.join(', ')}; a skewed restraint is not written.`);
       } else diag('error', 'CII_UXML_RESTRAINT_TYPE_NOT_MAPPED', `Node ${n}: CII restraint type ${code} is not written (anchor, guide, limit and the X/Y/Z axes are).`);
-      if (stiff !== null) diag('warning', 'CII_UXML_RESTRAINT_STIFFNESS', `Node ${n}: restraint type ${code} has stiffness ${stiff} N/cm; written as ${stiff / 10} N/mm (stage 1 writes rigid restraints only).`);
+      if (stiff !== null) diag('warning', 'CII_UXML_RESTRAINT_STIFFNESS', `Node ${n}: restraint type ${code} has stiffness ${stiff} N/cm, carried in UXML as ${stiff / 10} N/mm.`);
     }
     if (!restraints.length) continue;
     const name = nameOf.get(n) || slots.find((s) => s.tag)?.tag || `CII-${n}`;
-    const c = addComponent(uniqueId(name), 'SUPPORT', slots[0].el, { supportKind: restraints[0].kind, subtype: restraints[0].kind, raw: { 'CII-ELEMENT-TYPE': 'RESTRAINT', 'CII-NODE': n, NAME: name, KIND: restraints[0].kind, 'CII-RESTRAINT-TAG': slots.map((s) => s.tag).filter(Boolean).join(' | ') }, geometry: {} });
+    const clearanceAttributes = sourceClearanceAttributes(restraints, [endOf(host, 'EP1'), endOf(host, 'EP2')],
+      aim ? [pos.get(aim.from), pos.get(aim.to)] : null);
+    const c = addComponent(uniqueId(name), 'SUPPORT', slots[0].el, { supportKind: restraints[0].kind, subtype: restraints[0].kind, raw: { 'CII-ELEMENT-TYPE': 'RESTRAINT', 'CII-NODE': n, NAME: name, KIND: restraints[0].kind, 'CII-RESTRAINT-TAG': slots.map((s) => s.tag).filter(Boolean).join(' | '), ...clearanceAttributes }, geometry: {} });
     addAnchor(c, 'SUPPORT_POINT', p);
     addPort(c, 'SUPPORT_POINT', 'SUPPORT_POINT', c.bore);
     doc.segments.push({ id: `${c.id}:SEG`, componentId: c.id, type: 'SUPPORT_ASSOCIATION', startAnchorId: `${c.id}:SUPPORT_POINT`, endAnchorId: `${c.id}:SUPPORT_POINT`, supportAnchorId: `${c.id}:SUPPORT_POINT`, bore: c.bore, length: null, lengthUnit: 'MM', diagnostics: [] });
