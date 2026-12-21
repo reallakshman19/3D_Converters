@@ -89,7 +89,9 @@ test('roadmap controller validates the action route then clicks the existing wor
   assert.match(source, /route\?\.workspaceId === workspaceTarget\.dataset\.vibrationWorkspaceId/);
   assert.match(source, /querySelectorAll\('\[data-vi-workspace-tab\]'\)/);
   assert.match(source, /button\.dataset\.viWorkspaceTab === workspaceId/);
-  assert.match(source, /workspaceTab\(container, route\.workspaceId\)\?\.click\(\)/);
+  // VIB-UI-002: click the null-checked target, never a silent optional-chained lookup.
+  assert.match(source, /const target = workspaceTab\(container, route\.workspaceId\)/);
+  assert.match(source, /target\.click\(\)/);
 });
 
 test('case-action route remains controller-level navigation with no persistence or calculation target', () => {
