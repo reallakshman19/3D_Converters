@@ -123,6 +123,20 @@ function fitAnalysis(o = {}, i = {}) {
   ];
 }
 
+// Surge (EI AVIFF T2.8): which flowchart branch ran and the values that decide it.
+function surgeAnalysis(o = {}, i = {}) {
+  const steps = [step('Flowchart branch', `EI T2.8, ${o.operationCase ?? ''}`, o.branch, '')];
+  if (o.speedOfSoundMS != null) {
+    steps.push(step('Speed of sound c', 'c = 1 / sqrt(rho (1/K + Dext/(T Eml)))', o.speedOfSoundMS, 'm/s'));
+    steps.push(step('Joukowsky Pmax / initial Fmax', 'Pmax = rho c v; Fmax = Pmax pi Dint^2 / 4e9', `${fmtVal(i.initialPressureSurgePa)} / ${fmtVal(i.initialForceKn)}`, 'Pa / kN'));
+  }
+  if (i.phi != null) steps.push(step('Valve factor phi / Omega', 'phi = a / Tclose + b; Omega = rho v Lup phi / P1', `${fmtVal(i.phi)} / ${fmtVal(i.omega)}`, ''));
+  if (o.closureAdjustedSurgePa != null) steps.push(step('Closure surge Psurge', 'P1 (Omega^2/2 + Omega^2 sqrt(1/4 + 1/Omega^2)), capped at Pmax', o.closureAdjustedSurgePa, 'Pa'));
+  if (i.psi != null) steps.push(step('Wall ratio psi / support factor theta', 'psi = T / T_sch40; theta from EI T2-1', `${fmtVal(i.psi)} / ${fmtVal(i.theta)}`, ''));
+  steps.push(step('Fmax / Flim / LOF', 'Flim = (16.8 psi^3 - 1.81 psi^2 + 525 psi + 25.3) Dext theta pi Dint^2 / 4e9; LOF = Fmax / Flim', `${fmtVal(o.peakForceKn)} / ${fmtVal(o.limitForceKn)} / ${fmtVal(o.lof)}`, 'kN / kN / -'));
+  return steps;
+}
+
 const ANALYZERS = Object.freeze({
   'PIPE.BRANCH.REINFORCEMENT': (o, i) => branchAnalysis(o, i),
   'PIPE.EXTERNAL_PRESSURE.CHECK': (o, i) => externalPressureAnalysis(o, i),
@@ -135,6 +149,7 @@ const ANALYZERS = Object.freeze({
   'EQUIP.API617.LOAD_CHECK': (o, i, d) => equipAnalysis('EQUIP.API617.LOAD_CHECK', o, i, d),
   'EQUIP.NEMA_SM23.LOAD_CHECK': (o, i, d) => equipAnalysis('EQUIP.NEMA_SM23.LOAD_CHECK', o, i, d),
   'VIB.FIV.FLOW_TURBULENCE': (o, i) => fitAnalysis(o, i),
+  'VIB.SURGE.MOMENTUM': (o, i) => surgeAnalysis(o, i),
 });
 
 export function buildCaseLedgerDetails(calculationId, testCase, result) {

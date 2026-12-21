@@ -136,13 +136,13 @@ test('qualification-gated placeholders remain blocked while AIV is active screen
     'VIB.CAVITATION.FLASHING',
     'VIB.SBC.SMALL_BORE',
     'VIB.SLUG.TIME_HISTORY',
-    'VIB.SURGE.MOMENTUM',
     'SUPPORT.TRUNNION.LOCAL_STRESS',
     'SUPPORT.WELDED_SHOE.CHECK',
     'HAZARD.BLAST.SCREENING',
   ]) assert(blockedIds.has(id), `Expected blocked catalogue ID ${id}`);
 
   assert.equal(blockedIds.has('VIB.AIV.ACOUSTIC'), false);
+  assert.equal(blockedIds.has('VIB.SURGE.MOMENTUM'), false);
   assert.equal(blockedIds.has('FLANGE.GRE.CHECK'), false);
   assert.equal(blockedIds.has('EQUIP.NEMA_SM23.LOAD_CHECK'), false);
   assert.equal(blockedIds.has('EQUIP.API617.LOAD_CHECK'), false);
