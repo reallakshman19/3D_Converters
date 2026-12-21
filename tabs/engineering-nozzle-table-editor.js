@@ -89,6 +89,10 @@ function renderRow(calculationId, row, idx, total) {
   </tr>`;
 }
 
+export function renderNozzleRowsHtml(definition, rows = []) {
+  return rows.map((r, i) => renderRow(definition.id, r, i, rows.length)).join('');
+}
+
 export function renderNozzleTableEditor(definition, rawValue, fieldError = '') {
   const id = definition.id;
   const parsed = parseNozzleRowsState(rawValue);
@@ -98,13 +102,12 @@ export function renderNozzleTableEditor(definition, rawValue, fieldError = '') {
   const sizeHdr = is617 ? 'DN (mm)' : 'NPS (in)';
   const posOrAxisHdr = is610 ? 'CL Axis' : 'Pos (X, Y, Z mm)';
   const rawJson = Array.isArray(rawValue) ? JSON.stringify(rawValue, null, 2) : String(rawValue ?? '[]');
-  const parseBanner = !parsed.ok
-    ? `<div class="engineering-console-field-err">Invalid JSON (${esc(parsed.error)}) — table editing disabled to preserve your JSON until fixed below.</div>`
-    : '';
-  const bodyHtml = parsed.ok ? rows.map((r, i) => renderRow(id, r, i, rows.length)).join('') : '';
+  const errMsg = !parsed.ok ? `Invalid JSON (${parsed.error}) — table editing disabled to preserve your JSON until fixed below.` : '';
+  const parseBanner = `<div class="engineering-console-field-err" data-nozzle-json-err${errMsg ? '' : ' hidden'}>${esc(errMsg)}</div>`;
+  const bodyHtml = parsed.ok ? renderNozzleRowsHtml(definition, rows) : '';
   return `<div class="engineering-nozzle-editor" data-nozzle-editor="${esc(id)}">
     <div class="engineering-nozzle-head">
-      <span>Nozzle Load Schedule (${parsed.ok ? rows.length : 'JSON error'} nozzle${rows.length === 1 ? '' : 's'})</span>
+      <span data-nozzle-count>Nozzle Load Schedule (${parsed.ok ? rows.length : 'JSON error'} nozzle${rows.length === 1 ? '' : 's'})</span>
       <button type="button" class="engineering-console-btn secondary" data-action="add-nozzle"${parsed.ok ? '' : ' disabled'}>+ Add Nozzle</button>
     </div>
     ${parseBanner}

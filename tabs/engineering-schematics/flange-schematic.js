@@ -1,14 +1,31 @@
 import { fmtDim, numVal, svgDimLine, svgText, wrapSchematicFigure } from './svg-primitives.js';
 
+function pickLoadEntry(values, units, keys, defaultUnit, resultVal) {
+  for (const key of keys) {
+    const raw = values[key];
+    if (raw !== '' && raw !== undefined && raw !== null) return fmtDim(raw, units[key] || defaultUnit);
+  }
+  return resultVal !== undefined ? fmtDim(resultVal, defaultUnit) : fmtDim(undefined, defaultUnit);
+}
+
+function ug44ForceAndMoment(values = {}, units = {}, result = null) {
+  const ax = String(values.flangeAxis || '').toUpperCase();
+  const forcePref = ax.includes('X') ? ['forceX', 'forceY', 'forceZ'] : ax.includes('Y') ? ['forceY', 'forceX', 'forceZ'] : ['forceZ', 'forceX', 'forceY'];
+  const momPref = ax.includes('X') ? ['momentY', 'momentZ', 'momentX'] : ax.includes('Y') ? ['momentZ', 'momentX', 'momentY'] : ['momentX', 'momentY', 'momentZ'];
+  return {
+    force: pickLoadEntry(values, units, ['openingAxialForce', ...forcePref], 'N', result?.outputs?.openingAxialForce),
+    moment: pickLoadEntry(values, units, ['bendingMoment', ...momPref], 'N*m', result?.outputs?.bendingMoment),
+  };
+}
+
 function renderRatedOrGreFlange(id, values = {}, units = {}, result = null) {
   const isGre = id === 'FLANGE.GRE.CHECK';
   const gVal = isGre ? fmtDim(values.meanGasketDiameter, units.meanGasketDiameter || 'm') : fmtDim(values.gasketReactionDiameter, units.gasketReactionDiameter || 'm');
   const prVal = isGre ? fmtDim(values.flangeRating, units.flangeRating || 'Pa') : fmtDim(values.ratedPressure, units.ratedPressure || 'Pa');
   const pdVal = fmtDim(values.designPressure, units.designPressure || 'Pa');
-  const momentUnit = isGre ? (units.designBendingMoment || 'N*m') : (values.bendingMoment !== '' && values.bendingMoment !== undefined ? (units.bendingMoment || 'N*m') : (units.momentY || 'N*m'));
-  const forceUnit = isGre ? (units.designAxialForce || 'N') : (values.openingAxialForce !== '' && values.openingAxialForce !== undefined ? (units.openingAxialForce || 'N') : (units.forceX || 'N'));
-  const moment = isGre ? fmtDim(values.designBendingMoment, momentUnit) : fmtDim(values.bendingMoment ?? values.momentY, momentUnit);
-  const force = isGre ? fmtDim(values.designAxialForce, forceUnit) : fmtDim(values.openingAxialForce ?? values.forceX, forceUnit);
+  const { force, moment } = isGre
+    ? { force: fmtDim(values.designAxialForce, units.designAxialForce || 'N'), moment: fmtDim(values.designBendingMoment, units.designBendingMoment || 'N*m') }
+    : ug44ForceAndMoment(values, units, result);
   const u = result?.outputs?.utilization ?? result?.outputs?.governingUtilization;
   const statusText = u !== undefined ? `Util ${(u * 100).toFixed(1)}% (${(result.outputs.equationSatisfied ?? result.outputs.allCasesPass) ? 'PASS' : 'FAIL'})` : '';
   const body = `

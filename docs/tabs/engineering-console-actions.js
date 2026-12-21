@@ -1,5 +1,6 @@
 import { getValidationReportCasePreset } from '../converters/engineering-calculations/validation/index.js';
 import { renderEngineeringSchematicPanel } from './engineering-schematics/index.js';
+import { parseNozzleRowsState, renderNozzleRowsHtml } from './engineering-nozzle-table-editor.js';
 import {
   applyCatalogSelectionToState,
   applyStarterSeedToState,
@@ -91,7 +92,10 @@ export function handleEnhancedConsoleClick(actionEl, { state, definition, contai
   if (action === 'apply-starter-seed') { applyStarterSeedToState(state, definition); render(); return true; }
   if (action === 'apply-catalog') {
     const groupEl = actionEl.closest('[data-catalog-group]');
-    applyCatalogSelectionToState(state, definition, readCatalogSelection(actionEl.dataset.catalogRole, groupEl));
+    const role = actionEl.dataset.catalogRole;
+    const sel = readCatalogSelection(role, groupEl);
+    if (role === 'b313Material') state.catalogSelections = { ...(state.catalogSelections ?? {}), b313Material: sel };
+    applyCatalogSelectionToState(state, definition, sel);
     render();
     return true;
   }
@@ -108,7 +112,40 @@ export function handleEnhancedConsoleClick(actionEl, { state, definition, contai
   return handleValidationOrBenchmarkClick(actionEl, { action, state, definition, container, validationLoader, render });
 }
 
-export function handleEnhancedConsoleInput(target, { state, definition, container }) {
+function syncNozzleJsonLiveDom(container, definition, rawValue) {
+  const editor = container?.querySelector('[data-nozzle-editor]');
+  if (!editor) return false;
+  const parsed = parseNozzleRowsState(rawValue);
+  const countEl = editor.querySelector('[data-nozzle-count]');
+  const addBtn = editor.querySelector('[data-action="add-nozzle"]');
+  const errEl = editor.querySelector('[data-nozzle-json-err]');
+  const tbody = editor.querySelector('tbody');
+  if (countEl) countEl.textContent = `Nozzle Load Schedule (${parsed.ok ? parsed.rows.length : 'JSON error'} nozzle${parsed.rows.length === 1 ? '' : 's'})`;
+  if (addBtn) addBtn.disabled = !parsed.ok;
+  if (errEl) {
+    errEl.hidden = parsed.ok;
+    errEl.textContent = parsed.ok ? '' : `Invalid JSON (${parsed.error}) — table editing disabled to preserve your JSON until fixed below.`;
+  }
+  if (tbody) tbody.innerHTML = parsed.ok ? renderNozzleRowsHtml(definition, parsed.rows) : '';
+  return true;
+}
+
+function handleCatalogParamInput(target, { state, eventType, render }) {
+  const groupEl = target?.closest?.('[data-catalog-group="b313Material"]');
+  if (!groupEl) return false;
+  if (eventType === 'change') {
+    state.catalogSelections = { ...(state.catalogSelections ?? {}), b313Material: readCatalogSelection('b313Material', groupEl) };
+    if (target.dataset.catalogParam === 'materialId') render?.();
+  }
+  return true;
+}
+
+export function handleEnhancedConsoleInput(target, { state, definition, container, eventType, render }) {
+  if (target?.dataset?.catalogParam) return handleCatalogParamInput(target, { state, eventType, render });
+  if (target?.conditionalField === 'nozzles') {
+    syncNozzleJsonLiveDom(container, definition, target.value);
+    return false;
+  }
   if (target?.conditionalField) {
     return reconcileConditionalMethodFields(state, definition, target.conditionalField) ? 'rerender' : false;
   }

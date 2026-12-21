@@ -59,6 +59,12 @@ test('F6: all 10 calculators render W3C SVG schematics with >=14px typography an
   }, { bendingMoment: 'N*m', openingAxialForce: 'N', ratedPressure: 'kPa', designPressure: 'kPa' });
   assert.match(ugSvg, /Moment ME = 1\.473e\+4 N\*m/);
   assert.doesNotMatch(ugSvg, /kN\*m/);
+
+  const compSvg = renderEngineeringSchematicPanel(ugDef, {
+    ratedPressure: 4000, designPressure: 1000, gasketReactionDiameter: 0.1,
+    bendingMoment: '', openingAxialForce: '', flangeAxis: '+X', forceX: '2500', momentY: '4200',
+  }, { forceX: 'N', momentY: 'N*m', ratedPressure: 'kPa', designPressure: 'kPa' });
+  assert.match(compSvg, /Axial FE = 2500 N \| Moment ME = 4200 N\*m/);
 });
 
 test('F3: category filters, collapsible sidebar, and legacy state defaults render safely', () => {

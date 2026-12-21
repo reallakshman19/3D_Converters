@@ -74,7 +74,7 @@ async function verifyCalculatorE2E(page, calcId, index) {
   }
 }
 
-async function verifyInteractiveWidgets(page) {
+async function verifyPipeAndB313Widgets(page) {
   await page.click('[data-action="filter-category"][data-category-id="PIPE"]');
   await page.click('[data-calc-id="PIPE.BRANCH.REINFORCEMENT"]');
   await page.waitForSelector('[data-catalog-group="headerPipe"]');
@@ -83,21 +83,24 @@ async function verifyInteractiveWidgets(page) {
   const od = await page.inputValue('#engineering-console-headerOutsideDiameter');
   assert.ok(Number(od) > 200, `Expected NPS 8 OD > 200mm, got ${od}`);
 
-  await page.selectOption('[data-catalog-group="b313Material"] [data-catalog-param="materialId"]', 'LTCS-A333-6');
+  await page.selectOption('[data-catalog-group="b313Material"] [data-catalog-param="materialId"]', 'DSS-A790-S31803');
+  const dssTemps = await page.locator('[data-catalog-group="b313Material"] [data-catalog-param="temperatureC"] option').allInnerTexts();
+  assert.equal(dssTemps.some((t) => t.includes('420')), false, 'DSS must not expose unsupported 420 C option');
   await page.click('[data-catalog-group="b313Material"] [data-action="apply-catalog"]');
-  assert.equal(await page.locator('.engineering-prefill-banner.bad').count(), 0, 'LTCS-A333-6 B31.3 prefill should succeed');
+  assert.equal(await page.locator('.engineering-prefill-banner.bad').count(), 0, 'DSS-A790-S31803 B31.3 prefill should succeed');
 
   await page.fill('#engineering-console-branchAngle', '60');
   const focused = await page.evaluate(() => document.activeElement?.id);
   assert.equal(focused, 'engineering-console-branchAngle', 'Live SVG update must not steal input focus');
-  const svgTxt = await page.locator('.engineering-schematic-svg').textContent();
-  assert.match(svgTxt, /60\s*°/);
+  assert.match(await page.locator('.engineering-schematic-svg').textContent(), /60\s*°/);
 
   await page.click('[data-calc-id="PIPE.EXTERNAL_PRESSURE.CHECK"]');
   await page.selectOption('#engineering-console-factorBMethod', 'ELASTIC_LEFT_OF_MATERIAL_LINE');
   await page.click('[data-action="calculate"]');
   assert.equal(await page.locator('.engineering-console-results .engineering-console-banner.bad').count(), 0, 'UG-28 elastic method switch must auto-clear materialClass');
+}
 
+async function verifyFlangeAndNozzleWidgets(page) {
   await page.click('[data-action="filter-category"][data-category-id="FLANGE"]');
   await page.click('[data-calc-id="FLANGE.RATED_LOAD.UG44B"]');
   await page.waitForSelector('[data-benchmark-select="FLANGE.RATED_LOAD.UG44B"]', { timeout: 10000 });
@@ -105,16 +108,30 @@ async function verifyInteractiveWidgets(page) {
   assert.equal(pickerOpts - 1, 86, `Expected all 86 UG-44 cases in benchmark dropdown, got ${pickerOpts - 1}`);
   await page.click('[data-action="switch-input-mode"][data-mode-value="COMPONENTS"]');
   assert.equal(await page.inputValue('#engineering-console-bendingMoment'), '', 'Exclusive mode toggle must clear resolved moment');
+  await page.selectOption('#engineering-console-flangeAxis', '+X');
+  await page.fill('#engineering-console-forceX', '2500');
+  await page.fill('#engineering-console-momentY', '4200');
+  assert.match(await page.locator('.engineering-schematic-svg').textContent(), /2500\s*N.*4200\s*N\*m/);
 
   await page.click('[data-action="filter-category"][data-category-id="EQUIP"]');
   await page.click('[data-calc-id="EQUIP.API610.NOZZLE_LOADS"]');
   const beforeRows = await page.locator('[data-nozzle-editor] tbody tr').count();
   await page.click('[data-action="add-nozzle"]');
   assert.equal(await page.locator('[data-nozzle-editor] tbody tr').count(), beforeRows + 1);
-
+  await page.evaluate(() => { const d = document.querySelector('.engineering-nozzle-json-drawer'); if (d) d.open = true; });
+  await page.fill('textarea[data-field="nozzles"]', '{bad json');
+  assert.equal(await page.locator('[data-action="add-nozzle"]').isDisabled(), true, 'Invalid JSON must disable + Add Nozzle live');
+  const recovered = JSON.stringify([{ id: 'S1', nominalSizeIn: 6, centerlineAxis: 'Z', forceN: [100, 100, 100], momentNm: [50, 50, 50] }]);
+  await page.fill('textarea[data-field="nozzles"]', recovered);
+  assert.equal(await page.locator('[data-action="add-nozzle"]').isDisabled(), false, 'Valid JSON edit must recover + Add Nozzle live');
   await page.click('[data-action="toggle-sidebar"]');
   assert.ok(await page.locator('.engineering-console-shell.is-sidebar-collapsed').count() === 1);
   await page.click('[data-action="toggle-sidebar"]');
+}
+
+async function verifyInteractiveWidgets(page) {
+  await verifyPipeAndB313Widgets(page);
+  await verifyFlangeAndNozzleWidgets(page);
 }
 
 async function verifySiblingAndBookmarkedRoutes(page, baseUrl) {

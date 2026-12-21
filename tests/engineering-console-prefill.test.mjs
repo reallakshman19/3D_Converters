@@ -14,6 +14,7 @@ import {
   createEngineeringConsoleDraft,
 } from '../tabs/engineering-calculation-console-model.js';
 import { renderInputForm } from '../tabs/engineering-calculation-console-sections.js';
+import { renderPrefillBar } from '../tabs/engineering-console-datasheet-bar.js';
 import {
   applyCatalogSelectionToState,
   applyStarterSeedToState,
@@ -88,11 +89,21 @@ test('F1: catalog selectors resolve valid values for Pipe, Relief, Flange, and E
   assert.equal(ug44cl300n30.ok, true);
   assert.equal(ug44cl300n30.values.gasketReactionDiameter, 0.8192);
 
-  for (const matId of ['CS-A106-B', 'LTCS-A333-6', 'SS-A312-TP304', 'SS-A312-TP316', 'DSS-A790-S31803', 'SDSS-A790-S32760']) {
-    const b313 = resolveCatalogPrefill('PIPE.BRANCH.REINFORCEMENT', { role: 'both', materialId: matId, manufacturingRoute: 'SEAMLESS', temperatureC: 120 });
-    assert.equal(b313.ok, true, `${matId} SEAMLESS @ 120C must resolve`);
-    assert.ok(b313.values.headerAllowableStress > 100);
+  const b313Sel = listCatalogSelectors('PIPE.BRANCH.REINFORCEMENT').find((s) => s.key === 'b313Material');
+  for (const mat of b313Sel.materials) {
+    for (const route of mat.manufacturingRoutes) {
+      for (const tempC of mat.temperaturesC) {
+        const b313 = resolveCatalogPrefill('PIPE.BRANCH.REINFORCEMENT', { role: 'both', materialId: mat.materialId, manufacturingRoute: route, temperatureC: tempC });
+        assert.equal(b313.ok, true, `${mat.materialId} ${route} @ ${tempC}C must resolve`);
+        assert.ok(b313.values.headerAllowableStress > 0);
+      }
+    }
   }
+  const brDef = getEngineeringCalculationDefinition('PIPE.BRANCH.REINFORCEMENT');
+  const dssBar = renderPrefillBar(brDef, { catalogSelections: { b313Material: { materialId: 'DSS-A790-S31803' } } });
+  assert.doesNotMatch(dssBar, /<option value="420"/);
+  const ltcsBar = renderPrefillBar(brDef, { catalogSelections: { b313Material: { materialId: 'LTCS-A333-6' } } });
+  assert.doesNotMatch(ltcsBar, /EFW_DOUBLE_BUTT/);
 });
 
 test('F2: same-unit pressureReference mismatches fail closed and UI dropdowns filter gauge/abs units', () => {
@@ -166,4 +177,5 @@ test('F7: structured nozzle table editor validates, mutates rows, and keeps JSON
   const badHtml = renderInputForm(def, state);
   assert.match(badHtml, /Invalid JSON/);
   assert.match(badHtml, /data-action="add-nozzle" disabled/);
+  assert.match(badHtml, /data-nozzle-json-err/);
 });

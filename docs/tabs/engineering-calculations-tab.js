@@ -172,13 +172,13 @@ function createClickHandler(ctx) {
 function createInputHandlers(ctx) {
   const { container, state } = ctx;
   const onInput = (event) => {
-    if (handleEnhancedConsoleInput(event.target, { state, definition: ctx.definition, container })) return;
+    if (handleEnhancedConsoleInput(event.target, { state, definition: ctx.definition, container, eventType: event.type, render: ctx.render })) return;
     const field = event.target.dataset.field;
     if (field) {
       state.draft.values[field] = event.target.type === 'checkbox' ? event.target.checked : event.target.value;
       state.editorErrors = state.editorErrors.filter((item) => item.field !== field);
       invalidateEngineeringConsoleExecution(state);
-      const changed = handleEnhancedConsoleInput({ conditionalField: field }, { state, definition: ctx.definition, container });
+      const changed = handleEnhancedConsoleInput({ conditionalField: field, value: state.draft.values[field] }, { state, definition: ctx.definition, container });
       if (changed === 'rerender') { ctx.render(); return; }
       refreshLiveSchematic(container, ctx.definition, state);
     }
@@ -233,7 +233,7 @@ function setupRenderHooks(ctx) {
   ctx.resetForDefinition = (next, view = null) => {
     ctx.definition = next; state.familyLanding = null; state.selectedId = next.id; state.selectedFamily = next.family;
     state.draft = createEngineeringConsoleDraft(next, context?.calculationId === next.id ? context?.inputs ?? {} : {});
-    state.prefillNotice = null; state.prefillError = null; state.validationFilter = 'ALL'; state.editorErrors = [];
+    state.prefillNotice = null; state.prefillError = null; state.catalogSelections = {}; state.validationFilter = 'ALL'; state.editorErrors = [];
     hydrateInteractiveDefaults(state, next, context, ctx.validationLoader);
     invalidateEngineeringConsoleExecution(state);
     state.activeView = view ?? (isEngineeringCalculationExecutable(next) ? 'results' : 'basis');

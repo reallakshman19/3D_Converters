@@ -45,17 +45,31 @@ function sizeScheduleControls(roleKey, label, sizes = []) {
   </div>`;
 }
 
-function materialTempControl(sel) {
-  const mats = (sel.materials ?? []).map((m) => `<option value="${esc(m.materialId)}">${esc(m.spec)} ${esc(m.grade)} (${esc(m.family)} · ${esc(m.temperaturesC.join('/'))}°C)</option>`).join('');
-  const routes = ['SEAMLESS', 'EFW_100_PERCENT_RT', 'EFW_DOUBLE_BUTT', 'EFW_SINGLE_BUTT'].map((r) => `<option value="${r}">${r}</option>`).join('');
-  const temps = [20, 80, 120, 300, 420].map((t) => `<option value="${t}">${t} °C</option>`).join('');
+function resolveB313Selection(mats, saved = {}) {
+  const mat = mats.find((m) => m.materialId === saved.materialId) ?? mats[0] ?? {};
+  const routes = mat.manufacturingRoutes?.length ? mat.manufacturingRoutes : ['SEAMLESS'];
+  const temps = mat.temperaturesC?.length ? mat.temperaturesC : [20, 80, 120, 300];
+  const route = routes.includes(saved.manufacturingRoute) ? saved.manufacturingRoute : routes[0];
+  const tempNum = Number(saved.temperatureC);
+  const temp = temps.includes(tempNum) ? tempNum : (temps.includes(20) ? 20 : temps[0]);
+  const role = ['both', 'header', 'branch'].includes(saved.role) ? saved.role : 'both';
+  return { mat, routes, temps, route, temp, role };
+}
+
+function materialTempControl(sel, state) {
+  const list = sel.materials ?? [];
+  const picked = resolveB313Selection(list, state?.catalogSelections?.b313Material);
+  const mats = list.map((m) => `<option value="${esc(m.materialId)}"${m.materialId === picked.mat.materialId ? ' selected' : ''}>${esc(m.spec)} ${esc(m.grade)} (${esc(m.family)} · ${esc(m.temperaturesC.join('/'))}°C)</option>`).join('');
+  const routes = picked.routes.map((r) => `<option value="${esc(r)}"${r === picked.route ? ' selected' : ''}>${esc(r)}</option>`).join('');
+  const temps = picked.temps.map((t) => `<option value="${t}"${t === picked.temp ? ' selected' : ''}>${t} °C</option>`).join('');
+  const roleOpts = [['both', 'Header & Branch'], ['header', 'Header only'], ['branch', 'Branch only']].map(([v, lbl]) => `<option value="${v}"${v === picked.role ? ' selected' : ''}>${esc(lbl)}</option>`).join('');
   return `<div class="engineering-prefill-group" data-catalog-group="b313Material">
     <span class="engineering-prefill-label">${esc(sel.label)}</span>
     <div class="engineering-prefill-row">
       <select class="engineering-console-select" data-catalog-param="materialId" aria-label="B31.3 Material">${mats}</select>
       <select class="engineering-console-select" data-catalog-param="manufacturingRoute" aria-label="Manufacturing Route">${routes}</select>
       <select class="engineering-console-select" data-catalog-param="temperatureC" aria-label="Design Temperature">${temps}</select>
-      <select class="engineering-console-select" data-catalog-param="role" aria-label="Apply material to"><option value="both">Header &amp; Branch</option><option value="header">Header only</option><option value="branch">Branch only</option></select>
+      <select class="engineering-console-select" data-catalog-param="role" aria-label="Apply material to">${roleOpts}</select>
       <button type="button" class="engineering-console-btn secondary" data-action="apply-catalog" data-catalog-role="b313Material">Apply</button>
     </div>
   </div>`;
@@ -76,9 +90,9 @@ function genericOptionControl(sel) {
   </div>`;
 }
 
-function renderSelectorGroup(sel) {
+function renderSelectorGroup(sel, state) {
   if (sel.sizes) return sizeScheduleControls(sel.key, sel.label, sel.sizes);
-  if (sel.materials) return materialTempControl(sel);
+  if (sel.materials) return materialTempControl(sel, state);
   return genericOptionControl(sel);
 }
 
@@ -110,7 +124,7 @@ export function renderPrefillBar(definition, state, validationEntry = null) {
       : '';
   return `<section class="engineering-prefill-bar" aria-label="Database prefill and benchmark loader">
     <div class="engineering-prefill-top"><strong>Database Prefill &amp; Worked Benchmarks</strong>${seedBtn}</div>
-    <div class="engineering-prefill-grid">${benchHtml}${selectors.map(renderSelectorGroup).join('')}</div>
+    <div class="engineering-prefill-grid">${benchHtml}${selectors.map((sel) => renderSelectorGroup(sel, state)).join('')}</div>
     ${notice}
   </section>`;
 }
