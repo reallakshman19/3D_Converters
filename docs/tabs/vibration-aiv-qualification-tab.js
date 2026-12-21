@@ -37,7 +37,7 @@ function facilityLinkStatusHtml(state) {
   if (state.facilityScenarioHandoffStatus === 'CURRENT' && state.facilityScenarioHandoff) {
     return `<section class="aivq-card aivq-banner is-qualified"><strong>FACILITY LINKED</strong><span>Dataset ${esc(state.facilityScenarioHandoff.datasetId)} · Facility run ${esc(state.facilityScenarioHandoff.facilityRunId)} · exact source/assessment OperatingScenario snapshots are required before AIV execution.</span></section>`;
   }
-  return `<section class="aivq-card aivq-banner is-warning"><strong>FACILITY LINK BLOCKED</strong><span>${esc(state.facilityScenarioHandoffStatus ?? 'UNKNOWN')} · ${esc(state.facilityScenarioHandoffErrorCode ?? 'AIV_FACILITY_SCENARIO_HANDOFF_NOT_CURRENT')}. Linked AIV execution is blocked until a current governed facility scenario handoff is supplied.</span></section>`;
+  return `<section class="aivq-card aivq-banner is-warning"><strong>FACILITY LINK NOT CURRENT</strong><span>${esc(state.facilityScenarioHandoffStatus ?? 'UNKNOWN')} · ${esc(state.facilityScenarioHandoffErrorCode ?? 'AIV_FACILITY_SCENARIO_HANDOFF_NOT_CURRENT')}. AIV still runs as a standalone snapshot; results are not counted toward facility coverage until a current facility scenario handoff is linked.</span></section>`;
 }
 
 export function renderAivQualificationWorkspace(container, options = {}) {

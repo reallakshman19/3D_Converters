@@ -1,3 +1,4 @@
+import { GRAPH_INCONSISTENT_DETAILS, vibrationTopologyGraphIsConsistent as graphIsConsistent } from './graph-consistency.js';
 export const VIBRATION_TOPOLOGY_GRAPH_SCHEMA = 'VibrationTopologyGraph.v1';
 export const VIBRATION_TOPOLOGY_PATH_SCHEMA = 'VibrationTopologyPath.v1';
 
@@ -213,6 +214,9 @@ export function resolveVibrationTopologyPath(graphInput, input = {}) {
     return unresolved(graph, sourceCanonicalId, assessmentCanonicalId, 'IDENTITY_NOT_FOUND', {
       missingCanonicalIds: [sourceCanonicalId, assessmentCanonicalId].filter((id) => !elementById.has(id)),
     });
+  }
+  if (!graphIsConsistent(graph)) {
+    return unresolved(graph, sourceCanonicalId, assessmentCanonicalId, 'GRAPH_INCONSISTENT', GRAPH_INCONSISTENT_DETAILS);
   }
   if (sourceCanonicalId === assessmentCanonicalId) {
     return deepFreeze({

@@ -1,9 +1,9 @@
+import { parseStrictFiniteNumber } from '../validation/strict-number.js';
 export const AIV_EIT_IMPORT_RESULT_AUTHORITY = 'REVIEW_REQUIRED';
 
+// Audit F04: strict parser; blank, booleans and arrays are not numbers.
 function finite(value) {
-  if (value === null || value === undefined || String(value).trim() === '') return null;
-  const number = Number(value);
-  return Number.isFinite(number) ? number : null;
+  return parseStrictFiniteNumber(value);
 }
 
 export function classifyImportedAivEitLine(line = {}) {

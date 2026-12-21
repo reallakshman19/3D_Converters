@@ -71,3 +71,25 @@ AIV remediation (`VIB.AIV.ACOUSTIC`) per approved `implementation_plan_aiv.md` i
 ## Exact Next Action
 
 Owner review and merge authorization of PR #489 (`fix/vib-fit-remediation`) followed by stacked PR #490 (`fix/vib-aiv-remediation`), and decision on standalone triage of pre-existing non-VIB failures in `tests/engineering-calculation-core.test.mjs` (`B31.3`/`EMPIRICAL`) and `tests/browser/vibration-roadmap-interaction.html` (`MERGE_AUTHORITY = OWNER_ONLY_NOT_GRANTED`).
+
+## Audit remediation VIB-490-R2 (2026-12-21)
+
+PR 489 merged to main (e8d7b85) and PR 490 merged into the old base branch `fix/vib-fit-remediation` (fd012ad) 14 s later, so the AIV work did not reach main. This follow-up carries PR 490 plus the audit fixes to main.
+
+| Finding | Disposition | Change |
+|---|---|---|
+| F04 (AIV) | FIXED | AIV .eit import/export, evidence gates and controlled sonic parser use `validation/strict-number.js`. |
+| F08 | FIXED | `aiv-readiness.js`: record IDs, source revisions, distance/reference-pressure/trim provenance are warnings. Still blocking: reference-pressure value, trim reduction value, sonic state, physical distance, applicability, joins, topology. |
+| F09 | FIXED | `topology/graph-consistency.js`: adjacency must equal what junction bindings imply, else `GRAPH_INCONSISTENT`. Manifold fix kept. |
+| F10 | FIXED | `aiv-line-aggregation.js`: identical repeats de-duplicated; divergent repeats give `ASSESSMENT_IDENTITY_CONFLICT` with both values and no controlling LOF. |
+| F11 | FIXED | `aiv-eit-document.js`: imported evidence and line merge join on assessment + operating case. |
+| F12 | PARTLY FIXED | `aiv-facility-execution.js`: non-current facility handoff runs standalone (`NOT_ATTRIBUTED_HANDOFF_NOT_CURRENT`, no scenario plan). Banner reworded. Canvas export gating not changed. |
+| F15 | FIXED | Main OD/ID/WT normalized to metres before comparison; unknown units invalid. |
+| F14 | NOT CHANGED | Mock flare-network label is UI copy; left for owner preference. |
+| F16 | RECONCILED | Owner pin `reallakshman19/Common@1b31aeb9`: all five EI/.eit blobs identical to existing pins; no expected value changed. |
+
+Owner benchmark request (EI examples + Veridian .eit): `Benchmarks/VibrationEIT/` holds the byte-identical .eit (blob aaf3afe2). `tests/vibration-eit-veridian-benchmark.test.mjs`: all 10 Veridian FIT line values reproduced within two-decimal rounding; real .eit imports its 3 AIV lines (0.29, 0.29, 1.48) as review-only evidence. AIV 0.29 kernel reproduction is covered by the existing D2.3 solve tests (15/15).
+
+Validation (local, xlsx stubbed in sandbox only): vibration + engineering-calculation suites 1547 pass / 39 fail vs 1531 / 39 before; 0 new; 35 of the 39 also fail on main; the other 4 were PR 489 regressions now fixed (7bc6df7). `tests/vibration-aiv-audit-falsifiers.test.mjs` 14/14, FIT falsifiers 10/10. Browser: NOT_RUN.
+
+EXACT_NEXT_ACTION: owner review of the follow-up PR; merge only on owner authorization.

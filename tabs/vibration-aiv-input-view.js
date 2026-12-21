@@ -52,6 +52,7 @@ function eitSummary(state) {
 }
 
 function startPanel(state) {
+  // Audit F12: .eit export needs a calculated result to write, not facility currency.
   const eitDisabled = state.screeningResult?.ok ? '' : ' disabled';
   return `<section class="aivq-card aivq-start-card">
     <div class="aivq-section-head"><div><h4>Start an AIV assessment</h4><p>Import an EI <code>.eit</code>, load the controlled two-RV mock or benchmark, author a flare network, or use advanced CSV/XLSX inputs.</p></div></div>

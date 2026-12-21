@@ -1,3 +1,4 @@
+import { parseStrictFiniteNumber } from '../validation/strict-number.js';
 export const AIV_EIT_CONTROLLED_SONIC_RESOLUTION_SCHEMA = 'AivEitControlledSonicResolution.v1';
 
 export const AIV_EIT_WORKED_EXAMPLE_SOURCE = Object.freeze({
@@ -63,10 +64,9 @@ function text(value) {
   return value === null || value === undefined ? '' : String(value).trim();
 }
 
+// Audit F04: strict parser; blank, booleans and arrays are not numbers.
 function finite(value) {
-  if (text(value) === '') return null;
-  const number = Number(value);
-  return Number.isFinite(number) ? number : null;
+  return parseStrictFiniteNumber(value);
 }
 
 function sameNumber(actual, expected) {
