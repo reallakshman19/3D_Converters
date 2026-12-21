@@ -137,6 +137,28 @@ function surgeAnalysis(o = {}, i = {}) {
   return steps;
 }
 
+function sbcGeometryStep(label, geom) {
+  return step(label, 'Flowchart T3-3: mean of fitting, length, valves, schedule and diameter scores', geom.lofGeom, `scores ${geom.scores.join(', ')}`);
+}
+
+function sbcAnalysis(o = {}, i = {}) {
+  const steps = [];
+  if (i.geometry) steps.push(sbcGeometryStep('Geometry LOFGEOM', i.geometry));
+  if (i.legA) steps.push(sbcGeometryStep('Leg A LOFGEOM(A)', i.legA), sbcGeometryStep('Leg B LOFGEOM(B)', i.legB));
+  if (i.h) {
+    steps.push(sbcGeometryStep('End H LOFGEOM(H)', i.h), sbcGeometryStep('End I LOFGEOM(I)', i.i));
+    steps.push(step('Span LOFGEOM(J) / (K)', 'J: Figure T3-1 at span / FSF; K: Table T3-3 at span x FSF', `${fmtVal(i.j.lof)} / ${fmtVal(i.k.lof)}`, ''));
+  }
+  if (i.firstSpan) {
+    const f = i.firstSpan;
+    steps.push(step('First span C / D / E', 'C: T3-3 (0 if no mass); D: Fig T3-1 or T3-2 at span / FSF; E: Table T3-2 at span x FSF', `${fmtVal(f.c)} / ${fmtVal(f.d)} / ${fmtVal(f.e)}`, ''));
+    steps.push(step('Later spans F / G', 'F: Figure T3-3; G: Figure T3-4 (0 if none)', `${fmtVal(i.subsequentSpans.f)} / ${fmtVal(i.subsequentSpans.g)}`, ''));
+  }
+  steps.push(step('LOFGEOM / LOFLOC / modifier', 'Flowchart T3-9 for LOFLOC; modifier = min(LOFGEOM, LOFLOC)', `${fmtVal(o.governingGeometryLof)} / ${fmtVal(o.governingLocationLof)} / ${fmtVal(o.sbcModifier)}`, ''));
+  steps.push(step('SBC LOF', 'min(1.42 x main line LOF, modifier)', `${fmtVal(o.adjustedMainLineLof)} vs ${fmtVal(o.sbcModifier)} -> ${fmtVal(o.sbcLof)}`, o.actionBand));
+  return steps;
+}
+
 const ANALYZERS = Object.freeze({
   'PIPE.BRANCH.REINFORCEMENT': (o, i) => branchAnalysis(o, i),
   'PIPE.EXTERNAL_PRESSURE.CHECK': (o, i) => externalPressureAnalysis(o, i),
@@ -150,6 +172,7 @@ const ANALYZERS = Object.freeze({
   'EQUIP.NEMA_SM23.LOAD_CHECK': (o, i, d) => equipAnalysis('EQUIP.NEMA_SM23.LOAD_CHECK', o, i, d),
   'VIB.FIV.FLOW_TURBULENCE': (o, i) => fitAnalysis(o, i),
   'VIB.SURGE.MOMENTUM': (o, i) => surgeAnalysis(o, i),
+  'VIB.SBC.SMALL_BORE': (o, i) => sbcAnalysis(o, i),
 });
 
 export function buildCaseLedgerDetails(calculationId, testCase, result) {

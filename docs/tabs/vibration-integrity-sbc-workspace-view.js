@@ -9,6 +9,7 @@ function esc(value) {
 }
 
 function statusText(type) {
+  if (type.executionAllowed) return 'SCREENING · RUNS IN ENGINEERING CALCULATIONS';
   if (type.isType3) return 'CANDIDATE PATH · CURVES QUARANTINED';
   return 'RESERVED · NUMERICAL EXECUTION BLOCKED';
 }
@@ -35,7 +36,7 @@ function selectedTypePanel(projection) {
   }
   return `<section class="vi-card">
     <div class="vi-section-head"><div><h3>${esc(type.typeId.replace('_', ' '))} · qualification readiness</h3>
-      <p>Structural/source readiness only. Selecting a type does not authorize numerical execution.</p></div>
+      <p>${type.executionAllowed ? 'EI T3 screening for this type is active; this page holds the connection scope and type record.' : 'Structural/source readiness only. Selecting a type does not authorize numerical execution.'}</p></div>
       <div class="vi-authority"><strong>${esc(type.lifecycleState)}</strong><span>${esc(statusText(type))}</span></div></div>
     ${type.curveQuarantine ? `<div class="vi-banner warn"><strong>TYPE-3 CURVE SOURCE CONFLICT</strong><span>T3 figure data remain quarantined. D7 is validation evidence, never curve calibration input.</span></div>` : ''}
     <div class="vi-summary">
@@ -50,8 +51,8 @@ function selectedTypePanel(projection) {
     </div>
     <h4>Engineering notes</h4>${list(type.notes)}
     <p class="vi-mono">Next qualified implementation seam: ${esc(type.nextImplementationSeam)}</p>
-    ${type.executionAllowed || type.numericalExecutionAllowed
-      ? ''
+    ${type.executionAllowed
+      ? '<p class="vi-banner"><strong>Run it in Engineering Calculations.</strong><span>Open Small-Bore Connection Vibration (EI AVIFF T3) there; it has the inputs, the EI D.5 to D.8 benchmarks to load and the validation records.</span></p>'
       : '<button type="button" class="vi-btn" disabled>Numerical execution blocked by qualification gates</button>'}
   </section>`;
 }

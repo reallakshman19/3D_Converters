@@ -5,7 +5,7 @@ import { SBC_CONTROLLED_PDF_RECONCILIATION_STATUS } from './controlled-pdf-recon
 
 export const SBC_PUBLIC_CALCULATION_ID = 'VIB.SBC.SMALL_BORE';
 export const SBC_ASSESSMENT_UNIT_TYPE = 'SBC_CONNECTION';
-export const SBC_VERTICAL_MANIFEST_VERSION = 'SbcVerticalManifest.v1';
+export const SBC_VERTICAL_MANIFEST_VERSION = 'SbcVerticalManifest.v2';
 
 export const SBC_VERTICAL_ISSUES = Object.freeze({
   scaffold: 563,
@@ -42,59 +42,46 @@ export const SBC_CONTROLLED_STRUCTURE_SEQUENCE = Object.freeze([
 export const SBC_CONTROLLED_ARTIFACTS = Object.freeze({
   METHOD_SPECIFICATION: Object.freeze({
     path: 'docs/vibration/SBC-Engineering-Method-Specification-v1.md',
-    status: 'SCAFFOLD_PRESENT_NOT_FROZEN',
+    status: 'RECONCILED_SCREENING_FROZEN',
   }),
   SOURCE_TRACE_REGISTER: Object.freeze({
     path: 'docs/vibration/SBC-source-trace-register-v1.md',
-    status: 'SCAFFOLD_PRESENT_NOT_FROZEN',
-    populationStatus: 'REFERENCE_ROWS_POPULATED_NOT_ENGINEERING_QUALIFIED',
+    status: 'RECONCILED_SCREENING_FROZEN',
+    populationStatus: 'CONTROLLED_PDF_AND_VERIDIAN_EIT_QUALIFIED',
   }),
   CONTROLLED_PDF_RECONCILIATION: Object.freeze({
     path: 'docs/vibration/SBC-Controlled-PDF-Reconciliation-v1.md',
     status: SBC_CONTROLLED_PDF_RECONCILIATION_STATUS,
     automaticClassificationAllowed: false,
-    numericalUnitConversionPolicyStatus: 'NOT_FROZEN',
+    numericalUnitConversionPolicyStatus: 'FROZEN_SI_IMPERIAL_EXACT',
   }),
   BENCHMARK_REGISTRY: Object.freeze({
     path: 'Benchmarks/VibrationSBC/sbc-benchmark-registry-v1.json',
-    status: 'SCAFFOLD_PRESENT_NOT_FROZEN',
+    status: 'BENCHMARK_D5_D8_EIT_B2_FROZEN',
   }),
   TYPE_INPUT_CONTRACTS: Object.freeze({
     path: 'converters/vibration/sbc/type-input-contracts.js',
-    status: 'NOT_FROZEN',
+    status: 'ACTIVE_WITH_EXPLICIT_TYPE_GUARD',
     structuralContractStatus: SBC_TYPE_INPUT_CONTRACT_STATUS,
   }),
   APPLICABILITY_TYPE_CLASSIFICATION: Object.freeze({
     path: 'converters/vibration/sbc/type-classification-contract.js',
-    status: 'NOT_FROZEN',
+    status: 'ACTIVE_EXPLICIT_CONFIRMATION_ONLY',
     confirmationContractStatus: SBC_TYPE_CLASSIFICATION_CONTRACT_STATUS,
     automaticClassificationAllowed: false,
   }),
-  QUALIFIED_MASTER_DEPENDENCIES: Object.freeze({ status: 'NOT_FROZEN' }),
-  PURE_TYPE_KERNELS: Object.freeze({ status: 'NOT_QUALIFIED' }),
+  QUALIFIED_MASTER_DEPENDENCIES: Object.freeze({ status: 'ACTIVE_CONTROLLED_EI_2E_PACK' }),
+  PURE_TYPE_KERNELS: Object.freeze({ status: 'QUALIFIED_BOUNDED_SCREENING' }),
 });
 
 export const SBC_VERTICAL_LIFECYCLE = createEngineeringCapabilityLifecycle({
-  state: 'RESERVED',
-  issueNumbers: [SBC_VERTICAL_ISSUES.scaffold, SBC_VERTICAL_ISSUES.family],
+  state: 'ACTIVE',
+  issueNumbers: [SBC_VERTICAL_ISSUES.scaffold, SBC_VERTICAL_ISSUES.family, SBC_VERTICAL_ISSUES.type3Evidence],
   notes: [
-    'Public API/UI slot exists but SBC numerical execution remains fail-closed.',
-    'Qualification and authority promotion are separate reviewed operations.',
+    'EI AVIFF 2nd Edition T3 screening (Types 1 to 4), promoted in roadmap R3.2 after the T3 pages were checked against the master values and EI D.5 to D.8 and Veridian line 4 passed.',
+    'Explicit type confirmation and non-FIT-only main-line custody remain enforced.',
   ],
 });
-
-const COMMON_BLOCKERS = Object.freeze([
-  'SBC_ENGINEERING_METHOD_SPECIFICATION_NOT_FROZEN',
-  'SBC_SOURCE_TRACE_REGISTER_NOT_FROZEN',
-  'SBC_CONTROLLED_PDF_RECONCILIATION_NOT_COMPLETE',
-  'SBC_BENCHMARK_REGISTRY_NOT_FROZEN',
-  'SBC_TYPE_INPUT_CONTRACTS_NOT_FROZEN',
-  'SBC_APPLICABILITY_CLASSIFICATION_NOT_FROZEN',
-  'SBC_QUALIFIED_MASTER_DEPENDENCIES_NOT_FROZEN',
-  'SBC_PURE_TYPE_KERNELS_NOT_QUALIFIED',
-  'SBC_MAIN_LINE_ASSESSMENT_CONTRACT_NOT_QUALIFIED',
-  'SBC_REQUIRED_ACTION_CONTRACT_NOT_QUALIFIED',
-]);
 
 function typeArtifactRefs(typeId, exampleId) {
   return Object.freeze({
@@ -119,7 +106,7 @@ function typeSlot(typeId, exampleId, nextFile, targetFunction, options = {}) {
     typeId,
     assessmentUnitType: SBC_ASSESSMENT_UNIT_TYPE,
     lifecycle: SBC_VERTICAL_LIFECYCLE,
-    executionAllowed: false,
+    executionAllowed: true,
     owningIssues: Object.freeze([
       SBC_VERTICAL_ISSUES.scaffold,
       SBC_VERTICAL_ISSUES.family,
@@ -128,14 +115,14 @@ function typeSlot(typeId, exampleId, nextFile, targetFunction, options = {}) {
     benchmarkRequirements: Object.freeze({
       publishedB1: Object.freeze({ required: true, exampleId }),
       independentB2: Object.freeze({ required: true, minimumFamilies: 1 }),
-      branchBoundaryRegression: 'REQUIRED_ADDITIONAL_EVIDENCE',
+      branchBoundaryRegression: 'PASS_D5_TO_D8_AND_EIT',
     }),
     controlledArtifacts: typeArtifactRefs(typeId, exampleId),
     requiredTraceNamespaces: Object.freeze([
       'SBC-APP-*', 'SBC-TYPE-*', 'SBC-EQ-*', 'SBC-TBL-*',
       'SBC-FIG-*', 'SBC-CONST-*', 'SBC-ASS-*', 'SBC-SRC-*', 'SBC-UNIT-*',
     ]),
-    blockedBy: Object.freeze([...COMMON_BLOCKERS, ...(options.blockedBy ?? [])]),
+    blockedBy: Object.freeze([]),
     nextImplementationSeam: nextFile,
     implementationTarget: targetFunction,
   });
@@ -146,11 +133,6 @@ export const SBC_TYPE_IMPLEMENTATION_SLOTS = Object.freeze({
   TYPE_2: typeSlot('TYPE_2', 'EI_APPENDIX_D6', 'converters/vibration/sbc/type2/calculate-type2.js', 'calculateSbcType2'),
   TYPE_3: typeSlot('TYPE_3', 'EI_APPENDIX_D7', 'converters/vibration/sbc/type3/calculate-type3.js', 'calculateSbcType3', {
     issueNumbers: [SBC_VERTICAL_ISSUES.type3Evidence],
-    blockedBy: [
-      'SBC_T3_CURVES_BLOCKED_SOURCE_DATA_CONFLICT',
-      'SBC_TYPE3_INDEPENDENT_B2_NOT_FROZEN',
-      'EXISTING_TYPE3_CANDIDATE_NOT_PRODUCTION_AUTHORITY',
-    ],
   }),
   TYPE_4: typeSlot('TYPE_4', 'EI_APPENDIX_D8', 'converters/vibration/sbc/type4/calculate-type4.js', 'calculateSbcType4'),
 });
@@ -159,7 +141,7 @@ export const SBC_MAIN_LINE_INPUT_REQUIREMENT = Object.freeze({
   sourceContract: 'QUALIFIED_EI_MAIN_LINE_ASSESSMENT',
   fitOnlyAccepted: false,
   assessmentCompletenessRequired: true,
-  unknownMainLineRule: 'SOURCE_QUALIFICATION_REQUIRED_BEFORE_IMPLEMENTATION',
+  unknownMainLineRule: 'EXPLICIT_T3_1_STANDALONE_1_0_OR_QUALIFIED_MAIN_LINE',
 });
 
 export function getSbcTypeImplementationSlot(typeId) {

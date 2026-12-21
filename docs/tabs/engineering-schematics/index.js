@@ -3,6 +3,7 @@ import { renderEquipmentNozzleSvg } from './equipment-schematic.js';
 import { renderFlangeSvg } from './flange-schematic.js';
 import { renderReliefSvg } from './relief-schematic.js';
 import { renderFitSvg, renderSurgeSvg } from './vibration-schematic.js';
+import { renderSbcSvg } from './sbc-schematic.js';
 
 const RENDERERS = Object.freeze({
   'PIPE.BRANCH.REINFORCEMENT': (v, u, r) => renderBranchReinforcementSvg(v, u, r),
@@ -17,6 +18,7 @@ const RENDERERS = Object.freeze({
   'FLANGE.RATED_LOAD.UG44B': (v, u, r) => renderFlangeSvg('FLANGE.RATED_LOAD.UG44B', v, u, r),
   'VIB.FIV.FLOW_TURBULENCE': (v, u, r) => renderFitSvg(v, u, r),
   'VIB.SURGE.MOMENTUM': (v, u, r) => renderSurgeSvg(v, u, r),
+  'VIB.SBC.SMALL_BORE': (v, u, r) => renderSbcSvg(v, u, r),
 });
 
 export function hasEngineeringSchematic(calculationId) {

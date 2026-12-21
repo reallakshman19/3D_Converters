@@ -4,6 +4,7 @@ import test from 'node:test';
 import { VIBRATION_AIV_ENGINEERING_CALCULATION_DEFINITION as aiv } from '../converters/engineering-calculations/adapters/vibration-aiv.js';
 import { VIBRATION_FIT_ENGINEERING_CALCULATION_DEFINITION as fit } from '../converters/engineering-calculations/adapters/vibration-fit.js';
 import { VIBRATION_SURGE_ENGINEERING_CALCULATION_DEFINITION as surge } from '../converters/engineering-calculations/adapters/vibration-surge.js';
+import { VIBRATION_SBC_ENGINEERING_CALCULATION_DEFINITION as sbc } from '../converters/engineering-calculations/adapters/vibration-sbc.js';
 import { PENDING_ENGINEERING_CALCULATION_DEFINITIONS } from '../converters/engineering-calculations/pending-definitions.js';
 import { composeEngineeringQualification } from '../converters/engineering-calculations/qualification.js';
 import {
@@ -16,7 +17,7 @@ import { renderEngineeringCalculationConsoleHtml } from '../tabs/engineering-cal
 
 const controllerSource = fs.readFileSync(new URL('../tabs/engineering-calculations-tab.js', import.meta.url), 'utf8');
 const blockedVibrationDefinitions = PENDING_ENGINEERING_CALCULATION_DEFINITIONS.filter((row) => row.family === 'VIB');
-const definitions = [fit, aiv, surge, ...blockedVibrationDefinitions].sort((left, right) => left.id.localeCompare(right.id));
+const definitions = [fit, aiv, surge, sbc, ...blockedVibrationDefinitions].sort((left, right) => left.id.localeCompare(right.id));
 const families = [{ id: 'VIB', label: 'Vibration & Dynamic Screening', count: definitions.length }];
 
 function baseState(definition = fit) {
@@ -56,22 +57,22 @@ test('FIT production lifecycle remains bounded SCREENING engineering authority',
   assert.equal(composed.designAuthority, false);
 });
 
-test('VIB family shows FIT production, AIV and surge screening and three blocked mechanisms', () => {
+test('VIB family shows FIT production, AIV, surge and SBC screening and two blocked mechanisms', () => {
   assert.equal(definitions.length, 6);
-  assert.equal(blockedVibrationDefinitions.length, 3);
+  assert.equal(blockedVibrationDefinitions.length, 2);
   const state = { ...baseState(), selectedId: null, familyLanding: 'VIB' };
   const html = renderEngineeringCalculationConsoleHtml({ definitions, families, definition: fit, state });
   assert.match(html, /Vibration &amp; Dynamic Screening/u);
-  assert.match(html, /6 mechanisms · 3 blocked/u);
+  assert.match(html, /6 mechanisms · 2 blocked/u);
   assert.match(html, /Flow-Induced Vibration Screening/u);
   assert.match(html, />PRODUCTION</u);
   assert.match(html, /Programme #429/u);
   assert.match(html, /Screening authority: BOUNDED/u);
   assert.match(html, /Acoustic-Induced Vibration/u);
   assert.match(html, />SCREENING</u);
-  assert.match(html, /3 mechanisms currently carry registered SCREENING authority/u);
+  assert.match(html, /4 mechanisms currently carry registered SCREENING authority/u);
   const landingGrid = html.split('<div class="engineering-vibration-grid">')[1] ?? '';
-  assert.equal((landingGrid.match(/>(?:BLOCKED|RESERVED)</gu) ?? []).length, 3);
+  assert.equal((landingGrid.match(/>(?:BLOCKED|RESERVED)</gu) ?? []).length, 2);
   assert.match(html, /Open FIT workspace/u);
   assert.match(html, /Open AIV qualification workspace/u);
 });
@@ -103,8 +104,9 @@ test('AIV remains a separate executable SCREENING qualification workspace', () =
 });
 
 test('remaining pending VIB calculators stay non-resolvable and non-executable', () => {
-  assert.equal(blockedVibrationDefinitions.length, 3);
+  assert.equal(blockedVibrationDefinitions.length, 2);
   assert.equal(blockedVibrationDefinitions.some((item) => item.id === 'VIB.SURGE.MOMENTUM'), false);
+  assert.equal(blockedVibrationDefinitions.some((item) => item.id === 'VIB.SBC.SMALL_BORE'), false);
   for (const definition of blockedVibrationDefinitions) {
     assert.equal(isEngineeringCalculationExecutable(definition), false);
     assert.equal(canResolveEngineeringCalculation(definition), false);
