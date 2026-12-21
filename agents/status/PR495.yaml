@@ -1,0 +1,15 @@
+schema: AgentPrStatus.v1
+repository: reallakshman19/3D_Converters
+pr_or_wip: PR495
+pr_number: 495
+pr_url: https://github.com/reallakshman19/3D_Converters/pull/495
+predecessor: PR490 (merged into stale base fix/vib-fit-remediation; never reached main)
+workstream: VIBRATION_AIV_REMEDIATION_AND_BROWSER_E2E
+branch: fix/vib-aiv-audit-r2
+agent_state: READY_FOR_OWNER_REVIEW
+auto_state: TAKEN_OVER_BY_ROADMAP_TASK
+criticality: ENGINEERING_CRITICAL
+handover_readiness: READY
+report_path: agents/PR495_aiv-audit-r2_workreport.md
+current_stage: VERIFICATION_COMPLETE
+merge_authority: OWNER_ONLY_NOT_GRANTED

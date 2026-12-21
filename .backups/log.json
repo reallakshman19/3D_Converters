@@ -1,5 +1,5 @@
 {
-  "lastId": 1300,
+  "lastId": 1306,
   "entries": [
     {
       "id": 1,
@@ -9100,6 +9100,48 @@
       "file": "converters/engineering-calculations/supports/pu-a1-fea-core/parity-receipt.json",
       "context": "R10 retirement",
       "backupFile": "1300_converters_engineering_calculations_supports_pu_a1_fea_core_parity_receipt_json.bak"
+    },
+    {
+      "id": 1301,
+      "timestamp": "2026-12-21 07:23:27",
+      "file": "converters/vibration/topology/graph.js",
+      "context": "PR495 split bipartite route helpers",
+      "backupFile": "1301_converters_vibration_topology_graph_js.bak"
+    },
+    {
+      "id": 1302,
+      "timestamp": "2026-12-21 07:24:28",
+      "file": "tabs/vibration-aiv-screening-package-state.js",
+      "context": "PR495 F12 historical AIV canvas export",
+      "backupFile": "1302_tabs_vibration_aiv_screening_package_state_js.bak"
+    },
+    {
+      "id": 1303,
+      "timestamp": "2026-12-21 07:24:28",
+      "file": "tabs/vibration-aiv-canvas-export-controller.js",
+      "context": "PR495 F12 historical AIV canvas export",
+      "backupFile": "1303_tabs_vibration_aiv_canvas_export_controller_js.bak"
+    },
+    {
+      "id": 1304,
+      "timestamp": "2026-12-21 07:24:28",
+      "file": "tabs/vibration-aiv-unified-canvas-view.js",
+      "context": "PR495 F12 historical AIV canvas export",
+      "backupFile": "1304_tabs_vibration_aiv_unified_canvas_view_js.bak"
+    },
+    {
+      "id": 1305,
+      "timestamp": "2026-12-21 07:24:28",
+      "file": "converters/vibration/aiv/aiv-screening-export.js",
+      "context": "PR495 F12 historical AIV canvas export",
+      "backupFile": "1305_converters_vibration_aiv_aiv_screening_export_js.bak"
+    },
+    {
+      "id": 1306,
+      "timestamp": "2026-12-21 07:24:40",
+      "file": "tabs/vibration-aiv-execution.js",
+      "context": "PR495 F12 historical AIV screening export",
+      "backupFile": "1306_tabs_vibration_aiv_execution_js.bak"
     }
   ]
 }

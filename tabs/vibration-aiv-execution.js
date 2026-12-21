@@ -162,18 +162,21 @@ export function createAivExecutionActions({ state, render, downloadText }) {
     downloadText(`${JSON.stringify(payload, null, 2)}\n`, 'aiv-d23-validated-benchmark-package.json', 'application/json;charset=utf-8');
   }
 
-  async function buildScreeningPackage() {
+  // allowStale: the JSON result export stays available after edits, labelled STALE_RESULT (audit F12).
+  // The EI .eit export keeps requiring a current run, because Veridian would read it as current.
+  async function buildScreeningPackage({ allowStale = false } = {}) {
     const input = buildAivScreeningPackageInputFromState(state);
     if (!input) return null;
-    const { buildAivScreeningExportPackage } = await import('../converters/vibration/aiv/aiv-screening-export.js?v=aiv-screening-export-2');
-    if (!isAivLineageCurrent(state, 'screening')) return null;
+    const { buildAivScreeningExportPackage } = await import('../converters/vibration/aiv/aiv-screening-export.js?v=aiv-screening-export-3');
+    if (!allowStale && !isAivLineageCurrent(state, 'screening')) return null;
     return buildAivScreeningExportPackage(input);
   }
 
   async function exportScreeningResult() {
-    const payload = await buildScreeningPackage();
+    const payload = await buildScreeningPackage({ allowStale: true });
     if (!payload) return;
-    downloadText(`${JSON.stringify(payload, null, 2)}\n`, 'aiv-screening-result.json', 'application/json;charset=utf-8');
+    const fileName = payload.historicalExport ? 'aiv-screening-result-STALE.json' : 'aiv-screening-result.json';
+    downloadText(`${JSON.stringify(payload, null, 2)}\n`, fileName, 'application/json;charset=utf-8');
   }
 
   async function exportEit() {

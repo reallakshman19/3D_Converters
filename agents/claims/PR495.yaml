@@ -1,12 +1,18 @@
-id: PR490
-pr_number: 490
-branch: fix/vib-aiv-remediation
+id: PR495
+pr_number: 495
+branch: fix/vib-aiv-audit-r2
 predecessor_wip: WIP-VIB-AIV-20261220
 criticality: ENGINEERING_CRITICAL
 claim_state: HANDOVER_READY
-predecessor: PR489
+predecessor: PR490
 paths:
   - converters/vibration/topology/graph.js
+  - converters/vibration/topology/graph-bipartite.js
+  - converters/vibration/topology/graph-consistency.js
+  - converters/vibration/aiv/aiv-screening-export.js
+  - tabs/vibration-aiv-screening-package-state.js
+  - tabs/vibration-aiv-canvas-export-controller.js
+  - tabs/vibration-aiv-execution.js
   - converters/vibration/aiv/aiv-post-discontinuity-evidence-gate.js
   - converters/vibration/aiv/aiv-eit-document.js
   - tabs/vibration-aiv-canvas-field.js
