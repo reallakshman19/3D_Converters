@@ -1,5 +1,5 @@
 {
-  "lastId": 1300,
+  "lastId": 1303,
   "entries": [
     {
       "id": 1,
@@ -9100,6 +9100,27 @@
       "file": "converters/engineering-calculations/supports/pu-a1-fea-core/parity-receipt.json",
       "context": "R10 retirement",
       "backupFile": "1300_converters_engineering_calculations_supports_pu_a1_fea_core_parity_receipt_json.bak"
+    },
+    {
+      "id": 1301,
+      "timestamp": "2026-12-21 08:22:43",
+      "file": "converters/engineering-calculations/adapters/b313.js",
+      "context": "B31.3 allowances required (owner decision 21 Dec)",
+      "backupFile": "1301_converters_engineering_calculations_adapters_b313_js.bak"
+    },
+    {
+      "id": 1302,
+      "timestamp": "2026-12-21 08:23:01",
+      "file": "converters/xml-cii2019-core/b313-preview-wall-update.js",
+      "context": "B31.3 allowances explicit",
+      "backupFile": "1302_converters_xml_cii2019_core_b313_preview_wall_update_js.bak"
+    },
+    {
+      "id": 1303,
+      "timestamp": "2026-12-21 08:23:19",
+      "file": "tests/engineering-calculation-core.test.mjs",
+      "context": "B31.3 allowances explicit",
+      "backupFile": "1303_tests_engineering_calculation_core_test_mjs.bak"
     }
   ]
 }
