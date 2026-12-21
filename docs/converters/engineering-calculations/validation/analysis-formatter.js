@@ -110,6 +110,19 @@ function equipAnalysis(id, o = {}, i = {}, d = {}) {
   ];
 }
 
+// FIT (EI AVIFF T2.6): hydraulics, excitation rho v^2, support category, the Fv correlation and the LOF.
+function fitAnalysis(o = {}, i = {}) {
+  const h = i.hydraulics ?? {}; const x = i.excitation ?? {}; const sup = i.support ?? {}; const c = i.standardCorrelation ?? {};
+  return [
+    step('Inside diameter / flow area', 'ID = OD - 2 WT; A = pi ID^2 / 4', `${fmtVal(h.insideDiameterM)} / ${fmtVal(h.flowAreaM2)}`, 'm / m2'),
+    step('Flow velocity v', 'v = (mass flow / density) / A', h.velocityMS, 'm/s'),
+    step('Excitation rho v^2', 'rho v^2 with the stated density', x.rhoV2, 'kg/(m s2)'),
+    step('Support category from span', `span against stiff / medium-stiff / medium limits ${fmtVal(sup.boundaries?.stiffMaxM)} / ${fmtVal(sup.boundaries?.mediumStiffMaxM)} / ${fmtVal(sup.boundaries?.mediumMaxM)} m`, sup.category, ''),
+    step('Flow-induced vibration factor Fv', `${c.form === 'EXPONENTIAL' ? 'Fv = exp(a (D/t)^b)' : 'Fv = a (D/t)^b'}, D and t in mm; a = ${fmtVal(c.a)}, b = ${fmtVal(c.b)} (${c.correlationId ?? 'correlation'})`, c.fv, ''),
+    step('Likelihood of failure', 'LOF = FVF x rho v^2 / Fv', `${fmtVal(o.standardLof)} (FVF ${fmtVal(i.standard?.fluidViscosityFactor)})`, ''),
+  ];
+}
+
 const ANALYZERS = Object.freeze({
   'PIPE.BRANCH.REINFORCEMENT': (o, i) => branchAnalysis(o, i),
   'PIPE.EXTERNAL_PRESSURE.CHECK': (o, i) => externalPressureAnalysis(o, i),
@@ -121,6 +134,7 @@ const ANALYZERS = Object.freeze({
   'EQUIP.API610.NOZZLE_LOADS': (o, i, d) => equipAnalysis('EQUIP.API610.NOZZLE_LOADS', o, i, d),
   'EQUIP.API617.LOAD_CHECK': (o, i, d) => equipAnalysis('EQUIP.API617.LOAD_CHECK', o, i, d),
   'EQUIP.NEMA_SM23.LOAD_CHECK': (o, i, d) => equipAnalysis('EQUIP.NEMA_SM23.LOAD_CHECK', o, i, d),
+  'VIB.FIV.FLOW_TURBULENCE': (o, i) => fitAnalysis(o, i),
 });
 
 export function buildCaseLedgerDetails(calculationId, testCase, result) {
@@ -130,7 +144,9 @@ export function buildCaseLedgerDetails(calculationId, testCase, result) {
     ? [step('Expected refusal', 'Fail-closed guard', result?.errors?.[0]?.code ?? testCase.expectFailure.code, 'error code')]
     : result?.ok && analyzer
       ? analyzer(result.outputs ?? {}, result.intermediates ?? {}, result.evidence?.domainResult ?? {})
-      : [step('Engine status', 'Execution check', result?.errors?.[0]?.message ?? 'Failed', '')];
+      : result?.ok
+        ? [step('Engine status', 'Calculation ran; no step breakdown is registered for this calc', 'Ran', '')]
+        : [step('Engine status', 'Execution check', result?.errors?.[0]?.message ?? 'Failed', '')];
   return {
     nativeInputs: summarizeInputEntries(testCase?.request, result?.resolvedInputs),
     workbookRaw: testCase?.workbookRaw ?? null,

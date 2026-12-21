@@ -897,7 +897,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 3635 >>
+<< /Length 3700 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -1039,13 +1039,19 @@ BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 374 703.84 Td
-(+1.17 %) Tj
+(+0.00000212) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 692.79 Td
+(abs) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 432 703.84 Td
-(\261 10 %) Tj
+(\261 0.1 abs) Tj
 ET
 BT
 0.08 0.5 0.24 rg
@@ -1205,9 +1211,9 @@ xref
 0000009623 00000 n 
 0000012738 00000 n 
 0000012882 00000 n 
-0000016570 00000 n 
+0000016635 00000 n 
 trailer
 << /Size 14 /Root 1 0 R /Info 5 0 R >>
 startxref
-16714
+16779
 %%EOF

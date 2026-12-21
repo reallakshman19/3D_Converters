@@ -17,15 +17,16 @@ export function formatRecordNumber(value) {
 export function formatRecordDeviation(row) {
   if (row.deviationKind === 'EXACT') return row.pass ? 'match' : 'differs';
   if (row.deviation === null || row.deviation === undefined) return '—';
-  if (row.deviationKind === 'ABSOLUTE') return `${formatRecordNumber(row.deviation)} abs`;
+  if (row.deviationKind === 'ABSOLUTE') return row.deviation === 0 ? '0 abs' : `${row.deviation > 0 ? '+' : ''}${Number(row.deviation.toPrecision(3))} abs`;
   const pct = row.deviation * 100;
   if (Math.abs(pct) < 1e-9) return '0 %';
   return `${pct > 0 ? '+' : ''}${Math.abs(pct) < 1e-3 ? pct.toExponential(1) : Number(pct.toPrecision(3))} %`;
 }
 
-export function formatRecordTolerance(tolerance) {
+export function formatRecordTolerance(tolerance, expected = null) {
   if (tolerance === null || tolerance === undefined) return 'exact';
   if (tolerance === 0) return '0';
+  if (typeof expected === 'number' && Math.abs(expected) < 1) return `± ${formatRecordNumber(tolerance)} abs`;
   const pct = tolerance * 100;
   return `± ${pct < 1e-3 ? pct.toExponential(0) : Number(pct.toPrecision(2))} %`;
 }
@@ -47,7 +48,7 @@ function resultRows(caseItem) {
     expected: formatRecordNumber(row.expected),
     computed: row.computed === null || row.computed === undefined ? '—' : formatRecordNumber(row.computed),
     deviation: formatRecordDeviation(row),
-    tolerance: formatRecordTolerance(row.tolerance),
+    tolerance: formatRecordTolerance(row.tolerance, row.expected),
     status: row.pass ? 'PASS' : 'FAIL',
     note: row.note ?? '',
   }));
@@ -105,6 +106,7 @@ export function buildCaseProject({ report, caseItem, revision = null }) {
     expected: (caseItem.rows ?? []).map((row) => ({
       quantity: row.label, unit: row.unit ?? '', value: row.expected, tolerance: row.tolerance ?? null, note: row.note ?? '',
     })),
+    loadable: caseItem.loadable !== false,
     recordStatus: caseItem.status,
     testedRevision: revision,
     designAuthority: false,

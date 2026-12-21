@@ -14,6 +14,8 @@ import {
 import { createPdfDocument, toWinAnsiCodes } from '../converters/engineering-calculations/validation/records/pdf-writer.js';
 import { drawSvgOnPage, pathToSubpaths } from '../converters/engineering-calculations/validation/records/svg-to-pdf.js';
 import { renderEngineeringSchematicPanel } from '../tabs/engineering-schematics/index.js';
+import { compareCheck } from '../converters/engineering-calculations/validation/runner.js';
+import { aivD23Schematic, buildAivD23ValidationReport } from '../scripts/lib/aiv-d23-validation-report.mjs';
 import { handleValidationRecordAction, projectFileToPreset, renderValidationRecordButtons } from '../tabs/engineering-calculation-validation-records.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -138,4 +140,49 @@ test('a downloaded project file loads back as a preset; a file for another calc 
   assert.deepEqual(outcome.preset.inputUnits, caseItem.request.inputUnits ?? {});
   assert.equal(projectFileToPreset(project, 'PIPE.BRANCH.REINFORCEMENT').ok, false);
   assert.equal(projectFileToPreset({ schema: 'other' }, report.calculationId).ok, false);
+});
+
+test('FIT: the ten Veridian .eit lines pass within the 0.005 rounding band, and eight EI D.2.1 lines are published cases', async () => {
+  const report = await reportFor('VIB.FIV.FLOW_TURBULENCE');
+  assert.equal(report.cases.filter((item) => item.basis === 'ORACLE').length, 10);
+  assert.equal(report.status, 'PASS');
+  assert.equal(report.cases.filter((item) => item.basis === 'PUBLISHED').length, 8);
+  for (const item of report.cases.filter((entry) => entry.basis === 'ORACLE')) {
+    const [row] = item.rows;
+    assert.ok(Math.abs(row.computed - row.expected) <= 0.005 + 1e-12, `${item.id}: ${row.computed} vs ${row.expected}`);
+  }
+});
+
+test('deviation below 1 is reported as absolute, matching the tolerance rule', () => {
+  const row = compareCheck({ label: 'LOF', expected: 0.01, actual: () => 0.0142, tolerance: 0.005 }, {});
+  assert.equal(row.deviationKind, 'ABSOLUTE');
+  assert.ok(Math.abs(row.deviation - 0.0042) < 1e-12);
+  assert.equal(compareCheck({ label: 'F', expected: 200, actual: () => 202, tolerance: 0.02 }, {}).deviationKind, 'RELATIVE');
+});
+
+test('AIV D.2.3: live run matches the published values and the committed records are current', async () => {
+  const report = await buildAivD23ValidationReport();
+  assert.equal(report.status, 'PASS');
+  assert.deepEqual(report.cases.map((item) => item.id), ['D23_SOURCES', 'D23_WELDOLET_01', 'D23_RELIEF_LINE']);
+  const dir = path.join(ROOT, VALIDATION_RECORDS_ROOT, report.calculationId);
+  const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
+  const svg = aivD23Schematic();
+  for (const caseItem of report.cases) {
+    const files = buildCaseRecordFiles({ report, caseItem, definition: getEngineeringCalculationDefinition(report.calculationId), schematicSvg: svg, revision: manifest.testedRevision });
+    assert.ok(Buffer.from(files.pdf).equals(fs.readFileSync(path.join(dir, files.pdfName))), `${caseItem.id} pdf is current`);
+    const project = JSON.parse(files.projectJson);
+    assert.equal(project.loadable, false);
+    assert.equal(projectFileToPreset(project, report.calculationId).ok, false);
+  }
+});
+
+test('FIT falsifier: a 5 % error in the LOF fails both the EI and the Veridian cases', async () => {
+  const wrong = (request) => {
+    const result = calculateEngineering(request);
+    return result.ok ? { ...result, outputs: { ...result.outputs, standardLof: result.outputs.standardLof * 1.05 } } : result;
+  };
+  const report = await buildValidationReport('VIB.FIV.FLOW_TURBULENCE', { loadFixture, calculate: wrong });
+  assert.equal(report.status, 'FAIL');
+  const failed = new Set(report.cases.filter((item) => item.status !== 'PASS').map((item) => item.id));
+  for (const id of ['EI_D21_LINE_8', 'EIT_LINE_8', 'EIT_LINE_12']) assert.ok(failed.has(id), id);
 });

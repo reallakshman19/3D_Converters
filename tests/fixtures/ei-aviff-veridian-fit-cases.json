@@ -1,0 +1,340 @@
+{
+  "schema": "EiAviffVeridianFitCases.v1",
+  "source": {
+    "repository": "reallakshman19/Common",
+    "commit": "1b31aeb9c63bd075465ad696bb8c19cba471cfb6",
+    "file": "Energy-Institute-AVIFF---Worked-Examples.eit",
+    "gitBlobSha1": "aaf3afe262b19f927fe05e0c44f07f08167fbfa0"
+  },
+  "rounding": "Veridian stores FIT LOF to two decimals; a case passes when the app is within half a unit of the last decimal (0.005).",
+  "eiPublishedSource": "EI AVIFF Guidelines 2nd edition, Appendix D.2.1 Step 5 table, printed page 180 (EI - AVIFF Guidelines 2nd Edition_Examples.pdf).",
+  "cases": [
+    {
+      "id": "EIT_LINE_1",
+      "rid": "1",
+      "figure": "Figure D-1",
+      "description": "Upstream of E401",
+      "stream": "Stream 4",
+      "pipe": "14'' STD",
+      "inputs": {
+        "phase": "GAS",
+        "outsideDiameter": 355.6,
+        "wallThickness": 9.525,
+        "maximumUnsupportedSpan": 10.84,
+        "massFlow": 59358,
+        "density": 18,
+        "gasDynamicViscosity": 0.00002
+      },
+      "inputUnits": {
+        "outsideDiameter": "mm",
+        "wallThickness": "mm",
+        "maximumUnsupportedSpan": "m",
+        "massFlow": "kg/h",
+        "density": "kg/m3",
+        "gasDynamicViscosity": "Pa*s"
+      },
+      "expected": {
+        "veridianFitLof": 0.01,
+        "eiPublished": {
+          "rhoV2": 1909,
+          "fvf": 0.141,
+          "fv": 19061,
+          "lof": 0.014
+        }
+      }
+    },
+    {
+      "id": "EIT_LINE_2",
+      "rid": "2",
+      "figure": "Figure D-1",
+      "description": "Downstream of E401, upstream of 402",
+      "stream": "Stream 5",
+      "pipe": "14'' STD",
+      "inputs": {
+        "phase": "GAS",
+        "outsideDiameter": 355.6,
+        "wallThickness": 9.525,
+        "maximumUnsupportedSpan": 10.84,
+        "massFlow": 59358,
+        "density": 26,
+        "gasDynamicViscosity": 0.00001
+      },
+      "inputUnits": {
+        "outsideDiameter": "mm",
+        "wallThickness": "mm",
+        "maximumUnsupportedSpan": "m",
+        "massFlow": "kg/h",
+        "density": "kg/m3",
+        "gasDynamicViscosity": "Pa*s"
+      },
+      "expected": {
+        "veridianFitLof": 0.01,
+        "eiPublished": {
+          "rhoV2": 1321,
+          "fvf": 0.1,
+          "fv": 19061,
+          "lof": 0.007
+        }
+      }
+    },
+    {
+      "id": "EIT_LINE_3",
+      "rid": "3",
+      "figure": "Figure D-1",
+      "description": "Downstream of V402, upstream of K402",
+      "stream": "Stream 6",
+      "pipe": "14'' STD",
+      "inputs": {
+        "phase": "GAS",
+        "outsideDiameter": 355.6,
+        "wallThickness": 9.525,
+        "maximumUnsupportedSpan": 10.84,
+        "massFlow": 53482,
+        "density": 23,
+        "gasDynamicViscosity": 0.00001
+      },
+      "inputUnits": {
+        "outsideDiameter": "mm",
+        "wallThickness": "mm",
+        "maximumUnsupportedSpan": "m",
+        "massFlow": "kg/h",
+        "density": "kg/m3",
+        "gasDynamicViscosity": "Pa*s"
+      },
+      "expected": {
+        "veridianFitLof": 0.01,
+        "eiPublished": {
+          "rhoV2": 1213,
+          "fvf": 0.1,
+          "fv": 19061,
+          "lof": 0.006
+        }
+      }
+    },
+    {
+      "id": "EIT_LINE_4",
+      "rid": "4",
+      "figure": "Figure D-1",
+      "description": "Downstream of K402",
+      "stream": "Stream 7",
+      "pipe": "8'' 120",
+      "inputs": {
+        "phase": "GAS",
+        "outsideDiameter": 219.075,
+        "wallThickness": 18.263,
+        "maximumUnsupportedSpan": 8.32,
+        "massFlow": 53482,
+        "density": 62,
+        "gasDynamicViscosity": 0.00002
+      },
+      "inputUnits": {
+        "outsideDiameter": "mm",
+        "wallThickness": "mm",
+        "maximumUnsupportedSpan": "m",
+        "massFlow": "kg/h",
+        "density": "kg/m3",
+        "gasDynamicViscosity": "Pa*s"
+      },
+      "expected": {
+        "veridianFitLof": 0.02,
+        "eiPublished": {
+          "rhoV2": 5191,
+          "fvf": 0.141,
+          "fv": 38483,
+          "lof": 0.019
+        }
+      }
+    },
+    {
+      "id": "EIT_LINE_5",
+      "rid": "5",
+      "figure": "Figure D-1",
+      "description": "From downstream of K402 back to upstream of recycle valve",
+      "stream": "Stream 7",
+      "pipe": "8'' 120",
+      "inputs": {
+        "phase": "GAS",
+        "outsideDiameter": 219.075,
+        "wallThickness": 18.263,
+        "maximumUnsupportedSpan": 8.32,
+        "massFlow": 53482,
+        "density": 62,
+        "gasDynamicViscosity": 0.00002
+      },
+      "inputUnits": {
+        "outsideDiameter": "mm",
+        "wallThickness": "mm",
+        "maximumUnsupportedSpan": "m",
+        "massFlow": "kg/h",
+        "density": "kg/m3",
+        "gasDynamicViscosity": "Pa*s"
+      },
+      "expected": {
+        "veridianFitLof": 0.02,
+        "eiPublished": {
+          "rhoV2": 5191,
+          "fvf": 0.141,
+          "fv": 38483,
+          "lof": 0.019
+        }
+      }
+    },
+    {
+      "id": "EIT_LINE_6",
+      "rid": "6",
+      "figure": "Figure D-1",
+      "description": "From upstream of recycle valve to upstream of E401",
+      "stream": "Recycle low pressure",
+      "pipe": "6'' STD",
+      "inputs": {
+        "phase": "GAS",
+        "outsideDiameter": 168.275,
+        "wallThickness": 7.112,
+        "maximumUnsupportedSpan": 7.27,
+        "massFlow": 53482,
+        "density": 18,
+        "gasDynamicViscosity": 0.00002
+      },
+      "inputUnits": {
+        "outsideDiameter": "mm",
+        "wallThickness": "mm",
+        "maximumUnsupportedSpan": "m",
+        "massFlow": "kg/h",
+        "density": "kg/m3",
+        "gasDynamicViscosity": "Pa*s"
+      },
+      "expected": {
+        "veridianFitLof": 0.28,
+        "eiPublished": {
+          "rhoV2": 35294,
+          "fvf": 0.141,
+          "fv": 18022,
+          "lof": 0.276
+        }
+      }
+    },
+    {
+      "id": "EIT_LINE_7",
+      "rid": "7",
+      "figure": "Figure D-1",
+      "description": "Downstream of K402 to upstream of PSV",
+      "stream": "Relief high pressure",
+      "pipe": "4'' 120",
+      "inputs": {
+        "phase": "GAS",
+        "outsideDiameter": 114.3,
+        "wallThickness": 11.125,
+        "maximumUnsupportedSpan": 6.09,
+        "massFlow": 53482,
+        "density": 62,
+        "gasDynamicViscosity": 0.00002
+      },
+      "inputUnits": {
+        "outsideDiameter": "mm",
+        "wallThickness": "mm",
+        "maximumUnsupportedSpan": "m",
+        "massFlow": "kg/h",
+        "density": "kg/m3",
+        "gasDynamicViscosity": "Pa*s"
+      },
+      "expected": {
+        "veridianFitLof": 0.34,
+        "eiPublished": {
+          "rhoV2": 80203,
+          "fvf": 0.141,
+          "fv": 33433,
+          "lof": 0.338
+        }
+      }
+    },
+    {
+      "id": "EIT_LINE_8",
+      "rid": "8",
+      "figure": "Figure D-1",
+      "description": "Downstream of PSV to flare",
+      "stream": "Relief low pressure",
+      "pipe": "6'' STD",
+      "inputs": {
+        "phase": "GAS",
+        "outsideDiameter": 168.275,
+        "wallThickness": 7.112,
+        "maximumUnsupportedSpan": 7.27,
+        "massFlow": 53482,
+        "density": 4,
+        "gasDynamicViscosity": 0.00001
+      },
+      "inputUnits": {
+        "outsideDiameter": "mm",
+        "wallThickness": "mm",
+        "maximumUnsupportedSpan": "m",
+        "massFlow": "kg/h",
+        "density": "kg/m3",
+        "gasDynamicViscosity": "Pa*s"
+      },
+      "expected": {
+        "veridianFitLof": 0.88,
+        "eiPublished": {
+          "rhoV2": 158823,
+          "fvf": 0.1,
+          "fv": 18022,
+          "lof": 0.881
+        }
+      }
+    },
+    {
+      "id": "EIT_LINE_9",
+      "rid": "9",
+      "figure": "Figure D-3",
+      "description": "From production header",
+      "stream": "Stream 1 (revised)",
+      "pipe": "20'' STD",
+      "inputs": {
+        "phase": "MULTIPHASE",
+        "outsideDiameter": 508,
+        "wallThickness": 9.525,
+        "maximumUnsupportedSpan": 9.03,
+        "massFlow": 855976,
+        "density": 136,
+        "multiphaseResolutionMode": "AGGREGATE_EFFECTIVE"
+      },
+      "inputUnits": {
+        "outsideDiameter": "mm",
+        "wallThickness": "mm",
+        "maximumUnsupportedSpan": "m",
+        "massFlow": "kg/h",
+        "density": "kg/m3"
+      },
+      "expected": {
+        "veridianFitLof": 0.26,
+        "eiPublished": null
+      }
+    },
+    {
+      "id": "EIT_LINE_12",
+      "rid": "12",
+      "figure": "Figure D-3",
+      "description": "Produced water",
+      "stream": "Stream 4 (revised)",
+      "pipe": "10'' STD",
+      "inputs": {
+        "phase": "LIQUID",
+        "outsideDiameter": 273.05,
+        "wallThickness": 9.271,
+        "maximumUnsupportedSpan": 18.61,
+        "massFlow": 525616,
+        "density": 1000
+      },
+      "inputUnits": {
+        "outsideDiameter": "mm",
+        "wallThickness": "mm",
+        "maximumUnsupportedSpan": "m",
+        "massFlow": "kg/h",
+        "density": "kg/m3"
+      },
+      "expected": {
+        "veridianFitLof": 3.12,
+        "eiPublished": null
+      }
+    }
+  ]
+}

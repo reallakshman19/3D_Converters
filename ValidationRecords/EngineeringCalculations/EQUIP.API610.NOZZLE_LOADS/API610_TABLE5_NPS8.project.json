@@ -166,6 +166,7 @@
       "note": "Published MR is rounded to 10 ft·lbf."
     }
   ],
+  "loadable": true,
   "recordStatus": "PASS",
   "testedRevision": "92ec149",
   "designAuthority": false

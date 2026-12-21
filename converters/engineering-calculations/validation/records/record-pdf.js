@@ -55,7 +55,7 @@ function inputsPage(doc, model, counter) {
   heading(cursor, 'Inputs as entered and as the engine uses them');
   if (model.inputs.length) {
     table(cursor, [{ title: 'Field', width: 190 }, { title: 'As entered', width: 160 }, { title: 'Canonical (SI)', width: CONTENT_WIDTH - 350 }],
-      model.inputs.map((row) => [`${row.label} (${row.key})`, row.asEntered, row.canonical]));
+      model.inputs.map((row) => [row.label === row.key ? row.label : `${row.label} (${row.key})`, row.asEntered, row.canonical]));
   } else paragraph(cursor, 'No inputs were recorded for this case.', { color: QUIET });
   if (model.schematicSvg) {
     const h = (CONTENT_WIDTH * 310) / 540;

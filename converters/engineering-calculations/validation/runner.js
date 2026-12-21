@@ -19,8 +19,10 @@ export function withinTolerance(computed, expected, tolerance) {
   return Math.abs(computed - expected) <= tolerance * Math.max(1, Math.abs(expected));
 }
 
+// Reported the same way the closeness rule judges it: relative when |expected| >= 1, absolute below 1
+// (there the band is tolerance x 1, so a relative figure such as +40 % on 0.01 would misstate the check).
 function deviationOf(computed, expected) {
-  if (Math.abs(expected) > 1e-12) return { value: (computed - expected) / Math.abs(expected), kind: 'RELATIVE' };
+  if (Math.abs(expected) >= 1) return { value: (computed - expected) / Math.abs(expected), kind: 'RELATIVE' };
   return { value: computed - expected, kind: 'ABSOLUTE' };
 }
 

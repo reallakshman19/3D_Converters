@@ -33,6 +33,7 @@
       "note": "Band ±10 %: chart reading and interpolation precision."
     }
   ],
+  "loadable": true,
   "recordStatus": "PASS",
   "testedRevision": "92ec149",
   "designAuthority": false

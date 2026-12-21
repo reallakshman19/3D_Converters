@@ -588,7 +588,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 4903 >>
+<< /Length 5077 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -718,13 +718,19 @@ BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 374 703.84 Td
-(0 %) Tj
+(0 abs) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 432 703.84 Td
-(\261 1e-10 %) Tj
+(\261 1e-12) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 692.79 Td
+(abs) Tj
 ET
 BT
 0.08 0.5 0.24 rg
@@ -736,276 +742,288 @@ q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 698.29 m 555.28 698.29 l S
+40 687.24 m 555.28 687.24 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 686.79 Td
+44 675.74 Td
 (FX: 2000 / 2140) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 686.79 Td
+194 675.74 Td
 (-) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 686.79 Td
+234 675.74 Td
 (0.9345794) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-304 686.79 Td
+304 675.74 Td
 (0.9345794) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 686.79 Td
-(0 %) Tj
+374 675.74 Td
+(0 abs) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 686.79 Td
-(\261 1e-10 %) Tj
+432 675.74 Td
+(\261 1e-12) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 664.69 Td
+(abs) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 686.79 Td
+482 675.74 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 681.24 m 555.28 681.24 l S
+40 659.14 m 555.28 659.14 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 669.74 Td
+44 647.64 Td
 (MX: 1800 / 1900) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 669.74 Td
+194 647.64 Td
 (-) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 669.74 Td
+234 647.64 Td
 (0.9473684) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-304 669.74 Td
+304 647.64 Td
 (0.9473684) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 669.74 Td
-(0 %) Tj
+374 647.64 Td
+(0 abs) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 669.74 Td
-(\261 1e-10 %) Tj
+432 647.64 Td
+(\261 1e-12) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 636.59 Td
+(abs) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 669.74 Td
+482 647.64 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 664.19 m 555.28 664.19 l S
+40 631.04 m 555.28 631.04 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 652.69 Td
+44 619.54 Td
 (All checks pass) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 652.69 Td
+194 619.54 Td
 () Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 652.69 Td
+234 619.54 Td
 (true) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-304 652.69 Td
+304 619.54 Td
 (true) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 652.69 Td
+374 619.54 Td
 (match) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 652.69 Td
+432 619.54 Td
 (exact) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 652.69 Td
+482 619.54 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 647.14 m 555.28 647.14 l S
+40 613.99 m 555.28 613.99 l S
 Q
 BT
 0.08 0.24 0.34 rg
 /F2 11 Tf
-40 624.14 Td
+40 590.99 Td
 (Covered by this calculation) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 607.44 Td
+42 574.29 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 607.44 Td
+52 574.29 Td
 (Table 5 rows for NPS 2 to 16, top / side / end nozzles) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 595.29 Td
+42 562.14 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 595.29 Td
+52 562.14 Td
 (FR and MR as root-sum-square of components) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 583.14 Td
+42 549.99 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 583.14 Td
+52 549.99 Td
 (Model-to-pump axis mapping \(Y-up and Z-up\)) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 570.99 Td
+42 537.84 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 570.99 Td
+52 537.84 Td
 (User-entered multiplier) Tj
 ET
 BT
 0.08 0.24 0.34 rg
 /F2 11 Tf
-40 548.84 Td
+40 515.69 Td
 (Not covered) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 532.14 Td
+42 498.99 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 532.14 Td
+52 498.99 Td
 (Annex F \(F.1.2 b and c\)) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 519.99 Td
+42 486.84 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 519.99 Td
+52 486.84 Td
 (Sizes outside NPS 2 to 16 \(refused\)) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 507.84 Td
+42 474.69 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 507.84 Td
+52 474.69 Td
 (Vertical suspended pumps) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 495.69 Td
+42 462.54 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 495.69 Td
+52 462.54 Td
 (Manufacturer limits) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 483.54 Td
+42 450.39 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 483.54 Td
+52 450.39 Td
 (Vertical in-line axis assignment is assumed and flagged) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 8.5 Tf
-40 467.89 Td
+40 434.74 Td
 (This record compares the app with an independent source. It does not establish design approval or code compliance.) Tj
 ET
 endstream
@@ -1026,9 +1044,9 @@ xref
 0000005824 00000 n 
 0000008213 00000 n 
 0000008355 00000 n 
-0000013311 00000 n 
+0000013485 00000 n 
 trailer
 << /Size 12 /Root 1 0 R /Info 5 0 R >>
 startxref
-13455
+13629
 %%EOF

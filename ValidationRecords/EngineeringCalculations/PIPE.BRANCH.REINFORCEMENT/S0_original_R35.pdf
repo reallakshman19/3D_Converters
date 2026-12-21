@@ -1298,7 +1298,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 7855 >>
+<< /Length 7987 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -1428,13 +1428,19 @@ BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 374 703.84 Td
-(0 %) Tj
+(+5.55e-17) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 692.79 Td
+(abs) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 432 703.84 Td
-(\261 1e-7 %) Tj
+(\261 1e-9 abs) Tj
 ET
 BT
 0.08 0.5 0.24 rg
@@ -1446,552 +1452,558 @@ q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 698.29 m 555.28 698.29 l S
+40 687.24 m 555.28 687.24 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 686.79 Td
+44 675.74 Td
 (Branch pressure design thickness tb) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 686.79 Td
+194 675.74 Td
 (mm) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 686.79 Td
+234 675.74 Td
 (0.1463329) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-304 686.79 Td
+304 675.74 Td
 (0.1463329) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 686.79 Td
-(0 %) Tj
+374 675.74 Td
+(-3.61e-16) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 686.79 Td
-(\261 1e-7 %) Tj
+374 664.69 Td
+(abs) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 675.74 Td
+(\261 1e-9 abs) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 686.79 Td
+482 675.74 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 681.24 m 555.28 681.24 l S
+40 659.14 m 555.28 659.14 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 669.74 Td
+44 647.64 Td
 (Reinforcement zone half width d2) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 669.74 Td
+194 647.64 Td
 (mm) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 669.74 Td
+234 647.64 Td
 (154.0962) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-304 669.74 Td
+304 647.64 Td
 (154.0962) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 669.74 Td
+374 647.64 Td
 (0 %) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 669.74 Td
+432 647.64 Td
 (\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 669.74 Td
+482 647.64 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 664.19 m 555.28 664.19 l S
+40 642.09 m 555.28 642.09 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 652.69 Td
+44 630.59 Td
 (Reinforcement zone height L4) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 652.69 Td
+194 630.59 Td
 (mm) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 652.69 Td
+234 630.59 Td
 (7.4375) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-304 652.69 Td
+304 630.59 Td
 (7.4375) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 652.69 Td
+374 630.59 Td
 (0 %) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 652.69 Td
+432 630.59 Td
 (\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 652.69 Td
+482 630.59 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 647.14 m 555.28 647.14 l S
+40 625.04 m 555.28 625.04 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 635.64 Td
+44 613.54 Td
 (Required area A1) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 635.64 Td
+194 613.54 Td
 (mm\262) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 635.64 Td
+234 613.54 Td
 (42.92741) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-304 635.64 Td
+304 613.54 Td
 (42.92741) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 635.64 Td
+374 613.54 Td
 (0 %) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 635.64 Td
+432 613.54 Td
 (\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 635.64 Td
+482 613.54 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 630.09 m 555.28 630.09 l S
+40 607.99 m 555.28 607.99 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 618.59 Td
+44 596.49 Td
 (Run excess area A2) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 618.59 Td
+194 596.49 Td
 (mm\262) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 618.59 Td
+234 596.49 Td
 (425.2337) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-304 618.59 Td
+304 596.49 Td
 (425.2337) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 618.59 Td
+374 596.49 Td
 (0 %) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 618.59 Td
+432 596.49 Td
 (\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 618.59 Td
+482 596.49 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 613.04 m 555.28 613.04 l S
+40 590.94 m 555.28 590.94 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 601.54 Td
+44 579.44 Td
 (Branch excess area A3) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 601.54 Td
+194 579.44 Td
 (mm\262) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 601.54 Td
+234 579.44 Td
 (53.06264) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-304 601.54 Td
+304 579.44 Td
 (53.06264) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 601.54 Td
+374 579.44 Td
 (0 %) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 601.54 Td
+432 579.44 Td
 (\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 601.54 Td
+482 579.44 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 595.99 m 555.28 595.99 l S
+40 573.89 m 555.28 573.89 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 584.49 Td
+44 562.39 Td
 (Pad and weld area A4) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 584.49 Td
+194 562.39 Td
 (mm\262) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 584.49 Td
+234 562.39 Td
 (212.3037) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-304 584.49 Td
+304 562.39 Td
 (212.3037) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 584.49 Td
+374 562.39 Td
 (0 %) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 584.49 Td
+432 562.39 Td
 (\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 584.49 Td
+482 562.39 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 578.94 m 555.28 578.94 l S
+40 556.84 m 555.28 556.84 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 567.44 Td
+44 545.34 Td
 (Available area A2 + A3 + A4) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 567.44 Td
+194 545.34 Td
 (mm\262) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 567.44 Td
+234 545.34 Td
 (690.6001) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-304 567.44 Td
+304 545.34 Td
 (690.6001) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 567.44 Td
+374 545.34 Td
 (0 %) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 567.44 Td
+432 545.34 Td
 (\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 567.44 Td
+482 545.34 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 561.89 m 555.28 561.89 l S
+40 539.79 m 555.28 539.79 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 550.39 Td
+44 528.29 Td
 (Adequate \(A2 + A3 + A4 >= A1\)) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 550.39 Td
+194 528.29 Td
 () Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 550.39 Td
+234 528.29 Td
 (true) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-304 550.39 Td
+304 528.29 Td
 (true) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 550.39 Td
+374 528.29 Td
 (match) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 550.39 Td
+432 528.29 Td
 (exact) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 550.39 Td
+482 528.29 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 544.84 m 555.28 544.84 l S
+40 522.74 m 555.28 522.74 l S
 Q
 BT
 0.08 0.24 0.34 rg
 /F2 11 Tf
-40 521.84 Td
+40 499.74 Td
 (Covered by this calculation) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 505.14 Td
+42 483.04 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 505.14 Td
+52 483.04 Td
 (Pressure design thickness \(304.1.2 Eq. 3a\)) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 492.99 Td
+42 470.89 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 492.99 Td
+52 470.89 Td
 (Zone limits d2 and L4 \(d2 capped at Dh\)) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 480.84 Td
+42 458.74 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 480.84 Td
+52 458.74 Td
 (A1 to A4, pad stress ratio, weld trimming) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 468.69 Td
+42 446.59 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 468.69 Td
+52 446.59 Td
 (Rows outside 304.3.1\(b\) refused) Tj
 ET
 BT
 0.08 0.24 0.34 rg
 /F2 11 Tf
-40 446.54 Td
+40 424.44 Td
 (Not covered) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 429.84 Td
+42 407.74 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 429.84 Td
+52 407.74 Td
 (Extruded outlets \(304.3.4\)) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 417.69 Td
+42 395.59 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 417.69 Td
+52 395.59 Td
 (Multiple openings \(304.3.3\(e\)\)) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 405.54 Td
+42 383.44 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 405.54 Td
+52 383.44 Td
 (Branches beyond 304.3.1\(b\) limits) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 393.39 Td
+42 371.29 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 393.39 Td
+52 371.29 Td
 (External loads) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 8.5 Tf
-40 377.74 Td
+40 355.64 Td
 (This record compares the app with an independent source. It does not establish design approval or code compliance.) Tj
 ET
 endstream
@@ -2014,9 +2026,9 @@ xref
 0000013645 00000 n 
 0000017083 00000 n 
 0000017227 00000 n 
-0000025135 00000 n 
+0000025267 00000 n 
 trailer
 << /Size 14 /Root 1 0 R /Info 5 0 R >>
 startxref
-25279
+25411
 %%EOF

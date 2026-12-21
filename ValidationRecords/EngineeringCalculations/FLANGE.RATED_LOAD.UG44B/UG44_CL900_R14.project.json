@@ -36,6 +36,7 @@
       "note": "Workbook LHS 1488.525 kN·m, RHS 3312.838 kN·m (π = 3.14)"
     }
   ],
+  "loadable": true,
   "recordStatus": "PASS",
   "testedRevision": "92ec149",
   "designAuthority": false

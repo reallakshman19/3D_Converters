@@ -23,6 +23,7 @@
       "note": "Fig. G covers Do/t up to 1000."
     }
   ],
+  "loadable": false,
   "recordStatus": "PASS",
   "testedRevision": "92ec149",
   "designAuthority": false

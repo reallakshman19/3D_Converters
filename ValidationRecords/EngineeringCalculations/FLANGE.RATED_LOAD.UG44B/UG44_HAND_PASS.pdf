@@ -636,7 +636,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 4592 >>
+<< /Length 4650 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -862,13 +862,19 @@ BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 374 669.74 Td
-(0 %) Tj
+(0 abs) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 432 669.74 Td
-(\261 1e-10 %) Tj
+(\261 1e-12) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 658.69 Td
+(abs) Tj
 ET
 BT
 0.08 0.5 0.24 rg
@@ -880,144 +886,144 @@ q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 664.19 m 555.28 664.19 l S
+40 653.14 m 555.28 653.14 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 652.69 Td
+44 641.64 Td
 (Equation satisfied) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 652.69 Td
+194 641.64 Td
 () Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 652.69 Td
+234 641.64 Td
 (true) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-304 652.69 Td
+304 641.64 Td
 (true) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 652.69 Td
+374 641.64 Td
 (match) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 652.69 Td
+432 641.64 Td
 (exact) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 652.69 Td
+482 641.64 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 647.14 m 555.28 647.14 l S
+40 636.09 m 555.28 636.09 l S
 Q
 BT
 0.08 0.24 0.34 rg
 /F2 11 Tf
-40 624.14 Td
+40 613.09 Td
 (Covered by this calculation) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 607.44 Td
+42 596.39 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 607.44 Td
+52 596.39 Td
 (Acceptance verdict for each rated class and size in the workbook) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 595.29 Td
+42 584.24 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 595.29 Td
+52 584.24 Td
 (Bending and axial equivalent pressure) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 583.14 Td
+42 572.09 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 583.14 Td
+52 572.09 Td
 (Unit conversion kPa, kN, kN\267m) Tj
 ET
 BT
 0.08 0.24 0.34 rg
 /F2 11 Tf
-40 560.99 Td
+40 549.94 Td
 (Not covered) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 544.29 Td
+42 533.24 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 544.29 Td
+52 533.24 Td
 (LHS and RHS values are checked at kernel level \(tests/flange-ug44-workbook-benchmark.test.mjs\), not repeated here) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 532.14 Td
+42 521.09 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 532.14 Td
+52 521.09 Td
 (Governed lookup of rating and gasket diameter \(user-entered\)) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 519.99 Td
+42 508.94 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 519.99 Td
+52 508.94 Td
 (Flange stress \(Appendix 2\) and leakage) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 8.5 Tf
-40 504.34 Td
+40 493.29 Td
 (This record compares the app with an independent source. It does not establish design approval or code compliance.) Tj
 ET
 endstream
@@ -1038,9 +1044,9 @@ xref
 0000006432 00000 n 
 0000008896 00000 n 
 0000009038 00000 n 
-0000013683 00000 n 
+0000013741 00000 n 
 trailer
 << /Size 12 /Root 1 0 R /Info 5 0 R >>
 startxref
-13827
+13885
 %%EOF

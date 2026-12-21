@@ -23,6 +23,7 @@
       "note": "The sheet leaves all outputs blank when a component is missing."
     }
   ],
+  "loadable": false,
   "recordStatus": "PASS",
   "testedRevision": "92ec149",
   "designAuthority": false

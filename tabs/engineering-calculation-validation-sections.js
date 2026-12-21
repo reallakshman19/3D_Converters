@@ -20,9 +20,10 @@ export function fmtDeviation(row) {
   return `${pct > 0 ? '+' : ''}${Math.abs(pct) < 1e-3 ? pct.toExponential(1) : Number(pct.toPrecision(3))} %`;
 }
 
-export function fmtTolerance(tolerance) {
+export function fmtTolerance(tolerance, expected = null) {
   if (tolerance === null || tolerance === undefined) return 'exact';
   if (tolerance === 0) return '0';
+  if (typeof expected === 'number' && Math.abs(expected) < 1) return `± ${fmtValidationNumber(tolerance)} (abs)`;
   const pct = tolerance * 100;
   return `± ${pct < 1e-3 ? pct.toExponential(0) : Number(pct.toPrecision(2))} %`;
 }

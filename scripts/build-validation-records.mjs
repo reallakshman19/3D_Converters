@@ -11,6 +11,7 @@ import { calculateEngineering, getEngineeringCalculationDefinition } from '../co
 import { VALIDATION_SUITES, buildValidationReport } from '../converters/engineering-calculations/validation/index.js';
 import { VALIDATION_RECORDS_ROOT, buildCalcManifest, buildCaseRecordFiles } from '../converters/engineering-calculations/validation/records/index.js';
 import { renderEngineeringSchematicPanel } from '../tabs/engineering-schematics/index.js';
+import { aivD23Schematic, buildAivD23ValidationReport } from './lib/aiv-d23-validation-report.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -29,18 +30,28 @@ function schematicFor(definition, caseItem) {
   }
 }
 
-async function buildOne(calculationId, revision) {
-  const report = await buildValidationReport(calculationId, { loadFixture, calculate: calculateEngineering });
-  const definition = getEngineeringCalculationDefinition(calculationId);
-  const dir = path.join(ROOT, VALIDATION_RECORDS_ROOT, calculationId);
+function writeRecords(report, revision, schematic) {
+  const definition = getEngineeringCalculationDefinition(report.calculationId);
+  const dir = path.join(ROOT, VALIDATION_RECORDS_ROOT, report.calculationId);
   fs.mkdirSync(dir, { recursive: true });
   for (const caseItem of report.cases) {
-    const files = buildCaseRecordFiles({ report, caseItem, definition, schematicSvg: schematicFor(definition, caseItem), revision });
+    const files = buildCaseRecordFiles({ report, caseItem, definition, schematicSvg: schematic(definition, caseItem), revision });
     fs.writeFileSync(path.join(dir, files.pdfName), files.pdf);
     fs.writeFileSync(path.join(dir, files.projectName), files.projectJson);
   }
   fs.writeFileSync(path.join(dir, 'index.json'), `${JSON.stringify(buildCalcManifest(report, { revision }), null, 2)}\n`);
-  return { calculationId, cases: report.cases.length, passed: report.summary.passedCases };
+  return { calculationId: report.calculationId, cases: report.cases.length, passed: report.summary.passedCases };
+}
+
+async function buildOne(calculationId, revision) {
+  const report = await buildValidationReport(calculationId, { loadFixture, calculate: calculateEngineering });
+  return writeRecords(report, revision, schematicFor);
+}
+
+// AIV runs as a network (sources, fittings, relationships), so its D.2.3 report is built by its own runner.
+async function buildAiv(revision) {
+  const svg = aivD23Schematic();
+  return writeRecords(await buildAivD23ValidationReport(), revision, () => svg);
 }
 
 async function main() {
@@ -49,6 +60,7 @@ async function main() {
   const ids = VALIDATION_SUITES.map((suite) => suite.calculationId).filter((id) => !only || id === only);
   const results = [];
   for (const id of ids) results.push(await buildOne(id, revision));
+  if (!only || only === 'VIB.AIV.ACOUSTIC') results.push(await buildAiv(revision));
   for (const r of results) console.log(`${r.calculationId}: ${r.passed}/${r.cases} cases pass, records written`);
   if (results.some((r) => r.passed !== r.cases)) process.exitCode = 1;
 }

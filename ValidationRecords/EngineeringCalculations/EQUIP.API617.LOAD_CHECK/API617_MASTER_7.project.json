@@ -137,6 +137,7 @@
       "note": "Workbook cell uses 1.6·Mc: 75.5599 %"
     }
   ],
+  "loadable": true,
   "recordStatus": "PASS",
   "testedRevision": "92ec149",
   "designAuthority": false

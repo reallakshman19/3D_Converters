@@ -34,6 +34,7 @@
       "note": "The slides round Do/t before dividing."
     }
   ],
+  "loadable": true,
   "recordStatus": "PASS",
   "testedRevision": "92ec149",
   "designAuthority": false

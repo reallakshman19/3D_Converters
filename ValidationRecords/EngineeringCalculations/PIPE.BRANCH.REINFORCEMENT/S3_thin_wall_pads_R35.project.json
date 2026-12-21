@@ -23,6 +23,7 @@
       "note": ""
     }
   ],
+  "loadable": false,
   "recordStatus": "PASS",
   "testedRevision": "92ec149",
   "designAuthority": false

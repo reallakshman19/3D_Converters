@@ -23,6 +23,7 @@
       "note": "NC-3658.1 or NC-3658.2 applies instead."
     }
   ],
+  "loadable": false,
   "recordStatus": "PASS",
   "testedRevision": "92ec149",
   "designAuthority": false

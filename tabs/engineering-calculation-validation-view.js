@@ -28,7 +28,7 @@ function resultPill(pass) {
 
 function renderRows(item) {
   if (item.error) return `<div class="engineering-console-banner bad">${esc(item.error)}</div>`;
-  const body = item.rows.map((row) => `<tr><td>${esc(row.label)}${row.note ? `<small class="engineering-validation-note">${esc(row.note)}</small>` : ''}${row.error ? `<small class="engineering-validation-note">${esc(row.error)}</small>` : ''}</td><td>${fmt(row.expected)}</td><td>${fmt(row.computed)}</td><td>${esc(row.unit)}</td><td>${fmtDeviation(row)}</td><td>${fmtTolerance(row.tolerance)}</td><td>${resultPill(row.pass)}</td></tr>`).join('');
+  const body = item.rows.map((row) => `<tr><td>${esc(row.label)}${row.note ? `<small class="engineering-validation-note">${esc(row.note)}</small>` : ''}${row.error ? `<small class="engineering-validation-note">${esc(row.error)}</small>` : ''}</td><td>${fmt(row.expected)}</td><td>${fmt(row.computed)}</td><td>${esc(row.unit)}</td><td>${fmtDeviation(row)}</td><td>${fmtTolerance(row.tolerance, row.expected)}</td><td>${resultPill(row.pass)}</td></tr>`).join('');
   return `<div class="engineering-console-table-wrap"><table class="engineering-console-table engineering-validation-table"><thead><tr><th>Quantity</th><th>Expected</th><th>Computed</th><th>Unit</th><th>Deviation</th><th>Tolerance</th><th>Result</th></tr></thead><tbody>${body}</tbody></table></div>`;
 }
 

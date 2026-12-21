@@ -54,6 +54,7 @@
       "note": "Sheet uses R = 1544/M and g = 32.2 (0.17 %)."
     }
   ],
+  "loadable": true,
   "recordStatus": "PASS",
   "testedRevision": "92ec149",
   "designAuthority": false

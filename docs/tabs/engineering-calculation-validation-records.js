@@ -71,6 +71,7 @@ export function projectFileToPreset(project, calculationId) {
   if (project?.schema !== 'EngineeringValidationCase.v1') return { ok: false, error: 'This file is not a validation project file (EngineeringValidationCase.v1).' };
   if (project.calculationId !== calculationId) return { ok: false, error: `This project file is for ${project.calculationId}, not ${calculationId}.` };
   if (!project.request?.inputs || typeof project.request.inputs !== 'object') return { ok: false, error: 'The project file has no inputs.' };
+  if (project.loadable === false) return { ok: false, error: 'This benchmark runs as a network; open it from its own tab, not the calculator form.' };
   return {
     ok: true,
     preset: { calculationId, caseId: project.caseId, label: `${project.label} (project file)`, inputs: structuredClone(project.request.inputs), inputUnits: { ...(project.request.inputUnits ?? {}) } },
