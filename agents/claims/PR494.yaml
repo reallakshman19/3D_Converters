@@ -1,0 +1,28 @@
+id: PR494
+pr_number: 494
+branch: feat/vib-slug-tha
+predecessor_wip: WIP-VIB-SLUG-20261220
+criticality: ENGINEERING_CRITICAL
+claim_state: HANDOVER_READY
+predecessor: PR493
+paths:
+  - Benchmarks/HazardBlast/
+  - Benchmarks/VibrationCavitation/
+  - Benchmarks/VibrationSBC/
+  - Benchmarks/VibrationSlug/
+  - Benchmarks/VibrationSurge/
+  - ValidationRecords/VibrationMasters/
+  - converters/engineering-calculations/
+  - converters/hazard/blast/
+  - converters/vibration/
+  - docs/converters/
+  - docs/tabs/
+  - tabs/
+  - scripts/validate-vibration-*
+  - scripts/validate-hazard-blast-ui-browser.mjs
+  - tests/
+exclusions:
+  - .github/workflows/*
+  - .backups/*
+  - artifacts/*
+  - designAuthority: true / codeCompliance: true (never granted)

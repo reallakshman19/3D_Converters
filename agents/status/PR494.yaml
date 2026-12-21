@@ -1,0 +1,15 @@
+schema: AgentPrStatus.v1
+repository: reallakshman19/3D_Converters
+pr_or_wip: PR494
+pr_number: 494
+pr_url: https://github.com/reallakshman19/3D_Converters/pull/494
+predecessor: PR493
+workstream: VIBRATION_AND_BLAST_CONSOLIDATED_SCREENING_RELEASE
+branch: feat/vib-slug-tha
+agent_state: DRAFT_PR_READY_FOR_REVIEW
+auto_state: HANDOVER_READY
+criticality: ENGINEERING_CRITICAL
+handover_readiness: READY
+report_path: agents/PR494_vib-slug-consolidated_workreport.md
+current_stage: VERIFICATION_COMPLETE
+merge_authority: OWNER_ONLY_NOT_GRANTED
