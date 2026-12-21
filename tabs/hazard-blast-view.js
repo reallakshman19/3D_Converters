@@ -3,6 +3,7 @@ function esc(value) {
 }
 
 function fmt(value, digits = 4) {
+  if (value === null || value === undefined || value === '') return '—';
   const num = Number(value);
   return Number.isFinite(num) ? num.toFixed(digits) : '—';
 }

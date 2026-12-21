@@ -179,25 +179,16 @@ function xlsxWarnings(workbook, extraSheetNames) {
   return warnings;
 }
 
-export function parseVibrationTableExchangeWorkbook(workbook, options = {}) {
-  if (!workbook || typeof workbook !== 'object' || !Array.isArray(workbook.SheetNames)) {
-    throw vibrationTableExchangeError('VIBRATION_TABLE_EXCHANGE_INVALID_WORKBOOK', 'A SheetJS workbook object is required.');
-  }
+function readExchangeWorkbookTables(workbook) {
   const missing = EXPECTED_EXCHANGE_SHEET_NAMES.filter((name) => !workbook.SheetNames.includes(name));
   if (missing.length) {
-    throw vibrationTableExchangeError(
-      'VIBRATION_TABLE_EXCHANGE_MISSING_SHEET',
-      `Workbook is missing required sheets: ${missing.join(', ')}.`,
-      { missing },
-    );
+    throw vibrationTableExchangeError('VIBRATION_TABLE_EXCHANGE_MISSING_SHEET', `Workbook is missing required sheets: ${missing.join(', ')}.`, { missing });
   }
-  const extra = workbook.SheetNames.filter((name) => !EXPECTED_EXCHANGE_SHEET_NAMES.includes(name));
   const elements = sheetBody(workbook, 'Elements').map(exchangeElementFromRow);
   const connections = sheetBody(workbook, 'Connections').map(exchangeConnectionFromRow);
   const sourceMapping = sheetBody(workbook, 'Source Mapping').map(exchangeSourceMappingFromRow);
   const catalogueEvidence = sheetBody(workbook, 'Catalogue Evidence').map(exchangeCatalogueEvidenceFromRow);
   const metadata = metadataFromRows(sheetBody(workbook, 'Export Metadata'));
-
   assertMetadata(metadata, elements.length);
   const ids = assertUniqueExchangeElementIds(elements);
   assertReferencesExist(connections, ids, 'Connections');
@@ -205,7 +196,15 @@ export function parseVibrationTableExchangeWorkbook(workbook, options = {}) {
   assertReferencesExist(catalogueEvidence, ids, 'Catalogue Evidence');
   assertExactlyOnePerElement(sourceMapping, ids, 'Source Mapping');
   assertExactlyOnePerElement(catalogueEvidence, ids, 'Catalogue Evidence');
+  return { elements, connections, sourceMapping, catalogueEvidence, metadata };
+}
 
+export function parseVibrationTableExchangeWorkbook(workbook, options = {}) {
+  if (!workbook || typeof workbook !== 'object' || !Array.isArray(workbook.SheetNames)) {
+    throw vibrationTableExchangeError('VIBRATION_TABLE_EXCHANGE_INVALID_WORKBOOK', 'A SheetJS workbook object is required.');
+  }
+  const extra = workbook.SheetNames.filter((name) => !EXPECTED_EXCHANGE_SHEET_NAMES.includes(name));
+  const tables = readExchangeWorkbookTables(workbook);
   return assertVibrationTableExchangeShape(deepFreezeVibrationExchange({
     schema: VIBRATION_TABLE_EXCHANGE_SCHEMA,
     sourceSchema: ADVANCED_ANALYSIS_TOPOLOGY_EXPORT_SCHEMA,
@@ -213,12 +212,8 @@ export function parseVibrationTableExchangeWorkbook(workbook, options = {}) {
     sourceSystem: 'Advanced_Analysis.3D_EDIT',
     completeExchange: true,
     integrityStatus: VIBRATION_TABLE_EXCHANGE_INTEGRITY.DECLARED_NOT_REVERIFIED,
-    authority: authorityFromMetadata(metadata, workbook),
-    elements,
-    connections,
-    sourceMapping,
-    catalogueEvidence,
-    metadata,
+    authority: authorityFromMetadata(tables.metadata, workbook),
+    ...tables,
     warnings: xlsxWarnings(workbook, extra),
     sourceFileName: exchangeText(options.sourceFileName),
   }), options);

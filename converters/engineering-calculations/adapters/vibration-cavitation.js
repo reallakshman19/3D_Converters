@@ -27,18 +27,31 @@ function qualification(mode) {
   });
 }
 
+const GAUGE_UNITS = new Set(['barg', 'psig', 'kpag']);
+
+function validatePressureFields(input, errors) {
+  const unitLower = String(input.pressureUnit || 'bara').trim().toLowerCase();
+  const isGauge = GAUGE_UNITS.has(unitLower);
+  if (isGauge && !(Number(input.atmosphericPressure) > 0)) {
+    errors.push(createEngineeringCalculationError('T29_GAUGE_REQUIRES_ATM_REF', `Gauge unit "${input.pressureUnit}" requires positive atmosphericPressure.`, {}, 'atmosphericPressure'));
+  }
+  for (const field of ['upstreamPressure', 'downstreamPressure', 'vapourPressure']) {
+    const val = input[field];
+    if (val === undefined || val === null || val === '') {
+      errors.push(createEngineeringCalculationError('INPUT_REQUIRED', `${field} is required.`, {}, field));
+    } else if (!isGauge && ((field === 'downstreamPressure' && Number(val) < 0) || (field !== 'downstreamPressure' && Number(val) <= 0))) {
+      errors.push(createEngineeringCalculationError('INPUT_INVALID', `${field} must be positive in absolute units.`, {}, field));
+    }
+  }
+}
+
 function validateInput(input = {}) {
   const errors = [];
   const src = String(input.pressureDropSource || 'VALVE').trim().toUpperCase();
   if (!T29_PRESSURE_DROP_SOURCES.includes(src)) {
     errors.push(createEngineeringCalculationError('INPUT_INVALID', 'pressureDropSource must be VALVE or RESTRICTION.', {}, 'pressureDropSource'));
   }
-  for (const field of ['upstreamPressure', 'downstreamPressure', 'vapourPressure']) {
-    const val = input[field];
-    if (val === undefined || val === null || val === '') {
-      errors.push(createEngineeringCalculationError('INPUT_REQUIRED', `${field} is required.`, {}, field));
-    }
-  }
+  validatePressureFields(input, errors);
   if (src === 'VALVE' && !input.valveType && input.projectFL === undefined) {
     errors.push(createEngineeringCalculationError('INPUT_REQUIRED', 'Valve source requires explicit valveType (Ball, Butterfly, Globe, Gate) or projectFL.', {}, 'valveType'));
   }
@@ -88,6 +101,39 @@ function buildChecks(res) {
   ];
 }
 
+function buildCavitationSuccessResult(result, mode) {
+  const screening = mode === 'screening';
+  return {
+    ok: true,
+    outputs: domainOutputs(result),
+    intermediates: {
+      upstreamPressurePa: result.upstreamPressurePa, downstreamPressurePa: result.downstreamPressurePa,
+      vapourPressurePa: result.vapourPressurePa, pressureDropPa: result.pressureDropPa,
+      deltaPa: result.deltaPa, pressureDropRatio: result.pressureDropRatio,
+      flSource: result.flSource, flowchartPath: result.flowchartPath, extentOfExcitation: result.extentOfExcitation,
+    },
+    checks: buildChecks(result),
+    assessment: {
+      outcome: result.regime, disposition: screening ? 'SCREENING' : 'BENCHMARK',
+      screeningAuthority: screening ? 'AUTHORIZED_BOUNDED' : 'NOT_AUTHORIZED', designAuthority: false,
+    },
+    qualification: qualification(mode),
+    applicability: {
+      applicable: true,
+      limitations: [screening ? 'Bounded EI T2.9 screening authority only (designAuthority=false).' : 'Benchmark mode only.', result.extentOfExcitation],
+    },
+    provenance: {
+      domainApi: 'calculateT29CavitationFlashing', methodRevision: 'ei-aviff2-t29-v1',
+      reconciliationReceipt: 'ValidationRecords/VibrationMasters/ei-aviff-t29-controlled-pdf-reconciliation-v1.json',
+    },
+    evidence: { domainResult: result },
+    warnings: screening ? [{
+      code: 'SCREENING_ONLY_NOT_DESIGN_AUTHORITY',
+      message: 'EI AVIFF 2nd Ed. T2.9 screening only; design authority remains false.',
+    }] : [{ code: 'BENCHMARK_MODE_ONLY', message: 'Benchmark execution mode.' }],
+  };
+}
+
 function calculate(input = {}, runtime = {}) {
   const mode = runtime.options?.qualificationMode;
   if (!['benchmark', 'screening'].includes(mode)) {
@@ -110,56 +156,16 @@ function calculate(input = {}, runtime = {}) {
       evidence: { domainResult: result },
     };
   }
-  const screening = mode === 'screening';
-  return {
-    ok: true,
-    outputs: domainOutputs(result),
-    intermediates: {
-      upstreamPressurePa: result.upstreamPressurePa,
-      downstreamPressurePa: result.downstreamPressurePa,
-      vapourPressurePa: result.vapourPressurePa,
-      pressureDropPa: result.pressureDropPa,
-      deltaPa: result.deltaPa,
-      pressureDropRatio: result.pressureDropRatio,
-      flSource: result.flSource,
-      flowchartPath: result.flowchartPath,
-      extentOfExcitation: result.extentOfExcitation,
-    },
-    checks: buildChecks(result),
-    assessment: {
-      outcome: result.regime,
-      disposition: screening ? 'SCREENING' : 'BENCHMARK',
-      screeningAuthority: screening ? 'AUTHORIZED_BOUNDED' : 'NOT_AUTHORIZED',
-      designAuthority: false,
-    },
-    qualification: qualification(mode),
-    applicability: {
-      applicable: true,
-      limitations: [
-        screening ? 'Bounded EI T2.9 screening authority only (designAuthority=false).' : 'Benchmark mode only.',
-        result.extentOfExcitation,
-      ],
-    },
-    provenance: {
-      domainApi: 'calculateT29CavitationFlashing',
-      methodRevision: 'ei-aviff2-t29-v1',
-      reconciliationReceipt: 'ValidationRecords/VibrationMasters/ei-aviff-t29-controlled-pdf-reconciliation-v1.json',
-    },
-    evidence: { domainResult: result },
-    warnings: screening ? [{
-      code: 'SCREENING_ONLY_NOT_DESIGN_AUTHORITY',
-      message: 'EI AVIFF 2nd Ed. T2.9 screening only; design authority remains false.',
-    }] : [{ code: 'BENCHMARK_MODE_ONLY', message: 'Benchmark execution mode.' }],
-  };
+  return buildCavitationSuccessResult(result, mode);
 }
 
 const inputs = Object.freeze([
   { key: 'pressureDropSource', label: 'Discontinuity type', type: 'enum', values: T29_PRESSURE_DROP_SOURCES, default: 'VALVE' },
   { key: 'valveType', label: 'Valve type (EI T2.9.2 FL)', type: 'enum', values: listT29ValveTypes(), default: 'Globe' },
   { key: 'projectFL', label: 'Explicit FL override (0 < FL <= 1)', type: 'number', quantity: 'dimensionless', canonicalUnit: null, minExclusive: 0, max: 1 },
-  { key: 'upstreamPressure', label: 'Upstream pressure P1', type: 'number', quantity: 'pressure', canonicalUnit: 'bara', required: true, minExclusive: 0 },
-  { key: 'downstreamPressure', label: 'Downstream pressure P2', type: 'number', quantity: 'pressure', canonicalUnit: 'bara', required: true, min: 0 },
-  { key: 'vapourPressure', label: 'Liquid vapour pressure Pv', type: 'number', quantity: 'pressure', canonicalUnit: 'bara', required: true, minExclusive: 0 },
+  { key: 'upstreamPressure', label: 'Upstream pressure P1', type: 'number', quantity: 'pressure', canonicalUnit: 'bara', required: true },
+  { key: 'downstreamPressure', label: 'Downstream pressure P2', type: 'number', quantity: 'pressure', canonicalUnit: 'bara', required: true },
+  { key: 'vapourPressure', label: 'Liquid vapour pressure Pv', type: 'number', quantity: 'pressure', canonicalUnit: 'bara', required: true },
   { key: 'pressureUnit', label: 'Pressure unit override (e.g. barg)', type: 'string' },
   { key: 'atmosphericPressure', label: 'Atmospheric reference (when gauge unit used)', type: 'number', quantity: 'pressure', canonicalUnit: 'bara', minExclusive: 0 },
 ]);

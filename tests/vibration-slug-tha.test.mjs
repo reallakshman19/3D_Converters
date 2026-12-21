@@ -96,6 +96,15 @@ test('CAESAR II SDOF trapezoidal pulse DLF matches theoretical step (2.0), trian
   // Short impulsive triangle td/Tn = 0.05 -> DLF ~ pi * td / Tn = 0.157 (actually half area: pi/2 * 0.05 -> area=0.5*td -> max = wn*I = 2*pi*(0.5*td/Tn) = pi*td/Tn = 0.1571)
   const impulseTri = computeTrapezoidalPulseDlf({ rampTimeMs: 2.5, fullLoadTimeMs: 0, naturalFrequencyHz: 10, dampingRatio: 0 });
   assert(Math.abs(impulseTri.dlfMax - Math.PI * 0.05) < 0.01, `impulseTri=${impulseTri.dlfMax}`);
+
+  // Extreme long-duration / fast-rise stability (must stay bounded <= 2.0 via analytical piecewise Duhamel solver)
+  const longFastRise = computeTrapezoidalPulseDlf({ rampTimeMs: 0.01, fullLoadTimeMs: 5000, naturalFrequencyHz: 50, dampingRatio: 0 });
+  assert.equal(Number.isFinite(longFastRise.dlfMax), true);
+  assert(longFastRise.dlfMax > 1.98 && longFastRise.dlfMax <= 2.001, `longFastRise=${longFastRise.dlfMax}`);
+
+  const ultraLong = computeTrapezoidalPulseDlf({ rampTimeMs: 1, fullLoadTimeMs: 100000, naturalFrequencyHz: 10, dampingRatio: 0 });
+  assert.equal(Number.isFinite(ultraLong.dlfMax), true);
+  assert(ultraLong.dlfMax > 1.95 && ultraLong.dlfMax <= 2.001, `ultraLong=${ultraLong.dlfMax}`);
 });
 
 test('VIB.SLUG.TIME_HISTORY registered adapter enforces bounded screening authority and executes Rev A + ITHACA modes', () => {
@@ -117,17 +126,26 @@ test('VIB.SLUG.TIME_HISTORY registered adapter enforces bounded screening author
   assert.equal(ithaca.assessment.designAuthority, false);
   assert.equal(ithaca.assessment.screeningAuthority, 'AUTHORIZED_BOUNDED');
 
+  const baseLongInputs = {
+    mode: 'TRAVELING_WAVE_THA',
+    ...BENCH.masterRevA['Time-History - Long Slug'].baseInput,
+    bends: BENCH.masterRevA['Time-History - Long Slug'].bends.map(({ expected, ...b }) => b),
+    naturalFrequencyHz: 14,
+  };
   const longSlug = calculateEngineering({
     calculationId: 'VIB.SLUG.TIME_HISTORY',
-    inputs: {
-      mode: 'TRAVELING_WAVE_THA',
-      ...BENCH.masterRevA['Time-History - Long Slug'].baseInput,
-      bends: BENCH.masterRevA['Time-History - Long Slug'].bends.map(({ expected, ...b }) => b),
-      naturalFrequencyHz: 14,
-    },
+    inputs: baseLongInputs,
     options: { qualificationMode: 'screening' },
   });
   assert.equal(longSlug.ok, true);
   assert.equal(longSlug.outputs.maxTotalForceKn.toFixed(3), '11.481');
   assert.equal(longSlug.outputs.bendCount, 7);
+
+  const dampedSlug = calculateEngineering({
+    calculationId: 'VIB.SLUG.TIME_HISTORY',
+    inputs: { ...baseLongInputs, dampingRatio: 0.25 },
+    options: { qualificationMode: 'screening' },
+  });
+  assert.equal(dampedSlug.ok, true);
+  assert(dampedSlug.outputs.dlfMax < longSlug.outputs.dlfMax - 0.3, `Expected zeta=0.25 to reduce DLF cleanly (got ${dampedSlug.outputs.dlfMax} vs ${longSlug.outputs.dlfMax})`);
 });

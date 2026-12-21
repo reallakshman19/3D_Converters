@@ -17,45 +17,41 @@ function maps(screeningPackage) {
   return { result, sources, assessments, relationships, sourceResults, paths, importedDetails };
 }
 
-function lineRecord(assessmentResult, index, refs) {
-  const sourceIds = [...assessmentResult.contributingSourceCanonicalIds].sort();
-  const details = sourceIds.map((sourceId) => {
+function collectLineDetails(assessmentResult, sourceIds, refs) {
+  return sourceIds.map((sourceId) => {
     const sourceKey = skey(sourceId, assessmentResult.caseId);
     const relationshipKey = rkey(sourceId, assessmentResult.assessmentCanonicalId, assessmentResult.caseId);
     const source = refs.sources.get(sourceKey);
     const sourceResult = refs.sourceResults.get(sourceKey);
     if (!source || !sourceResult) throw new Error(`AIV_EIT_SOURCE_RESULT_MISSING: ${sourceKey}`);
     return buildAivEitSourceDetail({
-      source,
-      sourceResult,
-      assessmentResult,
+      source, sourceResult, assessmentResult,
       relationship: refs.relationships.get(relationshipKey),
       pathEvidence: refs.paths.get(relationshipKey),
       importedDetail: refs.importedDetails.get(relationshipKey)?.originalDetail ?? null,
     });
   });
+}
+
+function lineRecord(assessmentResult, index, refs) {
+  const sourceIds = [...assessmentResult.contributingSourceCanonicalIds].sort();
+  const details = collectLineDetails(assessmentResult, sourceIds, refs);
   const trace = (refs.result.lineCaseSummaries ?? []).find((x) => x.caseId === assessmentResult.caseId && x.assessmentCanonicalIds?.includes(assessmentResult.assessmentCanonicalId));
   const importedEvidence = [...refs.importedDetails.values()].find((item) => item.assessmentCanonicalId === assessmentResult.assessmentCanonicalId);
   const importedLine = importedEvidence ? refs.importedOriginal?.lines?.[importedEvidence.lineIndex] : null;
   const pwls = sourceIds.map((id) => refs.sourceResults.get(skey(id, assessmentResult.caseId))?.effectiveSourcePwlDb).filter(Number.isFinite);
   const lof = Number(assessmentResult.lof);
   return {
-    rid: String(index + 1), pnid: assessmentResult.caseId,
-    lref: assessmentResult.line || assessmentResult.assessmentCanonicalId,
-    ldesc: `AIV assessment ${assessmentResult.assessmentCanonicalId}`,
-    pi: refs.pipeIds.get(assessmentResult.assessmentCanonicalId),
-    si: refs.streamIds.get(skey(sourceIds[0], assessmentResult.caseId)),
-    modules: 'aiv', aiv: String(lof), pwl: pwls.length ? String(Math.max(...pwls)) : '',
-    aiv_data: JSON.stringify(details), maxLof: String(lof), aivAuthorityScope: 'ASSESSMENT',
-    aivAssessmentCanonicalId: assessmentResult.assessmentCanonicalId,
-    aivLineCaseCandidateLof: trace?.lof ?? null,
-    aivLineCaseCandidateAggregationBasis: trace?.aggregationBasis ?? null,
+    rid: String(index + 1), pnid: assessmentResult.caseId, lref: assessmentResult.line || assessmentResult.assessmentCanonicalId,
+    ldesc: `AIV assessment ${assessmentResult.assessmentCanonicalId}`, pi: refs.pipeIds.get(assessmentResult.assessmentCanonicalId),
+    si: refs.streamIds.get(skey(sourceIds[0], assessmentResult.caseId)), modules: 'aiv', aiv: String(lof),
+    pwl: pwls.length ? String(Math.max(...pwls)) : '', aiv_data: JSON.stringify(details), maxLof: String(lof),
+    aivAuthorityScope: 'ASSESSMENT', aivAssessmentCanonicalId: assessmentResult.assessmentCanonicalId,
+    aivLineCaseCandidateLof: trace?.lof ?? null, aivLineCaseCandidateAggregationBasis: trace?.aggregationBasis ?? null,
     aivLineCaseCandidateInventoryCompleteness: trace?.assessmentInventoryCompleteness ?? null,
     aivLineCaseCandidateAuthoritative: trace?.authoritativeForScreening === true,
-    aivConfiguredLineCaseTraceLof: importedLine?.aivConfiguredLineCaseTraceLof ?? null,
-    aivConfiguredLineCaseTraceAuthoritative: false,
-    aivLegacyConfiguredLineCaseTraceLof: importedLine?.aivConfiguredLineCaseTraceLof ?? null,
-    aivLegacyConfiguredLineCaseTraceAuthoritative: false,
+    aivConfiguredLineCaseTraceLof: importedLine?.aivConfiguredLineCaseTraceLof ?? null, aivConfiguredLineCaseTraceAuthoritative: false,
+    aivLegacyConfiguredLineCaseTraceLof: importedLine?.aivConfiguredLineCaseTraceLof ?? null, aivLegacyConfiguredLineCaseTraceAuthoritative: false,
   };
 }
 

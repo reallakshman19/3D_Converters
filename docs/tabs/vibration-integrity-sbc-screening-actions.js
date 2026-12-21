@@ -97,9 +97,19 @@ function mapEitValveClass(valvesRaw) {
   return /(?:900|1500|2500)/u.test(text) ? '900' : '600';
 }
 
+export function parseEitSbcLengthMm(raw) {
+  const text = String(raw ?? '').trim();
+  if (!text) return '500';
+  const numMatch = text.match(/([0-9]+(?:\.[0-9]+)?)/u);
+  const numeric = numMatch ? Number(numMatch[1]) : NaN;
+  if (/^(?:>=?|>)/u.test(text) && numeric === 600) return '700';
+  if (/^(?:<=?|<)/u.test(text) && numeric === 600) return '500';
+  if (Number.isFinite(numeric) && numeric > 0) return String(numeric);
+  return '500';
+}
+
 function mapEitSbcToInput(line, row) {
-  const lengthRaw = String(row.len ?? '');
-  const lengthMm = lengthRaw.includes('600') ? '500' : String(parseFloat(lengthRaw) || 500);
+  const lengthMm = parseEitSbcLengthMm(row.len);
   const loc = String(row.loc ?? '').toLowerCase();
   const locationKey = loc.includes('fixed') ? 'FIXED_SUPPORT'
     : loc.includes('bend') ? 'BEND' : loc.includes('valve') ? 'VALVE' : 'MID_SPAN';

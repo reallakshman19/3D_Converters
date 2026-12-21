@@ -87,6 +87,41 @@ function buildChecks(res) {
   ];
 }
 
+function buildSlugSuccessResult(res, mode) {
+  const screening = mode === 'screening';
+  return {
+    ok: true,
+    outputs: domainOutputs(res),
+    intermediates: {
+      baseCsaMm2: res.baseCsaMm2 ?? null, bends: res.bends ?? null,
+      sdofEnvelope: res.sdofEnvelope ?? null, caesarExportRows: res.caesarExportRows ?? [],
+      ka: res.ka ?? null, kp: res.kp ?? null,
+    },
+    checks: buildChecks(res),
+    assessment: {
+      outcome: res.mode, disposition: screening ? 'SCREENING' : 'BENCHMARK',
+      screeningAuthority: screening ? 'AUTHORIZED_BOUNDED' : 'NOT_AUTHORIZED', designAuthority: false,
+    },
+    qualification: qualification(mode),
+    applicability: {
+      applicable: true,
+      limitations: [
+        screening ? 'Bounded slug THA pulse generation & SDOF screening only (designAuthority=false).' : 'Benchmark mode only.',
+        'Per EI AVIFF T1-1 Item 9, export time-history force table into full piping FEA/CAESAR II dynamic modal solver.',
+      ],
+    },
+    provenance: {
+      domainApi: 'calculateSlugTimeHistory', methodRevision: 'slug-tha-revA-caesar-v1',
+      benchmarkSuite: 'Benchmarks/VibrationSlug/slug-tha-benchmarks-v1.json',
+    },
+    evidence: { domainResult: res },
+    warnings: screening ? [{
+      code: 'SCREENING_ONLY_NOT_DESIGN_AUTHORITY',
+      message: 'Slug Load THA pulse & SDOF screening only; verify final stresses in CAESAR II Time-History Analysis.',
+    }] : [{ code: 'BENCHMARK_MODE_ONLY', message: 'Benchmark execution mode.' }],
+  };
+}
+
 function calculate(input = {}, runtime = {}) {
   const mode = runtime.options?.qualificationMode;
   if (!['benchmark', 'screening'].includes(mode)) {
@@ -109,44 +144,7 @@ function calculate(input = {}, runtime = {}) {
       evidence: { domainResult: res },
     };
   }
-  const screening = mode === 'screening';
-  return {
-    ok: true,
-    outputs: domainOutputs(res),
-    intermediates: {
-      baseCsaMm2: res.baseCsaMm2 ?? null,
-      bends: res.bends ?? null,
-      sdofEnvelope: res.sdofEnvelope ?? null,
-      caesarExportRows: res.caesarExportRows ?? [],
-      ka: res.ka ?? null,
-      kp: res.kp ?? null,
-    },
-    checks: buildChecks(res),
-    assessment: {
-      outcome: res.mode,
-      disposition: screening ? 'SCREENING' : 'BENCHMARK',
-      screeningAuthority: screening ? 'AUTHORIZED_BOUNDED' : 'NOT_AUTHORIZED',
-      designAuthority: false,
-    },
-    qualification: qualification(mode),
-    applicability: {
-      applicable: true,
-      limitations: [
-        screening ? 'Bounded slug THA pulse generation & SDOF screening only (designAuthority=false).' : 'Benchmark mode only.',
-        'Per EI AVIFF T1-1 Item 9, export time-history force table into full piping FEA/CAESAR II dynamic modal solver.',
-      ],
-    },
-    provenance: {
-      domainApi: 'calculateSlugTimeHistory',
-      methodRevision: 'slug-tha-revA-caesar-v1',
-      benchmarkSuite: 'Benchmarks/VibrationSlug/slug-tha-benchmarks-v1.json',
-    },
-    evidence: { domainResult: res },
-    warnings: screening ? [{
-      code: 'SCREENING_ONLY_NOT_DESIGN_AUTHORITY',
-      message: 'Slug Load THA pulse & SDOF screening only; verify final stresses in CAESAR II Time-History Analysis.',
-    }] : [{ code: 'BENCHMARK_MODE_ONLY', message: 'Benchmark execution mode.' }],
-  };
+  return buildSlugSuccessResult(res, mode);
 }
 
 const inputs = Object.freeze([
@@ -157,6 +155,7 @@ const inputs = Object.freeze([
   { key: 'slugDensityKgM3', label: 'Slug mixture density (kg/m^3)', type: 'number', quantity: 'dimensionless', canonicalUnit: null, default: 33.3 },
   { key: 'slugLengthM', label: 'Slug length L (m)', type: 'number', quantity: 'length', canonicalUnit: 'm', default: 100 },
   { key: 'naturalFrequencyHz', label: 'Pipe span natural frequency fn (Hz)', type: 'number', quantity: 'dimensionless', canonicalUnit: null, default: 14 },
+  { key: 'dampingRatio', label: 'SDOF damping ratio zeta', type: 'number', quantity: 'dimensionless', canonicalUnit: null, min: 0, maxExclusive: 0.5 },
   { key: 'bends', label: 'Traveling-wave bend array (JSON)', type: 'array' },
   { key: 'densityKgM3', label: 'Single-elbow density (kg/m^3)', type: 'number', quantity: 'dimensionless', canonicalUnit: null },
   { key: 'insideDiameterM', label: 'Single-elbow ID (m)', type: 'number', quantity: 'length', canonicalUnit: 'm' },

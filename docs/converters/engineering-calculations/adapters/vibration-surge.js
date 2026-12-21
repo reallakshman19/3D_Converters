@@ -86,6 +86,42 @@ function domainOutputs(res) {
   };
 }
 
+function buildSurgeSuccessResult(res, mode) {
+  const screening = mode === 'screening';
+  const warnings = screening ? [{ code: 'SCREENING_ONLY_NOT_DESIGN_AUTHORITY', message: 'EI AVIFF 2nd Ed. T2.8 screening only; design authority remains false.' }] : [];
+  if (res.cavitationFlashingAssessmentRequired) {
+    warnings.push({ code: 'COMPANION_T29_CAVITATION_REQUIRED', message: 'Per EI T2.8.1.2, evaluate Section T2.9 Cavitation & Flashing for liquid valve opening.' });
+  }
+  return {
+    ok: true,
+    outputs: domainOutputs(res),
+    intermediates: {
+      psi: res.psi ?? null, theta: res.theta ?? null, velocityMS: res.velocityMS ?? null,
+      initialPressureSurgePa: res.initialPressureSurgePa ?? null, initialForceKn: res.initialForceKn ?? null,
+      phi: res.phi ?? null, omega: res.omega ?? null, closureAdjustedSurgePa: res.closureAdjustedSurgePa ?? null,
+      pTotalPa: res.pTotalPa ?? null, extentOfExcitation: res.extentOfExcitation,
+      suddenClosureThresholdS: res.suddenClosureThresholdS ?? null,
+      suddenClosureApplied: res.suddenClosureApplied ?? false, joukowskyCapped: res.joukowskyCapped ?? false,
+    },
+    checks: buildChecks(res),
+    assessment: {
+      outcome: res.branch, disposition: screening ? 'SCREENING' : 'BENCHMARK',
+      screeningAuthority: screening ? 'AUTHORIZED_BOUNDED' : 'NOT_AUTHORIZED', designAuthority: false,
+    },
+    qualification: qualification(mode),
+    applicability: {
+      applicable: true,
+      limitations: [screening ? 'Bounded EI T2.8 screening authority only (designAuthority=false).' : 'Benchmark mode only.', res.extentOfExcitation],
+    },
+    provenance: {
+      domainApi: 'calculateT28SurgeMomentum', methodRevision: 'ei-aviff2-t28-v1',
+      reconciliationReceipt: 'ValidationRecords/VibrationMasters/ei-aviff-t28-controlled-pdf-reconciliation-v1.json',
+    },
+    evidence: { domainResult: res },
+    warnings,
+  };
+}
+
 function calculate(input = {}, runtime = {}) {
   const mode = runtime.options?.qualificationMode;
   if (!['benchmark', 'screening'].includes(mode)) {
@@ -108,67 +144,34 @@ function calculate(input = {}, runtime = {}) {
       evidence: { domainResult: res },
     };
   }
-  const screening = mode === 'screening';
-  const warnings = screening ? [{ code: 'SCREENING_ONLY_NOT_DESIGN_AUTHORITY', message: 'EI AVIFF 2nd Ed. T2.8 screening only; design authority remains false.' }] : [];
-  if (res.cavitationFlashingAssessmentRequired) {
-    warnings.push({ code: 'COMPANION_T29_CAVITATION_REQUIRED', message: 'Per EI T2.8.1.2, evaluate Section T2.9 Cavitation & Flashing for liquid valve opening.' });
-  }
-  return {
-    ok: true,
-    outputs: domainOutputs(res),
-    intermediates: {
-      psi: res.psi ?? null,
-      theta: res.theta ?? null,
-      velocityMS: res.velocityMS ?? null,
-      initialPressureSurgePa: res.initialPressureSurgePa ?? null,
-      initialForceKn: res.initialForceKn ?? null,
-      phi: res.phi ?? null,
-      omega: res.omega ?? null,
-      closureAdjustedSurgePa: res.closureAdjustedSurgePa ?? null,
-      pTotalPa: res.pTotalPa ?? null,
-      extentOfExcitation: res.extentOfExcitation,
-    },
-    checks: buildChecks(res),
-    assessment: {
-      outcome: res.branch,
-      disposition: screening ? 'SCREENING' : 'BENCHMARK',
-      screeningAuthority: screening ? 'AUTHORIZED_BOUNDED' : 'NOT_AUTHORIZED',
-      designAuthority: false,
-    },
-    qualification: qualification(mode),
-    applicability: {
-      applicable: true,
-      limitations: [screening ? 'Bounded EI T2.8 screening authority only (designAuthority=false).' : 'Benchmark mode only.', res.extentOfExcitation],
-    },
-    provenance: {
-      domainApi: 'calculateT28SurgeMomentum',
-      methodRevision: 'ei-aviff2-t28-v1',
-      reconciliationReceipt: 'ValidationRecords/VibrationMasters/ei-aviff-t28-controlled-pdf-reconciliation-v1.json',
-    },
-    evidence: { domainResult: res },
-    warnings,
-  };
+  return buildSurgeSuccessResult(res, mode);
 }
 
 const inputs = Object.freeze([
   { key: 'operationCase', label: 'Transient scenario', type: 'enum', values: T28_OPERATION_CASES, required: true, default: 'LIQUID_CLOSURE' },
   { key: 'outsideDiameterMm', label: 'Outside diameter Dext', type: 'number', quantity: 'length', canonicalUnit: 'mm', minExclusive: 0, default: 273.05 },
+  { key: 'insideDiameterMm', label: 'Inside diameter Dint (mm)', type: 'number', quantity: 'length', canonicalUnit: 'mm', minExclusive: 0 },
   { key: 'wallThicknessMm', label: 'Wall thickness T', type: 'number', quantity: 'length', canonicalUnit: 'mm', minExclusive: 0, default: 9.271 },
   { key: 'schedule40ThicknessMm', label: 'Schedule 40 thickness T_sch40', type: 'number', quantity: 'length', canonicalUnit: 'mm', minExclusive: 0, default: 9.271 },
   { key: 'supportStiffness', label: 'Support arrangement', type: 'enum', values: ['STIFF', 'MEDIUM_STIFF', 'MEDIUM', 'FLEXIBLE'], default: 'FLEXIBLE' },
   { key: 'massFlowKgS', label: 'Mass flow rate W (kg/s)', type: 'number', quantity: 'dimensionless', canonicalUnit: null, minExclusive: 0 },
   { key: 'densityKgM3', label: 'Fluid density (kg/m3)', type: 'number', quantity: 'dimensionless', canonicalUnit: null, minExclusive: 0 },
   { key: 'velocityMS', label: 'Steady fluid velocity v (m/s)', type: 'number', quantity: 'dimensionless', canonicalUnit: null, minExclusive: 0 },
-  { key: 'upstreamPressurePa', label: 'Upstream pressure P1 (Pa abs)', type: 'number', quantity: 'pressure', canonicalUnit: 'Pa', minExclusive: 0 },
+  { key: 'upstreamPressurePa', label: 'Upstream pressure P1 (Pa abs)', type: 'number', quantity: 'pressure', canonicalUnit: 'Pa', pressureReference: 'absolute', minExclusive: 0 },
   { key: 'bulkModulusPa', label: 'Bulk modulus K (Pa)', type: 'number', quantity: 'pressure', canonicalUnit: 'Pa', minExclusive: 0 },
   { key: 'youngsModulusPa', label: 'Pipe Young modulus Eml (Pa)', type: 'number', quantity: 'pressure', canonicalUnit: 'Pa', minExclusive: 0 },
   { key: 'upstreamLengthM', label: 'Upstream pipe length Lup (m)', type: 'number', quantity: 'length', canonicalUnit: 'm', minExclusive: 0 },
   { key: 'closureTimeS', label: 'Closure time Tclose (s)', type: 'number', quantity: 'time', canonicalUnit: 's', minExclusive: 0 },
   { key: 'valveType', label: 'Valve type (Full/Reduced Ball, Butterfly, Globe, Gate)', type: 'string' },
+  { key: 'assumeUnknownValveDefaults', label: 'Opt-in Unknown valve (Globe, 1 s/in) rule', type: 'boolean', default: false },
+  { key: 'isDownstreamOfPump', label: 'Valve downstream of pump', type: 'boolean', default: false },
+  { key: 'pumpShutInPressurePa', label: 'Pump shut-in pressure Pshut-in (Pa abs)', type: 'number', quantity: 'pressure', canonicalUnit: 'Pa', pressureReference: 'absolute', min: 0 },
+  { key: 'designPressurePa', label: 'Piping design pressure Pdes (Pa abs)', type: 'number', quantity: 'pressure', canonicalUnit: 'Pa', pressureReference: 'absolute', minExclusive: 0 },
   { key: 'gamma', label: 'Gas gamma (Cp/Cv)', type: 'number', quantity: 'dimensionless', canonicalUnit: null },
+  { key: 'gasConstantJPerKmolK', label: 'Gas constant R (J/kmol*K)', type: 'number', quantity: 'dimensionless', canonicalUnit: null, minExclusive: 0 },
   { key: 'upstreamTemperatureK', label: 'Upstream temperature Te (K)', type: 'number', quantity: 'dimensionless', canonicalUnit: null },
   { key: 'molecularWeightKgPerKmol', label: 'Molecular weight Mw (g/mol)', type: 'number', quantity: 'dimensionless', canonicalUnit: null },
-  { key: 'staticPressureDropPa', label: 'Static pressure drop dP (Pa)', type: 'number', quantity: 'pressure', canonicalUnit: 'Pa' },
+  { key: 'staticPressureDropPa', label: 'Static pressure drop dP (Pa)', type: 'number', quantity: 'pressure', canonicalUnit: 'Pa', pressureReference: 'absolute' },
 ]);
 
 export const VIBRATION_SURGE_ENGINEERING_CALCULATION_DEFINITION = Object.freeze({

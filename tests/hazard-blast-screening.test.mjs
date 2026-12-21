@@ -188,4 +188,19 @@ test('fail-closed project pressure custody, explicit sample custody, unit conver
   assert.equal(fallbackDrag.dragSource, 'OVERPRESSURE_DIV_3_FALLBACK');
   assert(Math.abs(fallbackDrag.dragBar - 0.06) < 1e-12);
   assert(Math.abs(fallbackDrag.equivalentWindPressureKnM2 - 7.5) < 1e-12);
+
+  const negCrit1 = calculateBlastZone({ zoneId: 'Z-NEG', crit1DragBar: -0.5, criticality: 2 }, { fdlf: 1.25, cd: 1, windRefKnM2: 10 });
+  assert.equal(negCrit1.ok, false);
+  assert.equal(negCrit1.code, 'BLAST_NEGATIVE_PRESSURE');
+
+  const bogusRegime = calculateBlastScreening({ regime: 'BOGUS_REGIME', overpressureBar: 0.2 });
+  assert.equal(bogusRegime.ok, false);
+  assert.equal(bogusRegime.errors[0].code, 'BLAST_INVALID_REGIME');
+
+  const explicitZeroLoad = calculateBlastScreening({
+    pipeOutsideDiameterMm: 323.9,
+    zones: [{ zoneId: 'ZERO-LOAD', overpressureBar: 0, dragBar: 0 }],
+  });
+  assert.equal(explicitZeroLoad.ok, true);
+  assert.equal(explicitZeroLoad.summary.maxDistributedLineLoadKnPerM, 0);
 });

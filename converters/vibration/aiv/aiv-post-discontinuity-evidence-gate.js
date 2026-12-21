@@ -26,6 +26,34 @@ function numeric(value) {
   return Number.isFinite(number) ? number : null;
 }
 
+function buildGateScopeBoundary(benchmark) {
+  return {
+    sourceResultScope: 'SOURCE', firstDiscontinuityScope: 'ASSESSMENT', derivedReportScope: 'LINE_CASE_SUMMARY',
+    d23FirstDiscontinuityLof: numeric(benchmark.d23FirstDiscontinuityLof),
+    workedExampleReliefLineLof: numeric(benchmark.workedExampleReliefLineLof),
+    workedExampleReliefLineLofRole: 'BENCHMARK_ORACLE_ONLY',
+    lineAggregationMode: benchmark.lineAggregationMode ?? null,
+    assessmentMode: benchmark.assessmentMode ?? null,
+    valuesAreNotInterchangeable: true,
+    aggregationMustNotBeInferredFromSingleFirstDiscontinuity: true,
+    assessmentInventoryCompleteness: 'UNVERIFIED',
+    assessmentInventoryRequiredExtent: 'ALL_RELEVANT_WELDED_DISCONTINUITIES_DOWNSTREAM_TO_FIRST_MAJOR_VESSEL',
+  };
+}
+
+function buildGateAuthority(ready) {
+  return {
+    authorityTransitionApplied: false,
+    calculationState: ready ? 'IMPLEMENTED' : 'BLOCKED',
+    qualificationState: ready ? 'QUALIFIED_REDUCTION_RULE' : 'BLOCKED',
+    engineeringAuthority: ready ? 'DERIVED_CANDIDATE_ONLY' : 'NONE',
+    productionEquationAuthorized: false,
+    screeningAuthority: 'NOT_AUTHORIZED',
+    screeningAuthorityBlocker: ready ? 'AIV_WELDED_DISCONTINUITY_INVENTORY_COMPLETENESS_UNPROVEN' : 'INVALID_ASSUMPTION_PROFILE',
+    designAuthority: false,
+  };
+}
+
 export function buildAivPostDiscontinuityEvidenceGate({
   assumptionProfile = AIV_DEFAULT_ASSUMPTION_PROFILE,
 } = {}) {
@@ -36,55 +64,16 @@ export function buildAivPostDiscontinuityEvidenceGate({
     && benchmark.assessmentMode === 'BENCHMARK_COMPARE_ONLY'
     && numeric(benchmark.d23FirstDiscontinuityLof) !== null;
   const ready = validation.valid && scopeConfigured;
-
   return deepFreeze({
-    schema: AIV_POST_DISCONTINUITY_EVIDENCE_GATE_SCHEMA,
-    methodId: 'VIB.AIV.ACOUSTIC',
+    schema: AIV_POST_DISCONTINUITY_EVIDENCE_GATE_SCHEMA, methodId: 'VIB.AIV.ACOUSTIC',
     stageIds: ['AGGREGATE_LINE_CASE_RESULT', 'ASSESS_RESULT'],
-    status: ready
-      ? AIV_POST_DISCONTINUITY_GATE_STATUS.REDUCTION_RULE_IMPLEMENTED_INVENTORY_UNVERIFIED
-      : AIV_POST_DISCONTINUITY_GATE_STATUS.BLOCKED_INVALID_ASSUMPTION_PROFILE,
-    readyForCandidateImplementation: ready,
-    reductionRuleImplemented: ready,
-    humanEvidenceRequired: false,
+    status: ready ? AIV_POST_DISCONTINUITY_GATE_STATUS.REDUCTION_RULE_IMPLEMENTED_INVENTORY_UNVERIFIED : AIV_POST_DISCONTINUITY_GATE_STATUS.BLOCKED_INVALID_ASSUMPTION_PROFILE,
+    readyForCandidateImplementation: ready, reductionRuleImplemented: ready, humanEvidenceRequired: false,
     assumptionProfileValidation: validation,
-    reductionRule: {
-      ruleId: AIV_LINE_AGGREGATION_RULE_ID,
-      qualification: AIV_LINE_AGGREGATION_RULE.qualification.reductionRule,
-      source: AIV_LINE_AGGREGATION_RULE.source,
-    },
-    scopeBoundary: {
-      sourceResultScope: 'SOURCE',
-      firstDiscontinuityScope: 'ASSESSMENT',
-      derivedReportScope: 'LINE_CASE_SUMMARY',
-      d23FirstDiscontinuityLof: numeric(benchmark.d23FirstDiscontinuityLof),
-      workedExampleReliefLineLof: numeric(benchmark.workedExampleReliefLineLof),
-      workedExampleReliefLineLofRole: 'BENCHMARK_ORACLE_ONLY',
-      lineAggregationMode: benchmark.lineAggregationMode ?? null,
-      assessmentMode: benchmark.assessmentMode ?? null,
-      valuesAreNotInterchangeable: true,
-      aggregationMustNotBeInferredFromSingleFirstDiscontinuity: true,
-      assessmentInventoryCompleteness: 'UNVERIFIED',
-      assessmentInventoryRequiredExtent: 'ALL_RELEVANT_WELDED_DISCONTINUITIES_DOWNSTREAM_TO_FIRST_MAJOR_VESSEL',
-    },
-    assessmentBoundary: {
-      benchmarkComparisonOnly: true,
-      assumptionsAreUserConfigurable: true,
-      universalPassSafeClassificationForbidden: true,
-      genericScreeningAuthorityClaimed: false,
-    },
-    authority: {
-      authorityTransitionApplied: false,
-      calculationState: ready ? 'IMPLEMENTED' : 'BLOCKED',
-      qualificationState: ready ? 'QUALIFIED_REDUCTION_RULE' : 'BLOCKED',
-      engineeringAuthority: ready ? 'DERIVED_CANDIDATE_ONLY' : 'NONE',
-      productionEquationAuthorized: false,
-      screeningAuthority: 'NOT_AUTHORIZED',
-      screeningAuthorityBlocker: ready
-        ? 'AIV_WELDED_DISCONTINUITY_INVENTORY_COMPLETENESS_UNPROVEN'
-        : 'INVALID_ASSUMPTION_PROFILE',
-      designAuthority: false,
-    },
+    reductionRule: { ruleId: AIV_LINE_AGGREGATION_RULE_ID, qualification: AIV_LINE_AGGREGATION_RULE.qualification.reductionRule, source: AIV_LINE_AGGREGATION_RULE.source },
+    scopeBoundary: buildGateScopeBoundary(benchmark),
+    assessmentBoundary: { benchmarkComparisonOnly: true, assumptionsAreUserConfigurable: true, universalPassSafeClassificationForbidden: true, genericScreeningAuthorityClaimed: false },
+    authority: buildGateAuthority(ready),
     notes: [
       'Stage 9 derives a line/case candidate from the greatest calculated discontinuity-location LOF for that line/case.',
       'The worked-example relief-line LOF remains a benchmark oracle and is not a runtime line-result input.',

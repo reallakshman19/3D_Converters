@@ -9,6 +9,11 @@
       "expected": { "peakForceKn": 6.285632345932449, "limitForceKn": 1.0613347513992295, "lof": 5.9223843727397725 }
     },
     {
+      "id": "KS-CAL-0090-CASE-II-DRY-GAS-SCH40",
+      "input": { "operationCase": "DRY_GAS_OPENING", "massFlowKgS": 14.86, "gamma": 1.33, "upstreamTemperatureK": 410, "molecularWeightKgPerKmol": 21.75, "outsideDiameterMm": 114.3, "wallThicknessMm": 6.0198, "schedule40ThicknessMm": 6.0198, "supportStiffness": "MEDIUM_STIFF" },
+      "expected": { "peakForceKn": 6.285632345932449, "limitForceKn": 1.0613347513992295, "lof": 5.9223843727397725 }
+    },
+    {
       "id": "KS-CAL-0090-CASE-III-DRY-GAS-SCH80",
       "input": { "operationCase": "DRY_GAS_OPENING", "massFlowKgS": 14.86, "gamma": 1.33, "upstreamTemperatureK": 410, "molecularWeightKgPerKmol": 21.75, "outsideDiameterMm": 114.3, "wallThicknessMm": 8.5598, "schedule40ThicknessMm": 6.0198, "supportStiffness": "MEDIUM_STIFF" },
       "expected": { "peakForceKn": 6.285632345932449, "limitForceKn": 1.3843899116879474, "lof": 4.540362720693735 }
@@ -30,6 +35,16 @@
     },
     {
       "id": "KS-CAL-0090-CASE-VII-LIQ-OPEN",
+      "input": { "operationCase": "LIQUID_OPENING", "densityKgM3": 1109, "massFlowKgS": 30.8, "staticPressureDropPa": 34000000, "outsideDiameterMm": 88.9, "wallThicknessMm": 7.62, "schedule40ThicknessMm": 5.4864, "supportStiffness": "MEDIUM" },
+      "expected": { "peakForceKn": 10.793624740960466, "limitForceKn": 0.30155059967508774, "lof": 35.79374324770135 }
+    },
+    {
+      "id": "KS-CAL-0090-CASE-VIII-LIQ-OPEN",
+      "input": { "operationCase": "LIQUID_OPENING", "densityKgM3": 1109, "massFlowKgS": 30.8, "staticPressureDropPa": 34000000, "outsideDiameterMm": 88.9, "wallThicknessMm": 7.62, "schedule40ThicknessMm": 5.4864, "supportStiffness": "MEDIUM" },
+      "expected": { "peakForceKn": 10.793624740960466, "limitForceKn": 0.30155059967508774, "lof": 35.79374324770135 }
+    },
+    {
+      "id": "KS-CAL-0090-CASE-IX-LIQ-OPEN",
       "input": { "operationCase": "LIQUID_OPENING", "densityKgM3": 1109, "massFlowKgS": 30.8, "staticPressureDropPa": 34000000, "outsideDiameterMm": 88.9, "wallThicknessMm": 7.62, "schedule40ThicknessMm": 5.4864, "supportStiffness": "MEDIUM" },
       "expected": { "peakForceKn": 10.793624740960466, "limitForceKn": 0.30155059967508774, "lof": 35.79374324770135 }
     }

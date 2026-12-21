@@ -43,34 +43,31 @@ function downloadBlob(filename, content, mime) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+function buildBlastPayload(state) {
+  const base = {
+    regime: state.regime,
+    pipeOutsideDiameterMm: Number(state.pipeOutsideDiameterMm) || 323.9,
+    fdlf: Number(state.fdlf) || 1.25,
+    dragCoefficient: Number(state.dragCoefficient) || 1.0,
+    referenceWindPressureKnM2: Number(state.referenceWindPressureKnM2) || 10,
+  };
+  if (state.loadedSampleId && !state.zonesEdited) return { sampleDatasetId: state.loadedSampleId, ...base };
+  return {
+    ...base,
+    zones: state.zones.map((z) => ({
+      zoneId: z.zoneId, areaName: z.areaName,
+      overpressureBar: z.overpressureBar === '' ? null : z.overpressureBar,
+      dragBar: z.dragBar === '' ? null : z.dragBar,
+      durationS: z.durationS === '' ? null : z.durationS,
+    })),
+  };
+}
+
 function executeBlastWorkspace(state, sampleDatasets) {
   state.error = null;
-  const payload = state.loadedSampleId && !state.zonesEdited
-    ? {
-      sampleDatasetId: state.loadedSampleId,
-      regime: state.regime,
-      pipeOutsideDiameterMm: Number(state.pipeOutsideDiameterMm) || 323.9,
-      fdlf: Number(state.fdlf) || 1.25,
-      dragCoefficient: Number(state.dragCoefficient) || 1.0,
-      referenceWindPressureKnM2: Number(state.referenceWindPressureKnM2) || 10,
-    }
-    : {
-      regime: state.regime,
-      pipeOutsideDiameterMm: Number(state.pipeOutsideDiameterMm) || 323.9,
-      fdlf: Number(state.fdlf) || 1.25,
-      dragCoefficient: Number(state.dragCoefficient) || 1.0,
-      referenceWindPressureKnM2: Number(state.referenceWindPressureKnM2) || 10,
-      zones: state.zones.map((z) => ({
-        zoneId: z.zoneId,
-        areaName: z.areaName,
-        overpressureBar: z.overpressureBar === '' ? null : z.overpressureBar,
-        dragBar: z.dragBar === '' ? null : z.dragBar,
-        durationS: z.durationS === '' ? null : z.durationS,
-      })),
-    };
   const res = calculateEngineering({
     calculationId: 'HAZARD.BLAST.SCREENING',
-    inputs: payload,
+    inputs: buildBlastPayload(state),
     options: { qualificationMode: 'screening', includeEvidence: true },
   });
   if (!res.ok) {
@@ -82,11 +79,8 @@ function executeBlastWorkspace(state, sampleDatasets) {
   if (state.loadedSampleId && !state.zonesEdited) {
     state.sampleLabel = sampleDatasets.find((s) => s.id === state.loadedSampleId)?.label || state.loadedSampleId;
     state.zones = (res.intermediates?.zones || []).map((z) => ({
-      zoneId: z.zoneId,
-      areaName: z.areaName || '',
-      overpressureBar: z.overpressureBar ?? '',
-      dragBar: z.dragBar ?? '',
-      durationS: z.durationS ?? '0.12',
+      zoneId: z.zoneId, areaName: z.areaName || '', overpressureBar: z.overpressureBar ?? '',
+      dragBar: z.dragBar ?? '', durationS: z.durationS ?? '0.12',
     }));
   }
 }
@@ -119,10 +113,41 @@ function handleBlastAction(action, state, sampleDatasets, render) {
   }
 }
 
+function createBlastHandlers(state, sampleDatasets, render) {
+  const onInput = (event) => {
+    const t = event.target;
+    if (t.dataset.blastParam === 'sampleSelect') { state.sampleDatasetId = t.value; return; }
+    if (t.dataset.blastParam) { state[t.dataset.blastParam] = t.value; return; }
+    const row = state.zones[Number(t.dataset.blastRow)];
+    if (!row) return;
+    row[t.dataset.field] = t.value;
+    state.zonesEdited = true;
+    state.loadedSampleId = '';
+  };
+  const onClick = (event) => {
+    const removeIdx = event.target.closest('[data-blast-remove]')?.dataset.blastRemove;
+    if (removeIdx !== undefined) {
+      state.zones.splice(Number(removeIdx), 1);
+      state.zonesEdited = true; state.loadedSampleId = ''; render(); return;
+    }
+    const action = event.target.closest('[data-blast-action]')?.dataset.blastAction;
+    if (action) handleBlastAction(action, state, sampleDatasets, render);
+  };
+  const onChange = (event) => {
+    const file = event.target.closest('[data-blast-file]')?.files?.[0];
+    if (!file) return;
+    file.text().then((text) => {
+      state.zones = parseZoneUpload(text, file.name);
+      state.loadedSampleId = ''; state.zonesEdited = true;
+      executeBlastWorkspace(state, sampleDatasets); render();
+    }).catch((err) => { state.error = err.message; render(); });
+  };
+  return { onInput, onClick, onChange };
+}
+
 export function renderHazardBlastWorkspace(container) {
   if (!container) return () => {};
-  const def = getEngineeringCalculationDefinition('HAZARD.BLAST.SCREENING');
-  const sampleDatasets = def?.ui?.sampleDatasets ?? [];
+  const sampleDatasets = getEngineeringCalculationDefinition('HAZARD.BLAST.SCREENING')?.ui?.sampleDatasets ?? [];
   const state = {
     sampleDatasetId: '', loadedSampleId: '', sampleLabel: '', zonesEdited: false,
     regime: 'OVERPRESSURE_AND_DRAG_CRIT2', pipeOutsideDiameterMm: '323.9',
@@ -131,50 +156,14 @@ export function renderHazardBlastWorkspace(container) {
     result: null, error: null,
   };
   const render = () => { container.innerHTML = buildBlastWorkspaceHtml(state, sampleDatasets); };
-
-  const onInput = (event) => {
-    const t = event.target;
-    if (t.dataset.blastParam === 'sampleSelect') { state.sampleDatasetId = t.value; return; }
-    if (t.dataset.blastParam) { state[t.dataset.blastParam] = t.value; return; }
-    if (t.dataset.blastRow === undefined) return;
-    const row = state.zones[Number(t.dataset.blastRow)];
-    if (!row) return;
-    row[t.dataset.field] = t.value;
-    state.zonesEdited = true;
-    state.loadedSampleId = '';
-  };
-
-  const onClick = (event) => {
-    const removeIdx = event.target.closest('[data-blast-remove]')?.dataset.blastRemove;
-    if (removeIdx !== undefined) {
-      state.zones.splice(Number(removeIdx), 1);
-      state.zonesEdited = true;
-      state.loadedSampleId = '';
-      return render();
-    }
-    const action = event.target.closest('[data-blast-action]')?.dataset.blastAction;
-    if (action) handleBlastAction(action, state, sampleDatasets, render);
-  };
-
-  const onChange = (event) => {
-    const file = event.target.closest('[data-blast-file]')?.files?.[0];
-    if (!file) return;
-    file.text().then((text) => {
-      state.zones = parseZoneUpload(text, file.name);
-      state.loadedSampleId = '';
-      state.zonesEdited = true;
-      executeBlastWorkspace(state, sampleDatasets);
-      render();
-    }).catch((err) => { state.error = err.message; render(); });
-  };
-
-  container.addEventListener('input', onInput);
-  container.addEventListener('click', onClick);
-  container.addEventListener('change', onChange);
+  const handlers = createBlastHandlers(state, sampleDatasets, render);
+  container.addEventListener('input', handlers.onInput);
+  container.addEventListener('click', handlers.onClick);
+  container.addEventListener('change', handlers.onChange);
   render();
   return () => {
-    container.removeEventListener('input', onInput);
-    container.removeEventListener('click', onClick);
-    container.removeEventListener('change', onChange);
+    container.removeEventListener('input', handlers.onInput);
+    container.removeEventListener('click', handlers.onClick);
+    container.removeEventListener('change', handlers.onChange);
   };
 }

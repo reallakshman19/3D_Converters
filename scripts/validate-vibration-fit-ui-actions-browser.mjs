@@ -1,20 +1,38 @@
 import assert from 'node:assert/strict';
+import http from 'node:http';
+import { createReadStream, existsSync, statSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { extname, normalize, resolve } from 'node:path';
 import { chromium } from 'playwright';
 import { VIBRATION_FIT_UI_BENCHMARK_CASES } from '../tabs/vibration-integrity-benchmarks.js';
 
-const BASE_URL = process.env.VIBRATION_BROWSER_BASE_URL ?? 'http://127.0.0.1:4173';
+const ROOT = resolve('.');
 const ARTIFACT_DIR = resolve(process.env.VIBRATION_FREEZE_ARTIFACT_DIR ?? 'artifacts/vibration-production-freeze');
 const TIMEOUT = 45_000;
-const BLOCKED_VIB_IDS = [
-  'VIB.SBC.SMALL_BORE',
-  'VIB.CAVITATION.FLASHING',
-  'VIB.SURGE.MOMENTUM',
-  'VIB.SLUG.TIME_HISTORY',
-];
+const BLOCKED_CHECK_FAMILY = 'SUPPORT';
+const BLOCKED_CALC_ID = 'SUPPORT.TRUNNION.LOCAL_STRESS';
 const WORKSPACE_TABS = ['identification', 'mechanical', 'sbc', 'user-data', 'activity', 'screening'];
 const DETAIL_TABS = ['summary', 'inputs', 'calculation', 'case', 'evidence', 'source', 'diagnostics'];
+const MIME = {
+  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png',
+};
+
+function startStaticServer() {
+  return new Promise((resolvePromise) => {
+    const server = http.createServer((req, res) => {
+      const rel = decodeURIComponent((req.url ?? '/').split('?')[0]).replace(/^\/+/u, '') || 'index.html';
+      const full = normalize(resolve(ROOT, rel));
+      if (!full.startsWith(ROOT) || !existsSync(full) || !statSync(full).isFile()) {
+        res.writeHead(404); res.end('Not found'); return;
+      }
+      res.writeHead(200, { 'Content-Type': MIME[extname(full).toLowerCase()] ?? 'application/octet-stream' });
+      createReadStream(full).pipe(res);
+    });
+    server.listen(0, '127.0.0.1', () => resolvePromise({ server, baseUrl: `http://127.0.0.1:${server.address().port}` }));
+  });
+}
 
 async function click(locator) {
   await locator.waitFor({ state: 'visible', timeout: TIMEOUT });
@@ -29,20 +47,18 @@ function parseMetric(text, label) {
   return Number(match[1]);
 }
 
-async function verifyBlockedCards(page, receipt) {
-  await page.goto(BASE_URL, { waitUntil: 'domcontentloaded', timeout: TIMEOUT });
+async function verifyBlockedCards(page, baseUrl, receipt) {
+  await page.goto(baseUrl, { waitUntil: 'domcontentloaded', timeout: TIMEOUT });
   await click(page.locator('[data-tab="engineering-calculations"]'));
+  await click(page.locator(`[data-family-id="${BLOCKED_CHECK_FAMILY}"]`));
+  await click(page.locator(`[data-calc-id="${BLOCKED_CALC_ID}"]`).first());
+  assert.equal(await page.locator('[data-action="calculate"]').isDisabled(), true, `${BLOCKED_CALC_ID} calculate button must remain disabled`);
+  assert.match(await page.locator('.engineering-console-main').innerText(), /Execution blocked/u);
   await click(page.locator('[data-family-id="VIB"]'));
-  for (const id of BLOCKED_VIB_IDS) {
-    await click(page.locator(`[data-calc-id="${id}"]`).first());
-    const calcDisabled = await page.locator('[data-action="calculate"]').isDisabled();
-    assert.equal(calcDisabled, true, `${id} calculate button must remain disabled`);
-    assert.match(await page.locator('.engineering-console-main').innerText(), /Execution blocked/u);
-    await click(page.locator('[data-family-id="VIB"]'));
-  }
+  assert.match(await page.locator('.engineering-vibration-count').innerText(), /6 mechanisms\s*·\s*0 blocked/u);
   await click(page.locator('[data-calc-id="VIB.FIV.FLOW_TURBULENCE"]').first());
   await page.locator('[data-vi-action="load-benchmark"]').waitFor({ state: 'visible', timeout: TIMEOUT });
-  receipt.steps.push({ id: 'UI-01', name: 'Verify blocked VIB calculators and open FIT workspace', status: 'PASS' });
+  receipt.steps.push({ id: 'UI-01', name: 'Verify blocked pending calculator, 0 blocked VIB landing, and FIT workspace launch', status: 'PASS' });
 }
 
 async function verifyAllTenEiBenchmarks(page, receipt) {
@@ -138,14 +154,11 @@ async function verifyWorkspaceTabsAndRoadmap(page, receipt) {
 
 export async function runFitUiActionsBrowserValidation() {
   await mkdir(ARTIFACT_DIR, { recursive: true });
+  const hosted = process.env.VIBRATION_BROWSER_BASE_URL ? { server: null, baseUrl: process.env.VIBRATION_BROWSER_BASE_URL } : await startStaticServer();
   const receipt = {
     schema: 'VibrationFitUiActionsBrowserReceipt.v1',
-    status: 'RUNNING',
-    startedAt: new Date().toISOString(),
-    steps: [],
-    benchmarks: [],
-    browserErrors: [],
-    httpErrors: [],
+    status: 'RUNNING', startedAt: new Date().toISOString(),
+    steps: [], benchmarks: [], browserErrors: [], httpErrors: [],
   };
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 1600, height: 1100 }, acceptDownloads: true });
@@ -153,7 +166,7 @@ export async function runFitUiActionsBrowserValidation() {
   page.on('console', (msg) => { if (msg.type() === 'error') receipt.browserErrors.push(msg.text()); });
   page.on('response', (res) => { if (res.status() >= 400) receipt.httpErrors.push({ url: res.url(), status: res.status() }); });
   try {
-    await verifyBlockedCards(page, receipt);
+    await verifyBlockedCards(page, hosted.baseUrl, receipt);
     await verifyAllTenEiBenchmarks(page, receipt);
     await verifyInputTabsEditRevertAndDetails(page, receipt);
     await verifyExports(page, receipt);
@@ -170,6 +183,7 @@ export async function runFitUiActionsBrowserValidation() {
     receipt.completedAt = new Date().toISOString();
     await writeFile(resolve(ARTIFACT_DIR, 'fit-ui-actions-receipt.json'), `${JSON.stringify(receipt, null, 2)}\n`);
     await browser.close();
+    if (hosted.server) hosted.server.close();
   }
   console.log(`PASS FIT UI browser audit: ${receipt.benchmarks.length} EI benchmarks + ${receipt.steps.length} UI action groups verified.`);
 }

@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 import { parseEnergyInstituteEit } from '../converters/vibration/eit/parse.js';
+import { parseEitSbcLengthMm } from '../tabs/vibration-integrity-sbc-screening-actions.js';
 import {
   EI_AVIFF_SBC_T3_QUALIFIED_MASTER_IDS,
   SBC_T3_QUALIFIED_CURVES,
@@ -188,4 +189,10 @@ test('B2 independent analytical boundary checks pass without circular coupling',
   assert.equal(t3NoMassFirst.firstSpan.c, 0);
   assert.equal(t3NoMassFirst.firstSpan.curveD.figureId, 'T3-2');
   assert.equal(evaluateSbcMinimumSpanTable('TABLE_T3_3', 2, 1.9).lof, 0.7);
+
+  assert.equal(parseEitSbcLengthMm('< 600mm'), '500');
+  assert.equal(parseEitSbcLengthMm('<= 600 mm'), '500');
+  assert.equal(parseEitSbcLengthMm('>600 mm'), '700');
+  assert.equal(parseEitSbcLengthMm('>= 600 mm'), '700');
+  assert.equal(parseEitSbcLengthMm('1600 mm'), '1600');
 });

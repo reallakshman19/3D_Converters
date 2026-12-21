@@ -47,29 +47,7 @@ function elementRecord(element) {
   };
 }
 
-export function buildVibrationTopologyGraph(exchange = {}) {
-  const elements = Array.isArray(exchange.elements) ? exchange.elements : [];
-  const connections = Array.isArray(exchange.connections) ? exchange.connections : [];
-  const records = elements.map(elementRecord);
-  const recordById = new Map();
-  for (const record of records) {
-    if (recordById.has(record.canonicalId)) {
-      throw fail('VIBRATION_TOPOLOGY_DUPLICATE_CANONICAL_ID', `Duplicate Canonical ID ${record.canonicalId}.`);
-    }
-    recordById.set(record.canonicalId, record);
-  }
-
-  const nodeMembers = new Map();
-  for (const row of connections) {
-    const canonicalId = text(row?.canonicalId, 'Connection canonicalId');
-    const nodeId = text(row?.nodeId, 'Connection nodeId');
-    if (!recordById.has(canonicalId)) {
-      throw fail('VIBRATION_TOPOLOGY_ORPHAN_CONNECTION', `Connection references unknown Canonical ID ${canonicalId}.`);
-    }
-    if (!nodeMembers.has(nodeId)) nodeMembers.set(nodeId, new Set());
-    nodeMembers.get(nodeId).add(canonicalId);
-  }
-
+function buildAdjacencyMap(records, nodeMembers) {
   const adjacency = new Map(records.map((record) => [record.canonicalId, new Set()]));
   for (const members of nodeMembers.values()) {
     const ids = [...members].sort((a, b) => a.localeCompare(b));
@@ -80,19 +58,32 @@ export function buildVibrationTopologyGraph(exchange = {}) {
       }
     }
   }
+  return adjacency;
+}
 
-  const graph = {
+export function buildVibrationTopologyGraph(exchange = {}) {
+  const records = (Array.isArray(exchange.elements) ? exchange.elements : []).map(elementRecord);
+  const recordById = new Map();
+  for (const record of records) {
+    if (recordById.has(record.canonicalId)) throw fail('VIBRATION_TOPOLOGY_DUPLICATE_CANONICAL_ID', `Duplicate Canonical ID ${record.canonicalId}.`);
+    recordById.set(record.canonicalId, record);
+  }
+  const nodeMembers = new Map();
+  for (const row of Array.isArray(exchange.connections) ? exchange.connections : []) {
+    const canonicalId = text(row?.canonicalId, 'Connection canonicalId');
+    const nodeId = text(row?.nodeId, 'Connection nodeId');
+    if (!recordById.has(canonicalId)) throw fail('VIBRATION_TOPOLOGY_ORPHAN_CONNECTION', `Connection references unknown Canonical ID ${canonicalId}.`);
+    if (!nodeMembers.has(nodeId)) nodeMembers.set(nodeId, new Set());
+    nodeMembers.get(nodeId).add(canonicalId);
+  }
+  const adjacency = buildAdjacencyMap(records, nodeMembers);
+  return deepFreeze({
     schema: VIBRATION_TOPOLOGY_GRAPH_SCHEMA,
     authority: authority(exchange),
     elements: records.sort((a, b) => a.canonicalId.localeCompare(b.canonicalId)),
-    adjacency: Object.fromEntries([...adjacency.entries()]
-      .sort(([a], [b]) => a.localeCompare(b))
-      .map(([canonicalId, neighbors]) => [canonicalId, [...neighbors].sort((a, b) => a.localeCompare(b))])),
-    nodeBindings: [...nodeMembers.entries()]
-      .sort(([a], [b]) => a.localeCompare(b))
-      .map(([nodeId, members]) => ({ nodeId, canonicalIds: [...members].sort((a, b) => a.localeCompare(b)) })),
-  };
-  return deepFreeze(graph);
+    adjacency: Object.fromEntries([...adjacency.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([id, n]) => [id, [...n].sort((a, b) => a.localeCompare(b))])),
+    nodeBindings: [...nodeMembers.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([nodeId, members]) => ({ nodeId, canonicalIds: [...members].sort((a, b) => a.localeCompare(b)) })),
+  });
 }
 
 function assertGraph(graph) {
@@ -203,33 +194,7 @@ function alternateRouteExists(graph, orderedCanonicalIds) {
   return false;
 }
 
-export function resolveVibrationTopologyPath(graphInput, input = {}) {
-  const graph = assertGraph(graphInput);
-  const sourceCanonicalId = text(input.sourceCanonicalId, 'sourceCanonicalId');
-  const assessmentCanonicalId = text(input.assessmentCanonicalId, 'assessmentCanonicalId');
-  const elementById = new Map(graph.elements.map((record) => [record.canonicalId, record]));
-
-  if (!elementById.has(sourceCanonicalId) || !elementById.has(assessmentCanonicalId)) {
-    return unresolved(graph, sourceCanonicalId, assessmentCanonicalId, 'IDENTITY_NOT_FOUND', {
-      missingCanonicalIds: [sourceCanonicalId, assessmentCanonicalId].filter((id) => !elementById.has(id)),
-    });
-  }
-  if (sourceCanonicalId === assessmentCanonicalId) {
-    return deepFreeze({
-      schema: VIBRATION_TOPOLOGY_PATH_SCHEMA,
-      status: 'RESOLVED',
-      sourceCanonicalId,
-      assessmentCanonicalId,
-      orderedCanonicalIds: [sourceCanonicalId],
-      elements: [{ ...elementById.get(sourceCanonicalId), role: 'SOURCE_AND_ASSESSMENT' }],
-      physicalDistanceMm: null,
-      distanceStatus: 'NOT_DERIVED_BY_TOPOLOGY_VIEW',
-      shortestPathCount: 1,
-      alternateRouteDetected: false,
-      authority: graph.authority,
-    });
-  }
-
+function runShortestPathBfs(graph, sourceCanonicalId) {
   const queue = [sourceCanonicalId];
   const distance = new Map([[sourceCanonicalId, 0]]);
   const pathCount = new Map([[sourceCanonicalId, 1]]);
@@ -248,49 +213,50 @@ export function resolveVibrationTopologyPath(graphInput, input = {}) {
       }
     }
   }
+  return { distance, pathCount, predecessor };
+}
 
-  if (!distance.has(assessmentCanonicalId)) {
-    return unresolved(graph, sourceCanonicalId, assessmentCanonicalId, 'NO_PATH');
-  }
-  const shortestPathCount = pathCount.get(assessmentCanonicalId) ?? 0;
-  if (shortestPathCount !== 1) {
-    return unresolved(graph, sourceCanonicalId, assessmentCanonicalId, 'AMBIGUOUS_SHORTEST_PATH', {
-      shortestPathCount,
-      shortestHopCount: distance.get(assessmentCanonicalId),
-    });
-  }
-
-  const orderedCanonicalIds = [];
+function reconstructPathIds(predecessor, sourceCanonicalId, assessmentCanonicalId) {
+  const ordered = [];
   for (let cursor = assessmentCanonicalId; cursor; cursor = predecessor.get(cursor)) {
-    orderedCanonicalIds.push(cursor);
+    ordered.push(cursor);
     if (cursor === sourceCanonicalId) break;
   }
-  orderedCanonicalIds.reverse();
-  if (alternateRouteExists(graph, orderedCanonicalIds)) {
-    return unresolved(graph, sourceCanonicalId, assessmentCanonicalId, 'AMBIGUOUS_TOPOLOGY_PATH', {
-      shortestPathCount,
-      shortestHopCount: distance.get(assessmentCanonicalId),
-      alternateRouteDetected: true,
+  return ordered.reverse();
+}
+
+function resolvedSelfPath(graph, elementById, sourceCanonicalId, assessmentCanonicalId) {
+  return deepFreeze({
+    schema: VIBRATION_TOPOLOGY_PATH_SCHEMA, status: 'RESOLVED', sourceCanonicalId, assessmentCanonicalId,
+    orderedCanonicalIds: [sourceCanonicalId],
+    elements: [{ ...elementById.get(sourceCanonicalId), role: 'SOURCE_AND_ASSESSMENT' }],
+    physicalDistanceMm: null, distanceStatus: 'NOT_DERIVED_BY_TOPOLOGY_VIEW',
+    shortestPathCount: 1, alternateRouteDetected: false, authority: graph.authority,
+  });
+}
+
+export function resolveVibrationTopologyPath(graphInput, input = {}) {
+  const graph = assertGraph(graphInput);
+  const sourceCanonicalId = text(input.sourceCanonicalId, 'sourceCanonicalId');
+  const assessmentCanonicalId = text(input.assessmentCanonicalId, 'assessmentCanonicalId');
+  const elementById = new Map(graph.elements.map((record) => [record.canonicalId, record]));
+  if (!elementById.has(sourceCanonicalId) || !elementById.has(assessmentCanonicalId)) {
+    return unresolved(graph, sourceCanonicalId, assessmentCanonicalId, 'IDENTITY_NOT_FOUND', {
+      missingCanonicalIds: [sourceCanonicalId, assessmentCanonicalId].filter((id) => !elementById.has(id)),
     });
   }
-
-  const elements = orderedCanonicalIds.map((canonicalId, index) => ({
-    ...elementById.get(canonicalId),
-    role: index === 0 ? 'SOURCE' : index === orderedCanonicalIds.length - 1 ? 'ASSESSMENT' : 'PROPAGATION_PATH',
-  }));
-
+  if (sourceCanonicalId === assessmentCanonicalId) return resolvedSelfPath(graph, elementById, sourceCanonicalId, assessmentCanonicalId);
+  const { distance, pathCount, predecessor } = runShortestPathBfs(graph, sourceCanonicalId);
+  if (!distance.has(assessmentCanonicalId)) return unresolved(graph, sourceCanonicalId, assessmentCanonicalId, 'NO_PATH');
+  const shortestPathCount = pathCount.get(assessmentCanonicalId) ?? 0;
+  if (shortestPathCount !== 1) return unresolved(graph, sourceCanonicalId, assessmentCanonicalId, 'AMBIGUOUS_SHORTEST_PATH', { shortestPathCount, shortestHopCount: distance.get(assessmentCanonicalId) });
+  const orderedCanonicalIds = reconstructPathIds(predecessor, sourceCanonicalId, assessmentCanonicalId);
+  if (alternateRouteExists(graph, orderedCanonicalIds)) {
+    return unresolved(graph, sourceCanonicalId, assessmentCanonicalId, 'AMBIGUOUS_TOPOLOGY_PATH', { shortestPathCount, shortestHopCount: distance.get(assessmentCanonicalId), alternateRouteDetected: true });
+  }
   return deepFreeze({
-    schema: VIBRATION_TOPOLOGY_PATH_SCHEMA,
-    status: 'RESOLVED',
-    sourceCanonicalId,
-    assessmentCanonicalId,
-    orderedCanonicalIds,
-    elements,
-    physicalDistanceMm: null,
-    distanceStatus: 'NOT_DERIVED_BY_TOPOLOGY_VIEW',
-    shortestPathCount,
-    shortestHopCount: distance.get(assessmentCanonicalId),
-    alternateRouteDetected: false,
-    authority: graph.authority,
+    schema: VIBRATION_TOPOLOGY_PATH_SCHEMA, status: 'RESOLVED', sourceCanonicalId, assessmentCanonicalId, orderedCanonicalIds,
+    elements: orderedCanonicalIds.map((canonicalId, index) => ({ ...elementById.get(canonicalId), role: index === 0 ? 'SOURCE' : index === orderedCanonicalIds.length - 1 ? 'ASSESSMENT' : 'PROPAGATION_PATH' })),
+    physicalDistanceMm: null, distanceStatus: 'NOT_DERIVED_BY_TOPOLOGY_VIEW', shortestPathCount, shortestHopCount: distance.get(assessmentCanonicalId), alternateRouteDetected: false, authority: graph.authority,
   });
 }

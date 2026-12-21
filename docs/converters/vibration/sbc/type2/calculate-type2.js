@@ -25,6 +25,21 @@ function buildLegInput(shared, legOverride, lengthKey) {
   };
 }
 
+function buildType2Result(input, legA, legB, locA, locB) {
+  const lofGeom = Math.max(legA.lofGeom, legB.lofGeom);
+  const lofLoc = locB ? Math.max(locA.lofLoc, locB.lofLoc) : locA.lofLoc;
+  const sbcModifier = Math.min(lofGeom, lofLoc);
+  const combination = combineSbcMainLineAndModifier(locA.mainLine.mainLineLof, sbcModifier);
+  return Object.freeze({
+    ok: true, status: 'CALCULATED', methodId: SBC_TYPE2_QUALIFIED_METHOD_ID, flowchart: 'T3-4', sbcType: 'TYPE_2',
+    scopeId: String(input.scopeId ?? input.connectionId ?? '').trim() || null,
+    lof: combination.sbcLof, lofGeom, lofGeomA: legA.lofGeom, lofGeomB: legB.lofGeom, lofLoc, sbcModifier,
+    legA, legB, location: Object.freeze({ lofLoc, endA: locA, endB: locB }), combination,
+    actions: buildSbcRequiredActions(combination.sbcLof, input),
+    authority: Object.freeze({ engineeringAuthority: 'EI_AVIFF_2E_T3_SCREENING', screeningAuthority: 'AUTHORIZED', designAuthority: false, fitOnlyAccepted: false }),
+  });
+}
+
 export function calculateSbcType2(input = {}) {
   try {
     if (input.hasIntermediateSupport === true) {
@@ -36,42 +51,9 @@ export function calculateSbcType2(input = {}) {
     }
     const legA = evaluateFlowchartT33(buildLegInput(input, input.legA, 'legALengthMm'));
     const legB = evaluateFlowchartT33(buildLegInput(input, input.legB, 'legBLengthMm'));
-    const lofGeom = Math.max(legA.lofGeom, legB.lofGeom);
-
     const locA = evaluateFlowchartT39({ ...input, ...(input.legA ?? {}) });
-    const locB = input.legB?.locationKey || input.legB?.locationKeys
-      ? evaluateFlowchartT39({ ...input, ...input.legB }) : null;
-    const lofLoc = locB ? Math.max(locA.lofLoc, locB.lofLoc) : locA.lofLoc;
-
-    const sbcModifier = Math.min(lofGeom, lofLoc);
-    const combination = combineSbcMainLineAndModifier(locA.mainLine.mainLineLof, sbcModifier);
-    const actions = buildSbcRequiredActions(combination.sbcLof, input);
-
-    return Object.freeze({
-      ok: true,
-      status: 'CALCULATED',
-      methodId: SBC_TYPE2_QUALIFIED_METHOD_ID,
-      flowchart: 'T3-4',
-      sbcType: 'TYPE_2',
-      scopeId: String(input.scopeId ?? input.connectionId ?? '').trim() || null,
-      lof: combination.sbcLof,
-      lofGeom,
-      lofGeomA: legA.lofGeom,
-      lofGeomB: legB.lofGeom,
-      lofLoc,
-      sbcModifier,
-      legA,
-      legB,
-      location: Object.freeze({ lofLoc, endA: locA, endB: locB }),
-      combination,
-      actions,
-      authority: Object.freeze({
-        engineeringAuthority: 'EI_AVIFF_2E_T3_SCREENING',
-        screeningAuthority: 'AUTHORIZED',
-        designAuthority: false,
-        fitOnlyAccepted: false,
-      }),
-    });
+    const locB = input.legB?.locationKey || input.legB?.locationKeys ? evaluateFlowchartT39({ ...input, ...input.legB }) : null;
+    return buildType2Result(input, legA, legB, locA, locB);
   } catch (error) {
     return errorResult(error?.code ?? 'SBC_INPUT_INVALID', String(error?.message || error), input);
   }

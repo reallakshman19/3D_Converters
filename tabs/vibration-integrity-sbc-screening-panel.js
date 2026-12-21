@@ -86,10 +86,35 @@ function renderResult(result) {
     <p>${esc(result.actions?.summary)}</p>`;
 }
 
+function renderSbcEitDetails(state, eitReplay) {
+  return `<details style="margin:10px 0;"><summary><strong>Veridian .eit v5 SBC Replay / Import</strong></summary>
+    <div class="vi-filterbar" style="margin-top:8px;">
+      <label style="flex:1 1 360px;">Paste .eit v5 JSON<textarea class="vi-cell-input" rows="2" data-vi-sbc-eit-text placeholder='{"options":{"version":5},"lines":[...]}'>${esc(state.sbcEitText ?? '')}</textarea></label>
+      <button type="button" class="vi-btn" data-vi-sbc-eit-parse>Import .eit SBC line</button>
+    </div>
+    ${eitReplay ? `<div class="vi-banner"><strong>Veridian .eit imported</strong><span>${esc(eitReplay)}</span></div>` : ''}
+  </details>`;
+}
+
+function renderSbcInputControls(typeId, input) {
+  return `<div class="vi-filterbar">
+    ${selectField('SBC fitting', 'fittingKey', input.fittingKey, FITTING_OPTIONS)}
+    ${renderTypeSpecificFields(typeId, input)}
+    ${field('Valve/flange class', 'valvePressureClass', input.valvePressureClass, 'number', 'ANSI')}
+    ${selectField('Valve configuration', 'valveConfiguration', input.valveConfiguration, [['FLANGE_ONLY', 'Flange only'], ['ONE_VALVE_OR_INTEGRAL_DBB', 'One valve / integral DBB'], ['TWO_OR_MORE_VALVES', 'Two or more valves'], ['ONE_OR_MORE_VALVES', 'One or more valves (>= #900)']])}
+    ${field('Parent pipe schedule', 'parentSchedule', input.parentSchedule)}
+    ${field('SBC min nominal bore', 'sbcMinDiameterIn', input.sbcMinDiameterIn, 'number', 'in')}
+    ${selectField('Parent location (C.1.10)', 'locationKey', input.locationKey, [['MID_SPAN', 'Mid span (0.7)'], ['BEND', 'Near bend +-10D (0.9)'], ['VALVE', 'Near valve +-10D (0.9)'], ['REDUCER', 'Near reducer +-10D (0.9)'], ['TEE', 'Near tee +-10D (0.9)'], ['PARTIALLY_FIXED_SUPPORT', 'Partially fixed +-2D (0.6)'], ['FIXED_SUPPORT', 'Fixed support +-2D (0.1)']])}
+    ${selectField('Main-line status (#429)', 'mainLineStatus', input.mainLineStatus, [['QUALIFIED_ASSESSED', 'Qualified EI main-line assessment'], ['UNKNOWN_OR_STANDALONE_CONSERVATIVE', 'EI T3.1 Unknown / Standalone (1.0)'], ['FIT_ONLY', 'FIT_ONLY (Rejected by #429)']])}
+    ${selectField('Main-line contract', 'mainLineSourceContract', input.mainLineSourceContract, [['QUALIFIED_EI_MAIN_LINE_ASSESSMENT', 'QUALIFIED_EI_MAIN_LINE_ASSESSMENT'], ['FIT_LOF_ONLY', 'FIT_LOF_ONLY (Rejected)']])}
+    ${field('Main-line LOF', 'mainLineLof', input.mainLineLof, 'number')}
+    ${field('Main-line evidence ref', 'mainLineSourceRef', input.mainLineSourceRef)}
+  </div>`;
+}
+
 export function renderSbcScreeningPanel(state = {}, typeId = 'TYPE_1') {
   const input = state.sbcScreenInput ?? {};
   const result = state.sbcScreenResult ?? null;
-  const eitReplay = state.sbcEitImportSummary ?? null;
   return `<section class="vi-card vi-sbc-screening-panel" data-vi-sbc-screening-panel>
     <div class="vi-section-head">
       <div><h3>EI AVIFF 2nd Ed. · ${esc(typeId.replace('_', ' '))} Screening Calculator</h3>
@@ -104,28 +129,10 @@ export function renderSbcScreeningPanel(state = {}, typeId = 'TYPE_1') {
       </div>
     </div>
     <div class="vi-detail-grid" style="align-items:start;">
-      <div class="vi-filterbar">
-        ${selectField('SBC fitting', 'fittingKey', input.fittingKey, FITTING_OPTIONS)}
-        ${renderTypeSpecificFields(typeId, input)}
-        ${field('Valve/flange class', 'valvePressureClass', input.valvePressureClass, 'number', 'ANSI')}
-        ${selectField('Valve configuration', 'valveConfiguration', input.valveConfiguration, [['FLANGE_ONLY', 'Flange only'], ['ONE_VALVE_OR_INTEGRAL_DBB', 'One valve / integral DBB'], ['TWO_OR_MORE_VALVES', 'Two or more valves'], ['ONE_OR_MORE_VALVES', 'One or more valves (>= #900)']])}
-        ${field('Parent pipe schedule', 'parentSchedule', input.parentSchedule)}
-        ${field('SBC min nominal bore', 'sbcMinDiameterIn', input.sbcMinDiameterIn, 'number', 'in')}
-        ${selectField('Parent location (C.1.10)', 'locationKey', input.locationKey, [['MID_SPAN', 'Mid span (0.7)'], ['BEND', 'Near bend +-10D (0.9)'], ['VALVE', 'Near valve +-10D (0.9)'], ['REDUCER', 'Near reducer +-10D (0.9)'], ['TEE', 'Near tee +-10D (0.9)'], ['PARTIALLY_FIXED_SUPPORT', 'Partially fixed +-2D (0.6)'], ['FIXED_SUPPORT', 'Fixed support +-2D (0.1)']])}
-        ${selectField('Main-line status (#429)', 'mainLineStatus', input.mainLineStatus, [['QUALIFIED_ASSESSED', 'Qualified EI main-line assessment'], ['UNKNOWN_OR_STANDALONE_CONSERVATIVE', 'EI T3.1 Unknown / Standalone (1.0)'], ['FIT_ONLY', 'FIT_ONLY (Rejected by #429)']])}
-        ${selectField('Main-line contract', 'mainLineSourceContract', input.mainLineSourceContract, [['QUALIFIED_EI_MAIN_LINE_ASSESSMENT', 'QUALIFIED_EI_MAIN_LINE_ASSESSMENT'], ['FIT_LOF_ONLY', 'FIT_LOF_ONLY (Rejected)']])}
-        ${field('Main-line LOF', 'mainLineLof', input.mainLineLof, 'number')}
-        ${field('Main-line evidence ref', 'mainLineSourceRef', input.mainLineSourceRef)}
-      </div>
+      ${renderSbcInputControls(typeId, input)}
       <div>${renderSbcSvgSchematic(typeId, result)}</div>
     </div>
-    <details style="margin:10px 0;"><summary><strong>Veridian .eit v5 SBC Replay / Import</strong></summary>
-      <div class="vi-filterbar" style="margin-top:8px;">
-        <label style="flex:1 1 360px;">Paste .eit v5 JSON<textarea class="vi-cell-input" rows="2" data-vi-sbc-eit-text placeholder='{"options":{"version":5},"lines":[...]}'>${esc(state.sbcEitText ?? '')}</textarea></label>
-        <button type="button" class="vi-btn" data-vi-sbc-eit-parse>Import .eit SBC line</button>
-      </div>
-      ${eitReplay ? `<div class="vi-banner"><strong>Veridian .eit imported</strong><span>${esc(eitReplay)}</span></div>` : ''}
-    </details>
+    ${renderSbcEitDetails(state, state.sbcEitImportSummary ?? null)}
     ${renderResult(result)}
   </section>`;
 }

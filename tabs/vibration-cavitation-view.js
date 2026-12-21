@@ -3,6 +3,7 @@ function esc(value) {
 }
 
 function fmt(value, digits = 3) {
+  if (value === null || value === undefined || value === '') return '—';
   const num = Number(value);
   return Number.isFinite(num) ? num.toFixed(digits) : '—';
 }
@@ -55,9 +56,38 @@ function renderResultSection(state) {
   </div>`;
 }
 
+function renderCavitationInputGrid(state) {
+  const uLower = String(state.pressureUnit || '').toLowerCase();
+  const showGaugeAtm = uLower === 'barg' || uLower === 'psig' || uLower === 'kpag';
+  return `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;">
+    <label style="display:flex;flex-direction:column;gap:4px;">Source Type<select data-t29-input="pressureDropSource" style="${fieldStyle()}">
+      <option value="VALVE" ${state.pressureDropSource === 'VALVE' ? 'selected' : ''}>VALVE (FL² rule)</option>
+      <option value="RESTRICTION" ${state.pressureDropSource === 'RESTRICTION' ? 'selected' : ''}>RESTRICTION (P1 - Pv)</option>
+    </select></label>
+    <label style="display:flex;flex-direction:column;gap:4px;">Valve Type (T2.9.2)<select data-t29-input="valveType" style="${fieldStyle()}">
+      <option value="Globe" ${state.valveType === 'Globe' ? 'selected' : ''}>Globe (FL = 0.90)</option>
+      <option value="Butterfly" ${state.valveType === 'Butterfly' ? 'selected' : ''}>Butterfly (FL = 0.62)</option>
+      <option value="Ball" ${state.valveType === 'Ball' ? 'selected' : ''}>Ball (FL = 0.60)</option>
+      <option value="Gate" ${state.valveType === 'Gate' ? 'selected' : ''}>Gate (FL = 0.60)</option>
+    </select></label>
+    <label style="display:flex;flex-direction:column;gap:4px;">Unit<select data-t29-input="pressureUnit" style="${fieldStyle()}">
+      <option value="bara" ${state.pressureUnit === 'bara' ? 'selected' : ''}>bara</option>
+      <option value="barg" ${state.pressureUnit === 'barg' ? 'selected' : ''}>barg (+ Patm)</option>
+      <option value="kPag" ${state.pressureUnit === 'kPag' ? 'selected' : ''}>kPag (+ Patm)</option>
+      <option value="psig" ${state.pressureUnit === 'psig' ? 'selected' : ''}>psig (+ Patm)</option>
+      <option value="Pa" ${state.pressureUnit === 'Pa' ? 'selected' : ''}>Pa (abs)</option>
+      <option value="kPa" ${state.pressureUnit === 'kPa' ? 'selected' : ''}>kPa (abs)</option>
+      <option value="psia" ${state.pressureUnit === 'psia' ? 'selected' : ''}>psia</option>
+    </select></label>
+    <label style="display:flex;flex-direction:column;gap:4px;">P1 Upstream <input data-t29-input="upstreamPressure" value="${esc(state.upstreamPressure)}" style="${fieldStyle()}" /></label>
+    <label style="display:flex;flex-direction:column;gap:4px;">P2 Downstream <input data-t29-input="downstreamPressure" value="${esc(state.downstreamPressure)}" style="${fieldStyle()}" /></label>
+    <label style="display:flex;flex-direction:column;gap:4px;">Pv Vapour Pressure <input data-t29-input="vapourPressure" value="${esc(state.vapourPressure)}" style="${fieldStyle()}" /></label>
+    ${showGaugeAtm ? `<label style="display:flex;flex-direction:column;gap:4px;">Patm (bara) <input data-t29-input="atmosphericPressure" value="${esc(state.atmosphericPressure)}" style="${fieldStyle()}" /></label>` : ''}
+  </div>`;
+}
+
 export function buildCavitationWorkspaceHtml(state, presets) {
   const presetBtns = presets.map((p) => `<button type="button" class="engineering-console-btn" data-t29-preset="${esc(p.id)}">${esc(p.label)}</button>`).join('');
-  const showGaugeAtm = state.pressureUnit === 'barg' || state.pressureUnit === 'psig';
   return `<div style="display:flex;flex-direction:column;gap:10px;">
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;">
       <h3 style="margin:0;">EI AVIFF 2nd Ed. Module T2.9 Cavitation &amp; Flashing Screening</h3>
@@ -70,35 +100,7 @@ export function buildCavitationWorkspaceHtml(state, presets) {
       <span style="align-self:center;font-size:13px;color:#cbd5e1;">Benchmarks / .eit Replay:</span>
       ${presetBtns}
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;">
-      <label style="display:flex;flex-direction:column;gap:4px;">Source Type
-        <select data-t29-input="pressureDropSource" style="${fieldStyle()}">
-          <option value="VALVE" ${state.pressureDropSource === 'VALVE' ? 'selected' : ''}>VALVE (FL² rule)</option>
-          <option value="RESTRICTION" ${state.pressureDropSource === 'RESTRICTION' ? 'selected' : ''}>RESTRICTION (P1 - Pv)</option>
-        </select>
-      </label>
-      <label style="display:flex;flex-direction:column;gap:4px;">Valve Type (T2.9.2)
-        <select data-t29-input="valveType" style="${fieldStyle()}">
-          <option value="Globe" ${state.valveType === 'Globe' ? 'selected' : ''}>Globe (FL = 0.90)</option>
-          <option value="Butterfly" ${state.valveType === 'Butterfly' ? 'selected' : ''}>Butterfly (FL = 0.62)</option>
-          <option value="Ball" ${state.valveType === 'Ball' ? 'selected' : ''}>Ball (FL = 0.60)</option>
-          <option value="Gate" ${state.valveType === 'Gate' ? 'selected' : ''}>Gate (FL = 0.60)</option>
-        </select>
-      </label>
-      <label style="display:flex;flex-direction:column;gap:4px;">Unit
-        <select data-t29-input="pressureUnit" style="${fieldStyle()}">
-          <option value="bara" ${state.pressureUnit === 'bara' ? 'selected' : ''}>bara</option>
-          <option value="barg" ${state.pressureUnit === 'barg' ? 'selected' : ''}>barg (+ Patm)</option>
-          <option value="Pa" ${state.pressureUnit === 'Pa' ? 'selected' : ''}>Pa (abs)</option>
-          <option value="kPa" ${state.pressureUnit === 'kPa' ? 'selected' : ''}>kPa (abs)</option>
-          <option value="psia" ${state.pressureUnit === 'psia' ? 'selected' : ''}>psia</option>
-        </select>
-      </label>
-      <label style="display:flex;flex-direction:column;gap:4px;">P1 Upstream <input data-t29-input="upstreamPressure" value="${esc(state.upstreamPressure)}" style="${fieldStyle()}" /></label>
-      <label style="display:flex;flex-direction:column;gap:4px;">P2 Downstream <input data-t29-input="downstreamPressure" value="${esc(state.downstreamPressure)}" style="${fieldStyle()}" /></label>
-      <label style="display:flex;flex-direction:column;gap:4px;">Pv Vapour Pressure <input data-t29-input="vapourPressure" value="${esc(state.vapourPressure)}" style="${fieldStyle()}" /></label>
-      ${showGaugeAtm ? `<label style="display:flex;flex-direction:column;gap:4px;">Patm (bara) <input data-t29-input="atmosphericPressure" value="${esc(state.atmosphericPressure)}" style="${fieldStyle()}" /></label>` : ''}
-    </div>
+    ${renderCavitationInputGrid(state)}
     ${state.error ? `<div data-t29-error style="color:#f87171;padding:6px 10px;border:1px solid #f87171;border-radius:6px;">${esc(state.error)}</div>` : ''}
     ${renderResultSection(state)}
   </div>`;

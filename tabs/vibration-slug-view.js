@@ -3,6 +3,7 @@ function esc(value) {
 }
 
 function fmt(value, digits = 2) {
+  if (value === null || value === undefined || value === '') return '—';
   const num = Number(value);
   return Number.isFinite(num) ? num.toFixed(digits) : '—';
 }
@@ -61,11 +62,8 @@ function renderWaveTable(result) {
   </table></div>`;
 }
 
-export function buildSlugWorkspaceHtml(state, presets) {
-  const btns = presets.map((p) => `<button type="button" class="engineering-console-btn" data-slug-preset="${esc(p.id)}">${esc(p.label)}</button>`).join('');
-  const o = state.result?.outputs;
-  const isSingle = state.mode === 'SINGLE_ELBOW_MOMENTUM';
-  const bendRows = state.bends.map((b, i) => `<tr>
+function renderBendInputs(bends) {
+  const rows = bends.map((b, i) => `<tr>
     <td><input data-slug-bend="${i}" data-field="nodeNo" value="${esc(b.nodeNo)}" style="${fieldStyle('width:64px;')}"/></td>
     <td><input data-slug-bend="${i}" data-field="outsideDiameterMm" value="${esc(b.outsideDiameterMm)}" style="${fieldStyle('width:76px;')}"/></td>
     <td><input data-slug-bend="${i}" data-field="wallThicknessMm" value="${esc(b.wallThicknessMm)}" style="${fieldStyle('width:70px;')}"/></td>
@@ -74,6 +72,32 @@ export function buildSlugWorkspaceHtml(state, presets) {
     <td><input data-slug-bend="${i}" data-field="bendAngleDeg" value="${esc(b.bendAngleDeg)}" style="${fieldStyle('width:64px;')}"/></td>
     <td><button type="button" class="engineering-console-btn" data-slug-remove="${i}">Remove</button></td>
   </tr>`).join('');
+  return `<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:13px;">
+    <thead><tr><th align="left">Node</th><th align="left">OD (mm)</th><th align="left">WT (mm)</th><th align="left">Tan/Tan (mm)</th><th align="left">Radius</th><th align="left">Angle</th><th></th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table></div>`;
+}
+
+function renderSlugResultBox(state) {
+  const o = state.result?.outputs;
+  if (!o) return '';
+  const dlfLabel = o.mode === 'SINGLE_ELBOW_MOMENTUM' ? 'Elbow DLF' : 'SDOF DLF';
+  const spanLabel = o.totalDurationMs === null || o.totalDurationMs === undefined ? '—' : `${fmt(o.totalDurationMs, 1)} ms`;
+  return `<div data-slug-result style="padding:12px;border:1px solid #38bdf8;border-radius:8px;background:rgba(15,23,42,.55);">
+    <div style="display:flex;flex-wrap:wrap;gap:14px;">
+      <span><strong>Peak Force:</strong> <span data-slug-peak style="color:#38bdf8;font-weight:700;">${fmt(o.maxTotalForceKn, 3)}</span> kN</span>
+      <span><strong>${dlfLabel}:</strong> <span data-slug-dlf>${fmt(o.dlfMax, 3)}</span> (${esc(o.dlfRegime)})</span>
+      <span><strong>Span:</strong> ${spanLabel}</span>
+    </div>
+    ${renderWaveTable(state.result)}
+    ${renderSlugPulseSvg(state.result)}
+  </div>`;
+}
+
+export function buildSlugWorkspaceHtml(state, presets) {
+  const btns = presets.map((p) => `<button type="button" class="engineering-console-btn" data-slug-preset="${esc(p.id)}">${esc(p.label)}</button>`).join('');
+  const o = state.result?.outputs;
+  const isSingle = state.mode === 'SINGLE_ELBOW_MOMENTUM';
   return `<div style="display:flex;flex-direction:column;gap:10px;">
     <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;">
       <h3 style="margin:0;">Slug Load Time History &amp; CAESAR II THA Pulse Workbench</h3>
@@ -98,19 +122,8 @@ export function buildSlugWorkspaceHtml(state, presets) {
         : `<label style="display:flex;flex-direction:column;gap:4px;">Slug Length (m)<input data-slug-param="slugLengthM" value="${esc(state.slugLengthM)}" style="${fieldStyle('width:100%;')}"/></label>
            <label style="display:flex;flex-direction:column;gap:4px;">Span fn (Hz)<input data-slug-param="naturalFrequencyHz" value="${esc(state.naturalFrequencyHz)}" style="${fieldStyle('width:100%;')}"/></label>`}
     </div>
-    ${isSingle ? '' : `<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:13px;">
-      <thead><tr><th align="left">Node</th><th align="left">OD (mm)</th><th align="left">WT (mm)</th><th align="left">Tan/Tan (mm)</th><th align="left">Radius</th><th align="left">Angle</th><th></th></tr></thead>
-      <tbody>${bendRows}</tbody>
-    </table></div>`}
+    ${isSingle ? '' : renderBendInputs(state.bends)}
     ${state.error ? `<div data-slug-error style="color:#f87171;padding:6px 10px;border:1px solid #f87171;border-radius:6px;">${esc(state.error)}</div>` : ''}
-    ${o ? `<div data-slug-result style="padding:12px;border:1px solid #38bdf8;border-radius:8px;background:rgba(15,23,42,.55);">
-      <div style="display:flex;flex-wrap:wrap;gap:14px;">
-        <span><strong>Peak Force:</strong> <span data-slug-peak style="color:#38bdf8;font-weight:700;">${fmt(o.maxTotalForceKn, 3)}</span> kN</span>
-        <span><strong>SDOF DLF:</strong> <span data-slug-dlf>${fmt(o.dlfMax, 3)}</span> (${esc(o.dlfRegime)})</span>
-        <span><strong>Span:</strong> ${fmt(o.totalDurationMs, 1)} ms</span>
-      </div>
-      ${renderWaveTable(state.result)}
-      ${renderSlugPulseSvg(state.result)}
-    </div>` : ''}
+    ${renderSlugResultBox(state)}
   </div>`;
 }

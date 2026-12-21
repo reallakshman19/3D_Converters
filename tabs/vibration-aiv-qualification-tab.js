@@ -40,168 +40,107 @@ function facilityLinkStatusHtml(state) {
   return `<section class="aivq-card aivq-banner is-warning"><strong>FACILITY LINK BLOCKED</strong><span>${esc(state.facilityScenarioHandoffStatus ?? 'UNKNOWN')} · ${esc(state.facilityScenarioHandoffErrorCode ?? 'AIV_FACILITY_SCENARIO_HANDOFF_NOT_CURRENT')}. Linked AIV execution is blocked until a current governed facility scenario handoff is supplied.</span></section>`;
 }
 
+function showAivCanvasError(container, state, error) {
+  state.canvasError = String(error?.message || error);
+  const canvasCard = container.querySelector('.aiv-canvas-card');
+  const documentRef = container.ownerDocument ?? globalThis.document;
+  if (!canvasCard || !documentRef?.createElement) return;
+  const banner = documentRef.createElement('div');
+  banner.className = 'aivq-banner is-warning';
+  banner.dataset.aivCanvasError = 'true';
+  banner.textContent = `Canvas unavailable: ${state.canvasError}. Engineering tables and screening controls remain authoritative and usable.`;
+  canvasCard.prepend(banner);
+}
+
+function handleAivWorkspaceClick(ctx, event) {
+  if (event.target.closest('[data-aiv-network-editor]') || ctx.tableActions.handleTableClick(event)) return;
+  const row = event.target.closest('[data-aiv-row]');
+  if (row) { ctx.state.selectedRowKey = row.dataset.aivRow; ctx.render(); return; }
+  const action = event.target.closest('[data-aiv-action]')?.dataset.aivAction;
+  if (ctx.inventoryCompletenessController.handleAction(action, event.target) || ctx.assumptionAcceptanceController.handleAction(action)) return;
+  const actions = {
+    'detach-generated-tables': () => ctx.tableActions.detachGeneratedTables(),
+    'apply-master-data': () => ctx.masterDbController.apply(),
+    'load-mock-flare-network': () => loadAivSmallFlareMock(ctx.state, ctx.applyFlareNetwork),
+    'load-d23-benchmark': () => ctx.datasetLoader.loadBenchmark(),
+    'source-template': () => downloadAivText(createAivSourceCsvTemplate(), 'aiv-sources-v2.csv'),
+    'assessment-template': () => downloadAivText(createAivAssessmentCsvTemplate(), 'aiv-assessments-v1.csv'),
+    'relationship-template': () => downloadAivText(createAivSourceAssessmentCsvTemplate(), 'aiv-source-assessment-v1.csv'),
+    'check-readiness': () => ctx.execution.checkReadiness(),
+    'run-screening': () => ctx.execution.runScreening(),
+    'export-d23-validation': () => ctx.execution.exportValidatedBenchmark(),
+    'export-screening-result': () => ctx.execution.exportScreeningResult(),
+    'export-eit': () => ctx.execution.exportEit(),
+    'reset-assumptions': () => ctx.resetAssumptions(),
+  };
+  actions[action]?.();
+}
+
+function handleAivWorkspaceChange(ctx, event) {
+  if (event.target.closest('[data-aiv-network-editor]')) return;
+  const assumptionPath = event.target.dataset.aivAssumption;
+  if (assumptionPath) {
+    try {
+      ctx.state.assumptionProfile = updateAivAssumptionProfile(ctx.state.assumptionProfile, assumptionPath, event.target.value);
+      ctx.state.assumptionProfileModified = true; markAivEngineeringInputChanged(ctx.state);
+      ctx.execution.clearReadiness(); ctx.state.error = null;
+    } catch (error) { ctx.state.error = String(error?.message || error); }
+    ctx.render(); return;
+  }
+  const target = event.target.dataset.aivFile;
+  if (target) { const f = event.target.files?.[0]; if (f) ctx.datasetLoader.loadFile(target, f); return; }
+  ctx.tableActions.handleTableChange(event);
+}
+
+function createAivWorkspaceControllers(container, state, render, applyFlareNetwork, applyPresentation) {
+  const execution = createAivExecutionActions({ state, render, downloadText: downloadAivText });
+  const masterDbController = createAivMasterDbController({ state, render, clearReadiness: execution.clearReadiness, onEngineeringInputsChanged: () => markAivEngineeringInputChanged(state) });
+  const datasetLoader = createAivDatasetLoader({ state, render, clearReadiness: execution.clearReadiness, clearMasterResolution: () => masterDbController.clearResolution({ clearDerivedValues: true }), onDatasetLoaded: () => masterDbController.apply({ silent: true }) });
+  let tableActions = null;
+  const canvasController = createAivUnifiedCanvasController(container, {
+    getNetwork: () => state.flareNetwork, onNetworkChange: applyFlareNetwork, onPresentationChange: applyPresentation,
+    onCreateRelationship: (input) => tableActions.createCanvasRelationship(input),
+    onDeleteRelationship: (input) => tableActions.deleteCanvasRelationship(input),
+    onSelectionChange: (sel) => { state.selectedCanvasKey = sel?.selectionKey ?? null; const host = container.querySelector('[data-aiv-canvas-selected-detail-host]'); if (host) host.innerHTML = renderAivUnifiedCanvasSelectedDetailHtml(state, state.selectedCanvasKey); },
+    onFieldCommit: (fieldKey) => { state.lastCommittedAivFieldKey = fieldKey || null; },
+    onError: (error) => { const message = String(error?.message || error); state.canvasActionError = message; state.error = message; render(); },
+  });
+  tableActions = createAivTableActions({ container, state, render, execution, datasetLoader, masterDbController });
+  return {
+    execution, masterDbController, datasetLoader, tableActions, canvasController,
+    canvasExportController: createAivCanvasExportController(container, { getState: () => state, getLayout: () => canvasController.getLayout() }),
+    assumptionAcceptanceController: createAivAssumptionAcceptanceController({ state, render, container }),
+    inventoryCompletenessController: createAivInventoryCompletenessController({ state, render, container }),
+  };
+}
+
 export function renderAivQualificationWorkspace(container, options = {}) {
   ensureAivQualificationStylesheet();
   const state = createInitialAivQualificationState(options);
-  let tableActions = null;
-  const canvasController = createAivUnifiedCanvasController(container, {
-    getNetwork: () => state.flareNetwork,
-    onNetworkChange: applyFlareNetwork,
-    onPresentationChange: applyFlareNetworkPresentation,
-    onCreateRelationship: (input) => tableActions.createCanvasRelationship(input),
-    onDeleteRelationship: (input) => tableActions.deleteCanvasRelationship(input),
-    onSelectionChange: updateCanvasSelectionDetail,
-    onFieldCommit: (fieldKey) => { state.lastCommittedAivFieldKey = fieldKey || null; },
-    onError: (error) => {
-      const message = String(error?.message || error);
-      state.canvasActionError = message;
-      state.error = message;
-      render();
-    },
-  });
-  const canvasExportController = createAivCanvasExportController(container, {
-    getState: () => state,
-    getLayout: () => canvasController.getLayout(),
-  });
-  const execution = createAivExecutionActions({ state, render, downloadText: downloadAivText });
-  const assumptionAcceptanceController = createAivAssumptionAcceptanceController({ state, render, container });
-  const inventoryCompletenessController = createAivInventoryCompletenessController({ state, render, container });
-  const masterDbController = createAivMasterDbController({
-    state,
-    render,
-    clearReadiness: execution.clearReadiness,
-    onEngineeringInputsChanged: () => markAivEngineeringInputChanged(state),
-  });
-  const datasetLoader = createAivDatasetLoader({
-    state, render, clearReadiness: execution.clearReadiness,
-    clearMasterResolution: () => masterDbController.clearResolution({ clearDerivedValues: true }),
-    onDatasetLoaded: () => masterDbController.apply({ silent: true }),
-  });
-  tableActions = createAivTableActions({ container, state, render, execution, datasetLoader, masterDbController });
-
-  function showCanvasError(error) {
-    state.canvasError = String(error?.message || error);
-    const canvasCard = container.querySelector('.aiv-canvas-card');
-    const documentRef = container.ownerDocument ?? globalThis.document;
-    if (!canvasCard || !documentRef?.createElement) return;
-    const banner = documentRef.createElement('div');
-    banner.className = 'aivq-banner is-warning';
-    banner.dataset.aivCanvasError = 'true';
-    banner.textContent = `Canvas unavailable: ${state.canvasError}. Engineering tables and screening controls remain authoritative and usable.`;
-    canvasCard.prepend(banner);
-  }
-
-  let rendering = false;
-
-  function render() {
+  let ctrl = null, rendering = false;
+  const render = () => {
     if (state.destroyed || rendering) return;
     rendering = true;
     try {
-      const doc = container.ownerDocument ?? globalThis.document;
-      const active = doc?.activeElement ?? null;
+      const doc = container.ownerDocument ?? globalThis.document, active = doc?.activeElement ?? null;
       const uiContext = captureAivUiContext(container, active);
       if (active && active !== doc?.body && container.contains?.(active)) active.blur?.();
-      state.canvasError = null;
-      container.innerHTML = renderAivQualificationWorkspaceHtml(state);
+      state.canvasError = null; container.innerHTML = renderAivQualificationWorkspaceHtml(state);
       container.querySelector('.aivq-header')?.insertAdjacentHTML('afterend', facilityLinkStatusHtml(state));
-      try { canvasController.sync(); } catch (error) { showCanvasError(error); }
-      canvasExportController.sync();
-      restoreAivUiContext(container, uiContext);
-    } finally {
-      rendering = false;
-    }
-  }
-
-  function updateCanvasSelectionDetail(selection) {
-    state.selectedCanvasKey = selection?.selectionKey ?? null;
-    const host = container.querySelector('[data-aiv-canvas-selected-detail-host]');
-    if (host) host.innerHTML = renderAivUnifiedCanvasSelectedDetailHtml(state, state.selectedCanvasKey);
-  }
-
-  function applyFlareNetworkPresentation(network) {
-    state.canvasActionError = null;
-    applyAivFlareNetworkPresentationState(state, network);
-    render();
-  }
-
-  function applyFlareNetwork(network, options = {}) {
-    const { selection, ...commitOptions } = options ?? {};
-    if (selection !== undefined) state.selectedCanvasKey = selection?.selectionKey ?? null;
-    state.canvasActionError = null;
-    datasetLoader.applyFlareNetwork(network, commitOptions);
-  }
-
-  function resetAssumptions() {
-    state.assumptionProfile = AIV_DEFAULT_ASSUMPTION_PROFILE;
-    state.assumptionProfileModified = false;
-    markAivEngineeringInputChanged(state);
-    execution.clearReadiness();
-    state.error = null;
-    render();
-  }
-
-  function onClick(event) {
-    if (event.target.closest('[data-aiv-network-editor]')) return;
-    if (tableActions.handleTableClick(event)) return;
-    const row = event.target.closest('[data-aiv-row]');
-    if (row) {
-      state.selectedRowKey = row.dataset.aivRow;
-      render();
-      return;
-    }
-    const action = event.target.closest('[data-aiv-action]')?.dataset.aivAction;
-    if (inventoryCompletenessController.handleAction(action, event.target)) return;
-    if (assumptionAcceptanceController.handleAction(action)) return;
-    if (action === 'detach-generated-tables') tableActions.detachGeneratedTables();
-    if (action === 'apply-master-data') masterDbController.apply();
-    if (action === 'load-mock-flare-network') loadAivSmallFlareMock(state, applyFlareNetwork);
-    if (action === 'load-d23-benchmark') datasetLoader.loadBenchmark();
-    if (action === 'source-template') downloadAivText(createAivSourceCsvTemplate(), 'aiv-sources-v2.csv');
-    if (action === 'assessment-template') downloadAivText(createAivAssessmentCsvTemplate(), 'aiv-assessments-v1.csv');
-    if (action === 'relationship-template') downloadAivText(createAivSourceAssessmentCsvTemplate(), 'aiv-source-assessment-v1.csv');
-    if (action === 'check-readiness') execution.checkReadiness();
-    if (action === 'run-screening') execution.runScreening();
-    if (action === 'export-d23-validation') execution.exportValidatedBenchmark();
-    if (action === 'export-screening-result') execution.exportScreeningResult();
-    if (action === 'export-eit') execution.exportEit();
-    if (action === 'reset-assumptions') resetAssumptions();
-  }
-
-  function onChange(event) {
-    if (event.target.closest('[data-aiv-network-editor]')) return;
-    const assumptionPath = event.target.dataset.aivAssumption;
-    if (assumptionPath) {
-      try {
-        state.assumptionProfile = updateAivAssumptionProfile(state.assumptionProfile, assumptionPath, event.target.value);
-        state.assumptionProfileModified = true;
-        markAivEngineeringInputChanged(state);
-        execution.clearReadiness();
-        state.error = null;
-      } catch (error) {
-        state.error = String(error?.message || error);
-      }
-      render();
-      return;
-    }
-    const target = event.target.dataset.aivFile;
-    if (target) {
-      const file = event.target.files?.[0];
-      if (file) datasetLoader.loadFile(target, file);
-      return;
-    }
-    tableActions.handleTableChange(event);
-  }
-
-  container.addEventListener('click', onClick);
-  container.addEventListener('change', onChange);
-  render();
-  masterDbController.loadBundled();
-
-  return () => {
-    state.destroyed = true;
-    canvasExportController.destroy();
-    canvasController.destroy();
-    container.removeEventListener('click', onClick);
-    container.removeEventListener('change', onChange);
+      try { ctrl.canvasController.sync(); } catch (error) { showAivCanvasError(container, state, error); }
+      ctrl.canvasExportController.sync(); restoreAivUiContext(container, uiContext);
+    } finally { rendering = false; }
   };
+  const applyFlareNetwork = (network, opts = {}) => { const { selection, ...commitOptions } = opts ?? {}; if (selection !== undefined) state.selectedCanvasKey = selection?.selectionKey ?? null; state.canvasActionError = null; ctrl.datasetLoader.applyFlareNetwork(network, commitOptions); };
+  const applyPresentation = (network) => { state.canvasActionError = null; applyAivFlareNetworkPresentationState(state, network); render(); };
+  ctrl = createAivWorkspaceControllers(container, state, render, applyFlareNetwork, applyPresentation);
+  const ctx = {
+    state, render, applyFlareNetwork, ...ctrl,
+    resetAssumptions: () => { state.assumptionProfile = AIV_DEFAULT_ASSUMPTION_PROFILE; state.assumptionProfileModified = false; markAivEngineeringInputChanged(state); ctrl.execution.clearReadiness(); state.error = null; render(); },
+  };
+  const onClick = (e) => handleAivWorkspaceClick(ctx, e);
+  const onChange = (e) => handleAivWorkspaceChange(ctx, e);
+  container.addEventListener('click', onClick); container.addEventListener('change', onChange);
+  render(); ctrl.masterDbController.loadBundled();
+  return () => { state.destroyed = true; ctrl.canvasExportController.destroy(); ctrl.canvasController.destroy(); container.removeEventListener('click', onClick); container.removeEventListener('change', onChange); };
 }

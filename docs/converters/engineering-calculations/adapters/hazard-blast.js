@@ -105,6 +105,39 @@ function buildOutputs(result) {
   };
 }
 
+function buildBlastSuccessResult(result, mode) {
+  const screening = mode === 'screening';
+  const warnings = result.warnings.map((code) => ({
+    code,
+    message: 'Sample pressure dataset is BENCHMARK_OR_SAMPLE_ONLY (projectTruth=false); replace with verified facility blast pressures for project engineering.',
+  }));
+  return {
+    ok: true,
+    outputs: buildOutputs(result),
+    intermediates: { parameters: result.parameters, summary: result.summary, zones: result.zones, sampleDataset: result.sampleDataset },
+    checks: buildChecks(result),
+    assessment: {
+      outcome: result.projectTruth ? 'SCREENED_PROJECT_DATA' : 'SAMPLE_ONLY_SCREENING',
+      disposition: screening ? 'SCREENING' : 'BENCHMARK',
+      designAuthority: false, projectTruth: result.projectTruth,
+    },
+    qualification: qualification(mode, !result.projectTruth),
+    applicability: {
+      applicable: true,
+      limitations: [
+        screening ? 'Bounded blast screening authority (designAuthority=false).' : 'Benchmark mode only.',
+        'Equivalent static wind pressure assumes FDLF per DNV-RP-D101 Sec 3.11.2.6 (1.25 default for td/T > 3).',
+      ],
+    },
+    provenance: {
+      domainApi: 'calculateBlastScreening', methodRevision: 'dnv-rp-d101-fpf1-v1',
+      benchmarkSuite: 'Benchmarks/HazardBlast/fpf1-hc009-blast-benchmarks-v1.json',
+    },
+    evidence: { domainResult: result },
+    warnings,
+  };
+}
+
 function calculate(input = {}, runtime = {}) {
   const mode = runtime.options?.qualificationMode;
   const isSample = Boolean(String(input.sampleDatasetId || '').trim());
@@ -127,43 +160,7 @@ function calculate(input = {}, runtime = {}) {
       qualification: qualification(mode, isSample),
     };
   }
-  const screening = mode === 'screening';
-  const warnings = result.warnings.map((code) => ({
-    code,
-    message: 'Sample pressure dataset is BENCHMARK_OR_SAMPLE_ONLY (projectTruth=false); replace with verified facility blast pressures for project engineering.',
-  }));
-  return {
-    ok: true,
-    outputs: buildOutputs(result),
-    intermediates: {
-      parameters: result.parameters,
-      summary: result.summary,
-      zones: result.zones,
-      sampleDataset: result.sampleDataset,
-    },
-    checks: buildChecks(result),
-    assessment: {
-      outcome: result.projectTruth ? 'SCREENED_PROJECT_DATA' : 'SAMPLE_ONLY_SCREENING',
-      disposition: screening ? 'SCREENING' : 'BENCHMARK',
-      designAuthority: false,
-      projectTruth: result.projectTruth,
-    },
-    qualification: qualification(mode, !result.projectTruth),
-    applicability: {
-      applicable: true,
-      limitations: [
-        screening ? 'Bounded blast screening authority (designAuthority=false).' : 'Benchmark mode only.',
-        'Equivalent static wind pressure assumes FDLF per DNV-RP-D101 Sec 3.11.2.6 (1.25 default for td/T > 3).',
-      ],
-    },
-    provenance: {
-      domainApi: 'calculateBlastScreening',
-      methodRevision: 'dnv-rp-d101-fpf1-v1',
-      benchmarkSuite: 'Benchmarks/HazardBlast/fpf1-hc009-blast-benchmarks-v1.json',
-    },
-    evidence: { domainResult: result },
-    warnings,
-  };
+  return buildBlastSuccessResult(result, mode);
 }
 
 const sampleIds = listBlastSampleDatasets().map((entry) => entry.id);

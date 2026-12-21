@@ -160,27 +160,7 @@ function assessmentOutcome(mode, assessment) {
   return 'INDETERMINATE';
 }
 
-function calculate(input, runtime = {}) {
-  const mode = runtime.options?.qualificationMode;
-  if (!['benchmark', 'screening'].includes(mode)) return blockedByMode(mode);
-  const result = calculateFit(domainInput(input));
-  const currentQualification = qualification(mode);
-  if (!result.ok) {
-    return {
-      ok: false,
-      errors: result.errors.map(engineeringError),
-      qualification: currentQualification,
-      applicability: { applicable: false, limitations: result.applicability?.limitations ?? [] },
-      provenance: {
-        methodSource: FIT_METHOD_SOURCE_BASIS.source,
-        methodSourceBasis: FIT_METHOD_SOURCE_BASIS,
-        sourceWorkbook: FIT_WORKBOOK_SOURCE,
-      },
-    };
-  }
-  if (mode === 'screening' && result.screeningCandidate?.screeningAuthorized !== true) {
-    return blockedScreening(result);
-  }
+function buildFitSuccessResult(result, mode) {
   const assessment = assessFit(result);
   const intermediates = fitIntermediates(result);
   return {
@@ -195,7 +175,7 @@ function calculate(input, runtime = {}) {
       screeningAuthority: mode === 'screening' ? 'AUTHORIZED_BOUNDED' : 'NOT_AUTHORIZED',
       designAuthority: false,
     },
-    qualification: currentQualification,
+    qualification: qualification(mode),
     applicability: { applicable: true, limitations: result.applicability.limitations },
     provenance: {
       domainApi: 'calculateFit',
@@ -209,17 +189,32 @@ function calculate(input, runtime = {}) {
       qualificationBasis: result.qualificationCoverage.qualificationBasis ?? null,
     },
     evidence: {
-      equationIds: result.evidence.equationIds,
-      correlationIds: correlationIds(intermediates),
-      inputResolution: result.evidence.inputResolution,
-      qualificationCoverage: result.qualificationCoverage,
-      screeningCandidate: result.screeningCandidate,
-      methodSource: FIT_METHOD_SOURCE_BASIS.source,
-      sourceWorkbook: FIT_WORKBOOK_SOURCE,
-      domainResult: result,
+      equationIds: result.evidence.equationIds, correlationIds: correlationIds(intermediates),
+      inputResolution: result.evidence.inputResolution, qualificationCoverage: result.qualificationCoverage,
+      screeningCandidate: result.screeningCandidate, methodSource: FIT_METHOD_SOURCE_BASIS.source,
+      sourceWorkbook: FIT_WORKBOOK_SOURCE, domainResult: result,
     },
     warnings: [warning(mode)],
   };
+}
+
+function calculate(input, runtime = {}) {
+  const mode = runtime.options?.qualificationMode;
+  if (!['benchmark', 'screening'].includes(mode)) return blockedByMode(mode);
+  const result = calculateFit(domainInput(input));
+  if (!result.ok) {
+    return {
+      ok: false,
+      errors: result.errors.map(engineeringError),
+      qualification: qualification(mode),
+      applicability: { applicable: false, limitations: result.applicability?.limitations ?? [] },
+      provenance: { methodSource: FIT_METHOD_SOURCE_BASIS.source, methodSourceBasis: FIT_METHOD_SOURCE_BASIS, sourceWorkbook: FIT_WORKBOOK_SOURCE },
+    };
+  }
+  if (mode === 'screening' && result.screeningCandidate?.screeningAuthorized !== true) {
+    return blockedScreening(result);
+  }
+  return buildFitSuccessResult(result, mode);
 }
 
 const inputs = Object.freeze([

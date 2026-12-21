@@ -67,81 +67,96 @@ function computeAcousticAndJoukowsky(rho, kPa, dext, tMm, emlPa, dint, v) {
   return { ok: true, c, pmaxPa, fmaxInitialKn };
 }
 
+const EXTENT_CLOSURE = 'Entire upstream main-line length to next major vessel/2:1 diameter change plus 2 supports downstream.';
+
+function closureEarlyGateResult(branch, lof, ac, vRes, lim) {
+  return Object.freeze({
+    ok: true,
+    methodId: 'VIB.SURGE.MOMENTUM',
+    operationCase: 'LIQUID_CLOSURE',
+    lof,
+    branch,
+    speedOfSoundMS: ac.c,
+    velocityMS: vRes.velocityMS,
+    initialPressureSurgePa: ac.pmaxPa,
+    initialForceKn: ac.fmaxInitialKn,
+    limitForceKn: lim.limitForceKn,
+    extentOfExcitation: EXTENT_CLOSURE,
+  });
+}
+
+function buildDesignExceedsResult(ac, vRes, valveRes, omega, psurgePa, pTotalPa, lim) {
+  return Object.freeze({
+    ok: true,
+    methodId: 'VIB.SURGE.MOMENTUM',
+    operationCase: 'LIQUID_CLOSURE',
+    lof: 1.0,
+    branch: 'PTOTAL_EXCEEDS_PIPING_DESIGN_PRESSURE',
+    speedOfSoundMS: ac.c,
+    velocityMS: vRes.velocityMS,
+    initialPressureSurgePa: ac.pmaxPa,
+    initialForceKn: ac.fmaxInitialKn,
+    phi: valveRes.phi,
+    omega,
+    closureAdjustedSurgePa: psurgePa,
+    pTotalPa,
+    limitForceKn: lim.limitForceKn,
+    valveType: valveRes.valveLabel,
+    closureTimeS: valveRes.tcloseS,
+    extentOfExcitation: EXTENT_CLOSURE,
+  });
+}
+
+function buildAdjustedClosureResult(ac, vRes, valveRes, lim, omega, psurgePa, pTotalPa, suddenClosureThresholdS, isSuddenClosure, rawPsurgePa) {
+  const closureAdjustedForceKn = (psurgePa * Math.PI * (lim.insideDiameterMm ** 2)) / 4e9;
+  const branch = isSuddenClosure ? 'SUDDEN_CLOSURE_JOUKOWSKY_LOF'
+    : rawPsurgePa > ac.pmaxPa ? 'JOUKOWSKY_CAPPED_CLOSURE_LOF' : 'CLOSURE_TIME_ADJUSTED_LOF';
+  return Object.freeze({
+    ok: true, methodId: 'VIB.SURGE.MOMENTUM', operationCase: 'LIQUID_CLOSURE', branch,
+    speedOfSoundMS: ac.c, velocityMS: vRes.velocityMS, initialPressureSurgePa: ac.pmaxPa, initialForceKn: ac.fmaxInitialKn,
+    valveType: valveRes.valveLabel, closureTimeS: valveRes.tcloseS, assumedUnknownValveDefaults: valveRes.assumedUnknown,
+    suddenClosureThresholdS, suddenClosureApplied: isSuddenClosure, joukowskyCapped: isSuddenClosure || rawPsurgePa > ac.pmaxPa,
+    phi: valveRes.phi, omega, closureAdjustedSurgePa: psurgePa, pTotalPa,
+    peakForceKn: closureAdjustedForceKn, psi: lim.psi, theta: lim.theta, limitForceKn: lim.limitForceKn,
+    lof: closureAdjustedForceKn / lim.limitForceKn, extentOfExcitation: EXTENT_CLOSURE,
+  });
+}
+
+function buildClosureSurgeOutput(input, lup, p1Pa, rho, ac, vRes, lim, valveRes) {
+  const omega = (rho * vRes.velocityMS * lup * valveRes.phi) / p1Pa;
+  const suddenClosureThresholdS = (2 * lup) / ac.c;
+  const isSuddenClosure = valveRes.tcloseS <= suddenClosureThresholdS;
+  const rawPsurgePa = p1Pa * ((omega ** 2) / 2 + (omega ** 2) * Math.sqrt(0.25 + 1 / (omega ** 2)));
+  const psurgePa = isSuddenClosure ? ac.pmaxPa : Math.min(ac.pmaxPa, rawPsurgePa);
+  const isDownstreamPump = Boolean(input.isDownstreamOfPump);
+  const pShutInPa = isDownstreamPump ? Number(input.pumpShutInPressurePa) : null;
+  if (isDownstreamPump && !(pShutInPa >= 0)) {
+    return Object.freeze({ ok: false, errors: [{ code: 'T28_PUMP_SHUT_IN_REQUIRED', message: 'pumpShutInPressurePa is required when valve is downstream of a pump.' }] });
+  }
+  const pDesignPa = input.designPressurePa !== undefined && input.designPressurePa !== null && input.designPressurePa !== '' ? Number(input.designPressurePa) : null;
+  const pTotalPa = isDownstreamPump ? (psurgePa + pShutInPa - p1Pa) : psurgePa;
+  if (pDesignPa !== null && pTotalPa > pDesignPa) {
+    return buildDesignExceedsResult(ac, vRes, valveRes, omega, psurgePa, pTotalPa, lim);
+  }
+  return buildAdjustedClosureResult(ac, vRes, valveRes, lim, omega, psurgePa, pTotalPa, suddenClosureThresholdS, isSuddenClosure, rawPsurgePa);
+}
+
 export function calculateLiquidValveClosure(input = {}) {
   const lim = calculateTransientLimitForce(input);
   if (!lim.ok) return Object.freeze({ ok: false, errors: [lim] });
   const vRes = resolveVelocity(input, lim.insideDiameterMm);
   if (!vRes.ok) return Object.freeze({ ok: false, errors: [vRes] });
-
   const rho = Number(input.densityKgM3);
   const ac = computeAcousticAndJoukowsky(rho, Number(input.bulkModulusPa), Number(input.outsideDiameterMm), Number(input.wallThicknessMm), Number(input.youngsModulusPa), lim.insideDiameterMm, vRes.velocityMS);
   if (!ac.ok) return Object.freeze({ ok: false, errors: [ac] });
-
   const lup = Number(input.upstreamLengthM);
   const p1Pa = Number(input.upstreamPressurePa);
   if (!(lup > 0) || !(p1Pa > 0)) {
     return Object.freeze({ ok: false, errors: [{ code: 'T28_INVALID_UPSTREAM_STATE', message: 'upstreamLengthM and upstreamPressurePa must be strictly positive.' }] });
   }
-  if (lup > 100) {
-    return Object.freeze({
-      ok: true, methodId: 'VIB.SURGE.MOMENTUM', operationCase: 'LIQUID_CLOSURE', lof: 1.0,
-      branch: 'UPSTREAM_LENGTH_GT_100M_DETAILED_SURGE', speedOfSoundMS: ac.c, velocityMS: vRes.velocityMS,
-      initialPressureSurgePa: ac.pmaxPa, initialForceKn: ac.fmaxInitialKn, limitForceKn: lim.limitForceKn,
-      extentOfExcitation: 'Entire upstream main-line length to next major vessel/2:1 diameter change plus 2 supports downstream.',
-    });
-  }
-  if (ac.fmaxInitialKn < 1) {
-    return Object.freeze({
-      ok: true, methodId: 'VIB.SURGE.MOMENTUM', operationCase: 'LIQUID_CLOSURE', lof: 0.0,
-      branch: 'INITIAL_FORCE_LT_1KN', speedOfSoundMS: ac.c, velocityMS: vRes.velocityMS,
-      initialPressureSurgePa: ac.pmaxPa, initialForceKn: ac.fmaxInitialKn, limitForceKn: lim.limitForceKn,
-      extentOfExcitation: 'Entire upstream main-line length to next major vessel/2:1 diameter change plus 2 supports downstream.',
-    });
-  }
+  if (lup > 100) return closureEarlyGateResult('UPSTREAM_LENGTH_GT_100M_DETAILED_SURGE', 1.0, ac, vRes, lim);
+  if (ac.fmaxInitialKn < 1) return closureEarlyGateResult('INITIAL_FORCE_LT_1KN', 0.0, ac, vRes, lim);
   const valveRes = resolveValveSpec(input.valveType, input.closureTimeS, Number(input.outsideDiameterMm), Boolean(input.assumeUnknownValveDefaults));
   if (!valveRes.ok) return Object.freeze({ ok: false, errors: [valveRes] });
-
-  const omega = (rho * vRes.velocityMS * lup * valveRes.phi) / p1Pa;
-  const psurgePa = p1Pa * ((omega ** 2) / 2 + (omega ** 2) * Math.sqrt(0.25 + 1 / (omega ** 2)));
-  const isDownstreamPump = Boolean(input.isDownstreamOfPump);
-  const pShutInPa = isDownstreamPump ? Number(input.pumpShutInPressurePa) : null;
-  const pDesignPa = input.designPressurePa !== undefined && input.designPressurePa !== null && input.designPressurePa !== '' ? Number(input.designPressurePa) : null;
-  if (isDownstreamPump && !(pShutInPa >= 0)) {
-    return Object.freeze({ ok: false, errors: [{ code: 'T28_PUMP_SHUT_IN_REQUIRED', message: 'pumpShutInPressurePa is required when valve is downstream of a pump.' }] });
-  }
-  const pTotalPa = isDownstreamPump ? (psurgePa + pShutInPa - p1Pa) : psurgePa;
-  if (pDesignPa !== null && pTotalPa > pDesignPa) {
-    return Object.freeze({
-      ok: true, methodId: 'VIB.SURGE.MOMENTUM', operationCase: 'LIQUID_CLOSURE', lof: 1.0,
-      branch: 'PTOTAL_EXCEEDS_PIPING_DESIGN_PRESSURE', speedOfSoundMS: ac.c, velocityMS: vRes.velocityMS,
-      initialPressureSurgePa: ac.pmaxPa, initialForceKn: ac.fmaxInitialKn, phi: valveRes.phi, omega,
-      closureAdjustedSurgePa: psurgePa, pTotalPa, limitForceKn: lim.limitForceKn, valveType: valveRes.valveLabel, closureTimeS: valveRes.tcloseS,
-      extentOfExcitation: 'Entire upstream main-line length to next major vessel/2:1 diameter change plus 2 supports downstream.',
-    });
-  }
-  const closureAdjustedForceKn = (psurgePa * Math.PI * (lim.insideDiameterMm ** 2)) / 4e9;
-  return Object.freeze({
-    ok: true,
-    methodId: 'VIB.SURGE.MOMENTUM',
-    operationCase: 'LIQUID_CLOSURE',
-    branch: 'CLOSURE_TIME_ADJUSTED_LOF',
-    speedOfSoundMS: ac.c,
-    velocityMS: vRes.velocityMS,
-    initialPressureSurgePa: ac.pmaxPa,
-    initialForceKn: ac.fmaxInitialKn,
-    valveType: valveRes.valveLabel,
-    closureTimeS: valveRes.tcloseS,
-    assumedUnknownValveDefaults: valveRes.assumedUnknown,
-    suddenClosureThresholdS: (2 * lup) / ac.c,
-    phi: valveRes.phi,
-    omega,
-    closureAdjustedSurgePa: psurgePa,
-    pTotalPa,
-    peakForceKn: closureAdjustedForceKn,
-    psi: lim.psi,
-    theta: lim.theta,
-    limitForceKn: lim.limitForceKn,
-    lof: closureAdjustedForceKn / lim.limitForceKn,
-    extentOfExcitation: 'Entire upstream main-line length to next major vessel/2:1 diameter change plus 2 supports downstream.',
-  });
+  return buildClosureSurgeOutput(input, lup, p1Pa, rho, ac, vRes, lim, valveRes);
 }

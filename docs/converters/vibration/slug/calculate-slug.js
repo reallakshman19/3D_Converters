@@ -4,40 +4,11 @@ import { calculateTravelingSlugTimeHistory } from './traveling-wave.js';
 
 export const SLUG_MODES = Object.freeze(['TRAVELING_WAVE_THA', 'SINGLE_ELBOW_MOMENTUM']);
 
-export function calculateSlugTimeHistory(input = {}) {
-  const mode = String(input.mode || (Array.isArray(input.bends) ? 'TRAVELING_WAVE_THA' : 'SINGLE_ELBOW_MOMENTUM')).trim().toUpperCase();
-  if (!SLUG_MODES.includes(mode)) {
-    return Object.freeze({ ok: false, errors: [{ code: 'SLUG_INVALID_MODE', message: `mode must be one of ${SLUG_MODES.join(', ')}.` }] });
-  }
-  if (mode === 'SINGLE_ELBOW_MOMENTUM') {
-    const res = calculateSingleElbowSlugLoad(input);
-    if (!res.ok) return res;
-    return Object.freeze({
-      ...res,
-      mode,
-      maxTotalForceKn: res.resultantKn,
-      sdofEnvelope: null,
-      caesarExportRows: Object.freeze([]),
-    });
-  }
-  const wave = calculateTravelingSlugTimeHistory(input);
-  if (!wave.ok) return wave;
-  const firstBend = wave.bends[0];
-  const fnHz = input.naturalFrequencyHz !== undefined && input.naturalFrequencyHz !== null && input.naturalFrequencyHz !== ''
-    ? Number(input.naturalFrequencyHz)
-    : null;
-  const sdofEnvelope = fnHz > 0
-    ? computeTrapezoidalPulseDlf({
-      rampTimeMs: firstBend.rampTimeMs,
-      fullLoadTimeMs: firstBend.fullLoadTimeMs,
-      naturalFrequencyHz: fnHz,
-      dampingRatio: input.dampingRatio ?? 0.02,
-    })
-    : null;
-  const caesarExportRows = [];
-  for (const bend of wave.bends) {
+function buildCaesarExportRows(bends) {
+  const rows = [];
+  for (const bend of bends) {
     for (const pt of bend.pointsMsForceN) {
-      caesarExportRows.push(Object.freeze({
+      rows.push(Object.freeze({
         bendNo: bend.bendNo,
         nodeNo: bend.nodeNo,
         tMs: Number(pt.tMs.toFixed(4)),
@@ -47,10 +18,28 @@ export function calculateSlugTimeHistory(input = {}) {
       }));
     }
   }
-  return Object.freeze({
-    ...wave,
-    mode,
-    sdofEnvelope,
-    caesarExportRows: Object.freeze(caesarExportRows),
-  });
+  return Object.freeze(rows);
+}
+
+export function calculateSlugTimeHistory(input = {}) {
+  const mode = String(input.mode || (Array.isArray(input.bends) ? 'TRAVELING_WAVE_THA' : 'SINGLE_ELBOW_MOMENTUM')).trim().toUpperCase();
+  if (!SLUG_MODES.includes(mode)) {
+    return Object.freeze({ ok: false, errors: [{ code: 'SLUG_INVALID_MODE', message: `mode must be one of ${SLUG_MODES.join(', ')}.` }] });
+  }
+  if (mode === 'SINGLE_ELBOW_MOMENTUM') {
+    const res = calculateSingleElbowSlugLoad(input);
+    return !res.ok ? res : Object.freeze({ ...res, mode, maxTotalForceKn: res.resultantKn, sdofEnvelope: null, caesarExportRows: Object.freeze([]) });
+  }
+  const wave = calculateTravelingSlugTimeHistory(input);
+  if (!wave.ok) return wave;
+  const firstBend = wave.bends[0];
+  const fnHz = input.naturalFrequencyHz !== undefined && input.naturalFrequencyHz !== null && input.naturalFrequencyHz !== ''
+    ? Number(input.naturalFrequencyHz) : null;
+  const sdofEnvelope = fnHz > 0 ? computeTrapezoidalPulseDlf({
+    rampTimeMs: firstBend.rampTimeMs,
+    fullLoadTimeMs: firstBend.fullLoadTimeMs,
+    naturalFrequencyHz: fnHz,
+    dampingRatio: input.dampingRatio ?? 0.02,
+  }) : null;
+  return Object.freeze({ ...wave, mode, sdofEnvelope, caesarExportRows: buildCaesarExportRows(wave.bends) });
 }

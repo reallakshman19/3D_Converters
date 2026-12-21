@@ -18,7 +18,8 @@ function executeCavitationWorkspace(state) {
     downstreamPressure: state.downstreamPressure,
     vapourPressure: state.vapourPressure,
   };
-  if (state.pressureUnit === 'barg' || state.pressureUnit === 'psig') {
+  const uLower = String(state.pressureUnit || '').toLowerCase();
+  if (uLower === 'barg' || uLower === 'psig' || uLower === 'kpag') {
     inputs.atmosphericPressure = state.atmosphericPressure;
   }
   const res = calculateEngineering({
@@ -44,15 +45,30 @@ function downloadJson(filename, payload) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+function handleCavitationClick(event, state, render) {
+  const presetId = event.target.closest('[data-t29-preset]')?.dataset.t29Preset;
+  if (presetId) {
+    const preset = CAVITATION_PRESETS.find((p) => p.id === presetId);
+    if (preset) {
+      Object.assign(state, preset);
+      executeCavitationWorkspace(state);
+      render();
+    }
+    return;
+  }
+  const action = event.target.closest('[data-t29-action]')?.dataset.t29Action;
+  if (action === 'run') {
+    executeCavitationWorkspace(state);
+    render();
+  } else if (action === 'export-json' && state.result) {
+    downloadJson('cavitation-t29-screening.json', state.result);
+  }
+}
+
 export function renderCavitationWorkspace(container) {
   if (!container) return () => {};
-  const state = {
-    ...CAVITATION_PRESETS[0],
-    result: null,
-    error: null,
-  };
+  const state = { ...CAVITATION_PRESETS[0], result: null, error: null };
   const render = () => { container.innerHTML = buildCavitationWorkspaceHtml(state, CAVITATION_PRESETS); };
-
   const onInput = (event) => {
     const key = event.target.dataset.t29Input;
     if (!key) return;
@@ -60,27 +76,7 @@ export function renderCavitationWorkspace(container) {
     state[key] = event.target.value;
     if (key === 'pressureUnit' && prevUnit !== state.pressureUnit) render();
   };
-
-  const onClick = (event) => {
-    const presetId = event.target.closest('[data-t29-preset]')?.dataset.t29Preset;
-    if (presetId) {
-      const preset = CAVITATION_PRESETS.find((p) => p.id === presetId);
-      if (preset) {
-        Object.assign(state, preset);
-        executeCavitationWorkspace(state);
-        render();
-      }
-      return;
-    }
-    const action = event.target.closest('[data-t29-action]')?.dataset.t29Action;
-    if (action === 'run') {
-      executeCavitationWorkspace(state);
-      render();
-    } else if (action === 'export-json' && state.result) {
-      downloadJson('cavitation-t29-screening.json', state.result);
-    }
-  };
-
+  const onClick = (event) => handleCavitationClick(event, state, render);
   container.addEventListener('input', onInput);
   container.addEventListener('click', onClick);
   executeCavitationWorkspace(state);

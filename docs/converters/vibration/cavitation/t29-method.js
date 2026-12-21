@@ -16,19 +16,21 @@ function toAbsolutePa(rawValue, unit, atmosphericPa, label) {
   if (num === null || Number.isNaN(num)) {
     return { ok: false, code: 'T29_INVALID_PRESSURE', message: `${label} must be a finite number.` };
   }
-  const u = String(unit || 'bara').trim();
-  const isGauge = u === 'barg' || u === 'psig' || u === 'kPag';
-  if (isGauge) {
-    if (!Number.isFinite(atmosphericPa) || atmosphericPa <= 0) {
-      return { ok: false, code: 'T29_GAUGE_REQUIRES_ATM_REF', message: `${label} in gauge unit "${u}" requires explicit positive atmospheric reference pressure.` };
-    }
-    const gaugeBar = convertEngineeringUnit(num, 'pressure', u, 'barg', { pressureReference: 'GAUGE' });
-    return { ok: true, pa: (gaugeBar * 1e5) + atmosphericPa, convertedFromGauge: true };
-  }
-  const absUnit = u === 'bar' ? 'bara' : u === 'psi' ? 'psia' : u;
+  const uRaw = String(unit || 'bara').trim();
+  const uLower = uRaw.toLowerCase();
+  const isGauge = uLower === 'barg' || uLower === 'psig' || uLower === 'kpag';
   try {
-    const pa = convertEngineeringUnit(num, 'pressure', absUnit, 'Pa');
-    return { ok: true, pa, convertedFromGauge: false };
+    if (isGauge) {
+      if (!Number.isFinite(atmosphericPa) || atmosphericPa <= 0) {
+        return { ok: false, code: 'T29_GAUGE_REQUIRES_ATM_REF', message: `${label} in gauge unit "${uRaw}" requires explicit positive atmospheric reference pressure.` };
+      }
+      const gaugeBar = uLower === 'kpag'
+        ? (num / 100)
+        : convertEngineeringUnit(num, 'pressure', uRaw, 'barg', { pressureReference: 'gauge' });
+      return { ok: true, pa: (gaugeBar * 1e5) + atmosphericPa, convertedFromGauge: true };
+    }
+    const absUnit = uLower === 'bar' ? 'bara' : uLower === 'psi' ? 'psia' : uLower === 'kpaa' ? 'kPa' : uRaw;
+    return { ok: true, pa: convertEngineeringUnit(num, 'pressure', absUnit, 'Pa'), convertedFromGauge: false };
   } catch (error) {
     return { ok: false, code: 'INPUT_UNIT_UNSUPPORTED', message: `${label}: ${error.message}` };
   }

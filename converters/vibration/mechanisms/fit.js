@@ -98,6 +98,13 @@ function requestEnvelope(fitDetail) {
   };
 }
 
+function nonEvaluatedBenchmarkComparison(status, benchmark, targetLof, targetBand, actualLof, actualBand, tolerance) {
+  return deepFreeze({
+    status, benchmarkId: benchmark.id ?? null, targetLof, targetBand, actualLof, actualBand,
+    absoluteDelta: null, relativeDelta: null, tolerance, toleranceUnit: 'ABSOLUTE_LOF',
+  });
+}
+
 export function buildFitMechanismBenchmarkComparison({
   benchmark,
   actual,
@@ -109,50 +116,17 @@ export function buildFitMechanismBenchmarkComparison({
   const tolerance = finiteNumber(benchmark.published?.standardLofTolerance);
   const targetBand = benchmark.published?.referenceBand ?? null;
   const actualBand = actual?.referenceBand ?? null;
-
-  if (benchmark.modified) {
-    return deepFreeze({
-      status: 'NOT_APPLICABLE_MODIFIED_INPUTS',
-      benchmarkId: benchmark.id ?? null,
-      targetLof,
-      targetBand,
-      actualLof,
-      actualBand,
-      absoluteDelta: null,
-      relativeDelta: null,
-      tolerance,
-      toleranceUnit: 'ABSOLUTE_LOF',
-    });
-  }
-  if (resultState === 'STALE_RESULT') {
-    return deepFreeze({
-      status: 'STALE_RESULT', benchmarkId: benchmark.id ?? null,
-      targetLof, targetBand, actualLof, actualBand,
-      absoluteDelta: null, relativeDelta: null, tolerance, toleranceUnit: 'ABSOLUTE_LOF',
-    });
-  }
+  if (benchmark.modified) return nonEvaluatedBenchmarkComparison('NOT_APPLICABLE_MODIFIED_INPUTS', benchmark, targetLof, targetBand, actualLof, actualBand, tolerance);
+  if (resultState === 'STALE_RESULT') return nonEvaluatedBenchmarkComparison('STALE_RESULT', benchmark, targetLof, targetBand, actualLof, actualBand, tolerance);
   if (resultState !== 'CURRENT_RESULT' || targetLof === null || actualLof === null || tolerance === null) {
-    return deepFreeze({
-      status: 'NOT_RUN', benchmarkId: benchmark.id ?? null,
-      targetLof, targetBand, actualLof, actualBand,
-      absoluteDelta: null, relativeDelta: null, tolerance, toleranceUnit: 'ABSOLUTE_LOF',
-    });
+    return nonEvaluatedBenchmarkComparison('NOT_RUN', benchmark, targetLof, targetBand, actualLof, actualBand, tolerance);
   }
-
   const absoluteDelta = Math.abs(actualLof - targetLof);
   const relativeDelta = absoluteDelta / Math.max(Math.abs(targetLof), Number.EPSILON);
   const pass = absoluteDelta <= tolerance && actualBand === targetBand;
   return deepFreeze({
-    status: pass ? 'PASS' : 'FAIL',
-    benchmarkId: benchmark.id ?? null,
-    targetLof,
-    targetBand,
-    actualLof,
-    actualBand,
-    absoluteDelta,
-    relativeDelta,
-    tolerance,
-    toleranceUnit: 'ABSOLUTE_LOF',
+    status: pass ? 'PASS' : 'FAIL', benchmarkId: benchmark.id ?? null, targetLof, targetBand,
+    actualLof, actualBand, absoluteDelta, relativeDelta, tolerance, toleranceUnit: 'ABSOLUTE_LOF',
   });
 }
 

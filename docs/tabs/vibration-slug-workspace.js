@@ -17,46 +17,42 @@ const SLUG_PRESETS = Object.freeze([
   Object.freeze({ id: 'ithaca-78', label: 'ITHACA Single Elbow (78 deg)', mode: 'SINGLE_ELBOW_MOMENTUM' }),
 ]);
 
-function executeSlugWorkspace(state) {
-  state.error = null;
-  const inputs = state.mode === 'SINGLE_ELBOW_MOMENTUM'
-    ? {
+function buildSlugInputs(state) {
+  if (state.mode === 'SINGLE_ELBOW_MOMENTUM') {
+    return {
       mode: 'SINGLE_ELBOW_MOMENTUM',
       densityKgM3: Number(state.singleDensityKgM3),
       insideDiameterM: Number(state.insideDiameterM),
       velocityMS: Number(state.singleVelocityMS),
       elbowAngleDeg: Number(state.elbowAngleDeg),
       dynamicFactor: 2.0,
-    }
-    : {
-      mode: 'TRAVELING_WAVE_THA',
-      initialSlugVelocityMS: Number(state.initialSlugVelocityMS),
-      baseOutsideDiameterMm: Number(state.baseOutsideDiameterMm),
-      baseWallThicknessMm: Number(state.baseWallThicknessMm),
-      slugDensityKgM3: Number(state.slugDensityKgM3),
-      slugLengthM: Number(state.slugLengthM),
-      naturalFrequencyHz: Number(state.naturalFrequencyHz),
-      bends: state.bends.map((b, idx) => ({
-        bendNo: idx + 1,
-        nodeNo: b.nodeNo,
-        outsideDiameterMm: Number(b.outsideDiameterMm),
-        wallThicknessMm: Number(b.wallThicknessMm),
-        tanToTanMm: b.tanToTanMm === '' ? null : Number(b.tanToTanMm),
-        bendRadiusMm: Number(b.bendRadiusMm),
-        bendAngleDeg: Number(b.bendAngleDeg),
-      })),
     };
+  }
+  return {
+    mode: 'TRAVELING_WAVE_THA',
+    initialSlugVelocityMS: Number(state.initialSlugVelocityMS),
+    baseOutsideDiameterMm: Number(state.baseOutsideDiameterMm),
+    baseWallThicknessMm: Number(state.baseWallThicknessMm),
+    slugDensityKgM3: Number(state.slugDensityKgM3),
+    slugLengthM: Number(state.slugLengthM),
+    naturalFrequencyHz: Number(state.naturalFrequencyHz),
+    bends: state.bends.map((b, idx) => ({
+      bendNo: idx + 1, nodeNo: b.nodeNo, outsideDiameterMm: Number(b.outsideDiameterMm),
+      wallThicknessMm: Number(b.wallThicknessMm), tanToTanMm: b.tanToTanMm === '' ? null : Number(b.tanToTanMm),
+      bendRadiusMm: Number(b.bendRadiusMm), bendAngleDeg: Number(b.bendAngleDeg),
+    })),
+  };
+}
+
+function executeSlugWorkspace(state) {
+  state.error = null;
   const res = calculateEngineering({
     calculationId: 'VIB.SLUG.TIME_HISTORY',
-    inputs,
+    inputs: buildSlugInputs(state),
     options: { qualificationMode: 'screening', includeEvidence: true },
   });
-  if (!res.ok) {
-    state.result = null;
-    state.error = res.errors?.map((e) => e.message).join('; ') || 'Slug THA failed.';
-    return;
-  }
-  state.result = res;
+  state.result = res.ok ? res : null;
+  if (!res.ok) state.error = res.errors?.map((e) => e.message).join('; ') || 'Slug THA failed.';
 }
 
 function downloadFile(filename, content, mime) {
@@ -88,6 +84,36 @@ function handleSlugAction(action, state, render) {
   }
 }
 
+function updateSlugParam(state, key, value, render) {
+  if (state.mode === 'SINGLE_ELBOW_MOMENTUM' && (key === 'velocityMS' || key === 'densityKgM3')) {
+    state[key === 'velocityMS' ? 'singleVelocityMS' : 'singleDensityKgM3'] = value;
+  } else if (key === 'velocityMS' || key === 'densityKgM3') {
+    state[key === 'velocityMS' ? 'initialSlugVelocityMS' : 'slugDensityKgM3'] = value;
+  } else {
+    state[key] = value;
+    if (key === 'mode') { executeSlugWorkspace(state); render(); }
+  }
+}
+
+function handleSlugClick(event, state, render) {
+  const presetId = event.target.closest('[data-slug-preset]')?.dataset.slugPreset;
+  if (presetId) {
+    const p = SLUG_PRESETS.find((x) => x.id === presetId);
+    if (p) {
+      state.mode = p.mode;
+      if (p.slugLengthM) state.slugLengthM = p.slugLengthM;
+      if (p.bends) state.bends = p.bends.map((b) => ({ ...b }));
+      executeSlugWorkspace(state);
+      render();
+    }
+    return;
+  }
+  const rm = event.target.closest('[data-slug-remove]')?.dataset.slugRemove;
+  if (rm !== undefined) { state.bends.splice(Number(rm), 1); render(); return; }
+  const action = event.target.closest('[data-slug-action]')?.dataset.slugAction;
+  if (action) handleSlugAction(action, state, render);
+}
+
 export function renderSlugWorkspace(container) {
   if (!container) return () => {};
   const state = {
@@ -95,49 +121,16 @@ export function renderSlugWorkspace(container) {
     initialSlugVelocityMS: '86.9', baseOutsideDiameterMm: '219.1', baseWallThicknessMm: '8.18',
     slugDensityKgM3: '33.3', slugLengthM: '100', naturalFrequencyHz: '14',
     singleDensityKgM3: '900', insideDiameterM: '0.35', singleVelocityMS: '20', elbowAngleDeg: '78',
-    bends: BASE_7_BENDS.map((b) => ({ ...b })),
-    result: null, error: null,
+    bends: BASE_7_BENDS.map((b) => ({ ...b })), result: null, error: null,
   };
   const render = () => { container.innerHTML = buildSlugWorkspaceHtml(state, SLUG_PRESETS); };
-
   const onInput = (event) => {
     const p = event.target.dataset.slugParam;
-    if (p) {
-      if (state.mode === 'SINGLE_ELBOW_MOMENTUM' && (p === 'velocityMS' || p === 'densityKgM3')) {
-        state[p === 'velocityMS' ? 'singleVelocityMS' : 'singleDensityKgM3'] = event.target.value;
-      } else if (p === 'velocityMS' || p === 'densityKgM3') {
-        state[p === 'velocityMS' ? 'initialSlugVelocityMS' : 'slugDensityKgM3'] = event.target.value;
-      } else {
-        state[p] = event.target.value;
-        if (p === 'mode') { executeSlugWorkspace(state); render(); }
-      }
-      return;
-    }
+    if (p) { updateSlugParam(state, p, event.target.value, render); return; }
     const idx = event.target.dataset.slugBend;
-    if (idx !== undefined && state.bends[Number(idx)]) {
-      state.bends[Number(idx)][event.target.dataset.field] = event.target.value;
-    }
+    if (idx !== undefined && state.bends[Number(idx)]) state.bends[Number(idx)][event.target.dataset.field] = event.target.value;
   };
-
-  const onClick = (event) => {
-    const presetId = event.target.closest('[data-slug-preset]')?.dataset.slugPreset;
-    if (presetId) {
-      const p = SLUG_PRESETS.find((x) => x.id === presetId);
-      if (p) {
-        state.mode = p.mode;
-        if (p.slugLengthM) state.slugLengthM = p.slugLengthM;
-        if (p.bends) state.bends = p.bends.map((b) => ({ ...b }));
-        executeSlugWorkspace(state);
-        render();
-      }
-      return;
-    }
-    const rm = event.target.closest('[data-slug-remove]')?.dataset.slugRemove;
-    if (rm !== undefined) { state.bends.splice(Number(rm), 1); return render(); }
-    const action = event.target.closest('[data-slug-action]')?.dataset.slugAction;
-    if (action) handleSlugAction(action, state, render);
-  };
-
+  const onClick = (event) => handleSlugClick(event, state, render);
   container.addEventListener('input', onInput);
   container.addEventListener('click', onClick);
   executeSlugWorkspace(state);

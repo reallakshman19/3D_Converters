@@ -101,6 +101,43 @@ test('Flowchart T2-9 reproduces all controlled decision branches, equality bound
   });
   assert.equal(missingAtm.ok, false);
   assert.equal(missingAtm.errors[0].code, 'T29_GAUGE_REQUIRES_ATM_REF');
+
+  for (const upperUnit of ['BARG', 'PSIG', 'kPag']) {
+    const blocked = calculateT29CavitationFlashing({
+      pressureDropSource: 'VALVE', valveType: 'Globe',
+      upstreamPressure: 5.5, downstreamPressure: 1.5, vapourPressure: 1.0, pressureUnit: upperUnit,
+    });
+    assert.equal(blocked.ok, false, upperUnit);
+    assert.equal(blocked.errors[0].code, 'T29_GAUGE_REQUIRES_ATM_REF');
+  }
+
+  const kpagOk = calculateT29CavitationFlashing({
+    pressureDropSource: 'VALVE', valveType: 'Globe',
+    upstreamPressure: 550, downstreamPressure: 150, vapourPressure: 100,
+    pressureUnit: 'kPag', atmosphericPressure: 101.325, atmosphericPressureUnit: 'kPa',
+  });
+  assert.equal(kpagOk.ok, true);
+  assert.equal(kpagOk.regime, 'CAVITATION');
+
+  const badUnit = calculateT29CavitationFlashing({
+    pressureDropSource: 'VALVE', valveType: 'Globe',
+    upstreamPressure: 5, downstreamPressure: 2, vapourPressure: 1, pressureUnit: 'fooBar',
+  });
+  assert.equal(badUnit.ok, false);
+  assert.equal(badUnit.errors[0].code, 'INPUT_UNIT_UNSUPPORTED');
+
+  const vacGauge = calculateEngineering({
+    calculationId: 'VIB.CAVITATION.FLASHING',
+    inputs: {
+      pressureDropSource: 'VALVE', valveType: 'Globe',
+      upstreamPressure: 5.5, downstreamPressure: -0.5, vapourPressure: -0.1,
+      pressureUnit: 'barg', atmosphericPressure: 1.01325,
+    },
+    options: { qualificationMode: 'screening' },
+  });
+  assert.equal(vacGauge.ok, true);
+  assert.equal(vacGauge.outputs.regime, 'FLASHING');
+  assert.equal(vacGauge.outputs.lof, 1.0);
 });
 
 test('Veridian .eit Line 12 caf_data replays exact caf=0 and delta=370980 Pa', () => {

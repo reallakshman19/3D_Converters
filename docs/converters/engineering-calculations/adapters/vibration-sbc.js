@@ -70,6 +70,37 @@ function domainOutputs(res) {
   };
 }
 
+function buildSbcSuccessResult(result, mode) {
+  const screening = mode === 'screening';
+  return {
+    ok: true,
+    outputs: domainOutputs(result),
+    intermediates: {
+      flowchart: result.flowchart, combination: result.combination,
+      firstSpan: result.firstSpan ?? null, subsequentSpans: result.subsequentSpans ?? null,
+    },
+    checks: [],
+    assessment: {
+      outcome: result.actions.band, disposition: screening ? 'SCREENING' : 'BENCHMARK',
+      screeningAuthority: screening ? 'AUTHORIZED_BOUNDED' : 'NOT_AUTHORIZED', designAuthority: false,
+    },
+    qualification: qualification(mode),
+    applicability: {
+      applicable: true,
+      limitations: [screening ? 'Bounded EI T3 screening authority only (designAuthority=false).' : 'Benchmark mode only.', 'FIT-only main-line assessment is not accepted (#429).'],
+    },
+    provenance: {
+      domainApi: 'calculateSbcScreening', methodId: result.methodId, methodRevision: 'ei-aviff2-t3-sbc-screening-v1',
+      flowchart: result.flowchart, reconciliationReceipt: 'ValidationRecords/VibrationMasters/ei-aviff-sbc-t3-controlled-pdf-reconciliation-v1.json',
+    },
+    evidence: { domainResult: result },
+    warnings: screening ? [{
+      code: 'SCREENING_ONLY_NOT_DESIGN_AUTHORITY',
+      message: 'EI AVIFF 2nd Ed. T3 SBC screening only; design authority remains false.',
+    }] : [{ code: 'BENCHMARK_REFERENCE_ONLY', message: 'Running in benchmark mode; does not grant screening authority.' }],
+  };
+}
+
 function calculate(input = {}, runtime = {}) {
   const mode = runtime.options?.qualificationMode;
   if (!['benchmark', 'screening'].includes(mode)) {
@@ -96,47 +127,7 @@ function calculate(input = {}, runtime = {}) {
       evidence: { domainResult: result },
     };
   }
-  const screening = mode === 'screening';
-  return {
-    ok: true,
-    outputs: domainOutputs(result),
-    intermediates: {
-      flowchart: result.flowchart,
-      combination: result.combination,
-      firstSpan: result.firstSpan ?? null,
-      subsequentSpans: result.subsequentSpans ?? null,
-    },
-    checks: [],
-    assessment: {
-      outcome: result.actions.band,
-      disposition: screening ? 'SCREENING' : 'BENCHMARK',
-      screeningAuthority: screening ? 'AUTHORIZED_BOUNDED' : 'NOT_AUTHORIZED',
-      designAuthority: false,
-    },
-    qualification: qualification(mode),
-    applicability: {
-      applicable: true,
-      limitations: [
-        screening ? 'Bounded EI T3 screening authority only (designAuthority=false).' : 'Benchmark mode only.',
-        'FIT-only main-line assessment is not accepted (#429).',
-      ],
-    },
-    provenance: {
-      domainApi: 'calculateSbcScreening',
-      methodId: result.methodId,
-      methodRevision: 'ei-aviff2-t3-sbc-screening-v1',
-      flowchart: result.flowchart,
-      reconciliationReceipt: 'ValidationRecords/VibrationMasters/ei-aviff-sbc-t3-controlled-pdf-reconciliation-v1.json',
-    },
-    evidence: { domainResult: result },
-    warnings: screening ? [{
-      code: 'SCREENING_ONLY_NOT_DESIGN_AUTHORITY',
-      message: 'EI AVIFF 2nd Ed. T3 SBC screening only; design authority remains false.',
-    }] : [{
-      code: 'BENCHMARK_REFERENCE_ONLY',
-      message: 'Running in benchmark mode; does not grant screening authority.',
-    }],
-  };
+  return buildSbcSuccessResult(result, mode);
 }
 
 const inputs = Object.freeze([

@@ -19,12 +19,8 @@ function resolveBendForce(bend, baseCsaMm2, baseVelMS, baseSlugLenM, slugDensity
   const halfAngleRad = (Math.PI / 180) * (angleDeg / 2);
   const totalForceN = 2 * (csaMm2 / 1e6) * slugDensityKgM3 * (velMS ** 2) * Math.sin(halfAngleRad);
   const bhRad = (Math.PI / 180) * ((180 - angleDeg) / 2);
-  const f1N = totalForceN * Math.sin(bhRad);
-  const f2N = totalForceN * Math.cos(bhRad);
-  const tangentLenMm = radiusMm * Math.tan(halfAngleRad);
-  const rampMs = (Math.PI * 2 * radiusMm * (angleDeg / 360)) / velMS;
-  const rawFullMs = (slugLenM / velMS) * 1000 - rampMs;
-  const fullLoadMs = Math.max(0, rawFullMs);
+  const rampTimeMs = (Math.PI * 2 * radiusMm * (angleDeg / 360)) / velMS;
+  const rawFullMs = (slugLenM / velMS) * 1000 - rampTimeMs;
   return {
     ok: true,
     bendNo: bend.bendNo ?? 1,
@@ -37,23 +33,40 @@ function resolveBendForce(bend, baseCsaMm2, baseVelMS, baseSlugLenM, slugDensity
     csaMm2,
     velocityMS: velMS,
     effectiveSlugLengthM: slugLenM,
-    tangentLengthMm: tangentLenMm,
+    tangentLengthMm: radiusMm * Math.tan(halfAngleRad),
     totalForceN,
-    comp1ForceN: f1N,
-    comp2ForceN: f2N,
-    rampTimeMs: rampMs,
-    fullLoadTimeMs: fullLoadMs,
+    comp1ForceN: totalForceN * Math.sin(bhRad),
+    comp2ForceN: totalForceN * Math.cos(bhRad),
+    rampTimeMs,
+    fullLoadTimeMs: Math.max(0, rawFullMs),
     shortSlugClipped: rawFullMs < 0,
   };
 }
 
+function buildTimedBendRow(geom, prev) {
+  const tn1 = !prev
+    ? 0
+    : prev.tn2Ms + ((geom.tanToTanMm ?? 0) - prev.tangentLengthMm - geom.tangentLengthMm) / geom.velocityMS;
+  const tn2 = tn1 + geom.rampTimeMs;
+  const tn3 = tn2 + geom.fullLoadTimeMs;
+  const tn4 = tn3 + geom.rampTimeMs;
+  return Object.freeze({
+    ...geom,
+    tn1Ms: tn1,
+    tn2Ms: tn2,
+    tn3Ms: tn3,
+    tn4Ms: tn4,
+    pointsMsForceN: Object.freeze([
+      Object.freeze({ tMs: tn1, forceN: 0 }),
+      Object.freeze({ tMs: tn2, forceN: geom.totalForceN }),
+      Object.freeze({ tMs: tn3, forceN: geom.totalForceN }),
+      Object.freeze({ tMs: tn4, forceN: 0 }),
+    ]),
+  });
+}
+
 export function calculateTravelingSlugTimeHistory({
-  initialSlugVelocityMS,
-  baseOutsideDiameterMm,
-  baseWallThicknessMm,
-  slugDensityKgM3,
-  slugLengthM,
-  bends = [],
+  initialSlugVelocityMS, baseOutsideDiameterMm, baseWallThicknessMm, slugDensityKgM3, slugLengthM, bends = [],
 } = {}) {
   const v0 = positive(initialSlugVelocityMS);
   const d0 = positive(baseOutsideDiameterMm);
@@ -72,36 +85,17 @@ export function calculateTravelingSlugTimeHistory({
   for (let idx = 0; idx < bends.length; idx += 1) {
     const geom = resolveBendForce(bends[idx], baseCsaMm2, v0, l0, rho);
     if (!geom.ok) return Object.freeze({ ok: false, errors: [geom] });
-    const prev = rows[idx - 1];
-    const tn1 = idx === 0
-      ? 0
-      : prev.tn2Ms + ((geom.tanToTanMm ?? 0) - prev.tangentLengthMm - geom.tangentLengthMm) / geom.velocityMS;
-    const tn2 = tn1 + geom.rampTimeMs;
-    const tn3 = tn2 + geom.fullLoadTimeMs;
-    const tn4 = tn3 + geom.rampTimeMs;
-    rows.push(Object.freeze({
-      ...geom,
-      tn1Ms: tn1,
-      tn2Ms: tn2,
-      tn3Ms: tn3,
-      tn4Ms: tn4,
-      pointsMsForceN: Object.freeze([
-        Object.freeze({ tMs: tn1, forceN: 0 }),
-        Object.freeze({ tMs: tn2, forceN: geom.totalForceN }),
-        Object.freeze({ tMs: tn3, forceN: geom.totalForceN }),
-        Object.freeze({ tMs: tn4, forceN: 0 }),
-      ]),
-    }));
+    rows.push(buildTimedBendRow(geom, rows[idx - 1]));
   }
-  const maxForceN = rows.reduce((m, r) => Math.max(m, r.totalForceN), 0);
-  const totalSpanMs = rows.reduce((m, r) => Math.max(m, r.tn4Ms), 0);
+  const maxTotalForceN = rows.reduce((m, r) => Math.max(m, r.totalForceN), 0);
+  const totalDurationMs = rows.reduce((m, r) => Math.max(m, r.tn4Ms), 0);
   return Object.freeze({
     ok: true,
     method: 'TRAVELING_SLUG_TIME_HISTORY',
     baseCsaMm2,
     bends: Object.freeze(rows),
-    maxTotalForceN: maxForceN,
-    maxTotalForceKn: maxForceN / 1000,
-    totalDurationMs: totalSpanMs,
+    maxTotalForceN,
+    maxTotalForceKn: maxTotalForceN / 1000,
+    totalDurationMs,
   });
 }
