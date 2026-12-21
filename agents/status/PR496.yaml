@@ -9,6 +9,6 @@ agent_state: COMPLETED_READY_FOR_REVIEW
 auto_state: APPROVED_PLAN_EXECUTED
 criticality: ENGINEERING_CRITICAL
 handover_readiness: READY
-report_path: agents/PR496_workreport.md
+report_path: agents/PR496_eng-calc-ux-validation_workreport.md
 current_stage: VERIFICATION_COMPLETE
 merge_authority: OWNER_ONLY_NOT_GRANTED

@@ -1,4 +1,19 @@
-# Work Report — WIP-ENG-CALC-UX-20261221
+# PR496 — Engineering Calculations UX, DB Prefill, Parametric SVG & Validation Ledger
+
+## Recovery Header
+
+- WORK_INTENT: IMPLEMENT
+- REPOSITORY_STATE: DRAFT_PR_READY_FOR_REVIEW
+- PR_NUMBER: 496
+- PR_URL: https://github.com/reallakshman19/3D_Converters/pull/496
+- BRANCH: feat/eng-calc-ux-validation-overhaul
+- HEAD_IMPLEMENTATION_COMMIT: ab751a806
+- PREDECESSOR_WIP: WIP-ENG-CALC-UX-20261221
+- CRITICALITY: ENGINEERING_CRITICAL
+- EXECUTION_MODE: APPROVED_PLAN
+- BASE_BRANCH: main
+- BASE_MAIN_SHA: e8d7b8587
+- MERGE_AUTHORITY: OWNER_ONLY_NOT_GRANTED
 
 ## Mission & Scope
 Overhaul UX, UI database prefill, live parametric W3C SVG schematics, structured nozzle table editing, 1-click benchmark loading, and Input / Analysis / XLSX Parity validation ledger across all 10 `BENCHMARK_ONLY` calculators in **Engineering Calculations**:
@@ -25,4 +40,5 @@ Overhaul UX, UI database prefill, live parametric W3C SVG schematics, structured
 ## Authority & Safety Invariants
 - Backend `calculateEngineering` stays fail-closed (`INPUT_REQUIRED`) when required inputs are omitted.
 - `Benchmarks/XML->CII2019`, `.backups/`, and `artifacts/` kept unstaged/uncommitted.
-- Branch `feat/eng-calc-ux-validation-overhaul` remains local (`MERGE_AUTHORITY = OWNER_ONLY`; not pushed/merged).
+- Branch `feat/eng-calc-ux-validation-overhaul` pushed cleanly to PR #496 (`MERGE_AUTHORITY = OWNER_ONLY_NOT_GRANTED`; not merged).
+- `EXACT_NEXT_ACTION`: Owner review and merge authorization of PR #496 (`https://github.com/reallakshman19/3D_Converters/pull/496`).

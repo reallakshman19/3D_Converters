@@ -27,7 +27,7 @@ paths:
   - tests/engineering-console-prefill.test.mjs
   - tests/engineering-schematics-svg.test.mjs
   - tests/engineering-validation-ledger.test.mjs
-  - agents/PR496_workreport.md
+  - agents/PR496_eng-calc-ux-validation_workreport.md
   - agents/status/PR496.yaml
   - agents/claims/PR496.yaml
 exclusions:
