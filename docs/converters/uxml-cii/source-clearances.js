@@ -17,11 +17,12 @@ function relativeAxis(frameAxis, kind) {
   return null;
 }
 
-/** Explicit CAESAR one-way bearing and double-acting GUIDE/LIM clearances in stored UXML axes. */
+/** Explicit CAESAR vertical restraint and double-acting GUIDE/LIM clearances in stored UXML axes. */
 export function sourceClearanceAttributes(restraints, hostEnds, carrierEnds) {
   const [rest, ...sides] = restraints;
-  if (rest?.kind !== 'REST' || rest.frame !== 'GLOBAL' || rest.direction !== 'Z' || rest.unilateral !== true) return {};
-  const clearances = [{ role: 'rest', axis: 'Z', neg: rest.gap ?? 0, pos: 'free' }];
+  if (rest?.kind !== 'REST' || rest.frame !== 'GLOBAL' || rest.direction !== 'Z' || typeof rest.unilateral !== 'boolean') return {};
+  const gap = rest.gap ?? 0;
+  const clearances = [{ role: 'rest', axis: 'Z', neg: gap, pos: rest.unilateral ? 'free' : gap }];
   if (sides.length) {
     const axis = straightAxis(...hostEnds);
     if (!axis || axis === 'Z' || !carrierEnds || straightAxis(...carrierEnds) !== axis) return {};

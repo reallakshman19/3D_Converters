@@ -386,6 +386,26 @@ test('source REST and LIM carry gap, axis and friction through both formats', { 
   }
 });
 
+test('double-acting CII vertical restraint exports both clearance sides and round-trips its friction and stiffness', { skip: !python && 'python not found' }, () => {
+  const input = cii(hand1(m => {
+    Object.assign(m.restraints[1][0], { type: 3, gap: 2, friction: 0.3, stiffness: 5000 });
+  }));
+  const result = viaEngine(readCii(input));
+  allBack(result.c);
+  const doc = fromUxmlXml(toUxmlXml(result.r2.doc));
+  const component = doc.components.find(c => c.type === 'SUPPORT' && Number(c.rawAttributes['CII-NODE']) === 45);
+  const entry = doc.supports.find(s => s.componentId === component.id).restraint;
+  assert.deepEqual([entry.direction, entry.unilateral, entry.gap, entry.stiffness, entry.frictionCoefficient], ['Z', false, 2, 500, 0.3]);
+  const field = 'PIPETOOLS-SUPPORT-CLEARANCES';
+  assert.deepEqual(JSON.parse(component.rawAttributes[field]), { mappedRest: true, clearances: [
+    { role: 'rest', axis: 'Z', neg: 2, pos: 2 },
+  ] });
+  component.rawAttributes[field] = JSON.stringify({ mappedRest: true, clearances: [{ role: 'rest', axis: 'Z', neg: 2, pos: 'free' }] });
+  const mismatched = convertUxmlToPsiXml(doc);
+  assert.ok(codes(mismatched, 'error').includes('UXML_CII_CLEARANCE_NOT_REPRESENTABLE'));
+  assert.equal(mismatched.releaseBlocked, true);
+});
+
 test('source bends retain radius and coordinates and state a local fit tolerance when needed', () => {
   const field = 'PIPETOOLS-ELBOW-TOLERANCE-MM';
   const shortBend = (length) => conv(cii(hand1((m) => {

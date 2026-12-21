@@ -50,6 +50,16 @@ The supplied benchmark has 125 elements, including 22 coincident links. The UXML
 
 The candidate remains local on `codex/cii-uxml-roundtrip`. The version adapter and PSI writer code are reused as-is. Remote ref refresh was unavailable because GitHub could not resolve on this host. Hosted release and native CAESAR application acceptance are pending.
 
+## Double-acting Z restraints in PipeTools
+
+The benchmark's 17 flagged supports all use CAESAR type 4 with zero gap, source-default normal stiffness, and friction μ = 0.3. The other five restraints are anchors. The existing converter retained the physical restraint fields, but only wrote signed clearance metadata for one-way rests. The PipeTools importer could apply friction only on such a rest. CAESAR lists stiffness, gap and friction as properties of a double-acting translational restraint. [CAESAR II restraint types](https://docs.hexagonali.com/r/en-US/CAESAR-II-Users-Guide/Version-13/335364)
+
+Conversion now writes both Z sides for the double-acting source row. PipeTools also reconstructs the same sides for a standalone, explicitly stated two-way Z restraint from the previous export. With zero clearance, the isolated solver uses one signed normal reaction and bases friction on its magnitude. With clearance, it keeps a contact on each side. Normal stiffness is carried when stated. Conflicting clearances and unsupported restraint combinations continue to require review.
+
+- **PASS** on the delivered Chrome converter workers and native v14 adapter. The previous UXML, regenerated UXML, and UXML reopened from the native v14 round trip each apply all 22 restraints with zero support mapping blockers. Private results are in `../verified/hold-down-exchange/pipe-tools-import.json`.
+- **PASS** in the packaged PipeTools tab. Chrome shows 17 Hold down symbols and an enabled Solve control without the mapping warning. The solver fixture independently checks both directions of the normal reaction, friction on and off, and the zero-normal-load case.
+- **PASS** on 78 exchange tests and the cumulative PipeTools phase-13 gate. The matching PipeTools commit is `9194f18a` on `codex/iso-solver-convergence` in `../../iso-solver-convergence/candidate`. The two candidates and regenerated files remain local.
+
 EXACT_NEXT_ACTION
 
 ```powershell
