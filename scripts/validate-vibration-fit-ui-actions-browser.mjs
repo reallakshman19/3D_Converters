@@ -91,7 +91,7 @@ async function verifyInputTabsEditRevertAndDetails(page, receipt) {
   await editor.fill('99.5');
   await editor.dispatchEvent('change');
   assert.match(await page.locator('.vi-benchmark-card').innerText(), /Benchmark inputs modified/u);
-  assert.equal(await page.locator('[data-vi-action="export"]').isDisabled(), true, 'export disabled while STALE_RESULT');
+  assert.match(await page.locator('[data-vi-action="export"]').innerText(), /Export register CSV \(stale\)/u, 'export labelled (stale) while STALE_RESULT per F07');
   await click(page.locator('button[data-vi-cell-revert]').first());
   await page.waitForFunction(() => !document.body.innerText.includes('Benchmark inputs modified'), null, { timeout: TIMEOUT });
 

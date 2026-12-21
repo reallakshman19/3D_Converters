@@ -5,13 +5,9 @@ import {
 import { composeEngineeringQualification } from './qualification.js';
 
 const PENDING = Object.freeze([
-  ['PIPE.EXTERNAL_PRESSURE.CHECK', 'PIPE', 'External Pressure Check', 428],
-  ['PIPE.BRANCH.REINFORCEMENT', 'PIPE', 'Branch Reinforcement Assessment', 428],
   ['PIPE.SHELL_INDENTATION', 'PIPE', 'Pipe Shell / Local Loading Assessment', 428],
   ['SUPPORT.TRUNNION.LOCAL_STRESS', 'SUPPORT', 'Trunnion Local Stress Assessment', 431],
   ['SUPPORT.WELDED_SHOE.CHECK', 'SUPPORT', 'Welded Shoe Assessment', 431],
-  ['EQUIP.API610.NOZZLE_LOADS', 'EQUIP', 'API 610 Nozzle Load Check', 432],
-  ['FLANGE.LEAKAGE.CHECK', 'FLANGE', 'Flange Leakage Assessment', 433],
 ]);
 
 function blockedCalculation(id, issueNumber) {

@@ -4,7 +4,10 @@ import { buildVibrationWorkspaceModel } from '../converters/vibration/workspace/
 import { captureVibrationIntegrityExecutionState } from './vibration-integrity-input-runtime.js';
 import { downloadVibrationIntegrityText, ensureVibrationIntegrityStylesheet } from './vibration-integrity-dom.js';
 import { buildVibrationIntegritySelectedAssessmentContext } from './vibration-integrity-roadmap-bridge.js';
-import { serializeVibrationIntegrityRunEvidence } from './vibration-integrity-run-evidence.js';
+import {
+  serializeVibrationIntegrityRunEvidence,
+  vibrationIntegrityRunEvidenceExportKind,
+} from './vibration-integrity-run-evidence.js';
 import { executeVibrationIntegrityRun, vibrationIntegrityRunInputDrifted } from './vibration-integrity-run-controller.js';
 import { setVibrationActionVerificationProjectEvidence } from './vibration-integrity-action-verification-controller.js';
 import { renderVibrationIntegrityWithUserData } from './vibration-integrity-user-data-shell.js?v=20260819-sbc-connection-authoring-1';
@@ -105,15 +108,25 @@ function attachIoActions(ctx) {
   ctx.checkReadiness = () => runIntegrityPreflightCheck({ state, buildPreflight: buildVibrationFacilityFitPreflightFromTables, workflowId: ctx.workflowId, recordAudit, render });
   ctx.runScreening = () => runFitScreeningWithWorkflow(ctx);
   ctx.exportRegister = () => {
-    if (state.resultState !== 'CURRENT_RESULT' || !state.envelope?.workflow?.register) return;
-    try { downloadVibrationIntegrityText(serializeVibrationFacilityFitRegisterCsv(state.envelope.workflow.register), 'vibration-fit-screening-register.csv'); recordAudit('REGISTER_EXPORTED', { rows: state.envelope.workflow.register.rows?.length ?? 0 }); render(); }
-    catch (error) { state.error = String(error?.message || error); render(); }
+    if (!state.envelope?.workflow?.register) return;
+    const stale = state.resultState !== 'CURRENT_RESULT';
+    try {
+      downloadVibrationIntegrityText(
+        serializeVibrationFacilityFitRegisterCsv(state.envelope.workflow.register),
+        stale ? 'vibration-fit-screening-register-STALE.csv' : 'vibration-fit-screening-register.csv',
+      );
+      recordAudit('REGISTER_EXPORTED', { rows: state.envelope.workflow.register.rows?.length ?? 0, resultState: state.resultState }); render();
+    } catch (error) { state.error = String(error?.message || error); render(); }
   };
   ctx.exportRunEvidence = async () => {
-    if (state.resultState !== 'CURRENT_RESULT') return;
+    if (!vibrationIntegrityRunEvidenceExportKind(state.resultState)) return;
+    const stale = state.resultState !== 'CURRENT_RESULT';
     recordAudit('RUN_EVIDENCE_EXPORT_STARTED', { runId: state.runSnapshot?.runId ?? null });
-    try { downloadVibrationIntegrityText(await serializeVibrationIntegrityRunEvidence(state), 'vibration-fit-run-evidence.json', 'application/json;charset=utf-8'); recordAudit('RUN_EVIDENCE_EXPORTED', { runId: state.runSnapshot?.runId ?? null }); render(); }
-    catch (error) { state.error = `${error?.code ? `${error.code}: ` : ''}${String(error?.message || error)}`; render(); }
+    try {
+      const payload = await serializeVibrationIntegrityRunEvidence(state);
+      downloadVibrationIntegrityText(payload, stale ? 'vibration-fit-run-evidence-STALE.json' : 'vibration-fit-run-evidence.json', 'application/json;charset=utf-8');
+      recordAudit('RUN_EVIDENCE_EXPORTED', { runId: state.runSnapshot?.runId ?? null }); render();
+    } catch (error) { state.error = `${error?.code ? `${error.code}: ` : ''}${String(error?.message || error)}`; render(); }
   };
   ctx.exportAudit = () => exportIntegrityAuditLog({ state, recordAudit, render });
 }

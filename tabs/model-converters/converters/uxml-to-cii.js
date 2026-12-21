@@ -1,19 +1,24 @@
 import { fromUxmlXml } from '../../../vendor/from-uxml-xml.js';
 import { convertUxmlToPsiXml, uxmlPsiTraceToCsv } from '../../../converters/uxml-cii/uxml-to-psi-xml.js';
+import { convertCiiTextToUxml, parseStage1Trace } from '../../../converters/uxml-cii/cii-to-uxml.js';
+import { toUxmlXml } from '../../../converters/uxml-cii/uxml-writer.js';
 import { run as xmlToCiiRun } from './xmltocii2019_runner.js?v=20260620-weight-ready-1';
 import { decodeTextUtf8, encodeTextUtf8, baseNameWithoutExtension } from '../core/output-utils.js';
 
 /**
  * Runs "UXML <-> CII". Direction is taken from the file.
- * Parameters: converter context with a primary .uxml (stage 1) file; extras.xmlToCiiDefaults
- *   are the XML->CII(2019) defaults. The CII step runs without that entry's browser
+ * Parameters: converter context with a primary .uxml (stage 1) or .cii (stage 2) file and, for
+ *   a .cii, an optional secondary stage 1 trace CSV (it names components; it never changes a
+ *   CII value); extras.xmlToCiiDefaults are the XML->CII(2019) defaults. The CII step runs without that entry's browser
  *   enrichment (createEnrichedXml false): the enrichment replaces process data, wall and
  *   corrosion allowance from line lists or fixed defaults, and the PSI XML already
  *   carries the UXML's own values.
  * Outputs: CII (from the XML->CII(2019) engine), the PSI116 XML it was made from,
  *   a trace CSV (UXML id -> PSI row/node) and an audit JSON.
- * Fallback: none. Any error in the UXML->PSI step blocks the CII; the audit and
- *   trace say what could not be placed. A .cii input reports that CII -> UXML is stage 2.
+ * Outputs (.cii): the UXML (uxml-topology-v1), a trace CSV (CII element/node -> UXML id) and
+ *   an audit JSON.
+ * Fallback: none. Any error in the UXML->PSI step blocks the CII, and any error reading the
+ *   CII blocks the UXML; the audit and trace say what could not be placed.
  */
 
 function primaryInput(context) {
@@ -22,7 +27,7 @@ function primaryInput(context) {
   return primary;
 }
 
-function isCii(name, text) {
+export function isCiiInput(name, text) {
   return /\.cii$/i.test(String(name || '')) || /^\s*#\$\s*VERSION/.test(String(text || '').slice(0, 200));
 }
 
@@ -36,9 +41,7 @@ function readStatedUnits(text) {
 export async function run(context, extras = {}) {
   const primary = primaryInput(context);
   const text = decodeTextUtf8(primary.bytes);
-  if (isCii(primary.name, text)) {
-    throw new Error('CII -> UXML is stage 2 and is not built yet. Load a .uxml file to convert UXML -> CII.');
-  }
+  if (isCiiInput(primary.name, text)) return runCiiToUxml(context, primary, text, extras.sourceVersion);
   const stem = baseNameWithoutExtension(primary.name);
   const doc = fromUxmlXml(text);
   // The reader fills unit defaults; pass the units the file states so "assumed" is reported.
@@ -53,7 +56,7 @@ export async function run(context, extras = {}) {
   });
   const audit = {
     schema: 'uxml-to-cii-audit/v1',
-    converter: 'uxml_cii',
+    converter: context.converterId || 'uxml_cii',
     direction: 'UXML -> CII',
     inputName: primary.name,
     uxml: { schemaVersion: doc.schemaVersion, profile: doc.profile, units: doc.units },
@@ -105,5 +108,46 @@ export async function run(context, extras = {}) {
       stdout: [summaryLine, ...(ciiResponse?.logs?.stdout || [])],
       stderr: [...diagLines, ...(ciiResponse?.logs?.stderr || [])],
     },
+  };
+}
+
+const CII_TRACE_COLUMNS = ['ciiElement', 'ciiNodes', 'uxmlId', 'uxmlType', 'position', 'note'];
+function ciiTraceToCsv(rows) {
+  const cell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  return [CII_TRACE_COLUMNS.join(','), ...(rows || []).map((row) => CII_TRACE_COLUMNS.map((k) => cell(row?.[k])).join(','))].join('\n');
+}
+
+/** Stage 2: CII -> UXML, in the browser (no Python). */
+function runCiiToUxml(context, primary, text, sourceVersion) {
+  const stem = baseNameWithoutExtension(primary.name);
+  const traceFile = context?.inputFiles?.find((file) => file.role === 'secondary' && file.bytes);
+  const labels = traceFile ? parseStage1Trace(decodeTextUtf8(traceFile.bytes)) : null;
+  const result = convertCiiTextToUxml(text, { sourceName: primary.name, sourceVersion, labels: labels || [], unreadableTrace: traceFile && !labels ? traceFile.name : '' });
+  const audit = {
+    schema: 'cii-to-uxml-audit/v1',
+    converter: context.converterId || 'uxml_cii',
+    direction: 'CII -> UXML',
+    inputName: primary.name,
+    traceName: traceFile?.name || '',
+    summary: result.summary,
+    releaseBlocked: result.releaseBlocked,
+    diagnostics: result.diagnostics,
+    ...(result.psi2014 ? { psi2014: result.psi2014 } : {}),
+  };
+  const auditOutput = { name: `${stem}_cii_uxml.audit.json`, text: JSON.stringify(audit, null, 2), mime: 'application/json;charset=utf-8' };
+  const traceOutput = { name: `${stem}_cii_uxml.trace.csv`, text: ciiTraceToCsv(result.trace), mime: 'text/csv;charset=utf-8' };
+  const diagLines = result.diagnostics.map((d) => `${d.severity} ${d.code}: ${d.message}`);
+  const s = result.summary;
+  const summaryLine = `CII read: ${s.elements} element(s) -> ${s.components} component(s): ${s.pipes} pipe(s), ${s.elbows} elbow(s), ${s.tees} tee(s), ${s.olets} olet(s), ${s.reducers} reducer(s), ${s.rigids} rigid(s), ${s.supports} support(s).`;
+  if (result.releaseBlocked) {
+    context.setStatus?.(`CII -> UXML blocked: ${s.errors} error(s). See the audit; no UXML was written.`, 'warn');
+    return { ok: false, blocked: true, blockedMessage: 'UXML <-> CII blocked; no UXML was written (see the audit).', outputs: [auditOutput, traceOutput], logs: { stdout: [summaryLine, 'No UXML written: the CII has errors listed below.'], stderr: diagLines } };
+  }
+  context.setStatus?.(`CII -> UXML done: ${stem}.uxml (${s.warnings} warning(s) in the audit).`, 'ok');
+  return {
+    ok: true,
+    blocked: false,
+    outputs: [{ name: `${stem}.uxml`, text: toUxmlXml(result.doc), mime: 'application/xml;charset=utf-8' }, traceOutput, auditOutput],
+    logs: { stdout: [summaryLine], stderr: diagLines },
   };
 }

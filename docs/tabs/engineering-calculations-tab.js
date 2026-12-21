@@ -12,7 +12,8 @@ import {
   invalidateEngineeringConsoleExecution,
   isEngineeringCalculationExecutable,
 } from './engineering-calculation-console-model.js';
-import { renderEngineeringCalculationConsoleHtml } from './engineering-calculation-console-view.js?v=20261214-cla1-r02';
+import { renderEngineeringCalculationConsoleHtml } from './engineering-calculation-console-view.js?v=20261220-validation-r01';
+import { createValidationReportLoader, downloadValidationReport } from './engineering-calculation-validation-controller.js';
 import {
   VIBRATION_PROJECT_CHANGED_EVENT,
   VIBRATION_ROADMAP_STATE_EVENT,
@@ -48,7 +49,7 @@ function ensureLinkedStylesheet(selector, href, datasetKey) {
 }
 
 function ensureStylesheet() {
-  ensureLinkedStylesheet('link[data-engineering-console-style="true"]', './tabs/engineering-calculations.css?v=engineering-console-1', 'engineeringConsoleStyle');
+  ensureLinkedStylesheet('link[data-engineering-console-style="true"]', './tabs/engineering-calculations.css?v=engineering-console-2', 'engineeringConsoleStyle');
   ensureLinkedStylesheet('link[data-vibration-roadmap-style="true"]', './tabs/vibration-roadmap-panel.css?v=vibration-roadmap-1', 'vibrationRoadmapStyle');
 }
 
@@ -94,43 +95,48 @@ async function mountConsoleSurface(container, definition, state, isCurrent, getD
   }
 }
 
+function resetConsoleDefinition(ctx, next, view = null) {
+  ctx.setDefinition(next); ctx.state.familyLanding = null; ctx.state.selectedId = next.id; ctx.state.selectedFamily = next.family;
+  ctx.state.draft = createEngineeringConsoleDraft(next, ctx.context?.calculationId === next.id ? ctx.context?.inputs ?? {} : {});
+  ctx.state.editorErrors = []; invalidateEngineeringConsoleExecution(ctx.state);
+  ctx.state.activeView = view ?? (isEngineeringCalculationExecutable(next) ? 'results' : 'basis'); ctx.render();
+}
+
 function wireConsoleNavigation(ctx) {
-  const resetForDefinition = (next) => {
-    ctx.setDefinition(next); ctx.state.familyLanding = null; ctx.state.selectedId = next.id; ctx.state.selectedFamily = next.family;
-    ctx.state.draft = createEngineeringConsoleDraft(next, ctx.context?.calculationId === next.id ? ctx.context?.inputs ?? {} : {});
-    ctx.state.editorErrors = []; invalidateEngineeringConsoleExecution(ctx.state);
-    ctx.state.activeView = isEngineeringCalculationExecutable(next) ? 'results' : 'basis'; ctx.render();
-  };
   const openFamilyLanding = (familyId) => {
-    ctx.state.selectedFamily = familyId; ctx.state.selectedId = null; ctx.state.familyLanding = familyId;
-    ctx.state.editorErrors = []; invalidateEngineeringConsoleExecution(ctx.state); ctx.render();
+    if (familyId === VIBRATION_FAMILY_ID) {
+      ctx.state.selectedFamily = familyId; ctx.state.selectedId = null; ctx.state.familyLanding = familyId;
+      ctx.state.editorErrors = []; invalidateEngineeringConsoleExecution(ctx.state); ctx.render(); return;
+    }
+    if (ctx.state.selectedFamily === familyId && !ctx.state.familyLanding) return;
+    ctx.state.familyLanding = null; ctx.state.selectedFamily = familyId;
+    const next = ctx.definitions.find((r) => r.family === familyId && isEngineeringCalculationExecutable(r)) ?? ctx.definitions.find((r) => r.family === familyId);
+    if (next) resetConsoleDefinition(ctx, next); else ctx.render();
   };
-  return {
-    resetForDefinition,
-    onClick(event) {
-      const calc = event.target.closest('[data-calc-id]');
-      if (calc) { const next = getConsoleDefinition(calc.dataset.calcId); if (next) resetForDefinition(next); return; }
-      const family = event.target.closest('[data-family-id]');
-      if (family) {
-        const familyId = family.dataset.familyId;
-        if (familyId === VIBRATION_FAMILY_ID) { openFamilyLanding(familyId); return; }
-        if (ctx.state.selectedFamily === familyId && !ctx.state.familyLanding) return;
-        ctx.state.familyLanding = null; ctx.state.selectedFamily = familyId;
-        const next = ctx.definitions.find((r) => r.family === familyId && isEngineeringCalculationExecutable(r)) ?? ctx.definitions.find((r) => r.family === familyId);
-        if (next) resetForDefinition(next); else ctx.render();
-        return;
-      }
-      const view = event.target.closest('[data-view]');
-      if (view) { ctx.state.activeView = view.dataset.view; ctx.render(); return; }
-      const action = event.target.closest('[data-action]')?.dataset.action;
-      if (action === 'validate') ctx.runner.validate();
-      else if (action === 'resolve') ctx.runner.resolve();
-      else if (action === 'calculate') ctx.runner.calculate();
-      else if (action === 'add-current-batch') ctx.runner.addCurrentToBatch();
-      else if (action === 'run-batch') ctx.runner.runBatch();
-      else if (action === 'export-package') exportConsoleAuditPackage(ctx.getDefinition(), ctx.state);
-    },
+  const openValidation = (calcId) => {
+    const next = getConsoleDefinition(calcId);
+    if (!next) return;
+    if (next.id === ctx.getDefinition().id && !ctx.state.familyLanding) { ctx.state.activeView = 'validation'; ctx.render(); return; }
+    resetConsoleDefinition(ctx, next, 'validation');
   };
+  const actionMap = {
+    validate: () => ctx.runner.validate(), resolve: () => ctx.runner.resolve(), calculate: () => ctx.runner.calculate(),
+    'add-current-batch': () => ctx.runner.addCurrentToBatch(), 'run-batch': () => ctx.runner.runBatch(),
+    'export-package': () => exportConsoleAuditPackage(ctx.getDefinition(), ctx.state),
+    'export-validation': () => downloadValidationReport(ctx.validationLoader.get(ctx.getDefinition().id)?.report),
+  };
+  const onClick = (event) => {
+    const val = event.target.closest('[data-validation-calc-id]')?.dataset.validationCalcId;
+    if (val) return openValidation(val);
+    const calc = event.target.closest('[data-calc-id]')?.dataset.calcId;
+    if (calc) { const next = getConsoleDefinition(calc); if (next) resetConsoleDefinition(ctx, next); return; }
+    const familyId = event.target.closest('[data-family-id]')?.dataset.familyId;
+    if (familyId) return openFamilyLanding(familyId);
+    const view = event.target.closest('[data-view]')?.dataset.view;
+    if (view) { ctx.state.activeView = view; return ctx.render(); }
+    actionMap[event.target.closest('[data-action]')?.dataset.action]?.();
+  };
+  return { onClick };
 }
 
 function createConsoleLifecycleListeners(container, state, roadmapController) {
@@ -185,9 +191,15 @@ export function renderEngineeringCalculationsTab(container, { context = null } =
   if (!definition) { container.innerHTML = '<div class="tab-error"><h2>No engineering calculations registered</h2></div>'; return () => {}; }
   let productDestroy = null, productToken = 0, destroyed = false;
   const state = buildConsoleState(definition, context, VIBRATION_FAMILY_ID, buildInitialProjectHandoffs(context));
+  const validationLoader = createValidationReportLoader({
+    calculate: calculateEngineering,
+    onSettled: (calcId) => { if (!destroyed && state.activeView === 'validation' && definition.id === calcId) render(); },
+  });
   const roadmapController = createVibrationRoadmapController(container, { initialState: context?.vibrationRoadmap ?? {} });
   const render = () => {
     productToken += 1; try { productDestroy?.(); } catch (err) { console.warn('Engineering product cleanup failed', err); } productDestroy = null;
+    if (state.activeView === 'validation' && !state.familyLanding) validationLoader.ensure(definition.id);
+    state.validationEntry = validationLoader.get(definition.id);
     container.innerHTML = renderEngineeringCalculationConsoleHtml({ definitions, families, definition, state });
     roadmapController.render({ definition, state });
     if (state.familyLanding) return;
@@ -196,7 +208,7 @@ export function renderEngineeringCalculationsTab(container, { context = null } =
       .then((d) => { if (!destroyed && token === productToken) productDestroy = d; });
   };
   const runner = buildConsoleActionRunner({ state, context, render, getDefinition: () => definition, api: { calculateEngineering, calculateEngineeringBatch, validateEngineeringCalculationInput, resolveEngineeringCalculationInputs } });
-  const nav = wireConsoleNavigation({ state, context, definitions, render, runner, getDefinition: () => definition, setDefinition: (d) => { definition = d; } });
+  const nav = wireConsoleNavigation({ state, context, definitions, render, runner, validationLoader, getDefinition: () => definition, setDefinition: (d) => { definition = d; } });
   const ls = createConsoleLifecycleListeners(container, state, roadmapController);
   const bindings = [[VIBRATION_ROADMAP_STATE_EVENT, ls.onRoadmapStateForFacilityHandoff], [VIBRATION_PROJECT_CHANGED_EVENT, ls.onVibrationProjectChanged], [VIBRATION_PROJECT_LIFECYCLE_CHANGED_EVENT, ls.onVibrationProjectLifecycleChanged], ['click', nav.onClick], ['input', ls.onInput], ['change', ls.onChange]];
   for (const [ev, fn] of bindings) container.addEventListener(ev, fn);

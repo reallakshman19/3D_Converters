@@ -4,6 +4,19 @@
  * Outputs: converter definitions with explicit compatibility intent.
  * Fallback: missing runner entries use the established no-op registry fallback.
  */
+const UXML_CII_INPUTS = {
+  primaryAccept: '.uxml,.UXML,.xml,.XML,.cii,.CII',
+  primaryLabel: 'UXML or CII Input',
+  secondaryLabel: 'Stage 1 trace CSV (optional, CII -> UXML: restores ids and flange/valve types)',
+  secondaryAccept: '.csv,.CSV',
+};
+const UXML_CII_DEFAULTS = { nodeStart: 10, nodeStep: 10, allowUnwrittenSprings: false };
+const UXML_CII_FIELDS = [
+  { key: 'nodeStart', label: 'Node Start', type: 'number', step: '1' },
+  { key: 'nodeStep', label: 'Node Step', type: 'number', step: '1' },
+  { key: 'allowUnwrittenSprings', label: 'Allow spring supports as free nodes (listed in the audit)', type: 'checkbox' },
+];
+
 // InputXML header defaults and unit setups
 const INPUTXML_HEADER_DEFAULTS = Object.freeze({
   headerDateTime: '13:40:45 6 May 2026',
@@ -738,20 +751,20 @@ const CONVERTER_DEFS = {
   uxml_cii: {
     id: 'uxml_cii',
     label: 'UXML <-> CII',
-    primaryAccept: '.uxml,.UXML,.xml,.XML,.cii,.CII',
-    primaryLabel: 'UXML Input (CII -> UXML is stage 2)',
-    secondaryLabel: '',
-    secondaryAccept: '',
-    description: 'UXML -> CII: reads an editor UXML (uxml-topology-v1), walks the route by its ports, writes PSI116 XML and runs the XML->CII(2019) engine. Anything it cannot place is listed in the audit and blocks the CII. CII -> UXML is stage 2.',
-    defaults: {
-      nodeStart: 10,
-      nodeStep: 10,
-      allowUnwrittenSprings: false,
-    },
+    ...UXML_CII_INPUTS,
+    description: 'Export CAESAR II neutral v11 from uxml-topology-v1. Import neutral v11 or compact AVEVA PSI 4.5 (2014-format) to UXML. The audit lists conversion warnings and blockers.',
+    defaults: { ...UXML_CII_DEFAULTS },
+    fields: [...UXML_CII_FIELDS],
+  },
+  uxml_cii_v14: {
+    id: 'uxml_cii_v14',
+    label: 'UXML ↔ CII v14',
+    ...UXML_CII_INPUTS,
+    description: 'Export validated CAESAR neutral v14. Open CII v14, v11, and compact AVEVA PSI 4.5 (2014-format) as editable UXML. The audit records version-specific losses and exchange warnings.',
+    defaults: { ...UXML_CII_DEFAULTS, allowLossy: false },
     fields: [
-      { key: 'nodeStart', label: 'Node Start', type: 'number', step: '1' },
-      { key: 'nodeStep', label: 'Node Step', type: 'number', step: '1' },
-      { key: 'allowUnwrittenSprings', label: 'Allow spring supports as free nodes (listed in the audit)', type: 'checkbox' },
+      ...UXML_CII_FIELDS,
+      { key: 'allowLossy', label: 'Allow loss of v14-only extension fields on import (listed in the audit)', type: 'checkbox' },
     ],
   },
   fbx_to_stagedjson: {
@@ -828,6 +841,7 @@ const CONVERTER_ORDER = [
   'inputxml_to_xml',
   'xml_to_cii',
   'uxml_cii',
+  'uxml_cii_v14',
   'cii_syntax_check_2019',
   'inputxml_to_cii',
   'inputxml14_to_cii',
@@ -852,6 +866,7 @@ import { run as fbxToStagedJsonRun } from './converters/fbx-to-stagedjson.js';
 import { run as inputXmlToRvmRun } from './converters/inputxml-to-rvm.js';
 import { run as pcfContinuityCheckRun } from './converters/pcf-continuity-check.js';
 import { run as uxmlCiiRun } from './converters/uxml-to-cii.js';
+import { run as uxmlCiiV14Run } from './converters/uxml-to-cii14.js';
 
 const RUNNERS = {
   rvm_to_rev: rvmToRevRun,
@@ -877,6 +892,7 @@ const RUNNERS = {
   inputxml_to_rvm: inputXmlToRvmRun,
   pcf_continuity_check: pcfContinuityCheckRun,
   uxml_cii: (context) => uxmlCiiRun(context, { xmlToCiiDefaults: CONVERTER_DEFS.xml_to_cii.defaults }),
+  uxml_cii_v14: (context) => uxmlCiiV14Run(context, { xmlToCiiDefaults: CONVERTER_DEFS.xml_to_cii.defaults }),
 };
 
 // Map legacy format to the new contract format dynamically

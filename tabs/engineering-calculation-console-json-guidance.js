@@ -1,4 +1,13 @@
 const GUIDANCE = Object.freeze({
+  'EQUIP.API610.NOZZLE_LOADS': Object.freeze({
+    nozzles: Object.freeze({
+      help: 'One entry per pump nozzle, in the piping model axes: id, nominalSizeIn (NPS 2, 3, 4, 6, 8, 10, 12, 14 or 16), centerlineAxis (X, Y or Z), forceN [Fx, Fy, Fz] and momentNm [Mx, My, Mz] acting on the flange.',
+      example: Object.freeze([
+        Object.freeze({ id: 'Suction', nominalSizeIn: 6, centerlineAxis: 'X', forceN: [1000, -2000, 500], momentNm: [800, -300, 900] }),
+        Object.freeze({ id: 'Discharge', nominalSizeIn: 4, centerlineAxis: 'Y', forceN: [100, 1500, -900], momentNm: [200, 900, -400] }),
+      ]),
+    }),
+  }),
   'EQUIP.API617.LOAD_CHECK': Object.freeze({
     nozzles: Object.freeze({
       help: 'One entry per connected nozzle, in the piping model axes: id, nominalDiameterMm (DN, e.g. 200 for 8 in), positionMm [x, y, z] from the resolution point, forceN [Fx, Fy, Fz] and momentNm [Mx, My, Mz] acting on the nozzle.',

@@ -1,7 +1,7 @@
 # WIP-VIB-SLUG-20261220 Work Report — VIB.SLUG.TIME_HISTORY & Review Remediations (#1–#17)
 
 - **Classification**: `ENGINEERING_CRITICAL`
-- **Branch**: `feat/vib-slug-tha` (stacked above `feat/vib-surge-t28` -> `feat/vib-cavitation-t29` -> `feat/hazard-blast-screening` -> SBC `dab85111d` -> AIV -> FIT -> `main` `c1ab0e86f`)
+- **Branch**: `feat/vib-slug-tha` (consolidated stack: `fix/vib-fit-remediation` [#489] + `fix/vib-aiv-remediation` [#490] -> `feat/vib-sbc-workspace` -> `feat/hazard-blast-screening` -> `feat/vib-cavitation-t29` -> `feat/vib-surge-t28` -> `feat/vib-slug-tha`, merged cleanly with `origin/main` `e9a4d6435` incl. PRs #485–#493 and FIT Audit `F01–F07`)
 - **Authority**: `SCREENING` (`designAuthority=false`, `codeCompliance=false`, `MERGE_AUTHORITY=OWNER_ONLY`)
 - **Mission**: Implement `VIB.SLUG.TIME_HISTORY` supporting multi-bend traveling-wave trapezoidal pulses (`Slugflow Time History master - Rev A.xls`), ITHACA single-elbow momentum reactions (`ITHACA - Slug Loads.XLS`), CAESAR II SDOF trapezoidal pulse DLF curves, CAESAR II THA CSV export, and interactive workspace UI, plus remediate all 17 independent review findings (`#1`–`#17`) across the stacked branch family.
 
@@ -18,16 +18,9 @@
 - **#15 (`hazard-blast-view.js`, `vibration-surge-view.js`, `vibration-slug-view.js`)**: Fixed `Number(null)` zero coercion so `N/A` telemetry (`LIQUID_OPENING` `c`, `SINGLE_ELBOW_MOMENTUM` `Span`) renders `—`.
 - **#16 (`pending-definitions.js`)**: Removed dead `VIBRATION_SBC_RESERVED_ENGINEERING_CALCULATION_DEFINITION` check/import.
 
-## Validation State (Post-Final Edit)
-- Follow-up hardening & restoration commit applied after `6f682385d`:
-  - Domain hardening (`SLUG_INVALID_DAMPING_RATIO` in `calculate-slug.js`, `T29_CONFLICTING_UNIT_SPEC` in `vibration-cavitation.js`, operator/prefix/range support in `parseEitSbcLengthMm`, `"workbookNote"` annotations on duplicate `KS-PR-CAL-0090` Cases `II`/`VIII`/`IX` in `surge-t28-benchmarks-v1.json`).
-  - Cache-busting `?v=20261221-vib-remed-1` on all split `tabs/` ES module imports, restored AIV/FIT/roadmap/lifecycle helpers and guards in `tabs/`, byte-identical `docs/` mirror sync, and aligned 7 split/governance contract tests in `tests/`.
-- Targeted contract & mechanism unit suite (`16` files covering Blast, Cavitation, Surge, Slug, SBC, FIT/console preflight/static, boundaries, EIT, roadmap summary/measurement): **PASS (`96 / 96`, `0` fail)**.
-- Broad `tests/*vibration*.test.mjs` + `tests/*hazard*.test.mjs` (`260` files): **`1536 / 1546` PASS** (`9` unchanged pre-existing `main` `c1ab0e86f` failures; `1` skipped `T2.9 exact controlled source` CI gate; `0` regressions).
-- Broad `tests/*engineering*.test.mjs` + `tests/*app*.test.mjs` (`40` files): **`275 / 290` PASS** (`15` unchanged pre-existing `main` `c1ab0e86f` failures; `0` regressions).
-- Independent math oracle, domain hardening probes & JS hygiene audits (`<= 40`-line functions, `< 300`-line modules, named exports only, byte-identical `docs/` mirrors, `designAuthority: false`): **PASS**.
-- All 7 Chromium browser UI validation scripts (`validate-vibration-fit-ui-actions-browser.mjs`, `validate-vibration-aiv-ui-icons-browser.mjs`, `validate-vibration-sbc-ui-actions-browser.mjs`, `validate-hazard-blast-ui-browser.mjs`, `validate-vibration-cavitation-ui-browser.mjs`, `validate-vibration-surge-ui-browser.mjs`, `validate-vibration-slug-ui-browser.mjs`): **PASS (`7 / 7`, `EXIT: 0`, `0` console/HTTP/overflow errors)** with receipts and screenshots inspected.
-- Unchanged pre-existing `main` (`c1ab0e86f`) failures outside PR scope: `tests/engineering-calculation-core.test.mjs` (`#5`, `#6`, `#8`, `#15`), `tests/vibration-benchmark-registry.test.mjs` (`#25` `VIB-BREG-012`), `tests/vibration-roadmap-controller.test.mjs` (`#6`), `tests/vibration-roadmap-projection.test.mjs`, `tests/vibration-roadmap-source-identity.test.mjs`, `tests/vibration-roadmap-case-action-routing.test.mjs`, `tests/vibration-roadmap-linecase-context.test.mjs`, `tests/vibration-ei-mainline-aggregation.test.mjs`, `tests/vibration-master-source-extractor.test.mjs`, `tests/vibration-mechanism-coverage-missing-identification.test.mjs`, `tests/app-tab-lifecycle-cache-chain.test.mjs`, `tests/engineering-calculation-assessment-outcome.test.mjs`, `tests/engineering-calculation-console-{assessment-presentation,json-guidance,model}.test.mjs`, `tests/engineering-pua1-workspace.test.mjs`, `tests/hp-piping-class-engineering-review-disposition-ui.test.mjs`, and `tests/xml229-ps4131-mapper-mutation-e2e.test.mjs`.
+## Validation State (Merged onto `origin/main` `e9a4d6435`)
+- Reconciled all `11` conflicted paths with `origin/main` (`e9a4d6435`, PRs #485–#493 incl. PR #489 Audit `F01–F07` and Validation Reports), preserved `F01–F07` candidate mode / flow-continuity check / `-STALE` labelled export semantics, updated `UI-03` in `scripts/validate-vibration-fit-ui-actions-browser.mjs` for `F07`, and synced all `docs/` mirrors byte-identically under `< 300`-line / `<= 40`-line limits.
+- Will execute full post-merge-commit verification before push and Draft PR creation on `origin` (`MERGE_AUTHORITY=OWNER_ONLY`; do not merge without explicit owner authorization).
 
 ## EXACT_NEXT_ACTION
-Await owner review on `feat/vib-slug-tha` (`MERGE_AUTHORITY=OWNER_ONLY`; do not merge or push without explicit owner authorization).
+Run post-merge verification suites + 7 Chromium browser audits on the merge commit, push `feat/vib-slug-tha` to `origin`, and open consolidated Draft PR against `main` (`MERGE_AUTHORITY=OWNER_ONLY`).

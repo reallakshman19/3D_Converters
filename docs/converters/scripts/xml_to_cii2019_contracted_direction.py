@@ -13,6 +13,7 @@ coincident cross-branch node identities before CII elements are created.
 from __future__ import annotations
 
 from collections import Counter, defaultdict
+from collections.abc import Callable
 from dataclasses import dataclass, field
 import json
 import math
@@ -42,6 +43,9 @@ class SourceNodeRecord:
     bend_radius: float
     bend_type: int | None
     alpha_angle: float | None
+    cii_reducer_from: int | None
+    cii_inline_sif_type: int | None
+    cii_fluid_density_kg_m3: float | None
 
 
 @dataclass(frozen=True)
@@ -72,6 +76,10 @@ class ComponentTopologyContext:
     node_aliases: dict[int, int] = field(default_factory=dict)
     diagnostics: list[dict[str, object]] = field(default_factory=list)
     diagnostic_keys: set[tuple[object, ...]] = field(default_factory=set)
+    source_reducer_spans: set[tuple[str, int, int]] = field(default_factory=set)
+    source_reducer_refs: set[tuple[str, str]] = field(default_factory=set)
+    structural_sif_edges: set[int] = field(default_factory=set)
+    inline_sifs_by_edge: dict[int, list[tuple[int, int]]] = field(default_factory=dict)
 
     def record_once(self, key: tuple[object, ...], code: str, message: str, **context: object) -> None:
         if key in self.diagnostic_keys:
@@ -82,6 +90,7 @@ class ComponentTopologyContext:
 
 _ACTIVE_TOPOLOGY = ComponentTopologyContext()
 _ORIGINAL_PARSE_XML_DOCUMENT = base._parse_xml_document
+_ORIGINAL_BUILD_EDGES = base._build_edges
 _ORIGINAL_BUILD_RESTRAINTS = base._build_restraints
 _ORIGINAL_DIAGNOSTICS_REPORT = base._build_diagnostics_report
 
@@ -155,6 +164,15 @@ def _source_records(path: Path) -> list[SourceNodeRecord]:
                     ),
                     alpha_angle=base._parse_optional_float(
                         base._child_text(node, namespace, "AlphaAngle"), "Node/AlphaAngle"
+                    ),
+                    cii_reducer_from=base._parse_optional_int(
+                        base._child_text(node, namespace, "CiiReducerFrom"), "Node/CiiReducerFrom"
+                    ),
+                    cii_inline_sif_type=base._parse_optional_int(
+                        base._child_text(node, namespace, "CiiInlineSifType"), "Node/CiiInlineSifType"
+                    ),
+                    cii_fluid_density_kg_m3=base._parse_optional_float(
+                        base._child_text(node, namespace, "CiiFluidDensityKgM3"), "Node/CiiFluidDensityKgM3"
                     ),
                 )
             )
@@ -390,6 +408,34 @@ def _shared_node_numbers(branches: list[base.XmlBranch]) -> set[int]:
     return {node_number for node_number, count in counts.items() if count > 1}
 
 
+def _build_edges_with_fluid_density(branches: list[base.XmlBranch]) -> list[base.Edge]:
+    edges = _ORIGINAL_BUILD_EDGES(branches)
+    densities: dict[tuple[str, int], float] = {}
+    for record in _ACTIVE_TOPOLOGY.records:
+        density = record.cii_fluid_density_kg_m3
+        if density is None:
+            continue
+        node = record.node_number
+        if node is None or node <= 0 or not math.isfinite(density) or density < 0:
+            raise ValueError("CiiFluidDensityKgM3 requires a numbered element outlet and a nonnegative density.")
+        key = (record.branch_name, _canonical_node_number(node))
+        if key in densities:
+            raise ValueError(f"More than one source fluid density is assigned to element outlet {key}.")
+        densities[key] = density
+    if not densities:
+        return edges
+
+    keys = [(edge.branch_name, edge.to_node.node_number) for edge in edges]
+    counts = Counter(keys)
+    for key in densities:
+        if counts[key] != 1:
+            raise ValueError(f"Source fluid density at {key} has no unique incoming CII element.")
+    return [
+        base.replace(edge, branch_fluid_density=densities[key]) if key in densities else edge
+        for edge, key in zip(edges, keys)
+    ]
+
+
 def _node_priority(
     node: base.XmlNode,
     shared_node_numbers: set[int],
@@ -538,13 +584,13 @@ def _owner_identity(owner: base.XmlNode, branch_name: str) -> str:
 
 
 def _build_component_indices(
-    edges: list[base.Edge], semantic_types: set[str]
+    edges: list[base.Edge], owner_for_edge: Callable[[base.Edge], base.XmlNode | None]
 ) -> tuple[list[base.Edge], dict[int, int]]:
     selected: list[base.Edge] = []
     edge_to_index: dict[int, int] = {}
     assigned: set[str] = set()
     for edge_index, edge in enumerate(edges):
-        owner = _component_owner_node(edge, semantic_types)
+        owner = owner_for_edge(edge)
         if owner is None:
             continue
         identity = _owner_identity(owner, edge.branch_name)
@@ -565,19 +611,91 @@ def _sif_owner_node(edge: base.Edge) -> base.XmlNode | None:
 
 
 def _reducer_owner_node(edge: base.Edge) -> base.XmlNode | None:
-    return _component_owner_node(edge, {"REDU"})
+    if _edge_span(edge) in _ACTIVE_TOPOLOGY.source_reducer_spans:
+        return edge.to_node
+    for node in (edge.to_node, edge.from_node):
+        if _semantic_type_for_node(node, edge.branch_name) != "REDU":
+            continue
+        occurrence = _occurrence_for_node(node.node_number, edge.branch_name)
+        ref = occurrence.component_ref_no if occurrence is not None else node.component_ref_no
+        if (edge.branch_name, ref) not in _ACTIVE_TOPOLOGY.source_reducer_refs:
+            return node
+    return None
+
+
+def _edge_span(edge: base.Edge) -> tuple[str, int, int]:
+    return (edge.branch_name, edge.from_node.node_number, edge.to_node.node_number)
 
 
 def _build_bend_indices(edges: list[base.Edge]) -> tuple[list[base.Edge], dict[int, int]]:
-    return _build_component_indices(edges, {"ELBO"})
+    return _build_component_indices(edges, _bend_owner_node)
+
+
+def _source_inline_sif_types() -> dict[int, int]:
+    types: dict[int, int] = {}
+    for record in _ACTIVE_TOPOLOGY.records:
+        kind = record.cii_inline_sif_type
+        if kind is None:
+            continue
+        if kind <= 0 or record.node_number is None or record.node_number <= 0:
+            raise ValueError("CiiInlineSifType requires a positive type and node number.")
+        node = _canonical_node_number(record.node_number)
+        if node in types and types[node] != kind:
+            raise ValueError(f"Conflicting source inline SIF types at node {node}.")
+        types[node] = kind
+    return types
 
 
 def _build_sif_indices(edges: list[base.Edge]) -> tuple[list[base.Edge], dict[int, int]]:
-    return _build_component_indices(edges, {"TEE", "OLET"})
+    selected, indices = _build_component_indices(edges, _sif_owner_node)
+    structural = set(indices)
+    _ACTIVE_TOPOLOGY.structural_sif_edges = {id(edge) for edge in selected}
+    source_types = _source_inline_sif_types()
+    inline: dict[int, list[tuple[int, int]]] = defaultdict(list)
+    _ACTIVE_TOPOLOGY.inline_sifs_by_edge = inline
+    if not source_types:
+        return selected, indices
+
+    incoming: dict[int, list[int]] = defaultdict(list)
+    outgoing: dict[int, list[int]] = defaultdict(list)
+    for index, edge in enumerate(edges):
+        incoming[edge.to_node.node_number].append(index)
+        outgoing[edge.from_node.node_number].append(index)
+    for node, kind in source_types.items():
+        incident = incoming[node] + outgoing[node]
+        for index in incident:
+            edge = edges[index]
+            slots = inline[id(edge)]
+            if len(slots) + (index in structural) >= 2:
+                continue
+            slots.append((node, kind))
+            if index not in indices:
+                selected.append(edge)
+                indices[index] = len(selected)
+            break
+        else:
+            raise ValueError(f"Source inline SIF at node {node} has no available CII element slot.")
+    return selected, indices
 
 
 def _build_reducer_indices(edges: list[base.Edge]) -> tuple[list[base.Edge], dict[int, int]]:
-    return _build_component_indices(edges, {"REDU"})
+    context = _ACTIVE_TOPOLOGY
+    context.source_reducer_spans.clear()
+    context.source_reducer_refs.clear()
+    available = Counter(_edge_span(edge) for edge in edges)
+    for record in context.records:
+        start = record.cii_reducer_from
+        if start is None:
+            continue
+        end = record.node_number
+        if start <= 0 or end is None or end <= 0 or record.component_type != "REDU" or record.endpoint != 2:
+            raise ValueError("CiiReducerFrom requires a numbered reducer outlet and a positive inlet node.")
+        span = (record.branch_name, _canonical_node_number(start), _canonical_node_number(end))
+        if available[span] != 1 or span in context.source_reducer_spans:
+            raise ValueError(f"Source reducer {record.component_ref_no} has no unique inlet-to-outlet CII span.")
+        context.source_reducer_spans.add(span)
+        context.source_reducer_refs.add((record.branch_name, record.component_ref_no))
+    return _build_component_indices(edges, _reducer_owner_node)
 
 
 def _bend_reference_node(owner: base.XmlNode, edge: base.Edge) -> int:
@@ -641,20 +759,21 @@ def _sif_payload_factory(tee_desc_by_node: dict[int, str], support_config: dict)
         lines: list[str] = []
         zero_row = base._row([base._format_fixed_float(0.0, 6)] * 6)
         for edge in model.sif_edges:
-            owner = _sif_owner_node(edge)
-            if owner is None:
-                raise ValueError("SIF&TEES auxiliary edge has no PSI116 tee/olet component owner.")
-            desc = _description_for_owner(owner, edge, tee_desc_by_node)
-            tee_type = direction._tee_sif_type_from_description(desc, support_config)
-            lines.append(base._row([
-                base._format_auto_float(float(owner.node_number)),
-                base._format_fixed_float(float(tee_type), 5),
-                base._format_fixed_float(0.0, 6),
-                base._format_fixed_float(0.0, 6),
-                base._format_fixed_float(0.0, 6),
-                base._format_fixed_float(0.0, 6),
-            ]))
-            lines.extend([zero_row] * 9)
+            entries = list(_ACTIVE_TOPOLOGY.inline_sifs_by_edge.get(id(edge), ()))
+            if id(edge) in _ACTIVE_TOPOLOGY.structural_sif_edges:
+                owner = _sif_owner_node(edge)
+                if owner is None:
+                    raise ValueError("SIF&TEES auxiliary edge has no PSI116 tee/olet component owner.")
+                desc = _description_for_owner(owner, edge, tee_desc_by_node)
+                entries.insert(0, (owner.node_number, direction._tee_sif_type_from_description(desc, support_config)))
+            for node_number, kind in entries:
+                lines.append(base._row([
+                    base._format_auto_float(float(node_number)),
+                    base._format_fixed_float(float(kind), 5),
+                    *([base._format_fixed_float(0.0, 6)] * 4),
+                ]))
+                lines.extend([zero_row] * 4)
+            lines.extend([zero_row] * (5 * (2 - len(entries))))
         return lines
     return _build_sif_payload
 
@@ -706,6 +825,7 @@ def install_component_topology_patch() -> None:
     if getattr(base, "_PSI116_COMPONENT_TOPOLOGY_APPLIED", False):
         return
     base._parse_xml_document = _parse_xml_document_with_component_topology  # type: ignore[assignment]
+    base._build_edges = _build_edges_with_fluid_density  # type: ignore[assignment]
     base._drop_short_element_nodes = _contract_short_element_nodes  # type: ignore[assignment]
     base._build_explicit_restraint_specs = _build_explicit_restraint_specs  # type: ignore[assignment]
     base._build_restraints = _build_restraints  # type: ignore[assignment]

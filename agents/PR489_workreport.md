@@ -62,3 +62,22 @@ FIT remediation per approved `implementation_plan_fit.md` is complete and verifi
 ## Exact Next Action
 
 Owner review and merge authorization of PR #489 (`MERGE_AUTHORITY = OWNER_ONLY_NOT_GRANTED`), paired with stacked AIV remediation PR (`fix/vib-aiv-remediation`).
+
+## Audit remediation VIB-489-R1 (2026-12-20)
+
+Source: independent cross-repo audit of #489/#490 (owner-supplied, CFD-Piping Drive folder). Findings were verified against the code before changing it. No correlations, coefficients or reference values changed.
+
+| Finding | Disposition | Change |
+|---|---|---|
+| F01 | FIXED | `vibration-fit.js`: omitted `qualificationMode` now computes a candidate number (`outcome NOT_ASSESSED`, `screeningAuthority NOT_AUTHORIZED_CANDIDATE`); outside the bounded screening envelope the number is returned with `OUTSIDE_BOUNDED_SCREENING_EVIDENCE_ENVELOPE` and no PASS/FAIL. Unknown explicit modes are still rejected. |
+| F02 | FIXED | `fit-engineering-basis.js` v3: wall basis, span method, support evidence, catalogue custody, frequency provenance and undeclared scenario coherence go to `provenanceWarnings`. Still blocking: missing/invalid effective-support span, declared STANDARD/NORMAL basis, explicit incoherence, invalid natural frequency. Legacy max-unsupported span is never substituted (can understate span). |
+| F03 | FIXED | Benchmark loader uses `BENCHMARK_REFERENCE` for wall/span/support provenance and no longer injects scenario coherence. EI-stated operating density/velocity stay `ACTUAL`. |
+| F04 | FIXED | `validation/strict-number.js` parser; FIT benchmark comparison rejects blank, booleans, arrays, objects, negatives. AIV parsers are handled on #490. |
+| F05 | FIXED | `fit/flow-continuity.js`: velocity vs mass-flow residual reported; disagreement beyond 2 % (configurable `flowContinuityTolerance`) is `FIT_FLOW_CONTINUITY_CONFLICT` unless `flowBasis` VELOCITY/MASS_FLOW is chosen. |
+| F06 | FIXED | Blank/null/missing dataset ID becomes a LOCAL identity for any exchange status. FIT-G3 (scenario digest excludes geometry) is by design: full-run currentness is the run snapshot over all tables. |
+| F07 | FIXED | Register CSV and run evidence JSON export for CURRENT and STALE results; stale exports are labelled `HISTORICAL_STALE_RESULT_EVIDENCE` and file-named `-STALE`. |
+| F13 | NOT CHANGED | Main app maps `node:crypto` to `core/browser-node-crypto.js`; only test harness pages lack the import map (pre-existing). |
+
+Validation (local, Node 22, `xlsx` not installed in sandbox so a local test-only resolver stub was used): vibration + engineering-calculation suites 1491 pass / 79 fail vs 1487 / 83 before; 0 new failures; the 79 are pre-existing (68 also fail on main). New `tests/vibration-fit-audit-falsifiers.test.mjs` 10/10 including all 10 EI references. `verify-engineering-workpack VIB-FIT` 12/12, D4 product path 24/24, worked examples unchanged (14 PASS). Browser: NOT_RUN.
+
+EXACT_NEXT_ACTION: owner review; merge only on owner authorization.

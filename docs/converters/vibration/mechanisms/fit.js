@@ -2,6 +2,7 @@ import {
   createVibrationMechanismAssessmentItem,
   createVibrationMechanismAssessmentSet,
 } from './contracts.js';
+import { parseStrictNonNegativeNumber } from '../validation/strict-number.js';
 
 export const FIT_VIBRATION_MECHANISM_ID = 'fit';
 export const FIT_VIBRATION_MECHANISM_IMPLEMENTATION_STATE = 'IMPLEMENTED_SCREENING';
@@ -20,10 +21,10 @@ function scopeFromRow(row = {}) {
   };
 }
 
+// LOF values and tolerances are non-negative; blank/boolean/array input is
+// never coerced to zero (audit F04).
 function finiteNumber(value) {
-  if (value === null || value === undefined || value === '') return null;
-  const number = Number(value);
-  return Number.isFinite(number) ? number : null;
+  return parseStrictNonNegativeNumber(value);
 }
 
 function fitAssessmentState(row, fitDetail) {

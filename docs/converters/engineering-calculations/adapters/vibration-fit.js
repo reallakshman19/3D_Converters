@@ -50,6 +50,9 @@ function domainInput(input) {
     ...(input.liquidDensity !== undefined ? { liquidDensityKgM3: input.liquidDensity } : {}),
     ...(input.fluidVelocity !== undefined ? { fluidVelocityMS: input.fluidVelocity } : {}),
     ...(input.naturalFrequency !== undefined ? { naturalFrequencyHz: input.naturalFrequency } : {}),
+    ...(input.flowBasis !== undefined ? { flowBasis: input.flowBasis } : {}),
+    ...(input.flowContinuityTolerance !== undefined
+      ? { flowContinuityTolerance: input.flowContinuityTolerance } : {}),
   };
 }
 
@@ -66,84 +69,62 @@ function engineeringError(error) {
 
 function validateInput(input) {
   const result = evaluateFitApplicability(domainInput(input));
-  return {
-    ok: result.applicable,
-    errors: result.errors.map(engineeringError),
-    applicability: {
-      applicable: result.applicable,
-      limitations: result.limitations ?? [],
-    },
-  };
+  return { ok: result.applicable, errors: result.errors.map(engineeringError), applicability: { applicable: result.applicable, limitations: result.limitations ?? [] } };
 }
+// Audit F01: an absent qualificationMode is the ordinary calculation context.
+// The number is computed and returned as a candidate (no PASS/FAIL, no
+// screening authority). Only an explicit unrecognized mode is rejected.
+const CALCULATION_MODE = 'calculation';
+const executionMode = (mode) => (mode === undefined || mode === null || mode === '' ? CALCULATION_MODE : ['benchmark', 'screening'].includes(mode) ? mode : null);
 
 function blockedByMode(mode) {
   return {
     ok: false,
-    errors: [createEngineeringCalculationError(
-      'ENGINEERING_METHOD_NOT_QUALIFIED',
-      'FIT execution requires explicit qualificationMode=benchmark or qualificationMode=screening.',
-      { allowedQualificationModes: ['benchmark', 'screening'], qualificationIssue: 429, received: mode ?? null },
-    )],
+    errors: [createEngineeringCalculationError('ENGINEERING_METHOD_NOT_QUALIFIED', 'FIT qualificationMode must be omitted, benchmark or screening.', { allowedQualificationModes: ['benchmark', 'screening'], qualificationIssue: 429, received: mode ?? null })],
     qualification: qualification('screening'),
   };
 }
 
-function blockedScreening(result) {
+function screeningEnvelopeWarning(result) {
   return {
-    ok: false,
-    errors: [createEngineeringCalculationError(
-      'ENGINEERING_METHOD_NOT_QUALIFIED',
-      'FIT input is outside the qualified bounded screening evidence envelope.',
-      {
-        screeningCandidateStatus: result.screeningCandidate?.status ?? null,
-        reasons: result.screeningCandidate?.reasons ?? [],
-      },
-    )],
-    qualification: qualification('screening'),
-    applicability: { applicable: false, limitations: result.applicability?.limitations ?? [] },
+    code: 'OUTSIDE_BOUNDED_SCREENING_EVIDENCE_ENVELOPE',
+    message: 'FIT input is outside the bounded screening evidence envelope; the number is a candidate value without screening authority.',
+    details: { screeningCandidateStatus: result.screeningCandidate?.status ?? null, reasons: result.screeningCandidate?.reasons ?? [] },
   };
+}
+
+function effectiveMode(mode, result) {
+  return mode === 'screening' && result.screeningCandidate?.screeningAuthorized !== true ? CALCULATION_MODE : mode;
 }
 
 function outputValues(calculation, assessment) {
   return {
-    standardFv: calculation.standard.correlation.fv,
-    standardLof: calculation.standard.lof,
-    refinedLof: calculation.advanced?.lof ?? null,
-    governingReferenceLof: calculation.governingReferenceLof,
-    referenceThreshold: assessment.referenceThreshold ?? 1,
-    referenceThresholdExceeded: assessment.referenceThresholdExceeded,
-    referenceBand: assessment.referenceBand,
+    standardFv: calculation.standard.correlation.fv, standardLof: calculation.standard.lof,
+    refinedLof: calculation.advanced?.lof ?? null, governingReferenceLof: calculation.governingReferenceLof,
+    referenceThreshold: assessment.referenceThreshold ?? 1, referenceThresholdExceeded: assessment.referenceThresholdExceeded, referenceBand: assessment.referenceBand,
   };
 }
 
 function fitIntermediates(result) {
   return {
-    hydraulics: result.hydraulics,
-    excitation: result.excitation,
-    support: result.support,
-    standard: {
-      fluidViscosityFactor: result.standard.fluidViscosityFactor,
-      demand: result.standard.demand,
-      lof: result.standard.lof,
-    },
+    hydraulics: result.hydraulics, excitation: result.excitation, support: result.support,
+    standard: { fluidViscosityFactor: result.standard.fluidViscosityFactor, demand: result.standard.demand, lof: result.standard.lof },
     standardCorrelation: buildFitCorrelationTrace(result.standard.correlation, 'STANDARD'),
     advancedEligibility: result.advancedEligibility,
-    advanced: result.advanced ? {
-      lof: result.advanced.lof,
-      naturalFrequencyHz: result.advanced.naturalFrequencyHz,
-    } : null,
+    advanced: result.advanced ? { lof: result.advanced.lof, naturalFrequencyHz: result.advanced.naturalFrequencyHz } : null,
     advancedCorrelation: buildFitCorrelationTrace(result.advanced?.correlation ?? null, 'ADVANCED'),
   };
 }
 
-function correlationIds(intermediates) {
-  return [
-    intermediates.standardCorrelation?.correlationId,
-    intermediates.advancedCorrelation?.correlationId,
-  ].filter(Boolean);
-}
+const correlationIds = (intermediates) => [intermediates.standardCorrelation?.correlationId, intermediates.advancedCorrelation?.correlationId].filter(Boolean);
 
 function warning(mode) {
+  if (mode === CALCULATION_MODE) {
+    return {
+      code: 'CANDIDATE_CALCULATION_NO_SCREENING_AUTHORITY',
+      message: 'FIT number calculated without a screening qualification context; it is a candidate value with no PASS/FAIL outcome and no screening or design authority.',
+    };
+  }
   return mode === 'screening' ? {
     code: 'PRODUCTION_SCREENING_ONLY_NOT_DESIGN_AUTHORITY',
     message: 'FIT is production-authorized for bounded screening; effective engineering authority remains SCREENING, design authority remains false, and declared exclusions remain fail-closed.',
@@ -153,6 +134,11 @@ function warning(mode) {
   };
 }
 
+function screeningAuthorityFor(mode) {
+  if (mode === 'screening') return 'AUTHORIZED_BOUNDED';
+  return mode === CALCULATION_MODE ? 'NOT_AUTHORIZED_CANDIDATE' : 'NOT_AUTHORIZED';
+}
+
 function assessmentOutcome(mode, assessment) {
   if (mode !== 'screening') return 'NOT_ASSESSED';
   if (assessment.referenceThresholdExceeded === false) return 'PASS';
@@ -160,7 +146,17 @@ function assessmentOutcome(mode, assessment) {
   return 'INDETERMINATE';
 }
 
-function buildFitSuccessResult(result, mode) {
+function buildFitErrorResult(result, requested) {
+  return {
+    ok: false,
+    errors: result.errors.map(engineeringError),
+    qualification: qualification(requested),
+    applicability: { applicable: false, limitations: result.applicability?.limitations ?? [] },
+    provenance: { methodSource: FIT_METHOD_SOURCE_BASIS.source, methodSourceBasis: FIT_METHOD_SOURCE_BASIS, sourceWorkbook: FIT_WORKBOOK_SOURCE },
+  };
+}
+
+function buildFitSuccessResult(result, mode, currentQualification, extraWarnings) {
   const assessment = assessFit(result);
   const intermediates = fitIntermediates(result);
   return {
@@ -169,21 +165,16 @@ function buildFitSuccessResult(result, mode) {
     intermediates,
     checks: [],
     assessment: {
-      ...assessment,
-      outcome: assessmentOutcome(mode, assessment),
-      disposition: assessment.status,
-      screeningAuthority: mode === 'screening' ? 'AUTHORIZED_BOUNDED' : 'NOT_AUTHORIZED',
-      designAuthority: false,
+      ...assessment, outcome: assessmentOutcome(mode, assessment),
+      disposition: assessment.status, screeningAuthority: screeningAuthorityFor(mode), designAuthority: false,
     },
-    qualification: qualification(mode),
+    executionMode: mode,
+    qualification: currentQualification,
     applicability: { applicable: true, limitations: result.applicability.limitations },
     provenance: {
-      domainApi: 'calculateFit',
-      engineeringAuthority: mode === 'screening' ? 'SCREENING' : FIT_WORKBOOK_REFERENCE_AUTHORITY,
-      methodSource: FIT_METHOD_SOURCE_BASIS.source,
-      methodSourceBasis: FIT_METHOD_SOURCE_BASIS,
-      sourceWorkbook: FIT_WORKBOOK_SOURCE,
-      inputResolution: result.evidence.inputResolution,
+      domainApi: 'calculateFit', engineeringAuthority: mode === 'screening' ? 'SCREENING' : FIT_WORKBOOK_REFERENCE_AUTHORITY,
+      methodSource: FIT_METHOD_SOURCE_BASIS.source, methodSourceBasis: FIT_METHOD_SOURCE_BASIS,
+      sourceWorkbook: FIT_WORKBOOK_SOURCE, inputResolution: result.evidence.inputResolution,
       qualificationCoverageId: result.qualificationCoverage.coverageId,
       screeningCandidateScopeId: result.screeningCandidate.scopeId,
       qualificationBasis: result.qualificationCoverage.qualificationBasis ?? null,
@@ -194,27 +185,22 @@ function buildFitSuccessResult(result, mode) {
       screeningCandidate: result.screeningCandidate, methodSource: FIT_METHOD_SOURCE_BASIS.source,
       sourceWorkbook: FIT_WORKBOOK_SOURCE, domainResult: result,
     },
-    warnings: [warning(mode)],
+    warnings: [warning(mode), ...extraWarnings],
   };
 }
 
 function calculate(input, runtime = {}) {
-  const mode = runtime.options?.qualificationMode;
-  if (!['benchmark', 'screening'].includes(mode)) return blockedByMode(mode);
+  const requestedMode = runtime.options?.qualificationMode;
+  const requested = executionMode(requestedMode);
+  if (!requested) return blockedByMode(requestedMode);
   const result = calculateFit(domainInput(input));
-  if (!result.ok) {
-    return {
-      ok: false,
-      errors: result.errors.map(engineeringError),
-      qualification: qualification(mode),
-      applicability: { applicable: false, limitations: result.applicability?.limitations ?? [] },
-      provenance: { methodSource: FIT_METHOD_SOURCE_BASIS.source, methodSourceBasis: FIT_METHOD_SOURCE_BASIS, sourceWorkbook: FIT_WORKBOOK_SOURCE },
-    };
-  }
-  if (mode === 'screening' && result.screeningCandidate?.screeningAuthorized !== true) {
-    return blockedScreening(result);
-  }
-  return buildFitSuccessResult(result, mode);
+  if (!result.ok) return buildFitErrorResult(result, requested);
+  const mode = effectiveMode(requested, result);
+  const extraWarnings = [
+    ...(requested === 'screening' && mode !== 'screening' ? [screeningEnvelopeWarning(result)] : []),
+    ...(result.hydraulics?.continuity?.warning ? [result.hydraulics.continuity.warning] : []),
+  ];
+  return buildFitSuccessResult(result, mode, qualification(mode), extraWarnings);
 }
 
 const inputs = Object.freeze([
@@ -233,6 +219,8 @@ const inputs = Object.freeze([
   { key: 'liquidDensity', label: 'Liquid aggregate density', type: 'number', quantity: 'density', canonicalUnit: 'kg/m3', minExclusive: 0 },
   { key: 'fluidVelocity', label: 'Fluid / effective velocity override', type: 'number', quantity: 'velocity', canonicalUnit: 'm/s', min: 0 },
   { key: 'naturalFrequency', label: 'Actual natural frequency', type: 'number', quantity: 'frequency', canonicalUnit: 'Hz', minExclusive: 0 },
+  { key: 'flowBasis', label: 'Governing flow basis when velocity and mass flow disagree', type: 'enum', values: ['VELOCITY', 'MASS_FLOW'] },
+  { key: 'flowContinuityTolerance', label: 'Velocity / mass-flow continuity relative tolerance', type: 'number', quantity: 'dimensionless', canonicalUnit: null, min: 0 },
 ]);
 
 export const VIBRATION_FIT_ENGINEERING_CALCULATION_DEFINITION = Object.freeze({
