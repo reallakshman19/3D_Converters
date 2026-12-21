@@ -6,8 +6,6 @@ import { composeEngineeringQualification } from './qualification.js';
 import { VIBRATION_SBC_RESERVED_ENGINEERING_CALCULATION_DEFINITION } from './adapters/vibration-sbc-reserved.js';
 
 const PENDING = Object.freeze([
-  ['PIPE.EXTERNAL_PRESSURE.CHECK', 'PIPE', 'External Pressure Check', 428],
-  ['PIPE.BRANCH.REINFORCEMENT', 'PIPE', 'Branch Reinforcement Assessment', 428],
   ['PIPE.SHELL_INDENTATION', 'PIPE', 'Pipe Shell / Local Loading Assessment', 428],
   ['VIB.SBC.SMALL_BORE', 'VIB', 'Small-Bore Connection Vibration Screening', 429],
   ['VIB.CAVITATION.FLASHING', 'VIB', 'Cavitation / Flashing Screening', 429],
@@ -15,8 +13,6 @@ const PENDING = Object.freeze([
   ['VIB.SLUG.TIME_HISTORY', 'VIB', 'Slug Load / Time-History Assessment', 429],
   ['SUPPORT.TRUNNION.LOCAL_STRESS', 'SUPPORT', 'Trunnion Local Stress Assessment', 431],
   ['SUPPORT.WELDED_SHOE.CHECK', 'SUPPORT', 'Welded Shoe Assessment', 431],
-  ['EQUIP.API610.NOZZLE_LOADS', 'EQUIP', 'API 610 Nozzle Load Check', 432],
-  ['FLANGE.LEAKAGE.CHECK', 'FLANGE', 'Flange Leakage Assessment', 433],
   ['HAZARD.BLAST.SCREENING', 'HAZARD', 'Blast Screening', 434],
 ]);
 

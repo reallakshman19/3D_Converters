@@ -898,6 +898,7 @@ const CONVERTER_ORDER = Object.freeze([
   'inputxml_to_xml',
   'xml_to_cii',
   'uxml_cii',
+  'uxml_cii_v14',
   'cii_syntax_check_2019',
   'inputxml_to_cii',
   'inputxml14_to_cii',
@@ -9582,7 +9583,7 @@ export function renderModelConvertersTab(container) {
       } else if (selectedConverter !== 'pcf_continuity_check') {
         setStatus(`Completed: ${output.name}`, 'ok');
       }
-      notify({ level: response.blocked ? 'warning' : 'success', title: 'Converter', message: response.blocked ? `${converter.label} blocked; no CII was emitted.` : `${converter.label} completed.` });
+      notify({ level: response.blocked ? 'warning' : 'success', title: 'Converter', message: response.blocked ? (response.blockedMessage || `${converter.label} blocked; no CII was emitted.`) : `${converter.label} completed.` });
       emit(response.blocked ? RuntimeEvents.MODEL_CONVERTER_ERROR : RuntimeEvents.MODEL_CONVERTER_SUCCESS, { converterId: selectedConverter, output: output.name });
 
       const stpOut = outputs.find((o) => {
