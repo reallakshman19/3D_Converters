@@ -229,7 +229,12 @@ function ciiOf(xmlText) {
   const section = (name) => { const i = lines.indexOf(`#$ ${name}`); return lines.slice(i + 1, lines.findIndex((l, k) => k > i && l.startsWith('#$'))); };
   const block = section('ELEMENTS');
   const els = [];
-  for (let i = 0; i < block.length; i += 15) els.push({ v: block[i].trim().split(/\s+/).map(Number), wall: +block[i + 1].trim().split(/\s+/)[0], od: +block[i].trim().split(/\s+/)[5], ca: +block[i + 1].trim().split(/\s+/)[2], insul: +block[i + 1].trim().split(/\s+/)[1] });
+  for (let i = 0; i < block.length; i += 15) {
+    const v = block[i].trim().split(/\s+/).map(Number);
+    const [wall, insul, ca] = block[i + 1].trim().split(/\s+/).map(Number);
+    const fluidDensityKgM3 = Number(block[i + 5].trim().split(/\s+/)[1]) * 1e6;
+    els.push({ v, wall, od: v[5], ca, insul, fluidDensityKgM3 });
+  }
   const restraints = section('RESTRANT').map((l) => l.trim().split(/\s+/)).filter((v) => v.length === 6 && +v[0] > 0 && +v[1] > 0).map((v) => `${+v[0]}:${+v[1]}`);
   const rigid = section('RIGID').map((l) => +l.trim().split(/\s+/)[0]);
   return { els, restraints, rigid };
@@ -539,11 +544,12 @@ test('registry: "UXML <-> CII" sits after XML->CII(2019); a .cii input goes to C
   const { CONVERTERS, getConverterById } = await imp('tabs/model-converters/converter-registry.js');
   const ids = CONVERTERS.map((c) => c.id);
   assert.equal(ids[ids.indexOf('uxml_cii') - 1], 'xml_to_cii');
+  assert.equal(ids[ids.indexOf('uxml_cii') + 1], 'uxml_cii_v14');
   const conv = getConverterById('uxml_cii');
   assert.equal(conv.label, 'UXML <-> CII');
   assert.equal(conv.group, 'CAESAR II');
   const adapter = readFileSync(join(root, 'tabs/model-converters/legacy-adapter.js'), 'utf8');
-  assert.match(adapter, /'xml_to_cii',\r?\n  'uxml_cii',\r?\n  'cii_syntax_check_2019',/);
+  assert.match(adapter, /'xml_to_cii',\r?\n  'uxml_cii',\r?\n  'uxml_cii_v14',\r?\n  'cii_syntax_check_2019',/);
   const notCii = await conv.run({ inputFiles: [{ role: 'primary', name: 'a.cii', bytes: new TextEncoder().encode('#$ VERSION\n') }], options: {} });
   assert.deepEqual([notCii.blocked, JSON.parse(notCii.outputs[0].text).direction], [true, 'CII -> UXML']);
   const blocked = await conv.run({ inputFiles: [{ role: 'primary', name: 'WT01_C2.uxml', bytes: readFileSync(WT01) }], options: { ...conv.defaults } });
@@ -631,11 +637,26 @@ test('review r4 M2 through the engine: editor flanges keep their weight next to 
   assert.deepEqual(ciiOf(convertUxmlToPsiXml(doc(0.5, false, false), { dateTime: 'x' }).xmlText).rigid, []);
 });
 
-test('review r4: process data that differs along an editor line is named', () => {
-  for (const key of ['CORROSION-ALLOWANCE', 'INSULATION-THICKNESS', 'FLUID-DENSITY-KG-M3']) {
+test('review r4: branch-owned process data that differs along an editor line is named', () => {
+  for (const key of ['CORROSION-ALLOWANCE', 'INSULATION-THICKNESS']) {
     const r = run1(handDoc((d) => { find(d, 'P2').rawAttributes[key] = 7; }));
     assert.equal(r.diagnostics.filter((d) => d.code === 'UXML_CII_PROCESS_VARIES').length, 1, key);
   }
+});
+
+test('an editor pipe density edit survives on both segments divided by a support', { skip: !python && 'python not found' }, () => {
+  const r = run1(handDoc((d) => { find(d, 'P3').rawAttributes['FLUID-DENSITY-KG-M3'] = 1000; }));
+  assert.equal(r.releaseBlocked, false);
+  assert.ok(!r.diagnostics.some((entry) => entry.code === 'UXML_CII_PROCESS_VARIES'));
+  const result = ciiOf(r.xmlText);
+  assert.deepEqual(result.els.map((e) => e.fluidDensityKgM3), [900, 900, 900, 900, 900, 1000, 1000]);
+  assert.deepEqual(result.els.filter((e) => e.fluidDensityKgM3 === 1000).map((e) => e.v.slice(0,2)), [[50,60],[60,70]]);
+});
+
+test('conflicting editor pipe and elbow densities on a single neutral element block export', () => {
+  const r = run1(handDoc((d) => { find(d, 'P2').rawAttributes['FLUID-DENSITY-KG-M3'] = 1000; }));
+  assert.equal(r.releaseBlocked, true);
+  assert.ok(r.diagnostics.some((entry) => entry.code === 'UXML_CII_BEND_FLUID_DENSITY_CONFLICT'));
 });
 
 test('docs mirror carries the same converter files', () => {

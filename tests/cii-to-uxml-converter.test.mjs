@@ -181,7 +181,7 @@ test('hand model 1: positions (Y up -> E,N,U), pipe, rigid, elbow tangents and s
   assert.equal(d.ports.filter((p) => p.componentId === elbow.id).length, 0); // the editor's elbows have no ports
   const sup = Object.fromEntries(d.supports.map((s) => [s.componentId, s]));
   assert.deepEqual(Object.keys(sup), ['A-1', 'CII-45', 'CII-50']);
-  assert.deepEqual(sup['A-1'].restraint, { kind: 'ANCHOR', frame: 'GLOBAL', direction: '', unilateral: false, gap: null, stiffness: null, frictionCoefficient: 0, ciiRestraintCode: 1 });
+  assert.deepEqual(sup['A-1'].restraint, { kind: 'ANCHOR', frame: 'GLOBAL', direction: '', unilateral: false, gap: null, stiffness: null, ciiRigidStiffnessNPerCm: 1.75127e12, frictionCoefficient: 0, ciiRestraintCode: 1 });
   assert.deepEqual([sup['CII-45'].restraint.kind, sup['CII-45'].restraint.direction, sup['CII-45'].restraint.unilateral], ['REST', 'Z', true]);
   assert.deepEqual(anchor(d, 'CII-45', 'SUPPORT_POINT'), { x: 2500, y: 800, z: 1000 });
   assert.equal(sup['CII-45'].hostCandidates[0].stationMm, 800);
@@ -266,9 +266,11 @@ test('stage 1 trace labels: ids and flange/valve types come back; merged gaskets
   assert.equal(parseStage1Trace('a,b\n1,2'), null);
 });
 
-test('stage 1 additions are inert for editor UXML: WT01_C2 PSI XML is byte-identical to stage 1 as merged', () => {
+test('WT01_C2 PSI XML differs from the pinned stage 1 output by one reducer-inlet field', () => {
   const r = convertUxmlToPsiXml(fromUxmlXml(readFileSync(FIX('WT01_C2.uxml'), 'utf8')), { sourceName: 'WT01_C2.uxml', dateTime: 'x', allowUnwrittenSprings: true });
-  assert.equal(createHash('sha256').update(r.xmlText).digest('hex'), '226dcd653a94cc44666e32e2f2fbab841b4c41f9d1d27a2b6f9cc125f226dfae');
+  assert.deepEqual([...r.xmlText.matchAll(/<CiiReducerFrom>(\d+)<\/CiiReducerFrom>/g)].map((m) => m[1]), ['140']);
+  const originalFields = r.xmlText.replace('        <CiiReducerFrom>140</CiiReducerFrom>\n', '');
+  assert.equal(createHash('sha256').update(originalFields).digest('hex'), '226dcd653a94cc44666e32e2f2fbab841b4c41f9d1d27a2b6f9cc125f226dfae');
 });
 
 test('stage 1 on UXML read from a CII: axis restraints, rigids, stated weight 0, a support on a rigid face, sharp corners', () => {
@@ -310,14 +312,135 @@ const viaEngine = (a, opts = {}) => {
   const b = readCii(H.runEngine(python, root, s1.xmlText));
   return { r2, s1, b, c: H.compareCii(H.toYUp(a), b) };
 };
+
+test('fluid density remains exact on separate spans of the same CII branch', { skip: !python && 'python not found' }, () => {
+  const source = readCii(cii({
+    elements: [
+      { from: 10, to: 20, d: [400, 0, 0], fluid: 100 },
+      { from: 20, to: 30, d: [500, 0, 0], fluid: 1000 },
+      { from: 30, to: 40, d: [600, 0, 0], fluid: 0 },
+    ],
+    coords: [[10, 0, 0, 0]],
+  }));
+  const { r2, s1, b, c } = viaEngine(source);
+  assert.deepEqual(b.elements.map(e=>e.fluidDensityKgM3), [100, 1000, 0]);
+  assert.equal((s1.xmlText.match(/<Branch>/g) ?? []).length, 1);
+  assert.ok(!codes(s1).includes('UXML_CII_PROCESS_VARIES'));
+  allBack(c);
+  const regenerated = conv(H.runEngine(python, root, s1.xmlText));
+  const densities = doc=>byType(doc, 'PIPE').map(pipe=>pipe.rawAttributes['FLUID-DENSITY-KG-M3']);
+  assert.deepEqual(densities(fromUxmlXml(toUxmlXml(r2.doc))), [100, 1000, 0]);
+  assert.deepEqual(densities(fromUxmlXml(toUxmlXml(regenerated.doc))), [100, 1000, 0]);
+});
+
+test('a mixed-density span that the native writer would contract blocks release', () => {
+  for (const shortIndex of [0, 1]) {
+    const elements = [400, 500, 600].map((length, i) => ({
+      from: 10 + i * 10, to: 20 + i * 10, d: [i === shortIndex ? 5 : length, 0, 0],
+      fluid: i === shortIndex ? 1000 : 100,
+    }));
+    const model = conv(cii({ elements, coords: [[10, 0, 0, 0]] }));
+    const r = convertUxmlToPsiXml(fromUxmlXml(toUxmlXml(model.doc)));
+    assert.equal(r.releaseBlocked, true);
+    assert.ok(codes(r, 'error').includes('UXML_CII_SHORT_SPAN_FLUID_DENSITY'));
+  }
+});
+
 test('round trip B through the engine: restraint codes and the hand models come back', { skip: !python && 'python not found' }, () => {
   const all = hand1((x) => { x.restraints[1] = [2, 3, 4, 13, 15, 16].map((type) => ({ node: 45, type })); x.restraints[2] = [{ node: 50, type: 17 }]; });
   const last = hand1((x) => { x.restraints[1] = [{ node: 45, type: 18 }]; x.restraints[2] = [{ node: 50, type: 9 }]; });
   for (const m of [hand1(), all, last]) allBack(viaEngine(readCii(cii(m))).c);
-  // Hand model 2: the engine puts the reducer's record on the pipe before it (an engine fault, reported); all else is back.
-  const two = viaEngine(readCii(cii(hand2()))).c;
-  allBack(two, ['reducers']);
-  assert.deepEqual([two.reducers.missing, two.reducers.extra], [['2000,0,0>2150,0,0:12.0'], ['1000,0,0>2000,0,0:12.0']]);
+  const two = viaEngine(readCii(cii(hand2())));
+  allBack(two.c);
+  assert.deepEqual([two.c.reducers.a, two.c.reducers.b, two.c.reducers.extra], [1, 1, []]);
+  const brokenSpan = two.s1.xmlText.replace(/<CiiReducerFrom>\d+<\/CiiReducerFrom>/, '<CiiReducerFrom>99999</CiiReducerFrom>');
+  assert.throws(() => H.runEngine(python, root, brokenSpan), /no unique inlet-to-outlet CII span/);
+});
+
+test('source REST and LIM carry gap, axis and friction through both formats', { skip: !python && 'python not found' }, () => {
+  const input = cii(hand1((m) => {
+    m.restraints[1].push({ node: 45, type: 9, gap: 10, friction: 0 });
+    m.restraints[1][0].stiffness = 5000;
+  }));
+  const { r2, b, c } = viaEngine(readCii(input));
+  allBack(c);
+  const limit = b.restraints.flatMap((entry) => entry.slots).find((slot) => slot.type === 9);
+  assert.deepEqual([limit.gap, limit.friction], [10, 0]);
+  const rest = b.restraints.flatMap((entry) => entry.slots).find((slot) => slot.type === 14);
+  assert.deepEqual([rest.stiffness, rest.friction], [5000, 0.3]);
+  const doc = fromUxmlXml(toUxmlXml(r2.doc));
+  const support = doc.components.find((component) => Number(component.rawAttributes?.['CII-NODE']) === 45);
+  const field = 'PIPETOOLS-SUPPORT-CLEARANCES';
+  const projection = JSON.parse(support.rawAttributes[field]);
+  assert.deepEqual(projection, { mappedRest: true, clearances: [
+    { role: 'rest', axis: 'Z', neg: 0, pos: 'free' },
+    { role: 'stop', axis: 'Y', neg: 10, pos: 10 },
+  ] });
+  for (const [changes, expected] of [[{ pos: 11 }, /equal clearances/], [{ axis: 'X' }, /axis does not match/]]) {
+    support.rawAttributes[field] = JSON.stringify({ ...projection, clearances: [
+      projection.clearances[0], { ...projection.clearances[1], ...changes },
+    ] });
+    const result = convertUxmlToPsiXml(doc);
+    assert.equal(result.releaseBlocked, true);
+    assert.match(result.diagnostics.find((d) => d.code === 'UXML_CII_CLEARANCE_NOT_REPRESENTABLE').message, expected);
+  }
+});
+
+test('double-acting CII vertical restraint exports both clearance sides and round-trips its friction and stiffness', { skip: !python && 'python not found' }, () => {
+  const input = cii(hand1(m => {
+    Object.assign(m.restraints[1][0], { type: 3, gap: 2, friction: 0.3, stiffness: 5000 });
+  }));
+  const result = viaEngine(readCii(input));
+  allBack(result.c);
+  const doc = fromUxmlXml(toUxmlXml(result.r2.doc));
+  const component = doc.components.find(c => c.type === 'SUPPORT' && Number(c.rawAttributes['CII-NODE']) === 45);
+  const entry = doc.supports.find(s => s.componentId === component.id).restraint;
+  assert.deepEqual([entry.direction, entry.unilateral, entry.gap, entry.stiffness, entry.frictionCoefficient], ['Z', false, 2, 500, 0.3]);
+  const field = 'PIPETOOLS-SUPPORT-CLEARANCES';
+  assert.deepEqual(JSON.parse(component.rawAttributes[field]), { mappedRest: true, clearances: [
+    { role: 'rest', axis: 'Z', neg: 2, pos: 2 },
+  ] });
+  component.rawAttributes[field] = JSON.stringify({ mappedRest: true, clearances: [{ role: 'rest', axis: 'Z', neg: 2, pos: 'free' }] });
+  const mismatched = convertUxmlToPsiXml(doc);
+  assert.ok(codes(mismatched, 'error').includes('UXML_CII_CLEARANCE_NOT_REPRESENTABLE'));
+  assert.equal(mismatched.releaseBlocked, true);
+});
+
+test('source bends retain radius and coordinates and state a local fit tolerance when needed', () => {
+  const field = 'PIPETOOLS-ELBOW-TOLERANCE-MM';
+  const shortBend = (length) => conv(cii(hand1((m) => {
+    m.elements[2].d = [length, 0, 0];
+    m.elements[3].d = [0, 0, -length];
+    m.bends[0].radius = 114.3;
+  })));
+  const r = shortBend(114);
+  assert.equal(r.releaseBlocked, false);
+  const [elbow] = byType(fromUxmlXml(toUxmlXml(r.doc)), 'ELBOW');
+  assert.deepEqual([elbow.rawAttributes.ANGLE, elbow.rawAttributes['BEND-RADIUS-MM'], elbow.rawAttributes[field]], [90, 114.3, 0.3]);
+  assert.ok(codes(r).includes('CII_UXML_BEND_PROJECTION'));
+  assert.ok(codes(shortBend(112), 'error').includes('CII_UXML_BEND_DOES_NOT_FIT'));
+  const angled = conv(cii(hand1((m) => {
+    m.elements[3].d = [900, 0, -900];
+    m.elements[4].d = [700, 0, -700];
+  })));
+  assert.equal(angled.releaseBlocked, false);
+  const attrs = byType(angled.doc, 'ELBOW')[0].rawAttributes;
+  // The diagonal and axial tangent points round to slightly different lengths in serialized UXML.
+  assert.deepEqual([attrs.ANGLE, attrs['BEND-RADIUS-MM'], attrs[field]], [45, 200, 0.001]);
+});
+
+test('source inline SIF types retain collinear nodes and both native record slots', { skip: !python && 'python not found' }, () => {
+  const input = cii({
+    elements: [{ from: 10, to: 20, d: [500, 0, 0], ptr: { sif: 1 } }, { from: 20, to: 30, d: [500, 0, 0] }],
+    sifs: [[{ node: 10, type: 3 }, { node: 20, type: 5 }]], coords: [[10, 0, 0, 0]],
+  });
+  const { r2, b, c } = viaEngine(readCii(input));
+  assert.deepEqual([byType(r2.doc, 'TEE').length, byType(r2.doc, 'OLET').length, b.elements.length], [0, 0, 2]);
+  assert.deepEqual(b.sifs.map((record) => record.slots.map((slot) => slot.type)), [[3, 5]]);
+  allBack(c);
+  const invalid = fromUxmlXml(toUxmlXml(r2.doc));
+  invalid.anchors.find((a) => a.meta?.ciiInlineSifType).meta.ciiInlineSifType = -1;
+  assert.ok(codes(convertUxmlToPsiXml(invalid), 'error').includes('UXML_CII_INLINE_SIF_NOT_PLACED'));
 });
 
 /** Hand model 3: hand model 1 with a different value in every field the two directions carry. */
@@ -496,7 +619,7 @@ test('review r1 M10 and nits: data not carried is named, conflicts block', () =>
   const order = has(hand2((x) => { x.sifs[1] = [{ node: 50, type: 5 }, { node: 50, type: 0 }]; }), 'warning', 'CII_UXML_MATERIAL_NAME_UNKNOWN');
   assert.equal(byType(order.doc, 'OLET').length, 1); // the stated type wins over 0, in either order
   has(hand2((x) => { x.sifs[1] = [{ node: 50, type: 5 }, { node: 50, type: 3 }]; }), 'error', 'CII_UXML_SIF_CONFLICT');
-  has(hand1((x) => { x.sifs = [[{ node: 20, type: 3 }]]; x.elements[0].ptr.sif = 1; }), 'warning', 'CII_UXML_SIF_NOT_CARRIED');
+  has(hand1((x) => { x.sifs = [[{ node: 20, type: 3 }]]; x.elements[0].ptr.sif = 1; }), 'warning', 'CII_UXML_INLINE_SIF_RETAINED');
   has(hand1((x) => { x.sifs = [[{ node: 20, type: 0 }]]; x.elements[0].ptr.sif = 1; }), 'warning', 'CII_UXML_SIF_EMPTY_NOT_CARRIED');
   has(hand1((x) => { x.bends[0].miters = 3; }), 'warning', 'CII_UXML_MITER_NOT_CARRIED');
   has(hand1((x) => { x.bends[0].fitting = 12; }), 'warning', 'CII_BEND_DATA_NOT_CARRIED');
@@ -551,10 +674,9 @@ test('round trip B: BM2 (one piece, 11 closed loops) keeps every span, value, re
   assert.deepEqual([c.spansA, c.uncoveredA.length, c.extraB.length, c.values.length], [433, 0, 0, 0]);
   assert.deepEqual([c.restraints.a, c.restraints.missing.length, c.restraints.extra.length], [58, 0, 0]);
   assert.deepEqual([c.rigids.a, c.rigids.missing.length, c.bends.a, c.bends.missing.length], [144, 0, 65, 0]);
-  allBack(c, ['sifs', 'reducers']);
+  allBack(c, ['sifs']);
   assert.deepEqual([c.sifs.b, c.sifs.missing.length, c.sifs.missing.every((x) => x.endsWith(':SIF 0'))], [32, 47, true]);
-  // One of the nine reducer records lands on the pipe before its reducer (the engine fault reported with this PR).
-  assert.deepEqual([c.reducers.a, c.reducers.missing.length, c.reducers.extra.length], [9, 1, 1]);
+  assert.deepEqual([c.reducers.a, c.reducers.b, c.reducers.extra], [9, 9, []]);
 });
 
 test('round trip A: WT01_C2 UXML -> CII -> UXML, with and without the stage 1 trace', { skip: !python && 'python not found' }, () => {
@@ -589,9 +711,13 @@ test('round trip A: WT01_C2 UXML -> CII -> UXML, with and without the stage 1 tr
       assert.deepEqual([m.derived.engineeringGeometry.odMm, m.derived.engineeringGeometry.branchOdMm], [t.derived.engineeringGeometry.odMm, t.derived.engineeringGeometry.branchOdMm]);
       if (withTrace) assert.equal(m.id, t.id);
     }
-    // The reducer does not come back: the engine puts its record on the pipe before it, where it reduces nothing.
-    assert.deepEqual([byType(u1, 'REDUCER').length, byType(u2, 'REDUCER').length], [1, 0]);
-    for (const code of ['CII_UXML_REDUCER_WITHOUT_CHANGE', 'CII_UXML_SECTION_CHANGE_WITHOUT_REDUCER', ...(withTrace ? ['CII_UXML_TRACE_ROWS_NOT_USED', 'CII_UXML_RIGID_WEIGHT_FROM_STAGE1'] : [])]) assert.ok(codes(r).includes(code), code);
+    const [reducer] = byType(u2, 'REDUCER');
+    assert.equal(byType(u2, 'REDUCER').length, 1);
+    for (const role of ['EP1', 'EP2']) assert.ok(dist(anchor(u2, reducer.id, role), anchor(u1, 'RED1', role)) <= 0.01, role);
+    assert.equal(reducer.derived.engineeringGeometry.reducerSmallOdMm, 168.3);
+    if (withTrace) assert.equal(reducer.id, 'RED1');
+    assert.ok(!codes(r).includes('CII_UXML_REDUCER_WITHOUT_CHANGE'));
+    if (withTrace) assert.ok(codes(r).includes('CII_UXML_RIGID_WEIGHT_FROM_STAGE1'));
     // Rigids: 17.7, 17.7 and 144 kg go out as kg x 10 (N) and are read back / g, so 2% heavier (named above).
     const weights = byType(u2, withTrace ? 'FLANGE' : 'UNKNOWN').concat(withTrace ? byType(u2, 'VALVE') : []).map((c) => Math.round(c.rawAttributes.WEIGHT * 1000) / 1000).sort((x, y) => x - y);
     assert.deepEqual(weights, [18.049, 18.049, 146.839]);
@@ -676,11 +802,15 @@ test('review r2 M1-M3 through the engine: its own restraint signs, own materials
   const own = viaEngine(readCii(cii(hand1((x) => { [1, 321, 102, 102, 103].forEach((v, i) => { x.elements[i].material = v; }); }))));
   allBack(own.c);
   assert.ok(!codes(own.s1).includes('UXML_CII_PROCESS_VARIES'));
-  for (const set of [{ T1: 350 }, { P1: 9000 }, { fluid: 100 }]) {
+  for (const set of [{ T1: 350 }, { P1: 9000 }]) {
     const hot = viaEngine(readCii(cii(hand1((x) => { Object.assign(x.elements[1], set); }))));
     assert.equal(hot.c.values.length, 1);
     assert.match(hot.s1.diagnostics.find((d) => d.code === 'UXML_CII_PROCESS_VARIES').message, /1 rigid\(s\) or reducer\(s\).*el2/);
   }
+  const weightedDensity = viaEngine(readCii(cii(hand1((x) => { x.elements[1].fluid = 100; }))));
+  allBack(weightedDensity.c);
+  assert.equal(weightedDensity.b.elements.find(e=>e.ptr.rigid>0).fluidDensityKgM3, 100);
+  assert.ok(!codes(weightedDensity.s1).includes('UXML_CII_PROCESS_VARIES'));
   // A reducer's own wall.
   const thick = viaEngine(readCii(cii(hand2((x) => { x.elements[3].wall = 9; }))));
   allBack(thick.c, ['reducers']);
@@ -708,7 +838,7 @@ test('review r2 nits: values that change on the way are named', () => {
   assert.ok(!codes(s1of(rigidAtBranch())).includes('UXML_CII_PIECES_FROM_CII'));
   // Reducer walls, a rigid short enough to be merged, the reducer record, lost types, a Z-up model.
   const red = s1of(hand2((x) => { x.reducers[0].wall2 = 9; }));
-  for (const code of ['UXML_CII_REDUCER_WALL_REPLACED', 'UXML_CII_REDUCER_RECORD_MAY_MOVE']) assert.ok(codes(red).includes(code), code);
+  assert.ok(codes(red).includes('UXML_CII_REDUCER_WALL_REPLACED'));
   assert.ok(!codes(s1of(hand2())).includes('UXML_CII_REDUCER_WALL_REPLACED'));
   assert.match(s1of(hand1((x) => { x.elements[1].d = [5, 0, 0]; })).diagnostics.find((d) => d.code === 'UXML_CII_WEIGHT_NOT_CARRIED').message, /100 kg/);
   assert.ok(codes(s1of(rigidAtBranch())).includes('UXML_CII_RIGID_TYPE_NOT_WRITTEN'));
@@ -1042,7 +1172,8 @@ test('review r4 m1 and nits: missing values are named, and the message for a res
 });
 
 test('docs mirror carries the stage 2 files', () => {
-  for (const rel of ['converters/uxml-cii/cii-reader.js', 'converters/uxml-cii/cii-to-uxml.js', 'converters/uxml-cii/uxml-writer.js', 'vendor/uxml-axes/uxml-axes.mjs']) {
+  for (const rel of ['converters/uxml-cii/cii-reader.js', 'converters/uxml-cii/cii-to-uxml.js', 'converters/uxml-cii/uxml-writer.js',
+    'converters/uxml-cii/source-bends.js', 'converters/uxml-cii/source-clearances.js', 'converters/uxml-cii/source-inline-sif.js', 'vendor/uxml-axes/uxml-axes.mjs']) {
     const a = readFileSync(join(root, rel), 'utf8').replace(/\r\n/g, '\n');
     const b = readFileSync(join(root, 'docs', rel), 'utf8').replace(/\r\n/g, '\n');
     assert.equal(a, b, `docs/${rel} differs`);

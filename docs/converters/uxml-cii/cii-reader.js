@@ -1,5 +1,5 @@
 /**
- * CAESAR II neutral file (.cii, version 11.0) -> a plain model.
+ * CAESAR II neutral file v11 or compact AVEVA PSI 4.5 -> a plain model.
  *
  * Parameters: the CII text.
  * Outputs: { version, izup, units, control, elements, bends, rigids, restraints, sifs,
@@ -19,6 +19,8 @@
  *   nozzles, flanges, equipment checks, allowables, tee pads) is a warning issue naming what is
  *   not carried.
  */
+
+import { expandPsi2014Sections } from './cii-psi2014-layout.js';
 
 export const CII_READER_SCHEMA = 'cii-reader/v1';
 
@@ -92,6 +94,11 @@ function toNumber(token) {
   return Number(token.replace(/[Dd]/, 'E'));
 }
 
+export function readCiiVersion(text) {
+  const header = /^#\$ +VERSION[ \t]*\r?\n([^\r\n]*)/m.exec(String(text ?? '').slice(0, 512));
+  return header ? toNumber(field(header[1], 1)) : NaN;
+}
+
 /** Split into sections; each value is the payload lines (CR removed). */
 function splitSections(text) {
   const order = [];
@@ -117,7 +124,7 @@ export function readCii(text) {
   const issues = [];
   const issue = (severity, code, message, context = {}) => issues.push({ severity, code, message, ...context });
   const model = { schema: CII_READER_SCHEMA, version: null, izup: 0, units: null, control: {}, elements: [], bends: [], rigids: [], restraints: [], sifs: [], nodenames: [], reducers: [], coords: [], issues };
-  const { sections, duplicate } = splitSections(text);
+  let { sections, duplicate } = splitSections(text);
   if (duplicate) { issue('error', 'CII_SECTION_REPEATED', `Section ${duplicate} appears twice.`); return model; }
   for (const name of ['VERSION', 'CONTROL', 'ELEMENTS', 'UNITS']) {
     if (!sections[name]) { issue('error', 'CII_SECTION_MISSING', `The file has no ${name} section; it is not a CAESAR II neutral file this reader takes.`); }
@@ -139,8 +146,12 @@ export function readCii(text) {
   const versionRow = numbers(sections.VERSION[0], 2, 'VERSION');
   if (!versionRow) return model;
   model.version = versionRow[1];
-  if (Math.abs(versionRow[1] - 11) > 1e-6) {
-    issue('error', 'CII_VERSION_UNSUPPORTED', `The file is version ${versionRow[1]}; this stage reads version 11.0 only (convert a version 14 file with "CAESAR Ver. 14 ↔ 11" first).`);
+  if (versionRow[0] === 4 && model.version === 4.5) {
+    sections = expandPsi2014Sections(sections, numbers, issue);
+    if (!sections || issues.some((i) => i.severity === 'error')) return model;
+    issue('warning', 'CII_PSI2014_PROFILE', 'Read the compact AVEVA PSI 4.5 profile with T1–T3. Pressure and fluid and insulation density are unset in this profile.');
+  } else if (Math.abs(model.version - 11) > 1e-6) {
+    issue('error', 'CII_VERSION_UNSUPPORTED', `The file is version ${model.version}. Use "UXML ↔ CII v14" for native version 14 files. The direct reader accepts version 11 and compact AVEVA PSI 4.5.`);
     return model;
   }
 
@@ -152,7 +163,7 @@ export function readCii(text) {
     if (!Number.isInteger(n) || n < 0) issue('error', 'CII_FIELD_UNREADABLE', `CONTROL: the ${name} count ${n} is not a whole number of 0 or more.`);
     model.control[name] = n;
   }
-  if (issues.length) return model;
+  if (issues.some((i) => i.severity === 'error')) return model;
   if (!(model.control.ELEMENTS > 0)) { issue('error', 'CII_NO_ELEMENTS', 'The file has no elements.'); return model; }
   model.izup = controlRows[IZUP_FIELD[0]][IZUP_FIELD[1]];
   if (model.izup !== 0 && model.izup !== 1) issue('error', 'CII_FIELD_UNREADABLE', `CONTROL: vertical axis flag ${model.izup} is not 0 or 1.`);
