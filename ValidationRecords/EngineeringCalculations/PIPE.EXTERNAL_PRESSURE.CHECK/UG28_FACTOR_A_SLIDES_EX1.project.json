@@ -1,0 +1,39 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.EXTERNAL_PRESSURE.CHECK",
+  "caseId": "UG28_FACTOR_A_SLIDES_EX1",
+  "label": "Factor A equation vs hand chart read: Do/t 20, L/Do 12",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "UG-28 class slides (worked examples)",
+    "detail": "https://www.slideshare.net/ssuser3f7c9c/external-pressure-calcppt",
+    "url": null
+  },
+  "note": "Slide reads Do/t 18.8 as 20.",
+  "request": {
+    "inputs": {
+      "designExternalPressure": 0.001,
+      "outsideDiameter": 1000,
+      "nominalThickness": 50,
+      "millTolerancePercent": 0,
+      "corrosionAllowance": 0,
+      "unsupportedLength": 12000,
+      "factorAMethod": "WINDENBURG_TRILLING_EQUATION",
+      "factorBMethod": "ELASTIC_LEFT_OF_MATERIAL_LINE",
+      "elasticModulus": 200000
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Factor A (equation)",
+      "unit": "",
+      "value": 0.0028,
+      "tolerance": 0.1,
+      "note": "Band ±10 %: chart reading and interpolation precision."
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

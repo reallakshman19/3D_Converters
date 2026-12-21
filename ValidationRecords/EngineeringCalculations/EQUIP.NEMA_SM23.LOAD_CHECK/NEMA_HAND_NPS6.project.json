@@ -1,0 +1,75 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "EQUIP.NEMA_SM23.LOAD_CHECK",
+  "caseId": "NEMA_HAND_NPS6",
+  "label": "Hand case: one NPS 6 nozzle, 500 lbf vertical",
+  "basis": "HAND",
+  "source": {
+    "label": "Closed-form hand cases",
+    "detail": "NPS 6 single nozzle; r × F moment transfer and Dc rule.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "modelVerticalAxis": "Y",
+      "equipmentCenterlineAxis": "+X",
+      "allowableIncreaseFactor": 1,
+      "nozzles": [
+        {
+          "id": "A",
+          "nominalSizeIn": 6,
+          "positionMm": [
+            0,
+            0,
+            0
+          ],
+          "forceN": [
+            0,
+            2224.11080763025,
+            0
+          ],
+          "momentNm": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Individual 3F + M (1500 / 3000)",
+      "unit": "-",
+      "value": 0.5,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Combined 2Fc + Mc (1000 / 1500)",
+      "unit": "-",
+      "value": 0.6666666666666666,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Combined component Fy (500 / 750)",
+      "unit": "-",
+      "value": 0.6666666666666666,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Dc",
+      "unit": "in",
+      "value": 6,
+      "tolerance": 1e-12,
+      "note": ""
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

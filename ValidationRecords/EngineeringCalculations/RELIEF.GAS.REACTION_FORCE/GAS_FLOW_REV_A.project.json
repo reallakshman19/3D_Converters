@@ -1,0 +1,60 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "RELIEF.GAS.REACTION_FORCE",
+  "caseId": "GAS_FLOW_REV_A",
+  "label": "Relief Valve Reaction Force, Gas Flow Rev A",
+  "basis": "WORKBOOK",
+  "source": {
+    "label": "Relief Valve Reaction Force Gas Flow Calculation Rev A.xls",
+    "detail": "CRF-4-1, Enhanced stress report/extended calc, sheet RVALVE.",
+    "url": null
+  },
+  "note": "F1 and F4 by API 520; F3 with valve inlet flow area and R = 1544/M, g = 32.2. The sheet's own F2 uses a different method and is not compared.",
+  "request": {
+    "inputs": {
+      "massFlowRate": 2694.1996233521654,
+      "reliefTemperature": 523,
+      "specificHeatRatio": 1.4,
+      "molecularWeight": 28,
+      "setPressure": 72.3,
+      "atmosphericPressure": 14.7,
+      "dischargeExitArea": 0.307,
+      "closedSystemFlowArea": 4.227327074670425,
+      "dynamicLoadFactor": 2
+    },
+    "inputUnits": {
+      "massFlowRate": "lb/hr",
+      "reliefTemperature": "R",
+      "setPressure": "psig",
+      "atmosphericPressure": "psia",
+      "dischargeExitArea": "in2",
+      "closedSystemFlowArea": "in2"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "F1 momentum force",
+      "unit": "lbf",
+      "value": 24.29846905821101,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "F4 dynamic (DLF × F1)",
+      "unit": "lbf",
+      "value": 48.59693811642202,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "F3 closed-system force",
+      "unit": "lbf",
+      "value": 1.3639690591072835,
+      "tolerance": 0.002,
+      "note": "Sheet uses R = 1544/M and g = 32.2 (0.17 %)."
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

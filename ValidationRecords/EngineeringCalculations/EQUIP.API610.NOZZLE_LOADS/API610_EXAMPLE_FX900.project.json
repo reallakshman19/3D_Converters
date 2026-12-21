@@ -1,0 +1,65 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "EQUIP.API610.NOZZLE_LOADS",
+  "caseId": "API610_EXAMPLE_FX900",
+  "label": "Worked example: FX raised to 900 lbf fails on FX",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "midstreamcalculator.com, API 610 Nozzle Loads Guide (read 20 Dec 2026)",
+    "detail": "USC Table 5 for NPS 2 to 16 and a 6 NPS top-nozzle worked example. Its text calls FY vertical, but its own table only works with Z vertical, which the calc uses.",
+    "url": "https://midstreamcalculator.com/engineering/pumps/api610-nozzle-loads-fundamentals.html"
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "modelVerticalAxis": "Z",
+      "pumpArrangement": "HORIZONTAL",
+      "shaftAxis": "X",
+      "allowableMultiplier": 1,
+      "nozzles": [
+        {
+          "id": "Top",
+          "nominalSizeIn": 6,
+          "centerlineAxis": "Z",
+          "forceN": [
+            4003.3994537344497,
+            889.6443230520999,
+            1779.2886461041999
+          ],
+          "momentNm": [
+            1355.8179483314,
+            677.9089741657,
+            1084.6543586651198
+          ]
+        }
+      ]
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Governing component",
+      "unit": "",
+      "value": "FX",
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "quantity": "Governing utilization (900 / 560)",
+      "unit": "-",
+      "value": 1.6071428571428572,
+      "tolerance": 0.004,
+      "note": ""
+    },
+    {
+      "quantity": "All checks pass",
+      "unit": "",
+      "value": false,
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

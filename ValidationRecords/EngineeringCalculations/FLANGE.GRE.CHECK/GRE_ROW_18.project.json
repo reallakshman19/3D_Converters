@@ -1,0 +1,78 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "FLANGE.GRE.CHECK",
+  "caseId": "GRE_ROW_18",
+  "label": "Workbook row 18 (node 1170)",
+  "basis": "WORKBOOK",
+  "source": {
+    "label": "Recovered FLANGE LEAKAGE CHECK GRE workbook",
+    "detail": "10 filled rows (design, sustained, hydrotest), workbook factors f2 0.56 and 1.24 / 1.0 / 1.33 entered as inputs.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "qualifiedPressureMultiplier": 2,
+      "basePartFactor": 0.56,
+      "designCategoryMultiplier": 1.24,
+      "sustainedCategoryMultiplier": 1,
+      "hydrotestCategoryMultiplier": 1.33,
+      "flangeRating": 20,
+      "meanGasketDiameter": 353,
+      "designPressure": 10,
+      "hydrotestPressure": 15,
+      "designAxialForce": 1727,
+      "designBendingMoment": 599,
+      "sustainedAxialForce": 595,
+      "sustainedBendingMoment": 83,
+      "hydrotestAxialForce": 1334,
+      "hydrotestBendingMoment": 143
+    },
+    "inputUnits": {
+      "flangeRating": "barg",
+      "designPressure": "barg",
+      "hydrotestPressure": "barg",
+      "meanGasketDiameter": "mm"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "Design equivalent pressure",
+      "unit": "bar",
+      "value": 10.870004830311911,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Sustained equivalent pressure",
+      "unit": "bar",
+      "value": 10.156896527949744,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Hydrotest equivalent pressure",
+      "unit": "bar",
+      "value": 15.301876636733502,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Qualified pressure",
+      "unit": "bar",
+      "value": 40,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "All three cases pass (workbook OK)",
+      "unit": "",
+      "value": true,
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

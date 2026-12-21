@@ -1,0 +1,40 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.EXTERNAL_PRESSURE.CHECK",
+  "caseId": "UG28_SLIDES_EX2_SA515_70",
+  "label": "Class worked example SLIDES_EX2_SA515_70: Do 40 in, t 1.25 in, L 70 in",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "UG-28 class slides (worked examples)",
+    "detail": "https://www.slideshare.net/ssuser3f7c9c/external-pressure-calcppt",
+    "url": null
+  },
+  "note": "SA-515-70 at 500 F, CS-2 chart read by hand.",
+  "request": {
+    "inputs": {
+      "outsideDiameter": 1016,
+      "nominalThickness": 31.75,
+      "millTolerancePercent": 0,
+      "corrosionAllowance": 0,
+      "unsupportedLength": 1778,
+      "factorAMethod": "ENTERED_FIG_G",
+      "factorA": 0.0045,
+      "factorBMethod": "ENTERED_MATERIAL_CHART",
+      "factorB": 89.63184481118871,
+      "designExternalPressure": 0.10135293220957492
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Allowable external pressure Pa = 4B/(3·Do/t)",
+      "unit": "psi",
+      "value": 541.66,
+      "tolerance": 0.02,
+      "note": "The slides round Do/t before dividing."
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

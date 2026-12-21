@@ -1,0 +1,99 @@
+{
+  "schema": "EngineeringValidationRecordManifest.v1",
+  "calculationId": "RELIEF.GAS.REACTION_FORCE",
+  "title": "Gas / vapour relief reaction force (API 520 Part II)",
+  "testedRevision": "92ec149",
+  "status": "PASS",
+  "summary": {
+    "cases": 4,
+    "passedCases": 4,
+    "failedCases": 0,
+    "checks": 16,
+    "passedChecks": 16,
+    "byBasis": {
+      "WORKBOOK": {
+        "cases": 3,
+        "passed": 3,
+        "largestRelativeDeviation": 0.0032025633952713324
+      },
+      "HAND": {
+        "cases": 1,
+        "passed": 1,
+        "largestRelativeDeviation": 1.650491358708446e-16
+      }
+    },
+    "largestRelativeDeviation": {
+      "caseId": "RVCALC_METRIC",
+      "label": "F1 momentum force",
+      "deviation": 0.0032025633952713324
+    }
+  },
+  "sources": [
+    {
+      "id": "rvcalc",
+      "label": "RVCalc -Metric.xlsx, Imperial and Metric sheets",
+      "detail": "CRF-4-1, Extended calc2 (byte-identical to RVCalc - Revised.xlsx)."
+    },
+    {
+      "id": "gas-flow-rev-a",
+      "label": "Relief Valve Reaction Force Gas Flow Calculation Rev A.xls",
+      "detail": "CRF-4-1, Enhanced stress report/extended calc, sheet RVALVE."
+    },
+    {
+      "id": "hand-closed-form",
+      "label": "Closed-form hand case",
+      "detail": "Ideal-gas density at outlet conditions, F3 = ρ v² A."
+    }
+  ],
+  "scope": {
+    "covered": [
+      "F1 momentum, P2 exit pressure, F2 pressure thrust (open system)",
+      "F4 = DLF × F1 (user-entered DLF, no default)",
+      "F3 closed-system force"
+    ],
+    "outOfScope": [
+      "Gas Flow Rev A sheet’s own F2 (a different method, not compared)",
+      "Two-phase or liquid flow (liquid has its own calc)",
+      "Discharge piping and support design"
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "RVCALC_IMPERIAL",
+      "label": "RVCalc Imperial sheet (exact API 520 Part II form)",
+      "basis": "WORKBOOK",
+      "sourceId": "rvcalc",
+      "status": "PASS",
+      "record": "RVCALC_IMPERIAL.pdf",
+      "project": "RVCALC_IMPERIAL.project.json"
+    },
+    {
+      "caseId": "RVCALC_METRIC",
+      "label": "RVCalc Metric sheet (rounded constants)",
+      "basis": "WORKBOOK",
+      "sourceId": "rvcalc",
+      "status": "PASS",
+      "record": "RVCALC_METRIC.pdf",
+      "project": "RVCALC_METRIC.project.json"
+    },
+    {
+      "caseId": "GAS_FLOW_REV_A",
+      "label": "Relief Valve Reaction Force, Gas Flow Rev A",
+      "basis": "WORKBOOK",
+      "sourceId": "gas-flow-rev-a",
+      "status": "PASS",
+      "record": "GAS_FLOW_REV_A.pdf",
+      "project": "GAS_FLOW_REV_A.project.json"
+    },
+    {
+      "caseId": "GAS_HAND_RHO_V2_A",
+      "label": "Hand case: closed-system force = ρ v² A",
+      "basis": "HAND",
+      "sourceId": "hand-closed-form",
+      "status": "PASS",
+      "record": "GAS_HAND_RHO_V2_A.pdf",
+      "project": "GAS_HAND_RHO_V2_A.project.json"
+    }
+  ],
+  "designAuthority": false
+}

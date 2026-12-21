@@ -1,0 +1,199 @@
+{
+  "schema": "EngineeringValidationRecordManifest.v1",
+  "calculationId": "FLANGE.LEAKAGE.CHECK",
+  "title": "Flange leakage (ASME III NC-3658.3)",
+  "testedRevision": "92ec149",
+  "status": "PASS",
+  "summary": {
+    "cases": 13,
+    "passedCases": 13,
+    "failedCases": 0,
+    "checks": 33,
+    "passedChecks": 33,
+    "byBasis": {
+      "WORKBOOK": {
+        "cases": 6,
+        "passed": 6,
+        "largestRelativeDeviation": 0.00034268183930196864
+      },
+      "REFUSAL": {
+        "cases": 2,
+        "passed": 2,
+        "largestRelativeDeviation": 0
+      },
+      "PUBLISHED": {
+        "cases": 2,
+        "passed": 2,
+        "largestRelativeDeviation": 0.00000415724343348503
+      },
+      "HAND": {
+        "cases": 3,
+        "passed": 3,
+        "largestRelativeDeviation": 1.4794928092895644e-13
+      }
+    },
+    "largestRelativeDeviation": {
+      "caseId": "TRN001_N03_TORSION_8KNM",
+      "label": "Moment utilization",
+      "deviation": -0.00034268183930196864
+    }
+  },
+  "sources": [
+    {
+      "id": "ithaca",
+      "label": "Ithaca NC-3658.3 Flange Allowables-D15C.xlsx",
+      "detail": "CRF-4-1, Stress tool box/Flange leakage. FPF1-065A Rev 2: NPS 3 Class 1500 at 50 and 60 °C; NC-3658.3 sheet NPS 12 Class 2500 at 200 °C."
+    },
+    {
+      "id": "trn001",
+      "label": "TRN-001_NC3658_Kellogg_SourceData_Benchmarks_Rev1.xlsx, sheet 02_NC3658_BENCHMARK",
+      "detail": "Owner's Drive workbook. NPS 4 Class 300, 8 × 3/4 in bolts at root area, Sy 250 MPa (synthetic), cases N01 to N04."
+    },
+    {
+      "id": "pipingtoolset",
+      "label": "pipingtoolset.com, Bolted Flange External Loads guide (NC-3658.3 worked example)",
+      "detail": "https://pipingtoolset.com/guides/bolted-flange-external-loads/ — NPS 6 Class 300, C 10.62 in, 12 × 0.302 in²."
+    },
+    {
+      "id": "caesar",
+      "label": "CAESAR II Users Guide v13, NC-3658.3 flange check",
+      "detail": "https://docs.hexagonppm.com/r/en-US/CAESAR-II-Users-Guide/Version-13/335599 — Mfs and Mfd limits, stress form, bolting S ≥ 20,000 psi at 100 °F."
+    }
+  ],
+  "scope": {
+    "covered": [
+      "Eq. 12 (Mfs) and eq. 13 (Mfd = 2 × limit)",
+      "Sy/36,000 or Sy/250 not above 1",
+      "Bending and torsion checked separately, larger governs",
+      "US and SI equation forms with unit conversion",
+      "Pressure against the flange rating (Level A)",
+      "Bolting below 20,000 psi refused; missing moment component refused"
+    ],
+    "outOfScope": [
+      "Level B pressure allowance and the Level C / D equation",
+      "Blick (FPF1-HC-008), Kellogg, EN 1591 and Div 2 Part 4.16 leakage methods",
+      "Axial force and shear (not in NC-3658.3)",
+      "Flange body stresses and gasket seating"
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "ITHACA_D15C_NPS3_CL1500_OPERATING_50C",
+      "label": "Ithaca NC-3658.3 workbook: Spec D15C, NPS 3 Class 1500, A350 LF2, operating 50 °C",
+      "basis": "WORKBOOK",
+      "sourceId": "ithaca",
+      "status": "PASS",
+      "record": "ITHACA_D15C_NPS3_CL1500_OPERATING_50C.pdf",
+      "project": "ITHACA_D15C_NPS3_CL1500_OPERATING_50C.project.json"
+    },
+    {
+      "caseId": "ITHACA_D15C_NPS3_CL1500_DESIGN_60C",
+      "label": "Ithaca NC-3658.3 workbook: Spec D15C, NPS 3 Class 1500, A350 LF2, design 60 °C",
+      "basis": "WORKBOOK",
+      "sourceId": "ithaca",
+      "status": "PASS",
+      "record": "ITHACA_D15C_NPS3_CL1500_DESIGN_60C.pdf",
+      "project": "ITHACA_D15C_NPS3_CL1500_DESIGN_60C.project.json"
+    },
+    {
+      "caseId": "ITHACA_S25B_NPS12_CL2500_200C",
+      "label": "Ithaca NC-3658.3 workbook: Spec S25B, NPS 12 Class 2500, A182 F53, 200 °C (Sy/250 capped at 1)",
+      "basis": "WORKBOOK",
+      "sourceId": "ithaca",
+      "status": "PASS",
+      "record": "ITHACA_S25B_NPS12_CL2500_200C.pdf",
+      "project": "ITHACA_S25B_NPS12_CL2500_200C.project.json"
+    },
+    {
+      "caseId": "TRN001_N01_BENDING_5KNM",
+      "label": "TRN-001 NC-3658.3 sheet: N01: 5 kN·m bending, pass",
+      "basis": "WORKBOOK",
+      "sourceId": "trn001",
+      "status": "PASS",
+      "record": "TRN001_N01_BENDING_5KNM.pdf",
+      "project": "TRN001_N01_BENDING_5KNM.project.json"
+    },
+    {
+      "caseId": "TRN001_N02_BENDING_7KNM",
+      "label": "TRN-001 NC-3658.3 sheet: N02: 7 kN·m bending, fail",
+      "basis": "WORKBOOK",
+      "sourceId": "trn001",
+      "status": "PASS",
+      "record": "TRN001_N02_BENDING_7KNM.pdf",
+      "project": "TRN001_N02_BENDING_7KNM.project.json"
+    },
+    {
+      "caseId": "TRN001_N03_TORSION_8KNM",
+      "label": "TRN-001 NC-3658.3 sheet: N03: 8 kN·m torsion (Mx about the flange axis), fail",
+      "basis": "WORKBOOK",
+      "sourceId": "trn001",
+      "status": "PASS",
+      "record": "TRN001_N03_TORSION_8KNM.pdf",
+      "project": "TRN001_N03_TORSION_8KNM.project.json"
+    },
+    {
+      "caseId": "TRN001_N04_MISSING_MZ",
+      "label": "TRN-001 NC-3658.3 sheet: N04: Mz missing, must be refused (missing is not zero)",
+      "basis": "REFUSAL",
+      "sourceId": "trn001",
+      "status": "PASS",
+      "record": "TRN001_N04_MISSING_MZ.pdf",
+      "project": "TRN001_N04_MISSING_MZ.project.json"
+    },
+    {
+      "caseId": "PIPINGTOOLSET_NPS6_CL300_RATIO_1",
+      "label": "Published worked example: NPS 6 Class 300, 12 × 3/4 in bolts, Sy/36,000 = 1",
+      "basis": "PUBLISHED",
+      "sourceId": "pipingtoolset",
+      "status": "PASS",
+      "record": "PIPINGTOOLSET_NPS6_CL300_RATIO_1.pdf",
+      "project": "PIPINGTOOLSET_NPS6_CL300_RATIO_1.project.json"
+    },
+    {
+      "caseId": "PIPINGTOOLSET_NPS6_CL300_RATIO_0_5",
+      "label": "Published worked example: Same joint, Sy/36,000 = 0.5",
+      "basis": "PUBLISHED",
+      "sourceId": "pipingtoolset",
+      "status": "PASS",
+      "record": "PIPINGTOOLSET_NPS6_CL300_RATIO_0_5.pdf",
+      "project": "PIPINGTOOLSET_NPS6_CL300_RATIO_0_5.project.json"
+    },
+    {
+      "caseId": "HAND_CAESAR_STRESS_FORM_SUSTAINED",
+      "label": "CAESAR II stress form: S = 36,000 Mfs / (C Ab 3125) ≤ min(Sy, 36,000)",
+      "basis": "HAND",
+      "sourceId": "caesar",
+      "status": "PASS",
+      "record": "HAND_CAESAR_STRESS_FORM_SUSTAINED.pdf",
+      "project": "HAND_CAESAR_STRESS_FORM_SUSTAINED.project.json"
+    },
+    {
+      "caseId": "HAND_EQ13_INCLUDING_DYNAMIC",
+      "label": "Eq. 13: Mfd limit 6250 (Sy/36,000) C Ab, CAESAR II occasional ≤ 2 min(Sy, 36,000)",
+      "basis": "HAND",
+      "sourceId": "caesar",
+      "status": "PASS",
+      "record": "HAND_EQ13_INCLUDING_DYNAMIC.pdf",
+      "project": "HAND_EQ13_INCLUDING_DYNAMIC.project.json"
+    },
+    {
+      "caseId": "HAND_PRESSURE_ABOVE_RATING",
+      "label": "Pressure above the flange rating fails even with no moment",
+      "basis": "HAND",
+      "sourceId": "caesar",
+      "status": "PASS",
+      "record": "HAND_PRESSURE_ABOVE_RATING.pdf",
+      "project": "HAND_PRESSURE_ABOVE_RATING.project.json"
+    },
+    {
+      "caseId": "REFUSE_LOW_STRENGTH_BOLTING",
+      "label": "Bolting allowable below 138 MPa (20,000 psi) at 38 °C is outside NC-3658.3",
+      "basis": "REFUSAL",
+      "sourceId": "caesar",
+      "status": "PASS",
+      "record": "REFUSE_LOW_STRENGTH_BOLTING.pdf",
+      "project": "REFUSE_LOW_STRENGTH_BOLTING.project.json"
+    }
+  ],
+  "designAuthority": false
+}

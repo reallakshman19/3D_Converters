@@ -1,0 +1,29 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.BRANCH.REINFORCEMENT",
+  "caseId": "S3_thin_wall_pads_R35",
+  "label": "Outside 304.3.1(b): 24 in 6.35 × 12 in 4.57 at 90°",
+  "basis": "REFUSAL",
+  "source": {
+    "label": "PEC-EN-VSS-L-3478, rows 35 to 41 recalculated",
+    "detail": "New inputs written into the workbook’s own cells and recalculated by LibreOffice from its formulas (scripts/branch-reinforcement-workbook-recalc.py).",
+    "url": null
+  },
+  "note": "The workbook computes this row with no guard; B31.3 304.3.1(b) needs Db/Dh < 0.5 when Dh/Th ≥ 100.",
+  "request": {
+    "inputs": {},
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Calculation refuses the input",
+      "unit": "",
+      "value": "OUTSIDE_METHOD_SCOPE",
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.EXTERNAL_PRESSURE.CHECK",
+  "caseId": "UG28_FACTOR_A_LIGO_B6_corroded",
+  "label": "Factor A equation vs table g interpolated by compress: Do/t 318.6899, L/Do 0.8897",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "COMPRESS output, LIGO vacuum spools (1996)",
+    "detail": "https://dcc-llo.ligo.org/public/0048/C960964/000/C960964-00-V%20%28Att.3%29.pdf",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "designExternalPressure": 0.001,
+      "outsideDiameter": 1000,
+      "nominalThickness": 3.1378465398495528,
+      "millTolerancePercent": 0,
+      "corrosionAllowance": 0,
+      "unsupportedLength": 889.7,
+      "factorAMethod": "WINDENBURG_TRILLING_EQUATION",
+      "factorBMethod": "ELASTIC_LEFT_OF_MATERIAL_LINE",
+      "elasticModulus": 200000
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Factor A (equation)",
+      "unit": "",
+      "value": 0.000268,
+      "tolerance": 0.1,
+      "note": "Band ±10 %: chart reading and interpolation precision."
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

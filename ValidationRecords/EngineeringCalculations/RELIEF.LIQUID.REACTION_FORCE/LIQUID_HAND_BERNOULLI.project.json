@@ -1,0 +1,52 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "RELIEF.LIQUID.REACTION_FORCE",
+  "caseId": "LIQUID_HAND_BERNOULLI",
+  "label": "Hand case: Bernoulli velocity, R = ṁ v",
+  "basis": "HAND",
+  "source": {
+    "label": "Closed-form hand case",
+    "detail": "Water, 10 bar drop, 5 kg/s.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "requiredMassFlowRate": 5,
+      "requiredOrificeArea": 0.0001,
+      "selectedOrificeArea": 0.0001,
+      "inletPressure": 1100000,
+      "dischargePressure": 100000,
+      "density": 1000,
+      "dynamicLoadFactor": 1.5,
+      "componentAngle": 90
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Discharge velocity √(2Δp/ρ)",
+      "unit": "m/s",
+      "value": 44.721359549995796,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Steady force ṁ v",
+      "unit": "N",
+      "value": 223.60679774997897,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Dynamic vertical 1.5 ṁ v (90°)",
+      "unit": "N",
+      "value": 335.4101966249685,
+      "tolerance": 1e-12,
+      "note": ""
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

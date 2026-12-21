@@ -1,0 +1,50 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "FLANGE.RATED_LOAD.UG44B",
+  "caseId": "UG44_HAND_FAIL",
+  "label": "Hand case: design pressure above rating, fails",
+  "basis": "HAND",
+  "source": {
+    "label": "Closed-form hand cases",
+    "detail": "Moment sized to a known bending-equivalent pressure on G = 100 mm.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "ratedPressure": 4000000,
+      "designPressure": 5000000,
+      "gasketReactionDiameter": 0.1,
+      "momentFactor": 0.5,
+      "bendingMoment": 392.6990816987242,
+      "openingAxialForce": 0
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Equation satisfied",
+      "unit": "",
+      "value": false,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "quantity": "Utilization above 1",
+      "unit": "",
+      "value": true,
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "quantity": "Verdict",
+      "unit": "",
+      "value": "FAIL",
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

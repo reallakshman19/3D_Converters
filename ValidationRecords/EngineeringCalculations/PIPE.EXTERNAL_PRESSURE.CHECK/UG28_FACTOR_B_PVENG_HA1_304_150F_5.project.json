@@ -1,0 +1,50 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.EXTERNAL_PRESSURE.CHECK",
+  "caseId": "UG28_FACTOR_B_PVENG_HA1_304_150F_5",
+  "label": "Factor B estimate vs HA-1 at 150 F: A = 0.0004",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "Pressure Vessel Engineering calculation set (2010)",
+    "detail": "https://www.slideshare.net/IOANNISTZOURALAS1/externalpressurecalculationspdf",
+    "url": null
+  },
+  "note": "Sy 30 ksi and Su 75 ksi are the ASTM A240 304 room-temperature minimums (150 F values not printed in the source). E = 2B/A from the elastic points. B at A = 0.0004 is the head value (5094 to 5107, taken as 5100).",
+  "request": {
+    "inputs": {
+      "designExternalPressure": 0.001,
+      "outsideDiameter": 1000,
+      "nominalThickness": 10,
+      "millTolerancePercent": 0,
+      "corrosionAllowance": 0,
+      "unsupportedLength": 50000,
+      "factorAMethod": "ENTERED_FIG_G",
+      "factorA": 0.0004,
+      "factorBMethod": "DIV2_ANNEX_3D_TANGENT_MODULUS",
+      "elasticModulus": 190640.03915610522,
+      "yieldStress": 206.84271879505087,
+      "tensileStrength": 517.1067969876271,
+      "materialClass": "AUSTENITIC_STAINLESS_AND_NICKEL_ALLOYS"
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Factor B (Annex 3-D estimate)",
+      "unit": "psi",
+      "value": 5100,
+      "tolerance": 0.2,
+      "note": ""
+    },
+    {
+      "quantity": "Not more than 2 % above the chart",
+      "unit": "",
+      "value": true,
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

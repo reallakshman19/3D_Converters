@@ -1,0 +1,39 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.EXTERNAL_PRESSURE.CHECK",
+  "caseId": "UG28_FACTOR_A_ENGTIPS_DoT60_L50",
+  "label": "Factor A equation vs table g value: Do/t 60, L/Do 50",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "Eng-Tips: Table G values at L/Do = 50",
+    "detail": "https://eng-tips.com/threads/factor-a-in-asme-section-ii-thk-for-external-pressure.500481",
+    "url": null
+  },
+  "note": "Table G value quoted in the thread.",
+  "request": {
+    "inputs": {
+      "designExternalPressure": 0.001,
+      "outsideDiameter": 1000,
+      "nominalThickness": 16.666666666666668,
+      "millTolerancePercent": 0,
+      "corrosionAllowance": 0,
+      "unsupportedLength": 50000,
+      "factorAMethod": "WINDENBURG_TRILLING_EQUATION",
+      "factorBMethod": "ELASTIC_LEFT_OF_MATERIAL_LINE",
+      "elasticModulus": 200000
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Factor A (equation)",
+      "unit": "",
+      "value": 0.000306,
+      "tolerance": 0.1,
+      "note": "Band ±10 %: chart reading and interpolation precision."
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

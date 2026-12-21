@@ -1,0 +1,74 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "RELIEF.GAS.REACTION_FORCE",
+  "caseId": "RVCALC_METRIC",
+  "label": "RVCalc Metric sheet (rounded constants)",
+  "basis": "WORKBOOK",
+  "source": {
+    "label": "RVCalc -Metric.xlsx, Imperial and Metric sheets",
+    "detail": "CRF-4-1, Extended calc2 (byte-identical to RVCalc - Revised.xlsx).",
+    "url": null
+  },
+  "note": "Metric sheet rounds the API constants to 129 (kg/s) and 36; exit pressure is below atmospheric so F2 = 0.",
+  "request": {
+    "inputs": {
+      "massFlowRate": 3670,
+      "reliefTemperature": 110,
+      "specificHeatRatio": 1.3169292,
+      "molecularWeight": 20.02,
+      "setPressure": 7500,
+      "atmosphericPressure": 101.325,
+      "dischargeExitArea": 8107.319665559963,
+      "closedSystemFlowArea": 71,
+      "dynamicLoadFactor": 2
+    },
+    "inputUnits": {
+      "massFlowRate": "kg/h",
+      "reliefTemperature": "C",
+      "setPressure": "kPa",
+      "atmosphericPressure": "kPa",
+      "dischargeExitArea": "mm2",
+      "closedSystemFlowArea": "mm2"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "F1 momentum force",
+      "unit": "N",
+      "value": 433.7410079101353,
+      "tolerance": 0.004,
+      "note": "Sheet rounds 129.4 to 129 (0.32 %)."
+    },
+    {
+      "quantity": "F4 dynamic (DLF × F1)",
+      "unit": "N",
+      "value": 867.4820158202706,
+      "tolerance": 0.004,
+      "note": ""
+    },
+    {
+      "quantity": "P2 exit pressure",
+      "unit": "kPag",
+      "value": -60.51129218871571,
+      "tolerance": 0.002,
+      "note": "Sheet rounds 35.95 to 36 (0.1 %)."
+    },
+    {
+      "quantity": "F2 pressure force (exit below atmosphere)",
+      "unit": "N",
+      "value": 0,
+      "tolerance": 0,
+      "note": ""
+    },
+    {
+      "quantity": "F3 closed-system force",
+      "unit": "N",
+      "value": 306.41861678700076,
+      "tolerance": 0.00001,
+      "note": ""
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

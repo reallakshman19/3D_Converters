@@ -1,0 +1,39 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "RELIEF.GAS.REACTION_FORCE",
+  "caseId": "GAS_HAND_RHO_V2_A",
+  "label": "Hand case: closed-system force = ρ v² A",
+  "basis": "HAND",
+  "source": {
+    "label": "Closed-form hand case",
+    "detail": "Ideal-gas density at outlet conditions, F3 = ρ v² A.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "massFlowRate": 2,
+      "reliefTemperature": 300,
+      "specificHeatRatio": 1.4,
+      "molecularWeight": 28.97,
+      "setPressure": 898675,
+      "atmosphericPressure": 101325,
+      "dischargeExitArea": 0.01,
+      "closedSystemFlowArea": 0.001,
+      "dynamicLoadFactor": 1.5
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "F3 = ρ v² A",
+      "unit": "N",
+      "value": 344.403007994477,
+      "tolerance": 1e-12,
+      "note": ""
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

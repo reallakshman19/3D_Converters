@@ -1,0 +1,78 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "FLANGE.GRE.CHECK",
+  "caseId": "GRE_ROW_21",
+  "label": "Workbook row 21 (node 700)",
+  "basis": "WORKBOOK",
+  "source": {
+    "label": "Recovered FLANGE LEAKAGE CHECK GRE workbook",
+    "detail": "10 filled rows (design, sustained, hydrotest), workbook factors f2 0.56 and 1.24 / 1.0 / 1.33 entered as inputs.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "qualifiedPressureMultiplier": 2,
+      "basePartFactor": 0.56,
+      "designCategoryMultiplier": 1.24,
+      "sustainedCategoryMultiplier": 1,
+      "hydrotestCategoryMultiplier": 1.33,
+      "flangeRating": 20,
+      "meanGasketDiameter": 184,
+      "designPressure": 10,
+      "hydrotestPressure": 15,
+      "designAxialForce": 658,
+      "designBendingMoment": 121,
+      "sustainedAxialForce": 406,
+      "sustainedBendingMoment": 17,
+      "hydrotestAxialForce": 482,
+      "hydrotestBendingMoment": 41
+    },
+    "inputUnits": {
+      "flangeRating": "barg",
+      "designPressure": "barg",
+      "hydrotestPressure": "barg",
+      "meanGasketDiameter": "mm"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "Design equivalent pressure",
+      "unit": "bar",
+      "value": 11.23669813489484,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Sustained equivalent pressure",
+      "unit": "bar",
+      "value": 10.291670694796707,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Hydrotest equivalent pressure",
+      "unit": "bar",
+      "value": 15.516465442642044,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Qualified pressure",
+      "unit": "bar",
+      "value": 40,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "All three cases pass (workbook OK)",
+      "unit": "",
+      "value": true,
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

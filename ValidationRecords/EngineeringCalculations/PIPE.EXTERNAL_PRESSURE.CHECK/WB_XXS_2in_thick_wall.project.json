@@ -1,0 +1,71 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.EXTERNAL_PRESSURE.CHECK",
+  "caseId": "WB_XXS_2in_thick_wall",
+  "label": "Recalculated variant: NPS 2 (11.07 mm wall), Do/t 6.2",
+  "basis": "WORKBOOK",
+  "source": {
+    "label": "Same workbook, 5 recalculated variants",
+    "detail": "Thick wall (Pa1 and Pa2 governing) and elastic B = 0 columns recalculated by LibreOffice from the workbook formulas (scripts/external-pressure-ug28-workbook-fixture.py).",
+    "url": null
+  },
+  "note": "Workbook A and B entered as read in the workbook.",
+  "request": {
+    "inputs": {
+      "outsideDiameter": 60.3,
+      "nominalThickness": 11.07,
+      "millTolerancePercent": 12.5,
+      "corrosionAllowance": 0,
+      "unsupportedLength": 30500,
+      "elasticModulus": 192805,
+      "allowableStress": 137.93,
+      "yieldStress": 209.49,
+      "factorAMethod": "ENTERED_FIG_G",
+      "factorA": 0.0033,
+      "factorBMethod": "ENTERED_MATERIAL_CHART",
+      "designExternalPressure": 0.1,
+      "factorB": 82.73708751802035
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Allowable external pressure Pa",
+      "unit": "bar",
+      "value": 219.082935136093,
+      "tolerance": 0.00001,
+      "note": ""
+    },
+    {
+      "quantity": "Do/t",
+      "unit": "",
+      "value": 6.2253193960511,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "L/Do used",
+      "unit": "",
+      "value": 50,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Wall t used",
+      "unit": "mm",
+      "value": 9.68625,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Adequate at 1 bar (test value)",
+      "unit": "",
+      "value": true,
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

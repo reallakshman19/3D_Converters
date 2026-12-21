@@ -1,0 +1,47 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "FLANGE.LEAKAGE.CHECK",
+  "caseId": "ITHACA_D15C_NPS3_CL1500_OPERATING_50C",
+  "label": "Ithaca NC-3658.3 workbook: Spec D15C, NPS 3 Class 1500, A350 LF2, operating 50 °C",
+  "basis": "WORKBOOK",
+  "source": {
+    "label": "Ithaca NC-3658.3 Flange Allowables-D15C.xlsx",
+    "detail": "CRF-4-1, Stress tool box/Flange leakage. FPF1-065A Rev 2: NPS 3 Class 1500 at 50 and 60 °C; NC-3658.3 sheet NPS 12 Class 2500 at 200 °C.",
+    "url": null
+  },
+  "note": "Bolting allowable (172.4 MPa, B7 per public sources), rated and design pressure and zero moments are not in the workbook; they are entered only so the calc runs. The case checks the allowable moment.",
+  "request": {
+    "inputs": {
+      "constantsBasis": "SI_EDITION",
+      "momentCategory": "SUSTAINED_MFS",
+      "boltCircleDiameter": 203.2,
+      "totalBoltRootArea": 3576.7670399999997,
+      "flangeYieldStrength": 242,
+      "boltingAllowableAt38C": 172.4,
+      "ratedPressure": 1,
+      "designPressure": 0,
+      "bendingMoment": 0,
+      "torsionalMoment": 0
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Allowable moment Mfs",
+      "unit": "N·m",
+      "value": 15266.85038783815,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Sy/250 used (not above 1)",
+      "unit": "",
+      "value": 0.968,
+      "tolerance": 1e-12,
+      "note": ""
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

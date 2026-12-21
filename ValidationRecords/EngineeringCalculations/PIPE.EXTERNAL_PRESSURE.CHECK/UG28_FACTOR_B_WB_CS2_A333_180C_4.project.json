@@ -1,0 +1,50 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.EXTERNAL_PRESSURE.CHECK",
+  "caseId": "UG28_FACTOR_B_WB_CS2_A333_180C_4",
+  "label": "Factor B estimate vs CS-2 (as read in the workbook) at 180 C: A = 0.00088",
+  "basis": "WORKBOOK",
+  "source": {
+    "label": "CRF-4-1 External Pressure Calculation to ASME VIII Div1 (13 columns)",
+    "detail": "Extended calc2/External Pressure Calculation to ASME VIII Div1.xls, A333 Gr 6 at 180 °C, A and B read by hand in the workbook.",
+    "url": null
+  },
+  "note": "E and Sy at 180 C from the workbook; Su = 415 MPa, the ASTM A333 Gr 6 minimum tensile (not in the workbook). B values are the workbook chart reads.",
+  "request": {
+    "inputs": {
+      "designExternalPressure": 0.001,
+      "outsideDiameter": 1000,
+      "nominalThickness": 10,
+      "millTolerancePercent": 0,
+      "corrosionAllowance": 0,
+      "unsupportedLength": 50000,
+      "factorAMethod": "ENTERED_FIG_G",
+      "factorA": 0.00088,
+      "factorBMethod": "DIV2_ANNEX_3D_TANGENT_MODULUS",
+      "elasticModulus": 192805,
+      "yieldStress": 209.49,
+      "tensileStrength": 415,
+      "materialClass": "FERRITIC_STEEL"
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Factor B (Annex 3-D estimate)",
+      "unit": "psi",
+      "value": 10000,
+      "tolerance": 0.2,
+      "note": ""
+    },
+    {
+      "quantity": "Not more than 2 % above the chart",
+      "unit": "",
+      "value": true,
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

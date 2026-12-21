@@ -1,0 +1,107 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "EQUIP.API610.NOZZLE_LOADS",
+  "caseId": "API610_EXAMPLE_PASS",
+  "label": "Worked example: 6 NPS top nozzle passes",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "midstreamcalculator.com, API 610 Nozzle Loads Guide (read 20 Dec 2026)",
+    "detail": "USC Table 5 for NPS 2 to 16 and a 6 NPS top-nozzle worked example. Its text calls FY vertical, but its own table only works with Z vertical, which the calc uses.",
+    "url": "https://midstreamcalculator.com/engineering/pumps/api610-nozzle-loads-fundamentals.html"
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "modelVerticalAxis": "Z",
+      "pumpArrangement": "HORIZONTAL",
+      "shaftAxis": "X",
+      "allowableMultiplier": 1,
+      "nozzles": [
+        {
+          "id": "Top",
+          "nominalSizeIn": 6,
+          "centerlineAxis": "Z",
+          "forceN": [
+            1334.46648457815,
+            889.6443230520999,
+            1779.2886461041999
+          ],
+          "momentNm": [
+            1355.8179483314,
+            677.9089741657,
+            1084.6543586651198
+          ]
+        }
+      ]
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Resultant force FR",
+      "unit": "lbf",
+      "value": 538.5,
+      "tolerance": 0.0001,
+      "note": ""
+    },
+    {
+      "quantity": "Resultant moment MR",
+      "unit": "ft·lbf",
+      "value": 1374.8,
+      "tolerance": 0.0001,
+      "note": ""
+    },
+    {
+      "quantity": "FX utilization (300 / 560)",
+      "unit": "-",
+      "value": 0.5357142857142857,
+      "tolerance": 0.01,
+      "note": ""
+    },
+    {
+      "quantity": "FY utilization (200 / 460)",
+      "unit": "-",
+      "value": 0.43478260869565216,
+      "tolerance": 0.01,
+      "note": ""
+    },
+    {
+      "quantity": "FZ utilization (400 / 700)",
+      "unit": "-",
+      "value": 0.5714285714285714,
+      "tolerance": 0.01,
+      "note": ""
+    },
+    {
+      "quantity": "MX utilization (1000 / 1700)",
+      "unit": "-",
+      "value": 0.5882352941176471,
+      "tolerance": 0.01,
+      "note": ""
+    },
+    {
+      "quantity": "MY utilization (500 / 870)",
+      "unit": "-",
+      "value": 0.5747126436781609,
+      "tolerance": 0.01,
+      "note": ""
+    },
+    {
+      "quantity": "MZ utilization (800 / 1300)",
+      "unit": "-",
+      "value": 0.6153846153846154,
+      "tolerance": 0.01,
+      "note": ""
+    },
+    {
+      "quantity": "All checks pass",
+      "unit": "",
+      "value": true,
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

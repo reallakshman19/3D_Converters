@@ -1,0 +1,29 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "FLANGE.LEAKAGE.CHECK",
+  "caseId": "TRN001_N04_MISSING_MZ",
+  "label": "TRN-001 NC-3658.3 sheet: N04: Mz missing, must be refused (missing is not zero)",
+  "basis": "REFUSAL",
+  "source": {
+    "label": "TRN-001_NC3658_Kellogg_SourceData_Benchmarks_Rev1.xlsx, sheet 02_NC3658_BENCHMARK",
+    "detail": "Owner's Drive workbook. NPS 4 Class 300, 8 × 3/4 in bolts at root area, Sy 250 MPa (synthetic), cases N01 to N04.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {},
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Calculation refuses the input",
+      "unit": "",
+      "value": "INPUT_REQUIRED",
+      "tolerance": null,
+      "note": "The sheet leaves all outputs blank when a component is missing."
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

@@ -16,6 +16,7 @@ import {
   downloadValidationReport,
   printValidationReport,
 } from './engineering-calculation-validation-controller.js';
+import { handleValidationRecordAction, openValidationProjectFile } from './engineering-calculation-validation-records.js';
 
 function readCatalogSelection(role, groupEl) {
   if (!groupEl) return {};
@@ -71,11 +72,19 @@ function handleValidationOrBenchmarkClick(actionEl, ctx) {
     }
     return true;
   }
+  if (action === 'open-validation-project') {
+    openValidationProjectFile({
+      calculationId: definition.id,
+      onPreset: (preset) => { if (applyValidationPresetToState(state, definition, preset)) { state.activeView = 'results'; render(); } },
+      onError: (message) => { state.prefillError = message; render(); },
+    });
+    return true;
+  }
   if (action === 'filter-validation') { state.validationFilter = actionEl.dataset.validationFilter || 'ALL'; render(); return true; }
   if (action === 'export-validation-csv') { downloadValidationCsv(validationLoader.get(definition.id)?.report); return true; }
   if (action === 'print-validation-ledger') { printValidationReport(validationLoader.get(definition.id)?.report); return true; }
   if (action === 'export-validation') { downloadValidationReport(validationLoader.get(definition.id)?.report); return true; }
-  return false;
+  return handleValidationRecordAction(actionEl, { definition, report: validationLoader.get(definition.id)?.report });
 }
 
 export function handleEnhancedConsoleClick(actionEl, { state, definition, container, validationLoader, render }) {

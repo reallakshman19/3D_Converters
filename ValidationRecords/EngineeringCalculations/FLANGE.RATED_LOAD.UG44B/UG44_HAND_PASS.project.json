@@ -1,0 +1,63 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "FLANGE.RATED_LOAD.UG44B",
+  "caseId": "UG44_HAND_PASS",
+  "label": "Hand case: 3 MPa bending-equivalent pressure on G 100 mm, passes",
+  "basis": "HAND",
+  "source": {
+    "label": "Closed-form hand cases",
+    "detail": "Moment sized to a known bending-equivalent pressure on G = 100 mm.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "ratedPressure": 4000,
+      "designPressure": 1000,
+      "gasketReactionDiameter": 100,
+      "momentFactor": 0.5,
+      "bendingMoment": 589.0486225480863,
+      "openingAxialForce": 0
+    },
+    "inputUnits": {
+      "ratedPressure": "kPa",
+      "designPressure": "kPa",
+      "gasketReactionDiameter": "mm",
+      "bendingMoment": "N*m",
+      "openingAxialForce": "N"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "Bending-equivalent pressure",
+      "unit": "MPa",
+      "value": 3,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Maximum pressure",
+      "unit": "MPa",
+      "value": 3,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Utilization (4 / 6)",
+      "unit": "-",
+      "value": 0.6666666666666666,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Equation satisfied",
+      "unit": "",
+      "value": true,
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

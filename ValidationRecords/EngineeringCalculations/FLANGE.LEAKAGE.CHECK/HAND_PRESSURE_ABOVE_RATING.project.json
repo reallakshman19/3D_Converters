@@ -1,0 +1,56 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "FLANGE.LEAKAGE.CHECK",
+  "caseId": "HAND_PRESSURE_ABOVE_RATING",
+  "label": "Pressure above the flange rating fails even with no moment",
+  "basis": "HAND",
+  "source": {
+    "label": "CAESAR II Users Guide v13, NC-3658.3 flange check",
+    "detail": "https://docs.hexagonppm.com/r/en-US/CAESAR-II-Users-Guide/Version-13/335599 — Mfs and Mfd limits, stress form, bolting S ≥ 20,000 psi at 100 °F.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "boltCircleDiameter": 10.62,
+      "totalBoltRootArea": 3.624,
+      "boltingAllowableAt38C": 25000,
+      "ratedPressure": 635,
+      "designPressure": 700,
+      "torsionalMoment": 0,
+      "constantsBasis": "US_CUSTOMARY",
+      "momentCategory": "SUSTAINED_MFS",
+      "flangeYieldStrength": 30000,
+      "bendingMoment": 0
+    },
+    "inputUnits": {
+      "boltCircleDiameter": "in",
+      "totalBoltRootArea": "in2",
+      "flangeYieldStrength": "psi",
+      "boltingAllowableAt38C": "psi",
+      "ratedPressure": "psig",
+      "designPressure": "psig",
+      "bendingMoment": "lbf*in",
+      "torsionalMoment": "lbf*in"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "Pressure utilization 700/635",
+      "unit": "",
+      "value": 1.1023622047244095,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Pass",
+      "unit": "",
+      "value": false,
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

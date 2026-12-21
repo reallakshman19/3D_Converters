@@ -1,0 +1,75 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "EQUIP.API617.LOAD_CHECK",
+  "caseId": "API617_HAND_DN150",
+  "label": "Hand case: DN 150 nozzle at the multiplier 1.0 limit",
+  "basis": "HAND",
+  "source": {
+    "label": "Closed-form hand case",
+    "detail": "DN 150 nozzle loaded to exactly 54.1 × D.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "modelVerticalAxis": "Y",
+      "equipmentCenterlineAxis": "+X",
+      "allowableMultiplier": 1,
+      "nozzles": [
+        {
+          "id": "A",
+          "nominalDiameterMm": 150,
+          "positionMm": [
+            0,
+            0,
+            0
+          ],
+          "forceN": [
+            0,
+            0,
+            8115
+          ],
+          "momentNm": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Individual (FR = 54.1 × 150 N)",
+      "unit": "-",
+      "value": 1,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Combined resultant (54.1 / 40.4)",
+      "unit": "-",
+      "value": 1.3391089108910892,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Combined component (54.1 / 32.4)",
+      "unit": "-",
+      "value": 1.6697530864197532,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Verdict",
+      "unit": "",
+      "value": "FAIL",
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

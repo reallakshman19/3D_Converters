@@ -1,0 +1,88 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "RELIEF.GAS.REACTION_FORCE",
+  "caseId": "RVCALC_IMPERIAL",
+  "label": "RVCalc Imperial sheet (exact API 520 Part II form)",
+  "basis": "WORKBOOK",
+  "source": {
+    "label": "RVCalc -Metric.xlsx, Imperial and Metric sheets",
+    "detail": "CRF-4-1, Extended calc2 (byte-identical to RVCalc - Revised.xlsx).",
+    "url": null
+  },
+  "note": "Exact API 520 Part II US customary form (366). F3 uses R = 1545.3/M and g = 32.2.",
+  "request": {
+    "inputs": {
+      "massFlowRate": 101663,
+      "reliefTemperature": 335,
+      "specificHeatRatio": 1.29,
+      "molecularWeight": 6.52,
+      "setPressure": 262,
+      "atmosphericPressure": 14.7,
+      "dischargeExitArea": 78.53981633974483,
+      "closedSystemFlowArea": 11.05,
+      "dynamicLoadFactor": 2
+    },
+    "inputUnits": {
+      "massFlowRate": "lb/hr",
+      "reliefTemperature": "F",
+      "setPressure": "psig",
+      "atmosphericPressure": "psia",
+      "dischargeExitArea": "in2",
+      "closedSystemFlowArea": "in2"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "F1 momentum force",
+      "unit": "lbf",
+      "value": 2301.5931747594555,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "P2 exit pressure",
+      "unit": "psig",
+      "value": 8.016894930203776,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "F2 pressure force",
+      "unit": "lbf",
+      "value": 629.6454554332361,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Open-system force F1 + F2",
+      "unit": "lbf",
+      "value": 2931.2386301926917,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "F4 dynamic (DLF × F1)",
+      "unit": "lbf",
+      "value": 4603.186349518911,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "F3 closed-system force",
+      "unit": "lbf",
+      "value": 1525.6171392256024,
+      "tolerance": 0.001,
+      "note": "Sheet uses R = 1545.3/M and g = 32.2 (0.08 %)."
+    },
+    {
+      "quantity": "Governing case",
+      "unit": "",
+      "value": "DYNAMIC_POP",
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

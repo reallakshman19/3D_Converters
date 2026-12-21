@@ -1,5 +1,6 @@
 import { esc } from './engineering-calculation-console-sections.js';
 import { VALIDATION_BASIS_LABELS } from '../converters/engineering-calculations/validation/index.js';
+import { renderValidationRecordButtons } from './engineering-calculation-validation-records.js';
 
 export function fmtValidationNumber(value) {
   if (typeof value === 'boolean') return value ? 'true' : 'false';
@@ -46,9 +47,10 @@ function renderAnalysisStage(item) {
 
 export function renderValidationCaseStages(item, renderResultRowsHtml) {
   const loadBtn = item.loadable
-    ? `<div class="engineering-validation-case-actions"><button type="button" class="engineering-console-btn secondary engineering-validation-load-btn" data-action="load-validation-case" data-load-validation-case="${esc(item.id)}" title="Load this benchmark's exact inputs and native units into the calculator">Load in Calculator</button></div>`
+    ? `<button type="button" class="engineering-console-btn secondary engineering-validation-load-btn" data-action="load-validation-case" data-load-validation-case="${esc(item.id)}" title="Load this benchmark's exact inputs and native units into the calculator">Load in Calculator</button>`
     : '';
-  return `${loadBtn}${item.note ? `<p class="engineering-validation-note">${esc(item.note)}</p>` : ''}${renderInputStage(item)}${renderAnalysisStage(item)}<div class="engineering-validation-stage"><div class="engineering-validation-stage-title">3. Result Parity (XLSX / Source Expected vs UI Computed)</div>${renderResultRowsHtml}</div>`;
+  const actions = `<div class="engineering-validation-case-actions">${loadBtn}${renderValidationRecordButtons(item)}</div>`;
+  return `${actions}${item.note ? `<p class="engineering-validation-note">${esc(item.note)}</p>` : ''}${renderInputStage(item)}${renderAnalysisStage(item)}<div class="engineering-validation-stage"><div class="engineering-validation-stage-title">3. Result Parity (XLSX / Source Expected vs UI Computed)</div>${renderResultRowsHtml}</div>`;
 }
 
 export function filterValidationCases(cases = [], activeFilter = 'ALL') {

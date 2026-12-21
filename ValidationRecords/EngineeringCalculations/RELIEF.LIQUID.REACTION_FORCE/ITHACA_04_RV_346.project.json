@@ -1,0 +1,65 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "RELIEF.LIQUID.REACTION_FORCE",
+  "caseId": "ITHACA_04_RV_346",
+  "label": "ITHACA Liquid Relief sheet (RV-346)",
+  "basis": "WORKBOOK",
+  "source": {
+    "label": "ITHACA - Liquid Relief.xls, sheet Liquid relief",
+    "detail": "CRF-4-1, Stress tool box/Liquid Relief. RV-346, 20 barg set, 45° outlet.",
+    "url": null
+  },
+  "note": "Sheet pressure difference is gauge Dp + 1 bar (20 barg set, 0 barg outlet -> 21 bar), so it is entered as 21 bara inlet and 0 bara discharge. Sheet constants 8.05 (exact 3600/sqrt(2e5) = 8.0498) and 0.707.",
+  "request": {
+    "inputs": {
+      "requiredMassFlowRate": 187401,
+      "requiredOrificeArea": 2100,
+      "selectedOrificeArea": 2800,
+      "inletPressure": 21,
+      "dischargePressure": 0,
+      "density": 850,
+      "dynamicLoadFactor": 2,
+      "componentAngle": 45
+    },
+    "inputUnits": {
+      "requiredMassFlowRate": "kg/h",
+      "requiredOrificeArea": "mm2",
+      "selectedOrificeArea": "mm2",
+      "inletPressure": "bara",
+      "dischargePressure": "bara"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "Actual mass flow",
+      "unit": "kg/h",
+      "value": 249868,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Steady reaction R",
+      "unit": "N",
+      "value": 4878.82167715798,
+      "tolerance": 0.00003,
+      "note": "Sheet constant 8.05 vs exact 8.0498 (0.002 %)."
+    },
+    {
+      "quantity": "Steady vertical Rv",
+      "unit": "N",
+      "value": 3449.32692575069,
+      "tolerance": 0.0002,
+      "note": "Sheet uses 0.707 for cos 45° (0.015 %)."
+    },
+    {
+      "quantity": "Dynamic horizontal Rh",
+      "unit": "N",
+      "value": 6898.65385150139,
+      "tolerance": 0.0002,
+      "note": ""
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

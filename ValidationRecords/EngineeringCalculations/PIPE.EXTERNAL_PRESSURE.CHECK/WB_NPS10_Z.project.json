@@ -1,0 +1,71 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.EXTERNAL_PRESSURE.CHECK",
+  "caseId": "WB_NPS10_Z",
+  "label": "Workbook column: NPS 10 (7.8 mm wall), Do/t 40.0",
+  "basis": "WORKBOOK",
+  "source": {
+    "label": "CRF-4-1 External Pressure Calculation to ASME VIII Div1 (13 columns)",
+    "detail": "Extended calc2/External Pressure Calculation to ASME VIII Div1.xls, A333 Gr 6 at 180 °C, A and B read by hand in the workbook.",
+    "url": null
+  },
+  "note": "Workbook A and B entered as read in the workbook.",
+  "request": {
+    "inputs": {
+      "outsideDiameter": 273.1,
+      "nominalThickness": 7.8,
+      "millTolerancePercent": 12.5,
+      "corrosionAllowance": 0,
+      "unsupportedLength": 30500,
+      "elasticModulus": 192805,
+      "allowableStress": 137.93,
+      "yieldStress": 209.49,
+      "factorAMethod": "ENTERED_FIG_G",
+      "factorA": 0.00042,
+      "factorBMethod": "ENTERED_MATERIAL_CHART",
+      "designExternalPressure": 0.1,
+      "factorB": 41.37938517047805
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Allowable external pressure Pa",
+      "unit": "bar",
+      "value": 13.7880528794555,
+      "tolerance": 0.00001,
+      "note": ""
+    },
+    {
+      "quantity": "Do/t",
+      "unit": "",
+      "value": 40.014652014652,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "L/Do used",
+      "unit": "",
+      "value": 50,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Wall t used",
+      "unit": "mm",
+      "value": 6.825,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Adequate at 1 bar (test value)",
+      "unit": "",
+      "value": true,
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

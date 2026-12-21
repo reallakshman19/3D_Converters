@@ -1,0 +1,112 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.BRANCH.REINFORCEMENT",
+  "caseId": "S3_thin_wall_pads_R39",
+  "label": "Recalculated row S3_thin_wall_pads_R39: 4 in 3.05 × 2 in 2.77 at 90°",
+  "basis": "WORKBOOK",
+  "source": {
+    "label": "PEC-EN-VSS-L-3478, rows 35 to 41 recalculated",
+    "detail": "New inputs written into the workbook’s own cells and recalculated by LibreOffice from its formulas (scripts/branch-reinforcement-workbook-recalc.py).",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "designPressure": 1,
+      "headerOutsideDiameter": 114.3,
+      "headerNominalThickness": 3.05,
+      "headerAllowableStress": 115.172413793103,
+      "headerQualityFactor": 1,
+      "headerWeldStrengthFactor": 1,
+      "headerCoefficientY": 0.4,
+      "headerCorrosionAllowance": 0,
+      "headerMillTolerancePercent": 12.5,
+      "branchOutsideDiameter": 60.3,
+      "branchNominalThickness": 2.77,
+      "branchAllowableStress": 115.172413793103,
+      "branchQualityFactor": 1,
+      "branchWeldStrengthFactor": 1,
+      "branchCoefficientY": 0.4,
+      "branchCorrosionAllowance": 0,
+      "branchMillTolerancePercent": 12.5,
+      "branchAngle": 90,
+      "weldAreaBasis": "CODE_MINIMUM_328_5_4"
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Header pressure design thickness th",
+      "unit": "mm",
+      "value": 0.494495166487648,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Branch pressure design thickness tb",
+      "unit": "mm",
+      "value": 0.260875402792696,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Reinforcement zone half width d2",
+      "unit": "mm",
+      "value": 55.4525,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Reinforcement zone height L4",
+      "unit": "mm",
+      "value": 6.059375,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Required area A1",
+      "unit": "mm²",
+      "value": 27.4209932196563,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Run excess area A2",
+      "unit": "mm²",
+      "value": 120.567866155344,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Branch excess area A3",
+      "unit": "mm²",
+      "value": 26.211336524906,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Pad and weld area A4",
+      "unit": "mm²",
+      "value": 7.519442,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Available area A2 + A3 + A4",
+      "unit": "mm²",
+      "value": 154.29864468025,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Adequate (A2 + A3 + A4 ≥ A1)",
+      "unit": "",
+      "value": true,
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

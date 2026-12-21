@@ -1,0 +1,40 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.EXTERNAL_PRESSURE.CHECK",
+  "caseId": "UG28_LIGO_B6_MAEP",
+  "label": "COMPRESS output LIGO_B6_MAEP: Do 48.75 in, t 0.25 in, L 43.375 in",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "COMPRESS output, LIGO vacuum spools (1996)",
+    "detail": "https://dcc-llo.ligo.org/public/0048/C960964/000/C960964-00-V%20%28Att.3%29.pdf",
+    "url": null
+  },
+  "note": "Spool B-6 maximum allowable external pressure, HA-3 at 400 F.",
+  "request": {
+    "inputs": {
+      "outsideDiameter": 1238.25,
+      "nominalThickness": 6.35,
+      "millTolerancePercent": 0,
+      "corrosionAllowance": 0,
+      "unsupportedLength": 1101.725,
+      "factorAMethod": "ENTERED_FIG_G",
+      "factorA": 0.000559,
+      "factorBMethod": "ENTERED_MATERIAL_CHART",
+      "factorB": 34.97986165116037,
+      "designExternalPressure": 0.10135293220957492
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Allowable external pressure Pa = 4B/(3·Do/t)",
+      "unit": "psi",
+      "value": 34.6899,
+      "tolerance": 0.0002,
+      "note": ""
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

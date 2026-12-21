@@ -1,0 +1,80 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "FLANGE.GRE.CHECK",
+  "caseId": "GRE_HAND_G500",
+  "label": "Hand case: G 0.5 m, 1.0 bar bending + 0.5 bar axial",
+  "basis": "HAND",
+  "source": {
+    "label": "Closed-form hand case",
+    "detail": "Loads chosen so bending gives exactly 1.0 bar and axial 0.5 bar on G = 0.5 m.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "flangeRating": 1600000,
+      "qualifiedPressureMultiplier": 2,
+      "basePartFactor": 0.5,
+      "designCategoryMultiplier": 1,
+      "sustainedCategoryMultiplier": 1,
+      "hydrotestCategoryMultiplier": 1,
+      "meanGasketDiameter": 0.5,
+      "designPressure": 1000000,
+      "hydrotestPressure": 1500000,
+      "designAxialForce": -9817.477042468103,
+      "designBendingMoment": 2454.3692606170257,
+      "sustainedAxialForce": 9817.477042468103,
+      "sustainedBendingMoment": 2454.3692606170257,
+      "hydrotestAxialForce": 9817.477042468103,
+      "hydrotestBendingMoment": 2454.3692606170257
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Design equivalent pressure",
+      "unit": "bar",
+      "value": 11.5,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Hydrotest equivalent pressure",
+      "unit": "bar",
+      "value": 16.5,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Design allowable pressure",
+      "unit": "bar",
+      "value": 16,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Governing utilization",
+      "unit": "-",
+      "value": 1.0312499999999998,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Governing case",
+      "unit": "",
+      "value": "HYDROTEST",
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "quantity": "Overall verdict (hydrotest fails)",
+      "unit": "",
+      "value": "FAIL",
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

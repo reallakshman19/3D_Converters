@@ -1,0 +1,303 @@
+{
+  "schema": "EngineeringValidationRecordManifest.v1",
+  "calculationId": "PIPE.BRANCH.REINFORCEMENT",
+  "title": "Branch reinforcement (ASME B31.3 304.3.3)",
+  "testedRevision": "92ec149",
+  "status": "PASS",
+  "summary": {
+    "cases": 27,
+    "passedCases": 27,
+    "failedCases": 0,
+    "checks": 243,
+    "passedChecks": 243,
+    "byBasis": {
+      "WORKBOOK": {
+        "cases": 24,
+        "passed": 24,
+        "largestRelativeDeviation": 6.893596798378689e-14
+      },
+      "REFUSAL": {
+        "cases": 3,
+        "passed": 3,
+        "largestRelativeDeviation": 0
+      }
+    },
+    "largestRelativeDeviation": {
+      "caseId": "S1_cs_90deg_R35",
+      "label": "Run excess area A2",
+      "deviation": 6.893596798378689e-14
+    }
+  },
+  "sources": [
+    {
+      "id": "branch-filled",
+      "label": "PEC-EN-VSS-L-3478 Rev 0, row 35 (filled case)",
+      "detail": "CRF-4-1, Stress tool box/Branch Pipe Reinforcement, sheet Appendix 1. Calculation. DC-28014;S1A, 6 in × 4 in Sch10 at 45°, 3.5 barg."
+    },
+    {
+      "id": "branch-recalculated",
+      "label": "PEC-EN-VSS-L-3478, rows 35 to 41 recalculated",
+      "detail": "New inputs written into the workbook’s own cells and recalculated by LibreOffice from its formulas (scripts/branch-reinforcement-workbook-recalc.py)."
+    }
+  ],
+  "scope": {
+    "covered": [
+      "Pressure design thickness (304.1.2 Eq. 3a)",
+      "Zone limits d2 and L4 (d2 capped at Dh)",
+      "A1 to A4, pad stress ratio, weld trimming",
+      "Rows outside 304.3.1(b) refused"
+    ],
+    "outOfScope": [
+      "Extruded outlets (304.3.4)",
+      "Multiple openings (304.3.3(e))",
+      "Branches beyond 304.3.1(b) limits",
+      "External loads"
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "S0_original_R35",
+      "label": "Filled case S0_original_R35: 6 in Sch10 × 4 in Sch10 at 45°",
+      "basis": "WORKBOOK",
+      "sourceId": "branch-filled",
+      "status": "PASS",
+      "record": "S0_original_R35.pdf",
+      "project": "S0_original_R35.project.json"
+    },
+    {
+      "caseId": "S1_cs_90deg_R35",
+      "label": "Recalculated row S1_cs_90deg_R35: 12 in 10.31 × 6 in 7.11 at 90°",
+      "basis": "WORKBOOK",
+      "sourceId": "branch-recalculated",
+      "status": "PASS",
+      "record": "S1_cs_90deg_R35.pdf",
+      "project": "S1_cs_90deg_R35.project.json"
+    },
+    {
+      "caseId": "S1_cs_90deg_R36",
+      "label": "Recalculated row S1_cs_90deg_R36: 12 in 10.31 × 8 in 8.18 at 90°",
+      "basis": "WORKBOOK",
+      "sourceId": "branch-recalculated",
+      "status": "PASS",
+      "record": "S1_cs_90deg_R36.pdf",
+      "project": "S1_cs_90deg_R36.project.json"
+    },
+    {
+      "caseId": "S1_cs_90deg_R37",
+      "label": "Recalculated row S1_cs_90deg_R37: 12 in 10.31 × 8 in 8.18 at 90°",
+      "basis": "WORKBOOK",
+      "sourceId": "branch-recalculated",
+      "status": "PASS",
+      "record": "S1_cs_90deg_R37.pdf",
+      "project": "S1_cs_90deg_R37.project.json"
+    },
+    {
+      "caseId": "S1_cs_90deg_R38",
+      "label": "Recalculated row S1_cs_90deg_R38: 10 in 9.27 × 10 in 9.27 at 90°",
+      "basis": "WORKBOOK",
+      "sourceId": "branch-recalculated",
+      "status": "PASS",
+      "record": "S1_cs_90deg_R38.pdf",
+      "project": "S1_cs_90deg_R38.project.json"
+    },
+    {
+      "caseId": "S1_cs_90deg_R39",
+      "label": "Recalculated row S1_cs_90deg_R39: 10 in 9.27 × 10 in 9.27 at 90°",
+      "basis": "WORKBOOK",
+      "sourceId": "branch-recalculated",
+      "status": "PASS",
+      "record": "S1_cs_90deg_R39.pdf",
+      "project": "S1_cs_90deg_R39.project.json"
+    },
+    {
+      "caseId": "S1_cs_90deg_R40",
+      "label": "Recalculated row S1_cs_90deg_R40: 24 in 9.53 × 12 in 10.31 at 60°",
+      "basis": "WORKBOOK",
+      "sourceId": "branch-recalculated",
+      "status": "PASS",
+      "record": "S1_cs_90deg_R40.pdf",
+      "project": "S1_cs_90deg_R40.project.json"
+    },
+    {
+      "caseId": "S1_cs_90deg_R41",
+      "label": "Recalculated row S1_cs_90deg_R41: 24 in 9.53 × 12 in 10.31 at 45°",
+      "basis": "WORKBOOK",
+      "sourceId": "branch-recalculated",
+      "status": "PASS",
+      "record": "S1_cs_90deg_R41.pdf",
+      "project": "S1_cs_90deg_R41.project.json"
+    },
+    {
+      "caseId": "S2_unequal_stress_abs_tol_R35",
+      "label": "Recalculated row S2_unequal_stress_abs_tol_R35: 16 in 9.53 × 8 in 8.18 at 90°",
+      "basis": "WORKBOOK",
+      "sourceId": "branch-recalculated",
+      "status": "PASS",
+      "record": "S2_unequal_stress_abs_tol_R35.pdf",
+      "project": "S2_unequal_stress_abs_tol_R35.project.json"
+    },
+    {
+      "caseId": "S2_unequal_stress_abs_tol_R36",
+      "label": "Recalculated row S2_unequal_stress_abs_tol_R36: 16 in 9.53 × 8 in 8.18 at 60°",
+      "basis": "WORKBOOK",
+      "sourceId": "branch-recalculated",
+      "status": "PASS",
+      "record": "S2_unequal_stress_abs_tol_R36.pdf",
+      "project": "S2_unequal_stress_abs_tol_R36.project.json"
+    },
+    {
+      "caseId": "S2_unequal_stress_abs_tol_R37",
+      "label": "Recalculated row S2_unequal_stress_abs_tol_R37: 16 in 9.53 × 14 in 9.53 at 90°",
+      "basis": "WORKBOOK",
+      "sourceId": "branch-recalculated",
+      "status": "PASS",
+      "record": "S2_unequal_stress_abs_tol_R37.pdf",
+      "project": "S2_unequal_stress_abs_tol_R37.project.json"
+    },
+    {
+      "caseId": "S2_unequal_stress_abs_tol_R38",
+      "label": "Recalculated row S2_unequal_stress_abs_tol_R38: 16 in 9.53 × 14 in 9.53 at 90°",
+      "basis": "WORKBOOK",
+      "sourceId": "branch-recalculated",
+      "status": "PASS",
+      "record": "S2_unequal_stress_abs_tol_R38.pdf",
+      "project": "S2_unequal_stress_abs_tol_R38.project.json"
+    },
+    {
+      "caseId": "S2_unequal_stress_abs_tol_R39",
+      "label": "Recalculated row S2_unequal_stress_abs_tol_R39: 36 in 12.7 × 10 in 9.27 at 90°",
+      "basis": "WORKBOOK",
+      "sourceId": "branch-recalculated",
+      "status": "PASS",
+      "record": "S2_unequal_stress_abs_tol_R39.pdf",
+      "project": "S2_unequal_stress_abs_tol_R39.project.json"
+    },
+    {
+      "caseId": "S2_unequal_stress_abs_tol_R40",
+      "label": "Recalculated row S2_unequal_stress_abs_tol_R40: 36 in 12.7 × 24 in 9.53 at 90°",
+      "basis": "WORKBOOK",
+      "sourceId": "branch-recalculated",
+      "status": "PASS",
+      "record": "S2_unequal_stress_abs_tol_R40.pdf",
+      "project": "S2_unequal_stress_abs_tol_R40.project.json"
+    },
+    {
+      "caseId": "S2_unequal_stress_abs_tol_R41",
+      "label": "Recalculated row S2_unequal_stress_abs_tol_R41: 6 in 7.11 × 6 in 7.11 at 45°",
+      "basis": "WORKBOOK",
+      "sourceId": "branch-recalculated",
+      "status": "PASS",
+      "record": "S2_unequal_stress_abs_tol_R41.pdf",
+      "project": "S2_unequal_stress_abs_tol_R41.project.json"
+    },
+    {
+      "caseId": "S3_thin_wall_pads_R35",
+      "label": "Outside 304.3.1(b): 24 in 6.35 × 12 in 4.57 at 90°",
+      "basis": "REFUSAL",
+      "sourceId": "branch-recalculated",
+      "status": "PASS",
+      "record": "S3_thin_wall_pads_R35.pdf",
+      "project": "S3_thin_wall_pads_R35.project.json"
+    },
+    {
+      "caseId": "S3_thin_wall_pads_R36",
+      "label": "Outside 304.3.1(b): 24 in 6.35 × 12 in 4.57 at 90°",
+      "basis": "REFUSAL",
+      "sourceId": "branch-recalculated",
+      "status": "PASS",
+      "record": "S3_thin_wall_pads_R36.pdf",
+      "project": "S3_thin_wall_pads_R36.project.json"
+    },
+    {
+      "caseId": "S3_thin_wall_pads_R37",
+      "label": "Outside 304.3.1(b): 24 in 6.35 × 12 in 4.57 at 90°",
+      "basis": "REFUSAL",
+      "sourceId": "branch-recalculated",
+      "status": "PASS",
+      "record": "S3_thin_wall_pads_R37.pdf",
+      "project": "S3_thin_wall_pads_R37.project.json"
+    },
+    {
+      "caseId": "S3_thin_wall_pads_R38",
+      "label": "Recalculated row S3_thin_wall_pads_R38: 30 in 7.92 × 14 in 6.35 at 75°",
+      "basis": "WORKBOOK",
+      "sourceId": "branch-recalculated",
+      "status": "PASS",
+      "record": "S3_thin_wall_pads_R38.pdf",
+      "project": "S3_thin_wall_pads_R38.project.json"
+    },
+    {
+      "caseId": "S3_thin_wall_pads_R39",
+      "label": "Recalculated row S3_thin_wall_pads_R39: 4 in 3.05 × 2 in 2.77 at 90°",
+      "basis": "WORKBOOK",
+      "sourceId": "branch-recalculated",
+      "status": "PASS",
+      "record": "S3_thin_wall_pads_R39.pdf",
+      "project": "S3_thin_wall_pads_R39.project.json"
+    },
+    {
+      "caseId": "S3_thin_wall_pads_R40",
+      "label": "Recalculated row S3_thin_wall_pads_R40: 8 in 3.76 × 6 in 3.4 at 60°",
+      "basis": "WORKBOOK",
+      "sourceId": "branch-recalculated",
+      "status": "PASS",
+      "record": "S3_thin_wall_pads_R40.pdf",
+      "project": "S3_thin_wall_pads_R40.project.json"
+    },
+    {
+      "caseId": "S3_thin_wall_pads_R41",
+      "label": "Recalculated row S3_thin_wall_pads_R41: 20 in 6.35 × 16 in 6.35 at 90°",
+      "basis": "WORKBOOK",
+      "sourceId": "branch-recalculated",
+      "status": "PASS",
+      "record": "S3_thin_wall_pads_R41.pdf",
+      "project": "S3_thin_wall_pads_R41.project.json"
+    },
+    {
+      "caseId": "S4_weld_trim_sb_gt_sh_R35",
+      "label": "Recalculated row S4_weld_trim_sb_gt_sh_R35: 12 in 10.31 × 8 in 8.18 at 90°",
+      "basis": "WORKBOOK",
+      "sourceId": "branch-recalculated",
+      "status": "PASS",
+      "record": "S4_weld_trim_sb_gt_sh_R35.pdf",
+      "project": "S4_weld_trim_sb_gt_sh_R35.project.json"
+    },
+    {
+      "caseId": "S4_weld_trim_sb_gt_sh_R36",
+      "label": "Recalculated row S4_weld_trim_sb_gt_sh_R36: 12 in 6.35 × 6 in 6.35 at 90°",
+      "basis": "WORKBOOK",
+      "sourceId": "branch-recalculated",
+      "status": "PASS",
+      "record": "S4_weld_trim_sb_gt_sh_R36.pdf",
+      "project": "S4_weld_trim_sb_gt_sh_R36.project.json"
+    },
+    {
+      "caseId": "S4_weld_trim_sb_gt_sh_R37",
+      "label": "Recalculated row S4_weld_trim_sb_gt_sh_R37: 10 in 9.27 × 8 in 8.18 at 90°",
+      "basis": "WORKBOOK",
+      "sourceId": "branch-recalculated",
+      "status": "PASS",
+      "record": "S4_weld_trim_sb_gt_sh_R37.pdf",
+      "project": "S4_weld_trim_sb_gt_sh_R37.project.json"
+    },
+    {
+      "caseId": "S4_weld_trim_sb_gt_sh_R38",
+      "label": "Recalculated row S4_weld_trim_sb_gt_sh_R38: 6 in 7.11 × 4 in 6.02 at 45°",
+      "basis": "WORKBOOK",
+      "sourceId": "branch-recalculated",
+      "status": "PASS",
+      "record": "S4_weld_trim_sb_gt_sh_R38.pdf",
+      "project": "S4_weld_trim_sb_gt_sh_R38.project.json"
+    },
+    {
+      "caseId": "S4_weld_trim_sb_gt_sh_R39",
+      "label": "Recalculated row S4_weld_trim_sb_gt_sh_R39: 12 in 10.31 × 12 in 10.31 at 45°",
+      "basis": "WORKBOOK",
+      "sourceId": "branch-recalculated",
+      "status": "PASS",
+      "record": "S4_weld_trim_sb_gt_sh_R39.pdf",
+      "project": "S4_weld_trim_sb_gt_sh_R39.project.json"
+    }
+  ],
+  "designAuthority": false
+}

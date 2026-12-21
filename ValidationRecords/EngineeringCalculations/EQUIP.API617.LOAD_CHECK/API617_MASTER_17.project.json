@@ -1,0 +1,143 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "EQUIP.API617.LOAD_CHECK",
+  "caseId": "API617_MASTER_17",
+  "label": "MASTER workbook load case 17 (OPE W+T4+P1+H)",
+  "basis": "WORKBOOK",
+  "source": {
+    "label": "API-617-Result Check-MASTER.xlsx",
+    "detail": "CRF-4-1, Enhanced stress report. 13 load cases, suction DN 200 and discharge DN 150, multiplier 3.24.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "modelVerticalAxis": "Y",
+      "equipmentCenterlineAxis": "+X",
+      "allowableMultiplier": 3.24,
+      "nozzles": [
+        {
+          "id": "Suction",
+          "nominalDiameterMm": 200,
+          "positionMm": [
+            0,
+            0,
+            0
+          ],
+          "forceN": [
+            -651,
+            -2547,
+            -2260
+          ],
+          "momentNm": [
+            -1805,
+            -2576,
+            1895
+          ]
+        },
+        {
+          "id": "Discharge",
+          "nominalDiameterMm": 150,
+          "positionMm": [
+            -433,
+            0,
+            284
+          ],
+          "forceN": [
+            1558,
+            -2908,
+            1637
+          ],
+          "momentNm": [
+            1478,
+            5717,
+            2244
+          ]
+        }
+      ]
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Suction individual",
+      "unit": "% of limit",
+      "value": 21.306710910951757,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Discharge individual",
+      "unit": "% of limit",
+      "value": 40.19524929618819,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Combined resultant force Fc",
+      "unit": "N",
+      "value": 5564.872235730125,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Combined resultant moment Mc",
+      "unit": "N·m",
+      "value": 6914.681991323172,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Combined component Fx",
+      "unit": "% of limit",
+      "value": 7.346818430713102,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Combined component Fy",
+      "unit": "% of limit",
+      "value": 17.565383153976445,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Combined component Fz",
+      "unit": "% of limit",
+      "value": 2.507615422760615,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Combined component Mx",
+      "unit": "% of limit",
+      "value": 2.6446726126103193,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Combined component My",
+      "unit": "% of limit",
+      "value": 45.5095084205928,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Combined component Mz",
+      "unit": "% of limit",
+      "value": 57.234627275850215,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Combined Fc + 1.64 Mc (from workbook Fc, Mc)",
+      "unit": "% of limit",
+      "value": 54.56955839847524,
+      "tolerance": 1e-12,
+      "note": "Workbook cell uses 1.6·Mc: 53.6767 %"
+    }
+  ],
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}
