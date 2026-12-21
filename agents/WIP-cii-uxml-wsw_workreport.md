@@ -24,6 +24,14 @@ Engineering-critical work on local branch `codex/cii-uxml-roundtrip` from main `
 
 The source contains material number 1 and native pressure and temperature slots. A specific material grade, design allowable and operating case definitions need independent source data. The converter reports unmapped ancillary fields. Local evidence includes `../verified/WSW-comparison.json`, `../verified/WSW-PipeTools-audit.json`, `../converter-final-tests.log` and `../pages-worker.log`. No hosted release or separate review has occurred.
 
+## Fluid density follow-up
+
+The supplied WSW neutral file states 100 kg/m³ on all 104 elements. The exact WT01 baseline uses 1,000 kg/m³. A separate defect was reproducible by editing one WSW pipe to 1,000 kg/m³. The old reverse converter copied 100 kg/m³ from the first pipe in that branch.
+
+The reverse route retains the branch density as a default and writes explicit member overrides on numbered outlet rows. It preserves boundaries where density changes. The contracted-direction writer applies each override to its incoming native CII element. The converter stops with a diagnostic when merging a short span would lose a density change.
+
+The private WSW replay gives 103 elements at 100 kg/m³ and exactly one edited element at 1,000 kg/m³, with zero mismatched spans. The original WSW and exact WT01 baselines retain their densities. All 73 converter tests passed. The Pages worker also opened both baseline files. Evidence is in `../verified/WSW-density-verification.json` and `../density-final-gates.log`.
+
 EXACT_NEXT_ACTION
 
 ```powershell

@@ -312,6 +312,40 @@ const viaEngine = (a, opts = {}) => {
   const b = readCii(H.runEngine(python, root, s1.xmlText));
   return { r2, s1, b, c: H.compareCii(H.toYUp(a), b) };
 };
+
+test('fluid density remains exact on separate spans of the same CII branch', { skip: !python && 'python not found' }, () => {
+  const source = readCii(cii({
+    elements: [
+      { from: 10, to: 20, d: [400, 0, 0], fluid: 100 },
+      { from: 20, to: 30, d: [500, 0, 0], fluid: 1000 },
+      { from: 30, to: 40, d: [600, 0, 0], fluid: 0 },
+    ],
+    coords: [[10, 0, 0, 0]],
+  }));
+  const { r2, s1, b, c } = viaEngine(source);
+  assert.deepEqual(b.elements.map(e=>e.fluidDensityKgM3), [100, 1000, 0]);
+  assert.equal((s1.xmlText.match(/<Branch>/g) ?? []).length, 1);
+  assert.ok(!codes(s1).includes('UXML_CII_PROCESS_VARIES'));
+  allBack(c);
+  const regenerated = conv(H.runEngine(python, root, s1.xmlText));
+  const densities = doc=>byType(doc, 'PIPE').map(pipe=>pipe.rawAttributes['FLUID-DENSITY-KG-M3']);
+  assert.deepEqual(densities(fromUxmlXml(toUxmlXml(r2.doc))), [100, 1000, 0]);
+  assert.deepEqual(densities(fromUxmlXml(toUxmlXml(regenerated.doc))), [100, 1000, 0]);
+});
+
+test('a mixed-density span that the native writer would contract blocks release', () => {
+  for (const shortIndex of [0, 1]) {
+    const elements = [400, 500, 600].map((length, i) => ({
+      from: 10 + i * 10, to: 20 + i * 10, d: [i === shortIndex ? 5 : length, 0, 0],
+      fluid: i === shortIndex ? 1000 : 100,
+    }));
+    const model = conv(cii({ elements, coords: [[10, 0, 0, 0]] }));
+    const r = convertUxmlToPsiXml(fromUxmlXml(toUxmlXml(model.doc)));
+    assert.equal(r.releaseBlocked, true);
+    assert.ok(codes(r, 'error').includes('UXML_CII_SHORT_SPAN_FLUID_DENSITY'));
+  }
+});
+
 test('round trip B through the engine: restraint codes and the hand models come back', { skip: !python && 'python not found' }, () => {
   const all = hand1((x) => { x.restraints[1] = [2, 3, 4, 13, 15, 16].map((type) => ({ node: 45, type })); x.restraints[2] = [{ node: 50, type: 17 }]; });
   const last = hand1((x) => { x.restraints[1] = [{ node: 45, type: 18 }]; x.restraints[2] = [{ node: 50, type: 9 }]; });
@@ -748,11 +782,15 @@ test('review r2 M1-M3 through the engine: its own restraint signs, own materials
   const own = viaEngine(readCii(cii(hand1((x) => { [1, 321, 102, 102, 103].forEach((v, i) => { x.elements[i].material = v; }); }))));
   allBack(own.c);
   assert.ok(!codes(own.s1).includes('UXML_CII_PROCESS_VARIES'));
-  for (const set of [{ T1: 350 }, { P1: 9000 }, { fluid: 100 }]) {
+  for (const set of [{ T1: 350 }, { P1: 9000 }]) {
     const hot = viaEngine(readCii(cii(hand1((x) => { Object.assign(x.elements[1], set); }))));
     assert.equal(hot.c.values.length, 1);
     assert.match(hot.s1.diagnostics.find((d) => d.code === 'UXML_CII_PROCESS_VARIES').message, /1 rigid\(s\) or reducer\(s\).*el2/);
   }
+  const weightedDensity = viaEngine(readCii(cii(hand1((x) => { x.elements[1].fluid = 100; }))));
+  allBack(weightedDensity.c);
+  assert.equal(weightedDensity.b.elements.find(e=>e.ptr.rigid>0).fluidDensityKgM3, 100);
+  assert.ok(!codes(weightedDensity.s1).includes('UXML_CII_PROCESS_VARIES'));
   // A reducer's own wall.
   const thick = viaEngine(readCii(cii(hand2((x) => { x.elements[3].wall = 9; }))));
   allBack(thick.c, ['reducers']);

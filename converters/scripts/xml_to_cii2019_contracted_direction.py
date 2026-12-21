@@ -45,6 +45,7 @@ class SourceNodeRecord:
     alpha_angle: float | None
     cii_reducer_from: int | None
     cii_inline_sif_type: int | None
+    cii_fluid_density_kg_m3: float | None
 
 
 @dataclass(frozen=True)
@@ -89,6 +90,7 @@ class ComponentTopologyContext:
 
 _ACTIVE_TOPOLOGY = ComponentTopologyContext()
 _ORIGINAL_PARSE_XML_DOCUMENT = base._parse_xml_document
+_ORIGINAL_BUILD_EDGES = base._build_edges
 _ORIGINAL_BUILD_RESTRAINTS = base._build_restraints
 _ORIGINAL_DIAGNOSTICS_REPORT = base._build_diagnostics_report
 
@@ -168,6 +170,9 @@ def _source_records(path: Path) -> list[SourceNodeRecord]:
                     ),
                     cii_inline_sif_type=base._parse_optional_int(
                         base._child_text(node, namespace, "CiiInlineSifType"), "Node/CiiInlineSifType"
+                    ),
+                    cii_fluid_density_kg_m3=base._parse_optional_float(
+                        base._child_text(node, namespace, "CiiFluidDensityKgM3"), "Node/CiiFluidDensityKgM3"
                     ),
                 )
             )
@@ -401,6 +406,34 @@ def _shared_node_numbers(branches: list[base.XmlBranch]) -> set[int]:
         for node in branch.nodes:
             counts[node.node_number] += 1
     return {node_number for node_number, count in counts.items() if count > 1}
+
+
+def _build_edges_with_fluid_density(branches: list[base.XmlBranch]) -> list[base.Edge]:
+    edges = _ORIGINAL_BUILD_EDGES(branches)
+    densities: dict[tuple[str, int], float] = {}
+    for record in _ACTIVE_TOPOLOGY.records:
+        density = record.cii_fluid_density_kg_m3
+        if density is None:
+            continue
+        node = record.node_number
+        if node is None or node <= 0 or not math.isfinite(density) or density < 0:
+            raise ValueError("CiiFluidDensityKgM3 requires a numbered element outlet and a nonnegative density.")
+        key = (record.branch_name, _canonical_node_number(node))
+        if key in densities:
+            raise ValueError(f"More than one source fluid density is assigned to element outlet {key}.")
+        densities[key] = density
+    if not densities:
+        return edges
+
+    keys = [(edge.branch_name, edge.to_node.node_number) for edge in edges]
+    counts = Counter(keys)
+    for key in densities:
+        if counts[key] != 1:
+            raise ValueError(f"Source fluid density at {key} has no unique incoming CII element.")
+    return [
+        base.replace(edge, branch_fluid_density=densities[key]) if key in densities else edge
+        for edge, key in zip(edges, keys)
+    ]
 
 
 def _node_priority(
@@ -792,6 +825,7 @@ def install_component_topology_patch() -> None:
     if getattr(base, "_PSI116_COMPONENT_TOPOLOGY_APPLIED", False):
         return
     base._parse_xml_document = _parse_xml_document_with_component_topology  # type: ignore[assignment]
+    base._build_edges = _build_edges_with_fluid_density  # type: ignore[assignment]
     base._drop_short_element_nodes = _contract_short_element_nodes  # type: ignore[assignment]
     base._build_explicit_restraint_specs = _build_explicit_restraint_specs  # type: ignore[assignment]
     base._build_restraints = _build_restraints  # type: ignore[assignment]

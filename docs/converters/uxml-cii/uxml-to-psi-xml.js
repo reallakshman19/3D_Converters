@@ -158,7 +158,7 @@ function processFields(comp) {
   };
 }
 const sameCases = (a, b) => a.every((v, i) => v === b[i]);
-const PROCESS_KEYS = ['ca', 'insul', 'fluidDensity', 'insulDensity'];
+const PROCESS_KEYS = ['ca', 'insul', 'insulDensity'];
 
 // XML->CII(2019) copies Pressure1 into the CII unchanged and the CII states KPa,
 // so pressures are written in kPa (and labelled kPa).
@@ -458,7 +458,7 @@ export function convertUxmlToPsiXml(doc, options = {}) {
     const shared = new Set([...count].filter(([, n]) => n > 1).map(([number]) => number));
     const kept = new Set(); const lost = new Set();
     const labelOf = (id) => { const type = ix.components.get(id)?.type || ''; return `${type === 'UNKNOWN' ? 'Rigid' : type.slice(0, 1) + type.slice(1).toLowerCase()} ${id}`.trim(); };
-    const ends = (r) => [r.rigid === '2', r.rigid === '2' ? r.weight : 0, r.ca ?? null, r.insul ?? null, r.materialCode ?? null];
+    const ends = (r) => [r.rigid === '2', r.rigid === '2' ? r.weight : 0, r.ca ?? null, r.insul ?? null, r.materialCode ?? null, r.fluidDensity ?? null];
     const same = (a, b) => a.every((v, i) => v === b[i]);
     for (const b of branches) {
       let before = null; // the row kept for the group before this one
@@ -473,6 +473,11 @@ export function convertUxmlToPsiXml(doc, options = {}) {
         const lineEnd = endsHere && engineRow.type === 'BRAN' && engineRow.endpoint === 2;
         if (readFromCii && lineEnd) engineRow.od = previous.od;
         if (group.rows.length === 1) return;
+        const adjacentDensity = endsHere ? first.fluidDensity : groups[g+1]?.rows[0].fluidDensity;
+        const losesDensity = group.rows.slice(1).some((r, i) => r.fluidDensity != null && adjacentDensity != null
+          && r.fluidDensity !== adjacentDensity && dist(r.pos, group.rows[i].pos) > COINCIDENT_MM);
+        if (losesDensity) diag('error', 'UXML_CII_SHORT_SPAN_FLUID_DENSITY',
+          `Different fluid densities near ${first.refNo || first.number} require a span longer than ${ENGINE_CONTRACT_MM} mm to survive CII short-span contraction.`);
         if (!readFromCii && (!endsHere || same(ends(engineRow), ends(first))) && (!startsHere || (engineRow.od === last.od && engineRow.wall === last.wall)) && (!lineEnd || engineRow.od === previous.od)) return;
         // A fitting's centre and a node other branches use must stay; else the first point does, which has the end values.
         const fixed = group.rows.filter((r) => shared.has(r.number) || ['TEE', 'OLET', 'ELBO'].includes(r.type));
@@ -487,7 +492,7 @@ export function convertUxmlToPsiXml(doc, options = {}) {
             Object.assign(row, { rigid: rigid ? '2' : (row.rigid === '2' ? undefined : row.rigid), weight: rigid ? first.weight : 0 });
             if (rigid && row.type === 'TEE') row.type = 'OLET'; // XML->CII(2019) sets the weight of a TEE row to 0
           }
-          if (endsHere) Object.assign(row, { ca: first.ca, insul: first.insul, materialCode: first.materialCode });
+          if (endsHere) Object.assign(row, { ca: first.ca, insul: first.insul, materialCode: first.materialCode, fluidDensity: first.fluidDensity });
         }
         Object.assign(row, size, { pos: engineRow.pos, name: engineRow.name || group.rows.find((r) => r.name)?.name || '' });
         for (const r of group.rows) {
@@ -525,7 +530,9 @@ export function convertUxmlToPsiXml(doc, options = {}) {
     let firstPipe = null;
     let prevOut = startPoint || null;
     let pendingElbow = null;
+    let previousSection = null;
     branch.push = (row) => {
+      row.fluidDensity ??= branch.fluidDensity;
       // Read from a CII, a row states the material, CA and insulation of the element that ends there.
       if (branch.span) {
         row.span ??= branch.span;
@@ -549,13 +556,13 @@ export function convertUxmlToPsiXml(doc, options = {}) {
     const takeEnd = (pos, number) => {
       const end = branch.lastNumberedRow;
       if (!readFromCii || !(end?.rigidFromCii || end?.type === 'ATTA') || dist(end.pos, pos) > COINCIDENT_MM) return number === undefined ? {} : { number };
-      const { rigid, weight, restraints, name } = end;
+      const { rigid, weight, restraints, name, fluidDensity } = end;
       const kept = number ?? end.number;
       renumberTrace(end.number, kept);
       end.number = kept; // the row goes; a guide on it is still looked up by this number
       if (end.type === 'ATTA') branch.rows.splice(branch.rows.indexOf(end), 1);
       else Object.assign(end, { numbered: false, rigid: undefined, weight: 0, restraints: undefined, name: '' });
-      return { number: kept, rigid, weight, ...(restraints ? { restraints } : {}), ...(name ? { name } : {}) };
+      return { number: kept, rigid, weight, fluidDensity, ...(restraints ? { restraints } : {}), ...(name ? { name } : {}) };
     };
     let lastSection = { od: startRow?.od ?? null, wall: startRow?.wall ?? null };
     let runStart = null; // where the current straight run began (line start or an elbow corner)
@@ -624,6 +631,13 @@ export function convertUxmlToPsiXml(doc, options = {}) {
       }
       if (!runStart) runStart = pIn;
       const proc = processFields(comp);
+      const density = proc.fluidDensity ?? branch.fluidDensity ?? lineProc?.fluidDensity;
+      if (density < 0) diag('error', 'UXML_CII_FLUID_DENSITY_INVALID', `Fluid density is negative on ${comp.id}.`, { uxmlId: comp.id });
+      if (previousSection && density !== branch.fluidDensity && branch.lastNumbered && dist(branch.lastNumbered, pIn) > COINCIDENT_MM) {
+        // A density change needs an element boundary even when the pipes have the same section.
+        push({ ...previousSection, type: 'ATTA', endpoint: 0, numbered: true, pos: pIn, ownValues: false });
+      }
+      branch.fluidDensity = density;
       let spanBefore = null; // the values of the element before this pipe
       if (!branch.rows.length && comp.type !== 'PIPE') {
         // A line that starts at a flange, valve, reducer or tee face (a nozzle): BRAN row first.
@@ -679,6 +693,11 @@ export function convertUxmlToPsiXml(doc, options = {}) {
         const corner = elbowAtCorner(pOut);
         let elbow = null;
         if (corner) {
+          const bendDensity = processFields(corner).fluidDensity;
+          if (!fromCii(corner) && bendDensity != null && density != null && bendDensity !== density) {
+            diag('error', 'UXML_CII_BEND_FLUID_DENSITY_CONFLICT',
+              `Elbow ${corner.id} shares a CII element with pipe ${comp.id}. Use one fluid density for that element.`, { uxmlId: corner.id });
+          }
           const ep1 = anchorPoint(ix, corner.id, 'EP1'); const ep2 = anchorPoint(ix, corner.id, 'EP2'); const cp = anchorPoint(ix, corner.id, 'CP');
           if (!ep1 || !ep2 || !cp) diag('error', 'UXML_CII_ANCHOR_MISSING', `Elbow ${corner.id} lacks a point (EP1, EP2 or CP).`, { uxmlId: corner.id });
           else {
@@ -869,6 +888,7 @@ export function convertUxmlToPsiXml(doc, options = {}) {
         }
         trace.push({ uxmlId: comp.id, uxmlType: comp.type, psiType: code, node: [r1.number ?? -1, r2.number].join('/'), position: `${posText(pIn)} -> ${posText(pOut)}`, note: `${rigidEnd === '2' ? `rigid, weight ${w ?? '?'} kg` : 'not rigid'}${alpha !== null ? `, alpha ${fmt(alpha)} deg (${alphaFrom})` : ''}` });
       }
+      previousSection = rowBase(comp, lastSection.od, lastSection.wall, proc);
       if (isOpenEnd(exitPort)) {
         const last = branch.rows[branch.rows.length - 1];
         if (!last || dist(last.pos, pOut) > COINCIDENT_MM || !last.numbered) {
@@ -889,9 +909,9 @@ export function convertUxmlToPsiXml(doc, options = {}) {
     }
     const proc = branch.proc || processFields(firstPipe);
     branch.proc = proc;
-    // Temperature, pressure and fluid density are written per branch: a rigid's or reducer's own are named.
-    const other = branch.components.filter((c) => c.proc.fluidDensity !== proc.fluidDensity || !sameCases(c.proc.temperatures, proc.temperatures) || !sameCases(c.proc.pressures, proc.pressures)).map((c) => c.id);
-    if (other.length) diag('warning', 'UXML_CII_PROCESS_VARIES', `${other.length} rigid(s) or reducer(s) have temperatures, pressures or a fluid density different from their branch; written with the branch's values: ${other.slice(0, 5).join(', ')}${other.length > 5 ? ', ...' : ''}.`);
+    // Temperature and pressure are still written per branch.
+    const other = branch.components.filter((c) => !sameCases(c.proc.temperatures, proc.temperatures) || !sameCases(c.proc.pressures, proc.pressures)).map((c) => c.id);
+    if (other.length) diag('warning', 'UXML_CII_PROCESS_VARIES', `${other.length} rigid(s) or reducer(s) have temperatures or pressures different from their branch; written with the branch's values: ${other.slice(0, 5).join(', ')}${other.length > 5 ? ', ...' : ''}.`);
     branch.name = `/${t(firstPipe?.pipelineRef ?? startRow?.parentRef) || 'UXML'}/B${branches.length + 1}`;
     if (branch.rows.length < 2) diag('error', 'UXML_CII_BRANCH_TOO_SHORT', `Branch ${branch.name} has fewer than two points and is not written correctly.`);
     branches.push(branch);
@@ -1011,7 +1031,7 @@ export function convertUxmlToPsiXml(doc, options = {}) {
     usedNumbers.add(number);
     const pos = lerp(first.pos, nextPoint.pos, 0.5);
     const ended = nextNumbered?.span ? nextNumbered : first; // the values of the pipe the free node divides
-    b.rows.splice(at, 0, { type: 'ATTA', endpoint: 0, numbered: true, number, pos, od: first.od, wall: first.wall, ca: ended.ca, insul: ended.insul, materialCode: ended.materialCode, refNo: '' });
+    b.rows.splice(at, 0, { type: 'ATTA', endpoint: 0, numbered: true, number, pos, od: first.od, wall: first.wall, ca: ended.ca, insul: ended.insul, materialCode: ended.materialCode, fluidDensity: ended.fluidDensity, refNo: '' });
     trace.push({ uxmlId: '', uxmlType: '(free node)', psiType: 'ATTA', node: number, position: posText(pos), note: `keeps the restraint on start node ${first.number} (one restraint block per element)` });
   }
   // XML->CII(2019) writes a node's restraints on the first element that ends there (on a line's first node: the one that
@@ -1202,6 +1222,7 @@ function writePsi(branches, options) {
     const press = Array.from({ length: 9 }, (_, i) => tag(`Pressure${i + 1}`, p.pressures?.[i] !== null && p.pressures?.[i] !== undefined ? fmt(p.pressures[i] * options.pressureFactor) : '0', ''));
     lines.push('<Branch>', tag('Branchname', b.name, ''), '<Temperature>', ...temps, '</Temperature>', '<Pressure>', ...press, '</Pressure>',
       tag('MaterialNumber', b.materialNumber ?? 0, ''), tag('InsulationDensity', p.insulDensity ?? 0, ''), tag('FluidDensity', p.fluidDensity ?? 0, ''));
+    let startsBranch = true;
     for (const r of b.rows) {
       lines.push('<Node>',
         tag('NodeNumber', r.numbered ? r.number : -1),
@@ -1219,6 +1240,12 @@ function writePsi(branches, options) {
       if (r.alpha !== null && r.alpha !== undefined) lines.push(tag('AlphaAngle', fmt(r.alpha)));
       if (r.ciiReducerFrom != null) lines.push(tag('CiiReducerFrom', r.ciiReducerFrom));
       if (r.ciiInlineSif != null) lines.push(tag('CiiInlineSifType', r.ciiInlineSif));
+      if (r.numbered) {
+        if (!startsBranch && r.fluidDensity != null && r.fluidDensity !== (p.fluidDensity ?? 0)) {
+          lines.push(tag('CiiFluidDensityKgM3', r.fluidDensity));
+        }
+        startsBranch = false;
+      }
       lines.push(
         tag('InsulationThickness', r.insul ?? 0),
         tag('Position', posText(r.pos)),
