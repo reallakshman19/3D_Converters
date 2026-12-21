@@ -21,6 +21,7 @@
  *   anything written but not carried in full is a named warning.
  */
 import { readCii } from './cii-reader.js';
+import { projectPsi2014CoincidentLinks } from './cii-psi2014-coincident.js';
 import { axesBlock } from '../../vendor/uxml-axes/uxml-axes.mjs';
 import { sourceBendProjection } from './source-bends.js';
 import { sourceClearanceAttributes } from './source-clearances.js';
@@ -112,6 +113,9 @@ export function convertCiiTextToUxml(text, options = {}) {
 }
 
 export function convertCiiToUxml(model, options = {}) {
+  const inputElements = model.elements?.length ?? 0;
+  const legacy = model.version === 4.5 ? projectPsi2014CoincidentLinks(model) : null;
+  if (legacy) model = legacy.model;
   const diagnostics = [];
   const trace = [];
   const diag = (severity, code, message, context = {}) => diagnostics.push({ severity, code, message, ...context });
@@ -123,7 +127,7 @@ export function convertCiiToUxml(model, options = {}) {
     schemaVersion: 'uxml-topology-v1', profile: 'UXML-TOPOLOGY-FULL',
     header: { projectId: '', modelId: project, createdBy: 'cii-to-uxml', createdAt: options.createdAt || new Date().toISOString(), purpose: 'cross-repo-piping-exchange', notes: `Converted from ${source}`,
       // Contract uxml-axes/1: always stored Z up; this says which way was up in the CII. A CII states no north.
-      axes: axesBlock(`CII ${model.version ?? ''}`.trim(), model.izup === 1 ? '+Z' : '+Y') },
+      axes: axesBlock(`CII ${options.sourceVersion ?? model.version ?? ''}`.trim(), model.izup === 1 ? '+Z' : '+Y') },
     units: { coordinates: 'MM', bore: 'MM', length: 'MM', weight: 'KG', pressure: 'kPa', temperature: 'C', rotation: 'DEGREES' },
     adapter: { name: 'cii-to-uxml', version: '1', schema: 'piping-adapter/v1', importSessionId: '', idNamespace: 'CII', datasetVersions: {} },
     sources: [], mappings: [], pipelines: [], components: [], anchors: [], ports: [], segments: [], supports: [], topologyHints: [], rayEvidence: [], lossContract: [], diagnostics: [],
@@ -133,6 +137,7 @@ export function convertCiiToUxml(model, options = {}) {
     const count = (type) => doc.components.filter((c) => c.type === type).length;
     return {
       schema: CII_TO_UXML_SCHEMA, doc, diagnostics, trace, releaseBlocked,
+      ...(legacy ? { psi2014: { inputElements, coincidentLinks: legacy.links } } : {}),
       summary: {
         elements: (model.elements || []).length, components: doc.components.length, pipes: count('PIPE'), elbows: count('ELBOW'), tees: count('TEE'), olets: count('OLET'),
         reducers: count('REDUCER'), rigids: doc.components.filter((c) => c.rawAttributes?.['CII-ELEMENT-TYPE'] === 'RIGID').length, supports: doc.supports.length,
@@ -203,7 +208,7 @@ export function convertCiiToUxml(model, options = {}) {
   if (diagnostics.some((d) => d.severity === 'error')) return done();
 
   // ---- names, SIFs, bend records by node ----
-  const nameOf = new Map();
+  const nameOf = new Map(model.nodeNames);
   for (const e of els) {
     const rec = e.ptr.nodename > 0 ? model.nodenames[e.ptr.nodename - 1] : null;
     if (rec?.from && !nameOf.has(e.from)) nameOf.set(e.from, rec.from);

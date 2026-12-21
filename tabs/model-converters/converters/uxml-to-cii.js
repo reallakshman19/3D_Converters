@@ -27,7 +27,7 @@ function primaryInput(context) {
   return primary;
 }
 
-function isCii(name, text) {
+export function isCiiInput(name, text) {
   return /\.cii$/i.test(String(name || '')) || /^\s*#\$\s*VERSION/.test(String(text || '').slice(0, 200));
 }
 
@@ -41,7 +41,7 @@ function readStatedUnits(text) {
 export async function run(context, extras = {}) {
   const primary = primaryInput(context);
   const text = decodeTextUtf8(primary.bytes);
-  if (isCii(primary.name, text)) return runCiiToUxml(context, primary, text);
+  if (isCiiInput(primary.name, text)) return runCiiToUxml(context, primary, text, extras.sourceVersion);
   const stem = baseNameWithoutExtension(primary.name);
   const doc = fromUxmlXml(text);
   // The reader fills unit defaults; pass the units the file states so "assumed" is reported.
@@ -56,7 +56,7 @@ export async function run(context, extras = {}) {
   });
   const audit = {
     schema: 'uxml-to-cii-audit/v1',
-    converter: 'uxml_cii',
+    converter: context.converterId || 'uxml_cii',
     direction: 'UXML -> CII',
     inputName: primary.name,
     uxml: { schemaVersion: doc.schemaVersion, profile: doc.profile, units: doc.units },
@@ -118,20 +118,21 @@ function ciiTraceToCsv(rows) {
 }
 
 /** Stage 2: CII -> UXML, in the browser (no Python). */
-function runCiiToUxml(context, primary, text) {
+function runCiiToUxml(context, primary, text, sourceVersion) {
   const stem = baseNameWithoutExtension(primary.name);
   const traceFile = context?.inputFiles?.find((file) => file.role === 'secondary' && file.bytes);
   const labels = traceFile ? parseStage1Trace(decodeTextUtf8(traceFile.bytes)) : null;
-  const result = convertCiiTextToUxml(text, { sourceName: primary.name, labels: labels || [], unreadableTrace: traceFile && !labels ? traceFile.name : '' });
+  const result = convertCiiTextToUxml(text, { sourceName: primary.name, sourceVersion, labels: labels || [], unreadableTrace: traceFile && !labels ? traceFile.name : '' });
   const audit = {
     schema: 'cii-to-uxml-audit/v1',
-    converter: 'uxml_cii',
+    converter: context.converterId || 'uxml_cii',
     direction: 'CII -> UXML',
     inputName: primary.name,
     traceName: traceFile?.name || '',
     summary: result.summary,
     releaseBlocked: result.releaseBlocked,
     diagnostics: result.diagnostics,
+    ...(result.psi2014 ? { psi2014: result.psi2014 } : {}),
   };
   const auditOutput = { name: `${stem}_cii_uxml.audit.json`, text: JSON.stringify(audit, null, 2), mime: 'application/json;charset=utf-8' };
   const traceOutput = { name: `${stem}_cii_uxml.trace.csv`, text: ciiTraceToCsv(result.trace), mime: 'text/csv;charset=utf-8' };

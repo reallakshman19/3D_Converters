@@ -544,11 +544,12 @@ test('registry: "UXML <-> CII" sits after XML->CII(2019); a .cii input goes to C
   const { CONVERTERS, getConverterById } = await imp('tabs/model-converters/converter-registry.js');
   const ids = CONVERTERS.map((c) => c.id);
   assert.equal(ids[ids.indexOf('uxml_cii') - 1], 'xml_to_cii');
+  assert.equal(ids[ids.indexOf('uxml_cii') + 1], 'uxml_cii_v14');
   const conv = getConverterById('uxml_cii');
   assert.equal(conv.label, 'UXML <-> CII');
   assert.equal(conv.group, 'CAESAR II');
   const adapter = readFileSync(join(root, 'tabs/model-converters/legacy-adapter.js'), 'utf8');
-  assert.match(adapter, /'xml_to_cii',\r?\n  'uxml_cii',\r?\n  'cii_syntax_check_2019',/);
+  assert.match(adapter, /'xml_to_cii',\r?\n  'uxml_cii',\r?\n  'uxml_cii_v14',\r?\n  'cii_syntax_check_2019',/);
   const notCii = await conv.run({ inputFiles: [{ role: 'primary', name: 'a.cii', bytes: new TextEncoder().encode('#$ VERSION\n') }], options: {} });
   assert.deepEqual([notCii.blocked, JSON.parse(notCii.outputs[0].text).direction], [true, 'CII -> UXML']);
   const blocked = await conv.run({ inputFiles: [{ role: 'primary', name: 'WT01_C2.uxml', bytes: readFileSync(WT01) }], options: { ...conv.defaults } });

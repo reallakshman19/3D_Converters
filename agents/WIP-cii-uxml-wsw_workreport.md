@@ -32,8 +32,26 @@ The reverse route retains the branch density as a default and writes explicit me
 
 The private WSW replay gives 103 elements at 100 kg/m³ and exactly one edited element at 1,000 kg/m³, with zero mismatched spans. The original WSW and exact WT01 baselines retain their densities. All 73 converter tests passed. The Pages worker also opened both baseline files. Evidence is in `../verified/WSW-density-verification.json` and `../density-final-gates.log`.
 
+## UXML ↔ CII v14 and PSI 2014 input
+
+The supplied neutral file declares `4.0 / 4.5` and uses the compact AVEVA PSI profile. Direct v11 import rejected the version, and the standalone v11/v14 adapter also rejected it. The production dropdown now offers **UXML ↔ CII v14**. It uses the existing standalone CAESAR version worker for actual v14 input and output and the current UXML exchange stages for geometry and engineering values. Removing v14-only fields requires the explicit import option. Any failed export emits an audit and withholds the intermediate neutral file.
+
+The compact reader qualifies the widths, pointers, units and auxiliary records before conversion. It joins only exact zero-length plain links. A global restraint carried by such a link remains at the same location. The audit retains the original node pairs and names. A coincident link with a fitting, direction-dependent restraint or other unsupported data blocks with a specific diagnostic. Populated compact fields without a qualified mapping also block.
+
+The supplied benchmark has 125 elements, including 22 coincident links. The UXML contains 77 pipes, 10 elbows, three tees, 26 rigids and 22 supports. The native v14 output reopens in the browser worker. Converting it back through the native version adapter for independent span comparison produced 70 spans covering the 103 physical source spans, with agreement on compared member inputs, all 10 bends, all 26 rigid placements and all 22 restraints. The version audit reports a 0.05 mm coordinate-formatting delta. Placeholder wall values, unnamed rigid types, lost non-support node labels and unused type-zero SIF markers are disclosed in the exchange audits. The compact sample supplied no pressure or density values.
+
+| Check | Status | Evidence |
+| --- | --- | --- |
+| Direct and bidirectional converter tests | PASS | `../cii14-converter-gates.log` records 77 passing tests, including unsupported compact-record fixtures and a strict failure that withholds CII. |
+| Chrome with the packaged registry and both actual Pyodide workers | PASS | `../cii14-chrome-workers-final.log`; private outputs and comparison under `../verified/browser-v14/`. The CAESAR adapter and independent coordinate/field comparison validate the generated result. |
+| Original WSW, mixed-density WSW and WT01 Pages regressions | PASS | `../cii14-v11-pages-regression.log`. |
+| Full tab in the local browser | BLOCKED | The host cannot resolve the existing Three.js CDN. The browser worker harness and checked dropdown registration cover the new route. |
+| Standalone adapter legacy tests | FAIL, inherited | The unchanged adapter files reproduce the same MISCEL formatting and ALLOWBLS diagnostic assertions on `1a78baed3`. The older dropdown static test pins an earlier shell query key than that base contains. |
+
+The candidate remains local on `codex/cii-uxml-roundtrip`. The version adapter and PSI writer code are reused as-is. Remote ref refresh was unavailable because GitHub could not resolve on this host. Hosted release and native CAESAR application acceptance are pending.
+
 EXACT_NEXT_ACTION
 
 ```powershell
-node ../verify-pages-worker.mjs
+node --test tests/uxml-to-cii-converter.test.mjs tests/cii-to-uxml-converter.test.mjs tests/uxml-cii-v14.test.mjs
 ```
