@@ -1,5 +1,5 @@
 {
-  "lastId": 1333,
+  "lastId": 1334,
   "entries": [
     {
       "id": 1,
@@ -9331,6 +9331,13 @@
       "file": "tests/vibration-benchmark-registry.test.mjs",
       "context": "R3.1 surge active",
       "backupFile": "1333_tests_vibration_benchmark_registry_test_mjs.bak"
+    },
+    {
+      "id": 1334,
+      "timestamp": "2026-12-21 08:12:20",
+      "file": "converters/engineering-calculations/adapters/vibration-surge.js",
+      "context": "R3.1 reasons fix",
+      "backupFile": "1334_converters_engineering_calculations_adapters_vibration_surge_js.bak"
     }
   ]
 }

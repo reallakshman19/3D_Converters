@@ -10,8 +10,8 @@ import {
 
 const SCREENING_REASONS = Object.freeze([
   'CONTROLLED_EI_PDF_T28_RECONCILED_2E_P63_TO_68',
-  'KSCAL90_CASES_1_TO_9_AND_EIT_L7_L8_L12_PASS',
-  'D42_APPENDIX_ERRATUM_DOCUMENTED_NOT_SILENCED',
+  'EI_D25_D42_PUBLISHED_AND_EIT_L7_L8_L12_ORACLE_PASS',
+  'D42_PRINTED_PSURGE_ARITHMETIC_SLIP_EXCLUDED_WITH_REASON',
   'ALL_FOUR_VALVE_OPERATING_CASES_VERIFIED',
   'DESIGN_AUTHORITY_FALSE',
 ]);
@@ -115,7 +115,7 @@ function buildSurgeSuccessResult(res, mode) {
     },
     provenance: {
       domainApi: 'calculateT28SurgeMomentum', methodRevision: 'ei-aviff2-t28-v1',
-      reconciliationReceipt: 'ValidationRecords/VibrationMasters/ei-aviff-t28-controlled-pdf-reconciliation-v1.json',
+      benchmarkFixture: 'tests/fixtures/surge-t28-benchmark-cases.json', validationRecords: 'ValidationRecords/EngineeringCalculations/VIB.SURGE.MOMENTUM',
     },
     evidence: { domainResult: res },
     warnings,
