@@ -179,3 +179,27 @@ test('F7: structured nozzle table editor validates, mutates rows, and keeps JSON
   assert.match(badHtml, /data-action="add-nozzle" disabled/);
   assert.match(badHtml, /data-nozzle-json-err/);
 });
+
+test('no automatic starter values: an empty form stays empty until the user loads example values', async () => {
+  const { hydrateInteractiveDefaults } = await import('../tabs/engineering-console-actions.js');
+  for (const id of TEN_BENCHMARK_IDS) {
+    const def = getEngineeringCalculationDefinition(id);
+    const state = { draft: createEngineeringConsoleDraft(def, {}), inputModes: {} };
+    hydrateInteractiveDefaults(state, def, null, null);
+    const filled = Object.entries(state.draft.values).filter(([, v]) => v !== '' && v !== null && v !== undefined && v !== false);
+    assert.deepEqual(filled, [], `${id} must not be prefilled without a user action`);
+    assert.equal(state.prefillNotice ?? null, null, `${id} must not show a prefill notice`);
+    if (getStarterSeedForDefinition(id)) {
+      assert.equal(applyStarterSeedToState(state, def), true);
+      assert.match(state.prefillNotice.disclaimer, /not defaults/u, `${id} example values must say they are not defaults`);
+    }
+  }
+});
+
+test('the example-values button names its source and is labelled as examples, not defaults', () => {
+  const def = getEngineeringCalculationDefinition('PIPE.BRANCH.REINFORCEMENT');
+  const html = renderPrefillBar(def, { draft: createEngineeringConsoleDraft(def, {}) });
+  assert.match(html, />Load example values</u);
+  assert.match(html, /PEC-EN-VSS-L-3478/u);
+  assert.doesNotMatch(html, /Starter Defaults/u);
+});

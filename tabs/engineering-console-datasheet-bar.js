@@ -115,7 +115,8 @@ export function renderPrefillBar(definition, state, validationEntry = null) {
   const selectors = listCatalogSelectors(definition.id);
   const seed = getStarterSeedForDefinition(definition.id);
   if (!selectors.length && !seed && !validationEntry) return '';
-  const seedBtn = seed ? `<button type="button" class="engineering-console-btn secondary" data-action="apply-starter-seed" title="Reset inputs to catalog starter values">Reset Starter Defaults</button>` : '';
+  const seedTitle = seed ? `Fill every input with example values from ${seed.metadata?.source ?? 'the benchmark catalog'}. They are not defaults: check each value against your datasheet.` : '';
+  const seedBtn = seed ? `<button type="button" class="engineering-console-btn secondary" data-action="apply-starter-seed" title="${esc(seedTitle)}">Load example values</button>` : '';
   const benchHtml = renderBenchmarkPicker(definition.id, validationEntry?.report ?? null);
   const notice = state.prefillError
     ? `<div class="engineering-prefill-banner bad">${esc(state.prefillError)}</div>`

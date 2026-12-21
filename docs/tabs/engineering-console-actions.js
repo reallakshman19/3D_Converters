@@ -49,9 +49,8 @@ export function hydrateInteractiveDefaults(state, definition, context, validatio
     state.inputModes = inferActiveModesFromValues(definition, context.inputs);
     return;
   }
-  const hasValues = Object.values(state.draft?.values ?? {}).some((v) => v !== '' && v !== null && v !== undefined && v !== false);
-  if (!hasValues) applyStarterSeedToState(state, definition);
-  else state.inputModes = inferActiveModesFromValues(definition, state.draft.values);
+  // An empty form stays empty: example values load only when the user presses Load example values.
+  state.inputModes = inferActiveModesFromValues(definition, state.draft?.values ?? {});
 }
 
 function handleValidationOrBenchmarkClick(actionEl, ctx) {

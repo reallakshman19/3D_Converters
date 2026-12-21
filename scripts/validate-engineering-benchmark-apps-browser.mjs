@@ -54,6 +54,9 @@ async function verifyCalculatorE2E(page, calcId, index) {
   await assertSvgTypographyAndRender(page, calcId);
 
   await page.click('[data-action="calculate"]');
+  assert.equal(await page.locator('.engineering-console-results .engineering-console-table').count(), 0, `${calcId} must not calculate from values nobody entered`);
+  await page.click('[data-action="apply-starter-seed"]');
+  await page.click('[data-action="calculate"]');
   await page.waitForSelector('.engineering-console-results .engineering-console-table');
   const statusTxt = await page.locator('.engineering-console-results .engineering-console-metrics strong').first().textContent();
   assert.notEqual(statusTxt?.trim(), 'NOT AVAILABLE', `${calcId} calculate unexpectedly failed`);
@@ -95,6 +98,7 @@ async function verifyPipeAndB313Widgets(page) {
   assert.match(await page.locator('.engineering-schematic-svg').textContent(), /60\s*°/);
 
   await page.click('[data-calc-id="PIPE.EXTERNAL_PRESSURE.CHECK"]');
+  await page.click('[data-action="apply-starter-seed"]');
   await page.selectOption('#engineering-console-factorBMethod', 'ELASTIC_LEFT_OF_MATERIAL_LINE');
   await page.click('[data-action="calculate"]');
   assert.equal(await page.locator('.engineering-console-results .engineering-console-banner.bad').count(), 0, 'UG-28 elastic method switch must auto-clear materialClass');

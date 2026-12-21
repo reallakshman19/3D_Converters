@@ -42,3 +42,24 @@ Overhaul UX, UI database prefill, live parametric W3C SVG schematics, structured
 - `Benchmarks/XML->CII2019`, `.backups/`, and `artifacts/` kept unstaged/uncommitted.
 - Branch `feat/eng-calc-ux-validation-overhaul` pushed cleanly to PR #496 (`MERGE_AUTHORITY = OWNER_ONLY_NOT_GRANTED`; not merged).
 - `EXACT_NEXT_ACTION`: Owner review and merge authorization of PR #496 (`https://github.com/reallakshman19/3D_Converters/pull/496`).
+
+## Takeover 2026-12-21 (roadmap task "Roadmap and professional rework of EI and misc calcs")
+
+Decision: CONTINUE with fixes. Roadmap doc: "EI and misc calcs: audit, roadmap and takeover prompt".
+
+| Finding | Fix in this takeover |
+|---|---|
+| A496-01 (critical): an empty form was filled automatically with a starter seed of engineering values (allowables, Y, mill tolerance, DLF, E), so a check could run on numbers nobody entered | `hydrateInteractiveDefaults` no longer applies a seed. The button is now "Load example values"; its tooltip names the seed's source, and the banner says the values are examples, not defaults. |
+| A496-02 (high): roadmap render and FIT lifecycle hand-off no longer matched their contract tests | Wiring kept and named as the contract expects (`dispatchProjectEvidenceHandoff`, `dispatchProjectLifecycleHandoff`, `roadmapController.render({ definition, state })`). Both tests pass. |
+| Base drift | `origin/main` e9a4d64 merged into the branch (clean). |
+
+| Check | Status | Observation | Oracle |
+|---|---|---|---|
+| `tests/engineering-console-prefill.test.mjs` (2 new tests: empty form stays empty for all 10 calcs; button wording and source) | PASS | 9/9 | IMPLEMENTATION_COUPLED |
+| `tests/vibration-roadmap-tab-wiring.test.mjs`, `tests/vibration-project-lifecycle-ui-contract.test.mjs` | PASS | 8/8 | IMPLEMENTATION_COUPLED |
+| 10 validation suites through the central engine | PASS | 269/269 cases | INDEPENDENT (workbooks, published examples, hand cases) |
+| Local subset (vibration, engineering, hazard, app test files) | PASS (no new failures) | 87 failures, the same 87 as main; xlsx package not installed locally | NONE |
+| CI verify-i1-i3 (`hp-piping-class-orchestrator-parity` test 10) | FAIL, pre-existing | Fails on main too | NONE |
+| `scripts/validate-engineering-benchmark-apps-browser.mjs` | NOT_RUN | Updated to check that an unloaded form does not calculate, then press Load example values; no browser in the takeover environment | NONE |
+
+EXACT_NEXT_ACTION: owner review; merge only on the owner's explicit yes. The validation record standard (per-case record PDF and project file with download icons) follows as its own PR on top of this one.

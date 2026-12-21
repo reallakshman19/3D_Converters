@@ -1,4 +1,5 @@
-const BASE_DISCLAIMER = 'Starter seed populated from repository master/benchmark catalog for quick trial. Verify against project datasheets.';
+// Example values load only when the user asks (Load example values); a calculation never starts from them unasked.
+const BASE_DISCLAIMER = 'Example values loaded on request from the repository benchmark catalog. They are not defaults; check every value against your datasheet.';
 
 export const STARTER_SEEDS = Object.freeze({
   'PIPE.BRANCH.REINFORCEMENT': Object.freeze({

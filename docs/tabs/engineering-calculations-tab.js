@@ -199,6 +199,8 @@ function createInputHandlers(ctx) {
 
 function createRoadmapHandlers(ctx) {
   const { container, state, roadmapController } = ctx;
+  const dispatchProjectEvidenceHandoff = () => dispatchHandoff(container, VIBRATION_PROJECT_EVIDENCE_HANDOFF_EVENT, state.projectEvidenceHandoff);
+  const dispatchProjectLifecycleHandoff = () => dispatchHandoff(container, VIBRATION_PROJECT_LIFECYCLE_HANDOFF_EVENT, state.projectLifecycleHandoff);
   return {
     onFacility: (e) => {
       const ec = e.detail?.context;
@@ -211,10 +213,10 @@ function createRoadmapHandlers(ctx) {
       const project = e.detail?.project ?? null;
       state.projectEvidenceHandoff = project ? createVibrationProjectEvidenceHandoff({ project, selectedLineId: e.detail?.lineId ?? null }) : null;
       state.projectLifecycleHandoff = project ? createVibrationProjectLifecycleHandoff({ project }) : null;
-      dispatchHandoff(container, VIBRATION_PROJECT_EVIDENCE_HANDOFF_EVENT, state.projectEvidenceHandoff);
-      dispatchHandoff(container, VIBRATION_PROJECT_LIFECYCLE_HANDOFF_EVENT, state.projectLifecycleHandoff);
+      dispatchProjectEvidenceHandoff();
+      dispatchProjectLifecycleHandoff();
     },
-    onLifecycle: (e) => roadmapController.applyLifecycleHandoff(e.detail?.handoff ?? null),
+    onLifecycle: (event) => roadmapController.applyLifecycleHandoff(event.detail?.handoff ?? null),
   };
 }
 
@@ -226,8 +228,9 @@ function setupRenderHooks(ctx) {
     ctx.productDestroy = null;
     if (state.activeView === 'validation' && !state.familyLanding) ctx.validationLoader.ensure(ctx.definition.id);
     state.validationEntry = ctx.validationLoader.get(ctx.definition.id);
-    container.innerHTML = renderEngineeringCalculationConsoleHtml({ definitions, families, definition: ctx.definition, state });
-    ctx.roadmapController.render({ definition: ctx.definition, state });
+    const { definition } = ctx;
+    container.innerHTML = renderEngineeringCalculationConsoleHtml({ definitions, families, definition, state });
+    ctx.roadmapController.render({ definition, state });
     mountProductSurface(container, state, ctx.definition, ctx);
   };
   ctx.resetForDefinition = (next, view = null) => {
