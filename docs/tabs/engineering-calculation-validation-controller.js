@@ -1,9 +1,6 @@
 // Builds and caches validation reports for the console; each report is built once per page load.
-import {
-  buildValidationReport,
-  fetchValidationFixture,
-  hasValidationReport,
-} from '../converters/engineering-calculations/validation/index.js';
+import { buildValidationReport, fetchValidationFixture, hasValidationReport } from '../converters/engineering-calculations/validation/index.js';
+import { esc } from './engineering-calculation-console-sections.js';
 
 export function createValidationReportLoader({ calculate, onSettled, loadFixture = (fileName) => fetchValidationFixture(fileName) }) {
   const cache = new Map();
@@ -64,8 +61,8 @@ export function printValidationReport(report, win = globalThis.window) {
   if (!report || typeof win?.open !== 'function') return false;
   const w = win.open('', '_blank', 'width=1100,height=800');
   if (!w?.document) return false;
-  const rows = (report.cases ?? []).map((c) => `<tr><td>${c.id}</td><td>${c.label}</td><td>${c.basis}</td><td>${c.status}</td><td>${c.rows.map((r) => `${r.label}: exp=${r.expected}, comp=${r.computed} (${r.pass ? 'PASS' : 'FAIL'})`).join('<br>')}</td></tr>`).join('');
-  w.document.write(`<!doctype html><html><head><title>${report.title} — Validation Ledger</title><style>body{font-family:system-ui,sans-serif;padding:20px;color:#111}table{border-collapse:collapse;width:100%;font-size:12px}th,td{border:1px solid #ccc;padding:6px;text-align:left;vertical-align:top}</style></head><body><h1>${report.title}</h1><p>${report.summaryText}</p><p><strong>Status:</strong> ${report.status} (${report.summary.passedCases}/${report.summary.cases} cases)</p><table><thead><tr><th>ID</th><th>Case</th><th>Basis</th><th>Status</th><th>Checks (Expected vs Computed)</th></tr></thead><tbody>${rows}</tbody></table></body></html>`);
+  const rows = (report.cases ?? []).map((c) => `<tr><td>${esc(c.id)}</td><td>${esc(c.label)}</td><td>${esc(c.basis)}</td><td>${esc(c.status)}</td><td>${(c.rows ?? []).map((r) => `${esc(r.label)}: exp=${esc(r.expected)}, comp=${esc(r.computed)} (${r.pass ? 'PASS' : 'FAIL'})`).join('<br>')}</td></tr>`).join('');
+  w.document.write(`<!doctype html><html><head><title>${esc(report.title)} — Validation Ledger</title><style>body{font-family:system-ui,sans-serif;padding:20px;color:#111}table{border-collapse:collapse;width:100%;font-size:12px}th,td{border:1px solid #ccc;padding:6px;text-align:left;vertical-align:top}</style></head><body><h1>${esc(report.title)}</h1><p>${esc(report.summaryText)}</p><p><strong>Status:</strong> ${esc(report.status)} (${Number(report.summary?.passedCases ?? 0)}/${Number(report.summary?.cases ?? 0)} cases)</p><table><thead><tr><th>ID</th><th>Case</th><th>Basis</th><th>Status</th><th>Checks (Expected vs Computed)</th></tr></thead><tbody>${rows}</tbody></table></body></html>`);
   w.document.close();
   w.print?.();
   return true;

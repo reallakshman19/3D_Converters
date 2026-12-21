@@ -95,32 +95,33 @@ export function lookupPipeDimensions(nps, schedule) {
 }
 
 export function listB313Materials() {
-  const SRecords = B313_MATERIAL_FACTOR_MASTER.factors?.S?.records ?? [];
+  const { S, E, W, Y } = B313_MATERIAL_FACTOR_MASTER.factors ?? {};
+  const validRec = (r) => r?.status === 'SCREENING' || r?.status === 'BENCHMARK_ONLY' || r?.status === 'VERIFIED' || r?.status === 'PROJECT_APPROVED';
   return (B313_MATERIAL_FACTOR_MASTER.materials ?? []).map((mat) => {
-    const temps = [...new Set(
-      SRecords.filter((r) => r.materialId === mat.materialId).map((r) => Number(r.temperatureC)),
-    )].sort((a, b) => a - b);
-    return {
-      materialId: mat.materialId,
-      spec: mat.spec,
-      grade: mat.grade,
-      family: mat.family,
-      temperaturesC: temps,
-    };
+    const id = mat.materialId;
+    const routes = [...new Set((E?.records ?? []).filter((r) => r.materialId === id && validRec(r) && r.manufacturingRoute).map((r) => r.manufacturingRoute))];
+    const sTemps = new Set((S?.records ?? []).filter((r) => r.materialId === id && validRec(r)).map((r) => Number(r.temperatureC)));
+    const eTemps = new Set((E?.records ?? []).filter((r) => r.materialId === id && validRec(r)).map((r) => Number(r.temperatureC)));
+    const wTemps = new Set((W?.records ?? []).filter((r) => r.materialId === id && validRec(r)).map((r) => Number(r.temperatureC)));
+    const yTemps = new Set((Y?.records ?? []).filter((r) => r.materialId === id && validRec(r)).map((r) => Number(r.temperatureC)));
+    const temps = [...sTemps].filter((t) => eTemps.has(t) && wTemps.has(t) && yTemps.has(t)).sort((a, b) => a - b);
+    return { materialId: id, spec: mat.spec, grade: mat.grade, family: mat.family, manufacturingRoutes: routes, temperaturesC: temps };
   });
 }
 
-export function resolveB313UiPrefill(materialId, temperatureC) {
+export function resolveB313UiPrefill(materialId, temperatureC, manufacturingRoute = 'SEAMLESS') {
   const result = resolveB313DesignFactors({
     materialId,
     designTemperature: Number(temperatureC),
     temperatureUnit: 'C',
+    manufacturingRoute: manufacturingRoute || 'SEAMLESS',
     qualificationMode: 'screening',
   });
   if (!result.ok) return result;
   return {
     ok: true,
     materialId: result.material.materialId,
+    manufacturingRoute: manufacturingRoute || 'SEAMLESS',
     specGrade: `${result.material.spec} ${result.material.grade}`,
     temperatureC: result.temperatureC,
     allowableStressMPa: Number(result.factors.allowableStressMPa.toFixed(4)),

@@ -10,6 +10,7 @@ import {
   getValidationReportCasePreset,
 } from '../converters/engineering-calculations/validation/index.js';
 import { renderValidationPanel } from '../tabs/engineering-calculation-validation-view.js';
+import { printValidationReport } from '../tabs/engineering-calculation-validation-controller.js';
 import {
   buildEngineeringConsoleRequest,
   createEngineeringConsoleDraft,
@@ -74,5 +75,31 @@ test('F4: every validation report exposes Inputs, Analysis Steps, Load preset, C
     assert.match(panelHtml, /data-action="load-validation-case"/);
     assert.match(panelHtml, /data-action="export-validation-csv"/);
     assert.match(panelHtml, /data-action="print-validation-ledger"/);
+    assert.equal(firstLoadable.analysisSteps.some((s) => String(s.value).includes('— / —') || String(s.value).includes('Ind=—%')), false, `${id} has broken Stage 2 analysis telemetry`);
   }
+});
+
+test('F4: printValidationReport HTML-escapes XSS payloads and Stage 2 shows passing API610 status', async () => {
+  const api610 = await buildValidationReport('EQUIP.API610.NOZZLE_LOADS', { loadFixture, calculate: calculateEngineering });
+  const passCase = api610.cases.find((c) => c.status === 'PASS' && c.loadable);
+  assert.match(passCase.analysisSteps[1].value, /All within Table 5/);
+
+  let printedHtml = '';
+  const fakeWin = {
+    open: () => ({
+      document: { write: (h) => { printedHtml += h; }, close: () => {} },
+      print: () => {},
+    }),
+  };
+  const payload = '<script>alert(1)</script><img src=x onerror=alert(2)>';
+  const ok = printValidationReport({
+    title: payload,
+    summaryText: payload,
+    status: payload,
+    summary: { passedCases: 1, cases: 1 },
+    cases: [{ id: payload, label: payload, basis: payload, status: payload, rows: [{ label: payload, expected: payload, computed: payload, pass: false }] }],
+  }, fakeWin);
+  assert.equal(ok, true);
+  assert.doesNotMatch(printedHtml, /<script>|<img\s+src=/i);
+  assert.match(printedHtml, /&lt;script&gt;/);
 });

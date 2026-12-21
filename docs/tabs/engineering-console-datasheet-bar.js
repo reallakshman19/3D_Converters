@@ -46,12 +46,14 @@ function sizeScheduleControls(roleKey, label, sizes = []) {
 }
 
 function materialTempControl(sel) {
-  const mats = (sel.materials ?? []).map((m) => `<option value="${esc(m.materialId)}">${esc(m.spec)} ${esc(m.grade)} (${esc(m.family)})</option>`).join('');
-  const temps = [20, 50, 100, 120, 150, 175, 230, 300, 340, 420].map((t) => `<option value="${t}">${t} °C</option>`).join('');
+  const mats = (sel.materials ?? []).map((m) => `<option value="${esc(m.materialId)}">${esc(m.spec)} ${esc(m.grade)} (${esc(m.family)} · ${esc(m.temperaturesC.join('/'))}°C)</option>`).join('');
+  const routes = ['SEAMLESS', 'EFW_100_PERCENT_RT', 'EFW_DOUBLE_BUTT', 'EFW_SINGLE_BUTT'].map((r) => `<option value="${r}">${r}</option>`).join('');
+  const temps = [20, 80, 120, 300, 420].map((t) => `<option value="${t}">${t} °C</option>`).join('');
   return `<div class="engineering-prefill-group" data-catalog-group="b313Material">
     <span class="engineering-prefill-label">${esc(sel.label)}</span>
     <div class="engineering-prefill-row">
       <select class="engineering-console-select" data-catalog-param="materialId" aria-label="B31.3 Material">${mats}</select>
+      <select class="engineering-console-select" data-catalog-param="manufacturingRoute" aria-label="Manufacturing Route">${routes}</select>
       <select class="engineering-console-select" data-catalog-param="temperatureC" aria-label="Design Temperature">${temps}</select>
       <select class="engineering-console-select" data-catalog-param="role" aria-label="Apply material to"><option value="both">Header &amp; Branch</option><option value="header">Header only</option><option value="branch">Branch only</option></select>
       <button type="button" class="engineering-console-btn secondary" data-action="apply-catalog" data-catalog-role="b313Material">Apply</button>
@@ -85,7 +87,7 @@ function renderBenchmarkPicker(definitionId, validationReport) {
   if (!cases.length) {
     return `<div class="engineering-prefill-group"><span class="engineering-prefill-label">Benchmark Cases</span><button type="button" class="engineering-console-btn secondary" data-action="load-validation-list" data-validation-calc-id="${esc(definitionId)}">Load Benchmark Cases</button></div>`;
   }
-  const opts = cases.slice(0, 60).map((c) => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('');
+  const opts = cases.map((c) => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('');
   return `<div class="engineering-prefill-group" data-benchmark-picker="true">
     <span class="engineering-prefill-label">Worked / Benchmark Case (${cases.length})</span>
     <div class="engineering-prefill-row">

@@ -88,9 +88,11 @@ export function listCatalogSelectors(calculationId) {
   return [];
 }
 
-function resolveBranchPrefill({ role = 'header', nps, schedule, materialId, temperatureC }) {
+function resolveBranchPrefill({ role = 'header', nps, schedule, materialId, temperatureC, manufacturingRoute = 'SEAMLESS' }) {
   const values = {};
   const inputUnits = {};
+  const clearKeys = [];
+  const activeModes = {};
   const notes = [];
   if (nps && schedule) {
     const dim = lookupPipeDimensions(nps, schedule);
@@ -101,10 +103,12 @@ function resolveBranchPrefill({ role = 'header', nps, schedule, materialId, temp
     values[`${p}MillTolerancePercent`] = 12.5;
     inputUnits[`${p}OutsideDiameter`] = 'mm';
     inputUnits[`${p}NominalThickness`] = 'mm';
+    clearKeys.push(`${p}MillToleranceThickness`);
+    activeModes.tolBasis = 'PERCENT';
     notes.push(`${dim.dimensionStandard} NPS ${dim.nps} ${dim.schedule} (OD ${dim.outsideDiameterMm} mm, t ${dim.nominalWallMm} mm)`);
   }
   if (materialId && temperatureC !== undefined && temperatureC !== '') {
-    const mat = resolveB313UiPrefill(materialId, temperatureC);
+    const mat = resolveB313UiPrefill(materialId, temperatureC, manufacturingRoute);
     if (!mat.ok) return mat;
     const targets = role === 'both' ? ['header', 'branch'] : [role === 'branch' ? 'branch' : 'header'];
     for (const p of targets) {
@@ -118,14 +122,16 @@ function resolveBranchPrefill({ role = 'header', nps, schedule, materialId, temp
       values.padAllowableStress = mat.allowableStressMPa;
       inputUnits.padAllowableStress = 'MPa';
     }
-    notes.push(`${mat.specGrade} @ ${mat.temperatureC}°C (S=${mat.allowableStressMPa} MPa)`);
+    notes.push(`${mat.specGrade} (${mat.manufacturingRoute}) @ ${mat.temperatureC}°C (S=${mat.allowableStressMPa} MPa, E=${mat.qualityFactorE})`);
   }
-  return { ok: true, values, inputUnits, metadata: { source: notes.join(' · ') || 'Pipe catalog', disclaimer: 'UI convenience lookup only.' } };
+  return { ok: true, values, inputUnits, clearKeys, activeModes, metadata: { source: notes.join(' · ') || 'Pipe catalog', disclaimer: 'UI convenience lookup only.' } };
 }
 
 function resolveExternalPressurePrefill({ nps, schedule, presetId }) {
   const values = {};
   const inputUnits = {};
+  const clearKeys = [];
+  const activeModes = {};
   const notes = [];
   if (nps && schedule) {
     const dim = lookupPipeDimensions(nps, schedule);
@@ -135,22 +141,26 @@ function resolveExternalPressurePrefill({ nps, schedule, presetId }) {
     values.millTolerancePercent = 12.5;
     inputUnits.outsideDiameter = 'mm';
     inputUnits.nominalThickness = 'mm';
+    clearKeys.push('millToleranceThickness');
+    activeModes.tolBasis = 'PERCENT';
     notes.push(`${dim.dimensionStandard} NPS ${dim.nps} ${dim.schedule}`);
   }
   if (presetId) {
     const mat = lookupUg28MaterialPreset(presetId);
     if (!mat) return { ok: false, message: `Unknown UG-28 material preset: ${presetId}` };
     Object.assign(values, {
+      factorBMethod: 'DIV2_ANNEX_3D_TANGENT_MODULUS',
       materialClass: mat.materialClass,
       elasticModulus: mat.elasticModulus,
       allowableStress: mat.allowableStress,
       yieldStress: mat.yieldStress,
       tensileStrength: mat.tensileStrength,
     });
+    clearKeys.push('factorB');
     Object.assign(inputUnits, { elasticModulus: 'MPa', allowableStress: 'MPa', yieldStress: 'MPa', tensileStrength: 'MPa' });
     notes.push(mat.label);
   }
-  return { ok: true, values, inputUnits, metadata: { source: notes.join(' · ') || 'UG-28 catalog', disclaimer: 'UI convenience lookup only.' } };
+  return { ok: true, values, inputUnits, clearKeys, activeModes, metadata: { source: notes.join(' · ') || 'UG-28 catalog', disclaimer: 'UI convenience lookup only.' } };
 }
 
 function applyReliefFluid(id, fluidId, values, inputUnits, notes) {
@@ -204,7 +214,7 @@ function resolveFlangePrefill(id, sel) {
     const p = lookupGrePreset(sel.presetId);
     if (!p) return { ok: false, message: `Unknown GRE preset ${sel.presetId}` };
     const { id: _id, label, ...rest } = p;
-    return { ok: true, values: { ...rest, meanGasketDiameter: Number((rest.meanGasketDiameter * 1000).toFixed(1)), flangeRating: rest.flangeRating / 1e5 }, inputUnits: { meanGasketDiameter: 'mm', flangeRating: 'bar' }, metadata: { source: label, disclaimer: 'GRE reference preset.' } };
+    return { ok: true, values: { ...rest, meanGasketDiameter: Number((rest.meanGasketDiameter * 1000).toFixed(1)), flangeRating: rest.flangeRating / 1e5 }, inputUnits: { meanGasketDiameter: 'mm', flangeRating: 'barg' }, metadata: { source: label, disclaimer: 'GRE workbook reference preset.' } };
   }
   const j = lookupNc3658Preset(sel.presetId);
   if (!j) return { ok: false, message: `Unknown NC-3658.3 preset ${sel.presetId}` };

@@ -83,14 +83,26 @@ async function verifyInteractiveWidgets(page) {
   const od = await page.inputValue('#engineering-console-headerOutsideDiameter');
   assert.ok(Number(od) > 200, `Expected NPS 8 OD > 200mm, got ${od}`);
 
+  await page.selectOption('[data-catalog-group="b313Material"] [data-catalog-param="materialId"]', 'LTCS-A333-6');
+  await page.click('[data-catalog-group="b313Material"] [data-action="apply-catalog"]');
+  assert.equal(await page.locator('.engineering-prefill-banner.bad').count(), 0, 'LTCS-A333-6 B31.3 prefill should succeed');
+
   await page.fill('#engineering-console-branchAngle', '60');
   const focused = await page.evaluate(() => document.activeElement?.id);
   assert.equal(focused, 'engineering-console-branchAngle', 'Live SVG update must not steal input focus');
   const svgTxt = await page.locator('.engineering-schematic-svg').textContent();
   assert.match(svgTxt, /60\s*°/);
 
+  await page.click('[data-calc-id="PIPE.EXTERNAL_PRESSURE.CHECK"]');
+  await page.selectOption('#engineering-console-factorBMethod', 'ELASTIC_LEFT_OF_MATERIAL_LINE');
+  await page.click('[data-action="calculate"]');
+  assert.equal(await page.locator('.engineering-console-results .engineering-console-banner.bad').count(), 0, 'UG-28 elastic method switch must auto-clear materialClass');
+
   await page.click('[data-action="filter-category"][data-category-id="FLANGE"]');
   await page.click('[data-calc-id="FLANGE.RATED_LOAD.UG44B"]');
+  await page.waitForSelector('[data-benchmark-select="FLANGE.RATED_LOAD.UG44B"]', { timeout: 10000 });
+  const pickerOpts = await page.locator('[data-benchmark-select="FLANGE.RATED_LOAD.UG44B"] option').count();
+  assert.equal(pickerOpts - 1, 86, `Expected all 86 UG-44 cases in benchmark dropdown, got ${pickerOpts - 1}`);
   await page.click('[data-action="switch-input-mode"][data-mode-value="COMPONENTS"]');
   assert.equal(await page.inputValue('#engineering-console-bendingMoment'), '', 'Exclusive mode toggle must clear resolved moment');
 

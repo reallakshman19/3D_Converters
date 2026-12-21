@@ -48,7 +48,8 @@ export const STARTER_SEEDS = Object.freeze({
       tensileStrength: 413.69,
     },
     inputUnits: { designExternalPressure: 'MPa', outsideDiameter: 'mm', nominalThickness: 'mm' },
-    activeModes: { factorA: 'WINDENBURG_TRILLING_EQUATION', factorB: 'DIV2_ANNEX_3D_TANGENT_MODULUS' },
+    activeModes: { tolBasis: 'PERCENT' },
+    clearKeys: ['factorA', 'factorB', 'millToleranceThickness'],
     source: 'NPS 6 Sch40 A333 Gr 6 Annex 3-D chart-free UG-28 starter seed',
   }),
   'RELIEF.GAS.REACTION_FORCE': Object.freeze({
@@ -96,12 +97,12 @@ export const STARTER_SEEDS = Object.freeze({
   }),
   'FLANGE.GRE.CHECK': Object.freeze({
     values: {
-      flangeRating: 40,
-      qualifiedPressureMultiplier: 1.0,
-      basePartFactor: 0.67,
-      designCategoryMultiplier: 1.0,
-      sustainedCategoryMultiplier: 1.0,
-      hydrotestCategoryMultiplier: 1.0,
+      flangeRating: 20,
+      qualifiedPressureMultiplier: 2,
+      basePartFactor: 0.56,
+      designCategoryMultiplier: 1.24,
+      sustainedCategoryMultiplier: 1,
+      hydrotestCategoryMultiplier: 1.33,
       meanGasketDiameter: 353,
       designPressure: 10,
       hydrotestPressure: 15,
@@ -112,8 +113,8 @@ export const STARTER_SEEDS = Object.freeze({
       hydrotestAxialForce: 1334,
       hydrotestBendingMoment: 143,
     },
-    inputUnits: { flangeRating: 'bar', meanGasketDiameter: 'mm', designPressure: 'bar', hydrotestPressure: 'bar', designAxialForce: 'N', designBendingMoment: 'N*m', sustainedAxialForce: 'N', sustainedBendingMoment: 'N*m', hydrotestAxialForce: 'N', hydrotestBendingMoment: 'N*m' },
-    source: 'GRE DN 300 PN40 node 1170 workbook starter seed',
+    inputUnits: { flangeRating: 'barg', meanGasketDiameter: 'mm', designPressure: 'barg', hydrotestPressure: 'barg', designAxialForce: 'N', designBendingMoment: 'N*m', sustainedAxialForce: 'N', sustainedBendingMoment: 'N*m', hydrotestAxialForce: 'N', hydrotestBendingMoment: 'N*m' },
+    source: 'GRE DN 300 workbook row 18 (node 1170) recovered factors starter seed',
   }),
   'FLANGE.LEAKAGE.CHECK': Object.freeze({
     values: {

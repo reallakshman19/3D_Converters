@@ -51,6 +51,14 @@ test('F6: all 10 calculators render W3C SVG schematics with >=14px typography an
   const xssDef = getEngineeringCalculationDefinition('PIPE.BRANCH.REINFORCEMENT');
   const xssSvg = renderEngineeringSchematicPanel(xssDef, { headerOutsideDiameter: '<script>alert(1)</script>' }, {});
   assert.doesNotMatch(xssSvg, /<script>/i);
+
+  const ugDef = getEngineeringCalculationDefinition('FLANGE.RATED_LOAD.UG44B');
+  const ugSvg = renderEngineeringSchematicPanel(ugDef, {
+    ratedPressure: 4000, designPressure: 1000, gasketReactionDiameter: 0.1,
+    bendingMoment: 14726, openingAxialForce: 0,
+  }, { bendingMoment: 'N*m', openingAxialForce: 'N', ratedPressure: 'kPa', designPressure: 'kPa' });
+  assert.match(ugSvg, /Moment ME = 1\.473e\+4 N\*m/);
+  assert.doesNotMatch(ugSvg, /kN\*m/);
 });
 
 test('F3: category filters, collapsible sidebar, and legacy state defaults render safely', () => {

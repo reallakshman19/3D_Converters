@@ -81,10 +81,14 @@ function convertTemperature(value, fromUnit, toUnit) {
   throw unsupported(fromUnit, toUnit, 'temperature');
 }
 
-export function listQuantityUnits(quantity) {
+export function listQuantityUnits(quantity, pressureRef = null) {
   if (quantity === 'temperature') return ['C', 'F', 'K', 'R'];
   const map = LINEAR_UNITS[quantity];
-  return map ? Object.keys(map) : [];
+  if (!map) return [];
+  const all = Object.keys(map);
+  if (quantity !== 'pressure' || !pressureRef) return all;
+  const banned = pressureRef === 'gauge' ? new Set(['bara', 'psia']) : new Set(['barg', 'psig']);
+  return all.filter((u) => !banned.has(u));
 }
 
 export function normalizeEngineeringUnit(quantity, unit) {
@@ -103,14 +107,15 @@ export function convertEngineeringUnit(value, quantity, fromUnit, toUnit, option
     error.code = 'INPUT_INVALID';
     throw error;
   }
-  if (!quantity || fromUnit === toUnit || (!fromUnit && !toUnit)) return number;
-  if (quantity === 'temperature') return convertTemperature(number, fromUnit, toUnit);
+  if (!quantity || (!fromUnit && !toUnit)) return number;
+  if (quantity === 'temperature') return fromUnit === toUnit ? number : convertTemperature(number, fromUnit, toUnit);
   const table = LINEAR_UNITS[quantity];
   if (!table) throw unsupported(fromUnit, toUnit, quantity);
   const from = canonicalUnitKey(table, fromUnit);
   const to = canonicalUnitKey(table, toUnit);
   if (!from || !to) throw unsupported(fromUnit, toUnit, quantity);
   if (quantity === 'pressure') assertPressureReference(from, to, options.pressureReference ?? null);
+  if (from === to) return number;
   return number * table[from] / table[to];
 }
 

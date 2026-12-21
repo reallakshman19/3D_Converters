@@ -12,7 +12,8 @@ import {
   invalidateEngineeringConsoleExecution,
   isEngineeringCalculationExecutable,
 } from './engineering-calculation-console-model.js';
-import { renderEngineeringCalculationConsoleHtml } from './engineering-calculation-console-view.js?v=20261220-validation-r01';
+import { renderEngineeringCalculationConsoleHtml } from './engineering-calculation-console-view.js?v=20261221-engcalc-ux';
+import { esc } from './engineering-calculation-console-sections.js';
 import {
   handleEnhancedConsoleClick,
   handleEnhancedConsoleInput,
@@ -27,7 +28,7 @@ import {
   runResolveInputs,
   runValidateInputs,
 } from './engineering-console-batch-audit.js?v=20261221-engcalc-ux';
-import { createValidationReportLoader } from './engineering-calculation-validation-controller.js';
+import { createValidationReportLoader } from './engineering-calculation-validation-controller.js?v=20261221-engcalc-ux';
 import {
   VIBRATION_PROJECT_CHANGED_EVENT,
   VIBRATION_ROADMAP_STATE_EVENT,
@@ -56,7 +57,7 @@ function ensureLinkedStylesheet(selector, href, datasetKey) {
 }
 
 function ensureStylesheet() {
-  ensureLinkedStylesheet('link[data-engineering-console-style="true"]', './tabs/engineering-calculations.css?v=engineering-console-2', 'engineeringConsoleStyle');
+  ensureLinkedStylesheet('link[data-engineering-console-style="true"]', './tabs/engineering-calculations.css?v=20261221-engcalc-ux', 'engineeringConsoleStyle');
   ensureLinkedStylesheet('link[data-vibration-roadmap-style="true"]', './tabs/vibration-roadmap-panel.css?v=vibration-roadmap-1', 'vibrationRoadmapStyle');
 }
 
@@ -103,7 +104,7 @@ async function mountProductSurface(container, state, definition, ctx) {
   } catch (error) {
     if (ctx.destroyed || token !== ctx.productToken) return;
     const host = container.querySelector(definition.id === FIT_CALCULATION_ID ? '[data-fit-workspace-host]' : '[data-aiv-qualification-host]');
-    if (host) host.innerHTML = `<div class="tab-error"><h3>Could not load workspace</h3><pre>${String(error?.message || error)}</pre></div>`;
+    if (host) host.innerHTML = `<div class="tab-error"><h3>Could not load workspace</h3><pre>${esc(error?.message || error)}</pre></div>`;
   }
 }
 
@@ -177,6 +178,8 @@ function createInputHandlers(ctx) {
       state.draft.values[field] = event.target.type === 'checkbox' ? event.target.checked : event.target.value;
       state.editorErrors = state.editorErrors.filter((item) => item.field !== field);
       invalidateEngineeringConsoleExecution(state);
+      const changed = handleEnhancedConsoleInput({ conditionalField: field }, { state, definition: ctx.definition, container });
+      if (changed === 'rerender') { ctx.render(); return; }
       refreshLiveSchematic(container, ctx.definition, state);
     }
     if (event.target.dataset.unit) {

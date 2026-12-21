@@ -1,13 +1,21 @@
 import { esc } from './engineering-calculation-console-sections.js';
 
-export function parseNozzleRows(raw) {
-  if (Array.isArray(raw)) return raw;
+export function parseNozzleRowsState(raw) {
+  if (Array.isArray(raw)) return { ok: true, rows: raw, error: '' };
+  const txt = String(raw ?? '').trim();
+  if (!txt) return { ok: true, rows: [], error: '' };
   try {
-    const parsed = JSON.parse(raw || '[]');
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
+    const parsed = JSON.parse(txt);
+    return Array.isArray(parsed)
+      ? { ok: true, rows: parsed, error: '' }
+      : { ok: false, rows: [], error: 'Nozzle schedule must be a JSON array.' };
+  } catch (err) {
+    return { ok: false, rows: [], error: String(err?.message || 'Malformed JSON array.') };
   }
+}
+
+export function parseNozzleRows(raw) {
+  return parseNozzleRowsState(raw).rows;
 }
 
 function emptyNozzleFor(calculationId, index) {
@@ -83,24 +91,30 @@ function renderRow(calculationId, row, idx, total) {
 
 export function renderNozzleTableEditor(definition, rawValue, fieldError = '') {
   const id = definition.id;
-  const rows = parseNozzleRows(rawValue);
+  const parsed = parseNozzleRowsState(rawValue);
+  const rows = parsed.rows;
   const is610 = id === 'EQUIP.API610.NOZZLE_LOADS';
   const is617 = id === 'EQUIP.API617.LOAD_CHECK';
   const sizeHdr = is617 ? 'DN (mm)' : 'NPS (in)';
   const posOrAxisHdr = is610 ? 'CL Axis' : 'Pos (X, Y, Z mm)';
   const rawJson = Array.isArray(rawValue) ? JSON.stringify(rawValue, null, 2) : String(rawValue ?? '[]');
+  const parseBanner = !parsed.ok
+    ? `<div class="engineering-console-field-err">Invalid JSON (${esc(parsed.error)}) — table editing disabled to preserve your JSON until fixed below.</div>`
+    : '';
+  const bodyHtml = parsed.ok ? rows.map((r, i) => renderRow(id, r, i, rows.length)).join('') : '';
   return `<div class="engineering-nozzle-editor" data-nozzle-editor="${esc(id)}">
     <div class="engineering-nozzle-head">
-      <span>Nozzle Load Schedule (${rows.length} nozzle${rows.length === 1 ? '' : 's'})</span>
-      <button type="button" class="engineering-console-btn secondary" data-action="add-nozzle">+ Add Nozzle</button>
+      <span>Nozzle Load Schedule (${parsed.ok ? rows.length : 'JSON error'} nozzle${rows.length === 1 ? '' : 's'})</span>
+      <button type="button" class="engineering-console-btn secondary" data-action="add-nozzle"${parsed.ok ? '' : ' disabled'}>+ Add Nozzle</button>
     </div>
+    ${parseBanner}
     <div class="engineering-console-table-wrap">
       <table class="engineering-console-table engineering-nozzle-table">
         <thead><tr><th>Tag / ID</th><th>${sizeHdr}</th><th>${posOrAxisHdr}</th><th>Force [Fx, Fy, Fz] (N)</th><th>Moment [Mx, My, Mz] (N·m)</th><th>Action</th></tr></thead>
-        <tbody>${rows.map((r, i) => renderRow(id, r, i, rows.length)).join('')}</tbody>
+        <tbody>${bodyHtml}</tbody>
       </table>
     </div>
     ${fieldError ? `<small class="engineering-console-field-err">${esc(fieldError)}</small>` : ''}
-    <details class="engineering-nozzle-json-drawer"><summary>Advanced Raw Nozzle JSON</summary><textarea class="engineering-console-json-editor" data-field="nozzles" data-value-type="array">${esc(rawJson)}</textarea></details>
+    <details class="engineering-nozzle-json-drawer"${parsed.ok ? '' : ' open'}><summary>Advanced Raw Nozzle JSON</summary><textarea class="engineering-console-json-editor" data-field="nozzles" data-value-type="array">${esc(rawJson)}</textarea></details>
   </div>`;
 }

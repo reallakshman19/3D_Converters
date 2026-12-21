@@ -27,7 +27,7 @@ export function pill(text, kind = '') { return `<span class="engineering-console
 function scalar(value) { return typeof value === 'object' && value !== null ? `<pre class="engineering-console-inline-json">${esc(pretty(value))}</pre>` : esc(value ?? '—'); }
 
 function unitOptionsFor(field, currentUnit) {
-  const listed = listQuantityUnits(field.quantity);
+  const listed = listQuantityUnits(field.quantity, field.pressureReference ?? null);
   const opts = listed.length ? [...listed] : (field.canonicalUnit ? [field.canonicalUnit] : []);
   if (currentUnit && !opts.includes(currentUnit)) opts.unshift(currentUnit);
   return opts;
@@ -51,7 +51,10 @@ function fieldControl(field, state, definition) {
     return `<label class="engineering-console-checkbox" for="${id}"><input id="${id}" type="checkbox" data-field="${esc(field.key)}" ${value === true ? 'checked' : ''}><span>${esc(label)}</span></label>`;
   }
   if (field.type === 'enum') {
-    return `<select id="${id}" class="engineering-console-input" data-field="${esc(field.key)}">${value === '' ? '<option value="" selected disabled>Select…</option>' : ''}${(field.values || []).map((item) => `<option value="${esc(item)}" ${item === value ? 'selected' : ''}>${esc(item)}</option>`).join('')}</select>`;
+    const emptyOpt = field.required === false
+      ? `<option value=""${value === '' ? ' selected' : ''}>— Unselected —</option>`
+      : (value === '' ? '<option value="" selected disabled>Select…</option>' : '');
+    return `<select id="${id}" class="engineering-console-input" data-field="${esc(field.key)}">${emptyOpt}${(field.values || []).map((item) => `<option value="${esc(item)}" ${item === value ? 'selected' : ''}>${esc(item)}</option>`).join('')}</select>`;
   }
   if (field.type === 'object' || field.type === 'array' || field.type === 'table') {
     const example = engineeringConsoleJsonExampleText(definition, field);
@@ -88,6 +91,15 @@ function inactiveFieldSet(definition, state) {
     const active = activeModes[g.groupKey] ?? g.defaultMode;
     for (const [m, cfg] of Object.entries(g.modes)) {
       if (m !== active) cfg.fields.forEach((f) => inactive.add(f));
+    }
+  }
+  if (definition?.id === 'PIPE.EXTERNAL_PRESSURE.CHECK') {
+    const v = state.draft?.values ?? {};
+    if (v.factorAMethod && v.factorAMethod !== 'ENTERED_FIG_G') inactive.add('factorA');
+    if (v.factorBMethod && v.factorBMethod !== 'ENTERED_MATERIAL_CHART') inactive.add('factorB');
+    if (v.factorBMethod && v.factorBMethod !== 'DIV2_ANNEX_3D_TANGENT_MODULUS') {
+      inactive.add('materialClass');
+      inactive.add('tensileStrength');
     }
   }
   return inactive;

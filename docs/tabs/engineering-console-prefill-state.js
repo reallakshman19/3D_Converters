@@ -4,6 +4,7 @@ import {
 } from '../converters/engineering-calculations/index.js';
 import {
   addNozzleRow,
+  parseNozzleRowsState,
   removeNozzleRow,
   updateNozzleCell,
 } from './engineering-nozzle-table-editor.js';
@@ -152,8 +153,28 @@ export function applyValidationPresetToState(state, definition, preset) {
   return true;
 }
 
+export function reconcileConditionalMethodFields(state, definition, changedField) {
+  if (definition?.id !== 'PIPE.EXTERNAL_PRESSURE.CHECK' || !state?.draft?.values) return false;
+  const v = state.draft.values;
+  if (changedField === 'factorAMethod' && v.factorAMethod !== 'ENTERED_FIG_G') {
+    clearFieldsOnDraft(state.draft, ['factorA']);
+    return true;
+  }
+  if (changedField === 'factorBMethod') {
+    const clear = [];
+    if (v.factorBMethod !== 'ENTERED_MATERIAL_CHART') clear.push('factorB');
+    if (v.factorBMethod !== 'DIV2_ANNEX_3D_TANGENT_MODULUS') clear.push('materialClass', 'tensileStrength');
+    if (clear.length) {
+      clearFieldsOnDraft(state.draft, clear);
+      return true;
+    }
+  }
+  return false;
+}
+
 export function mutateNozzleDraft(state, definition, action, payload = {}) {
   const current = state.draft.values.nozzles;
+  if (!parseNozzleRowsState(current).ok) return false;
   let nextRows;
   if (action === 'add-nozzle') nextRows = addNozzleRow(definition.id, current);
   else if (action === 'remove-nozzle') nextRows = removeNozzleRow(current, payload.rowIndex);

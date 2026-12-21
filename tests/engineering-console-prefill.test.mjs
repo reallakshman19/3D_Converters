@@ -18,6 +18,7 @@ import {
   applyCatalogSelectionToState,
   applyStarterSeedToState,
   mutateNozzleDraft,
+  reconcileConditionalMethodFields,
   switchExclusiveInputMode,
 } from '../tabs/engineering-console-prefill-state.js';
 
@@ -82,6 +83,48 @@ test('F1: catalog selectors resolve valid values for Pipe, Relief, Flange, and E
   assert.equal(ug44.ok, true);
   assert.equal(ug44.values.ratedPressure, 4660);
   assert.equal(ug44.values.gasketReactionDiameter, 0.1961);
+
+  const ug44cl300n30 = resolveCatalogPrefill('FLANGE.RATED_LOAD.UG44B', { pressureClass: 300, nps: 30 });
+  assert.equal(ug44cl300n30.ok, true);
+  assert.equal(ug44cl300n30.values.gasketReactionDiameter, 0.8192);
+
+  for (const matId of ['CS-A106-B', 'LTCS-A333-6', 'SS-A312-TP304', 'SS-A312-TP316', 'DSS-A790-S31803', 'SDSS-A790-S32760']) {
+    const b313 = resolveCatalogPrefill('PIPE.BRANCH.REINFORCEMENT', { role: 'both', materialId: matId, manufacturingRoute: 'SEAMLESS', temperatureC: 120 });
+    assert.equal(b313.ok, true, `${matId} SEAMLESS @ 120C must resolve`);
+    assert.ok(b313.values.headerAllowableStress > 100);
+  }
+});
+
+test('F2: same-unit pressureReference mismatches fail closed and UI dropdowns filter gauge/abs units', () => {
+  assert.throws(() => convertEngineeringUnit(10, 'pressure', 'bara', 'bara', { pressureReference: 'gauge' }), /Unsupported pressure conversion/);
+  assert.throws(() => convertEngineeringUnit(10, 'pressure', 'barg', 'barg', { pressureReference: 'absolute' }), /Unsupported pressure conversion/);
+  assert.equal(convertEngineeringUnit(10, 'pressure', 'Pa', 'Pa', { pressureReference: 'gauge' }), 10);
+  assert.equal(listQuantityUnits('pressure', 'gauge').includes('bara'), false);
+  assert.equal(listQuantityUnits('pressure', 'gauge').includes('psia'), false);
+  assert.equal(listQuantityUnits('pressure', 'absolute').includes('barg'), false);
+  assert.equal(listQuantityUnits('pressure', 'absolute').includes('psig'), false);
+});
+
+test('F5: UG-28 conditional methods clear inactive fields and pipe prefill clears opposing tolerance', () => {
+  const extDef = getEngineeringCalculationDefinition('PIPE.EXTERNAL_PRESSURE.CHECK');
+  const extState = { draft: createEngineeringConsoleDraft(extDef), inputModes: {}, editorErrors: [] };
+  applyStarterSeedToState(extState, extDef);
+  extState.draft.values.factorBMethod = 'ELASTIC_LEFT_OF_MATERIAL_LINE';
+  reconcileConditionalMethodFields(extState, extDef, 'factorBMethod');
+  assert.equal(extState.draft.values.materialClass, '');
+  assert.equal(extState.draft.values.tensileStrength, '');
+  const extBuilt = buildEngineeringConsoleRequest(extDef, extState.draft, { executionMode: 'single', qualificationMode: 'strict' });
+  assert.equal(extBuilt.ok, true);
+  assert.equal(calculateEngineering(extBuilt.request).ok, true);
+
+  const brDef = getEngineeringCalculationDefinition('PIPE.BRANCH.REINFORCEMENT');
+  const brState = { draft: createEngineeringConsoleDraft(brDef), inputModes: {}, editorErrors: [] };
+  applyStarterSeedToState(brState, brDef);
+  switchExclusiveInputMode(brState, brDef, 'tolBasis', 'ABSOLUTE');
+  brState.draft.values.headerMillToleranceThickness = '0.5';
+  assert.equal(applyCatalogSelectionToState(brState, brDef, { role: 'header', nps: '6', schedule: '40' }), true);
+  assert.equal(brState.draft.values.headerMillToleranceThickness, '');
+  assert.equal(brState.inputModes.tolBasis, 'PERCENT');
 });
 
 test('F5: exclusive mode switches clear conflicting XOR keys on UG44, NC-3658.3, and Pipe calcs', () => {
@@ -116,4 +159,11 @@ test('F7: structured nozzle table editor validates, mutates rows, and keeps JSON
   assert.match(htmlErr, /forceN \[3\] invalid/);
   mutateNozzleDraft(state, def, 'remove-nozzle', { rowIndex: 2 });
   assert.equal(JSON.parse(state.draft.values.nozzles).length, 2);
+
+  state.draft.values.nozzles = '{bad json';
+  assert.equal(mutateNozzleDraft(state, def, 'add-nozzle'), false);
+  assert.equal(state.draft.values.nozzles, '{bad json');
+  const badHtml = renderInputForm(def, state);
+  assert.match(badHtml, /Invalid JSON/);
+  assert.match(badHtml, /data-action="add-nozzle" disabled/);
 });

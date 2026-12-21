@@ -20,7 +20,7 @@ export function renderBranchReinforcementSvg(values = {}, units = {}, result = n
 
   const padSvg = hasPad
     ? `<rect x="165" y="182" width="210" height="10" rx="2" fill="#f59e0b" fill-opacity="0.35" stroke="#f59e0b" stroke-width="1.5"/>`
-      + svgText(382, 184, `Pad Tr=${fmtDim(values.padNominalThickness, 'mm')}`, { fill: '#fbbf24' })
+      + svgText(382, 184, `Pad Tr=${fmtDim(values.padNominalThickness, units.padNominalThickness || 'mm')}`, { fill: '#fbbf24' })
     : '';
   const body = `
     <rect x="65" y="192" width="410" height="72" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>

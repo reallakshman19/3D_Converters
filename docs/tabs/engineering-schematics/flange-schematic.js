@@ -5,8 +5,10 @@ function renderRatedOrGreFlange(id, values = {}, units = {}, result = null) {
   const gVal = isGre ? fmtDim(values.meanGasketDiameter, units.meanGasketDiameter || 'm') : fmtDim(values.gasketReactionDiameter, units.gasketReactionDiameter || 'm');
   const prVal = isGre ? fmtDim(values.flangeRating, units.flangeRating || 'Pa') : fmtDim(values.ratedPressure, units.ratedPressure || 'Pa');
   const pdVal = fmtDim(values.designPressure, units.designPressure || 'Pa');
-  const moment = isGre ? fmtDim(values.designBendingMoment, units.designBendingMoment || 'N*m') : fmtDim(values.bendingMoment ?? values.momentY, 'kN*m');
-  const force = isGre ? fmtDim(values.designAxialForce, units.designAxialForce || 'N') : fmtDim(values.openingAxialForce ?? values.forceX, 'kN');
+  const momentUnit = isGre ? (units.designBendingMoment || 'N*m') : (values.bendingMoment !== '' && values.bendingMoment !== undefined ? (units.bendingMoment || 'N*m') : (units.momentY || 'N*m'));
+  const forceUnit = isGre ? (units.designAxialForce || 'N') : (values.openingAxialForce !== '' && values.openingAxialForce !== undefined ? (units.openingAxialForce || 'N') : (units.forceX || 'N'));
+  const moment = isGre ? fmtDim(values.designBendingMoment, momentUnit) : fmtDim(values.bendingMoment ?? values.momentY, momentUnit);
+  const force = isGre ? fmtDim(values.designAxialForce, forceUnit) : fmtDim(values.openingAxialForce ?? values.forceX, forceUnit);
   const u = result?.outputs?.utilization ?? result?.outputs?.governingUtilization;
   const statusText = u !== undefined ? `Util ${(u * 100).toFixed(1)}% (${(result.outputs.equationSatisfied ?? result.outputs.allCasesPass) ? 'PASS' : 'FAIL'})` : '';
   const body = `
@@ -34,13 +36,15 @@ function renderNcLeakageFlange(values = {}, units = {}, result = null) {
     const a = (deg * Math.PI) / 180;
     return `<circle cx="${270 + Math.round(72 * Math.cos(a))}" cy="${152 + Math.round(72 * Math.sin(a))}" r="7" fill="#34d399" stroke="#0f172a" stroke-width="1.5"/>`;
   }).join('');
+  const abVal = result?.outputs?.totalBoltRootArea ?? values.totalBoltRootArea;
+  const abUnit = result?.outputs?.totalBoltRootArea !== undefined ? 'mm²' : (units.totalBoltRootArea || 'mm²');
   const body = `
     <circle cx="270" cy="152" r="95" fill="#1e293b" stroke="#38bdf8" stroke-width="2.2"/>
     <circle cx="270" cy="152" r="72" fill="none" stroke="#fbbf24" stroke-dasharray="5 4" stroke-width="1.6"/>
     <circle cx="270" cy="152" r="46" fill="#0b1220" stroke="#38bdf8" stroke-width="2"/>
     ${bolts}
     ${svgText(270, 40, `Bolt Circle C = ${cVal} | Basis: ${values.constantsBasis || '?'}`, { anchor: 'middle', fill: '#fbbf24' })}
-    ${svgText(270, 278, `Yield Sy = ${syVal} | PR = ${prVal} | Ab = ${fmtDim(result?.outputs?.totalBoltRootArea ?? values.totalBoltRootArea, 'mm²')}`, { anchor: 'middle', fill: '#e2e8f0' })}
+    ${svgText(270, 278, `Yield Sy = ${syVal} | PR = ${prVal} | Ab = ${fmtDim(abVal, abUnit)}`, { anchor: 'middle', fill: '#e2e8f0' })}
   `;
   const missing = !numVal(values.boltCircleDiameter);
   return wrapSchematicFigure('NC-3658.3 Flange Leakage', 'Bolt circle C, root area Ab, bending/torsion Mfs/Mfd', body, { isPlaceholder: missing, statusText });

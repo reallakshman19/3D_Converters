@@ -7,6 +7,7 @@ import {
   getModeGroupsForDefinition,
   inferActiveModesFromValues,
   mutateNozzleDraft,
+  reconcileConditionalMethodFields,
   switchExclusiveInputMode,
 } from './engineering-console-prefill-state.js';
 import {
@@ -21,7 +22,7 @@ function readCatalogSelection(role, groupEl) {
   if (role === 'headerPipe') return { role: 'header', nps: val('nps'), schedule: val('schedule') };
   if (role === 'branchPipe') return { role: 'branch', nps: val('nps'), schedule: val('schedule') };
   if (role === 'shellPipe' || role === 'tailpipe') return { nps: val('nps'), schedule: val('schedule') };
-  if (role === 'b313Material') return { materialId: val('materialId'), temperatureC: val('temperatureC'), role: val('role') || 'both' };
+  if (role === 'b313Material') return { materialId: val('materialId'), manufacturingRoute: val('manufacturingRoute') || 'SEAMLESS', temperatureC: val('temperatureC'), role: val('role') || 'both' };
   const rawOpt = val('option');
   if (role === 'ug28Material' || role === 'greFlange' || role === 'nc3658Joint' || role === 'equipLayout') return { presetId: rawOpt };
   if (role === 'orifice') return { orificeLetter: rawOpt };
@@ -108,6 +109,9 @@ export function handleEnhancedConsoleClick(actionEl, { state, definition, contai
 }
 
 export function handleEnhancedConsoleInput(target, { state, definition, container }) {
+  if (target?.conditionalField) {
+    return reconcileConditionalMethodFields(state, definition, target.conditionalField) ? 'rerender' : false;
+  }
   if (target?.dataset?.nozzleRow === undefined) return false;
   mutateNozzleDraft(state, definition, 'edit-nozzle', {
     rowIndex: Number(target.dataset.nozzleRow),

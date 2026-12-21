@@ -46,11 +46,12 @@ function branchAnalysis(o = {}, i = {}) {
 }
 
 function externalPressureAnalysis(o = {}, i = {}) {
+  const pa12 = i.pa1 != null ? `${fmtVal(i.pa1)} / ${fmtVal(i.pa2)}` : `N/A (${i.pressureBranch || 'Do/t ≥ 10'})`;
   return [
-    step('Slenderness ratios Do/t & L/Do', 't = min wall less c; Do/t, L/Do capped at [0.05, 50]', `${fmtVal(o.outsideDiameterToThicknessRatio)} / ${fmtVal(o.lengthToOutsideDiameterRatio)}`, '—'),
-    step('Factor A / Factor B', 'Windenburg-Trilling A & Annex 3-D / chart B', `${fmtVal(o.factorA)} / ${fmtVal(o.factorB)}`, '— / Pa'),
-    step('Allowable external pressure Pa', 'Do/t≥10: 4B/(3 Do/t); <10: min(Pa1, Pa2)', `${fmtVal(o.allowableExternalPressure)} (util ${fmtVal(o.pressureUtilization)})`, 'Pa'),
-    step('Pa1 / Pa2 intermediates', 'UG-28(c) thick-wall branches', `${fmtVal(i.pa1)} / ${fmtVal(i.pa2)}`, 'Pa'),
+    step('Slenderness ratios Do/t & L/Do', 't = min wall less c; Do/t, L/Do capped at [0.05, 50]', `${fmtVal(o.diameterRatio)} / ${fmtVal(o.lengthRatio)}`, '—'),
+    step('Factor A / Factor B', 'Windenburg-Trilling A & Annex 3-D / chart B', `${fmtVal(o.factorA)} / ${fmtVal(o.factorB)}`, '— / MPa'),
+    step('Allowable external pressure Pa', 'Do/t≥10: 4B/(3 Do/t); <10: min(Pa1, Pa2)', `${fmtVal(o.allowableExternalPressure)} (util ${fmtVal(o.utilization)})`, 'MPa'),
+    step('Pa1 / Pa2 intermediates', 'UG-28(c) thick-wall branches (Do/t < 10)', pa12, 'MPa'),
   ];
 }
 
@@ -92,16 +93,20 @@ function flangeAnalysis(id, o = {}, i = {}) {
   ];
 }
 
-function equipAnalysis(id, o = {}, d = {}) {
+function equipAnalysis(id, o = {}, i = {}, d = {}) {
   if (id === 'EQUIP.API610.NOZZLE_LOADS') {
+    const count = i?.nozzles?.length ?? d?.nozzles?.length ?? '—';
     return [
-      step('Pump orientation & governing nozzle', `Max utilization across ${o.nozzleCount ?? d?.nozzles?.length ?? '—'} nozzles`, `${o.governingNozzleId ?? '—'} (${o.governingComponent ?? '—'})`, `u=${fmtVal(o.governingUtilization)}`),
-      step('Resultant forces / moments checked', '8 criteria/nozzle: FX, FY, FZ, FR, MX, MY, MZ, MR', o.allPass === true ? 'All within Table 5 × mult' : 'Exceeded Table 5 limit', 'N / N·m'),
+      step('Pump orientation & governing nozzle', `Max utilization across ${count} nozzles`, `${o.governingNozzle ?? '—'} (${o.governingComponent ?? '—'})`, `u=${fmtVal(o.governingUtilization)}`),
+      step('Resultant forces / moments checked', '8 criteria/nozzle: FX, FY, FZ, FR, MX, MY, MZ, MR', o.allChecksPass === true ? 'All within Table 5 × mult' : 'Exceeded Table 5 limit', 'N / N·m'),
     ];
   }
+  const comb = i?.combined ?? {};
+  const indPct = o.individualUtilization !== undefined ? o.individualUtilization * 100 : undefined;
+  const combPct = o.combinedResultantUtilization !== undefined ? o.combinedResultantUtilization * 100 : undefined;
   return [
-    step('Individual vs Combined utilization', 'De / Dc limit equations (NEMA SM 23 / API 617)', `Ind=${fmtVal(o.worstIndividualPercent)}% / Comb=${fmtVal(o.combinedPercent)}%`, '%'),
-    step('Governing combined components', 'Fc / Mc translated to machine centerline', `${fmtVal(o.combinedResultantForce)} N / ${fmtVal(o.combinedResultantMoment)} N·m`, 'N / N·m'),
+    step('Individual vs Combined utilization', 'De / Dc limit equations (NEMA SM 23 / API 617)', `Ind=${fmtVal(indPct)}% / Comb=${fmtVal(combPct)}%`, '%'),
+    step('Governing combined components', 'Fc / Mc translated to machine centerline', `${fmtVal(comb.resultantForce)} N / ${fmtVal(comb.resultantMoment)} N·m`, 'N / N·m'),
   ];
 }
 
@@ -113,9 +118,9 @@ const ANALYZERS = Object.freeze({
   'FLANGE.RATED_LOAD.UG44B': (o, i) => flangeAnalysis('FLANGE.RATED_LOAD.UG44B', o, i),
   'FLANGE.GRE.CHECK': (o, i) => flangeAnalysis('FLANGE.GRE.CHECK', o, i),
   'FLANGE.LEAKAGE.CHECK': (o, i) => flangeAnalysis('FLANGE.LEAKAGE.CHECK', o, i),
-  'EQUIP.API610.NOZZLE_LOADS': (o, _i, d) => equipAnalysis('EQUIP.API610.NOZZLE_LOADS', o, d),
-  'EQUIP.API617.LOAD_CHECK': (o, _i, d) => equipAnalysis('EQUIP.API617.LOAD_CHECK', o, d),
-  'EQUIP.NEMA_SM23.LOAD_CHECK': (o, _i, d) => equipAnalysis('EQUIP.NEMA_SM23.LOAD_CHECK', o, d),
+  'EQUIP.API610.NOZZLE_LOADS': (o, i, d) => equipAnalysis('EQUIP.API610.NOZZLE_LOADS', o, i, d),
+  'EQUIP.API617.LOAD_CHECK': (o, i, d) => equipAnalysis('EQUIP.API617.LOAD_CHECK', o, i, d),
+  'EQUIP.NEMA_SM23.LOAD_CHECK': (o, i, d) => equipAnalysis('EQUIP.NEMA_SM23.LOAD_CHECK', o, i, d),
 });
 
 export function buildCaseLedgerDetails(calculationId, testCase, result) {
