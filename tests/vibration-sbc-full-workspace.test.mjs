@@ -94,8 +94,10 @@ test('workspace UI presents all types and only reveals Type-3 candidate controls
 test('SBC has a dedicated workspace tab and facility actions route to it', async () => {
   assert.equal(VIBRATION_INTEGRITY_UI_CONTRACT.workspaceTabs.some((tab) => tab.id === 'sbc'), true);
   const shell = await readFile(new URL('../tabs/vibration-integrity-user-data-shell.js', import.meta.url), 'utf8');
-  assert.match(shell, /state\.workspaceTab = 'sbc'/u);
-  assert.match(shell, /setSbcWorkspaceType\(state, 'TYPE_3'\)/u);
+  // PR 489 moved the SBC handlers into their own module; the routing contract is unchanged.
+  const sbcActions = await readFile(new URL('../tabs/vibration-integrity-user-data-sbc-actions.js', import.meta.url), 'utf8');
+  assert.match(sbcActions, /state\.workspaceTab = 'sbc'/u);
+  assert.match(sbcActions, /setSbcWorkspaceType\(state, 'TYPE_3'\)/u);
   assert.match(shell, /renderSbcConnectionWorkspace/u);
   const userDataPage = shell.match(/function userDataPage[\s\S]*?function identificationPage/u)?.[0] ?? '';
   assert.doesNotMatch(userDataPage, /renderSbcType3UserInputPanel/u);

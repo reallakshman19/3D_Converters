@@ -113,12 +113,15 @@ test('workspace tabs and authority vocabulary are frozen in one UI contract', ()
 });
 
 test('Stage 5 preserves FIT reproducibility authority and adds observational hooks only', async () => {
-  const [evidence, tab, mechanical, shell] = await Promise.all([
+  const [evidence, tabShell, tabActions, mechanical, shell] = await Promise.all([
     readFile(new URL('../tabs/vibration-integrity-run-evidence.js', import.meta.url), 'utf8'),
     readFile(new URL('../tabs/vibration-integrity-tab.js', import.meta.url), 'utf8'),
+    // PR 489 moved tab action handlers into vibration-integrity-actions.js.
+    readFile(new URL('../tabs/vibration-integrity-actions.js', import.meta.url), 'utf8'),
     readFile(new URL('../tabs/vibration-integrity-mechanical-controller.js', import.meta.url), 'utf8'),
     readFile(new URL('../tabs/vibration-integrity-user-data-shell.js', import.meta.url), 'utf8'),
   ]);
+  const tab = `${tabShell}\n${tabActions}`;
   assert.match(evidence, /FitRunEvidencePackage\.v1/u);
   assert.match(evidence, /REPRODUCIBILITY_EVIDENCE_ONLY/u);
   assert.match(tab, /serializeVibrationIntegrityRunEvidence/u);
