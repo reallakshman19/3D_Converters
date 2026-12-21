@@ -49,7 +49,7 @@ import {
   svg,
   text,
   updateDeleteControl,
-} from './vibration-aiv-unified-canvas-render.js';
+} from './vibration-aiv-unified-canvas-render.js?v=20261221-vib-remed-1';
 
 function setLabelPosition(owner, segments, options) {
   if (!owner || !segments?.length) return;

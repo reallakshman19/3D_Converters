@@ -27,7 +27,7 @@ import {
   exportIntegrityAuditLog,
   runIntegrityPreflightCheck,
 } from './vibration-integrity-actions.js?v=20260821-m14-verification-authoring-1';
-import { handleIntegrityTabChange, handleIntegrityTabClick } from './vibration-integrity-handlers.js';
+import { handleIntegrityTabChange, handleIntegrityTabClick } from './vibration-integrity-handlers.js?v=20261221-vib-remed-1';
 
 function resetLifecycleState(state, projectId) {
   return applyIntegrityLifecycleHandoff(state, createVibrationProjectLifecycleHandoffFromState({ projectId, state: {} }));
@@ -37,12 +37,15 @@ function createIntegrityCtx(container, state) {
   const workflowId = () => deriveVibrationIntegrityWorkflowState(state).state;
   const recordAudit = (t, d = {}, s = null, b = undefined) => appendIntegrityAudit(state, workflowId, t, d, s, b);
   let rendering = false, pending = false;
+  function publishAssessmentContext(selectedAssessment = buildVibrationIntegritySelectedAssessmentContext(state)) {
+    dispatchIntegrityCustomEvent(container, VIBRATION_ROADMAP_STATE_EVENT, { bubbles: true, detail: { context: { selectedAssessment } } });
+  }
   const render = () => {
     if (state.destroyed) return;
     if (rendering) { pending = true; return; }
     rendering = true;
     try {
-      do { pending = false; container.innerHTML = renderVibrationIntegrityWithUserData(state); dispatchIntegrityCustomEvent(container, VIBRATION_ROADMAP_STATE_EVENT, { bubbles: true, detail: { context: { selectedAssessment: buildVibrationIntegritySelectedAssessmentContext(state) } } }); } while (pending && !state.destroyed);
+      do { pending = false; container.innerHTML = renderVibrationIntegrityWithUserData(state); publishAssessmentContext(); } while (pending && !state.destroyed);
     } finally { rendering = false; }
   };
   const syncBenchmarkModified = () => {
@@ -51,15 +54,20 @@ function createIntegrityCtx(container, state) {
     const mod = state.benchmark.detachedFromSource || Object.values(state.tables).some((t) => t.dirty);
     if (loaded.modified !== mod) state.benchmark.loaded = Object.freeze({ ...loaded, modified: mod });
   };
-  const staleCalculatedState = () => { const cur = state.resultState === 'CURRENT_RESULT'; state.preflight = null; state.resultState = state.envelope?.workflow ? 'STALE_RESULT' : 'UNRUN'; return cur && state.resultState === 'STALE_RESULT'; };
+  function staleCalculatedState() {
+    const cur = state.resultState === 'CURRENT_RESULT';
+    state.preflight = null;
+    state.resultState = state.envelope?.workflow ? 'STALE_RESULT' : 'UNRUN';
+    return cur && state.resultState === 'STALE_RESULT';
+  }
   const recordStale = (tr, b, trig, tbl = null) => { if (tr) recordAudit('RESULT_STALE', { trigger: trig, ...(tbl ? { table: tbl } : {}) }, null, b); };
   return {
-    container, state, workflowId, recordAudit, render, syncBenchmarkModified, staleCalculatedState, recordStale,
+    container, state, workflowId, recordAudit, render, publishAssessmentContext, syncBenchmarkModified, staleCalculatedState, recordStale,
     discardCalculatedState: () => { state.preflight = null; state.envelope = null; state.workspace = null; state.selectedRowKey = null; state.resultState = 'UNRUN'; state.runSnapshot = null; },
     applyPresentationChange: () => { try { state.workspace = state.envelope?.workflow ? buildVibrationWorkspaceModel(state.envelope.workflow, buildIntegrityWorkspaceOptions(state)) : null; if (state.selectedRowKey && !state.workspace?.selectedRowKey) state.selectedRowKey = null; state.error = null; } catch (err) { state.error = String(err?.message || err); } render(); },
     applyTableMutation: (kind, table, evType = 'INPUT_EDITED', details = {}) => { const before = workflowId(); state.tables[kind] = table; if (kind === 'topology') state.allowLimitedExchange = true; syncBenchmarkModified(); const tr = staleCalculatedState(); state.error = null; recordAudit(evType, { table: kind, ...details }, null, before); recordStale(tr, before, evType, kind); render(); },
     publishLifecycleIfChanged: (before) => { if (collectIntegrityLifecycleRefs(state).some((v, i) => v !== before[i])) { const pid = String(state.projectEvidenceHandoff?.projectId ?? state.lifecycleProjectId ?? '').trim(); if (pid) dispatchIntegrityCustomEvent(container, VIBRATION_PROJECT_LIFECYCLE_CHANGED_EVENT, { bubbles: true, detail: { handoff: createVibrationProjectLifecycleHandoffFromState({ projectId: pid, state }) } }); } },
-    openSourceTarget: (tId) => { state.inputTab = 'source'; render(); const t = container.ownerDocument?.getElementById(tId); t?.focus?.({ preventScroll: true }); t?.scrollIntoView?.({ block: 'center' }); },
+    openSourceTarget: (sourceTarget) => { state.inputTab = 'source'; render(); const t = container.ownerDocument?.getElementById(sourceTarget); t?.focus?.({ preventScroll: true }); t?.scrollIntoView?.({ block: 'center' }); },
   };
 }
 
@@ -110,18 +118,35 @@ function attachIoActions(ctx) {
   ctx.exportAudit = () => exportIntegrityAuditLog({ state, recordAudit, render });
 }
 
+function applyEvidenceHandoff(state, next) {
+  setVibrationActionVerificationProjectEvidence(state, next);
+  const projectId = String(next?.projectId ?? '').trim();
+  if (projectId && state.lifecycleProjectId !== projectId) resetLifecycleState(state, projectId);
+  if (!projectId) clearVibrationProjectLifecycleState(state);
+}
+
+function applyLifecycleChange(state, next) {
+  const projectId = String(state.projectEvidenceHandoff?.projectId ?? '').trim();
+  if (next == null) {
+    if (projectId) resetLifecycleState(state, projectId);
+    else clearVibrationProjectLifecycleState(state);
+  } else {
+    applyIntegrityLifecycleHandoff(state, next);
+  }
+}
+
 export function renderVibrationIntegrityTab(container, { projectEvidenceHandoff = null, projectLifecycleHandoff = null } = {}) {
   ensureVibrationIntegrityStylesheet();
   const state = createIntegrityInitialState(projectEvidenceHandoff);
   if (projectLifecycleHandoff != null) applyIntegrityLifecycleHandoff(state, projectLifecycleHandoff);
   const ctx = createIntegrityCtx(container, state); attachIoActions(ctx);
-  const onEvidence = (e) => { try { const n = e.detail?.handoff ?? null; setVibrationActionVerificationProjectEvidence(state, n); const pid = String(n?.projectId ?? '').trim(); if (pid && state.lifecycleProjectId !== pid) resetLifecycleState(state, pid); if (!pid) clearVibrationProjectLifecycleState(state); state.error = null; } catch (err) { state.error = `${err?.code ? `${err.code}: ` : ''}${String(err?.message || err)}`; } ctx.render(); };
-  const onLifecycle = (e) => { try { const n = e.detail?.handoff ?? null; const pid = String(state.projectEvidenceHandoff?.projectId ?? '').trim(); if (n == null) { if (pid) resetLifecycleState(state, pid); else clearVibrationProjectLifecycleState(state); } else applyIntegrityLifecycleHandoff(state, n); state.error = null; } catch (err) { state.error = `${err?.code ? `${err.code}: ` : ''}${String(err?.message || err)}`; } ctx.render(); };
+  const onEvidence = (e) => { try { applyEvidenceHandoff(state, e.detail?.handoff ?? null); state.error = null; } catch (err) { state.error = `${err?.code ? `${err.code}: ` : ''}${String(err?.message || err)}`; } ctx.render(); };
+  const onLifecycle = (e) => { try { applyLifecycleChange(state, e.detail?.handoff ?? null); state.error = null; } catch (err) { state.error = `${err?.code ? `${err.code}: ` : ''}${String(err?.message || err)}`; } ctx.render(); };
   const onClick = (e) => handleIntegrityTabClick(ctx, e, dispatchIntegrityUiAction);
   const onChange = (e) => handleIntegrityTabChange(ctx, e);
   ctx.recordAudit('WORKSPACE_OPENED', {}, null, null);
   const bindings = [[VIBRATION_PROJECT_EVIDENCE_HANDOFF_EVENT, onEvidence], [VIBRATION_PROJECT_LIFECYCLE_HANDOFF_EVENT, onLifecycle], ['click', onClick], ['change', onChange]];
   for (const [ev, fn] of bindings) container.addEventListener(ev, fn);
   ctx.render();
-  return () => { dispatchIntegrityCustomEvent(container, VIBRATION_ROADMAP_STATE_EVENT, { bubbles: true, detail: { context: { selectedAssessment: null } } }); state.destroyed = true; for (const [ev, fn] of bindings) container.removeEventListener(ev, fn); };
+  return () => { ctx.publishAssessmentContext(null); state.destroyed = true; for (const [ev, fn] of bindings) container.removeEventListener(ev, fn); };
 }

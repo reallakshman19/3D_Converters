@@ -29,13 +29,17 @@ function qualification(mode) {
 
 const GAUGE_UNITS = new Set(['barg', 'psig', 'kpag']);
 
-function validatePressureFields(input, errors) {
+function validatePressureFields(input, errors, resolvedInputs) {
   const unitLower = String(input.pressureUnit || 'bara').trim().toLowerCase();
   const isGauge = GAUGE_UNITS.has(unitLower);
   if (isGauge && !(Number(input.atmosphericPressure) > 0)) {
     errors.push(createEngineeringCalculationError('T29_GAUGE_REQUIRES_ATM_REF', `Gauge unit "${input.pressureUnit}" requires positive atmosphericPressure.`, {}, 'atmosphericPressure'));
   }
   for (const field of ['upstreamPressure', 'downstreamPressure', 'vapourPressure']) {
+    const resUnit = String(resolvedInputs?.[field]?.unit || 'bara').trim().toLowerCase();
+    if (input.pressureUnit && unitLower !== 'bara' && resUnit !== 'bara') {
+      errors.push(createEngineeringCalculationError('T29_CONFLICTING_UNIT_SPEC', `Cannot combine inputUnits.${field} ("${resolvedInputs[field].unit}") with pressureUnit ("${input.pressureUnit}").`, {}, field));
+    }
     const val = input[field];
     if (val === undefined || val === null || val === '') {
       errors.push(createEngineeringCalculationError('INPUT_REQUIRED', `${field} is required.`, {}, field));
@@ -45,13 +49,13 @@ function validatePressureFields(input, errors) {
   }
 }
 
-function validateInput(input = {}) {
+function validateInput(input = {}, runtime = {}) {
   const errors = [];
   const src = String(input.pressureDropSource || 'VALVE').trim().toUpperCase();
   if (!T29_PRESSURE_DROP_SOURCES.includes(src)) {
     errors.push(createEngineeringCalculationError('INPUT_INVALID', 'pressureDropSource must be VALVE or RESTRICTION.', {}, 'pressureDropSource'));
   }
-  validatePressureFields(input, errors);
+  validatePressureFields(input, errors, runtime?.resolvedInputs);
   if (src === 'VALVE' && !input.valveType && input.projectFL === undefined) {
     errors.push(createEngineeringCalculationError('INPUT_REQUIRED', 'Valve source requires explicit valveType (Ball, Butterfly, Globe, Gate) or projectFL.', {}, 'valveType'));
   }

@@ -190,13 +190,15 @@ test('editor cannot append after identical-scenario facility rerun changes runId
 
 test('product wiring transports project evidence and renders verification before explicit completion', () => {
   const engineering = readFileSync(fileURLToPath(new URL('../tabs/engineering-calculations-tab.js', import.meta.url)), 'utf8');
-  const integrity = readFileSync(fileURLToPath(new URL('../tabs/vibration-integrity-tab.js', import.meta.url)), 'utf8');
+  const integrityTab = readFileSync(fileURLToPath(new URL('../tabs/vibration-integrity-tab.js', import.meta.url)), 'utf8');
+  const integrityHandlers = readFileSync(fileURLToPath(new URL('../tabs/vibration-integrity-handlers.js', import.meta.url)), 'utf8');
+  const integrity = `${integrityTab}\n${integrityHandlers}`;
   const activity = readFileSync(fileURLToPath(new URL('../tabs/vibration-integrity-activity-view.js', import.meta.url)), 'utf8');
   const controller = readFileSync(fileURLToPath(new URL('../tabs/vibration-integrity-action-verification-controller.js', import.meta.url)), 'utf8');
   const audit = readFileSync(fileURLToPath(new URL('../tabs/vibration-integrity-audit-log.js', import.meta.url)), 'utf8');
   assert.match(engineering, /VIBRATION_PROJECT_CHANGED_EVENT/);
   assert.match(engineering, /VIBRATION_PROJECT_EVIDENCE_HANDOFF_EVENT/);
-  assert.match(integrity, /VIBRATION_PROJECT_EVIDENCE_HANDOFF_EVENT/);
+  assert.match(integrityTab, /VIBRATION_PROJECT_EVIDENCE_HANDOFF_EVENT/);
   assert.match(integrity, /handleVibrationActionVerificationClick/);
   assert.match(integrity, /handleVibrationActionVerificationChange/);
   assert.ok(activity.indexOf('renderVibrationActionVerificationPanel') < activity.indexOf('renderVibrationActionCompletionPanel(state)'));

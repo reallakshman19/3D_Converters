@@ -36,15 +36,19 @@ test('FIT remains integrated while calculator qualification is projected from th
   assert.equal(capability.governingEligibilitySource, 'RUNTIME_ASSESSMENT_ONLY');
 });
 
-test('Mechanical screening and SBC candidate remain integrated without inventing central calculation availability', () => {
+test('Mechanical screening remains non-authoritative while SBC resolves governed VIB.SBC.SMALL_BORE screening calculation', () => {
   const mechanical = resolveVibrationMechanismCapability('mechanicalExcitation');
   const sbc = resolveVibrationMechanismCapability('smallBoreConnections');
   assert.equal(mechanical.calculationId, null);
   assert.equal(mechanical.calculationAvailable, false);
   assert.equal(mechanical.assessmentIntegrationState, 'INTEGRATED');
   assert.equal(mechanical.integrityImplementationState, 'SCREENING');
-  assert.equal(sbc.calculationId, null);
-  assert.equal(sbc.calculationAvailable, false);
+  assert.equal(sbc.calculationId, 'VIB.SBC.SMALL_BORE');
+  assert.equal(sbc.calculationRegistered, true);
+  assert.equal(sbc.calculationAvailable, true);
+  assert.equal(sbc.calculationState, 'IMPLEMENTED');
+  assert.equal(sbc.qualificationState, 'SCREENING');
+  assert.equal(sbc.codeCompliance, false);
   assert.equal(sbc.assessmentIntegrationState, 'INTEGRATED');
   assert.equal(sbc.integrityImplementationState, 'CANDIDATE_USER_INPUT');
 });

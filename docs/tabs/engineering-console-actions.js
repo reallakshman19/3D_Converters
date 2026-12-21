@@ -5,14 +5,6 @@ import {
   isEngineeringCalculationExecutable,
   parseEngineeringBatchEditor,
 } from './engineering-calculation-console-model.js';
-import {
-  VIBRATION_PROJECT_EVIDENCE_HANDOFF_EVENT,
-  createVibrationProjectEvidenceHandoff,
-} from './vibration-project-evidence-handoff.js';
-import {
-  VIBRATION_PROJECT_LIFECYCLE_HANDOFF_EVENT,
-  createVibrationProjectLifecycleHandoff,
-} from './vibration-project-lifecycle-handoff.js';
 
 export function exportConsoleAuditPackage(definition, state) {
   if (!state.result) return;
@@ -28,9 +20,8 @@ export function exportConsoleAuditPackage(definition, state) {
   setTimeout(() => URL.revokeObjectURL(url), 0);
 }
 
-export function buildConsoleState(definition, context, vibrationFamilyId) {
+export function buildConsoleState(definition, context, vibrationFamilyId, handoffs = {}) {
   const initialFamilyLanding = !context?.calculationId && context?.familyId === vibrationFamilyId;
-  const initialProject = context?.vibrationRoadmap?.project ?? null;
   return {
     selectedFamily: initialFamilyLanding ? vibrationFamilyId : definition.family,
     selectedId: initialFamilyLanding ? null : definition.id,
@@ -44,8 +35,8 @@ export function buildConsoleState(definition, context, vibrationFamilyId) {
     facilityScenarioHandoff: context?.facilityScenarioHandoff ?? null,
     facilityScenarioHandoffStatus: context?.facilityScenarioHandoffStatus ?? null,
     facilityScenarioHandoffErrorCode: context?.facilityScenarioHandoffErrorCode ?? null,
-    projectEvidenceHandoff: initialProject ? createVibrationProjectEvidenceHandoff({ project: initialProject, selectedLineId: context?.vibrationRoadmap?.context?.lineId ?? null }) : null,
-    projectLifecycleHandoff: initialProject ? createVibrationProjectLifecycleHandoff({ project: initialProject }) : null,
+    projectEvidenceHandoff: handoffs.projectEvidenceHandoff ?? null,
+    projectLifecycleHandoff: handoffs.projectLifecycleHandoff ?? null,
   };
 }
 
@@ -94,14 +85,6 @@ export function buildConsoleActionRunner(ctx) {
       ctx.state.batchError = null; ctx.render();
     },
   };
-}
-
-export function dispatchConsoleProjectHandoffs(container, state) {
-  const host = container.querySelector('[data-fit-workspace-host]');
-  const EventClass = host?.ownerDocument?.defaultView?.CustomEvent ?? globalThis.CustomEvent;
-  if (!host || typeof EventClass !== 'function') return;
-  host.dispatchEvent(new EventClass(VIBRATION_PROJECT_EVIDENCE_HANDOFF_EVENT, { detail: { handoff: state.projectEvidenceHandoff } }));
-  host.dispatchEvent(new EventClass(VIBRATION_PROJECT_LIFECYCLE_HANDOFF_EVENT, { detail: { handoff: state.projectLifecycleHandoff } }));
 }
 
 export function applyConsoleFieldChange(state, target) {

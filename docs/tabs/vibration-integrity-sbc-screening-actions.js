@@ -100,10 +100,12 @@ function mapEitValveClass(valvesRaw) {
 export function parseEitSbcLengthMm(raw) {
   const text = String(raw ?? '').trim();
   if (!text) return '500';
+  const rangeMatch = text.match(/([0-9]+(?:\.[0-9]+)?)\s*[-–]\s*([0-9]+(?:\.[0-9]+)?)/u);
+  if (rangeMatch) return String(Math.max(Number(rangeMatch[1]), Number(rangeMatch[2])));
   const numMatch = text.match(/([0-9]+(?:\.[0-9]+)?)/u);
   const numeric = numMatch ? Number(numMatch[1]) : NaN;
-  if (/^(?:>=?|>)/u.test(text) && numeric === 600) return '700';
-  if (/^(?:<=?|<)/u.test(text) && numeric === 600) return '500';
+  if (/>=?\s*600(?:\.0+)?(?:\D|$)/u.test(text) && numeric === 600) return '700';
+  if (/<=?\s*600(?:\.0+)?(?:\D|$)/u.test(text) && numeric === 600) return '500';
   if (Number.isFinite(numeric) && numeric > 0) return String(numeric);
   return '500';
 }

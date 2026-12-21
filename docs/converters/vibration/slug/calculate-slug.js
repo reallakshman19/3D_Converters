@@ -33,13 +33,18 @@ export function calculateSlugTimeHistory(input = {}) {
   const wave = calculateTravelingSlugTimeHistory(input);
   if (!wave.ok) return wave;
   const firstBend = wave.bends[0];
+  const hasDamping = input.dampingRatio !== undefined && input.dampingRatio !== null && input.dampingRatio !== '';
+  const dampingRatio = hasDamping ? Number(input.dampingRatio) : 0.02;
+  if (!Number.isFinite(dampingRatio) || dampingRatio < 0 || dampingRatio >= 0.5) {
+    return Object.freeze({ ok: false, errors: [{ code: 'SLUG_INVALID_DAMPING_RATIO', message: 'dampingRatio must be finite and within [0, 0.5).' }] });
+  }
   const fnHz = input.naturalFrequencyHz !== undefined && input.naturalFrequencyHz !== null && input.naturalFrequencyHz !== ''
     ? Number(input.naturalFrequencyHz) : null;
   const sdofEnvelope = fnHz > 0 ? computeTrapezoidalPulseDlf({
     rampTimeMs: firstBend.rampTimeMs,
     fullLoadTimeMs: firstBend.fullLoadTimeMs,
     naturalFrequencyHz: fnHz,
-    dampingRatio: input.dampingRatio ?? 0.02,
+    dampingRatio,
   }) : null;
   return Object.freeze({ ...wave, mode, sdofEnvelope, caesarExportRows: buildCaesarExportRows(wave.bends) });
 }

@@ -12,7 +12,7 @@ import {
   saveVibrationRoadmapPresentationPreference,
 } from './vibration-roadmap-presentation-preference.js';
 import { captureVibrationRoadmapViewState, restoreVibrationRoadmapViewState } from './vibration-roadmap-view-state.js';
-import { applyRoadmapLifecycleHandoff, exportRoadmapProject, handleRoadmapChange } from './vibration-roadmap-actions.js';
+import { applyRoadmapLifecycleHandoff, exportRoadmapProject, handleRoadmapChange } from './vibration-roadmap-actions.js?v=20261221-vib-remed-1';
 import { resolveVibrationCaseActionWorkspace } from './vibration-roadmap-workspace-routing.js';
 
 export const VIBRATION_ROADMAP_STATE_EVENT = 'vibration-roadmap-state';
@@ -60,14 +60,15 @@ function handleRoadmapClick(ctx, event) {
     const { container } = ctx;
     const requestedWorkspaceId = workspaceTarget.dataset.vibrationWorkspaceId;
     const route = resolveVibrationCaseActionWorkspace(workspaceTarget.dataset.vibrationWorkflowAction);
-    if (!route) return ctx.failNav('VIBRATION_ROADMAP_WORKSPACE_ROUTE_UNRESOLVED', 'Case task is not available in the current workspace view.', { actionCode: workspaceTarget.dataset.vibrationWorkflowAction ?? null, requestedWorkspaceId: requestedWorkspaceId ?? null });
+    if (!route) return ctx.failNavigation('VIBRATION_ROADMAP_WORKSPACE_ROUTE_UNRESOLVED', 'Case task is not available in the current workspace view.', { actionCode: workspaceTarget.dataset.vibrationWorkflowAction ?? null, requestedWorkspaceId: requestedWorkspaceId ?? null });
     if (route?.workspaceId === workspaceTarget.dataset.vibrationWorkspaceId) {
-      if (!workspaceTab(container, route.workspaceId)) return ctx.failNav('VIBRATION_ROADMAP_WORKSPACE_TARGET_NOT_FOUND', 'Case task is not available in the current workspace view.', { actionCode: route.actionCode, workspaceId: route.workspaceId });
+      const target = workspaceTab(container, route.workspaceId);
+      if (!target) return ctx.failNavigation('VIBRATION_ROADMAP_WORKSPACE_TARGET_NOT_FOUND', 'Case task is not available in the current workspace view.', { actionCode: route.actionCode, workspaceId: route.workspaceId });
       ctx.clearNav();
-      workspaceTab(container, route.workspaceId)?.click();
+      target.click();
       return;
     }
-    return ctx.failNav('VIBRATION_ROADMAP_WORKSPACE_ROUTE_MISMATCH', 'Case task routing no longer matches the rendered workspace target.', { actionCode: workspaceTarget.dataset.vibrationWorkflowAction ?? null, requestedWorkspaceId, resolvedWorkspaceId: route.workspaceId });
+    return ctx.failNavigation('VIBRATION_ROADMAP_WORKSPACE_ROUTE_MISMATCH', 'Case task routing no longer matches the rendered workspace target.', { actionCode: workspaceTarget.dataset.vibrationWorkflowAction ?? null, requestedWorkspaceId, resolvedWorkspaceId: route.workspaceId });
   }
   const action = event.target.closest('[data-roadmap-action]')?.dataset.roadmapAction;
   if (action === 'import-eit') ctx.container.querySelector('[data-roadmap-eit-file]')?.click();
@@ -165,7 +166,8 @@ export function createVibrationRoadmapController(container, { initialState = {},
   const render = ({ definition, state }) => { st.lastRender = { definition, state }; st.lastRenderState = state; renderPanelView(container, st, definition); };
   const syncProject = (overlay = st.displayState.context) => {
     if (!st.currentProject) return;
-    const p = buildVibrationRoadmapStateFromProject(st.currentProject, { lineId: st.selectedLineId, mechanismStates: st.explicitMechanismStates });
+    const explicitMechanismStates = st.explicitMechanismStates;
+    const p = buildVibrationRoadmapStateFromProject(st.currentProject, { lineId: st.selectedLineId, mechanismStates: explicitMechanismStates });
     st.displayState = { ...p, context: Object.freeze({ ...(overlay ?? {}), ...p.context }) }; st.selectedLineId = st.displayState.context.lineId;
   };
   const ctx = {
@@ -177,7 +179,7 @@ export function createVibrationRoadmapController(container, { initialState = {},
     failProject: (err) => { st.projectMessage = `${err?.code ? `${err.code}: ` : ''}${String(err?.message || err)}`; st.projectMessageKind = 'error'; if (st.lastRender) render(st.lastRender); },
     setInfo: (msg) => { st.projectMessage = msg; st.projectMessageKind = 'info'; if (st.lastRender) render(st.lastRender); },
     clearNav: () => { st.navigationDiagnostic = null; container.querySelector('[data-roadmap-navigation-message]')?.remove(); },
-    failNav: (c, m, d = {}) => { st.navigationDiagnostic = createVibrationRoadmapNavigationDiagnostic({ code: c, message: m, details: d }); if (st.lastRender) render(st.lastRender); },
+    failNavigation: (c, m, d = {}) => { st.navigationDiagnostic = createVibrationRoadmapNavigationDiagnostic({ code: c, message: m, details: d }); if (st.lastRender) render(st.lastRender); },
     selectLine: (lineId) => { st.selectedLineId = lineId; st.navigationDiagnostic = null; syncProject(); customEvent(container, VIBRATION_PROJECT_CHANGED_EVENT, { project: st.currentProject, lineId: st.selectedLineId }); if (st.lastRender) render(st.lastRender); },
   };
   if (st.currentProject) syncProject();

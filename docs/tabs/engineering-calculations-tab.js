@@ -26,11 +26,13 @@ import {
   applyConsoleFieldChange,
   buildConsoleActionRunner,
   buildConsoleState,
-  dispatchConsoleProjectHandoffs,
   exportConsoleAuditPackage,
-} from './engineering-console-actions.js';
-import { mountSecondaryProductSurface, renderProductSurfaceError } from './engineering-console-surfaces.js';
+} from './engineering-console-actions.js?v=20261221-vib-remed-1';
+import { mountSecondaryProductSurface, renderProductSurfaceError } from './engineering-console-surfaces.js?v=20261221-vib-remed-1';
+import { VIBRATION_PROJECT_EVIDENCE_HANDOFF_EVENT } from './vibration-project-evidence-handoff.js';
+import { VIBRATION_PROJECT_LIFECYCLE_HANDOFF_EVENT } from './vibration-project-lifecycle-handoff.js';
 
+const AIV_CALCULATION_ID = 'VIB.AIV.ACOUSTIC';
 const FIT_CALCULATION_ID = 'VIB.FIV.FLOW_TURBULENCE';
 const VIBRATION_FAMILY_ID = 'VIB';
 
@@ -56,17 +58,35 @@ function initialDefinition(definitions, context) {
   return definitions.find((r) => r.id === 'PIPE.B313.THICKNESS') ?? definitions.find((r) => r.id === 'PIPE.B313.MATERIAL_DESIGN') ?? definitions.find(isEngineeringCalculationExecutable) ?? definitions[0];
 }
 
-async function mountConsoleSurface(container, definition, state, isCurrent) {
+async function mountFitSurface(container, state, isCurrent, getDefinition) {
+  const host = container.querySelector('[data-fit-workspace-host]');
+  if (!host) return null;
+  const module = await import('./vibration-integrity-tab.js?v=20260821-m14-verification-authoring-1');
+  const definition = getDefinition();
+  if (!isCurrent() || definition.id !== FIT_CALCULATION_ID) return null;
+  host.innerHTML = '';
+  const destroy = module.renderVibrationIntegrityTab(host, { projectEvidenceHandoff: state.projectEvidenceHandoff, projectLifecycleHandoff: state.projectLifecycleHandoff });
+  return typeof destroy === 'function' ? destroy : null;
+}
+
+async function mountAivSurface(container, state, isCurrent) {
+  const host = container.querySelector('[data-aiv-qualification-host]');
+  if (!host) return null;
+  const module = await import('./vibration-aiv-qualification-tab.js?v=20260820-aiv-facility-scenario-1');
+  if (!isCurrent()) return null;
+  host.innerHTML = '';
+  const destroy = module.renderAivQualificationWorkspace(host, {
+    facilityScenarioHandoff: state.facilityScenarioHandoff,
+    facilityScenarioHandoffStatus: state.facilityScenarioHandoffStatus,
+    facilityScenarioHandoffErrorCode: state.facilityScenarioHandoffErrorCode,
+  });
+  return typeof destroy === 'function' ? destroy : null;
+}
+
+async function mountConsoleSurface(container, definition, state, isCurrent, getDefinition) {
   try {
-    if (definition.id === FIT_CALCULATION_ID) {
-      const host = container.querySelector('[data-fit-workspace-host]');
-      if (!host) return null;
-      const module = await import('./vibration-integrity-tab.js?v=20260821-m14-verification-authoring-1');
-      if (!isCurrent() || definition.id !== FIT_CALCULATION_ID) return null;
-      host.innerHTML = '';
-      const destroy = module.renderVibrationIntegrityTab(host, { projectEvidenceHandoff: state.projectEvidenceHandoff, projectLifecycleHandoff: state.projectLifecycleHandoff });
-      return typeof destroy === 'function' ? destroy : null;
-    }
+    if (definition.id === FIT_CALCULATION_ID) return await mountFitSurface(container, state, isCurrent, getDefinition);
+    if (definition.id === AIV_CALCULATION_ID) return await mountAivSurface(container, state, isCurrent);
     return await mountSecondaryProductSurface(container, definition, state, isCurrent);
   } catch (error) {
     if (isCurrent()) renderProductSurfaceError(container, definition, error);
@@ -114,6 +134,16 @@ function wireConsoleNavigation(ctx) {
 }
 
 function createConsoleLifecycleListeners(container, state, roadmapController) {
+  const dispatchProjectEvidenceHandoff = () => {
+    const host = container.querySelector('[data-fit-workspace-host]');
+    const EventClass = host?.ownerDocument?.defaultView?.CustomEvent ?? globalThis.CustomEvent;
+    if (host && typeof EventClass === 'function') host.dispatchEvent(new EventClass(VIBRATION_PROJECT_EVIDENCE_HANDOFF_EVENT, { detail: { handoff: state.projectEvidenceHandoff } }));
+  };
+  const dispatchProjectLifecycleHandoff = () => {
+    const host = container.querySelector('[data-fit-workspace-host]');
+    const EventClass = host?.ownerDocument?.defaultView?.CustomEvent ?? globalThis.CustomEvent;
+    if (host && typeof EventClass === 'function') host.dispatchEvent(new EventClass(VIBRATION_PROJECT_LIFECYCLE_HANDOFF_EVENT, { detail: { handoff: state.projectLifecycleHandoff } }));
+  };
   const onRoadmapStateForFacilityHandoff = (event) => {
     const eventContext = event.detail?.context;
     if (!eventContext || !Object.prototype.hasOwnProperty.call(eventContext, 'selectedAssessment')) return;
@@ -126,7 +156,7 @@ function createConsoleLifecycleListeners(container, state, roadmapController) {
     const project = event.detail?.project ?? null;
     state.projectEvidenceHandoff = project ? createVibrationProjectEvidenceHandoff({ project, selectedLineId: event.detail?.lineId ?? null }) : null;
     state.projectLifecycleHandoff = project ? createVibrationProjectLifecycleHandoff({ project }) : null;
-    dispatchConsoleProjectHandoffs(container, state);
+    dispatchProjectEvidenceHandoff(); dispatchProjectLifecycleHandoff();
   };
   const onVibrationProjectLifecycleChanged = (event) => roadmapController.applyLifecycleHandoff(event.detail?.handoff ?? null);
   const onInput = (event) => applyConsoleFieldChange(state, event.target);
@@ -138,6 +168,15 @@ function createConsoleLifecycleListeners(container, state, roadmapController) {
   return { onRoadmapStateForFacilityHandoff, onVibrationProjectChanged, onVibrationProjectLifecycleChanged, onInput, onChange };
 }
 
+function buildInitialProjectHandoffs(context) {
+  const initialProject = context?.vibrationRoadmap?.project ?? null;
+  if (!initialProject) return { projectEvidenceHandoff: null, projectLifecycleHandoff: null };
+  return {
+    projectEvidenceHandoff: createVibrationProjectEvidenceHandoff({ project: initialProject, selectedLineId: context?.vibrationRoadmap?.context?.lineId ?? null }),
+    projectLifecycleHandoff: createVibrationProjectLifecycleHandoff({ project: initialProject }),
+  };
+}
+
 export function renderEngineeringCalculationsTab(container, { context = null } = {}) {
   ensureStylesheet();
   const pu = includePuA1Workspace(listEngineeringCalculations(), listEngineeringCalculationFamilies());
@@ -145,7 +184,7 @@ export function renderEngineeringCalculationsTab(container, { context = null } =
   let definition = initialDefinition(definitions, context);
   if (!definition) { container.innerHTML = '<div class="tab-error"><h2>No engineering calculations registered</h2></div>'; return () => {}; }
   let productDestroy = null, productToken = 0, destroyed = false;
-  const state = buildConsoleState(definition, context, VIBRATION_FAMILY_ID);
+  const state = buildConsoleState(definition, context, VIBRATION_FAMILY_ID, buildInitialProjectHandoffs(context));
   const roadmapController = createVibrationRoadmapController(container, { initialState: context?.vibrationRoadmap ?? {} });
   const render = () => {
     productToken += 1; try { productDestroy?.(); } catch (err) { console.warn('Engineering product cleanup failed', err); } productDestroy = null;
@@ -153,7 +192,7 @@ export function renderEngineeringCalculationsTab(container, { context = null } =
     roadmapController.render({ definition, state });
     if (state.familyLanding) return;
     const token = ++productToken;
-    mountConsoleSurface(container, definition, state, () => !destroyed && token === productToken && !state.familyLanding)
+    mountConsoleSurface(container, definition, state, () => !destroyed && token === productToken && !state.familyLanding, () => definition)
       .then((d) => { if (!destroyed && token === productToken) productDestroy = d; });
   };
   const runner = buildConsoleActionRunner({ state, context, render, getDefinition: () => definition, api: { calculateEngineering, calculateEngineeringBatch, validateEngineeringCalculationInput, resolveEngineeringCalculationInputs } });

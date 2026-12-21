@@ -16,7 +16,11 @@ import {
 } from '../tabs/vibration-integrity-user-data-model.js';
 import { renderVibrationUserEngineeringData } from '../tabs/vibration-integrity-user-data-view.js';
 
-const controllerSource = fs.readFileSync(new URL('../tabs/vibration-integrity-tab.js', import.meta.url), 'utf8');
+const controllerSource = [
+  fs.readFileSync(new URL('../tabs/vibration-integrity-tab.js', import.meta.url), 'utf8'),
+  fs.readFileSync(new URL('../tabs/vibration-integrity-handlers.js', import.meta.url), 'utf8'),
+  fs.readFileSync(new URL('../tabs/vibration-integrity-actions.js', import.meta.url), 'utf8'),
+].join('\n');
 const shellSource = fs.readFileSync(new URL('../tabs/vibration-integrity-user-data-shell.js', import.meta.url), 'utf8');
 
 function sbcRow(overrides = {}) {

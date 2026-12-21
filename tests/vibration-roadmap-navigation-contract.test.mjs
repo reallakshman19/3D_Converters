@@ -13,7 +13,10 @@ import {
 import { renderVibrationRoadmapPanel } from '../tabs/vibration-roadmap-panel.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const controllerSource = fs.readFileSync(path.join(ROOT, 'tabs/vibration-roadmap-controller.js'), 'utf8');
+const controllerSource = [
+  fs.readFileSync(path.join(ROOT, 'tabs/vibration-roadmap-controller.js'), 'utf8'),
+  fs.readFileSync(path.join(ROOT, 'tabs/vibration-roadmap-actions.js'), 'utf8'),
+].join('\n');
 
 function diagnostic(code, message) {
   return createVibrationRoadmapNavigationDiagnostic({ code, message, details: {} });

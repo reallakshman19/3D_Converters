@@ -14,7 +14,7 @@ import { createAivDatasetLoader } from './vibration-aiv-dataset-loader.js?v=2026
 import { createAivMasterDbController } from './vibration-aiv-master-db-controller.js?v=20260816-aiv-526-editor-3';
 import { renderAivQualificationWorkspaceHtml } from './vibration-aiv-qualification-view.js?v=20260816-aiv-canvas-release-1';
 import { createInitialAivQualificationState } from './vibration-aiv-state.js?v=20260818-aiv-canvas-hardening-1';
-import { createAivTableActions } from './vibration-aiv-table-actions.js';
+import { createAivTableActions } from './vibration-aiv-table-actions.js?v=20261221-vib-remed-1';
 import { captureAivUiContext, restoreAivUiContext } from './vibration-aiv-ui-context.js?v=20260818-aiv-canvas-hardening-1';
 import { createAivUnifiedCanvasController } from './vibration-aiv-unified-canvas-controller.js?v=20260818-aiv-canvas-hardening-1';
 import { renderAivUnifiedCanvasSelectedDetailHtml } from './vibration-aiv-unified-canvas-inspector.js?v=20260816-aiv-canvas-release-1';
@@ -52,28 +52,30 @@ function showAivCanvasError(container, state, error) {
   canvasCard.prepend(banner);
 }
 
+function handleAivSecondaryAction(ctx, action) {
+  if (action === 'apply-master-data') return ctx.masterDbController.apply();
+  if (action === 'load-d23-benchmark') return ctx.datasetLoader.loadBenchmark();
+  if (action === 'source-template') return downloadAivText(createAivSourceCsvTemplate(), 'aiv-sources-v2.csv');
+  if (action === 'assessment-template') return downloadAivText(createAivAssessmentCsvTemplate(), 'aiv-assessments-v1.csv');
+  if (action === 'relationship-template') return downloadAivText(createAivSourceAssessmentCsvTemplate(), 'aiv-source-assessment-v1.csv');
+  if (action === 'check-readiness') return ctx.execution.checkReadiness();
+  if (action === 'run-screening') return ctx.execution.runScreening();
+  if (action === 'export-d23-validation') return ctx.execution.exportValidatedBenchmark();
+  if (action === 'export-screening-result') return ctx.execution.exportScreeningResult();
+  if (action === 'reset-assumptions') return ctx.resetAssumptions();
+}
+
 function handleAivWorkspaceClick(ctx, event) {
+  const { state, applyFlareNetwork, execution } = ctx;
   if (event.target.closest('[data-aiv-network-editor]') || ctx.tableActions.handleTableClick(event)) return;
   const row = event.target.closest('[data-aiv-row]');
-  if (row) { ctx.state.selectedRowKey = row.dataset.aivRow; ctx.render(); return; }
+  if (row) { state.selectedRowKey = row.dataset.aivRow; ctx.render(); return; }
   const action = event.target.closest('[data-aiv-action]')?.dataset.aivAction;
   if (ctx.inventoryCompletenessController.handleAction(action, event.target) || ctx.assumptionAcceptanceController.handleAction(action)) return;
-  const actions = {
-    'detach-generated-tables': () => ctx.tableActions.detachGeneratedTables(),
-    'apply-master-data': () => ctx.masterDbController.apply(),
-    'load-mock-flare-network': () => loadAivSmallFlareMock(ctx.state, ctx.applyFlareNetwork),
-    'load-d23-benchmark': () => ctx.datasetLoader.loadBenchmark(),
-    'source-template': () => downloadAivText(createAivSourceCsvTemplate(), 'aiv-sources-v2.csv'),
-    'assessment-template': () => downloadAivText(createAivAssessmentCsvTemplate(), 'aiv-assessments-v1.csv'),
-    'relationship-template': () => downloadAivText(createAivSourceAssessmentCsvTemplate(), 'aiv-source-assessment-v1.csv'),
-    'check-readiness': () => ctx.execution.checkReadiness(),
-    'run-screening': () => ctx.execution.runScreening(),
-    'export-d23-validation': () => ctx.execution.exportValidatedBenchmark(),
-    'export-screening-result': () => ctx.execution.exportScreeningResult(),
-    'export-eit': () => ctx.execution.exportEit(),
-    'reset-assumptions': () => ctx.resetAssumptions(),
-  };
-  actions[action]?.();
+  if (action === 'detach-generated-tables') return ctx.tableActions.detachGeneratedTables();
+  if (action === 'load-mock-flare-network') loadAivSmallFlareMock(state, applyFlareNetwork);
+  else if (action === 'export-eit') execution.exportEit();
+  else handleAivSecondaryAction(ctx, action);
 }
 
 function handleAivWorkspaceChange(ctx, event) {
@@ -118,6 +120,7 @@ export function renderAivQualificationWorkspace(container, options = {}) {
   ensureAivQualificationStylesheet();
   const state = createInitialAivQualificationState(options);
   let ctrl = null, rendering = false;
+  function showCanvasError(error) { showAivCanvasError(container, state, error); }
   const render = () => {
     if (state.destroyed || rendering) return;
     rendering = true;
@@ -127,11 +130,17 @@ export function renderAivQualificationWorkspace(container, options = {}) {
       if (active && active !== doc?.body && container.contains?.(active)) active.blur?.();
       state.canvasError = null; container.innerHTML = renderAivQualificationWorkspaceHtml(state);
       container.querySelector('.aivq-header')?.insertAdjacentHTML('afterend', facilityLinkStatusHtml(state));
-      try { ctrl.canvasController.sync(); } catch (error) { showAivCanvasError(container, state, error); }
+      const { canvasController } = ctrl;
+      try { canvasController.sync(); } catch (error) { showCanvasError(error); }
       ctrl.canvasExportController.sync(); restoreAivUiContext(container, uiContext);
     } finally { rendering = false; }
   };
-  const applyFlareNetwork = (network, opts = {}) => { const { selection, ...commitOptions } = opts ?? {}; if (selection !== undefined) state.selectedCanvasKey = selection?.selectionKey ?? null; state.canvasActionError = null; ctrl.datasetLoader.applyFlareNetwork(network, commitOptions); };
+  function applyFlareNetwork(network, options = {}) {
+    const { selection, ...commitOptions } = options ?? {};
+    if (selection !== undefined) state.selectedCanvasKey = selection?.selectionKey ?? null;
+    state.canvasActionError = null;
+    ctrl.datasetLoader.applyFlareNetwork(network, commitOptions);
+  }
   const applyPresentation = (network) => { state.canvasActionError = null; applyAivFlareNetworkPresentationState(state, network); render(); };
   ctrl = createAivWorkspaceControllers(container, state, render, applyFlareNetwork, applyPresentation);
   const ctx = {

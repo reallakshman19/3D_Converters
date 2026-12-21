@@ -17,14 +17,15 @@ import {
   validateAivUnifiedCanvasTableDraft,
 } from './vibration-aiv-unified-canvas-table-author.js';
 
-function mutateAivTable(deps, kind, table, preserveMaster = false) {
-  assertAivTableMutationAllowed(deps.state);
-  deps.state.tables[kind] = table;
+function applyTableMutation(kind, deps, table, preserveMaster = false) {
+  const { state } = deps;
+  assertAivTableMutationAllowed(state);
+  state.tables[kind] = table;
   if (!preserveMaster) deps.masterDbController.clearResolution();
-  markAivTableDrivenInputChanged(deps.state);
+  markAivTableDrivenInputChanged(state);
   deps.datasetLoader.markBenchmarkModified();
   deps.execution.clearReadiness();
-  deps.state.error = null;
+  state.error = null;
   deps.render();
 }
 
@@ -36,7 +37,7 @@ function addCanvasItem(deps, action) {
     const values = readAivUnifiedCanvasTableDraft(deps.container, kind);
     validateAivUnifiedCanvasTableDraft(kind, values);
     deps.state.selectedCanvasKey = kind === 'sources' ? `SOURCE:${values['Source Canonical ID']}:${values['Operating Case']}` : `ASSESSMENT:${values['Assessment Canonical ID']}`;
-    mutateAivTable(deps, kind, addAivUnifiedCanvasTableRow(deps.state.tables[kind], values), true);
+    applyTableMutation(kind, deps, addAivUnifiedCanvasTableRow(deps.state.tables[kind], values), true);
   } catch (error) { deps.state.error = String(error?.message || error); deps.render(); }
   return true;
 }
@@ -46,7 +47,7 @@ function handleAivTableClickEvent(deps, event) {
   if (canvasAction && addCanvasItem(deps, canvasAction)) return true;
   const addKind = event.target.closest('[data-aiv-table-add]')?.dataset.aivTableAdd;
   if (addKind) {
-    try { assertAivTableMutationAllowed(deps.state); mutateAivTable(deps, addKind, addAivInputRow(deps.state.tables[addKind]), true); }
+    try { assertAivTableMutationAllowed(deps.state); applyTableMutation(addKind, deps, addAivInputRow(deps.state.tables[addKind]), true); }
     catch (err) { deps.state.error = String(err?.message || err); deps.render(); }
     return true;
   }
@@ -57,7 +58,7 @@ function handleAivTableClickEvent(deps, event) {
     const kind = btn.dataset.aivTableDelete, rowIndex = Number(btn.dataset.aivEditRow);
     if (kind === 'relationships' && !confirmAivRelationshipDelete(aivRelationshipIdentityFromTableRow(deps.state.tables.relationships, rowIndex))) return true;
     deps.masterDbController.noteRowDeleted(kind, rowIndex);
-    mutateAivTable(deps, kind, deleteAivInputRow(deps.state.tables[kind], rowIndex), true);
+    applyTableMutation(kind, deps, deleteAivInputRow(deps.state.tables[kind], rowIndex), true);
   } catch (err) { deps.state.error = String(err?.message || err); deps.render(); }
   return true;
 }
@@ -74,17 +75,18 @@ export function createAivTableActions(deps) {
       try {
         assertAivTableMutationAllowed(deps.state);
         if (findAivRelationshipInputRowIndex(effectiveRel(), input) >= 0) throw new Error('AIV_INPUT_RELATIONSHIP_DUPLICATE: Relationship already exists for the selected source, assessment and operating case.');
-        mutateAivTable(deps, 'relationships', addAivRelationshipInputRow(deps.state.tables.relationships, input), true); return true;
+        applyTableMutation('relationships', deps, addAivRelationshipInputRow(deps.state.tables.relationships, input), true); return true;
       } catch (err) { deps.state.error = String(err?.message || err); deps.render(); return false; }
     },
     deleteCanvasRelationship(input) {
       try {
-        assertAivTableMutationAllowed(deps.state);
+        const { state } = deps;
+        assertAivTableMutationAllowed(state);
         if (!confirmAivRelationshipDelete(input)) return false;
         const rowIndex = findAivRelationshipInputRowIndex(effectiveRel(), input);
         if (rowIndex < 0) throw new Error('AIV_INPUT_RELATIONSHIP_NOT_FOUND: Selected relationship no longer exists.');
         deps.masterDbController.noteRowDeleted('relationships', rowIndex);
-        mutateAivTable(deps, 'relationships', deleteAivInputRow(deps.state.tables.relationships, rowIndex), true); return true;
+        applyTableMutation('relationships', deps, deleteAivInputRow(state.tables.relationships, rowIndex), true); return true;
       } catch (err) { deps.state.error = String(err?.message || err); deps.render(); return false; }
     },
     handleTableClick: (event) => handleAivTableClickEvent(deps, event),
@@ -94,7 +96,7 @@ export function createAivTableActions(deps) {
       try { assertAivTableMutationAllowed(deps.state); } catch (err) { deps.state.error = String(err?.message || err); deps.render(); return true; }
       deps.state.lastCommittedAivFieldKey = event.target.dataset.aivFieldKey ?? deps.state.lastCommittedAivFieldKey ?? null;
       const rowIndex = Number(event.target.dataset.aivEditRow), colIndex = Number(event.target.dataset.aivEditColumn);
-      mutateAivTable(deps, kind, updateAivInputCell(deps.masterDbController.prepareUserEdit(kind, rowIndex, colIndex), rowIndex, colIndex, event.target.value), true);
+      applyTableMutation(kind, deps, updateAivInputCell(deps.masterDbController.prepareUserEdit(kind, rowIndex, colIndex), rowIndex, colIndex, event.target.value), true);
       return true;
     },
   });

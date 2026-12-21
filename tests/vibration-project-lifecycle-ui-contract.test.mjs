@@ -18,25 +18,29 @@ test('engineering console passes project lifecycle custody into FIT and persists
 });
 
 test('vibration workspace restores project lifecycle custody and publishes only changed ledgers', async () => {
-  const text = await source('tabs/vibration-integrity-tab.js');
-  assert.match(text, /projectLifecycleHandoff = null/u);
-  assert.match(text, /applyLifecycleHandoffToState\(state, projectLifecycleHandoff\)/u);
-  assert.match(text, /resetLifecycleStateForProject\(state, projectId\)/u);
-  assert.match(text, /lifecycleRefsChanged\(before, state\)/u);
+  const tab = await source('tabs/vibration-integrity-tab.js');
+  const actions = await source('tabs/vibration-integrity-actions.js');
+  const text = `${tab}\n${actions}`;
+  assert.match(tab, /projectLifecycleHandoff = null/u);
+  assert.match(tab, /applyIntegrityLifecycleHandoff\(state, projectLifecycleHandoff\)/u);
+  assert.match(tab, /resetLifecycleState\(state, projectId\)/u);
+  assert.match(tab, /collectIntegrityLifecycleRefs\(/u);
   assert.match(text, /VIBRATION_PROJECT_LIFECYCLE_CHANGED_EVENT/u);
   assert.match(text, /bubbles:\s*true/u);
   assert.match(text, /VIBRATION_PROJECT_LIFECYCLE_HANDOFF_EVENT/u);
 });
 
 test('roadmap project controller persists lifecycle custody without resetting selected line', async () => {
-  const text = await source('tabs/vibration-roadmap-controller.js');
-  assert.match(text, /attachVibrationProjectLifecycleLedgersCompat\(currentProject, handoff\)/u);
+  const controller = await source('tabs/vibration-roadmap-controller.js');
+  const actions = await source('tabs/vibration-roadmap-actions.js');
+  const text = `${controller}\n${actions}`;
+  assert.match(actions, /attachVibrationProjectLifecycleLedgersCompat\(ctx\.getProject\(\), handoff\)/u);
   assert.doesNotMatch(text, /from ['"]\.\.\/converters\/vibration\/project\/schema\.js['"]/u);
-  assert.match(text, /VIBRATION_PROJECT_LIFECYCLE_PROJECT_MISMATCH/u);
-  assert.match(text, /applyLifecycleHandoff,/u);
-  const lifecycleFunction = text.slice(
-    text.indexOf('function applyLifecycleHandoff'),
-    text.indexOf('function clearNavigationDiagnostic'),
+  assert.match(actions, /VIBRATION_PROJECT_LIFECYCLE_PROJECT_MISMATCH/u);
+  assert.match(controller, /applyLifecycleHandoff:\s*\(h\)\s*=>\s*applyRoadmapLifecycleHandoff/u);
+  const lifecycleFunction = actions.slice(
+    actions.indexOf('export function applyRoadmapLifecycleHandoff'),
+    actions.indexOf('export function handleRoadmapChange'),
   );
   assert.doesNotMatch(lifecycleFunction, /selectedLineId\s*=\s*currentProject\.subjects\.lines\[0\]/u);
   assert.match(lifecycleFunction, /screening|engineering calculation authority is unchanged/iu);

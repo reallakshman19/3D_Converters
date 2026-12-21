@@ -5,6 +5,7 @@ import { buildVibrationFitUiBenchmarkCase } from '../tabs/vibration-integrity-be
 import { renderVibrationIntegrityHtml } from '../tabs/vibration-integrity-view.js';
 
 const controllerSource = fs.readFileSync(new URL('../tabs/vibration-integrity-tab.js', import.meta.url), 'utf8');
+const handlerSource = fs.readFileSync(new URL('../tabs/vibration-integrity-handlers.js', import.meta.url), 'utf8');
 const runControllerSource = fs.readFileSync(new URL('../tabs/vibration-integrity-run-controller.js', import.meta.url), 'utf8');
 const inputViewSource = fs.readFileSync(new URL('../tabs/vibration-integrity-input-view.js', import.meta.url), 'utf8');
 const snapshotSource = fs.readFileSync(new URL('../tabs/vibration-integrity-run-snapshot.js', import.meta.url), 'utf8');
@@ -121,9 +122,9 @@ test('UI exposes cell/row/table revert while topology authority remains a separa
   assert.match(inputViewSource, /data-vi-row-revert/u);
   assert.match(inputViewSource, /data-vi-table-revert/u);
   assert.match(inputViewSource, /authority remains downgraded until reload/u);
-  assert.match(controllerSource, /revertVibrationIntegrityInputCell/u);
-  assert.match(controllerSource, /revertVibrationIntegrityInputRow/u);
-  assert.match(controllerSource, /revertVibrationIntegrityInputTable/u);
+  assert.match(handlerSource, /revertVibrationIntegrityInputCell/u);
+  assert.match(handlerSource, /revertVibrationIntegrityInputRow/u);
+  assert.match(handlerSource, /revertVibrationIntegrityInputTable/u);
 });
 
 test('data blockers are a separate explicit user-input tab and cannot imply authority', () => {
@@ -132,9 +133,10 @@ test('data blockers are a separate explicit user-input tab and cannot imply auth
   assert.match(inputViewSource, /ACTIVE rows may fill missing source fields/u);
   assert.match(inputViewSource, /Existing source values always win/u);
   assert.match(inputViewSource, /QST-003 remains a method\/domain exclusion/u);
-  assert.match(controllerSource, /createVibrationFitDataBlockerCsvTemplate/u);
-  assert.match(controllerSource, /vibration-fit-data-blockers-v1\.csv/u);
-  assert.match(controllerSource, /data-vi-source-target/u);
+  const handlerAndController = `${controllerSource}\n${handlerSource}`;
+  assert.match(handlerSource, /createVibrationFitDataBlockerCsvTemplate/u);
+  assert.match(handlerAndController, /vibration-fit-data-blockers-v1\.csv/u);
+  assert.match(handlerAndController, /data-vi-source-target/u);
 });
 
 test('run evidence export remains dual-hash reproducibility evidence only', () => {
