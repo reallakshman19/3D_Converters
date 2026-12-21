@@ -1,0 +1,14 @@
+schema: AgentPrStatus.v1
+repository: reallakshman19/3D_Converters
+pr_or_wip: PR496
+pr_number: 496
+pr_url: https://github.com/reallakshman19/3D_Converters/pull/496
+workstream: ENGINEERING_CALCULATIONS_UX_PREFILL_SVG_AND_VALIDATION
+branch: feat/eng-calc-ux-validation-overhaul
+agent_state: COMPLETED_READY_FOR_REVIEW
+auto_state: APPROVED_PLAN_EXECUTED
+criticality: ENGINEERING_CRITICAL
+handover_readiness: READY
+report_path: agents/PR496_workreport.md
+current_stage: VERIFICATION_COMPLETE
+merge_authority: OWNER_ONLY_NOT_GRANTED

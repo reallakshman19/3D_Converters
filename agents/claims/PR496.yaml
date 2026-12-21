@@ -1,0 +1,34 @@
+id: PR496
+pr_number: 496
+branch: feat/eng-calc-ux-validation-overhaul
+predecessor_wip: WIP-ENG-CALC-UX-20261221
+criticality: ENGINEERING_CRITICAL
+claim_state: HANDOVER_READY
+paths:
+  - converters/engineering-calculations/adapters/flange-ug44.js
+  - converters/engineering-calculations/catalog/*
+  - converters/engineering-calculations/index.js
+  - converters/engineering-calculations/units.js
+  - converters/engineering-calculations/validation/analysis-formatter.js
+  - converters/engineering-calculations/validation/index.js
+  - converters/engineering-calculations/validation/runner.js
+  - converters/engineering-calculations/validation/suites/branch-reinforcement.js
+  - tabs/engineering-calculation-console-sections.js
+  - tabs/engineering-calculation-console-view.js
+  - tabs/engineering-calculation-validation-controller.js
+  - tabs/engineering-calculation-validation-sections.js
+  - tabs/engineering-calculation-validation-view.js
+  - tabs/engineering-calculations-tab.js
+  - tabs/engineering-calculations.css
+  - tabs/engineering-console-*
+  - tabs/engineering-nozzle-table-editor.js
+  - tabs/engineering-schematics/*
+  - scripts/validate-engineering-benchmark-apps-browser.mjs
+  - tests/engineering-console-prefill.test.mjs
+  - tests/engineering-schematics-svg.test.mjs
+  - tests/engineering-validation-ledger.test.mjs
+  - agents/PR496_workreport.md
+  - agents/status/PR496.yaml
+  - agents/claims/PR496.yaml
+exclusions:
+  - .github/workflows/*
