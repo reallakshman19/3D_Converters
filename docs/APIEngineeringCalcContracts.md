@@ -898,6 +898,17 @@ This prevents the central framework from becoming speculative infrastructure.
 
 ---
 
+# 28. Basis-to-database prefill contract (roadmap R4.1)
+
+Every calculation that offers catalog prefill follows four rules:
+
+1. The user picks the basis: pipe size and schedule, material and temperature, orifice letter, flange class, fluid, or an equipment preset.
+2. The catalog fills only the values that follow from that basis, and names the source of each one in `fieldSources` (for example `ASME B36.10M, NPS 6 Sch 40`).
+3. The form shows the source under each filled field. When the user types over a field, it becomes the user's value and its source is dropped.
+4. Nothing is filled without a basis pick. No engineering factor or process condition is filled from a guess: a fluid preset fills k, MW or density, never the relieving temperature.
+
+Resolver shape: `{ ok, values, inputUnits, fieldSources, clearKeys?, activeModes?, metadata }`. `unsourcedPrefillKeys(result)` must return `[]` for every pick; `tests/engineering-basis-prefill-contract.test.mjs` checks every selector of every available calculation. Where a catalog value has no recorded source, its source line says so (`source not recorded in the repository; check against your process data`) rather than leaving it blank. Missing data that would let these sources be named are listed as D-01 to D-16 in the roadmap.
+
 # Final contract rule
 
 > **Every Engineering Calculation Platform feature must be explainable as: declared inputs + provenance → canonical units → qualified kernel → explicit assessment → immutable result envelope → visible authority/evidence.**

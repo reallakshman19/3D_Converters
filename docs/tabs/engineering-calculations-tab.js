@@ -14,6 +14,7 @@ import {
 } from './engineering-calculation-console-model.js';
 import { renderEngineeringCalculationConsoleHtml } from './engineering-calculation-console-view.js?v=20261221-engcalc-ux';
 import { esc } from './engineering-calculation-console-sections.js';
+import { markFieldUserEntered } from './engineering-console-prefill-state.js';
 import {
   handleEnhancedConsoleClick,
   handleEnhancedConsoleInput,
@@ -176,6 +177,7 @@ function createInputHandlers(ctx) {
     const field = event.target.dataset.field;
     if (field) {
       state.draft.values[field] = event.target.type === 'checkbox' ? event.target.checked : event.target.value;
+      markFieldUserEntered(state.draft, field);
       state.editorErrors = state.editorErrors.filter((item) => item.field !== field);
       invalidateEngineeringConsoleExecution(state);
       const changed = handleEnhancedConsoleInput({ conditionalField: field, value: state.draft.values[field] }, { state, definition: ctx.definition, container });

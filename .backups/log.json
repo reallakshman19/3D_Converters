@@ -1,5 +1,5 @@
 {
-  "lastId": 1315,
+  "lastId": 1323,
   "entries": [
     {
       "id": 1,
@@ -8916,21 +8916,21 @@
       "id": 1274,
       "timestamp": "2026-10-08 07:00:00",
       "file": "agents/PR981_workreport.md",
-      "context": "P0 live Single mode actual entrypoint Smart→ATTA→MDS patch qualification evidence",
+      "context": "P0 live Single mode actual entrypoint Smart\u2192ATTA\u2192MDS patch qualification evidence",
       "backupFile": "13360_issue980_entrypoint_report.bak"
     },
     {
       "id": 1275,
       "timestamp": "2026-10-08 07:00:00",
       "file": "agents/status/PR981.yaml",
-      "context": "P0 live Single mode actual entrypoint Smart→ATTA→MDS patch qualification evidence",
+      "context": "P0 live Single mode actual entrypoint Smart\u2192ATTA\u2192MDS patch qualification evidence",
       "backupFile": "13361_issue980_entrypoint_report.bak"
     },
     {
       "id": 1276,
       "timestamp": "2026-10-08 07:00:00",
       "file": "agents/claims/PR981.yaml",
-      "context": "P0 live Single mode actual entrypoint Smart→ATTA→MDS patch qualification evidence",
+      "context": "P0 live Single mode actual entrypoint Smart\u2192ATTA\u2192MDS patch qualification evidence",
       "backupFile": "13362_issue980_entrypoint_report.bak"
     },
     {
@@ -9205,6 +9205,62 @@
       "file": "tests/engineering-calculation-validation-reports.test.mjs",
       "context": "R2.5 FIT count (after edit)",
       "backupFile": "1315_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1316,
+      "timestamp": "2026-12-21 07:55:19",
+      "file": "converters/engineering-calculations/catalog/prefill-presets.js",
+      "context": "R4.1 field sources",
+      "backupFile": "1306_converters_engineering_calculations_catalog_prefill_presets_js.bak"
+    },
+    {
+      "id": 1317,
+      "timestamp": "2026-12-21 07:55:32",
+      "file": "converters/engineering-calculations/catalog/starter-seeds.js",
+      "context": "R4.1 seed field sources",
+      "backupFile": "1307_converters_engineering_calculations_catalog_starter_seeds_js.bak"
+    },
+    {
+      "id": 1318,
+      "timestamp": "2026-12-21 07:55:36",
+      "file": "converters/engineering-calculations/catalog/index.js",
+      "context": "R4.1 export",
+      "backupFile": "1308_converters_engineering_calculations_catalog_index_js.bak"
+    },
+    {
+      "id": 1319,
+      "timestamp": "2026-12-21 07:55:49",
+      "file": "tabs/engineering-console-prefill-state.js",
+      "context": "R4.1 field provenance",
+      "backupFile": "1309_tabs_engineering_console_prefill_state_js.bak"
+    },
+    {
+      "id": 1320,
+      "timestamp": "2026-12-21 07:55:49",
+      "file": "tabs/engineering-calculation-console-sections.js",
+      "context": "R4.1 field provenance",
+      "backupFile": "1310_tabs_engineering_calculation_console_sections_js.bak"
+    },
+    {
+      "id": 1321,
+      "timestamp": "2026-12-21 07:55:49",
+      "file": "tabs/engineering-calculations-tab.js",
+      "context": "R4.1 field provenance",
+      "backupFile": "1311_tabs_engineering_calculations_tab_js.bak"
+    },
+    {
+      "id": 1322,
+      "timestamp": "2026-12-21 07:55:49",
+      "file": "tabs/engineering-calculations.css",
+      "context": "R4.1 field provenance",
+      "backupFile": "1312_tabs_engineering_calculations_css.bak"
+    },
+    {
+      "id": 1323,
+      "timestamp": "2026-12-21 07:56:36",
+      "file": "docs/APIEngineeringCalcContracts.md",
+      "context": "R4.1 contract section",
+      "backupFile": "1313_docs_APIEngineeringCalcContracts_md.bak"
     }
   ]
 }

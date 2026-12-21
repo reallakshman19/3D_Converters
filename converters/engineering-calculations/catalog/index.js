@@ -26,3 +26,9 @@ export {
 
 export { STARTER_SEEDS, getStarterSeedForDefinition } from './starter-seeds.js';
 export { listCatalogSelectors, resolveCatalogPrefill } from './prefill-presets.js';
+export {
+  BASIS_PREFILL_CONTRACT_VERSION,
+  MILL_TOLERANCE_SOURCE,
+  fieldSourceEntries,
+  unsourcedPrefillKeys,
+} from './basis-prefill.js';

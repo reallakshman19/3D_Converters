@@ -186,6 +186,7 @@ export function getStarterSeedForDefinition(definitionOrId) {
     inputUnits: { ...(seed.inputUnits ?? {}) },
     activeModes: { ...(seed.activeModes ?? {}) },
     clearKeys: [...(seed.clearKeys ?? [])],
+    fieldSources: Object.fromEntries(Object.keys(seed.values).map((key) => [key, `Example values: ${seed.source}`])),
     metadata: { source: seed.source, disclaimer: BASE_DISCLAIMER },
   };
 }

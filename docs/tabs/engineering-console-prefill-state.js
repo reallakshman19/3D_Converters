@@ -68,7 +68,24 @@ export function getModeGroupsForDefinition(definitionOrId) {
 }
 
 export function clearFieldsOnDraft(draft, keys = []) {
-  for (const k of keys) draft.values[k] = '';
+  for (const k of keys) {
+    draft.values[k] = '';
+    if (draft.fieldSources) delete draft.fieldSources[k];
+  }
+}
+
+// R4.1: a value the user types is theirs, so the field drops its catalog source.
+export function markFieldUserEntered(draft, key) {
+  if (draft?.fieldSources) delete draft.fieldSources[key];
+}
+
+function recordFieldSources(draft, values, patch) {
+  draft.fieldSources ??= {};
+  const fallback = patch.metadata?.source ?? '';
+  for (const key of Object.keys(values)) {
+    const source = patch.fieldSources?.[key] ?? fallback;
+    if (source) draft.fieldSources[key] = { source, basis: patch.metadata?.source ?? '' };
+  }
 }
 
 export function applyPatchToDraft(state, definition, patch = {}) {
@@ -81,6 +98,7 @@ export function applyPatchToDraft(state, definition, patch = {}) {
   for (const [k, u] of Object.entries(inputUnits)) {
     if (u) state.draft.units[k] = u;
   }
+  recordFieldSources(state.draft, values, patch);
   state.inputModes ??= {};
   Object.assign(state.inputModes, activeModes);
   state.prefillNotice = metadata;
