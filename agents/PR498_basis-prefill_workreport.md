@@ -1,7 +1,7 @@
 # Work report: basis-to-database prefill contract (R4.1, first R4.3 item)
 
 ## Recovery first
-- Branch `feat/eng-calc-basis-prefill`, stacked on PR 496 (head 92ec149). Merge 496 first. Independent of PR 497.
+- Branch `feat/eng-calc-basis-prefill`, stacked on PR 497 (feat/eng-calc-validation-records), which is stacked on PR 496. Merge order 496, 497, 498.
 - Roadmap: Claude Doc "Roadmap and professional rework of EI and misc calcs", R4.1 (contract) and R4.3 (EI calcs). Next: R3.1 surge on this contract.
 - Merge waits for the owner's explicit yes.
 
