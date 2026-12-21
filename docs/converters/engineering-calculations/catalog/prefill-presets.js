@@ -1,0 +1,229 @@
+import {
+  listPipeSizes,
+  listB313Materials,
+  lookupPipeDimensions,
+  resolveB313UiPrefill,
+  UG28_MATERIAL_PRESETS,
+  lookupUg28MaterialPreset,
+} from './pipe-catalog.js';
+import {
+  API_526_ORIFICES,
+  RELIEF_GAS_PRESETS,
+  RELIEF_LIQUID_PRESETS,
+  GRE_FLANGE_PRESETS,
+  NC3658_JOINT_PRESETS,
+  listUg44Options,
+  lookupApi526Orifice,
+  lookupUg44Flange,
+  lookupGrePreset,
+  lookupNc3658Preset,
+  lookupReliefGasPreset,
+  lookupReliefLiquidPreset,
+} from './flange-relief-catalog.js';
+import { getStarterSeedForDefinition } from './starter-seeds.js';
+
+const EQUIP_LAYOUT_PRESETS = Object.freeze({
+  'EQUIP.API610.NOZZLE_LOADS': Object.freeze([
+    { id: 'HORIZ_Y_X', label: 'Horizontal Pump (Vertical Y, Shaft X)', values: { modelVerticalAxis: 'Y', pumpArrangement: 'HORIZONTAL', shaftAxis: 'X', allowableMultiplier: 1.0 } },
+    { id: 'HORIZ_Z_X', label: 'Horizontal Pump (Vertical Z, Shaft X)', values: { modelVerticalAxis: 'Z', pumpArrangement: 'HORIZONTAL', shaftAxis: 'X', allowableMultiplier: 1.0 } },
+    { id: 'VERT_INLINE_Z', label: 'Vertical In-Line Pump (Vertical Z)', values: { modelVerticalAxis: 'Z', pumpArrangement: 'VERTICAL_INLINE', allowableMultiplier: 1.0 }, clearKeys: ['shaftAxis'] },
+  ]),
+  'EQUIP.API617.LOAD_CHECK': Object.freeze([
+    { id: 'COMP_324', label: 'API 617 Centrifugal Compressor (3.24× limit, Y-vert +X)', values: { modelVerticalAxis: 'Y', equipmentCenterlineAxis: '+X', allowableMultiplier: 3.24 } },
+    { id: 'COMP_100', label: 'API 617 Strict 1.0× Limit (Y-vert +X)', values: { modelVerticalAxis: 'Y', equipmentCenterlineAxis: '+X', allowableMultiplier: 1.0 } },
+  ]),
+  'EQUIP.NEMA_SM23.LOAD_CHECK': Object.freeze([
+    { id: 'NEMA_215', label: 'NEMA SM 23 Steam Turbine (21.5× factor, Y-vert +Z)', values: { modelVerticalAxis: 'Y', equipmentCenterlineAxis: '+Z', allowableIncreaseFactor: 21.5 } },
+    { id: 'NEMA_100', label: 'NEMA SM 23 Base 1.0× Factor (Y-vert +X)', values: { modelVerticalAxis: 'Y', equipmentCenterlineAxis: '+X', allowableIncreaseFactor: 1.0 } },
+  ]),
+});
+
+function branchSelectors() {
+  const sizes = listPipeSizes().filter((s) => Number(s.nps) >= 0.5 && Number(s.nps) <= 36);
+  const mats = listB313Materials();
+  return [
+    { key: 'headerPipe', label: 'Header Pipe (B36.10M / B36.19M)', fields: ['headerOutsideDiameter', 'headerNominalThickness'], sizes },
+    { key: 'branchPipe', label: 'Branch Pipe (B36.10M / B36.19M)', fields: ['branchOutsideDiameter', 'branchNominalThickness'], sizes },
+    { key: 'b313Material', label: 'B31.3 Material & Temp (S, E, W, Y)', materials: mats },
+  ];
+}
+
+function externalPressureSelectors() {
+  const sizes = listPipeSizes().filter((s) => Number(s.nps) >= 0.5 && Number(s.nps) <= 48);
+  return [
+    { key: 'shellPipe', label: 'Cylinder / Pipe Size (B36.10M / B36.19M)', sizes },
+    { key: 'ug28Material', label: 'UG-28 / Annex 3-D Material Preset', options: UG28_MATERIAL_PRESETS },
+  ];
+}
+
+function reliefGasSelectors() {
+  const tailSizes = listPipeSizes().filter((s) => Number(s.nps) >= 1 && Number(s.nps) <= 24);
+  return [
+    { key: 'orifice', label: 'API 526 Valve Orifice (Flow Area)', options: API_526_ORIFICES },
+    { key: 'tailpipe', label: 'Discharge Tailpipe Size (Exit Area)', sizes: tailSizes },
+    { key: 'fluid', label: 'Gas / Vapor Fluid Preset (k, MW)', options: RELIEF_GAS_PRESETS },
+  ];
+}
+
+function reliefLiquidSelectors() {
+  return [
+    { key: 'orifice', label: 'API 526 Valve Orifice (Selected Area)', options: API_526_ORIFICES },
+    { key: 'fluid', label: 'Liquid Fluid Preset (Density)', options: RELIEF_LIQUID_PRESETS },
+  ];
+}
+
+function flangeSelectors(id) {
+  if (id === 'FLANGE.RATED_LOAD.UG44B') return [{ key: 'ug44Flange', label: 'B16.5 / Rev.3 Flange Class & NPS', options: listUg44Options() }];
+  if (id === 'FLANGE.GRE.CHECK') return [{ key: 'greFlange', label: 'GRE Flange Size Preset (DN / G)', options: GRE_FLANGE_PRESETS }];
+  return [{ key: 'nc3658Joint', label: 'ASME B16.5 Joint & B7 Bolting Preset', options: NC3658_JOINT_PRESETS }];
+}
+
+export function listCatalogSelectors(calculationId) {
+  if (calculationId === 'PIPE.BRANCH.REINFORCEMENT') return branchSelectors();
+  if (calculationId === 'PIPE.EXTERNAL_PRESSURE.CHECK') return externalPressureSelectors();
+  if (calculationId === 'RELIEF.GAS.REACTION_FORCE') return reliefGasSelectors();
+  if (calculationId === 'RELIEF.LIQUID.REACTION_FORCE') return reliefLiquidSelectors();
+  if (calculationId.startsWith('FLANGE.')) return flangeSelectors(calculationId);
+  if (EQUIP_LAYOUT_PRESETS[calculationId]) return [{ key: 'equipLayout', label: 'Equipment Axis & Factor Preset', options: EQUIP_LAYOUT_PRESETS[calculationId] }];
+  return [];
+}
+
+function resolveBranchPrefill({ role = 'header', nps, schedule, materialId, temperatureC }) {
+  const values = {};
+  const inputUnits = {};
+  const notes = [];
+  if (nps && schedule) {
+    const dim = lookupPipeDimensions(nps, schedule);
+    if (!dim) return { ok: false, message: `Pipe NPS ${nps} Sch ${schedule} not found in B36.10M/B36.19M table.` };
+    const p = role === 'branch' ? 'branch' : 'header';
+    values[`${p}OutsideDiameter`] = dim.outsideDiameterMm;
+    values[`${p}NominalThickness`] = dim.nominalWallMm;
+    values[`${p}MillTolerancePercent`] = 12.5;
+    inputUnits[`${p}OutsideDiameter`] = 'mm';
+    inputUnits[`${p}NominalThickness`] = 'mm';
+    notes.push(`${dim.dimensionStandard} NPS ${dim.nps} ${dim.schedule} (OD ${dim.outsideDiameterMm} mm, t ${dim.nominalWallMm} mm)`);
+  }
+  if (materialId && temperatureC !== undefined && temperatureC !== '') {
+    const mat = resolveB313UiPrefill(materialId, temperatureC);
+    if (!mat.ok) return mat;
+    const targets = role === 'both' ? ['header', 'branch'] : [role === 'branch' ? 'branch' : 'header'];
+    for (const p of targets) {
+      values[`${p}AllowableStress`] = mat.allowableStressMPa;
+      values[`${p}QualityFactor`] = mat.qualityFactorE;
+      values[`${p}WeldStrengthFactor`] = mat.weldStrengthFactorW;
+      values[`${p}CoefficientY`] = mat.coefficientY;
+      inputUnits[`${p}AllowableStress`] = 'MPa';
+    }
+    if (role !== 'branch') {
+      values.padAllowableStress = mat.allowableStressMPa;
+      inputUnits.padAllowableStress = 'MPa';
+    }
+    notes.push(`${mat.specGrade} @ ${mat.temperatureC}°C (S=${mat.allowableStressMPa} MPa)`);
+  }
+  return { ok: true, values, inputUnits, metadata: { source: notes.join(' · ') || 'Pipe catalog', disclaimer: 'UI convenience lookup only.' } };
+}
+
+function resolveExternalPressurePrefill({ nps, schedule, presetId }) {
+  const values = {};
+  const inputUnits = {};
+  const notes = [];
+  if (nps && schedule) {
+    const dim = lookupPipeDimensions(nps, schedule);
+    if (!dim) return { ok: false, message: `Pipe NPS ${nps} Sch ${schedule} not found.` };
+    values.outsideDiameter = dim.outsideDiameterMm;
+    values.nominalThickness = dim.nominalWallMm;
+    values.millTolerancePercent = 12.5;
+    inputUnits.outsideDiameter = 'mm';
+    inputUnits.nominalThickness = 'mm';
+    notes.push(`${dim.dimensionStandard} NPS ${dim.nps} ${dim.schedule}`);
+  }
+  if (presetId) {
+    const mat = lookupUg28MaterialPreset(presetId);
+    if (!mat) return { ok: false, message: `Unknown UG-28 material preset: ${presetId}` };
+    Object.assign(values, {
+      materialClass: mat.materialClass,
+      elasticModulus: mat.elasticModulus,
+      allowableStress: mat.allowableStress,
+      yieldStress: mat.yieldStress,
+      tensileStrength: mat.tensileStrength,
+    });
+    Object.assign(inputUnits, { elasticModulus: 'MPa', allowableStress: 'MPa', yieldStress: 'MPa', tensileStrength: 'MPa' });
+    notes.push(mat.label);
+  }
+  return { ok: true, values, inputUnits, metadata: { source: notes.join(' · ') || 'UG-28 catalog', disclaimer: 'UI convenience lookup only.' } };
+}
+
+function applyReliefFluid(id, fluidId, values, inputUnits, notes) {
+  if (!fluidId) return;
+  if (id === 'RELIEF.GAS.REACTION_FORCE') {
+    const f = lookupReliefGasPreset(fluidId);
+    if (!f) return;
+    Object.assign(values, { specificHeatRatio: f.k, molecularWeight: f.mw, reliefTemperature: f.tempC });
+    inputUnits.reliefTemperature = 'C';
+    notes.push(f.label);
+  } else {
+    const f = lookupReliefLiquidPreset(fluidId);
+    if (!f) return;
+    values.density = f.densityKgM3;
+    inputUnits.density = 'kg/m3';
+    notes.push(f.label);
+  }
+}
+
+function resolveReliefPrefill(id, { orificeLetter, nps, schedule, fluidId }) {
+  const values = {};
+  const inputUnits = {};
+  const notes = [];
+  if (orificeLetter) {
+    const orf = lookupApi526Orifice(orificeLetter);
+    if (!orf) return { ok: false, message: `Unknown API 526 orifice ${orificeLetter}` };
+    const areaKey = id === 'RELIEF.GAS.REACTION_FORCE' ? 'closedSystemFlowArea' : 'selectedOrificeArea';
+    values[areaKey] = orf.areaIn2;
+    inputUnits[areaKey] = 'in2';
+    notes.push(`API 526 Orifice ${orf.letter} (${orf.areaIn2} in²)`);
+  }
+  if (nps && schedule && id === 'RELIEF.GAS.REACTION_FORCE') {
+    const dim = lookupPipeDimensions(nps, schedule);
+    if (dim) {
+      values.dischargeExitArea = Number(dim.flowAreaMm2.toFixed(2));
+      inputUnits.dischargeExitArea = 'mm2';
+      notes.push(`Exit tailpipe NPS ${dim.nps} ${dim.schedule} (ID ${dim.insideDiameterMm.toFixed(1)} mm)`);
+    }
+  }
+  applyReliefFluid(id, fluidId, values, inputUnits, notes);
+  return { ok: true, values, inputUnits, metadata: { source: notes.join(' · ') || 'API 526 / Fluid catalog', disclaimer: 'UI convenience lookup only.' } };
+}
+
+function resolveFlangePrefill(id, sel) {
+  if (id === 'FLANGE.RATED_LOAD.UG44B') {
+    const f = lookupUg44Flange(sel.pressureClass, sel.nps);
+    if (!f) return { ok: false, message: `Class #${sel.pressureClass} NPS ${sel.nps} not in UG-44 Rev.3 table.` };
+    return { ok: true, values: { ratedPressure: f.ratedPressure, gasketReactionDiameter: f.gasketReactionDiameter, momentFactor: f.momentFactor }, inputUnits: f.units, metadata: { source: `B16.5 / Rev.3 #${f.pressureClass} NPS ${f.nps}`, disclaimer: 'Workbook-derived lookup; verify project rating.' } };
+  }
+  if (id === 'FLANGE.GRE.CHECK') {
+    const p = lookupGrePreset(sel.presetId);
+    if (!p) return { ok: false, message: `Unknown GRE preset ${sel.presetId}` };
+    const { id: _id, label, ...rest } = p;
+    return { ok: true, values: { ...rest, meanGasketDiameter: Number((rest.meanGasketDiameter * 1000).toFixed(1)), flangeRating: rest.flangeRating / 1e5 }, inputUnits: { meanGasketDiameter: 'mm', flangeRating: 'bar' }, metadata: { source: label, disclaimer: 'GRE reference preset.' } };
+  }
+  const j = lookupNc3658Preset(sel.presetId);
+  if (!j) return { ok: false, message: `Unknown NC-3658.3 preset ${sel.presetId}` };
+  const { id: _id, label, ...values } = j;
+  return { ok: true, values, inputUnits: { boltCircleDiameter: 'mm', boltRootArea: 'mm2', flangeYieldStrength: 'MPa', boltingAllowableAt38C: 'MPa', ratedPressure: 'MPa' }, activeModes: { boltEntry: 'COUNT_TIMES_AREA' }, clearKeys: ['totalBoltRootArea'], metadata: { source: label, disclaimer: 'NC-3658.3 reference preset.' } };
+}
+
+export function resolveCatalogPrefill(calculationId, selection = {}) {
+  if (selection.starterSeed) return getStarterSeedForDefinition(calculationId) ?? { ok: false, message: 'No starter seed defined.' };
+  if (calculationId === 'PIPE.BRANCH.REINFORCEMENT') return resolveBranchPrefill(selection);
+  if (calculationId === 'PIPE.EXTERNAL_PRESSURE.CHECK') return resolveExternalPressurePrefill(selection);
+  if (calculationId === 'RELIEF.GAS.REACTION_FORCE' || calculationId === 'RELIEF.LIQUID.REACTION_FORCE') return resolveReliefPrefill(calculationId, selection);
+  if (calculationId.startsWith('FLANGE.')) return resolveFlangePrefill(calculationId, selection);
+  const equipList = EQUIP_LAYOUT_PRESETS[calculationId];
+  if (equipList) {
+    const match = equipList.find((x) => x.id === selection.presetId);
+    return match
+      ? { ok: true, values: { ...match.values }, inputUnits: {}, clearKeys: match.clearKeys ?? [], metadata: { source: match.label, disclaimer: 'Equipment orientation preset.' } }
+      : { ok: false, message: `Unknown layout preset ${selection.presetId}` };
+  }
+  return { ok: false, message: `No catalog selector available for ${calculationId}` };
+}

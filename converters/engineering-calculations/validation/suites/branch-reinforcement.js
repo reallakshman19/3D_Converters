@@ -27,6 +27,7 @@ function inScopeCase(item) {
     label: `${filled ? 'Filled case' : 'Recalculated row'} ${item.id}: ${describe(item)}`,
     basis: 'WORKBOOK',
     source: filled ? 'branch-filled' : 'branch-recalculated',
+    workbookRaw: item.workbookInputs ?? null,
     request: { inputs: item.inputs },
     checks: [
       ...COMPARED.map(([key, field, label, unit]) => ({ label, unit, expected: item.expected[key], actual: domain(field), tolerance: 1e-9 })),
@@ -42,6 +43,7 @@ function refusalCase(item) {
     basis: 'REFUSAL',
     source: 'branch-recalculated',
     note: 'The workbook computes this row with no guard; B31.3 304.3.1(b) needs Db/Dh < 0.5 when Dh/Th ≥ 100.',
+    workbookRaw: item.workbookInputs ?? null,
     request: { inputs: item.inputs },
     expectFailure: { code: 'OUTSIDE_METHOD_SCOPE' },
   };

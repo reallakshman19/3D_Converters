@@ -28,13 +28,45 @@ export function createValidationReportLoader({ calculate, onSettled, loadFixture
   };
 }
 
-export function downloadValidationReport(report, doc = document) {
-  if (!report) return;
-  const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+function triggerBlobDownload(content, mimeType, fileName, doc = document) {
+  const blob = new Blob([content], { type: mimeType });
   const url = URL.createObjectURL(blob);
   const link = doc.createElement('a');
   link.href = url;
-  link.download = `${report.calculationId.toLowerCase()}.validation-report.json`;
+  link.download = fileName;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 0);
+}
+
+export function downloadValidationReport(report, doc = document) {
+  if (!report) return;
+  triggerBlobDownload(JSON.stringify(report, null, 2), 'application/json', `${report.calculationId.toLowerCase()}.validation-report.json`, doc);
+}
+
+function csvCell(v) {
+  const s = String(v ?? '').replace(/"/g, '""');
+  return /[",\r\n]/.test(s) ? `"${s}"` : s;
+}
+
+export function downloadValidationCsv(report, doc = document) {
+  if (!report) return;
+  const header = ['CaseId', 'CaseLabel', 'Basis', 'Source', 'Check', 'Expected', 'Computed', 'Unit', 'Deviation', 'Tolerance', 'Status'];
+  const lines = [header.join(',')];
+  for (const c of report.cases ?? []) {
+    for (const r of c.rows ?? []) {
+      lines.push([c.id, c.label, c.basis, c.sourceId, r.label, r.expected, r.computed, r.unit ?? '', r.deviation ?? '', r.tolerance ?? '', r.pass ? 'PASS' : 'FAIL'].map(csvCell).join(','));
+    }
+  }
+  triggerBlobDownload(lines.join('\r\n'), 'text/csv;charset=utf-8', `${report.calculationId.toLowerCase()}.validation-ledger.csv`, doc);
+}
+
+export function printValidationReport(report, win = globalThis.window) {
+  if (!report || typeof win?.open !== 'function') return false;
+  const w = win.open('', '_blank', 'width=1100,height=800');
+  if (!w?.document) return false;
+  const rows = (report.cases ?? []).map((c) => `<tr><td>${c.id}</td><td>${c.label}</td><td>${c.basis}</td><td>${c.status}</td><td>${c.rows.map((r) => `${r.label}: exp=${r.expected}, comp=${r.computed} (${r.pass ? 'PASS' : 'FAIL'})`).join('<br>')}</td></tr>`).join('');
+  w.document.write(`<!doctype html><html><head><title>${report.title} — Validation Ledger</title><style>body{font-family:system-ui,sans-serif;padding:20px;color:#111}table{border-collapse:collapse;width:100%;font-size:12px}th,td{border:1px solid #ccc;padding:6px;text-align:left;vertical-align:top}</style></head><body><h1>${report.title}</h1><p>${report.summaryText}</p><p><strong>Status:</strong> ${report.status} (${report.summary.passedCases}/${report.summary.cases} cases)</p><table><thead><tr><th>ID</th><th>Case</th><th>Basis</th><th>Status</th><th>Checks (Expected vs Computed)</th></tr></thead><tbody>${rows}</tbody></table></body></html>`);
+  w.document.close();
+  w.print?.();
+  return true;
 }

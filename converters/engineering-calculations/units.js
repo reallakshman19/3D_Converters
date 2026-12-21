@@ -81,6 +81,12 @@ function convertTemperature(value, fromUnit, toUnit) {
   throw unsupported(fromUnit, toUnit, 'temperature');
 }
 
+export function listQuantityUnits(quantity) {
+  if (quantity === 'temperature') return ['C', 'F', 'K', 'R'];
+  const map = LINEAR_UNITS[quantity];
+  return map ? Object.keys(map) : [];
+}
+
 export function normalizeEngineeringUnit(quantity, unit) {
   if (quantity === 'temperature') {
     const key = String(unit ?? '').trim().toUpperCase();
