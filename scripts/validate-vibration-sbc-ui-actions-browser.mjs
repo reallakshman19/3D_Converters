@@ -69,6 +69,7 @@ async function openPromotedSbcConsole(page, baseUrl, receipt) {
   await setValue(page.locator('[data-qualification-mode]'), 'screening');
   await click(page.locator('[data-action="validate"]'));
   assert.equal(await page.locator('[data-action="calculate"]').isDisabled(), false);
+  await page.locator('[data-sbc-workspace-host] [data-vi-sbc-workspace-type="TYPE_1"]').waitFor({ state: 'visible', timeout: TIMEOUT });
   const body = await page.locator('.engineering-console-main').innerText();
   assert.match(body, /SCREENING/u);
   const buttons = await page.locator('[data-sbc-workspace-host] button').evaluateAll((els) => (
