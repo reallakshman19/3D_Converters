@@ -3,6 +3,8 @@ import {
   listCatalogSelectors,
 } from '../converters/engineering-calculations/index.js';
 import { esc } from './engineering-calculation-console-sections.js';
+import { renderPipingClassControl } from './engineering-console-piping-class-control.js';
+import { renderWeightComponentControl } from './engineering-console-weight-control.js';
 
 const CATEGORY_ORDER = Object.freeze(['ALL', 'PIPE', 'RELIEF', 'EQUIP', 'FLANGE', 'VIB', 'HAZARD', 'SUPPORT', 'ESTIMATION']);
 const CATEGORY_SHORT = Object.freeze({
@@ -69,7 +71,7 @@ function materialTempControl(sel, state) {
       <select class="engineering-console-select" data-catalog-param="materialId" aria-label="B31.3 Material">${mats}</select>
       <select class="engineering-console-select" data-catalog-param="manufacturingRoute" aria-label="Manufacturing Route">${routes}</select>
       <select class="engineering-console-select" data-catalog-param="temperatureC" aria-label="Design Temperature">${temps}</select>
-      <select class="engineering-console-select" data-catalog-param="role" aria-label="Apply material to">${roleOpts}</select>
+      ${sel.roleSelect === false ? '' : `<select class="engineering-console-select" data-catalog-param="role" aria-label="Apply material to">${roleOpts}</select>`}
       <button type="button" class="engineering-console-btn secondary" data-action="apply-catalog" data-catalog-role="b313Material">Apply</button>
     </div>
   </div>`;
@@ -91,6 +93,8 @@ function genericOptionControl(sel) {
 }
 
 function renderSelectorGroup(sel, state) {
+  if (sel.key === 'pipingClass') return renderPipingClassControl(sel, state);
+  if (sel.key === 'weightComponent') return renderWeightComponentControl(sel);
   if (sel.sizes) return sizeScheduleControls(sel.key, sel.label, sel.sizes);
   if (sel.materials) return materialTempControl(sel, state);
   return genericOptionControl(sel);
@@ -112,7 +116,7 @@ function renderBenchmarkPicker(definitionId, validationReport) {
 }
 
 export function renderPrefillBar(definition, state, validationEntry = null) {
-  const selectors = listCatalogSelectors(definition.id);
+  const selectors = listCatalogSelectors(definition.id, state?.catalogSelections ?? {});
   const seed = getStarterSeedForDefinition(definition.id);
   if (!selectors.length && !seed && !validationEntry) return '';
   const seedTitle = seed ? `Fill every input with example values from ${seed.metadata?.source ?? 'the benchmark catalog'}. They are not defaults: check each value against your datasheet.` : '';

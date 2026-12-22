@@ -1,11 +1,5 @@
-import {
-  listPipeSizes,
-  listB313Materials,
-  lookupPipeDimensions,
-  resolveB313UiPrefill,
-  UG28_MATERIAL_PRESETS,
-  lookupUg28MaterialPreset,
-} from './pipe-catalog.js';
+import { listPipeSizes, listB313Materials, lookupPipeDimensions, resolveB313UiPrefill, UG28_MATERIAL_PRESETS, lookupUg28MaterialPreset } from './pipe-catalog.js';
+import { B313_PREFILL_CALC_IDS, listB313PrefillSelectors, resolveB313Prefill } from './b313-prefill.js';
 import {
   API_526_ORIFICES,
   RELIEF_GAS_PRESETS,
@@ -84,6 +78,7 @@ function flangeSelectors(id) {
 export function listCatalogSelectors(calculationId) {
   if (calculationId === 'PIPE.BRANCH.REINFORCEMENT') return branchSelectors();
   if (calculationId === 'PIPE.EXTERNAL_PRESSURE.CHECK') return externalPressureSelectors();
+  if (B313_PREFILL_CALC_IDS.includes(calculationId)) return listB313PrefillSelectors(calculationId);
   if (calculationId === 'RELIEF.GAS.REACTION_FORCE') return reliefGasSelectors();
   if (calculationId === 'RELIEF.LIQUID.REACTION_FORCE') return reliefLiquidSelectors();
   if (calculationId.startsWith('FLANGE.')) return flangeSelectors(calculationId);
@@ -282,6 +277,7 @@ export function resolveCatalogPrefill(calculationId, selection = {}) {
   if (selection.starterSeed) return getStarterSeedForDefinition(calculationId) ?? { ok: false, message: 'No starter seed defined.' };
   if (calculationId === 'PIPE.BRANCH.REINFORCEMENT') return resolveBranchPrefill(selection);
   if (calculationId === 'PIPE.EXTERNAL_PRESSURE.CHECK') return resolveExternalPressurePrefill(selection);
+  if (B313_PREFILL_CALC_IDS.includes(calculationId)) return resolveB313Prefill(calculationId, selection);
   if (calculationId === 'RELIEF.GAS.REACTION_FORCE' || calculationId === 'RELIEF.LIQUID.REACTION_FORCE') return resolveReliefPrefill(calculationId, selection);
   if (calculationId.startsWith('FLANGE.')) return resolveFlangePrefill(calculationId, selection);
   if (calculationId === 'VIB.FIV.FLOW_TURBULENCE') return resolveFitPipePrefill(selection);
