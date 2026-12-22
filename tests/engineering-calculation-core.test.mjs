@@ -133,7 +133,6 @@ test('qualification-gated placeholders remain blocked while AIV is active screen
 
   for (const id of [
     'PIPE.SHELL_INDENTATION',
-    'VIB.CAVITATION.FLASHING',
     'SUPPORT.TRUNNION.LOCAL_STRESS',
     'SUPPORT.WELDED_SHOE.CHECK',
   ]) assert(blockedIds.has(id), `Expected blocked catalogue ID ${id}`);
@@ -143,6 +142,7 @@ test('qualification-gated placeholders remain blocked while AIV is active screen
   assert.equal(blockedIds.has('VIB.SBC.SMALL_BORE'), false);
   assert.equal(blockedIds.has('VIB.SLUG.TIME_HISTORY'), false);
   assert.equal(blockedIds.has('HAZARD.BLAST.SCREENING'), false);
+  assert.equal(blockedIds.has('VIB.CAVITATION.FLASHING'), false);
   assert.equal(blockedIds.has('FLANGE.GRE.CHECK'), false);
   assert.equal(blockedIds.has('EQUIP.NEMA_SM23.LOAD_CHECK'), false);
   assert.equal(blockedIds.has('EQUIP.API617.LOAD_CHECK'), false);
@@ -159,7 +159,7 @@ test('qualification-gated placeholders remain blocked while AIV is active screen
 
 test('blocked method states fail closed before numerical output', () => {
   const blocked = calculateEngineering({
-    calculationId: 'VIB.CAVITATION.FLASHING',
+    calculationId: 'SUPPORT.TRUNNION.LOCAL_STRESS',
     inputs: { madeUp: 1 },
   });
   assert.equal(blocked.ok, false);
@@ -367,7 +367,7 @@ test('batch execution preserves result isolation and immutability with a genuine
     requests: [
       { calculationId: 'PIPE.B313.THICKNESS', inputs: B313_BENCHMARK_INPUT },
       { calculationId: 'ESTIMATION.WEIGHT.EMPIRICAL', inputs: empiricalInput },
-      { calculationId: 'VIB.CAVITATION.FLASHING', inputs: {} },
+      { calculationId: 'SUPPORT.TRUNNION.LOCAL_STRESS', inputs: {} },
     ],
   });
   assert.equal(batch.ok, false);
@@ -386,7 +386,7 @@ test('mixed batch preserves benchmark FIT, successful empirical, and blocked mec
     requests: [
       fitGasRequest('benchmark'),
       { calculationId: 'ESTIMATION.WEIGHT.EMPIRICAL', inputs: empiricalInput },
-      { calculationId: 'VIB.CAVITATION.FLASHING', inputs: {} },
+      { calculationId: 'SUPPORT.TRUNNION.LOCAL_STRESS', inputs: {} },
     ],
   });
   assert.equal(batch.ok, false);
