@@ -14,7 +14,7 @@ function fmtVal(v) {
 
 function summarizeArray(arr) {
   return `${arr.length} items: ${arr.slice(0, 3).map((item) => (
-    item?.id || (item?.node ? `#${item.node}` : null) || `NPS ${item?.nominalSizeIn ?? item?.nps ?? item?.nominalDiameterMm ?? '?'}`
+    item?.id || (item?.node ? `#${item.node}` : null) || (item?.bendAngleDeg ? `bend ${item.bendNo ?? '?'} (${item.bendAngleDeg} deg)` : null) || `NPS ${item?.nominalSizeIn ?? item?.nps ?? item?.nominalDiameterMm ?? '?'}`
   )).join(', ')}${arr.length > 3 ? ', …' : ''}`;
 }
 
@@ -165,6 +165,23 @@ function sbcAnalysis(o = {}, i = {}) {
   return steps;
 }
 
+function slugAnalysis(o = {}, i = {}) {
+  if (o.mode === 'SINGLE_ELBOW_MOMENTUM') {
+    return [
+      step('Ka / Kp', 'Ka = 2 DLF sin^2(theta/2); Kp = 2 DLF sin(theta/2) cos(theta/2)', `${fmtVal(i.ka)} / ${fmtVal(i.kp)}`, ''),
+      step('Fx / Fy / resultant', 'F = rho A v^2 K, A = pi d^2 / 4', `${fmtVal(o.fxKn)} / ${fmtVal(o.fyKn)} / ${fmtVal(o.maxTotalForceKn)}`, 'kN'),
+    ];
+  }
+  const b = i.bends?.[0] ?? {};
+  const env = i.sdofEnvelope;
+  return [
+    step('Bend force W (bend 1)', 'W = 2 rho A v^2 sin(theta/2); v and L follow continuity at each size', b.totalForceN, 'N'),
+    step('Ramp / full-load time (bend 1)', 'ramp = arc / v; full = L / v - ramp (0 if negative)', `${fmtVal(b.rampTimeMs)} / ${fmtVal(b.fullLoadTimeMs)}`, 'ms'),
+    step('Largest bend force / load train length', `${fmtVal(o.bendCount)} bends; next bend starts after the straight between tangents / v`, `${fmtVal(o.maxTotalForceKn)} kN / ${fmtVal(o.totalDurationMs)} ms`, ''),
+    step('Dynamic load factor', env ? `SDOF response to the trapezoid, governing bend ${env.bendNo}` : 'Not run (no natural frequency)', env ? `${fmtVal(env.dlfMax)} (td/Tn ${fmtVal(env.ratioTdToTn)})` : '—', ''),
+  ];
+}
+
 const ANALYZERS = Object.freeze({
   'PIPE.BRANCH.REINFORCEMENT': (o, i) => branchAnalysis(o, i),
   'PIPE.EXTERNAL_PRESSURE.CHECK': (o, i) => externalPressureAnalysis(o, i),
@@ -179,6 +196,7 @@ const ANALYZERS = Object.freeze({
   'VIB.FIV.FLOW_TURBULENCE': (o, i) => fitAnalysis(o, i),
   'VIB.SURGE.MOMENTUM': (o, i) => surgeAnalysis(o, i),
   'VIB.SBC.SMALL_BORE': (o, i) => sbcAnalysis(o, i),
+  'VIB.SLUG.TIME_HISTORY': (o, i) => slugAnalysis(o, i),
 });
 
 export function buildCaseLedgerDetails(calculationId, testCase, result) {

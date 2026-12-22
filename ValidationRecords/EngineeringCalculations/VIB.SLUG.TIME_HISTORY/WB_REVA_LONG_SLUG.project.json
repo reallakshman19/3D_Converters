@@ -1,0 +1,359 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.SLUG.TIME_HISTORY",
+  "caseId": "WB_REVA_LONG_SLUG",
+  "label": "Slugflow master Rev A, long slug (100.0 m), 7 bends on 8\" Sch 40",
+  "basis": "ORACLE",
+  "source": {
+    "label": "Slugflow Time History master, Rev A (workbook)",
+    "detail": "Values as transcribed into PR 494 (Benchmarks/VibrationSlug/slug-tha-benchmarks-v1.json); workbook not in the repo; re-derived by hand.",
+    "url": null
+  },
+  "note": "Sheet \"Time-History - Long Slug\". Times and W are shown as whole numbers, so they get half a unit.",
+  "request": {
+    "inputs": {
+      "mode": "TRAVELING_WAVE_THA",
+      "initialSlugVelocityMS": 86.9,
+      "baseOutsideDiameterMm": 219.1,
+      "baseWallThicknessMm": 8.18,
+      "slugDensityKgM3": 33.3,
+      "slugLengthM": 100,
+      "bends": [
+        {
+          "bendNo": 1,
+          "nodeNo": "120",
+          "outsideDiameterMm": 219.1,
+          "wallThicknessMm": 8.18,
+          "bendRadiusMm": 305,
+          "bendAngleDeg": 90
+        },
+        {
+          "bendNo": 2,
+          "nodeNo": "140",
+          "outsideDiameterMm": 219.1,
+          "wallThicknessMm": 8.18,
+          "bendRadiusMm": 305,
+          "bendAngleDeg": 90,
+          "tanToTanMm": 4255
+        },
+        {
+          "bendNo": 3,
+          "nodeNo": "240",
+          "outsideDiameterMm": 219.1,
+          "wallThicknessMm": 8.18,
+          "bendRadiusMm": 305,
+          "bendAngleDeg": 90,
+          "tanToTanMm": 22249
+        },
+        {
+          "bendNo": 4,
+          "nodeNo": "260",
+          "outsideDiameterMm": 219.1,
+          "wallThicknessMm": 8.18,
+          "bendRadiusMm": 305,
+          "bendAngleDeg": 90,
+          "tanToTanMm": 3343
+        },
+        {
+          "bendNo": 5,
+          "nodeNo": "270",
+          "outsideDiameterMm": 219.1,
+          "wallThicknessMm": 8.18,
+          "bendRadiusMm": 305,
+          "bendAngleDeg": 90,
+          "tanToTanMm": 3813
+        },
+        {
+          "bendNo": 6,
+          "nodeNo": "500",
+          "outsideDiameterMm": 219.1,
+          "wallThicknessMm": 8.18,
+          "bendRadiusMm": 305,
+          "bendAngleDeg": 45,
+          "tanToTanMm": 128512
+        },
+        {
+          "bendNo": 7,
+          "nodeNo": "520",
+          "outsideDiameterMm": 219.1,
+          "wallThicknessMm": 8.18,
+          "bendRadiusMm": 305,
+          "bendAngleDeg": 90,
+          "tanToTanMm": 1120
+        }
+      ]
+    },
+    "inputUnits": {
+      "initialSlugVelocityMS": "m/s",
+      "baseOutsideDiameterMm": "mm",
+      "baseWallThicknessMm": "mm",
+      "slugDensityKgM3": "kg/m3",
+      "slugLengthM": "m"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "Ramp time, bend 1 (arc / v)",
+      "unit": "ms",
+      "value": 6,
+      "tolerance": 0.08333333333333333,
+      "note": ""
+    },
+    {
+      "quantity": "Full-load time, bend 1 (L / v - ramp)",
+      "unit": "ms",
+      "value": 1145,
+      "tolerance": 0.0004366812227074236,
+      "note": ""
+    },
+    {
+      "quantity": "Force W, bend 1",
+      "unit": "N",
+      "value": 11481,
+      "tolerance": 0.00004355021339604564,
+      "note": "Shown as a whole number."
+    },
+    {
+      "quantity": "Component 1, bend 1",
+      "unit": "N",
+      "value": 8118.065519,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Component 2, bend 1",
+      "unit": "N",
+      "value": 8118.065519,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Load starts tn1, bend 1",
+      "unit": "ms",
+      "value": 0,
+      "tolerance": 0.5,
+      "note": ""
+    },
+    {
+      "quantity": "Load ends tn4, bend 1",
+      "unit": "ms",
+      "value": 1156,
+      "tolerance": 0.00043252595155709344,
+      "note": ""
+    },
+    {
+      "quantity": "Force W, bend 2",
+      "unit": "N",
+      "value": 11481,
+      "tolerance": 0.00004355021339604564,
+      "note": "Shown as a whole number."
+    },
+    {
+      "quantity": "Component 1, bend 2",
+      "unit": "N",
+      "value": 8118.065519,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Component 2, bend 2",
+      "unit": "N",
+      "value": 8118.065519,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Load starts tn1, bend 2",
+      "unit": "ms",
+      "value": 47,
+      "tolerance": 0.010638297872340425,
+      "note": ""
+    },
+    {
+      "quantity": "Load ends tn4, bend 2",
+      "unit": "ms",
+      "value": 1204,
+      "tolerance": 0.0004152823920265781,
+      "note": ""
+    },
+    {
+      "quantity": "Force W, bend 3",
+      "unit": "N",
+      "value": 11481,
+      "tolerance": 0.00004355021339604564,
+      "note": "Shown as a whole number."
+    },
+    {
+      "quantity": "Component 1, bend 3",
+      "unit": "N",
+      "value": 8118.065519,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Component 2, bend 3",
+      "unit": "N",
+      "value": 8118.065519,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Load starts tn1, bend 3",
+      "unit": "ms",
+      "value": 302,
+      "tolerance": 0.0016556291390728477,
+      "note": ""
+    },
+    {
+      "quantity": "Load ends tn4, bend 3",
+      "unit": "ms",
+      "value": 1458,
+      "tolerance": 0.0003429355281207133,
+      "note": ""
+    },
+    {
+      "quantity": "Force W, bend 4",
+      "unit": "N",
+      "value": 11481,
+      "tolerance": 0.00004355021339604564,
+      "note": "Shown as a whole number."
+    },
+    {
+      "quantity": "Component 1, bend 4",
+      "unit": "N",
+      "value": 8118.065519,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Component 2, bend 4",
+      "unit": "N",
+      "value": 8118.065519,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Load starts tn1, bend 4",
+      "unit": "ms",
+      "value": 339,
+      "tolerance": 0.0014749262536873156,
+      "note": ""
+    },
+    {
+      "quantity": "Load ends tn4, bend 4",
+      "unit": "ms",
+      "value": 1495,
+      "tolerance": 0.00033444816053511704,
+      "note": ""
+    },
+    {
+      "quantity": "Force W, bend 5",
+      "unit": "N",
+      "value": 11481,
+      "tolerance": 0.00004355021339604564,
+      "note": "Shown as a whole number."
+    },
+    {
+      "quantity": "Component 1, bend 5",
+      "unit": "N",
+      "value": 8118.065519,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Component 2, bend 5",
+      "unit": "N",
+      "value": 8118.065519,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Load starts tn1, bend 5",
+      "unit": "ms",
+      "value": 381,
+      "tolerance": 0.0013123359580052493,
+      "note": ""
+    },
+    {
+      "quantity": "Load ends tn4, bend 5",
+      "unit": "ms",
+      "value": 1538,
+      "tolerance": 0.00032509752925877764,
+      "note": ""
+    },
+    {
+      "quantity": "Force W, bend 6",
+      "unit": "N",
+      "value": 6213,
+      "tolerance": 0.00008047642040882022,
+      "note": "Shown as a whole number."
+    },
+    {
+      "quantity": "Component 1, bend 6",
+      "unit": "N",
+      "value": 5740.339179,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Component 2, bend 6",
+      "unit": "N",
+      "value": 2377.72634,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Load starts tn1, bend 6",
+      "unit": "ms",
+      "value": 1861,
+      "tolerance": 0.00026867275658248256,
+      "note": ""
+    },
+    {
+      "quantity": "Load ends tn4, bend 6",
+      "unit": "ms",
+      "value": 3014,
+      "tolerance": 0.00016589250165892502,
+      "note": ""
+    },
+    {
+      "quantity": "Force W, bend 7",
+      "unit": "N",
+      "value": 11481,
+      "tolerance": 0.00004355021339604564,
+      "note": "Shown as a whole number."
+    },
+    {
+      "quantity": "Component 1, bend 7",
+      "unit": "N",
+      "value": 8118.065519,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Component 2, bend 7",
+      "unit": "N",
+      "value": 8118.065519,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Load starts tn1, bend 7",
+      "unit": "ms",
+      "value": 1871,
+      "tolerance": 0.0002672367717797969,
+      "note": ""
+    },
+    {
+      "quantity": "Load ends tn4, bend 7",
+      "unit": "ms",
+      "value": 3028,
+      "tolerance": 0.00016512549537648613,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "8153c232",
+  "designAuthority": false
+}
