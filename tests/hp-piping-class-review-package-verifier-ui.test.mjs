@@ -13,10 +13,12 @@ test('verifier remains read-only with respect to HP project and review ledger st
 
 test('UI distinguishes v2 chain self-consistency from legacy v1 and identity authentication', () => {
   for (const token of [
-    'PACKAGE SELF-CONSISTENCY VERIFIED', 'v2 review entries form a verified SHA-256 hash chain', 'v1 review entries are not hash-chained or digitally signed',
-    'Reviewer/checker identity is user-declared', 'does not mean design-approved', 'v1 / v2', 'Ledger chain head', 'Entry hash',
+    'PACKAGE SELF-CONSISTENCY VERIFIED', 'V2 entry hashes and predecessor links are internally consistent', 'V1 entries are not hash-chained',
+    'Reviewer/checker identity is user-declared', 'does not prove actor authenticity, Code compliance, design approval or release authority',
+    'package v1 or v2', 'Chain head', 'Entry hash', 'FALSE / NOT PRESENT',
   ]) assert.ok(tab.includes(token), `missing verifier disclosure: ${token}`);
-  assert.match(verifier, /ledgerEntryCryptographicIntegrity: packageVerification\.ledgerEntryCryptographicIntegrity/);
+  assert.match(verifier, /ledgerEntryCryptographicIntegrity: 'NOT_AVAILABLE_V1'/);
+  assert.match(verifier, /'INTERNAL_HASH_CHAIN_CONSISTENCY_ONLY'/);
   assert.match(verifier, /reviewerIdentityAuthentication: 'NOT_AVAILABLE_USER_DECLARED'/);
   assert.match(verifier, /digitalSignature: false/); assert.match(verifier, /codeCompliance: false/); assert.match(verifier, /designAuthority: false/); assert.match(verifier, /releaseAuthority: false/);
 });
