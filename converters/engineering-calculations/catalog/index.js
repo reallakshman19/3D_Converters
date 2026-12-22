@@ -24,6 +24,9 @@ export { STARTER_SEEDS, getStarterSeedForDefinition } from './starter-seeds.js';
 export { listCatalogSelectors, resolveCatalogPrefill } from './selector-hub.js';
 export { FLUID_CALC_IDS } from './fluid-prefill.js';
 export { BOLT_CALC_IDS } from './bolt-prefill.js';
+export { MODULUS_CALC_IDS } from './modulus-prefill.js';
+export { formatC, listModulusGroups, lookupElasticModulus, setImportedModulusTable } from './elastic-modulus.js';
+export { MODULUS_CSV_TEMPLATE, parseModulusTable } from './elastic-modulus-import.js';
 export { BOLT_THREAD_SERIES, lookupBoltThread } from './bolt-threads.js';
 export { UNIVERSAL_GAS_CONSTANT, listGases, listLiquids, lookupGas, lookupLiquid } from './fluid-properties.js';
 export {
