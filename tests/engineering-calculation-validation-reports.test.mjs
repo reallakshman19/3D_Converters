@@ -36,6 +36,7 @@ const EXPECTED_CASES = Object.freeze({
   'VIB.SURGE.MOMENTUM': 8,
   'VIB.SBC.SMALL_BORE': 11,
   'VIB.SLUG.TIME_HISTORY': 11,
+  'HAZARD.BLAST.SCREENING': 14,
 });
 
 test('each finished calc listed has exactly one registered, runnable validation suite', () => {

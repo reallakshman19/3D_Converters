@@ -182,6 +182,14 @@ function slugAnalysis(o = {}, i = {}) {
   ];
 }
 
+function blastAnalysis(o = {}, i = {}) {
+  return [
+    step('Drag pressure', i.tableInterval ? `Table 3-1 between ${i.tableInterval[0].overpressureBar} and ${i.tableInterval[1].overpressureBar} bar` : 'From the basis you chose', o.dragPressureBar, 'bar'),
+    step('P (OD 300 mm or more) / P (OD under 300 mm)', '(overpressure + drag) x FDLF / drag x FDLF, bar to kPa x 100', `${fmtVal(i.pequivGe300Kpa)} / ${fmtVal(i.pequivLt300Kpa)}`, 'kPa'),
+    step('Wind shape factor Cw / line load', `Cw = Cd P / reference wind pressure; w = Cd P OD (${o.activeBranch === 'OD_LT_300MM' ? 'OD under 300 mm' : 'OD 300 mm or more'})`, `${fmtVal(o.windShapeFactorCw)} / ${fmtVal(o.lineLoadKnPerM)} kN/m`, ''),
+  ];
+}
+
 const ANALYZERS = Object.freeze({
   'PIPE.BRANCH.REINFORCEMENT': (o, i) => branchAnalysis(o, i),
   'PIPE.EXTERNAL_PRESSURE.CHECK': (o, i) => externalPressureAnalysis(o, i),
@@ -197,6 +205,7 @@ const ANALYZERS = Object.freeze({
   'VIB.SURGE.MOMENTUM': (o, i) => surgeAnalysis(o, i),
   'VIB.SBC.SMALL_BORE': (o, i) => sbcAnalysis(o, i),
   'VIB.SLUG.TIME_HISTORY': (o, i) => slugAnalysis(o, i),
+  'HAZARD.BLAST.SCREENING': (o, i) => blastAnalysis(o, i),
 });
 
 export function buildCaseLedgerDetails(calculationId, testCase, result) {
