@@ -1,0 +1,30 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.DEADLEG.PULSATION",
+  "caseId": "REFUSE_DIVIDED_SIDEBRANCH",
+  "label": "Refusal: the sidebranch divides",
+  "basis": "REFUSAL",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd Ed. (2008), T2.6 and Flowchart T2-4, printed pp. 57 and 58",
+    "detail": "Method source. Hand cases are worked from it outside the app.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {},
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Calculation refuses the input",
+      "unit": "",
+      "value": "INPUT_OUTSIDE_APPLICABILITY",
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": false,
+  "recordStatus": "PASS",
+  "testedRevision": "d56ee8d168ed57a863b0879c8fafe46b1da61d4a",
+  "designAuthority": false
+}

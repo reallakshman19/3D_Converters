@@ -1,0 +1,44 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.DEADLEG.PULSATION",
+  "caseId": "VERIDIAN_LINE_4",
+  "label": "Veridian line 4: 8 in recycle line",
+  "basis": "ORACLE",
+  "source": {
+    "label": "Energy-Institute-AVIFF---Worked-Examples.eit (Veridian)",
+    "detail": "fip and fip_data of lines 4 and 8, git blob aaf3afe2. LOF only, and the same EI example plant as D.2.2.",
+    "url": "https://github.com/reallakshman19/Common/tree/1b31aeb9c63bd075465ad696bb8c19cba471cfb6"
+  },
+  "note": "fip 1.00. Inputs as stored: main line 219.075 x 18.263 mm, sidebranch bore 182.55 mm, 53482 kg/h.",
+  "request": {
+    "inputs": {
+      "fluidPhase": "GAS",
+      "sidebranchGeometry": "SINGLE_LINE_TO_CLOSED_END",
+      "mainInsideDiameterMm": 182.549,
+      "branchInsideDiameterMm": 182.55,
+      "branchLengthM": 5.1,
+      "gasDensityKgM3": 62,
+      "flowBasis": "MASS_FLOW",
+      "massFlowKgS": 53482,
+      "dynamicViscosityPaS": 0.00002,
+      "soundSpeedBasis": "ENTERED",
+      "speedOfSoundMs": 456.4
+    },
+    "inputUnits": {
+      "massFlowKgS": "kg/h"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "Deadleg pulsation LOF",
+      "unit": "",
+      "value": 1,
+      "tolerance": 1e-12,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "d56ee8d168ed57a863b0879c8fafe46b1da61d4a",
+  "designAuthority": false
+}
