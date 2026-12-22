@@ -40,7 +40,7 @@ test('R4.2: every listed material, route and temperature fills S, E, W and Y wit
 test('R4.2: a pipe size fills OD, the provided wall and the named under-tolerance; pressure and allowances stay blank', () => {
   const r = resolveCatalogPrefill(THK, { nps: '6', schedule: '40' });
   assert.equal(r.ok, true);
-  assert.equal(r.values.outsideDiameter, 168);
+  assert.equal(r.values.outsideDiameter, 168.275, 'exact OD: 6.625 in x 25.4');
   assert.equal(r.values.providedNominalThickness, 7.112);
   assert.deepEqual(r.values.negativeMillTolerance, { basis: 'percent', value: 12.5 });
   assert.match(r.fieldSources.negativeMillTolerance, /12\.5 %/u);
@@ -55,7 +55,7 @@ test('R4.2: the prefilled thickness inputs give the hand value t = PD / 2(SEW + 
   delete inputs.providedNominalThickness;
   const out = calculateEngineering({ calculationId: THK, inputs, inputUnits: { ...size.inputUnits, ...mat.inputUnits, designPressure: 'MPa' } });
   assert.equal(out.ok, true, JSON.stringify(out.errors));
-  const hand = (5 * 168) / (2 * (137.8951 * 1 * 1 + 5 * 0.4));
+  const hand = (5 * 168.275) / (2 * (137.8951 * 1 * 1 + 5 * 0.4));
   assert.ok(Math.abs(out.outputs.pressureDesignThicknessMm - hand) < 1e-6, `${out.outputs.pressureDesignThicknessMm} vs ${hand}`);
 });
 
@@ -71,7 +71,7 @@ test('R4.2: material design gets material id, route and temperature, not factors
   assert.equal(strict.errors?.[0]?.code, 'B313_FACTOR_DATA_INCOMPLETE');
   const out = calculateEngineering({ calculationId: MAT, inputs, inputUnits, options: { qualificationMode: 'screening' } });
   assert.equal(out.ok, true, JSON.stringify(out.errors));
-  const hand = (5 * 168) / (2 * (137.8951 + 5 * 0.4));
+  const hand = (5 * 168.275) / (2 * (137.8951 + 5 * 0.4));
   assert.ok(Math.abs(out.outputs.requiredNominalThicknessMm - hand / (1 - 0.125)) < 1e-5, `${out.outputs.requiredNominalThicknessMm}`);
 });
 
