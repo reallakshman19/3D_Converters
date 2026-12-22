@@ -38,7 +38,7 @@ test('R9.1: class 11000 NPS 2 fills OD, wall, CA and the seamless under-toleranc
   setPipingClassRows(ROWS);
   const r = resolveCatalogPrefill('PIPE.B313.THICKNESS', { pipingClass: '11000', nps: '2' });
   assert.equal(r.ok, true, r.message);
-  assert.equal(r.values.outsideDiameter, 60, 'the pipe master holds whole-mm ODs');
+  assert.equal(r.values.outsideDiameter, 60.325, 'exact OD: 2.375 in x 25.4');
   assert.equal(r.values.providedNominalThickness, 3.9116);
   assert.equal(r.values.corrosionAllowance, 1);
   assert.deepEqual(r.values.negativeMillTolerance, { basis: 'percent', value: 12.5 });
@@ -84,14 +84,14 @@ test('R9.1: class geometry plus a material pick runs B31.3 thickness to the hand
   delete inputs.providedNominalThickness;
   const out = calculateEngineering({ calculationId: 'PIPE.B313.THICKNESS', inputs, inputUnits: { ...cls.inputUnits, ...mat.inputUnits, designPressure: 'MPa' } });
   assert.equal(out.ok, true, JSON.stringify(out.errors));
-  const t = (5 * 60) / (2 * (137.8951 + 5 * 0.4));
+  const t = (5 * 60.325) / (2 * (137.8951 + 5 * 0.4));
   assert.ok(Math.abs(out.outputs.pressureDesignThicknessMm - t) < 1e-5);
 });
 
 test('R9.1: slug gets the bore from the class wall, blast gets the OD only', () => {
   setPipingClassRows(ROWS);
   const slug = resolveCatalogPrefill('VIB.SLUG.TIME_HISTORY', { pipingClass: '11000', nps: '2' });
-  assert.equal(slug.values.insideDiameterMm, Number((60 - 2 * 3.9116).toFixed(4)));
+  assert.equal(slug.values.insideDiameterMm, Number((60.325 - 2 * 3.9116).toFixed(4)));
   const blast = resolveCatalogPrefill('HAZARD.BLAST.SCREENING', { pipingClass: '11000', nps: '2' });
   assert.deepEqual(Object.keys(blast.values), ['pipeOutsideDiameterMm']);
 });

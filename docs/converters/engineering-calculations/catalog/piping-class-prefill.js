@@ -2,7 +2,7 @@
 // the project piping class master gives the schedule, wall, material, rating and corrosion
 // allowance, and the pipe master gives the outside diameter. Every filled value names the
 // class row it came from. The master is large (about 2.4 MB), so the page loads it on demand.
-import { listPipeSizes, lookupPipeDimensions } from './pipe-catalog.js';
+import { exactOutsideDiameter, lookupPipeDimensions } from './pipe-catalog.js';
 import { B313_MATERIAL_FACTOR_MASTER } from '../../b313-material-factors/index.js';
 import { MILL_TOLERANCE_SOURCE, addFieldSources } from './basis-prefill.js';
 
@@ -74,8 +74,8 @@ const millToleranceApplies = (materialName) => /^ASTM A(106|53|333)-/u.test(mate
 function outsideDiameterFor(nps, schedule) {
   const dim = lookupPipeDimensions(nps, schedule);
   if (dim) return { od: dim.outsideDiameterMm, source: `${dim.dimensionStandard} NPS ${dim.nps}, from the project pipe master ${dim.source}` };
-  const size = listPipeSizes().find((s) => Number(s.nps) === Number(nps));
-  return size ? { od: size.outsideDiameterMm, source: `NPS ${size.nps} outside diameter, from the project pipe master` } : null;
+  const od = exactOutsideDiameter(nps);
+  return od ? { od: od.mm, source: `NPS ${Number(nps)} outside diameter from the project pipe master (${od.source})` } : null;
 }
 
 function addValue(out, key, value, source, unit) {

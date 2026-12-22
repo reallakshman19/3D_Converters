@@ -1,5 +1,5 @@
 {
-  "lastId": 1377,
+  "lastId": 1379,
   "entries": [
     {
       "id": 1,
@@ -9639,6 +9639,20 @@
       "file": "tests/engineering-console-prefill.test.mjs",
       "context": "R9.1 branch reinforcement now lists the piping class picker first",
       "backupFile": "1377_tests_engineering_console_prefill_test_mjs.bak"
+    },
+    {
+      "id": 1378,
+      "timestamp": "2026-12-22 04:17:55",
+      "file": "converters/engineering-calculations/catalog/pipe-catalog.js",
+      "context": "R9.9 exact pipe ODs from the inch column",
+      "backupFile": "1378_converters_engineering_calculations_catalog_pipe_catalog_js.bak"
+    },
+    {
+      "id": 1379,
+      "timestamp": "2026-12-22 04:18:37",
+      "file": "tests/engineering-console-prefill.test.mjs",
+      "context": "R9.9 exact OD expectation",
+      "backupFile": "1379_tests_engineering_console_prefill_test_mjs.bak"
     }
   ]
 }

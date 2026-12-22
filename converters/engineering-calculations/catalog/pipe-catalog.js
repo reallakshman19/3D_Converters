@@ -51,11 +51,36 @@ export const UG28_MATERIAL_PRESETS = Object.freeze([
   }),
 ]);
 
+// R9.9: the pipe master's OD(mm) column is rounded to whole mm (NPS 6 reads 168). Its OD(in)
+// column holds the B36.10 inch values, so the exact OD is that value x 25.4. One inch value is
+// wrong: NPS 2 reads 1.9 in (the NPS 1-1/2 value), so it is corrected to the published 2.375 in.
+const OD_INCH_CORRECTIONS = Object.freeze({
+  2: { inches: 2.375, source: 'ASME B36.10 OD 2.375 in, as printed in NRC ADAMS ML12090A666 (https://www.nrc.gov/docs/ML1209/ML12090A666.pdf); the pipe master inch column reads 1.9' },
+});
+const exactOdCache = new Map();
+
+export function exactOutsideDiameter(nps) {
+  const key = String(Number(nps));
+  if (exactOdCache.has(key)) return exactOdCache.get(key);
+  const size = PIPE_WALL_MASTER_SIZE_ROWS.find((row) => row.nps === key);
+  if (!size) return null;
+  const fix = OD_INCH_CORRECTIONS[key];
+  const inches = fix ? fix.inches : size.outsideDiameterInSource;
+  const mm = Number((inches * 25.4).toFixed(3));
+  // The inch and whole-mm columns must agree to the mm rounding; if not, keep the mm value and say so.
+  const agrees = Math.abs(mm - size.outsideDiameterMm) <= 0.5;
+  const result = agrees
+    ? { mm, source: fix ? fix.source : `pipe master OD(in) ${inches} in x 25.4` }
+    : { mm: size.outsideDiameterMm, source: `pipe master OD(mm) column (its inch column disagrees: ${inches} in)` };
+  exactOdCache.set(key, result);
+  return result;
+}
+
 export function listPipeSizes() {
   return PIPE_WALL_MASTER_SIZE_ROWS.map((row) => ({
     nps: row.nps,
     dn: row.dn,
-    outsideDiameterMm: row.outsideDiameterMm,
+    outsideDiameterMm: exactOutsideDiameter(row.nps).mm,
     schedules: Object.keys(row.walls),
   }));
 }
@@ -67,7 +92,7 @@ export function listPipeSchedulesForNps(nps) {
     .map((row) => ({
       schedule: row.schedule,
       dimensionStandard: row.dimensionStandard,
-      outsideDiameterMm: row.outsideDiameterMm,
+      outsideDiameterMm: exactOutsideDiameter(row.nps).mm,
       nominalWallMm: row.nominalWallMm,
     }));
 }
@@ -79,18 +104,19 @@ export function lookupPipeDimensions(nps, schedule) {
     (row) => Number(row.nps) === npsNum && String(row.schedule).toUpperCase() === sch,
   );
   if (!match) return null;
-  const insideDiameterMm = Math.max(0.1, match.outsideDiameterMm - 2 * match.nominalWallMm);
+  const od = exactOutsideDiameter(match.nps);
+  const insideDiameterMm = Math.max(0.1, od.mm - 2 * match.nominalWallMm);
   const flowAreaMm2 = (Math.PI * insideDiameterMm ** 2) / 4;
   return {
     nps: match.nps,
     dn: match.dn,
     schedule: match.schedule,
     dimensionStandard: match.dimensionStandard,
-    outsideDiameterMm: match.outsideDiameterMm,
+    outsideDiameterMm: od.mm,
     nominalWallMm: match.nominalWallMm,
     insideDiameterMm,
     flowAreaMm2,
-    source: match.sourcePath,
+    source: `${match.sourcePath} (OD: ${od.source})`,
   };
 }
 
