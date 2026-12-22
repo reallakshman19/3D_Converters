@@ -1,5 +1,5 @@
 {
-  "lastId": 1402,
+  "lastId": 1404,
   "entries": [
     {
       "id": 1,
@@ -9775,41 +9775,55 @@
     },
     {
       "id": 1397,
+      "timestamp": "2026-12-22 09:14:05",
+      "file": "tabs/engineering-schematics/b313-schematic.js",
+      "context": "R9.5: allowances are required on main (owner decision 21 Dec)",
+      "backupFile": "1397_tabs_engineering_schematics_b313_schematic_js.bak"
+    },
+    {
+      "id": 1398,
+      "timestamp": "2026-12-22 09:14:06",
+      "file": "tests/engineering-pipe-bolt-weight-drawings.test.mjs",
+      "context": "R9.5: allowances are required on main (owner decision 21 Dec)",
+      "backupFile": "1398_tests_engineering_pipe_bolt_weight_drawings_test_mjs.bak"
+    },
+    {
+      "id": 1399,
       "timestamp": "2026-12-22 04:35:21",
       "file": "tabs/vibration-integrity-actions.js",
       "context": "R9.7 main-line LOF into SBC",
       "backupFile": "1388_tabs_vibration_integrity_actions_js.bak"
     },
     {
-      "id": 1398,
+      "id": 1400,
       "timestamp": "2026-12-22 04:35:21",
       "file": "tabs/vibration-aiv-screening-session.js",
       "context": "R9.7 main-line LOF into SBC",
       "backupFile": "1389_tabs_vibration_aiv_screening_session_js.bak"
     },
     {
-      "id": 1399,
+      "id": 1401,
       "timestamp": "2026-12-22 04:35:21",
       "file": "tabs/engineering-console-actions.js",
       "context": "R9.7 main-line LOF into SBC",
       "backupFile": "1390_tabs_engineering_console_actions_js.bak"
     },
     {
-      "id": 1400,
+      "id": 1402,
       "timestamp": "2026-12-22 04:35:21",
       "file": "tabs/engineering-console-datasheet-bar.js",
       "context": "R9.7 main-line LOF into SBC",
       "backupFile": "1391_tabs_engineering_console_datasheet_bar_js.bak"
     },
     {
-      "id": 1401,
+      "id": 1403,
       "timestamp": "2026-12-22 04:37:20",
       "file": "tabs/engineering-calculations-tab.js",
       "context": "R9.7 Calculate follows the run mode",
       "backupFile": "1392_tabs_engineering_calculations_tab_js.bak"
     },
     {
-      "id": 1402,
+      "id": 1404,
       "timestamp": "2026-12-22 04:37:58",
       "file": "tabs/engineering-console-plain-result.js",
       "context": "R9.7 SBC result line",

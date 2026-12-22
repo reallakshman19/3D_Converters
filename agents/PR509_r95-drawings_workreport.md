@@ -46,7 +46,7 @@ Empirical weight:
 ## Data gaps on these pages
 - Bolts: size, thread geometry and grade stresses (R9.6, another agent); nut factors and friction coefficients have no named source in the repo.
 - Empirical weight: component type, rating and size are typed on this branch. PR 508 (R4.3, another agent) adds their dropdowns; it is also based on PR 507 and shares only `.backups/log.json` with this PR.
-- B31.3: allowances still default to 0 here; PR 500 makes them required.
+- B31.3: the four allowances are required on main (owner decision, 21 Dec). The drawing shows "c = ?" and "Incomplete" until all four are entered.
 
 ## For the owner
 The six B31.3, bolt and weight calcs have no validation suite or record, so they do not meet the record standard. A repo test currently asserts that B31.3 thickness has none. My pick: a separate item with published worked examples, because it needs sources, not drawings.
