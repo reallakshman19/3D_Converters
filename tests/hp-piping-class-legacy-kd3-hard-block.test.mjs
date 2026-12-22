@@ -24,7 +24,8 @@ function element(id) {
     remove() { this.removed = true; },
     querySelector() { return null; },
     querySelectorAll() { return []; },
-    appendChild() {},
+    children: [],
+    appendChild(child) { this.children.push(child); },
   };
 }
 
@@ -107,6 +108,11 @@ test('runtime guard keeps selector choices external-only and design authority vi
   assert.match(status.label, /Review only/);
   assert.equal(context.HpFatigueAuthorityGuard.POLICY.canUseForDesignAuthority, false);
   assert.equal(context.HpFatigueAuthorityGuard.POLICY.codeCompliance, false);
+  const blockers = ids.get('blockingReasons').children;
+  assert.equal(blockers.length, 1);
+  assert.equal(blockers[0].dataset.nativeKd3Blocker, 'true');
+  assert.match(blockers[0].textContent, /Native CORE KD-3 is not qualified/);
+  assert.equal(ids.get('blockerCount').textContent, '1');
 });
 
 test('hard-block manifest is explicit for release auditing', () => {

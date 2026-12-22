@@ -49,13 +49,17 @@ test('native master runtime reads only the canonical master-store JSON path', ()
   assert.doesNotMatch(service, /NPS_OD_BORE_SCHEDULE_MASTER/);
 });
 
-test('workspace controller requires canonical custody for governed calculations', () => {
+test('workspace controller checks canonical custody for governed calculations and reports gaps as review advisories', () => {
   const controller = read('tabs/hp-piping-class-workspace-controller.js');
   assert.match(controller, /loadHpPipingClassMasterStore/);
   assert.match(controller, /bindGovernedBasis/);
   assert.match(controller, /validateHpPipingClassGovernedBasisCustody/);
-  assert.match(controller, /MASTER_STORE_CUSTODY_BLOCKED/);
-  assert.match(controller, /CALCULATION_BLOCKED_MASTER_STORE_CUSTODY/);
+  // PR673 (owner-authorised): custody gaps are advisory in the review path; design authority stays blocked.
+  assert.match(controller, /MASTER_STORE_NOT_LOADED/);
+  assert.match(controller, /GOVERNED_BASIS_CUSTODY_ADVISORY/);
+  assert.match(controller, /withWorkspaceAdvisories\(evaluated, custodyAdvisories\)/);
+  assert.match(controller, /must not be treated as design authority/);
+  assert.match(controller, /AUTHORITY_PROMOTION_BLOCKED/);
   assert.doesNotMatch(controller, /engineering-library-csv/);
   assert.doesNotMatch(controller, /HpEngineeringLibraryCore/);
 });

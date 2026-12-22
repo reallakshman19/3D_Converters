@@ -16,10 +16,10 @@ function pkg() {
     classBasis: { designPressureMpa: 20 },
     spectrum: { spectrumId: 'SPEC-1', designLifeYears: 20 },
     tables: {
-      products: { headers: productHeaders, rows: [['NPS4-S160','NPS 4',114.3,138,13.49,12.5,3,0,'END_OF_LIFE_EFFECTIVE',null,null,null]] },
-      states: { headers: stateHeaders, rows: [['LOW',2,40,40],['HIGH',20,80,80]] },
-      cycles: { headers: cycleHeaders, rows: [['C1','LOW','HIGH',500,25,'PRESSURE','OPS-1']] },
-      kd: [{ productId: 'NPS4-S160', headers: kdHeaders, rows: [['C1','BORE',null,70,10000]] }],
+      products: { headers: [...productHeaders], rows: [['NPS4-S160','NPS 4',114.3,138,13.49,12.5,3,0,'END_OF_LIFE_EFFECTIVE',null,null,null]] },
+      states: { headers: [...stateHeaders], rows: [['LOW',2,40,40],['HIGH',20,80,80]] },
+      cycles: { headers: [...cycleHeaders], rows: [['C1','LOW','HIGH',500,25,'PRESSURE','OPS-1']] },
+      kd: [{ productId: 'NPS4-S160', headers: [...kdHeaders], rows: [['C1','BORE',null,70,10000]] }],
     },
   };
 }
