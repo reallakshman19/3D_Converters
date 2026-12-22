@@ -3,7 +3,7 @@
   "benchmark": "Benchmarks/css/SYS-0010.xml",
   "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/136.0.7103.25 Safari/537.36",
   "hardwareConcurrency": 4,
-  "generatedAt": "2026-11-14T04:50:49.249Z",
+  "generatedAt": "2026-12-22T15:13:36.844Z",
   "cases": [
     {
       "name": "SYS0010_0_MASTERS",
@@ -20,48 +20,48 @@
       },
       "cold": {
         "samples": [
-          95.4,
-          65.3,
-          58,
-          56.7,
-          57.1
+          109.3,
+          72.2,
+          75.1,
+          68.8,
+          70.2
         ],
-        "minMs": 56.7,
-        "medianMs": 58,
-        "p95Ms": 95.4,
-        "maxMs": 95.4
+        "minMs": 68.8,
+        "medianMs": 72.2,
+        "p95Ms": 109.3,
+        "maxMs": 109.3
       },
       "semanticDomReuse": {
         "samples": [
-          88.5,
-          56.5,
-          54.9,
-          53.6,
-          53.7
+          73,
+          66.5,
+          71.1,
+          65.8,
+          65.2
         ],
-        "minMs": 53.6,
-        "medianMs": 54.9,
-        "p95Ms": 88.5,
-        "maxMs": 88.5
+        "minMs": 65.2,
+        "medianMs": 66.5,
+        "p95Ms": 73,
+        "maxMs": 73
       },
       "materialOnly": {
         "samples": [
-          0.3,
-          0,
-          0,
+          0.2,
+          0.1,
+          0.2,
           0.1,
           0.1
         ],
-        "minMs": 0,
+        "minMs": 0.1,
         "medianMs": 0.1,
-        "p95Ms": 0.3,
-        "maxMs": 0.3
+        "p95Ms": 0.2,
+        "maxMs": 0.2
       },
       "weightOnly": {
         "samples": [
           0.1,
           0,
-          0.1,
+          0,
           0,
           0
         ],
@@ -89,7 +89,7 @@
         "masterSheetToJsonMs": 0,
         "masterNormalizeMs": 0,
         "masterPersistMs": 0,
-        "sourceParseMs": 2.1999999999970896
+        "sourceParseMs": 2.1000000000058208
       },
       "lastRuntime": {
         "fullBuilds": 2,
@@ -117,47 +117,47 @@
       },
       "cold": {
         "samples": [
-          76,
-          68.4,
-          70.9
+          87.4,
+          77.1,
+          73.3
         ],
-        "minMs": 68.4,
-        "medianMs": 70.9,
-        "p95Ms": 76,
-        "maxMs": 76
+        "minMs": 73.3,
+        "medianMs": 77.1,
+        "p95Ms": 87.4,
+        "maxMs": 87.4
       },
       "semanticDomReuse": {
         "samples": [
-          68.9,
-          65.4,
-          62.3
+          79,
+          70.7,
+          76.4
         ],
-        "minMs": 62.3,
-        "medianMs": 65.4,
-        "p95Ms": 68.9,
-        "maxMs": 68.9
+        "minMs": 70.7,
+        "medianMs": 76.4,
+        "p95Ms": 79,
+        "maxMs": 79
       },
       "materialOnly": {
         "samples": [
-          4.4,
           4.3,
-          3.9
+          3.6,
+          3.5
         ],
-        "minMs": 3.9,
-        "medianMs": 4.3,
-        "p95Ms": 4.4,
-        "maxMs": 4.4
+        "minMs": 3.5,
+        "medianMs": 3.6,
+        "p95Ms": 4.3,
+        "maxMs": 4.3
       },
       "weightOnly": {
         "samples": [
-          1.2,
-          2.1,
-          1.4
+          1.1,
+          1.4,
+          1.1
         ],
-        "minMs": 1.2,
-        "medianMs": 1.4,
-        "p95Ms": 2.1,
-        "maxMs": 2.1
+        "minMs": 1.1,
+        "medianMs": 1.1,
+        "p95Ms": 1.4,
+        "maxMs": 1.4
       },
       "lastPerf": {
         "configParseCount": 0,
@@ -178,7 +178,7 @@
         "masterSheetToJsonMs": 0,
         "masterNormalizeMs": 0,
         "masterPersistMs": 0,
-        "sourceParseMs": 2.2000000000043656
+        "sourceParseMs": 2
       },
       "lastRuntime": {
         "fullBuilds": 2,
@@ -206,43 +206,43 @@
       },
       "cold": {
         "samples": [
-          92.4,
-          92.2
+          100.8,
+          100.4
         ],
-        "minMs": 92.2,
-        "medianMs": 92.3,
-        "p95Ms": 92.4,
-        "maxMs": 92.4
+        "minMs": 100.4,
+        "medianMs": 100.6,
+        "p95Ms": 100.8,
+        "maxMs": 100.8
       },
       "semanticDomReuse": {
         "samples": [
-          80.8,
-          77.7
+          89,
+          88.4
         ],
-        "minMs": 77.7,
-        "medianMs": 79.25,
-        "p95Ms": 80.8,
-        "maxMs": 80.8
+        "minMs": 88.4,
+        "medianMs": 88.7,
+        "p95Ms": 89,
+        "maxMs": 89
       },
       "materialOnly": {
         "samples": [
-          12.9,
-          12.8
+          13.2,
+          13.4
         ],
-        "minMs": 12.8,
-        "medianMs": 12.85,
-        "p95Ms": 12.9,
-        "maxMs": 12.9
+        "minMs": 13.2,
+        "medianMs": 13.3,
+        "p95Ms": 13.4,
+        "maxMs": 13.4
       },
       "weightOnly": {
         "samples": [
           4.5,
-          6.1
+          6.8
         ],
         "minMs": 4.5,
-        "medianMs": 5.3,
-        "p95Ms": 6.1,
-        "maxMs": 6.1
+        "medianMs": 5.65,
+        "p95Ms": 6.8,
+        "maxMs": 6.8
       },
       "lastPerf": {
         "configParseCount": 0,
@@ -263,7 +263,7 @@
         "masterSheetToJsonMs": 0,
         "masterNormalizeMs": 0,
         "masterPersistMs": 0,
-        "sourceParseMs": 2.2999999999956344
+        "sourceParseMs": 1.8000000000029104
       },
       "lastRuntime": {
         "fullBuilds": 2,
@@ -291,43 +291,43 @@
       },
       "cold": {
         "samples": [
-          176.3,
-          170.4
+          204,
+          200.1
         ],
-        "minMs": 170.4,
-        "medianMs": 173.35,
-        "p95Ms": 176.3,
-        "maxMs": 176.3
+        "minMs": 200.1,
+        "medianMs": 202.05,
+        "p95Ms": 204,
+        "maxMs": 204
       },
       "semanticDomReuse": {
         "samples": [
-          164.3,
-          162.9
+          192.7,
+          192.2
         ],
-        "minMs": 162.9,
-        "medianMs": 163.6,
-        "p95Ms": 164.3,
-        "maxMs": 164.3
+        "minMs": 192.2,
+        "medianMs": 192.45,
+        "p95Ms": 192.7,
+        "maxMs": 192.7
       },
       "materialOnly": {
         "samples": [
-          3.7,
-          2.9
+          2.9,
+          3
         ],
         "minMs": 2.9,
-        "medianMs": 3.3,
-        "p95Ms": 3.7,
-        "maxMs": 3.7
+        "medianMs": 2.95,
+        "p95Ms": 3,
+        "maxMs": 3
       },
       "weightOnly": {
         "samples": [
-          1.1,
-          1.1
+          1,
+          1.9
         ],
-        "minMs": 1.1,
-        "medianMs": 1.1,
-        "p95Ms": 1.1,
-        "maxMs": 1.1
+        "minMs": 1,
+        "medianMs": 1.45,
+        "p95Ms": 1.9,
+        "maxMs": 1.9
       },
       "lastPerf": {
         "configParseCount": 0,
@@ -348,7 +348,7 @@
         "masterSheetToJsonMs": 0,
         "masterNormalizeMs": 0,
         "masterPersistMs": 0,
-        "sourceParseMs": 5.600000000005821
+        "sourceParseMs": 4.5
       },
       "lastRuntime": {
         "fullBuilds": 2,

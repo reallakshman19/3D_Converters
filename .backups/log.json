@@ -1,5 +1,5 @@
 {
-  "lastId": 1459,
+  "lastId": 1520,
   "entries": [
     {
       "id": 1,
@@ -10178,6 +10178,468 @@
       "file": "tests/hp-piping-class-orchestrator-parity.test.mjs",
       "context": "Update stale fatigue calculation ID in HP orchestrator parity test",
       "backupFile": "1454_tests_hp_piping_class_orchestrator_parity_test_mjs.bak"
+    },
+    {
+      "id": 1455,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-776-validation.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1419__github_workflows_issue_776_validation_yml.bak"
+    },
+    {
+      "id": 1456,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-781-worker-weight-validation.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1420__github_workflows_issue_781_worker_weight_validation_yml.bak"
+    },
+    {
+      "id": 1457,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-836-c05-2-piping-class.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1421__github_workflows_issue_836_c05_2_piping_class_yml.bak"
+    },
+    {
+      "id": 1458,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-837-c05-3-mat-map.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1422__github_workflows_issue_837_c05_3_mat_map_yml.bak"
+    },
+    {
+      "id": 1459,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-841-c05-7-final-qualification.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1423__github_workflows_issue_841_c05_7_final_qualification_yml.bak"
+    },
+    {
+      "id": 1460,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-859-c05-4-5-valve-weight.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1424__github_workflows_issue_859_c05_4_5_valve_weight_yml.bak"
+    },
+    {
+      "id": 1461,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-860-c05-4-6-valve-weight-final.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1425__github_workflows_issue_860_c05_4_6_valve_weight_final_yml.bak"
+    },
+    {
+      "id": 1462,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-892-c05-6-1-three-master.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1426__github_workflows_issue_892_c05_6_1_three_master_yml.bak"
+    },
+    {
+      "id": 1463,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-893-c05-6-2-consumer-authority.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1427__github_workflows_issue_893_c05_6_2_consumer_authority_yml.bak"
+    },
+    {
+      "id": 1464,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-894-c05-6-3-dataset-scale.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1428__github_workflows_issue_894_c05_6_3_dataset_scale_yml.bak"
+    },
+    {
+      "id": 1465,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-895-c05-6-4-final-qualification.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1429__github_workflows_issue_895_c05_6_4_final_qualification_yml.bak"
+    },
+    {
+      "id": 1466,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-903-c06-3-topology-delta.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1430__github_workflows_issue_903_c06_3_topology_delta_yml.bak"
+    },
+    {
+      "id": 1467,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/issue-781-regex-master-evidence.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1466__github_workflows_issue_781_regex_master_evidence_yml.bak"
+    },
+    {
+      "id": 1468,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/issue-902-c06-2-combined-authority.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1467__github_workflows_issue_902_c06_2_combined_authority_yml.bak"
+    },
+    {
+      "id": 1469,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/issue-905-c06-5-final-qualification.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1468__github_workflows_issue_905_c06_5_final_qualification_yml.bak"
+    },
+    {
+      "id": 1470,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-1105-original-idb.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1469__github_workflows_lfj_1105_original_idb_yml.bak"
+    },
+    {
+      "id": 1471,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-1105-provisional-stage.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1470__github_workflows_lfj_1105_provisional_stage_yml.bak"
+    },
+    {
+      "id": 1472,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-1147-b0-06-page-integrity.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1471__github_workflows_lfj_1147_b0_06_page_integrity_yml.bak"
+    },
+    {
+      "id": 1473,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-1147-b0-07-head-fencing.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1472__github_workflows_lfj_1147_b0_07_head_fencing_yml.bak"
+    },
+    {
+      "id": 1474,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-1147-b0-consumer-projection.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1473__github_workflows_lfj_1147_b0_consumer_projection_yml.bak"
+    },
+    {
+      "id": 1475,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-1147-b0-query-experiment.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1474__github_workflows_lfj_1147_b0_query_experiment_yml.bak"
+    },
+    {
+      "id": 1476,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-1147-b0-sparse-experiment.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1475__github_workflows_lfj_1147_b0_sparse_experiment_yml.bak"
+    },
+    {
+      "id": 1477,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-1147-b0-xml-csv-parity.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1476__github_workflows_lfj_1147_b0_xml_csv_parity_yml.bak"
+    },
+    {
+      "id": 1478,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-226-o1-default-route.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1477__github_workflows_lfj_226_o1_default_route_yml.bak"
+    },
+    {
+      "id": 1479,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-226-o1-generated-capacity.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1478__github_workflows_lfj_226_o1_generated_capacity_yml.bak"
+    },
+    {
+      "id": 1480,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-226-o1-lifecycle.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1479__github_workflows_lfj_226_o1_lifecycle_yml.bak"
+    },
+    {
+      "id": 1481,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-226-o1-policy-boundaries.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1480__github_workflows_lfj_226_o1_policy_boundaries_yml.bak"
+    },
+    {
+      "id": 1482,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-226-o1-semantic-served.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1481__github_workflows_lfj_226_o1_semantic_served_yml.bak"
+    },
+    {
+      "id": 1483,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-226-o1-w10-asset-parity.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1482__github_workflows_lfj_226_o1_w10_asset_parity_yml.bak"
+    },
+    {
+      "id": 1484,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-226-o1-w11-scope-nc.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1483__github_workflows_lfj_226_o1_w11_scope_nc_yml.bak"
+    },
+    {
+      "id": 1485,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-226-o1-w15-joint-boundary.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1484__github_workflows_lfj_226_o1_w15_joint_boundary_yml.bak"
+    },
+    {
+      "id": 1486,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-226-o1-worker-intake.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1485__github_workflows_lfj_226_o1_worker_intake_yml.bak"
+    },
+    {
+      "id": 1487,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-r10-ports.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1486__github_workflows_lfj_r10_ports_yml.bak"
+    },
+    {
+      "id": 1488,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-v4-integrated-consumers.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1487__github_workflows_lfj_v4_integrated_consumers_yml.bak"
+    },
+    {
+      "id": 1489,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-v41-deploy.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1488__github_workflows_lfj_v41_deploy_yml.bak"
+    },
+    {
+      "id": 1490,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-v41-store.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1489__github_workflows_lfj_v41_store_yml.bak"
+    },
+    {
+      "id": 1491,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/vibration-mechanical-stage4-validation.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1490__github_workflows_vibration_mechanical_stage4_validation_yml.bak"
+    },
+    {
+      "id": 1492,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/vibration-roadmap-portability-audit.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1491__github_workflows_vibration_roadmap_portability_audit_yml.bak"
+    },
+    {
+      "id": 1493,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/vibration-roadmap-ui-regression.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1492__github_workflows_vibration_roadmap_ui_regression_yml.bak"
+    },
+    {
+      "id": 1494,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/vibration-roadmap-ui012-viewport-audit.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1493__github_workflows_vibration_roadmap_ui012_viewport_audit_yml.bak"
+    },
+    {
+      "id": 1495,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/xml-cii-229-combined-main-qa.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1494__github_workflows_xml_cii_229_combined_main_qa_yml.bak"
+    },
+    {
+      "id": 1496,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/xml-cii-229-lfj-progress.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1495__github_workflows_xml_cii_229_lfj_progress_yml.bak"
+    },
+    {
+      "id": 1497,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/xml-cii-229-p1b-source-badge-browser.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1496__github_workflows_xml_cii_229_p1b_source_badge_browser_yml.bak"
+    },
+    {
+      "id": 1498,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/xml-cii-229-p3a-preview-worker-authority.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1497__github_workflows_xml_cii_229_p3a_preview_worker_authority_yml.bak"
+    },
+    {
+      "id": 1499,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/xml-cii-229-p3b3-real-preview.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1498__github_workflows_xml_cii_229_p3b3_real_preview_yml.bak"
+    },
+    {
+      "id": 1500,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml-cii-229-r02-master-rows.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1499__github_workflows_xml_cii_229_r02_master_rows_yml.bak"
+    },
+    {
+      "id": 1501,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml-cii-229-weight-blank.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1500__github_workflows_xml_cii_229_weight_blank_yml.bak"
+    },
+    {
+      "id": 1502,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml-cii-browser-semantic-core-timing.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1501__github_workflows_xml_cii_browser_semantic_core_timing_yml.bak"
+    },
+    {
+      "id": 1503,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml-cii-preview-b2a-worker-rebuild.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1502__github_workflows_xml_cii_preview_b2a_worker_rebuild_yml.bak"
+    },
+    {
+      "id": 1504,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml-cii-preview-modeb-custody.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1503__github_workflows_xml_cii_preview_modeb_custody_yml.bak"
+    },
+    {
+      "id": 1505,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml-cii-preview-modeb-real-button.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1504__github_workflows_xml_cii_preview_modeb_real_button_yml.bak"
+    },
+    {
+      "id": 1506,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml-cii-preview-modeb-session.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1505__github_workflows_xml_cii_preview_modeb_session_yml.bak"
+    },
+    {
+      "id": 1507,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml-cii-preview-p0-red.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1506__github_workflows_xml_cii_preview_p0_red_yml.bak"
+    },
+    {
+      "id": 1508,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml-cii-preview-p22a-worker.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1507__github_workflows_xml_cii_preview_p22a_worker_yml.bak"
+    },
+    {
+      "id": 1509,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml-cii-preview-p22b-job-lifecycle.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1508__github_workflows_xml_cii_preview_p22b_job_lifecycle_yml.bak"
+    },
+    {
+      "id": 1510,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml-cii-preview-p3a-button.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1509__github_workflows_xml_cii_preview_p3a_button_yml.bak"
+    },
+    {
+      "id": 1511,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml-cii-preview-p3b1-source-pages.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1510__github_workflows_xml_cii_preview_p3b1_source_pages_yml.bak"
+    },
+    {
+      "id": 1512,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml-cii-preview-v7-observer-feedback.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1511__github_workflows_xml_cii_preview_v7_observer_feedback_yml.bak"
+    },
+    {
+      "id": 1513,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml229-bc4-real-ef05-production-candidate.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1512__github_workflows_xml229_bc4_real_ef05_production_candidate_yml.bak"
+    },
+    {
+      "id": 1514,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml229-bundled-weight-existing-workflow.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1513__github_workflows_xml229_bundled_weight_existing_workflow_yml.bak"
+    },
+    {
+      "id": 1515,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml229-canonical-output-readiness.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1514__github_workflows_xml229_canonical_output_readiness_yml.bak"
+    },
+    {
+      "id": 1516,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml229-full-master-original-preview-integrity.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1515__github_workflows_xml229_full_master_original_preview_integrity_yml.bak"
+    },
+    {
+      "id": 1517,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml229-p263-existing-workflow-browser.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1516__github_workflows_xml229_p263_existing_workflow_browser_yml.bak"
+    },
+    {
+      "id": 1518,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml229-postmerge-full-regression.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1517__github_workflows_xml229_postmerge_full_regression_yml.bak"
+    },
+    {
+      "id": 1519,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml229-published-pages-smoke.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1518__github_workflows_xml229_published_pages_smoke_yml.bak"
+    },
+    {
+      "id": 1520,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml229-simple-applied-weight-ui.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1519__github_workflows_xml229_simple_applied_weight_ui_yml.bak"
     },
     {
       "id": 1455,
