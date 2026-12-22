@@ -1,6 +1,6 @@
 # Work report: R9.3 elastic modulus by material and temperature
 
-Assignment: roadmap R9.3, PR 518 (draft). Base: PR 517 (R9.6, `claude/r96-bolt-tables`), which sits on PR 514. Main 7886f18 is merged in.
+Assignment: roadmap R9.3, PR 518 (draft). Base: PR 517 (R9.6, `claude/r96-bolt-tables`). PR 514 is merged; main 2ee6dd1 is merged in here.
 Criticality: ENGINEERING_CRITICAL (the modulus feeds wave speed and buckling). No calc kernel, unit rule or tolerance is changed.
 Source decision: the owner chose NIST and ORNL, with an import for ASME B31.3 as the other path.
 
@@ -38,7 +38,7 @@ CSV, one row per material and one column per temperature. The file must name its
 | Static tables against the report's own equation (table 4) | PASS within 0.06 GPa, all 59 rows | Published |
 | NIST equation at 20 and 400 °C | PASS | HAND: the report prints no value table |
 | tests/engineering-modulus-prefill.test.mjs (new) | PASS 9/9 | |
-| Fluid, bolt, prefill, console, FIT, surge, slug and external pressure tests | 10 FAIL, the same 10 fail on main 7886f18 | Compared in a separate checkout |
+| Fluid, bolt, prefill, console, FIT, surge, slug and external pressure tests | 11 FAIL, the same 11 fail on main | Compared in a separate checkout |
 | Validation records for surge and UG-28 regenerated | PASS, no file changes | |
 | Browser: surge, UG-28, UG-28 with an imported table | PASS: pick, source line, result, no page errors | Headless Chromium, screenshots below |
 | Values against ASME B31.3 Table C-6 | NOT_RUN: paid, not available here | |
@@ -68,4 +68,4 @@ UG-28 with an imported table of made-up test values:
 ![UG-28 import](screenshots/R9.3/ug28-imported-table.png)
 
 ## Handover
-EXACT_NEXT_ACTION: owner reviews and decides on the merge, after PRs 514 and 517.
+EXACT_NEXT_ACTION: owner reviews and decides on the merge, after PR 517.
