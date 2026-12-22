@@ -58,6 +58,23 @@ export async function loadValidationFixtures(suite, loadFixture) {
   return Object.fromEntries(entries);
 }
 
+export function buildValidationReportSummary(report) {
+  return report?.summary ?? null;
+}
+
+export function getValidationReportCasePreset(report, caseId) {
+  const c = report?.cases?.find((item) => item.id === caseId);
+  if (!c || !c.loadable || !c.request?.inputs) return null;
+  return {
+    ok: true,
+    calculationId: report.calculationId,
+    caseId: c.id,
+    label: c.label,
+    inputs: structuredClone(c.request.inputs),
+    inputUnits: { ...(c.request.inputUnits ?? {}) },
+  };
+}
+
 // loadFixture(fileName) -> parsed JSON; calculate(request) -> engine result. Both are passed in explicitly.
 export async function buildValidationReport(calculationId, { loadFixture, calculate }) {
   const suite = getValidationSuite(calculationId);

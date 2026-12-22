@@ -1,0 +1,143 @@
+function fmtVal(v) {
+  if (v === null || v === undefined) return '—';
+  if (typeof v === 'boolean') return v ? 'true' : 'false';
+  if (typeof v === 'string') return v;
+  if (typeof v === 'number') {
+    if (!Number.isFinite(v)) return String(v);
+    if (v === 0) return '0';
+    const abs = Math.abs(v);
+    if (abs >= 1e5 || abs < 1e-3) return Number(v.toPrecision(6)).toString();
+    return Number(v.toFixed(6)).toString();
+  }
+  return JSON.stringify(v);
+}
+
+function summarizeArray(arr) {
+  return `${arr.length} items: ${arr.slice(0, 3).map((item) => (
+    item?.id || (item?.node ? `#${item.node}` : null) || `NPS ${item?.nominalSizeIn ?? item?.nps ?? item?.nominalDiameterMm ?? '?'}`
+  )).join(', ')}${arr.length > 3 ? ', …' : ''}`;
+}
+
+export function summarizeInputEntries(request = {}, resolvedInputs = {}) {
+  const inputs = request?.inputs ?? {};
+  const inputUnits = request?.inputUnits ?? {};
+  return Object.entries(inputs).map(([key, raw]) => {
+    const resolved = resolvedInputs?.[key];
+    const nativeValue = Array.isArray(raw) ? summarizeArray(raw) : fmtVal(raw);
+    const nativeUnit = inputUnits[key] ?? resolved?.unit ?? '—';
+    const canonicalValue = resolved && !Array.isArray(raw) ? fmtVal(resolved.canonicalValue) : nativeValue;
+    const canonicalUnit = resolved?.canonicalUnit ?? nativeUnit;
+    return { key, nativeValue, nativeUnit, canonicalValue, canonicalUnit };
+  });
+}
+
+function step(label, formula, value, unit = '') {
+  return { label, formula, value: value === undefined ? '—' : fmtVal(value), unit };
+}
+
+function branchAnalysis(o = {}, i = {}) {
+  return [
+    step('Pressure design thickness th / tb', 't = P·D / (2·(S·E·W + P·Y))', `${fmtVal(o.headerPressureDesignThickness)} / ${fmtVal(o.branchPressureDesignThickness)}`, 'mm'),
+    step('Reinforcement zone d1 / d2 / L4', 'd2 = min(Dh, max(d1, (Tb-cb)+(Th-ch)+d1/2))', `${fmtVal(o.openingLength)} / ${fmtVal(o.zoneHalfWidth)} / ${fmtVal(o.zoneHeight)}`, 'mm'),
+    step('Required vs Available Area (A1 vs A2+A3+A4)', 'A1 = th·d1·(2−sinβ)', `${fmtVal(o.requiredArea)} vs ${fmtVal(o.availableArea)}`, 'mm²'),
+    step('Area components (A2 / A3 / A4)', 'Excess run + branch + pad/welds', `${fmtVal(o.runExcessArea)} / ${fmtVal(o.branchExcessArea)} / ${fmtVal(o.otherArea)}`, 'mm²'),
+    step('Pad & weld intermediates', 'X1 / X2 / X3', `${fmtVal(i.padArea)} / ${fmtVal(i.branchWeldArea)} / ${fmtVal(i.padWeldArea)}`, 'mm²'),
+  ];
+}
+
+function externalPressureAnalysis(o = {}, i = {}) {
+  const pa12 = i.pa1 != null ? `${fmtVal(i.pa1)} / ${fmtVal(i.pa2)}` : `N/A (${i.pressureBranch || 'Do/t ≥ 10'})`;
+  return [
+    step('Slenderness ratios Do/t & L/Do', 't = min wall less c; Do/t, L/Do capped at [0.05, 50]', `${fmtVal(o.diameterRatio)} / ${fmtVal(o.lengthRatio)}`, '—'),
+    step('Factor A / Factor B', 'Windenburg-Trilling A & Annex 3-D / chart B', `${fmtVal(o.factorA)} / ${fmtVal(o.factorB)}`, '— / MPa'),
+    step('Allowable external pressure Pa', 'Do/t≥10: 4B/(3 Do/t); <10: min(Pa1, Pa2)', `${fmtVal(o.allowableExternalPressure)} (util ${fmtVal(o.utilization)})`, 'MPa'),
+    step('Pa1 / Pa2 intermediates', 'UG-28(c) thick-wall branches (Do/t < 10)', pa12, 'MPa'),
+  ];
+}
+
+function gasReliefAnalysis(o = {}) {
+  return [
+    step('Momentum thrust F1', 'API 520: (W/366)·√(kT/((k+1)M))', o.momentumForce, 'N'),
+    step('Exit pressure P2 & area force F2', 'P2 = W/(366·A)·√(T/(k(k+1)M))', `${fmtVal(o.exitPressure)} Pa → F2=${fmtVal(o.pressureForce)}`, 'N'),
+    step('Open / Closed / Dynamic Pop', 'Open=F1+F2; Closed=W²RT/(Ps·A); Dyn=DLF·F1', `${fmtVal(o.openSystemForce)} / ${fmtVal(o.closedSystemForce)} / ${fmtVal(o.dynamicForce)}`, 'N'),
+  ];
+}
+
+function liquidReliefAnalysis(o = {}) {
+  return [
+    step('Rated actual mass flow G', 'G = Gr · (selectedArea / requiredArea)', o.actualMassFlowRate, 'kg/s'),
+    step('Bernoulli velocity v', 'v = √(2·(Ps − PD)/ρ)', o.dischargeVelocity, 'm/s'),
+    step('Steady / Dynamic / Rh / Rv', 'R = G·v; R_dyn = DLF·R; cosθ/sinθ', `${fmtVal(o.steadyForce)} / ${fmtVal(o.dynamicForce)} / ${fmtVal(o.dynamicHorizontalForce)}`, 'N'),
+  ];
+}
+
+function flangeAnalysis(id, o = {}, i = {}) {
+  if (id === 'FLANGE.RATED_LOAD.UG44B') {
+    return [
+      step('Equivalent pressures Pbend / Paxial', '16M/(πG³), 4F/(πG²)', `${fmtVal(o.bendingEquivalentPressure)} / ${fmtVal(o.axialEquivalentPressure)}`, 'Pa'),
+      step('Demand vs Available pressure', '(PD + Peq) vs PR·(1 + FM)', `${fmtVal(o.demandPressure)} vs ${fmtVal(o.availablePressure)}`, 'Pa'),
+      step('Max allowable Pmax (uncapped)', 'min(PR, PR(1+FM) − Peq)', `${fmtVal(o.maximumPressure)} (${fmtVal(i.uncappedMaximumPressure)})`, 'Pa'),
+    ];
+  }
+  if (id === 'FLANGE.GRE.CHECK') {
+    return [
+      step('Qualified pressure Pq', 'Pq = PR × qualifiedMultiplier', o.qualifiedPressure, 'Pa'),
+      step('Design Peq vs Allowable', 'P + 16M/(πG³) + 4|F|/(πG²)', `${fmtVal(o.designEquivalentPressure)} vs ${fmtVal(o.designAllowablePressure)}`, 'Pa'),
+      step('Sustained / Hydrotest Peq', 'Envelope governing utilization', `${fmtVal(o.sustainedEquivalentPressure)} / ${fmtVal(o.hydrotestEquivalentPressure)} (u=${fmtVal(o.governingUtilization)})`, 'Pa'),
+    ];
+  }
+  return [
+    step('Allowable moment M_allow', 'K·min(Sy/Sref, 1)·C·Ab', o.allowableMoment, 'N·m'),
+    step('Governing moment (Mb vs Mt)', `Component: ${o.governingComponent ?? '—'}`, o.governingMoment, 'N·m'),
+    step('Equivalent stress vs allowable', 'S = Sref·M/(K·C·Ab) ≤ factor·min(Sy, Sref)', `${fmtVal(o.equivalentStress)} vs ${fmtVal(o.allowableEquivalentStress)}`, 'MPa'),
+  ];
+}
+
+function equipAnalysis(id, o = {}, i = {}, d = {}) {
+  if (id === 'EQUIP.API610.NOZZLE_LOADS') {
+    const count = i?.nozzles?.length ?? d?.nozzles?.length ?? '—';
+    return [
+      step('Pump orientation & governing nozzle', `Max utilization across ${count} nozzles`, `${o.governingNozzle ?? '—'} (${o.governingComponent ?? '—'})`, `u=${fmtVal(o.governingUtilization)}`),
+      step('Resultant forces / moments checked', '8 criteria/nozzle: FX, FY, FZ, FR, MX, MY, MZ, MR', o.allChecksPass === true ? 'All within Table 5 × mult' : 'Exceeded Table 5 limit', 'N / N·m'),
+    ];
+  }
+  const comb = i?.combined ?? {};
+  const indPct = o.individualUtilization !== undefined ? o.individualUtilization * 100 : undefined;
+  const combPct = o.combinedResultantUtilization !== undefined ? o.combinedResultantUtilization * 100 : undefined;
+  return [
+    step('Individual vs Combined utilization', 'De / Dc limit equations (NEMA SM 23 / API 617)', `Ind=${fmtVal(indPct)}% / Comb=${fmtVal(combPct)}%`, '%'),
+    step('Governing combined components', 'Fc / Mc translated to machine centerline', `${fmtVal(comb.resultantForce)} N / ${fmtVal(comb.resultantMoment)} N·m`, 'N / N·m'),
+  ];
+}
+
+const ANALYZERS = Object.freeze({
+  'PIPE.BRANCH.REINFORCEMENT': (o, i) => branchAnalysis(o, i),
+  'PIPE.EXTERNAL_PRESSURE.CHECK': (o, i) => externalPressureAnalysis(o, i),
+  'RELIEF.GAS.REACTION_FORCE': (o) => gasReliefAnalysis(o),
+  'RELIEF.LIQUID.REACTION_FORCE': (o) => liquidReliefAnalysis(o),
+  'FLANGE.RATED_LOAD.UG44B': (o, i) => flangeAnalysis('FLANGE.RATED_LOAD.UG44B', o, i),
+  'FLANGE.GRE.CHECK': (o, i) => flangeAnalysis('FLANGE.GRE.CHECK', o, i),
+  'FLANGE.LEAKAGE.CHECK': (o, i) => flangeAnalysis('FLANGE.LEAKAGE.CHECK', o, i),
+  'EQUIP.API610.NOZZLE_LOADS': (o, i, d) => equipAnalysis('EQUIP.API610.NOZZLE_LOADS', o, i, d),
+  'EQUIP.API617.LOAD_CHECK': (o, i, d) => equipAnalysis('EQUIP.API617.LOAD_CHECK', o, i, d),
+  'EQUIP.NEMA_SM23.LOAD_CHECK': (o, i, d) => equipAnalysis('EQUIP.NEMA_SM23.LOAD_CHECK', o, i, d),
+});
+
+export function buildCaseLedgerDetails(calculationId, testCase, result) {
+  const analyzer = ANALYZERS[calculationId];
+  const isFailure = Boolean(testCase?.expectFailure);
+  const analysisSteps = isFailure
+    ? [step('Expected refusal', 'Fail-closed guard', result?.errors?.[0]?.code ?? testCase.expectFailure.code, 'error code')]
+    : result?.ok && analyzer
+      ? analyzer(result.outputs ?? {}, result.intermediates ?? {}, result.evidence?.domainResult ?? {})
+      : [step('Engine status', 'Execution check', result?.errors?.[0]?.message ?? 'Failed', '')];
+  return {
+    nativeInputs: summarizeInputEntries(testCase?.request, result?.resolvedInputs),
+    workbookRaw: testCase?.workbookRaw ?? null,
+    analysisSteps,
+    loadable: !isFailure && Boolean(testCase?.request?.inputs),
+    request: !isFailure && testCase?.request?.inputs
+      ? structuredClone({ inputs: testCase.request.inputs, inputUnits: testCase.request.inputUnits ?? {} })
+      : null,
+  };
+}

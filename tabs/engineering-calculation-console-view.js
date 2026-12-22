@@ -15,13 +15,13 @@ import {
   renderResults,
 } from './engineering-calculation-console-sections.js';
 import { renderVibrationFamilyLanding } from './engineering-calculation-vibration-family.js';
+import { renderCategoryFilterBar, renderPrefillBar } from './engineering-console-datasheet-bar.js';
 import {
   renderValidationHeaderButton,
   renderValidationIconButton,
   renderValidationPanel,
 } from './engineering-calculation-validation-view.js';
 import { hasValidationReport } from '../converters/engineering-calculations/validation/index.js';
-
 import { isPuA1Workspace, renderPuA1Workspace } from './engineering-pua1-workspace.js';
 import { isClA1Workspace, renderClA1Workspace } from './engineering-cla1-workspace.js';
 
@@ -45,15 +45,19 @@ function isAivQualificationWorkspace(definition) {
 }
 
 function renderCatalog(definitions, families, state) {
-  return families.filter((family) => family.count > 0).map((family) => {
+  const activeCat = state.selectedCategory || 'ALL';
+  const visibleFamilies = families.filter((f) => f.count > 0 && (activeCat === 'ALL' || f.id === activeCat));
+  return visibleFamilies.map((family) => {
     const rows = definitions.filter((definition) => definition.family === family.id);
-    const calculators = state.selectedFamily === family.id ? `<div class="engineering-console-calc-list">${rows.map((definition) => {
-      const button = `<button class="engineering-console-calc-btn ${state.selectedId === definition.id ? 'is-active' : ''}" data-calc-id="${definition.id}"><span>${esc(definition.shortName || definition.name)}</span>${pill(definitionState(definition), authorityPillKind(definition))}</button>`;
+    const expanded = state.selectedFamily === family.id || activeCat === family.id;
+    const calculators = expanded ? `<div class="engineering-console-calc-list">${rows.map((definition) => {
+      const titleRow = `<div class="engineering-console-calc-title"><strong>${esc(definition.shortName || definition.name)}</strong>${pill(definitionState(definition), authorityPillKind(definition))}</div>`;
+      const button = `<button class="engineering-console-calc-btn ${state.selectedId === definition.id ? 'is-active' : ''}" data-calc-id="${esc(definition.id)}">${titleRow}</button>`;
       if (!hasValidationReport(definition.id)) return button;
       const showing = state.selectedId === definition.id && state.activeView === 'validation';
       return `<div class="engineering-console-calc-row">${button}${renderValidationIconButton(definition, showing)}</div>`;
     }).join('')}</div>` : '';
-    return `<div class="engineering-console-family"><button class="engineering-console-family-btn ${state.selectedFamily === family.id ? 'is-active' : ''}" data-family-id="${family.id}"><span>${esc(family.label)}</span><small>${rows.length}</small></button>${calculators}</div>`;
+    return `<div class="engineering-console-family"><button class="engineering-console-family-btn ${state.selectedFamily === family.id ? 'is-active' : ''}" data-family-id="${esc(family.id)}"><span>${esc(family.label)}</span><small>${rows.length}</small></button>${calculators}</div>`;
   }).join('');
 }
 
@@ -62,23 +66,22 @@ function activeView(definition, state) {
   if (state.activeView === 'basis') return renderBasis(definition, state.resolution);
   if (state.activeView === 'evidence') return renderEvidence(state.result);
   if (state.activeView === 'batch') return renderBatch(state, definition);
-  if (state.activeView === 'validation') return renderValidationPanel(state.validationEntry);
+  if (state.activeView === 'validation') return renderValidationPanel(state.validationEntry, state.validationFilter || 'ALL');
   return renderResults(state.result, state.validation, definition);
 }
 
 function renderConsoleActions(definition, state) {
-  if (isClA1Workspace(definition)) return `<div class="engineering-console-actions">${pill('CONDITIONAL WORKSPACE', 'warn')}</div>`;
-  if (isPuA1Workspace(definition)) return `<div class="engineering-console-actions">${pill('INDEPENDENT WORKSPACE', 'ok')}</div>`;
+  const toggleBtn = `<button type="button" class="engineering-console-btn secondary" data-action="toggle-sidebar">${state.sidebarCollapsed ? 'Show Catalog' : 'Hide Catalog'}</button>`;
+  if (isClA1Workspace(definition)) return `<div class="engineering-console-actions">${toggleBtn} ${pill('CONDITIONAL WORKSPACE', 'warn')}</div>`;
+  if (isPuA1Workspace(definition)) return `<div class="engineering-console-actions">${toggleBtn} ${pill('INDEPENDENT WORKSPACE', 'ok')}</div>`;
   if (isFitWorkspace(definition)) {
-    const screening = definition.authority?.screeningAuthority === 'AUTHORIZED_BOUNDED'
-      ? pill('BOUNDED SCREENING', 'ok')
-      : pill('SCREENING AUTHORITY UNDECLARED', 'warn');
-    return `<div class="engineering-console-actions">${pill('TABLE WORKSPACE', 'warn')} ${pill(definitionState(definition), authorityPillKind(definition))} ${screening}</div>`;
+    const screening = definition.authority?.screeningAuthority === 'AUTHORIZED_BOUNDED' ? pill('BOUNDED SCREENING', 'ok') : pill('SCREENING AUTHORITY UNDECLARED', 'warn');
+    return `<div class="engineering-console-actions">${toggleBtn} ${pill('TABLE WORKSPACE', 'warn')} ${pill(definitionState(definition), authorityPillKind(definition))} ${screening}</div>`;
   }
   if (isAivQualificationWorkspace(definition)) {
-    return `<div class="engineering-console-actions">${pill('QUALIFICATION WORKSPACE', 'warn')} ${pill(definitionState(definition), authorityPillKind(definition))}</div>`;
+    return `<div class="engineering-console-actions">${toggleBtn} ${pill('QUALIFICATION WORKSPACE', 'warn')} ${pill(definitionState(definition), authorityPillKind(definition))}</div>`;
   }
-  return `<div class="engineering-console-actions"><label>Mode <select class="engineering-console-input" data-console-mode><option value="single" ${state.mode === 'single' ? 'selected' : ''}>Single</option><option value="sandbox" ${state.mode === 'sandbox' ? 'selected' : ''}>Sandbox</option></select></label><label>Qualification <select class="engineering-console-input" data-qualification-mode>${['strict','benchmark','screening'].map((item) => `<option value="${item}" ${state.qualificationMode === item ? 'selected' : ''}>${item}</option>`).join('')}</select></label><button type="button" class="engineering-console-btn" data-action="export-package" ${state.result ? '' : 'disabled'}>Export JSON</button></div>`;
+  return `<div class="engineering-console-actions">${toggleBtn}<details class="engineering-console-advanced-opts"><summary>Run Mode &amp; Export</summary><div class="engineering-console-adv-row"><label>Mode <select class="engineering-console-input" data-console-mode><option value="single" ${state.mode === 'single' ? 'selected' : ''}>Single</option><option value="sandbox" ${state.mode === 'sandbox' ? 'selected' : ''}>Sandbox</option></select></label><label>Qualification <select class="engineering-console-input" data-qualification-mode>${['strict', 'benchmark', 'screening'].map((item) => `<option value="${item}" ${state.qualificationMode === item ? 'selected' : ''}>${item}</option>`).join('')}</select></label><button type="button" class="engineering-console-btn" data-action="export-package" ${state.result ? '' : 'disabled'}>Export JSON</button></div></details></div>`;
 }
 
 function renderDefinitionBody(definition, state) {
@@ -92,18 +95,21 @@ function renderDefinitionBody(definition, state) {
   }
   const executable = canExecuteEngineeringCalculation(definition, state.qualificationMode);
   const resolvable = canResolveEngineeringCalculation(definition);
-  const tabs = [['results','Results'],['checks','Checks'],['basis','Basis'],['evidence','Evidence'],['batch','Batch']];
-  if (hasValidationReport(definition.id)) tabs.push(['validation','Validation']);
-  return `<section class="engineering-console-card"><h3>Inputs</h3>${renderInputForm(definition,state)}<div class="engineering-console-actions"><button class="engineering-console-btn" data-action="validate" ${resolvable ? '' : 'disabled'}>Validate</button><button class="engineering-console-btn" data-action="resolve" ${resolvable ? '' : 'disabled'}>Resolve</button><button class="engineering-console-btn primary" data-action="calculate" ${executable ? '' : 'disabled'}>Calculate</button></div></section><nav class="engineering-console-view-tabs" role="tablist" aria-label="Calculation output views">${tabs.map(([id,label]) => `<button role="tab" aria-selected="${state.activeView === id ? 'true' : 'false'}" aria-controls="engineering-console-tabpanel" class="engineering-console-view-btn ${state.activeView === id ? 'is-active' : ''}" data-view="${id}">${label}</button>`).join('')}</nav><section id="engineering-console-tabpanel" role="tabpanel" class="engineering-console-results" aria-live="polite">${activeView(definition,state)}</section>`;
+  const tabs = [['results', 'Results'], ['checks', 'Checks'], ['basis', 'Basis'], ['evidence', 'Evidence'], ['batch', 'Batch']];
+  if (hasValidationReport(definition.id)) tabs.push(['validation', 'Validation']);
+  const prefillHtml = renderPrefillBar(definition, state, state.validationEntry);
+  return `<section class="engineering-console-card"><div class="engineering-console-actions-bar"><h3>Inputs &amp; Parametric Preview</h3><div class="engineering-console-actions"><button class="engineering-console-btn secondary" data-action="validate" ${resolvable ? '' : 'disabled'}>Validate</button><button class="engineering-console-btn secondary" data-action="resolve" ${resolvable ? '' : 'disabled'}>Resolve</button><button class="engineering-console-btn primary" data-action="calculate" ${executable ? '' : 'disabled'}>Calculate</button></div></div>${prefillHtml}${renderInputForm(definition, state)}</section><nav class="engineering-console-view-tabs" role="tablist" aria-label="Calculation output views">${tabs.map(([id, label]) => `<button role="tab" aria-selected="${state.activeView === id ? 'true' : 'false'}" aria-controls="engineering-console-tabpanel" class="engineering-console-view-btn ${state.activeView === id ? 'is-active' : ''}" data-view="${id}">${label}</button>`).join('')}</nav><section id="engineering-console-tabpanel" role="tabpanel" class="engineering-console-results" aria-live="polite">${activeView(definition, state)}</section>`;
 }
 
 function renderFamilyLanding(definitions, families, state) {
-  return `<div class="engineering-console-root"><header class="engineering-console-header"><div><h2>Engineering Calculations</h2><p>Registry-driven execution console. Engineering equations and authority remain in the registered calculation APIs.</p></div></header><div class="engineering-console-layout"><aside class="engineering-console-sidebar">${renderCatalog(definitions, families, state)}</aside><main class="engineering-console-main">${renderVibrationFamilyLanding(definitions)}</main></div></div>`;
+  const categoryBar = renderCategoryFilterBar(families, state.selectedCategory || 'ALL');
+  return `<div class="engineering-console-root"><header class="engineering-console-header"><div><h2>Engineering Calculations</h2><p>Registry-driven execution console. Engineering equations and authority remain in the registered calculation APIs.</p></div></header>${categoryBar}<div class="engineering-console-layout engineering-console-shell ${state.sidebarCollapsed ? 'is-sidebar-collapsed' : ''}"><aside class="engineering-console-sidebar">${renderCatalog(definitions, families, state)}</aside><main class="engineering-console-main">${renderVibrationFamilyLanding(definitions)}</main></div></div>`;
 }
 
 export function renderEngineeringCalculationConsoleHtml({ definitions, families, definition, state }) {
   if (state.familyLanding === 'VIB') return renderFamilyLanding(definitions, families, state);
-
   const issue = definition.qualificationIssue ? pill(`#${definition.qualificationIssue}`, 'warn') : '';
-  return `<div class="engineering-console-root"><header class="engineering-console-header"><div><h2>Engineering Calculations</h2><p>Registry-driven execution console. Engineering equations and authority remain in the registered calculation APIs.</p></div>${renderConsoleActions(definition,state)}</header><div class="engineering-console-layout"><aside class="engineering-console-sidebar">${renderCatalog(definitions,families,state)}</aside><main class="engineering-console-main"><section class="engineering-console-definition"><div><h3>${esc(definition.name)}</h3><div class="engineering-console-id">${esc(definition.id)}</div></div><div>${pill(definitionState(definition), authorityPillKind(definition))} ${issue}${hasValidationReport(definition.id) ? ` ${renderValidationHeaderButton(definition)}` : ''}</div></section>${renderDefinitionBody(definition,state)}</main></div></div>`;
+  const categoryBar = renderCategoryFilterBar(families, state.selectedCategory || 'ALL');
+  const shellClass = `engineering-console-layout engineering-console-shell ${state.sidebarCollapsed ? 'is-sidebar-collapsed' : ''}`;
+  return `<div class="engineering-console-root"><header class="engineering-console-header"><div><h2>Engineering Calculations</h2><p>Registry-driven execution console. Engineering equations and authority remain in the registered calculation APIs.</p></div>${renderConsoleActions(definition, state)}</header>${categoryBar}<div class="${shellClass}"><aside class="engineering-console-sidebar">${renderCatalog(definitions, families, state)}</aside><main class="engineering-console-main"><section class="engineering-console-definition"><div><h3>${esc(definition.name)}</h3><div class="engineering-console-id">${esc(definition.id)}</div></div><div>${pill(definitionState(definition), authorityPillKind(definition))} ${issue}${hasValidationReport(definition.id) ? ` ${renderValidationHeaderButton(definition)}` : ''}</div></section>${renderDefinitionBody(definition, state)}</main></div></div>`;
 }
