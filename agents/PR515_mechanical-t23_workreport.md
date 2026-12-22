@@ -42,5 +42,6 @@
 - PASS: suite 18/18; records rebuild identically.
 - PASS: 26 touched test files compared with PR 511: 0 new failures (11 fail on both).
 - PASS: Chromium run: blank form refused; EI D.2.4 gives 0.4; mixed units (20 ft, 9 m) with the reduction gives 0.4 and both warnings; validation view 18/18. Screenshot `agents/evidence/PR515-r62/mechanical.png`.
-- PENDING: eng-calc-test-set on the PR (see the PR checks).
+- PASS: eng-calc-test-set on PR 515 at 8edf170.
+- FAIL, not caused here: 26 other jobs are red. 25 of them are also red on PR 503's head. The other one, `node-and-chromium` (Vibration Production Freeze Validation), runs the whole repository suite and fails the same 187 tests here as on PR 511 and PR 502 (names compared from the job logs); its browser journey was skipped for that reason.
 - NOT_RUN: the full local test set (CI does this). The facility tab was not opened in a browser; its line total is covered by the Node test only.
