@@ -75,7 +75,7 @@ test('F1: catalog selectors resolve valid values for Pipe, Relief, Flange, and E
   assert.equal(brRes.values.headerOutsideDiameter, 168.275, 'exact OD: 6.625 in x 25.4');
   assert.ok(brRes.values.headerAllowableStress > 100);
 
-  const orf = resolveCatalogPrefill('RELIEF.GAS.REACTION_FORCE', { orificeLetter: 'F', fluidId: 'AIR_N2' });
+  const orf = resolveCatalogPrefill('RELIEF.GAS.REACTION_FORCE', { orificeLetter: 'F' });
   assert.equal(orf.ok, true);
   assert.equal(orf.values.closedSystemFlowArea, 0.307);
   assert.equal(orf.inputUnits.closedSystemFlowArea, 'in2');

@@ -79,19 +79,26 @@ export function markFieldUserEntered(draft, key) {
   if (draft?.fieldSources) delete draft.fieldSources[key];
 }
 
+// A new pick replaces the whole earlier pick from the same picker, so a gas pick does not leave the last
+// liquid's density behind. Values the user typed carry no picker id and stay.
+function staleFromSamePicker(draft, { pickerId, pickerKeys = [], values = {} }) {
+  if (!pickerId) return [];
+  return pickerKeys.filter((key) => !(key in values) && draft.fieldSources?.[key]?.picker === pickerId);
+}
+
 function recordFieldSources(draft, values, patch) {
   draft.fieldSources ??= {};
   const fallback = patch.metadata?.source ?? '';
   for (const key of Object.keys(values)) {
     const source = patch.fieldSources?.[key] ?? fallback;
-    if (source) draft.fieldSources[key] = { source, basis: patch.metadata?.source ?? '' };
+    if (source) draft.fieldSources[key] = { source, basis: patch.metadata?.source ?? '', ...(patch.pickerId ? { picker: patch.pickerId } : {}) };
   }
 }
 
 export function applyPatchToDraft(state, definition, patch = {}) {
   if (!state?.draft) return;
   const { values = {}, inputUnits = {}, activeModes = {}, clearKeys = [], metadata = null } = patch;
-  clearFieldsOnDraft(state.draft, clearKeys);
+  clearFieldsOnDraft(state.draft, [...clearKeys, ...staleFromSamePicker(state.draft, patch)]);
   for (const [k, v] of Object.entries(values)) {
     state.draft.values[k] = Array.isArray(v) ? JSON.stringify(v, null, 2) : (v === null || v === undefined ? '' : String(v));
   }

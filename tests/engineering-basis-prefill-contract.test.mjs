@@ -23,9 +23,11 @@ function samplePicks(calculationId) {
       picks.push({ role, nps: size.nps, schedule });
     }
     if (selector.materials) picks.push({ role: 'both', materialId: selector.materials[0].materialId ?? selector.materials[0].id, temperatureC: 38 });
+    for (const [phase, fluids] of Object.entries(selector.fluids ?? {})) {
+      for (const fluid of fluids) picks.push({ phase, fluidKey: fluid.key, temperatureC: fluid.tMaxC });
+    }
     for (const option of selector.options ?? []) {
       if (selector.key === 'orifice') picks.push({ orificeLetter: option.letter });
-      else if (selector.key === 'fluid') picks.push({ fluidId: option.id });
       else if (selector.key === 'ug44Flange') picks.push({ pressureClass: option.pressureClass, nps: option.nps });
       else picks.push({ presetId: option.id });
     }
@@ -57,8 +59,8 @@ test('a pipe size fills the 12.5 % under-tolerance with its named source, not as
   assert.match(result.fieldSources.outsideDiameter, /B36\.1/u);
 });
 
-test('a gas fluid preset fills k and MW only; the relieving temperature stays the user\'s (falsifier)', () => {
-  const result = resolveCatalogPrefill('RELIEF.GAS.REACTION_FORCE', { fluidId: 'AIR_N2' });
+test('a gas pick fills k and MW only; the relieving temperature stays the user\'s (falsifier)', () => {
+  const result = resolveCatalogPrefill('RELIEF.GAS.REACTION_FORCE', { phase: 'GAS', fluidKey: 'NITROGEN', temperatureC: 25 });
   assert.equal(result.ok, true);
   assert.deepEqual(Object.keys(result.values).sort(), ['molecularWeight', 'specificHeatRatio']);
   assert.equal('reliefTemperature' in result.values, false);
