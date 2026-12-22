@@ -1,0 +1,45 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.DEADLEG.PULSATION",
+  "caseId": "EI_D22_COOLER_SUPPLY_DCRIT",
+  "label": "EI D.2.2 step 1: critical diameter for the 14 in supply to the cooler",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd Ed. (2008), Appendix D.2.2, printed pp. 180 to 183",
+    "detail": "Published example with every intermediate value.",
+    "url": null
+  },
+  "note": "D.2.2 step 1, printed p. 180: rho v2 1909, dcrit 258 mm. The 154 mm recycle line is below it (printed p. 181); LOF 0.2 is then read from Flowchart T2-4.",
+  "request": {
+    "inputs": {
+      "fluidPhase": "GAS",
+      "sidebranchGeometry": "SINGLE_LINE_TO_CLOSED_END",
+      "mainInsideDiameterMm": 336.55,
+      "branchInsideDiameterMm": 154,
+      "gasDensityKgM3": 18,
+      "flowBasis": "VELOCITY",
+      "meanVelocityMs": 10.2983278039
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Critical sidebranch diameter",
+      "unit": "mm",
+      "value": 258,
+      "tolerance": 0.002,
+      "note": ""
+    },
+    {
+      "quantity": "Deadleg pulsation LOF",
+      "unit": "",
+      "value": 0.2,
+      "tolerance": 1e-12,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "d56ee8d168ed57a863b0879c8fafe46b1da61d4a",
+  "designAuthority": false
+}
