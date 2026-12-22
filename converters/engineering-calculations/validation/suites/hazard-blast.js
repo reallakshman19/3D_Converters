@@ -49,7 +49,7 @@ function handCases() {
       ],
     },
     {
-      id: 'HAND_SMALL_PIPE_DRAG_ONLY', label: 'Hand case: OD under 300 mm takes drag only, even with overpressure', basis: 'HAND', source: 'hand-closed-form',
+      id: 'HAND_SMALL_PIPE_DRAG_ONLY', label: 'Hand case: OD under 300 mm takes drag only', basis: 'HAND', source: 'hand-closed-form',
       request: { inputs: small, options: SCREENING },
       checks: [
         { label: 'P = drag x FDLF (overpressure left out)', unit: 'kPa', expected: 0.04 * 1.25 * 100, actual: out('equivalentPressureKpa'), tolerance: 1e-12 },

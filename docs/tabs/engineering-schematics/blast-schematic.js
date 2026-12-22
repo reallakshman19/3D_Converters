@@ -31,7 +31,7 @@ export function renderBlastSvg(values = {}, units = {}, result = null) {
   const body = `<polyline points="40,60 52,110 40,160 52,210 40,260" fill="none" stroke="#94a3b8" stroke-width="2"/>
     ${svgText(30, 285, 'blast front', { fill: '#94a3b8' })}
     ${arrows(withOver ? 80 : 110, 3, DRAG, 'drag')}
-    ${withOver ? arrows(190, 2, OVER, 'overpressure (OD 300 mm or more)') : ''}
+    ${withOver ? arrows(190, 2, OVER, 'overpressure') : ''}
     <rect x="240" y="120" width="70" height="70" fill="#1e293b" stroke="${PIPE}" stroke-width="2"/>
     ${svgText(275, 210, `OD ${od}`, { anchor: 'middle', fill: PIPE })}
     <line x1="340" y1="155" x2="440" y2="155" stroke="${DRAG}" stroke-width="4" marker-end="url(#arr-amber)"/>

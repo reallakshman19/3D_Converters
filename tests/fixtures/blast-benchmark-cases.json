@@ -11,7 +11,7 @@
  "cases": [
   {
    "id": "WB_PEAK_CRIT2_PAR01",
-   "label": "FPF1-HC-009 peak sheet, zone PAR-01: criticality 2 drag = criticality 1 drag / 3",
+   "label": "FPF1-HC-009 peak, PAR-01: drag = criticality 1 / 3",
    "sheet": "Blast (Peak)",
    "zoneId": "PAR-01",
    "inputs": {
@@ -37,7 +37,7 @@
   },
   {
    "id": "WB_PEAK_CRIT2_Z05",
-   "label": "FPF1-HC-009 peak sheet, zone Z-05: criticality 2 drag = criticality 1 drag / 3",
+   "label": "FPF1-HC-009 peak, Z-05: drag = criticality 1 / 3",
    "sheet": "Blast (Peak)",
    "zoneId": "Z-05",
    "inputs": {
@@ -63,7 +63,7 @@
   },
   {
    "id": "WB_PEAK_CRIT2_UNDER_DECK",
-   "label": "FPF1-HC-009 peak sheet, zone Under Deck: criticality 2 drag = criticality 1 drag / 3",
+   "label": "FPF1-HC-009 peak, Under Deck: drag = criticality 1 / 3",
    "sheet": "Blast (Peak)",
    "zoneId": "Under Deck",
    "inputs": {
@@ -89,7 +89,7 @@
   },
   {
    "id": "WB_PEAK_CRIT1_PAR01",
-   "label": "FPF1-HC-009 peak sheet, zone PAR-01: criticality 1 drag as entered",
+   "label": "FPF1-HC-009 peak, PAR-01: drag as entered",
    "sheet": "Blast (Peak)",
    "zoneId": "PAR-01",
    "inputs": {
@@ -115,7 +115,7 @@
   },
   {
    "id": "WB_AVERAGE_CRIT1_PAR01",
-   "label": "FPF1-HC-009 average sheet, zone PAR-01: criticality 1 drag as entered",
+   "label": "FPF1-HC-009 average, PAR-01: drag as entered",
    "sheet": "Blast (Average)",
    "zoneId": "PAR-01",
    "inputs": {
@@ -141,7 +141,7 @@
   },
   {
    "id": "WB_AVERAGE_CRIT1_UPPER_DECK",
-   "label": "FPF1-HC-009 average sheet, zone Upper Deck: criticality 1 drag as entered",
+   "label": "FPF1-HC-009 average, Upper Deck: drag as entered",
    "sheet": "Blast (Average)",
    "zoneId": "Upper Deck",
    "inputs": {
@@ -167,7 +167,7 @@
   },
   {
    "id": "WB_CRIT2_PAR01",
-   "label": "FPF1-HC-009 criticality 2 sheet, zone PAR-01: overpressure and drag, OD 300 mm or more",
+   "label": "FPF1-HC-009 criticality 2, PAR-01: overpressure + drag",
    "sheet": "Blast (Criticality 2)",
    "zoneId": "PAR-01",
    "inputs": {
@@ -196,7 +196,7 @@
   },
   {
    "id": "WB_CRIT2_Z01",
-   "label": "FPF1-HC-009 criticality 2 sheet, zone Z-01: overpressure and drag, OD 300 mm or more",
+   "label": "FPF1-HC-009 criticality 2, Z-01: overpressure + drag",
    "sheet": "Blast (Criticality 2)",
    "zoneId": "Z-01",
    "inputs": {
@@ -225,7 +225,7 @@
   },
   {
    "id": "WB_CRIT2_Z04",
-   "label": "FPF1-HC-009 criticality 2 sheet, zone Z-04: overpressure and drag, OD 300 mm or more",
+   "label": "FPF1-HC-009 criticality 2, Z-04: overpressure + drag",
    "sheet": "Blast (Criticality 2)",
    "zoneId": "Z-04",
    "inputs": {
