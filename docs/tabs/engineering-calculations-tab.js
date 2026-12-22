@@ -8,7 +8,7 @@ import {
   validateEngineeringCalculationInput,
 } from '../converters/engineering-calculations/index.js';
 import {
-  createEngineeringConsoleDraft,
+  canExecuteEngineeringCalculation, createEngineeringConsoleDraft,
   invalidateEngineeringConsoleExecution,
   isEngineeringCalculationExecutable,
 } from './engineering-calculation-console-model.js';
@@ -193,7 +193,7 @@ function createInputHandlers(ctx) {
   };
   const onChange = (event) => {
     if (event.target.matches('[data-console-mode]')) { state.mode = event.target.value; invalidateEngineeringConsoleExecution(state); }
-    if (event.target.matches('[data-qualification-mode]')) { state.qualificationMode = event.target.value; invalidateEngineeringConsoleExecution(state); }
+    if (event.target.matches('[data-qualification-mode]')) { state.qualificationMode = event.target.value; invalidateEngineeringConsoleExecution(state); container.querySelector('[data-action="calculate"]')?.toggleAttribute('disabled', !canExecuteEngineeringCalculation(ctx.definition, state.qualificationMode)); }
     onInput(event);
   };
   return { onInput, onChange };

@@ -3,6 +3,7 @@ import {
   listCatalogSelectors,
 } from '../converters/engineering-calculations/index.js';
 import { esc } from './engineering-calculation-console-sections.js';
+import { renderMainLineLofControl } from './engineering-console-main-line-lof-control.js';
 import { renderPipingClassControl } from './engineering-console-piping-class-control.js';
 import { renderFluidControl } from './engineering-console-fluid-control.js';
 import { renderWeightComponentControl } from './engineering-console-weight-control.js';
@@ -131,7 +132,7 @@ export function renderPrefillBar(definition, state, validationEntry = null) {
       : '';
   return `<section class="engineering-prefill-bar" aria-label="Database prefill and benchmark loader">
     <div class="engineering-prefill-top"><strong>Database Prefill &amp; Worked Benchmarks</strong>${seedBtn}</div>
-    <div class="engineering-prefill-grid">${benchHtml}${selectors.map((sel) => renderSelectorGroup(sel, state)).join('')}</div>
+    <div class="engineering-prefill-grid">${benchHtml}${selectors.map((sel) => renderSelectorGroup(sel, state)).join('')}${renderMainLineLofControl(definition, state)}</div>
     ${notice}
   </section>`;
 }
