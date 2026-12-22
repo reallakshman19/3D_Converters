@@ -1,8 +1,8 @@
 # PR 524: Weight Match browser tests on the v0.45 page
 
-- PR 524, branch `claude/eager-dijkstra-c8bpbt`, base `main` (3e4c339). Owner approved the plan on 22 Dec 2026.
+- PR 524, branch `claude/eager-dijkstra-c8bpbt`, base `main` (b5c86f3 merged in). Owner approved the plan on 22 Dec 2026.
 - Criticality: STANDARD. Test scripts only; no app code, workflow, master data or tolerance changes.
-- Exact next action: read the CI results, then the owner decides on the merge and on the four findings below.
+- Exact next action: the owner decides on the merge and on the four findings below.
 
 ## Change
 
@@ -17,7 +17,10 @@
 - FAIL locally, on purpose: `four-real-masters`, only on the four findings. Run with xlsx 0.18.5 from npm in place of the blocked spreadsheet site, so CI is the real result.
 - PASS, controls: dropping flanges from the list, saving on Cancel, and accepting blanks in Run were each caught (scratch copy).
 - NOT_RUN: `existing-stages-browser` (same script as four-real-masters; its workflow does not run for these files).
-- CI: see below once read.
+- PASS (CI at 29be9b4): `authored-existing-stages` and `bundled-valve-authority`, both red on PR 522; `compare` (eng-calc-test-set).
+- FAIL, on purpose (CI at 29be9b4): `four-master-integrity`, on the four findings only.
+- FAIL, as before (CI at 29be9b4): 15 other jobs, all red on PR 522 too. None is newly red.
+- Still running when read: `c05-6-protected-browser`, `topology-continuity-delta`.
 
 ## Findings kept as failing checks (four-real-masters)
 
