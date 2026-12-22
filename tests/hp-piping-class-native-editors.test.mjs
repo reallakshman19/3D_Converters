@@ -10,6 +10,7 @@ const workbench = fs.readFileSync(path.join(repo, 'tabs/hp-piping-class-workbenc
 const stateHelper = fs.readFileSync(path.join(repo, 'tabs/hp-piping-class-workbench-state.js'), 'utf8');
 const priorNativeTab = fs.readFileSync(path.join(repo, 'tabs/hp-piping-class-tab.js'), 'utf8');
 const controller = fs.readFileSync(path.join(repo, 'tabs/hp-piping-class-workspace-controller.js'), 'utf8');
+const readTab = (name) => fs.readFileSync(path.join(repo, 'tabs', name), 'utf8');
 const workspace = fs.readFileSync(path.join(repo, 'tabs/engineering-workspace-tab.js'), 'utf8');
 
 test('active HP workbench owns v2 state through the canonical workspace controller', () => {
@@ -32,8 +33,9 @@ test('active workbench covers class basis, products, governed/direct basis, wall
     'fatigueEvidence',
     'equivalentAlternatingStressMpa',
     'permissibleCycles',
-    'calculationBasis.checkedBy',
   ]) assert.match(workbench, new RegExp(token.replaceAll('.', '\\.')));
+  assert.match(workbench, /const prefix = `fatigueEvidence\.\$\{evidenceIndex\}\.externalResults\.\$\{resultIndex\}\.calculationBasis`/);
+  assert.match(workbench, /data-hpwb-bind="\$\{prefix\}\.checkedBy"/);
   assert.match(stateHelper, /applyHpPipingClassRelationalEdit/);
   assert.match(stateHelper, /cascadeRemoveHpPipingClassState/);
 });
@@ -64,8 +66,10 @@ test('real workbench is iframe-free while prior compatibility renderer remains i
   assert.match(priorNativeTab, /Open legacy workspace/);
 });
 
-test('engineering workspace routes HP Piping Class to the real workbench with a fresh cache identity', () => {
-  assert.match(workspace, /hp-piping-class-workbench-tab\.js\?v=20260816-hp-real-workbench-2/);
+test('engineering workspace routes HP Piping Class through the bulk editors to the real workbench with a cache identity', () => {
+  assert.match(workspace, /hp-piping-class-product-bulk-workbench-tab\.js\?v=[\w-]+'/);
   assert.match(workspace, /renderHpPipingClassWorkbenchTab/);
-  assert.doesNotMatch(workspace, /hp-piping-class-tab\.js\?v=20260816-hp-i5-native-editors-1/);
+  assert.match(readTab('hp-piping-class-product-bulk-workbench-tab.js'), /from '\.\/hp-piping-class-kd-bulk-workbench-tab\.js'/);
+  assert.match(readTab('hp-piping-class-kd-bulk-workbench-tab.js'), /from '\.\/hp-piping-class-workbench-tab\.js'/);
+  assert.doesNotMatch(workspace, /hp-piping-class-tab\.js/);
 });

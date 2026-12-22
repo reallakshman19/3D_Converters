@@ -8,9 +8,12 @@ const route = await readFile(new URL('../tabs/engineering-workspace-tab.js', imp
 
 test('active HP route composes review disposition after report export and cleans it up independently', () => {
   assert.match(route, /hp-piping-class-engineering-review-report-enhancer\.js/);
-  assert.match(route, /hp-piping-class-engineering-review-disposition-enhancer\.js/);
-  assert.match(route, /installHpPipingClassEngineeringReviewDispositionEnhancer/);
-  assert.match(route, /destroyReviewDisposition/);
+  assert.match(route, /hp-piping-class-engineering-review-disposition-v2-enhancer\.js/);
+  const report = route.indexOf('installHpPipingClassEngineeringReviewReportEnhancer(');
+  const disposition = route.indexOf('installHpPipingClassEngineeringReviewDispositionV2Enhancer(');
+  assert.ok(report > 0 && disposition > report, 'review disposition must be installed after report export');
+  assert.match(route, /destroyReviewDisposition\?\.\(\);\s*destroyReviewReport\?\.\(\);/);
+  assert.doesNotMatch(route, /review-disposition-enhancer\.js/, 'superseded enhancer must not write a second custody store');
 });
 
 test('disposition enhancer re-evaluates the canonical project instead of trusting visible report text', () => {
