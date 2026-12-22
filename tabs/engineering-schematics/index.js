@@ -9,6 +9,7 @@ import { renderBlastSvg } from './blast-schematic.js';
 import { renderCavitationSvg } from './cavitation-schematic.js';
 import { renderMechanicalSvg } from './mechanical-schematic.js';
 import { renderDeadlegSvg } from './deadleg-schematic.js';
+import { PIPE_BOLT_WEIGHT_RENDERERS } from './pipe-bolt-weight-renderers.js';
 
 const RENDERERS = Object.freeze({
   'PIPE.BRANCH.REINFORCEMENT': (v, u, r) => renderBranchReinforcementSvg(v, u, r),
@@ -29,6 +30,7 @@ const RENDERERS = Object.freeze({
   'VIB.CAVITATION.FLASHING': (v, u, r) => renderCavitationSvg(v, u, r),
   'VIB.MECHANICAL.EXCITATION': (v, u, r) => renderMechanicalSvg(v, u, r),
   'VIB.DEADLEG.PULSATION': (v, u, r) => renderDeadlegSvg(v, u, r),
+  ...PIPE_BOLT_WEIGHT_RENDERERS,
 });
 
 export function hasEngineeringSchematic(calculationId) {

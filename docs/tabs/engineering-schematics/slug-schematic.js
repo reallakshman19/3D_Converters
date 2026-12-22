@@ -11,6 +11,7 @@ const X0 = 70;
 const X1 = 500;
 const Y0 = 240;
 const Y1 = 70;
+const ELBOW_KEYS = Object.freeze(['densityKgM3', 'insideDiameterMm', 'velocityMS', 'elbowAngleDeg', 'dynamicFactor']);
 
 function axes() {
   return `<line x1="${X0}" y1="${Y0}" x2="${X1}" y2="${Y0}" stroke="${AXIS}" stroke-width="1.5"/>
@@ -63,7 +64,7 @@ export function renderSlugSvg(values = {}, units = {}, result = null) {
   if (mode === 'SINGLE_ELBOW_MOMENTUM') {
     const r = result?.outputs?.maxTotalForceKn;
     return wrapSchematicFigure('Slug load on one elbow', 'Momentum force on the bend, with the dynamic load factor entered',
-      elbow(values, result), { statusText: Number.isFinite(r) ? `Resultant ${r.toFixed(2)} kN` : '' });
+      elbow(values, result), { isPlaceholder: ELBOW_KEYS.some((key) => String(values[key] ?? '').trim() === ''), statusText: Number.isFinite(r) ? `Resultant ${r.toFixed(2)} kN` : '' });
   }
   // With no result yet (or in a printed record), draw the pulses straight from the inputs when they are complete.
   const bends = result?.intermediates?.bends ?? calculateTravelingSlugTimeHistory(values).bends;

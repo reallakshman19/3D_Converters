@@ -1,4 +1,5 @@
 import { assertAivFacilityScenarioExecutionPlan } from '../converters/vibration/aiv/aiv-facility-scenario-plan.js';
+import { noteAivLofNotCurrent, noteAivLofRun } from './main-line-lof-session.js';
 
 export const AIV_SCREENING_SESSION_SCHEMA = 'AivScreeningSessionEvidence.v1';
 
@@ -49,11 +50,13 @@ export function publishCurrentAivScreeningSession(result, {
       designAuthority: false,
     },
   });
+  noteAivLofRun(screened);
   return currentSession;
 }
 
 export function clearCurrentAivScreeningSession() {
   currentSession = null;
+  noteAivLofNotCurrent();
 }
 
 export function getCurrentAivScreeningSession() {

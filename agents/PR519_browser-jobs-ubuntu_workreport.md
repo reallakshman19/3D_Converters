@@ -1,6 +1,6 @@
 # PR 519: browser CI jobs on Ubuntu 24.04
 
-- PR 519, branch `claude/eager-dijkstra-c8bpbt`, base `main` (2ee6dd1 merged in).
+- PR 519, branch `claude/eager-dijkstra-c8bpbt`, base `main` (d4d26b8 merged in).
 - Criticality: STANDARD. Only CI runner images change; no engineering code, data or tests.
 - Owner approval: the owner approved the change for 12 workflow files on 2026-12-22.
 - Exact next action: owner review. Then ask whether to change the 54 remaining files.
