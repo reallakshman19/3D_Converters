@@ -24,6 +24,7 @@ function readCatalogSelection(role, groupEl) {
   const val = (p) => groupEl.querySelector(`[data-catalog-param="${p}"]`)?.value ?? '';
   if (role === 'headerPipe') return { role: 'header', nps: val('nps'), schedule: val('schedule') };
   if (role === 'branchPipe') return { role: 'branch', nps: val('nps'), schedule: val('schedule') };
+  if (role === 'weightComponent') return { target: val('target'), typeDesc: val('typeDesc'), rating: val('rating'), ns: val('ns') };
   if (role === 'pipingClass') return { pipingClass: val('pipingClass'), nps: val('nps'), role: val('role') || 'header' };
   if (role === 'shellPipe' || role === 'tailpipe') return { nps: val('nps'), schedule: val('schedule') };
   if (role === 'b313Material') return { materialId: val('materialId'), manufacturingRoute: val('manufacturingRoute') || 'SEAMLESS', temperatureC: val('temperatureC'), role: val('role') || 'both' };
@@ -110,7 +111,7 @@ export function handleEnhancedConsoleClick(actionEl, { state, definition, contai
     const groupEl = actionEl.closest('[data-catalog-group]');
     const role = actionEl.dataset.catalogRole;
     const sel = readCatalogSelection(role, groupEl);
-    if (role === 'b313Material' || role === 'pipingClass') state.catalogSelections = { ...(state.catalogSelections ?? {}), [role]: sel };
+    if (['b313Material', 'pipingClass', 'weightComponent'].includes(role)) state.catalogSelections = { ...(state.catalogSelections ?? {}), [role]: sel };
     applyCatalogSelectionToState(state, definition, sel);
     render();
     return true;
@@ -147,12 +148,12 @@ function syncNozzleJsonLiveDom(container, definition, rawValue) {
 }
 
 function handleCatalogParamInput(target, { state, eventType, render }) {
-  const groupEl = target?.closest?.('[data-catalog-group="b313Material"], [data-catalog-group="pipingClass"]');
+  const groupEl = target?.closest?.('[data-catalog-group="b313Material"], [data-catalog-group="pipingClass"], [data-catalog-group="weightComponent"]');
   if (!groupEl) return false;
   const role = groupEl.dataset.catalogGroup;
   if (eventType === 'change') {
     state.catalogSelections = { ...(state.catalogSelections ?? {}), [role]: readCatalogSelection(role, groupEl) };
-    if (target.dataset.catalogParam === 'materialId' || target.dataset.catalogParam === 'pipingClass') render?.();
+    if (['materialId', 'pipingClass', 'target', 'typeDesc', 'rating'].includes(target.dataset.catalogParam)) render?.();
   }
   return true;
 }
