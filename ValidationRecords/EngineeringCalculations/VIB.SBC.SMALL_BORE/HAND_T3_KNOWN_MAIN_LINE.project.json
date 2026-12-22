@@ -1,0 +1,72 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.SBC.SMALL_BORE",
+  "caseId": "HAND_T3_KNOWN_MAIN_LINE",
+  "label": "Hand case: Type 3 with a known main line LOF 0.5 (LOFLOC = 1)",
+  "basis": "HAND",
+  "source": {
+    "label": "Hand cases from the EI T3 tables",
+    "detail": "Scores from Flowcharts T3-3 and T3-9, Tables T3-1 to T3-3 and Figures T3-1 to T3-4; each step is written in the case note.",
+    "url": null
+  },
+  "note": "Flowchart T3-9 sets LOFLOC = 1 for a connection with a later span. First span 1500 mm, no mass, weldolet (0.7), 1\": D from Figure T3-2 at 2.14 m is 0.2, E from Table T3-2 at 1.05 m (< 1.1) is 0.7. Later span without mass 4000 mm: Figure T3-4 at 1\" gives 0.6. Modifier 0.7; SBC LOF = min(0.5 x 1.42, 0.7) = 0.7.",
+  "request": {
+    "inputs": {
+      "valvePressureClass": "600",
+      "valveConfiguration": "ONE_VALVE_OR_INTEGRAL_DBB",
+      "sbcType": "TYPE_3",
+      "fittingKey": "WELDOLET",
+      "parentSchedule": "40",
+      "sbcMinDiameterIn": "1",
+      "firstSpanHasUnsupportedMass": false,
+      "firstSpanLengthMm": 1500,
+      "noSubsequentMassSpans": true,
+      "subsequentNoMassSpanMm": 4000,
+      "mainLineStatus": "QUALIFIED_ASSESSED",
+      "mainLineLof": 0.5,
+      "mainLineSourceRef": "hand case"
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "First span LOFLOC",
+      "unit": "",
+      "value": 1,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "First span LOFGEOM(D)",
+      "unit": "",
+      "value": 0.2,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "First span LOFGEOM(E)",
+      "unit": "",
+      "value": 0.7,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Later spans LOFGEOM(G)",
+      "unit": "",
+      "value": 0.6,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "SBC LOF",
+      "unit": "",
+      "value": 0.7,
+      "tolerance": 1e-9,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "8cfabe05",
+  "designAuthority": false
+}

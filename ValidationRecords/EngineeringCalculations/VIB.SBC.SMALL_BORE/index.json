@@ -1,0 +1,178 @@
+{
+  "schema": "EngineeringValidationRecordManifest.v1",
+  "calculationId": "VIB.SBC.SMALL_BORE",
+  "title": "Small-bore connections (EI AVIFF T3)",
+  "testedRevision": "8cfabe05",
+  "status": "PASS",
+  "summary": {
+    "cases": 11,
+    "passedCases": 11,
+    "failedCases": 0,
+    "checks": 44,
+    "passedChecks": 44,
+    "byBasis": {
+      "PUBLISHED": {
+        "cases": 4,
+        "passed": 4,
+        "largestRelativeDeviation": 0
+      },
+      "ORACLE": {
+        "cases": 1,
+        "passed": 1,
+        "largestRelativeDeviation": 0
+      },
+      "HAND": {
+        "cases": 4,
+        "passed": 4,
+        "largestRelativeDeviation": 0
+      },
+      "REFUSAL": {
+        "cases": 2,
+        "passed": 2,
+        "largestRelativeDeviation": 0
+      }
+    },
+    "largestRelativeDeviation": {
+      "caseId": "EI_D5_TYPE1",
+      "label": "Location LOFLOC (Flowchart T3-9)",
+      "deviation": 0
+    }
+  },
+  "sources": [
+    {
+      "id": "ei-guidelines",
+      "label": "EI AVIFF Guidelines 2nd edition, T3 and Appendix D.5 to D.8",
+      "detail": "Owner-supplied guidelines PDF, git blob 9d3eccc5, reallakshman19/Common at 1b31aeb9.",
+      "url": "https://github.com/reallakshman19/Common/tree/1b31aeb9c63bd075465ad696bb8c19cba471cfb6"
+    },
+    {
+      "id": "veridian-eit",
+      "label": "Energy-Institute-AVIFF---Worked-Examples.eit (Veridian)",
+      "detail": "Line 4 sbc_data at full precision, git blob aaf3afe2.",
+      "url": "https://github.com/reallakshman19/Common/tree/1b31aeb9c63bd075465ad696bb8c19cba471cfb6"
+    },
+    {
+      "id": "hand-ei-tables",
+      "label": "Hand cases from the EI T3 tables",
+      "detail": "Scores from Flowcharts T3-3 and T3-9, Tables T3-1 to T3-3 and Figures T3-1 to T3-4; each step is written in the case note."
+    }
+  ],
+  "scope": {
+    "covered": [
+      "Type 1 (T3-2)",
+      "Type 2 (T3-4)",
+      "Type 3 first and later spans (T3-5 to T3-7)",
+      "Type 4 (T3-8)",
+      "Location (T3-9) incl. the Type 3 and unknown main line rules",
+      "Class 900 and above valve scores (C.1.2)",
+      "Refusal of a FIT-only main line and of a blank type"
+    ],
+    "outOfScope": [
+      "EI D.7 reads LOFGEOM(G) = 0.2 from Figure T3-4, whose lowest zone is labelled 0.3. The figure governs here; that row is not compared and D.7 still gives 0.7.",
+      "Veridian holds one SBC result (line 4, the D.5 tapping); Types 2 to 4 have EI examples and hand cases only.",
+      "Natural frequency checks for tonal excitation and the 300 Hz rule are advisories (EI T3.1), not calculated."
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "EI_D5_TYPE1",
+      "label": "EI D.5: Type 1 pressure tapping, 1\" on Sch 120",
+      "basis": "PUBLISHED",
+      "sourceId": "ei-guidelines",
+      "status": "PASS",
+      "record": "EI_D5_TYPE1.pdf",
+      "project": "EI_D5_TYPE1.project.json"
+    },
+    {
+      "caseId": "EI_D6_TYPE2",
+      "label": "EI D.6: Type 2 bypass, 2\" on Sch 40 after a bend",
+      "basis": "PUBLISHED",
+      "sourceId": "ei-guidelines",
+      "status": "PASS",
+      "record": "EI_D6_TYPE2.pdf",
+      "project": "EI_D6_TYPE2.project.json"
+    },
+    {
+      "caseId": "EI_D7_TYPE3",
+      "label": "EI D.7: Type 3 chemical injection, 1.5\" on Sch 120",
+      "basis": "PUBLISHED",
+      "sourceId": "ei-guidelines",
+      "status": "PASS",
+      "record": "EI_D7_TYPE3.pdf",
+      "project": "EI_D7_TYPE3.project.json"
+    },
+    {
+      "caseId": "EI_D8_TYPE4",
+      "label": "EI D.8: Type 4 between two main lines, 2\" on Sch 160",
+      "basis": "PUBLISHED",
+      "sourceId": "ei-guidelines",
+      "status": "PASS",
+      "record": "EI_D8_TYPE4.pdf",
+      "project": "EI_D8_TYPE4.project.json"
+    },
+    {
+      "caseId": "EIT_LINE_4_SBC",
+      "label": "Veridian line 4 (Stream 7): Example D5 pressure tapping",
+      "basis": "ORACLE",
+      "sourceId": "veridian-eit",
+      "status": "PASS",
+      "record": "EIT_LINE_4_SBC.pdf",
+      "project": "EIT_LINE_4_SBC.project.json"
+    },
+    {
+      "caseId": "HAND_T1_CLASS_1500",
+      "label": "Hand case: Type 1, sockolet with one class 1500 valve",
+      "basis": "HAND",
+      "sourceId": "hand-ei-tables",
+      "status": "PASS",
+      "record": "HAND_T1_CLASS_1500.pdf",
+      "project": "HAND_T1_CLASS_1500.project.json"
+    },
+    {
+      "caseId": "HAND_T3_KNOWN_MAIN_LINE",
+      "label": "Hand case: Type 3 with a known main line LOF 0.5 (LOFLOC = 1)",
+      "basis": "HAND",
+      "sourceId": "hand-ei-tables",
+      "status": "PASS",
+      "record": "HAND_T3_KNOWN_MAIN_LINE.pdf",
+      "project": "HAND_T3_KNOWN_MAIN_LINE.project.json"
+    },
+    {
+      "caseId": "HAND_T3_FIG_T3_4_LOWEST_ZONE",
+      "label": "Hand case: Type 3, later span in the lowest zone of Figure T3-4 (0.3)",
+      "basis": "HAND",
+      "sourceId": "hand-ei-tables",
+      "status": "PASS",
+      "record": "HAND_T3_FIG_T3_4_LOWEST_ZONE.pdf",
+      "project": "HAND_T3_FIG_T3_4_LOWEST_ZONE.project.json"
+    },
+    {
+      "caseId": "HAND_T4_DIFFERENT_ENDS",
+      "label": "Hand case: Type 4, 1-1/4\" with a weldolet and a sockolet end",
+      "basis": "HAND",
+      "sourceId": "hand-ei-tables",
+      "status": "PASS",
+      "record": "HAND_T4_DIFFERENT_ENDS.pdf",
+      "project": "HAND_T4_DIFFERENT_ENDS.project.json"
+    },
+    {
+      "caseId": "REFUSE_FIT_ONLY_MAIN_LINE",
+      "label": "Refused: main line LOF taken from FIT alone",
+      "basis": "REFUSAL",
+      "sourceId": "ei-guidelines",
+      "status": "PASS",
+      "record": "REFUSE_FIT_ONLY_MAIN_LINE.pdf",
+      "project": "REFUSE_FIT_ONLY_MAIN_LINE.project.json"
+    },
+    {
+      "caseId": "REFUSE_NO_TYPE",
+      "label": "Refused: SBC type left blank",
+      "basis": "REFUSAL",
+      "sourceId": "ei-guidelines",
+      "status": "PASS",
+      "record": "REFUSE_NO_TYPE.pdf",
+      "project": "REFUSE_NO_TYPE.project.json"
+    }
+  ],
+  "designAuthority": false
+}

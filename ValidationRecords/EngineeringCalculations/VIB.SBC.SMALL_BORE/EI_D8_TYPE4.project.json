@@ -1,0 +1,96 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.SBC.SMALL_BORE",
+  "caseId": "EI_D8_TYPE4",
+  "label": "EI D.8: Type 4 between two main lines, 2\" on Sch 160",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd edition, T3 and Appendix D.5 to D.8",
+    "detail": "Owner-supplied guidelines PDF, git blob 9d3eccc5, reallakshman19/Common at 1b31aeb9.",
+    "url": "https://github.com/reallakshman19/Common/tree/1b31aeb9c63bd075465ad696bb8c19cba471cfb6"
+  },
+  "note": "Appendix D.8 (printed pages 217 to 220). Ends 1800 mm and 1200 mm, overall span 3000 mm, both ends near fixed supports, main line LOF 0.3.",
+  "request": {
+    "inputs": {
+      "fittingKey": "WELDOLET",
+      "valvePressureClass": "600",
+      "valveConfiguration": "ONE_VALVE_OR_INTEGRAL_DBB",
+      "sbcType": "TYPE_4",
+      "legHLengthMm": 1800,
+      "legILengthMm": 1200,
+      "parentSchedule": "160",
+      "sbcMinDiameterIn": "2",
+      "locationKey": "FIXED_SUPPORT",
+      "mainLineStatus": "QUALIFIED_ASSESSED",
+      "mainLineLof": 0.3,
+      "mainLineSourceRef": "EI Example D.8 (assumed)",
+      "endIFittingKey": "WELDOLET",
+      "endIParentSchedule": "160",
+      "endILocationKey": "FIXED_SUPPORT",
+      "endIMainLineLof": 0.3
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "LOFGEOM(H), end H",
+      "unit": "",
+      "value": 0.62,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "LOFGEOM(I), end I",
+      "unit": "",
+      "value": 0.62,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "LOFGEOM(J), Figure T3-1 at 3000/0.7 mm",
+      "unit": "",
+      "value": 0.6,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "LOFGEOM(K), Table T3-3 at 3000 x 0.7 mm",
+      "unit": "",
+      "value": 0.2,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Geometry LOFGEOM",
+      "unit": "",
+      "value": 0.62,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Location LOFLOC (Flowchart T3-9)",
+      "unit": "",
+      "value": 0.2,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "SBC modifier = min(LOFGEOM, LOFLOC)",
+      "unit": "",
+      "value": 0.2,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "SBC LOF = min(1.42 x main line LOF, modifier)",
+      "unit": "",
+      "value": 0.2,
+      "tolerance": 1e-9,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "8cfabe05",
+  "designAuthority": false
+}
