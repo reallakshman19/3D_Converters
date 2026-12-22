@@ -121,6 +121,25 @@ const SBC_FAMILIES = Object.freeze([
   }),
 ]);
 
+// Slug loads (roadmap R3.3): B1 is the owner's Slugflow Rev A and ITHACA workbooks (values transcribed in PR 494,
+// re-derived by hand), B2 the closed-form hand cases. Slug loads feed a time-history model, not an EI LOF.
+const SLUG_CUSTODY = artifact('tests/fixtures/slug-benchmark-cases.json', CUSTODY_ROLE);
+const SLUG_FAMILIES = Object.freeze([
+  family({
+    familyId: 'SLUG-OWNER-WORKBOOKS-V1', evidenceClass: 'B1', countsTowardMinimum: true,
+    engineeringExampleId: 'SLUGFLOW-REVA-AND-ITHACA-WORKBOOKS', independenceBasis: 'OWNER_CONTROLLED_WORKBOOK',
+    artifactRefs: [artifact('converters/engineering-calculations/validation/suites/vibration-slug.js', 'CONTROLLED_BENCHMARK_SET'), SLUG_CUSTODY],
+    caseIds: ['WB_REVA_LONG_SLUG', 'WB_REVA_SHORT_SLUG', 'WB_ITHACA_ELBOW_78'], oracleCustody: 'CONTROLLED_WORKBOOK_ORACLE',
+  }),
+  family({
+    familyId: 'SLUG-CLOSED-FORM-V1', evidenceClass: 'B2', countsTowardMinimum: true,
+    engineeringExampleId: 'SLUG-BIGGS-RAMP-AND-MOMENTUM-HAND-V1', independenceBasis: 'INDEPENDENT_ANALYTICAL_DERIVATION',
+    artifactRefs: [artifact('tests/vibration-slug-loads.test.mjs', 'INDEPENDENT_VERIFICATION_SUITE'), SLUG_CUSTODY],
+    caseIds: ['HAND_DLF_TR_EQUALS_T', 'HAND_DLF_TR_HALF_T', 'HAND_DLF_TR_QUARTER_T', 'HAND_RETURN_BEND_180'],
+    oracleCustody: 'INDEPENDENT_ANALYTICAL_ORACLE',
+  }),
+]);
+
 const EXECUTABLE = new Map([
   ['fit', {
     capabilityId: 'VIB.FIV.FLOW_TURBULENCE', families: FIT_FAMILIES,
@@ -141,6 +160,11 @@ const EXECUTABLE = new Map([
     capabilityId: 'VIB.SBC.SMALL_BORE', families: SBC_FAMILIES,
     branchCoverage: branchCoverage('FROZEN_WITHIN_QUALIFIED_SCOPE', [SBC_CUSTODY,
       artifact('tests/vibration-sbc-t3.test.mjs', 'MATERIAL_BRANCH_COVERAGE')]),
+  }],
+  ['slugFlow', {
+    capabilityId: 'VIB.SLUG.TIME_HISTORY', families: SLUG_FAMILIES,
+    branchCoverage: branchCoverage('FROZEN_WITHIN_QUALIFIED_SCOPE', [SLUG_CUSTODY,
+      artifact('tests/vibration-slug-loads.test.mjs', 'MATERIAL_BRANCH_COVERAGE')]),
   }],
 ]);
 const REGISTRY_MECHANISMS = VIBRATION_MECHANISM_IDS.map((mechanismId) => {
