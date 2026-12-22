@@ -1,0 +1,61 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.CAVITATION.FLASHING",
+  "caseId": "DB_HEXANE_40C_ORIFICE",
+  "label": "Liquid table: n-hexane at 40 degC, orifice, 2 to 0.3 bara",
+  "basis": "ORACLE",
+  "source": {
+    "label": "CoolProp 8.1.0 saturation pressures (water: IAPWS-95)",
+    "detail": "Bell, Wronski, Quoilin, Lemort, Ind. Eng. Chem. Res. 2014, 53(6), 2498-2508, doi:10.1021/ie4033999. Run outside the app. The table in the app was generated with the same library, so these cases check the table and its interpolation, not CoolProp itself.",
+    "url": null
+  },
+  "note": "CoolProp PropsSI(P, T=313.15 K, Q=0, n-Hexane) = 37268.38 Pa; delta = 200000 - 37268.38 = 162731.6 Pa; ratio = 170000 / 162731.6 = 1.0447; P2 30000 < Pv: flashing, LOF 1.0",
+  "request": {
+    "inputs": {
+      "discontinuityType": "RESTRICTION",
+      "vapourPressureBasis": "LIQUID_TABLE",
+      "liquid": "N_HEXANE",
+      "upstreamTemperatureC": 40,
+      "upstreamPressurePa": 2,
+      "downstreamPressurePa": 0.3
+    },
+    "inputUnits": {
+      "upstreamPressurePa": "bara",
+      "downstreamPressurePa": "bara"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "Vapour pressure Pv",
+      "unit": "Pa",
+      "value": 37268.37765142257,
+      "tolerance": 0.00001,
+      "note": ""
+    },
+    {
+      "quantity": "Critical pressure drop delta",
+      "unit": "Pa",
+      "value": 162731.62234857742,
+      "tolerance": 0.00001,
+      "note": ""
+    },
+    {
+      "quantity": "Drop ratio (P1 - P2) / delta",
+      "unit": "",
+      "value": 1.0446648140448906,
+      "tolerance": 0.00001,
+      "note": ""
+    },
+    {
+      "quantity": "Main line LOF",
+      "unit": "",
+      "value": 1,
+      "tolerance": 1e-12,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "be34515a",
+  "designAuthority": false
+}

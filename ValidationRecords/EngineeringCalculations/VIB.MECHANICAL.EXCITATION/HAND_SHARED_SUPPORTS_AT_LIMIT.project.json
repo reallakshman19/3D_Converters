@@ -1,0 +1,41 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.MECHANICAL.EXCITATION",
+  "caseId": "HAND_SHARED_SUPPORTS_AT_LIMIT",
+  "label": "Hand: centrifugal pump line that also shares supports with a line at LOF 0.5",
+  "basis": "HAND",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd Ed. (2008), T2.3 and Table T2-3, printed p. 54",
+    "detail": "Method source. Hand cases read the table and its two rules directly.",
+    "url": null
+  },
+  "note": "Table T2-3: centrifugal pump 0.4; adjacent line 0.5, which meets the 0.5 limit. Highest: 0.5.",
+  "request": {
+    "inputs": {
+      "pipeLocation": "ATTACHED_TO_MACHINE",
+      "machine1": "CENTRIFUGAL_PUMP",
+      "adjacentPipeworkLof": 0.5
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Mechanical excitation LOF",
+      "unit": "",
+      "value": 0.5,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Governing source",
+      "unit": "",
+      "value": "ADJACENT_PIPEWORK_ON_SHARED_SUPPORTS",
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "510a7b92ec2e283b27ac6d6c319c5199e6aa9b2a",
+  "designAuthority": false
+}
