@@ -1,0 +1,84 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.DEADLEG.PULSATION",
+  "caseId": "HAND_HIGH_RE_EQUAL_BORES",
+  "label": "Hand: equal bores above Re 1.6e7, S is not doubled",
+  "basis": "HAND",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd Ed. (2008), T2.6 and Flowchart T2-4, printed pp. 57 and 58",
+    "detail": "Method source. Hand cases are worked from it outside the app.",
+    "url": null
+  },
+  "note": "Re = 2.25e7, so S = 0.467 x 1^0.316 = 0.467. The flowchart has no doubling on this path. Doubled, the ratio would pass 1.",
+  "request": {
+    "inputs": {
+      "fluidPhase": "GAS",
+      "sidebranchGeometry": "SINGLE_LINE_TO_CLOSED_END",
+      "mainInsideDiameterMm": 300,
+      "branchInsideDiameterMm": 300,
+      "branchLengthM": 1.5,
+      "gasDensityKgM3": 50,
+      "flowBasis": "VELOCITY",
+      "meanVelocityMs": 30,
+      "dynamicViscosityPaS": 0.00002,
+      "soundSpeedBasis": "ENTERED",
+      "speedOfSoundMs": 400
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Critical sidebranch diameter",
+      "unit": "mm",
+      "value": 53.1923040535,
+      "tolerance": 1e-10,
+      "note": ""
+    },
+    {
+      "quantity": "Reynolds number",
+      "unit": "",
+      "value": 22500000,
+      "tolerance": 1e-10,
+      "note": ""
+    },
+    {
+      "quantity": "Strouhal number S",
+      "unit": "",
+      "value": 0.467,
+      "tolerance": 1e-10,
+      "note": ""
+    },
+    {
+      "quantity": "Excitation frequency Fv",
+      "unit": "Hz",
+      "value": 46.7,
+      "tolerance": 1e-10,
+      "note": ""
+    },
+    {
+      "quantity": "Acoustic natural frequency Fs",
+      "unit": "Hz",
+      "value": 54.9333333333,
+      "tolerance": 1e-10,
+      "note": ""
+    },
+    {
+      "quantity": "Fv / Fs",
+      "unit": "",
+      "value": 0.850121359223,
+      "tolerance": 1e-10,
+      "note": ""
+    },
+    {
+      "quantity": "Deadleg pulsation LOF",
+      "unit": "",
+      "value": 0.29,
+      "tolerance": 1e-12,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "d56ee8d168ed57a863b0879c8fafe46b1da61d4a",
+  "designAuthority": false
+}

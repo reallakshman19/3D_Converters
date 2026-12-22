@@ -28,6 +28,30 @@ const T23_FAMILIES = [
   },
 ];
 
+// Deadleg pulsation (EI T2.6, roadmap R6.3): B1 is the printed EI D.2.2 example, B2 the Veridian .eit results for
+// lines 4 and 8 and the hand cases. Veridian line 7 disagrees with EI and is not used (see the fixture).
+const T26_CUSTODY = ref('tests/fixtures/deadleg-t26-benchmark-cases.json', 'CURRENT_MECHANISM_BENCHMARK_CUSTODY');
+const T26_TEST = 'tests/vibration-deadleg-t26-calc.test.mjs';
+const T26_FAMILIES = [
+  {
+    familyId: 'T26-EI-D22', evidenceClass: 'B1', countsTowardMinimum: true,
+    engineeringExampleId: 'EI-AVIFF-D2.2-DEADLEG', independenceBasis: 'CONTROLLED_PUBLISHED_EXAMPLE',
+    artifactRefs: [ref('converters/engineering-calculations/validation/suites/vibration-deadleg.js', 'CONTROLLED_BENCHMARK_SET'), T26_CUSTODY],
+    caseIds: ['EI_D22_RECYCLE_LINE', 'EI_D22_PSV_BYPASS_UPSTREAM', 'EI_D22_PSV_BYPASS_DOWNSTREAM', 'EI_D22_COOLER_SUPPLY_DCRIT'],
+    oracleCustody: 'CONTROLLED_PUBLISHED_ORACLE',
+  },
+  {
+    familyId: 'T26-VERIDIAN-AND-HAND-V1', evidenceClass: 'B2', countsTowardMinimum: true,
+    engineeringExampleId: 'T26-VERIDIAN-EIT-AND-HAND-V1', independenceBasis: 'INDEPENDENT_ANALYTICAL_DERIVATION',
+    artifactRefs: [ref(T26_TEST, 'INDEPENDENT_VERIFICATION_SUITE'), T26_CUSTODY],
+    caseIds: [
+      'VERIDIAN_LINE_4', 'VERIDIAN_LINE_8', 'HAND_HIGH_REYNOLDS', 'HAND_HIGH_RE_EQUAL_BORES', 'HAND_REYNOLDS_AT_SWITCH',
+      'HAND_EQUAL_BORES', 'HAND_BORES_NEARLY_EQUAL', 'HAND_STEAM_GAS_DATA', 'HAND_MASS_FLOW', 'HAND_BELOW_CRITICAL_DIAMETER',
+    ],
+    oracleCustody: 'INDEPENDENT_ANALYTICAL_ORACLE',
+  },
+];
+
 const executable = (capabilityId, families, custody, coverageTest) => ({
   capabilityId, families,
   branchCoverage: { state: 'FROZEN_WITHIN_QUALIFIED_SCOPE', evidenceRefs: [custody, ref(coverageTest, 'MATERIAL_BRANCH_COVERAGE')] },
@@ -35,4 +59,5 @@ const executable = (capabilityId, families, custody, coverageTest) => ({
 
 export const EI_T2_COVERAGE_BENCHMARKS = Object.freeze([
   Object.freeze(['mechanicalExcitation', executable('VIB.MECHANICAL.EXCITATION', T23_FAMILIES, T23_CUSTODY, T23_TEST)]),
+  Object.freeze(['deadlegPulsation', executable('VIB.DEADLEG.PULSATION', T26_FAMILIES, T26_CUSTODY, T26_TEST)]),
 ]);

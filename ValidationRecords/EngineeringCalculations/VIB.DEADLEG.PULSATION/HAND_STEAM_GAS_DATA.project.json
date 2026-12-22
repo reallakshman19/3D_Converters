@@ -1,0 +1,93 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.DEADLEG.PULSATION",
+  "caseId": "HAND_STEAM_GAS_DATA",
+  "label": "Hand: steam, sound speed from the gas data",
+  "basis": "HAND",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd Ed. (2008), T2.6 and Flowchart T2-4, printed pp. 57 and 58",
+    "detail": "Method source. Hand cases are worked from it outside the app.",
+    "url": null
+  },
+  "note": "c = sqrt(1.3 x 8314 x 500 / 18.0), with Mw 18.0 from EI B.4.",
+  "request": {
+    "inputs": {
+      "fluidPhase": "GAS",
+      "sidebranchGeometry": "SINGLE_LINE_TO_CLOSED_END",
+      "mainInsideDiameterMm": 150,
+      "branchInsideDiameterMm": 80,
+      "branchLengthM": 0.8,
+      "gasDensityKgM3": 10,
+      "flowBasis": "VELOCITY",
+      "meanVelocityMs": 60,
+      "dynamicViscosityPaS": 0.00002,
+      "soundSpeedBasis": "FROM_GAS_DATA_EI_B8",
+      "gas": "STEAM",
+      "specificHeatRatio": 1.3,
+      "gasTemperatureK": 500
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Critical sidebranch diameter",
+      "unit": "mm",
+      "value": 59.4708038718,
+      "tolerance": 1e-10,
+      "note": ""
+    },
+    {
+      "quantity": "Reynolds number",
+      "unit": "",
+      "value": 4500000,
+      "tolerance": 1e-10,
+      "note": ""
+    },
+    {
+      "quantity": "Strouhal number S",
+      "unit": "",
+      "value": 0.375188685036,
+      "tolerance": 1e-10,
+      "note": ""
+    },
+    {
+      "quantity": "Excitation frequency Fv",
+      "unit": "Hz",
+      "value": 281.391513777,
+      "tolerance": 1e-10,
+      "note": ""
+    },
+    {
+      "quantity": "Acoustic natural frequency Fs",
+      "unit": "Hz",
+      "value": 141.092090814,
+      "tolerance": 1e-10,
+      "note": ""
+    },
+    {
+      "quantity": "Fv / Fs",
+      "unit": "",
+      "value": 1.99438191151,
+      "tolerance": 1e-10,
+      "note": ""
+    },
+    {
+      "quantity": "Deadleg pulsation LOF",
+      "unit": "",
+      "value": 1,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Sound speed",
+      "unit": "m/s",
+      "value": 547.930449763,
+      "tolerance": 1e-10,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "d56ee8d168ed57a863b0879c8fafe46b1da61d4a",
+  "designAuthority": false
+}
