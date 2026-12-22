@@ -93,7 +93,7 @@ export function applyPatchToDraft(state, definition, patch = {}) {
   const { values = {}, inputUnits = {}, activeModes = {}, clearKeys = [], metadata = null } = patch;
   clearFieldsOnDraft(state.draft, clearKeys);
   for (const [k, v] of Object.entries(values)) {
-    state.draft.values[k] = Array.isArray(v) ? JSON.stringify(v, null, 2) : (v === null || v === undefined ? '' : String(v));
+    state.draft.values[k] = v && typeof v === 'object' ? JSON.stringify(v, null, 2) : String(v ?? '');
   }
   for (const [k, u] of Object.entries(inputUnits)) {
     if (u) state.draft.units[k] = u;

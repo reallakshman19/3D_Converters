@@ -1,3 +1,5 @@
+import { pipeBoltWeightAnalyzers } from './pipe-bolt-weight-analyzers.js';
+
 function fmtVal(v) {
   if (v === null || v === undefined) return '—';
   if (typeof v === 'boolean') return v ? 'true' : 'false';
@@ -206,6 +208,7 @@ const ANALYZERS = Object.freeze({
   'VIB.SBC.SMALL_BORE': (o, i) => sbcAnalysis(o, i),
   'VIB.SLUG.TIME_HISTORY': (o, i) => slugAnalysis(o, i),
   'HAZARD.BLAST.SCREENING': (o, i) => blastAnalysis(o, i),
+  ...pipeBoltWeightAnalyzers({ step, fmtVal }),
 });
 
 export function buildCaseLedgerDetails(calculationId, testCase, result) {
