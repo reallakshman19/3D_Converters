@@ -1,0 +1,258 @@
+{
+  "schema": "EngineeringValidationRecordManifest.v1",
+  "calculationId": "EQUIP.NEMA_SM23.LOAD_CHECK",
+  "title": "NEMA SM 23 nozzle loads",
+  "testedRevision": "92ec149",
+  "status": "PASS",
+  "summary": {
+    "cases": 22,
+    "passedCases": 22,
+    "failedCases": 0,
+    "checks": 147,
+    "passedChecks": 147,
+    "byBasis": {
+      "WORKBOOK": {
+        "cases": 20,
+        "passed": 20,
+        "largestRelativeDeviation": 0.0000037425487637959307
+      },
+      "HAND": {
+        "cases": 2,
+        "passed": 2,
+        "largestRelativeDeviation": 0
+      }
+    },
+    "largestRelativeDeviation": {
+      "caseId": "NEMA_LC_34(SUS)",
+      "label": "Nozzle 10210 (NPS 24) individual 3F + M",
+      "deviation": 0.0000037425487637959307
+    }
+  },
+  "sources": [
+    {
+      "id": "nema-workbook",
+      "label": "4.1 NEMA SM23_B-unp.xlsx (Rev B), sheet NEMA SM-23",
+      "detail": "CRF-4-1, Enhanced stress report/extended calc. 20 load cases, 4 nozzles, allowable increase factor 21.5 from the sample project."
+    },
+    {
+      "id": "hand-closed-form",
+      "label": "Closed-form hand cases",
+      "detail": "NPS 6 single nozzle; r × F moment transfer and Dc rule."
+    }
+  ],
+  "scope": {
+    "covered": [
+      "Individual nozzle check",
+      "Combined resultant 2Fc + Mc",
+      "Six combined component limits",
+      "Moment transfer Σ(M + r × F)",
+      "Y-up and Z-up model axes"
+    ],
+    "outOfScope": [
+      "Manufacturer-specific allowables",
+      "NEMA-IN.xlsx (states no De, not used)",
+      "Vertical equipment centerline (refused)"
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "NEMA_LC_6(OPE)",
+      "label": "Workbook load case 6(OPE)",
+      "basis": "WORKBOOK",
+      "sourceId": "nema-workbook",
+      "status": "PASS",
+      "record": "NEMA_LC_6_OPE_.pdf",
+      "project": "NEMA_LC_6_OPE_.project.json"
+    },
+    {
+      "caseId": "NEMA_LC_10(OPE)",
+      "label": "Workbook load case 10(OPE)",
+      "basis": "WORKBOOK",
+      "sourceId": "nema-workbook",
+      "status": "PASS",
+      "record": "NEMA_LC_10_OPE_.pdf",
+      "project": "NEMA_LC_10_OPE_.project.json"
+    },
+    {
+      "caseId": "NEMA_LC_12(OPE)",
+      "label": "Workbook load case 12(OPE)",
+      "basis": "WORKBOOK",
+      "sourceId": "nema-workbook",
+      "status": "PASS",
+      "record": "NEMA_LC_12_OPE_.pdf",
+      "project": "NEMA_LC_12_OPE_.project.json"
+    },
+    {
+      "caseId": "NEMA_LC_16(OPE)",
+      "label": "Workbook load case 16(OPE)",
+      "basis": "WORKBOOK",
+      "sourceId": "nema-workbook",
+      "status": "PASS",
+      "record": "NEMA_LC_16_OPE_.pdf",
+      "project": "NEMA_LC_16_OPE_.project.json"
+    },
+    {
+      "caseId": "NEMA_LC_20(OPE)",
+      "label": "Workbook load case 20(OPE)",
+      "basis": "WORKBOOK",
+      "sourceId": "nema-workbook",
+      "status": "PASS",
+      "record": "NEMA_LC_20_OPE_.pdf",
+      "project": "NEMA_LC_20_OPE_.project.json"
+    },
+    {
+      "caseId": "NEMA_LC_22(OPE)",
+      "label": "Workbook load case 22(OPE)",
+      "basis": "WORKBOOK",
+      "sourceId": "nema-workbook",
+      "status": "PASS",
+      "record": "NEMA_LC_22_OPE_.pdf",
+      "project": "NEMA_LC_22_OPE_.project.json"
+    },
+    {
+      "caseId": "NEMA_LC_34(SUS)",
+      "label": "Workbook load case 34(SUS)",
+      "basis": "WORKBOOK",
+      "sourceId": "nema-workbook",
+      "status": "PASS",
+      "record": "NEMA_LC_34_SUS_.pdf",
+      "project": "NEMA_LC_34_SUS_.project.json"
+    },
+    {
+      "caseId": "NEMA_LC_35(SUS)",
+      "label": "Workbook load case 35(SUS)",
+      "basis": "WORKBOOK",
+      "sourceId": "nema-workbook",
+      "status": "PASS",
+      "record": "NEMA_LC_35_SUS_.pdf",
+      "project": "NEMA_LC_35_SUS_.project.json"
+    },
+    {
+      "caseId": "NEMA_LC_36(SUS)",
+      "label": "Workbook load case 36(SUS)",
+      "basis": "WORKBOOK",
+      "sourceId": "nema-workbook",
+      "status": "PASS",
+      "record": "NEMA_LC_36_SUS_.pdf",
+      "project": "NEMA_LC_36_SUS_.project.json"
+    },
+    {
+      "caseId": "NEMA_LC_37(SUS)",
+      "label": "Workbook load case 37(SUS)",
+      "basis": "WORKBOOK",
+      "sourceId": "nema-workbook",
+      "status": "PASS",
+      "record": "NEMA_LC_37_SUS_.pdf",
+      "project": "NEMA_LC_37_SUS_.project.json"
+    },
+    {
+      "caseId": "NEMA_LC_24(OPE)",
+      "label": "Workbook load case 24(OPE)",
+      "basis": "WORKBOOK",
+      "sourceId": "nema-workbook",
+      "status": "PASS",
+      "record": "NEMA_LC_24_OPE_.pdf",
+      "project": "NEMA_LC_24_OPE_.project.json"
+    },
+    {
+      "caseId": "NEMA_LC_25(OPE)",
+      "label": "Workbook load case 25(OPE)",
+      "basis": "WORKBOOK",
+      "sourceId": "nema-workbook",
+      "status": "PASS",
+      "record": "NEMA_LC_25_OPE_.pdf",
+      "project": "NEMA_LC_25_OPE_.project.json"
+    },
+    {
+      "caseId": "NEMA_LC_26(OPE)",
+      "label": "Workbook load case 26(OPE)",
+      "basis": "WORKBOOK",
+      "sourceId": "nema-workbook",
+      "status": "PASS",
+      "record": "NEMA_LC_26_OPE_.pdf",
+      "project": "NEMA_LC_26_OPE_.project.json"
+    },
+    {
+      "caseId": "NEMA_LC_27(OPE)",
+      "label": "Workbook load case 27(OPE)",
+      "basis": "WORKBOOK",
+      "sourceId": "nema-workbook",
+      "status": "PASS",
+      "record": "NEMA_LC_27_OPE_.pdf",
+      "project": "NEMA_LC_27_OPE_.project.json"
+    },
+    {
+      "caseId": "NEMA_LC_28(OPE)",
+      "label": "Workbook load case 28(OPE)",
+      "basis": "WORKBOOK",
+      "sourceId": "nema-workbook",
+      "status": "PASS",
+      "record": "NEMA_LC_28_OPE_.pdf",
+      "project": "NEMA_LC_28_OPE_.project.json"
+    },
+    {
+      "caseId": "NEMA_LC_29(OPE)",
+      "label": "Workbook load case 29(OPE)",
+      "basis": "WORKBOOK",
+      "sourceId": "nema-workbook",
+      "status": "PASS",
+      "record": "NEMA_LC_29_OPE_.pdf",
+      "project": "NEMA_LC_29_OPE_.project.json"
+    },
+    {
+      "caseId": "NEMA_LC_30(OPE)",
+      "label": "Workbook load case 30(OPE)",
+      "basis": "WORKBOOK",
+      "sourceId": "nema-workbook",
+      "status": "PASS",
+      "record": "NEMA_LC_30_OPE_.pdf",
+      "project": "NEMA_LC_30_OPE_.project.json"
+    },
+    {
+      "caseId": "NEMA_LC_31(OPE)",
+      "label": "Workbook load case 31(OPE)",
+      "basis": "WORKBOOK",
+      "sourceId": "nema-workbook",
+      "status": "PASS",
+      "record": "NEMA_LC_31_OPE_.pdf",
+      "project": "NEMA_LC_31_OPE_.project.json"
+    },
+    {
+      "caseId": "NEMA_LC_32(OPE)",
+      "label": "Workbook load case 32(OPE)",
+      "basis": "WORKBOOK",
+      "sourceId": "nema-workbook",
+      "status": "PASS",
+      "record": "NEMA_LC_32_OPE_.pdf",
+      "project": "NEMA_LC_32_OPE_.project.json"
+    },
+    {
+      "caseId": "NEMA_LC_33(OPE)",
+      "label": "Workbook load case 33(OPE)",
+      "basis": "WORKBOOK",
+      "sourceId": "nema-workbook",
+      "status": "PASS",
+      "record": "NEMA_LC_33_OPE_.pdf",
+      "project": "NEMA_LC_33_OPE_.project.json"
+    },
+    {
+      "caseId": "NEMA_HAND_NPS6",
+      "label": "Hand case: one NPS 6 nozzle, 500 lbf vertical",
+      "basis": "HAND",
+      "sourceId": "hand-closed-form",
+      "status": "PASS",
+      "record": "NEMA_HAND_NPS6.pdf",
+      "project": "NEMA_HAND_NPS6.project.json"
+    },
+    {
+      "caseId": "NEMA_HAND_R_X_F",
+      "label": "Hand case: 1 kN at 1 m adds r × F to the combined moment",
+      "basis": "HAND",
+      "sourceId": "hand-closed-form",
+      "status": "PASS",
+      "record": "NEMA_HAND_R_X_F.pdf",
+      "project": "NEMA_HAND_R_X_F.project.json"
+    }
+  ],
+  "designAuthority": false
+}

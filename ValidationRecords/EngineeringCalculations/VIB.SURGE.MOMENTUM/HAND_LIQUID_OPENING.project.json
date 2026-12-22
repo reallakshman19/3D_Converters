@@ -1,0 +1,53 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.SURGE.MOMENTUM",
+  "caseId": "HAND_LIQUID_OPENING",
+  "label": "Hand case: liquid valve opening, 10 kg/s across 4 bar",
+  "basis": "HAND",
+  "source": {
+    "label": "Closed-form hand cases",
+    "detail": "EI T2-8 liquid opening and T2.8.1 gas closure, computed in the suite file.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "operationCase": "LIQUID_OPENING",
+      "densityKgM3": 1000,
+      "massFlowKgS": 10,
+      "staticPressureDropPa": 400000,
+      "outsideDiameterMm": 114.3,
+      "wallThicknessMm": 6.0198,
+      "schedule40ThicknessMm": 6.0198,
+      "supportStiffness": "MEDIUM"
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Fmax = W sqrt(dP/rho) / 1.58",
+      "unit": "kN",
+      "value": 0.40028831141371884,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Flim (psi 1, theta 1)",
+      "unit": "kN",
+      "value": 0.5306673756996148,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "LOF",
+      "unit": "",
+      "value": 0.754311136775634,
+      "tolerance": 1e-12,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "9b2e2a93",
+  "designAuthority": false
+}

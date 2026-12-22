@@ -1,0 +1,123 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "EQUIP.API610.NOZZLE_LOADS",
+  "caseId": "API610_CRF_14",
+  "label": "CRF type 5 (Top suction Top dishcarge), NPS 6/14, factor 1",
+  "basis": "ORACLE",
+  "source": {
+    "label": "CRF-4-1 misc-calc API 610 kernel and master tables",
+    "detail": "Reference code, not an independent source: pump types 2, 3 and 5 in a Z-up model, factors 1 and 2 (scripts/api610-crf-parity-fixture.mjs).",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "modelVerticalAxis": "Z",
+      "pumpArrangement": "HORIZONTAL",
+      "shaftAxis": "X",
+      "allowableMultiplier": 1,
+      "nozzles": [
+        {
+          "id": "Suction",
+          "nominalSizeIn": 6,
+          "centerlineAxis": "Z",
+          "forceN": [
+            6002,
+            -4322,
+            2842
+          ],
+          "momentNm": [
+            1665,
+            1736,
+            -117
+          ]
+        },
+        {
+          "id": "Discharge",
+          "nominalSizeIn": 14,
+          "centerlineAxis": "Z",
+          "forceN": [
+            -3711,
+            2470,
+            10812
+          ],
+          "momentNm": [
+            1888,
+            8329,
+            6288
+          ]
+        }
+      ]
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "suction FR allowable",
+      "unit": "N",
+      "value": 4480.479885012319,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "suction MR allowable",
+      "unit": "N·m",
+      "value": 3127.299154222378,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "suction FR demand",
+      "unit": "N",
+      "value": 7923.424259750326,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "suction MR demand",
+      "unit": "N·m",
+      "value": 2408.2379450544336,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "discharge FR allowable",
+      "unit": "N",
+      "value": 12779.389656787213,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "discharge MR allowable",
+      "unit": "N·m",
+      "value": 8536.615254303078,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "discharge FR demand",
+      "unit": "N",
+      "value": 11694.946130701073,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "discharge MR demand",
+      "unit": "N·m",
+      "value": 10605.457510168997,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Overall pass (CRF verdict)",
+      "unit": "",
+      "value": false,
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

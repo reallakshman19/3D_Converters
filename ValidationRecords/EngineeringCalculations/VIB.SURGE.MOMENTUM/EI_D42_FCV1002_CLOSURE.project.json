@@ -1,0 +1,79 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.SURGE.MOMENTUM",
+  "caseId": "EI_D42_FCV1002_CLOSURE",
+  "label": "EI D.4.2: FCV1002 globe valve closure on the produced water line",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd edition, Appendix D.2.5 and D.4.2",
+    "detail": "Owner-supplied worked examples PDF, reallakshman19/Common at 1b31aeb9.",
+    "url": "https://github.com/reallakshman19/Common/tree/1b31aeb9c63bd075465ad696bb8c19cba471cfb6"
+  },
+  "note": "Appendix D.4.2, Steps 1 to 3 (printed pages 203 to 204). Inputs exactly as EI prints them (Dext 273 mm, v 2.9 m/s). EI's Psurge, closure Fmax and LOF are not compared: see the scope.",
+  "request": {
+    "inputs": {
+      "operationCase": "LIQUID_CLOSURE",
+      "densityKgM3": 1000,
+      "velocityMS": 2.9,
+      "outsideDiameterMm": 273,
+      "wallThicknessMm": 9.271,
+      "schedule40ThicknessMm": 9.271,
+      "closureTimeS": 5,
+      "upstreamPressurePa": 650000,
+      "bulkModulusPa": 2190000000,
+      "youngsModulusPa": 207000000000,
+      "upstreamLengthM": 2,
+      "valveType": "GLOBE",
+      "supportStiffness": "FLEXIBLE"
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Speed of sound c (wall elasticity included)",
+      "unit": "m/s",
+      "value": 1293,
+      "tolerance": 0.001,
+      "note": ""
+    },
+    {
+      "quantity": "Joukowsky pressure Pmax = rho c v",
+      "unit": "Pa",
+      "value": 3749589,
+      "tolerance": 0.001,
+      "note": ""
+    },
+    {
+      "quantity": "Initial force Fmax (before closure time)",
+      "unit": "kN",
+      "value": 190.7,
+      "tolerance": 0.001,
+      "note": ""
+    },
+    {
+      "quantity": "Globe valve factor phi = -2.266 / Tclose - 0.32",
+      "unit": "",
+      "value": -0.7732,
+      "tolerance": 0.00005,
+      "note": ""
+    },
+    {
+      "quantity": "Omega = rho v Lup phi / P1",
+      "unit": "",
+      "value": -0.0069,
+      "tolerance": 0.00005,
+      "note": "EI prints 2 significant figures."
+    },
+    {
+      "quantity": "Limit force Flim (flexible, theta 0.5)",
+      "unit": "kN",
+      "value": 3.92,
+      "tolerance": 0.0012755102040816328,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "9b2e2a93",
+  "designAuthority": false
+}

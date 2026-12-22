@@ -1,0 +1,256 @@
+{
+ "schema": "BlastBenchmarkCases.v1",
+ "calculationId": "HAZARD.BLAST.SCREENING",
+ "provenance": "FPF1-HC-009 Rev C (Blast Pressures for Caesar Input) values as transcribed into PR 494 (Benchmarks/HazardBlast/fpf1-hc009-blast-benchmarks-v1.json at 01383411). Workbook parameters FDLF 1.25, Cd 1.0, reference wind 10 kN/m2. The workbook itself is not in the repo; every value was re-derived by hand on 22 Dec 2026. Pipe OD is not in the workbook rows; the cases pick 168.3 mm (under 300) or 323.9 mm (300 or more) to choose the branch the column uses.",
+ "workbookParameters": {
+  "cd": 1.0,
+  "fdlf": 1.25,
+  "windRefKnM2": 10.0,
+  "odThresholdMm": 300
+ },
+ "cases": [
+  {
+   "id": "WB_PEAK_CRIT2_PAR01",
+   "label": "FPF1-HC-009 peak, PAR-01: drag = criticality 1 / 3",
+   "sheet": "Blast (Peak)",
+   "zoneId": "PAR-01",
+   "inputs": {
+    "regime": "DRAG_ONLY",
+    "dragBasis": "ONE_THIRD_OF_CRITICALITY_1_DRAG",
+    "criticality1DragPressureBar": 0.487,
+    "pipeOutsideDiameterMm": 168.3,
+    "fdlf": 1.25,
+    "dragCoefficient": 1.0,
+    "referenceWindPressureKpa": 10
+   },
+   "inputUnits": {
+    "criticality1DragPressureBar": "bar",
+    "referenceWindPressureKpa": "kPa",
+    "pipeOutsideDiameterMm": "mm"
+   },
+   "expected": {
+    "dragBar": 0.16233333333333333,
+    "equivalentPressureKpa": 20.291666666666668,
+    "windShapeFactorCw": 2.029166666666667
+   },
+   "columns": "I, P, AB"
+  },
+  {
+   "id": "WB_PEAK_CRIT2_Z05",
+   "label": "FPF1-HC-009 peak, Z-05: drag = criticality 1 / 3",
+   "sheet": "Blast (Peak)",
+   "zoneId": "Z-05",
+   "inputs": {
+    "regime": "DRAG_ONLY",
+    "dragBasis": "ONE_THIRD_OF_CRITICALITY_1_DRAG",
+    "criticality1DragPressureBar": 0.6700813284244361,
+    "pipeOutsideDiameterMm": 168.3,
+    "fdlf": 1.25,
+    "dragCoefficient": 1.0,
+    "referenceWindPressureKpa": 10
+   },
+   "inputUnits": {
+    "criticality1DragPressureBar": "bar",
+    "referenceWindPressureKpa": "kPa",
+    "pipeOutsideDiameterMm": "mm"
+   },
+   "expected": {
+    "dragBar": 0.22336044280814538,
+    "equivalentPressureKpa": 27.92005535101817,
+    "windShapeFactorCw": 2.792005535101817
+   },
+   "columns": "I, P, AB"
+  },
+  {
+   "id": "WB_PEAK_CRIT2_UNDER_DECK",
+   "label": "FPF1-HC-009 peak, Under Deck: drag = criticality 1 / 3",
+   "sheet": "Blast (Peak)",
+   "zoneId": "Under Deck",
+   "inputs": {
+    "regime": "DRAG_ONLY",
+    "dragBasis": "ONE_THIRD_OF_CRITICALITY_1_DRAG",
+    "criticality1DragPressureBar": 0.001,
+    "pipeOutsideDiameterMm": 168.3,
+    "fdlf": 1.25,
+    "dragCoefficient": 1.0,
+    "referenceWindPressureKpa": 10
+   },
+   "inputUnits": {
+    "criticality1DragPressureBar": "bar",
+    "referenceWindPressureKpa": "kPa",
+    "pipeOutsideDiameterMm": "mm"
+   },
+   "expected": {
+    "dragBar": 0.0003333333333333333,
+    "equivalentPressureKpa": 0.041666666666666664,
+    "windShapeFactorCw": 0.004166666666666667
+   },
+   "columns": "I, P, AB"
+  },
+  {
+   "id": "WB_PEAK_CRIT1_PAR01",
+   "label": "FPF1-HC-009 peak, PAR-01: drag as entered",
+   "sheet": "Blast (Peak)",
+   "zoneId": "PAR-01",
+   "inputs": {
+    "regime": "DRAG_ONLY",
+    "dragBasis": "ENTERED",
+    "dragPressureBar": 0.487,
+    "pipeOutsideDiameterMm": 168.3,
+    "fdlf": 1.25,
+    "dragCoefficient": 1.0,
+    "referenceWindPressureKpa": 10
+   },
+   "inputUnits": {
+    "dragPressureBar": "bar",
+    "referenceWindPressureKpa": "kPa",
+    "pipeOutsideDiameterMm": "mm"
+   },
+   "expected": {
+    "dragBar": 0.487,
+    "equivalentPressureKpa": 60.875,
+    "windShapeFactorCw": 6.0875
+   },
+   "columns": "F, L, X"
+  },
+  {
+   "id": "WB_AVERAGE_CRIT1_PAR01",
+   "label": "FPF1-HC-009 average, PAR-01: drag as entered",
+   "sheet": "Blast (Average)",
+   "zoneId": "PAR-01",
+   "inputs": {
+    "regime": "DRAG_ONLY",
+    "dragBasis": "ENTERED",
+    "dragPressureBar": 0.087,
+    "pipeOutsideDiameterMm": 168.3,
+    "fdlf": 1.25,
+    "dragCoefficient": 1.0,
+    "referenceWindPressureKpa": 10
+   },
+   "inputUnits": {
+    "dragPressureBar": "bar",
+    "referenceWindPressureKpa": "kPa",
+    "pipeOutsideDiameterMm": "mm"
+   },
+   "expected": {
+    "dragBar": 0.087,
+    "equivalentPressureKpa": 10.874999999999998,
+    "windShapeFactorCw": 1.0875
+   },
+   "columns": "F, L, X"
+  },
+  {
+   "id": "WB_AVERAGE_CRIT1_UPPER_DECK",
+   "label": "FPF1-HC-009 average, Upper Deck: drag as entered",
+   "sheet": "Blast (Average)",
+   "zoneId": "Upper Deck",
+   "inputs": {
+    "regime": "DRAG_ONLY",
+    "dragBasis": "ENTERED",
+    "dragPressureBar": 0.13,
+    "pipeOutsideDiameterMm": 168.3,
+    "fdlf": 1.25,
+    "dragCoefficient": 1.0,
+    "referenceWindPressureKpa": 10
+   },
+   "inputUnits": {
+    "dragPressureBar": "bar",
+    "referenceWindPressureKpa": "kPa",
+    "pipeOutsideDiameterMm": "mm"
+   },
+   "expected": {
+    "dragBar": 0.13,
+    "equivalentPressureKpa": 16.25,
+    "windShapeFactorCw": 1.625
+   },
+   "columns": "F, L, X"
+  },
+  {
+   "id": "WB_CRIT2_PAR01",
+   "label": "FPF1-HC-009 criticality 2, PAR-01: overpressure + drag",
+   "sheet": "Blast (Criticality 2)",
+   "zoneId": "PAR-01",
+   "inputs": {
+    "regime": "OVERPRESSURE_AND_DRAG",
+    "dragBasis": "ENTERED",
+    "dragPressureBar": 0.06,
+    "overpressureBar": 0.06,
+    "pipeOutsideDiameterMm": 323.9,
+    "fdlf": 1.25,
+    "dragCoefficient": 1.0,
+    "referenceWindPressureKpa": 10
+   },
+   "inputUnits": {
+    "dragPressureBar": "bar",
+    "overpressureBar": "bar",
+    "referenceWindPressureKpa": "kPa",
+    "pipeOutsideDiameterMm": "mm"
+   },
+   "expected": {
+    "pequivGe300Kpa": 15,
+    "pequivLt300Kpa": 7.5,
+    "cwGe300": 1.5,
+    "cwLt300": 0.75
+   },
+   "columns": "F, I, L, P, X, AB"
+  },
+  {
+   "id": "WB_CRIT2_Z01",
+   "label": "FPF1-HC-009 criticality 2, Z-01: overpressure + drag",
+   "sheet": "Blast (Criticality 2)",
+   "zoneId": "Z-01",
+   "inputs": {
+    "regime": "OVERPRESSURE_AND_DRAG",
+    "dragBasis": "ENTERED",
+    "dragPressureBar": 0.04,
+    "overpressureBar": 0.16,
+    "pipeOutsideDiameterMm": 323.9,
+    "fdlf": 1.25,
+    "dragCoefficient": 1.0,
+    "referenceWindPressureKpa": 10
+   },
+   "inputUnits": {
+    "dragPressureBar": "bar",
+    "overpressureBar": "bar",
+    "referenceWindPressureKpa": "kPa",
+    "pipeOutsideDiameterMm": "mm"
+   },
+   "expected": {
+    "pequivGe300Kpa": 25,
+    "pequivLt300Kpa": 5,
+    "cwGe300": 2.5,
+    "cwLt300": 0.5
+   },
+   "columns": "F, I, L, P, X, AB"
+  },
+  {
+   "id": "WB_CRIT2_Z04",
+   "label": "FPF1-HC-009 criticality 2, Z-04: overpressure + drag",
+   "sheet": "Blast (Criticality 2)",
+   "zoneId": "Z-04",
+   "inputs": {
+    "regime": "OVERPRESSURE_AND_DRAG",
+    "dragBasis": "ENTERED",
+    "dragPressureBar": 0.07,
+    "overpressureBar": 0.11,
+    "pipeOutsideDiameterMm": 323.9,
+    "fdlf": 1.25,
+    "dragCoefficient": 1.0,
+    "referenceWindPressureKpa": 10
+   },
+   "inputUnits": {
+    "dragPressureBar": "bar",
+    "overpressureBar": "bar",
+    "referenceWindPressureKpa": "kPa",
+    "pipeOutsideDiameterMm": "mm"
+   },
+   "expected": {
+    "pequivGe300Kpa": 22.499999999999996,
+    "pequivLt300Kpa": 8.75,
+    "cwGe300": 2.2499999999999996,
+    "cwLt300": 0.875
+   },
+   "columns": "F, I, L, P, X, AB"
+  }
+ ]
+}

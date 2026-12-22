@@ -1,0 +1,156 @@
+{
+  "schema": "EngineeringValidationRecordManifest.v1",
+  "calculationId": "FLANGE.GRE.CHECK",
+  "title": "GRE flange equivalent pressure",
+  "testedRevision": "92ec149",
+  "status": "PASS",
+  "summary": {
+    "cases": 11,
+    "passedCases": 11,
+    "failedCases": 0,
+    "checks": 56,
+    "passedChecks": 56,
+    "byBasis": {
+      "WORKBOOK": {
+        "cases": 10,
+        "passed": 10,
+        "largestRelativeDeviation": 1.7743486773947694e-16
+      },
+      "HAND": {
+        "cases": 1,
+        "passed": 1,
+        "largestRelativeDeviation": 2.1531598053336375e-16
+      }
+    },
+    "largestRelativeDeviation": {
+      "caseId": "GRE_HAND_G500",
+      "label": "Governing utilization",
+      "deviation": 2.1531598053336375e-16
+    }
+  },
+  "sources": [
+    {
+      "id": "gre-workbook",
+      "label": "Recovered FLANGE LEAKAGE CHECK GRE workbook",
+      "detail": "10 filled rows (design, sustained, hydrotest), workbook factors f2 0.56 and 1.24 / 1.0 / 1.33 entered as inputs."
+    },
+    {
+      "id": "hand-closed-form",
+      "label": "Closed-form hand case",
+      "detail": "Loads chosen so bending gives exactly 1.0 bar and axial 0.5 bar on G = 0.5 m."
+    }
+  ],
+  "scope": {
+    "covered": [
+      "Equivalent pressure for three load categories",
+      "Allowable = part factor × qualified pressure",
+      "Governing case and utilization"
+    ],
+    "outOfScope": [
+      "Memo KRO/604201v0 (sets the qualified-pressure multiplier and part factors) is not in the package, so factors are user-entered and the calc stays benchmark-only",
+      "Flange stress or leakage beyond the equivalent-pressure check"
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "GRE_ROW_13",
+      "label": "Workbook row 13 (node 90)",
+      "basis": "WORKBOOK",
+      "sourceId": "gre-workbook",
+      "status": "PASS",
+      "record": "GRE_ROW_13.pdf",
+      "project": "GRE_ROW_13.project.json"
+    },
+    {
+      "caseId": "GRE_ROW_14",
+      "label": "Workbook row 14 (node 380)",
+      "basis": "WORKBOOK",
+      "sourceId": "gre-workbook",
+      "status": "PASS",
+      "record": "GRE_ROW_14.pdf",
+      "project": "GRE_ROW_14.project.json"
+    },
+    {
+      "caseId": "GRE_ROW_15",
+      "label": "Workbook row 15 (node 420)",
+      "basis": "WORKBOOK",
+      "sourceId": "gre-workbook",
+      "status": "PASS",
+      "record": "GRE_ROW_15.pdf",
+      "project": "GRE_ROW_15.project.json"
+    },
+    {
+      "caseId": "GRE_ROW_16",
+      "label": "Workbook row 16 (node 690)",
+      "basis": "WORKBOOK",
+      "sourceId": "gre-workbook",
+      "status": "PASS",
+      "record": "GRE_ROW_16.pdf",
+      "project": "GRE_ROW_16.project.json"
+    },
+    {
+      "caseId": "GRE_ROW_17",
+      "label": "Workbook row 17 (node 490)",
+      "basis": "WORKBOOK",
+      "sourceId": "gre-workbook",
+      "status": "PASS",
+      "record": "GRE_ROW_17.pdf",
+      "project": "GRE_ROW_17.project.json"
+    },
+    {
+      "caseId": "GRE_ROW_18",
+      "label": "Workbook row 18 (node 1170)",
+      "basis": "WORKBOOK",
+      "sourceId": "gre-workbook",
+      "status": "PASS",
+      "record": "GRE_ROW_18.pdf",
+      "project": "GRE_ROW_18.project.json"
+    },
+    {
+      "caseId": "GRE_ROW_19",
+      "label": "Workbook row 19 (node 1070)",
+      "basis": "WORKBOOK",
+      "sourceId": "gre-workbook",
+      "status": "PASS",
+      "record": "GRE_ROW_19.pdf",
+      "project": "GRE_ROW_19.project.json"
+    },
+    {
+      "caseId": "GRE_ROW_20",
+      "label": "Workbook row 20 (node 1130)",
+      "basis": "WORKBOOK",
+      "sourceId": "gre-workbook",
+      "status": "PASS",
+      "record": "GRE_ROW_20.pdf",
+      "project": "GRE_ROW_20.project.json"
+    },
+    {
+      "caseId": "GRE_ROW_21",
+      "label": "Workbook row 21 (node 700)",
+      "basis": "WORKBOOK",
+      "sourceId": "gre-workbook",
+      "status": "PASS",
+      "record": "GRE_ROW_21.pdf",
+      "project": "GRE_ROW_21.project.json"
+    },
+    {
+      "caseId": "GRE_ROW_22",
+      "label": "Workbook row 22 (node 900)",
+      "basis": "WORKBOOK",
+      "sourceId": "gre-workbook",
+      "status": "PASS",
+      "record": "GRE_ROW_22.pdf",
+      "project": "GRE_ROW_22.project.json"
+    },
+    {
+      "caseId": "GRE_HAND_G500",
+      "label": "Hand case: G 0.5 m, 1.0 bar bending + 0.5 bar axial",
+      "basis": "HAND",
+      "sourceId": "hand-closed-form",
+      "status": "PASS",
+      "record": "GRE_HAND_G500.pdf",
+      "project": "GRE_HAND_G500.project.json"
+    }
+  ],
+  "designAuthority": false
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.AIV.ACOUSTIC",
+  "caseId": "D23_SOURCES",
+  "label": "D.2.3 sources: relief valve and recycle valve sound power",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd edition, Appendix D.2.3 (High frequency acoustic excitation)",
+    "detail": "Owner-supplied EI worked examples, reallakshman19/Common at 1b31aeb9.",
+    "url": "https://github.com/reallakshman19/Common/tree/1b31aeb9c63bd075465ad696bb8c19cba471cfb6"
+  },
+  "note": "Run live through the AIV network calculation with the D.2.3 tables.",
+  "request": {
+    "inputs": {
+      "sources": "Source Canonical ID,Operating Case,Source Device Type,Source State,Phase,Mass Flow,Mass Flow Unit,Upstream Pressure,Upstream Pressure Unit,Upstream Pressure Basis,Downstream Pressure,Downstream Pressure Unit,Downstream Pressure Basis,Reference Pressure,Reference Pressure Unit,Reference Pressure Source,Reference Pressure Source Revision,Upstream Temperature,Upstream Temperature Unit,Molecular Weight,Molecular Weight Unit,Low Noise Trim State,Low Noise Trim Reduction,Low Noise Trim Unit,Low Noise Trim Source,Low Noise Trim Source Revision,Sonic State,Source,Source Revision,Record ID,Status,Reviewer\r\nAIV-D23-RELIEF-SOURCE,D2.3-RELIEF,RELIEF_VALVE,RELIEVING,GAS,53482,kg/h,98,bar,GAUGE,0,bar,GAUGE,1,bar,EI D.2.3 displayed gauge-to-absolute pressure conversion,fb549185b9b27edc2379734240320a85c5bef9f6,137,degC,21.75,g/mol,NONE,,,,,NON_SONIC,EI D.2.3 controlled worked example,8f243592d73ccf4790d9e308a311003ce7d8f5bb,D2.3-RELIEF-SOURCE,CONTROLLED_BENCHMARK,QUALIFICATION_REFERENCE\r\nAIV-D23-RECYCLE-SOURCE,D2.3-RECYCLE,CONTROL_VALVE,OPEN,GAS,53482,kg/h,87,bar,GAUGE,25,bar,GAUGE,1,bar,EI D.2.3 displayed gauge-to-absolute pressure conversion,fb549185b9b27edc2379734240320a85c5bef9f6,136.7,degC,21.75,g/mol,MANUFACTURER_REDUCTION,30,dB,EI D.2.3 reported manufacturer low-noise trim reduction,8f243592d73ccf4790d9e308a311003ce7d8f5bb,NON_SONIC,EI D.2.3 controlled worked example,8f243592d73ccf4790d9e308a311003ce7d8f5bb,D2.3-RECYCLE-SOURCE,CONTROLLED_BENCHMARK,QUALIFICATION_REFERENCE\r\n"
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Relief raw source PWL",
+      "unit": "dB",
+      "value": 164.7,
+      "tolerance": 0.00030358227079538557,
+      "note": ""
+    },
+    {
+      "quantity": "Recycle raw source PWL",
+      "unit": "dB",
+      "value": 159.4,
+      "tolerance": 0.00031367628607277293,
+      "note": ""
+    },
+    {
+      "quantity": "Recycle effective PWL after 30 dB trim",
+      "unit": "dB",
+      "value": 129.36,
+      "tolerance": 0.00038651824366110076,
+      "note": ""
+    }
+  ],
+  "loadable": false,
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

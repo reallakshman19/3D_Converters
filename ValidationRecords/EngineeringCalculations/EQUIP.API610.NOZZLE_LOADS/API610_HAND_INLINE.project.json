@@ -1,0 +1,72 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "EQUIP.API610.NOZZLE_LOADS",
+  "caseId": "API610_HAND_INLINE",
+  "label": "Hand case: vertical in-line, NPS 3 side row, factor 2",
+  "basis": "HAND",
+  "source": {
+    "label": "Hand cases on Table 5 values",
+    "detail": "Utilizations worked by hand from the SI Table 5 rows.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "modelVerticalAxis": "Y",
+      "pumpArrangement": "VERTICAL_INLINE",
+      "allowableMultiplier": 2,
+      "nozzles": [
+        {
+          "id": "Inlet",
+          "nominalSizeIn": 3,
+          "centerlineAxis": "Z",
+          "forceN": [
+            2000,
+            1700,
+            2600
+          ],
+          "momentNm": [
+            1800,
+            1400,
+            900
+          ]
+        }
+      ]
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "FY along nozzle: 2600 / 2660",
+      "unit": "-",
+      "value": 0.9774436090225563,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "FX: 2000 / 2140",
+      "unit": "-",
+      "value": 0.9345794392523364,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "MX: 1800 / 1900",
+      "unit": "-",
+      "value": 0.9473684210526315,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "All checks pass",
+      "unit": "",
+      "value": true,
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

@@ -1,0 +1,66 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.FIV.FLOW_TURBULENCE",
+  "caseId": "EI_D21_LINE_7",
+  "label": "EI D.2.1 Step 5, line 7: Downstream of K402 to upstream of PSV",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd edition, Appendix D.2.1 (Flow induced turbulence)",
+    "detail": "Step 5 results table, printed page 180 of the owner-supplied worked examples PDF (reallakshman19/Common at 1b31aeb9).",
+    "url": "https://github.com/reallakshman19/Common/tree/1b31aeb9c63bd075465ad696bb8c19cba471cfb6"
+  },
+  "note": "4'' 120, Relief high pressure. Same inputs as the Veridian case; compared with the EI printed table.",
+  "request": {
+    "inputs": {
+      "phase": "GAS",
+      "outsideDiameter": 114.3,
+      "wallThickness": 11.125,
+      "maximumUnsupportedSpan": 6.09,
+      "massFlow": 53482,
+      "density": 62,
+      "gasDynamicViscosity": 0.00002
+    },
+    "inputUnits": {
+      "outsideDiameter": "mm",
+      "wallThickness": "mm",
+      "maximumUnsupportedSpan": "m",
+      "massFlow": "kg/h",
+      "density": "kg/m3",
+      "gasDynamicViscosity": "Pa*s"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "rho v^2",
+      "unit": "kg/(m s2)",
+      "value": 80203,
+      "tolerance": 0.005,
+      "note": ""
+    },
+    {
+      "quantity": "Fluid viscosity factor FVF",
+      "unit": "",
+      "value": 0.141,
+      "tolerance": 0.0005,
+      "note": "EI prints 3 decimals."
+    },
+    {
+      "quantity": "Flow-induced vibration factor Fv",
+      "unit": "",
+      "value": 33433,
+      "tolerance": 0.005,
+      "note": ""
+    },
+    {
+      "quantity": "FIT LOF",
+      "unit": "",
+      "value": 0.338,
+      "tolerance": 0.00219,
+      "note": "EI prints 3 decimals; band is that rounding plus 0.5 %."
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

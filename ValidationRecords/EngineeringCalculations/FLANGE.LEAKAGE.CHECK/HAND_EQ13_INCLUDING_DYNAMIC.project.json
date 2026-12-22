@@ -1,0 +1,57 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "FLANGE.LEAKAGE.CHECK",
+  "caseId": "HAND_EQ13_INCLUDING_DYNAMIC",
+  "label": "Eq. 13: Mfd limit 6250 (Sy/36,000) C Ab, CAESAR II occasional ≤ 2 min(Sy, 36,000)",
+  "basis": "HAND",
+  "source": {
+    "label": "CAESAR II Users Guide v13, NC-3658.3 flange check",
+    "detail": "https://docs.hexagonppm.com/r/en-US/CAESAR-II-Users-Guide/Version-13/335599 — Mfs and Mfd limits, stress form, bolting S ≥ 20,000 psi at 100 °F.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "boltCircleDiameter": 10.62,
+      "totalBoltRootArea": 3.624,
+      "boltingAllowableAt38C": 25000,
+      "ratedPressure": 635,
+      "designPressure": 450,
+      "torsionalMoment": 0,
+      "constantsBasis": "US_CUSTOMARY",
+      "momentCategory": "INCLUDING_DYNAMIC_MFD",
+      "flangeYieldStrength": 30000,
+      "bendingMoment": 100000
+    },
+    "inputUnits": {
+      "boltCircleDiameter": "in",
+      "totalBoltRootArea": "in2",
+      "flangeYieldStrength": "psi",
+      "boltingAllowableAt38C": "psi",
+      "ratedPressure": "psig",
+      "designPressure": "psig",
+      "bendingMoment": "lbf*in",
+      "torsionalMoment": "lbf*in"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "Allowable moment 6250 (30,000/36,000) C Ab",
+      "unit": "in-lb",
+      "value": 200452.50000000003,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Allowable equivalent stress 2 × 30,000",
+      "unit": "psi",
+      "value": 60000,
+      "tolerance": 1e-9,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

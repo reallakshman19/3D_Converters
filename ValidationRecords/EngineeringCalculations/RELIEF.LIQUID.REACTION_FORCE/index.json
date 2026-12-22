@@ -1,0 +1,90 @@
+{
+  "schema": "EngineeringValidationRecordManifest.v1",
+  "calculationId": "RELIEF.LIQUID.REACTION_FORCE",
+  "title": "Liquid relief reaction force",
+  "testedRevision": "92ec149",
+  "status": "PASS",
+  "summary": {
+    "cases": 3,
+    "passedCases": 3,
+    "failedCases": 0,
+    "checks": 11,
+    "passedChecks": 11,
+    "byBasis": {
+      "WORKBOOK": {
+        "cases": 2,
+        "passed": 2,
+        "largestRelativeDeviation": 0.00017032706095716134
+      },
+      "HAND": {
+        "cases": 1,
+        "passed": 1,
+        "largestRelativeDeviation": 1.6947433152834716e-16
+      }
+    },
+    "largestRelativeDeviation": {
+      "caseId": "ITHACA_04_RV_346",
+      "label": "Steady vertical Rv",
+      "deviation": 0.00017032706095716134
+    }
+  },
+  "sources": [
+    {
+      "id": "ithaca",
+      "label": "ITHACA - Liquid Relief.xls, sheet Liquid relief",
+      "detail": "CRF-4-1, Stress tool box/Liquid Relief. RV-346, 20 barg set, 45° outlet."
+    },
+    {
+      "id": "liquid-rev-a",
+      "label": "Relief Valve Reaction Force Liquid Flow Calculation Rev A.xls",
+      "detail": "CRF-4-1, Enhanced stress report/extended calc, sheet RVALVE."
+    },
+    {
+      "id": "hand-closed-form",
+      "label": "Closed-form hand case",
+      "detail": "Water, 10 bar drop, 5 kg/s."
+    }
+  ],
+  "scope": {
+    "covered": [
+      "Selected-orifice mass flow",
+      "Steady and dynamic reaction",
+      "Horizontal / vertical split by outlet angle"
+    ],
+    "outOfScope": [
+      "API 520 has no liquid reaction formula; the method is momentum-based (see the calc basis)",
+      "Flashing or two-phase discharge",
+      "Discharge at or above inlet pressure (refused)"
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "ITHACA_04_RV_346",
+      "label": "ITHACA Liquid Relief sheet (RV-346)",
+      "basis": "WORKBOOK",
+      "sourceId": "ithaca",
+      "status": "PASS",
+      "record": "ITHACA_04_RV_346.pdf",
+      "project": "ITHACA_04_RV_346.project.json"
+    },
+    {
+      "caseId": "LIQUID_FLOW_REV_A",
+      "label": "Relief Valve Reaction Force, Liquid Flow Rev A",
+      "basis": "WORKBOOK",
+      "sourceId": "liquid-rev-a",
+      "status": "PASS",
+      "record": "LIQUID_FLOW_REV_A.pdf",
+      "project": "LIQUID_FLOW_REV_A.project.json"
+    },
+    {
+      "caseId": "LIQUID_HAND_BERNOULLI",
+      "label": "Hand case: Bernoulli velocity, R = ṁ v",
+      "basis": "HAND",
+      "sourceId": "hand-closed-form",
+      "status": "PASS",
+      "record": "LIQUID_HAND_BERNOULLI.pdf",
+      "project": "LIQUID_HAND_BERNOULLI.project.json"
+    }
+  ],
+  "designAuthority": false
+}

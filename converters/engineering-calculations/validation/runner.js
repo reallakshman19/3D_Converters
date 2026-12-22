@@ -2,6 +2,8 @@
 // A suite turns its benchmark fixtures into cases; each case runs through the central engine and every
 // expected value is compared with the computed one. Nothing here holds engineering values of its own.
 
+import { buildCaseLedgerDetails } from './analysis-formatter.js';
+
 export const VALIDATION_REPORT_VERSION = 'EngineeringValidationReport.v1';
 
 export const VALIDATION_BASIS_LABELS = Object.freeze({
@@ -17,8 +19,10 @@ export function withinTolerance(computed, expected, tolerance) {
   return Math.abs(computed - expected) <= tolerance * Math.max(1, Math.abs(expected));
 }
 
+// Reported the same way the closeness rule judges it: relative when |expected| >= 1, absolute below 1
+// (there the band is tolerance x 1, so a relative figure such as +40 % on 0.01 would misstate the check).
 function deviationOf(computed, expected) {
-  if (Math.abs(expected) > 1e-12) return { value: (computed - expected) / Math.abs(expected), kind: 'RELATIVE' };
+  if (Math.abs(expected) >= 1) return { value: (computed - expected) / Math.abs(expected), kind: 'RELATIVE' };
   return { value: computed - expected, kind: 'ABSOLUTE' };
 }
 
@@ -64,18 +68,19 @@ function runCase(calculationId, testCase, calculate) {
   try {
     result = calculate({ calculationId, ...testCase.request });
   } catch (error) {
-    return { status: 'ERROR', rows: [], error: String(error?.message || error) };
+    return { status: 'ERROR', rows: [], error: String(error?.message || error), ...buildCaseLedgerDetails(calculationId, testCase, null) };
   }
+  const details = buildCaseLedgerDetails(calculationId, testCase, result);
   if (testCase.expectFailure) {
     const rows = refusalRows(testCase, result);
-    return { status: rows[0].pass ? 'PASS' : 'FAIL', rows, error: null };
+    return { status: rows[0].pass ? 'PASS' : 'FAIL', rows, error: null, ...details };
   }
   if (!result?.ok) {
     const detail = (result?.errors ?? []).map((item) => `${item.code}: ${item.message}`).join('; ');
-    return { status: 'ERROR', rows: [], error: detail || 'Calculation did not run.' };
+    return { status: 'ERROR', rows: [], error: detail || 'Calculation did not run.', ...details };
   }
   const rows = testCase.checks.map((check) => compareCheck(check, result));
-  return { status: rows.every((row) => row.pass) ? 'PASS' : 'FAIL', rows, error: null };
+  return { status: rows.every((row) => row.pass) ? 'PASS' : 'FAIL', rows, error: null, ...details };
 }
 
 function largestDeviation(cases) {

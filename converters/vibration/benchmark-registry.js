@@ -83,6 +83,63 @@ const AIV_FAMILIES = Object.freeze([
   }),
 ]);
 
+// Surge (EI T2.8, roadmap R3.1): B1 is the printed EI D.2.5 / D.4.2 examples, B2 the Veridian .eit results and
+// the closed-form hand cases. Expected values live in the fixture, never here.
+const T28_CUSTODY = artifact('tests/fixtures/surge-t28-benchmark-cases.json', CUSTODY_ROLE);
+const T28_FAMILIES = Object.freeze([
+  family({
+    familyId: 'T28-EI-D25-D42', evidenceClass: 'B1', countsTowardMinimum: true,
+    engineeringExampleId: 'EI-AVIFF-D2.5-D4.2-SURGE', independenceBasis: 'CONTROLLED_PUBLISHED_EXAMPLE',
+    artifactRefs: [artifact('converters/engineering-calculations/validation/suites/vibration-surge.js', 'CONTROLLED_BENCHMARK_SET'), T28_CUSTODY],
+    caseIds: ['EI_D25_RELIEF_UPSTREAM', 'EI_D25_RELIEF_DOWNSTREAM', 'EI_D42_FCV1002_CLOSURE'], oracleCustody: 'CONTROLLED_PUBLISHED_ORACLE',
+  }),
+  family({
+    familyId: 'T28-VERIDIAN-AND-HAND-V1', evidenceClass: 'B2', countsTowardMinimum: true,
+    engineeringExampleId: 'T28-VERIDIAN-EIT-AND-HAND-V1', independenceBasis: 'INDEPENDENT_ANALYTICAL_DERIVATION',
+    artifactRefs: [artifact('tests/vibration-surge-t28.test.mjs', 'INDEPENDENT_VERIFICATION_SUITE'), T28_CUSTODY],
+    caseIds: ['VERIDIAN_LINE_7', 'VERIDIAN_LINE_8', 'VERIDIAN_LINE_12', 'HAND_LIQUID_OPENING', 'HAND_DRY_GAS_CLOSURE'],
+    oracleCustody: 'INDEPENDENT_ANALYTICAL_ORACLE',
+  }),
+]);
+
+// Small-bore connections (EI T3, roadmap R3.2): B1 is EI D.5 to D.8, B2 the Veridian line 4 result and the hand
+// cases worked from the EI tables. Expected values live in the fixture and the suite, never here.
+const SBC_CUSTODY = artifact('tests/fixtures/sbc-t3-benchmark-cases.json', CUSTODY_ROLE);
+const SBC_FAMILIES = Object.freeze([
+  family({
+    familyId: 'SBC-EI-D5-D8', evidenceClass: 'B1', countsTowardMinimum: true,
+    engineeringExampleId: 'EI-AVIFF-D5-D8-SBC', independenceBasis: 'CONTROLLED_PUBLISHED_EXAMPLE',
+    artifactRefs: [artifact('converters/engineering-calculations/validation/suites/vibration-sbc.js', 'CONTROLLED_BENCHMARK_SET'), SBC_CUSTODY],
+    caseIds: ['EI_D5_TYPE1', 'EI_D6_TYPE2', 'EI_D7_TYPE3', 'EI_D8_TYPE4'], oracleCustody: 'CONTROLLED_PUBLISHED_ORACLE',
+  }),
+  family({
+    familyId: 'SBC-VERIDIAN-AND-HAND-V1', evidenceClass: 'B2', countsTowardMinimum: true,
+    engineeringExampleId: 'SBC-VERIDIAN-EIT-AND-HAND-V1', independenceBasis: 'INDEPENDENT_ANALYTICAL_DERIVATION',
+    artifactRefs: [artifact('tests/vibration-sbc-t3.test.mjs', 'INDEPENDENT_VERIFICATION_SUITE'), SBC_CUSTODY],
+    caseIds: ['EIT_LINE_4_SBC', 'HAND_T1_CLASS_1500', 'HAND_T3_KNOWN_MAIN_LINE', 'HAND_T3_FIG_T3_4_LOWEST_ZONE', 'HAND_T4_DIFFERENT_ENDS'],
+    oracleCustody: 'INDEPENDENT_ANALYTICAL_ORACLE',
+  }),
+]);
+
+// Slug loads (roadmap R3.3): B1 is the owner's Slugflow Rev A and ITHACA workbooks (values transcribed in PR 494,
+// re-derived by hand), B2 the closed-form hand cases. Slug loads feed a time-history model, not an EI LOF.
+const SLUG_CUSTODY = artifact('tests/fixtures/slug-benchmark-cases.json', CUSTODY_ROLE);
+const SLUG_FAMILIES = Object.freeze([
+  family({
+    familyId: 'SLUG-OWNER-WORKBOOKS-V1', evidenceClass: 'B1', countsTowardMinimum: true,
+    engineeringExampleId: 'SLUGFLOW-REVA-AND-ITHACA-WORKBOOKS', independenceBasis: 'OWNER_CONTROLLED_WORKBOOK',
+    artifactRefs: [artifact('converters/engineering-calculations/validation/suites/vibration-slug.js', 'CONTROLLED_BENCHMARK_SET'), SLUG_CUSTODY],
+    caseIds: ['WB_REVA_LONG_SLUG', 'WB_REVA_SHORT_SLUG', 'WB_ITHACA_ELBOW_78'], oracleCustody: 'CONTROLLED_WORKBOOK_ORACLE',
+  }),
+  family({
+    familyId: 'SLUG-CLOSED-FORM-V1', evidenceClass: 'B2', countsTowardMinimum: true,
+    engineeringExampleId: 'SLUG-BIGGS-RAMP-AND-MOMENTUM-HAND-V1', independenceBasis: 'INDEPENDENT_ANALYTICAL_DERIVATION',
+    artifactRefs: [artifact('tests/vibration-slug-loads.test.mjs', 'INDEPENDENT_VERIFICATION_SUITE'), SLUG_CUSTODY],
+    caseIds: ['HAND_DLF_TR_EQUALS_T', 'HAND_DLF_TR_HALF_T', 'HAND_DLF_TR_QUARTER_T', 'HAND_RETURN_BEND_180'],
+    oracleCustody: 'INDEPENDENT_ANALYTICAL_ORACLE',
+  }),
+]);
+
 const EXECUTABLE = new Map([
   ['fit', {
     capabilityId: 'VIB.FIV.FLOW_TURBULENCE', families: FIT_FAMILIES,
@@ -93,6 +150,21 @@ const EXECUTABLE = new Map([
     capabilityId: 'VIB.AIV.ACOUSTIC', families: AIV_FAMILIES,
     branchCoverage: branchCoverage('FROZEN_WITHIN_QUALIFIED_SCOPE', [AIV_CUSTODY,
       artifact('tests/vibration-aiv-independent-benchmarks.test.mjs', 'MATERIAL_BRANCH_COVERAGE')]),
+  }],
+  ['valveTransients', {
+    capabilityId: 'VIB.SURGE.MOMENTUM', families: T28_FAMILIES,
+    branchCoverage: branchCoverage('FROZEN_WITHIN_QUALIFIED_SCOPE', [T28_CUSTODY,
+      artifact('tests/vibration-surge-t28.test.mjs', 'MATERIAL_BRANCH_COVERAGE')]),
+  }],
+  ['smallBoreConnections', {
+    capabilityId: 'VIB.SBC.SMALL_BORE', families: SBC_FAMILIES,
+    branchCoverage: branchCoverage('FROZEN_WITHIN_QUALIFIED_SCOPE', [SBC_CUSTODY,
+      artifact('tests/vibration-sbc-t3.test.mjs', 'MATERIAL_BRANCH_COVERAGE')]),
+  }],
+  ['slugFlow', {
+    capabilityId: 'VIB.SLUG.TIME_HISTORY', families: SLUG_FAMILIES,
+    branchCoverage: branchCoverage('FROZEN_WITHIN_QUALIFIED_SCOPE', [SLUG_CUSTODY,
+      artifact('tests/vibration-slug-loads.test.mjs', 'MATERIAL_BRANCH_COVERAGE')]),
   }],
 ]);
 const REGISTRY_MECHANISMS = VIBRATION_MECHANISM_IDS.map((mechanismId) => {

@@ -1,0 +1,83 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.SBC.SMALL_BORE",
+  "caseId": "HAND_T4_DIFFERENT_ENDS",
+  "label": "Hand case: Type 4, 1-1/4\" with a weldolet and a sockolet end",
+  "basis": "HAND",
+  "source": {
+    "label": "Hand cases from the EI T3 tables",
+    "detail": "Scores from Flowcharts T3-3 and T3-9, Tables T3-1 to T3-3 and Figures T3-1 to T3-4; each step is written in the case note.",
+    "url": null
+  },
+  "note": "End H: weldolet 0.9, 300 mm 0.3, flange only 0.2, Sch 40 0.7, 1-1/4\" scored as 1\" 0.7; mean 0.56. End I: sockolet 1.0, 0.3, 0.2, Sch 80 0.5, 0.7; mean 0.54. Smaller fitting span factor 0.65 (C.1.5): J at 0.92 m in Figure T3-1 is 0.2; K at 0.39 m against 1.7 m in Table T3-3 is 0.7. LOFLOC: valve/Sch 40 0.8, mid span/Sch 80 0.6, the larger 0.8. SBC LOF = min(0.6 x 1.42, 0.7) = 0.7.",
+  "request": {
+    "inputs": {
+      "sbcType": "TYPE_4",
+      "valvePressureClass": "300",
+      "valveConfiguration": "FLANGE_ONLY",
+      "fittingKey": "WELDOLET",
+      "parentSchedule": "40",
+      "sbcMinDiameterIn": "1.25",
+      "legHLengthMm": 300,
+      "legILengthMm": 300,
+      "overallSpanMm": 600,
+      "locationKey": "VALVE",
+      "mainLineStatus": "QUALIFIED_ASSESSED",
+      "mainLineLof": 0.6,
+      "mainLineSourceRef": "hand case",
+      "endIFittingKey": "SOCKOLET",
+      "endIParentSchedule": "80",
+      "endILocationKey": "MID_SPAN",
+      "endIMainLineLof": 0.6
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "LOFGEOM(H)",
+      "unit": "",
+      "value": 0.56,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "LOFGEOM(I)",
+      "unit": "",
+      "value": 0.54,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "LOFGEOM(J)",
+      "unit": "",
+      "value": 0.2,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "LOFGEOM(K)",
+      "unit": "",
+      "value": 0.7,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Location LOFLOC",
+      "unit": "",
+      "value": 0.8,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "SBC LOF",
+      "unit": "",
+      "value": 0.7,
+      "tolerance": 1e-9,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "8cfabe05",
+  "designAuthority": false
+}
