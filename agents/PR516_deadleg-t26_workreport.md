@@ -1,7 +1,7 @@
 # Work report: deadleg pulsation calc (R6.3, EI AVIFF T2.6)
 
 ## Recovery first
-- PR 516, branch `feat/vib-deadleg-t26-r63`, base `feat/vib-mech-excitation-r62` (PR 515, R6.2). Merge order 496, 497, 498, 499, 501, 502, 503, 511, 515, then this.
+- PR 516, branch `feat/vib-deadleg-t26-r63`, base `feat/vib-mech-excitation-r62` (PR 515, R6.2; contains main 7886f18). Merge order: 511, 515, then this.
 - Merge waits for the owner's explicit yes.
 - Exact next action: owner review. Nothing is stacked on this branch. R6.1 (thermowells) waits for ASME PTC 19.3 TW from the owner (D-16).
 
@@ -48,6 +48,6 @@
 - PASS: suite 21/21 (88 checks); records rebuild identically.
 - PASS: 59 touched test files compared with PR 515: 0 new failures (12 fail on both).
 - PASS: Chromium run: blank form refused; EI sidebranch 2 gives 0.94 and 0.29; mixed units (in, mm, ft, kg/h, cP) give LOF 1.0; validation view 21/21. Screenshot `agents/evidence/PR516-r63/deadleg.png`.
-- PASS: eng-calc-test-set on PR 516 at 9840aa1.
-- FAIL, not caused here: 26 other jobs are red. 25 of them fail in the same way on PR 503's head (job logs compared). The other one, `node-and-chromium`, runs the whole repository suite and fails the same 187 tests as on PRs 502, 511 and 515. Causes are listed in the CI comment on the PR.
+- PASS: eng-calc-test-set on PR 516 at 179c28e, after main was merged in. Only the backup log conflicted; entries of both sides are kept.
+- FAIL, not caused here: 26 other jobs are red at 179c28e. 25 of them show the same errors in the job logs of PR 511 and of PR 513, the last PR merged to main. The other one, `node-and-chromium`, runs the whole repository suite and fails the same 187 tests as on PRs 502 and 511. Causes are listed in the CI comment on the PR.
 - NOT_RUN: the full local test set (CI does this).
