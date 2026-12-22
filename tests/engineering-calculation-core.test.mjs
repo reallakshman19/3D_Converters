@@ -143,6 +143,8 @@ test('qualification-gated placeholders remain blocked while AIV is active screen
   assert.equal(blockedIds.has('VIB.SLUG.TIME_HISTORY'), false);
   assert.equal(blockedIds.has('HAZARD.BLAST.SCREENING'), false);
   assert.equal(blockedIds.has('VIB.CAVITATION.FLASHING'), false);
+  assert.equal(blockedIds.has('VIB.MECHANICAL.EXCITATION'), false);
+  assert.equal(blockedIds.has('VIB.DEADLEG.PULSATION'), false);
   assert.equal(blockedIds.has('FLANGE.GRE.CHECK'), false);
   assert.equal(blockedIds.has('EQUIP.NEMA_SM23.LOAD_CHECK'), false);
   assert.equal(blockedIds.has('EQUIP.API617.LOAD_CHECK'), false);

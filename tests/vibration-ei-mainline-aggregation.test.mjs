@@ -163,11 +163,11 @@ test('VIB-M4-009/010/011: stale, candidate and M3-pending mechanisms cannot cont
   assert.equal(candidate.eiMainLineLof, null);
 
   const forgedScreening = evaluate({
-    ids: identifications({ required: ['mechanicalExcitation'] }),
-    sets: [assessmentSet('mechanicalExcitation', 0.9)],
+    ids: identifications({ required: ['reciprocatingPulsation'] }),
+    sets: [assessmentSet('reciprocatingPulsation', 0.9)],
   });
   assert.equal(forgedScreening.state, 'INCOMPLETE');
-  assert.ok(forgedScreening.reasons.includes('BENCHMARK_NOT_READY:mechanicalExcitation'));
+  assert.ok(forgedScreening.reasons.includes('BENCHMARK_NOT_READY:reciprocatingPulsation'));
 });
 
 test('VIB-M4-012/013: invalid LOFs fail closed and MANY requires a qualified mechanism reducer', () => {

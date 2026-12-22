@@ -1,0 +1,55 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.MECHANICAL.EXCITATION",
+  "caseId": "EI_D24_COMPRESSOR_LINES",
+  "label": "EI D.2.4: motor-driven centrifugal compressor, suction, discharge and recycle lines",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd Ed. (2008), Appendix D.2.4, printed p. 185",
+    "detail": "Published example: electric motor driven centrifugal compressor.",
+    "url": null
+  },
+  "note": "D.2.4, printed p. 185: \"The compressor would score an LOF of 0.2 while the electric motor (which is > 15kW) scores 0.4. Therefore the overall LOF value to be used is 0.4.\"",
+  "request": {
+    "inputs": {
+      "pipeLocation": "ATTACHED_TO_MACHINE",
+      "machine1": "CENTRIFUGAL_COMPRESSOR",
+      "machine2": "ELECTRIC_MOTOR_ALTERNATOR_15KW_OR_MORE"
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Machine 1 LOF",
+      "unit": "",
+      "value": 0.2,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Machine 2 LOF",
+      "unit": "",
+      "value": 0.4,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Mechanical excitation LOF",
+      "unit": "",
+      "value": 0.4,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Governing source",
+      "unit": "",
+      "value": "ELECTRIC_MOTOR_ALTERNATOR_15KW_OR_MORE",
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "510a7b92ec2e283b27ac6d6c319c5199e6aa9b2a",
+  "designAuthority": false
+}

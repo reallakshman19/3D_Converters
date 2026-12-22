@@ -19,6 +19,8 @@ import { VIBRATION_SBC_VALIDATION_SUITE } from './suites/vibration-sbc.js';
 import { VIBRATION_SLUG_VALIDATION_SUITE } from './suites/vibration-slug.js';
 import { HAZARD_BLAST_VALIDATION_SUITE } from './suites/hazard-blast.js';
 import { VIBRATION_CAVITATION_VALIDATION_SUITE } from './suites/vibration-cavitation.js';
+import { VIBRATION_MECHANICAL_VALIDATION_SUITE } from './suites/vibration-mechanical.js';
+import { VIBRATION_DEADLEG_VALIDATION_SUITE } from './suites/vibration-deadleg.js';
 
 export { VALIDATION_BASIS_LABELS, VALIDATION_REPORT_VERSION, runValidationSuite } from './runner.js';
 
@@ -39,6 +41,8 @@ export const VALIDATION_SUITES = Object.freeze([
   VIBRATION_SLUG_VALIDATION_SUITE,
   HAZARD_BLAST_VALIDATION_SUITE,
   VIBRATION_CAVITATION_VALIDATION_SUITE,
+  VIBRATION_MECHANICAL_VALIDATION_SUITE,
+  VIBRATION_DEADLEG_VALIDATION_SUITE,
 ]);
 
 // Benchmark fixtures live with the calculation tests; this resolves them from the served app root.
