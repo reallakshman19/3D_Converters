@@ -141,6 +141,12 @@ function sbcGeometryStep(label, geom) {
   return step(label, 'Flowchart T3-3: mean of fitting, length, valves, schedule and diameter scores', geom.lofGeom, `scores ${geom.scores.join(', ')}`);
 }
 
+const SBC_BAND_TEXT = Object.freeze({
+  LOF_GE_0_7: 'action band 0.7 or more',
+  LOF_0_4_TO_LT_0_7: 'action band 0.4 to under 0.7',
+  LOF_LT_0_4: 'action band under 0.4',
+});
+
 function sbcAnalysis(o = {}, i = {}) {
   const steps = [];
   if (i.geometry) steps.push(sbcGeometryStep('Geometry LOFGEOM', i.geometry));
@@ -155,7 +161,7 @@ function sbcAnalysis(o = {}, i = {}) {
     steps.push(step('Later spans F / G', 'F: Figure T3-3; G: Figure T3-4 (0 if none)', `${fmtVal(i.subsequentSpans.f)} / ${fmtVal(i.subsequentSpans.g)}`, ''));
   }
   steps.push(step('LOFGEOM / LOFLOC / modifier', 'Flowchart T3-9 for LOFLOC; modifier = min(LOFGEOM, LOFLOC)', `${fmtVal(o.governingGeometryLof)} / ${fmtVal(o.governingLocationLof)} / ${fmtVal(o.sbcModifier)}`, ''));
-  steps.push(step('SBC LOF', 'min(1.42 x main line LOF, modifier)', `${fmtVal(o.adjustedMainLineLof)} vs ${fmtVal(o.sbcModifier)} -> ${fmtVal(o.sbcLof)}`, o.actionBand));
+  steps.push(step('SBC LOF', 'min(1.42 x main line LOF, modifier)', `min(${fmtVal(o.adjustedMainLineLof)}, ${fmtVal(o.sbcModifier)}) = ${fmtVal(o.sbcLof)} (${SBC_BAND_TEXT[o.actionBand] || o.actionBand})`));
   return steps;
 }
 
