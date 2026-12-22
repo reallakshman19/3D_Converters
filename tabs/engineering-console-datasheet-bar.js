@@ -4,6 +4,7 @@ import {
 } from '../converters/engineering-calculations/index.js';
 import { esc } from './engineering-calculation-console-sections.js';
 import { renderPipingClassControl } from './engineering-console-piping-class-control.js';
+import { renderFluidControl } from './engineering-console-fluid-control.js';
 import { renderWeightComponentControl } from './engineering-console-weight-control.js';
 
 const CATEGORY_ORDER = Object.freeze(['ALL', 'PIPE', 'RELIEF', 'EQUIP', 'FLANGE', 'VIB', 'HAZARD', 'SUPPORT', 'ESTIMATION']);
@@ -94,6 +95,7 @@ function genericOptionControl(sel) {
 
 function renderSelectorGroup(sel, state) {
   if (sel.key === 'pipingClass') return renderPipingClassControl(sel, state);
+  if (sel.key === 'fluid') return renderFluidControl(sel, state);
   if (sel.key === 'weightComponent') return renderWeightComponentControl(sel);
   if (sel.sizes) return sizeScheduleControls(sel.key, sel.label, sel.sizes);
   if (sel.materials) return materialTempControl(sel, state);
