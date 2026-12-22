@@ -52,6 +52,15 @@ Assignment: roadmap R9.4. Draft PR 512 on `claude/amazing-lovelace-3faxwa-r97` (
 | Headless Chromium: 90 picked (97.97 kN), 78 typed (87.19 kN), both B31.3 pages with picks | PASS, no page errors |
 | eng-calc-test-set on the PR | See the PR checks |
 
+## After merging main (7886f18)
+| Check | Result |
+| --- | --- |
+| tests/engineering-standard-choices.test.mjs | PASS 10/10 |
+| Engineering, vibration, bolt, weight, hazard and app tests, against main 7886f18 | Same 87 failures as main, none new |
+| Headless Chromium: slug 90 and 78 degrees, both B31.3 pages, weight picker, SBC | PASS, same results as before the merge, no page errors |
+
+The two B31.3 screenshots below were retaken after the merge, because main now requires the four allowances.
+
 ## Screenshots
 ![Slug page, 90 degrees picked](evidence/PR512-r94/slug-page-90.png)
 ![Angle blank](evidence/PR512-r94/slug-angle-blank.png)
