@@ -1,0 +1,62 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.CAVITATION.FLASHING",
+  "caseId": "HAND_BALL_FLASHING",
+  "label": "Hand: ball valve, 5 to 0.8 bara, Pv 1.0 bara",
+  "basis": "HAND",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd Ed. (2008), Flowchart T2-9 and the typical FL table, printed p. 69",
+    "detail": "Method source. Expected values are worked by hand from it; EI prints no T2.9 example.",
+    "url": null
+  },
+  "note": "delta = 0.6^2 (5 - 0.96) bar = 1.4544 bar; ratio = 4.2 / 1.4544 = 2.888; P2 0.8 < Pv 1.0: flashing, LOF 1.0",
+  "request": {
+    "inputs": {
+      "discontinuityType": "VALVE",
+      "vapourPressureBasis": "ENTERED",
+      "vapourPressurePa": 1,
+      "upstreamPressurePa": 5,
+      "downstreamPressurePa": 0.8,
+      "valveType": "BALL"
+    },
+    "inputUnits": {
+      "vapourPressurePa": "bara",
+      "upstreamPressurePa": "bara",
+      "downstreamPressurePa": "bara"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "FL used",
+      "unit": "",
+      "value": 0.6,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Critical pressure drop delta",
+      "unit": "Pa",
+      "value": 145440,
+      "tolerance": 1e-11,
+      "note": ""
+    },
+    {
+      "quantity": "Drop ratio (P1 - P2) / delta",
+      "unit": "",
+      "value": 2.88778877888,
+      "tolerance": 1e-11,
+      "note": ""
+    },
+    {
+      "quantity": "Main line LOF",
+      "unit": "",
+      "value": 1,
+      "tolerance": 1e-12,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "be34515a",
+  "designAuthority": false
+}

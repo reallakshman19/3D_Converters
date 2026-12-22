@@ -1,5 +1,5 @@
 {
-  "lastId": 1405,
+  "lastId": 1435,
   "entries": [
     {
       "id": 1,
@@ -9719,118 +9719,328 @@
     },
     {
       "id": 1389,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "converters/vibration/cavitation/calculate-t29.js",
+      "context": "R3.5 cavitation",
+      "backupFile": "1372_converters_vibration_cavitation_calculate_t29_js.bak"
+    },
+    {
+      "id": 1390,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "converters/engineering-calculations/adapters/vibration-cavitation.js",
+      "context": "R3.5 cavitation",
+      "backupFile": "1373_converters_engineering_calculations_adapters_vibration_cavitation_js.bak"
+    },
+    {
+      "id": 1391,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "scripts/data/build-liquid-vapour-pressure-table.py",
+      "context": "R3.5 cavitation",
+      "backupFile": "1374_scripts_data_build_liquid_vapour_pressure_table_py.bak"
+    },
+    {
+      "id": 1392,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "converters/vibration/cavitation/liquid-vapour-pressure-data.js",
+      "context": "R3.5 cavitation",
+      "backupFile": "1375_converters_vibration_cavitation_liquid_vapour_pressure_data_js.bak"
+    },
+    {
+      "id": 1393,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "tests/fixtures/cavitation-t29-benchmark-cases.json",
+      "context": "R3.5 cavitation",
+      "backupFile": "1376_tests_fixtures_cavitation_t29_benchmark_cases_json.bak"
+    },
+    {
+      "id": 1394,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "converters/vibration/benchmark-registry.js",
+      "context": "R3.5 cavitation",
+      "backupFile": "1377_converters_vibration_benchmark_registry_js.bak"
+    },
+    {
+      "id": 1395,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "tests/engineering-calculation-core.test.mjs",
+      "context": "R3.5 cavitation",
+      "backupFile": "1378_tests_engineering_calculation_core_test_mjs.bak"
+    },
+    {
+      "id": 1396,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "tests/engineering-calculation-validation-reports.test.mjs",
+      "context": "R3.5 cavitation",
+      "backupFile": "1379_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1397,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "tests/engineering-calculation-console-fit-preflight.test.mjs",
+      "context": "R3.5 cavitation",
+      "backupFile": "1380_tests_engineering_calculation_console_fit_preflight_test_mjs.bak"
+    },
+    {
+      "id": 1398,
+      "timestamp": "2026-12-22 04:50:56",
+      "file": "agents/PR511_cavitation-t29_workreport.md",
+      "context": "R3.5 CI result",
+      "backupFile": "1381_agents_PR511_cavitation_t29_workreport_md.bak"
+    },
+    {
+      "id": 1399,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "converters/engineering-calculations/default-registry.js",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1381_converters_engineering_calculations_default_registry_js.bak"
+    },
+    {
+      "id": 1400,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "converters/engineering-calculations/validation/index.js",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1382_converters_engineering_calculations_validation_index_js.bak"
+    },
+    {
+      "id": 1401,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "converters/engineering-calculations/validation/analysis-formatter.js",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1383_converters_engineering_calculations_validation_analysis_formatter_js.bak"
+    },
+    {
+      "id": 1402,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "tabs/engineering-schematics/index.js",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1384_tabs_engineering_schematics_index_js.bak"
+    },
+    {
+      "id": 1403,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "converters/vibration/benchmark-registry.js",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1385_converters_vibration_benchmark_registry_js.bak"
+    },
+    {
+      "id": 1404,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "tests/vibration-benchmark-registry.test.mjs",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1386_tests_vibration_benchmark_registry_test_mjs.bak"
+    },
+    {
+      "id": 1405,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "tests/engineering-calculation-core.test.mjs",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1387_tests_engineering_calculation_core_test_mjs.bak"
+    },
+    {
+      "id": 1406,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "tests/engineering-calculation-validation-reports.test.mjs",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1388_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1407,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "tests/engineering-calculation-console-fit-preflight.test.mjs",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1389_tests_engineering_calculation_console_fit_preflight_test_mjs.bak"
+    },
+    {
+      "id": 1408,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "tests/vibration-ei-mainline-aggregation.test.mjs",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1390_tests_vibration_ei_mainline_aggregation_test_mjs.bak"
+    },
+    {
+      "id": 1409,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "converters/vibration/deadleg/method.js",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1392_converters_vibration_deadleg_method_js.bak"
+    },
+    {
+      "id": 1410,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "converters/engineering-calculations/default-registry.js",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1393_converters_engineering_calculations_default_registry_js.bak"
+    },
+    {
+      "id": 1411,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "converters/engineering-calculations/validation/index.js",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1394_converters_engineering_calculations_validation_index_js.bak"
+    },
+    {
+      "id": 1412,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "converters/engineering-calculations/validation/analysis-formatter.js",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1395_converters_engineering_calculations_validation_analysis_formatter_js.bak"
+    },
+    {
+      "id": 1413,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "tabs/engineering-schematics/index.js",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1396_tabs_engineering_schematics_index_js.bak"
+    },
+    {
+      "id": 1414,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "converters/vibration/benchmark-families-t2-coverage.js",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1397_converters_vibration_benchmark_families_t2_coverage_js.bak"
+    },
+    {
+      "id": 1415,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "tests/vibration-benchmark-registry.test.mjs",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1398_tests_vibration_benchmark_registry_test_mjs.bak"
+    },
+    {
+      "id": 1416,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "tests/engineering-calculation-core.test.mjs",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1399_tests_engineering_calculation_core_test_mjs.bak"
+    },
+    {
+      "id": 1417,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "tests/engineering-calculation-validation-reports.test.mjs",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1400_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1418,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "tests/engineering-calculation-console-fit-preflight.test.mjs",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1401_tests_engineering_calculation_console_fit_preflight_test_mjs.bak"
+    },
+    {
+      "id": 1419,
       "timestamp": "2026-12-22 04:26:36",
       "file": "converters/engineering-calculations/catalog/selector-hub.js",
       "context": "R9.2 fluid table and picker",
       "backupFile": "1380_converters_engineering_calculations_catalog_selector_hub_js.bak"
     },
     {
-      "id": 1390,
+      "id": 1420,
       "timestamp": "2026-12-22 04:26:36",
       "file": "converters/engineering-calculations/catalog/index.js",
       "context": "R9.2 fluid table and picker",
       "backupFile": "1381_converters_engineering_calculations_catalog_index_js.bak"
     },
     {
-      "id": 1391,
+      "id": 1421,
       "timestamp": "2026-12-22 04:26:36",
       "file": "converters/engineering-calculations/catalog/flange-relief-catalog.js",
       "context": "R9.2 fluid table and picker",
       "backupFile": "1382_converters_engineering_calculations_catalog_flange_relief_catalog_js.bak"
     },
     {
-      "id": 1392,
+      "id": 1422,
       "timestamp": "2026-12-22 04:26:36",
       "file": "converters/engineering-calculations/catalog/prefill-presets.js",
       "context": "R9.2 fluid table and picker",
       "backupFile": "1383_converters_engineering_calculations_catalog_prefill_presets_js.bak"
     },
     {
-      "id": 1393,
+      "id": 1423,
       "timestamp": "2026-12-22 04:26:36",
       "file": "tabs/engineering-console-actions.js",
       "context": "R9.2 fluid table and picker",
       "backupFile": "1384_tabs_engineering_console_actions_js.bak"
     },
     {
-      "id": 1394,
+      "id": 1424,
       "timestamp": "2026-12-22 04:26:36",
       "file": "tabs/engineering-console-datasheet-bar.js",
       "context": "R9.2 fluid table and picker",
       "backupFile": "1385_tabs_engineering_console_datasheet_bar_js.bak"
     },
     {
-      "id": 1395,
+      "id": 1425,
       "timestamp": "2026-12-22 04:26:36",
       "file": "tabs/engineering-console-prefill-state.js",
       "context": "R9.2 fluid table and picker",
       "backupFile": "1386_tabs_engineering_console_prefill_state_js.bak"
     },
     {
-      "id": 1396,
+      "id": 1426,
       "timestamp": "2026-12-22 04:26:36",
       "file": "tests/engineering-console-prefill.test.mjs",
       "context": "R9.2 fluid table and picker",
       "backupFile": "1387_tests_engineering_console_prefill_test_mjs.bak"
     },
     {
-      "id": 1397,
+      "id": 1427,
       "timestamp": "2026-12-22 04:26:36",
       "file": "tests/engineering-basis-prefill-contract.test.mjs",
       "context": "R9.2 fluid table and picker",
       "backupFile": "1388_tests_engineering_basis_prefill_contract_test_mjs.bak"
     },
     {
-      "id": 1398,
+      "id": 1428,
       "timestamp": "2026-12-22 04:34:27",
       "file": "tabs/vibration-integrity-actions.js",
       "context": "R9.2 FIT workspace fluid picker",
       "backupFile": "1389_tabs_vibration_integrity_actions_js.bak"
     },
     {
-      "id": 1399,
+      "id": 1429,
       "timestamp": "2026-12-22 04:34:28",
       "file": "tabs/vibration-integrity-engineering-basis-view.js",
       "context": "R9.2 FIT workspace fluid picker",
       "backupFile": "1390_tabs_vibration_integrity_engineering_basis_view_js.bak"
     },
     {
-      "id": 1400,
+      "id": 1430,
       "timestamp": "2026-12-22 04:35:40",
       "file": "tabs/engineering-calculations.css",
       "context": "R9.2 field column and fluid bar layout",
       "backupFile": "1391_tabs_engineering_calculations_css.bak"
     },
     {
-      "id": 1401,
+      "id": 1431,
       "timestamp": "2026-12-22 04:35:40",
       "file": "tabs/vibration-integrity.css",
       "context": "R9.2 field column and fluid bar layout",
       "backupFile": "1392_tabs_vibration_integrity_css.bak"
     },
     {
-      "id": 1402,
+      "id": 1432,
       "timestamp": "2026-12-22 05:02:50",
       "file": "converters/engineering-calculations/catalog/selector-hub.js",
       "context": "R9.6 bolt thread table and pickers",
       "backupFile": "1393_converters_engineering_calculations_catalog_selector_hub_js.bak"
     },
     {
-      "id": 1403,
+      "id": 1433,
       "timestamp": "2026-12-22 05:02:50",
       "file": "converters/engineering-calculations/catalog/index.js",
       "context": "R9.6 bolt thread table and pickers",
       "backupFile": "1394_converters_engineering_calculations_catalog_index_js.bak"
     },
     {
-      "id": 1404,
+      "id": 1434,
       "timestamp": "2026-12-22 05:02:50",
       "file": "tabs/engineering-console-actions.js",
       "context": "R9.6 bolt thread table and pickers",
       "backupFile": "1395_tabs_engineering_console_actions_js.bak"
     },
     {
-      "id": 1405,
+      "id": 1435,
       "timestamp": "2026-12-22 05:02:50",
       "file": "tabs/engineering-console-datasheet-bar.js",
       "context": "R9.6 bolt thread table and pickers",
