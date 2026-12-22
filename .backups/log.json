@@ -1,5 +1,5 @@
 {
-  "lastId": 1371,
+  "lastId": 1380,
   "entries": [
     {
       "id": 1,
@@ -9597,6 +9597,69 @@
       "file": "tabs/engineering-schematics/index.js",
       "context": "R3.4 blast",
       "backupFile": "1371_tabs_engineering_schematics_index_js.bak"
+    },
+    {
+      "id": 1372,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "converters/vibration/cavitation/calculate-t29.js",
+      "context": "R3.5 cavitation",
+      "backupFile": "1372_converters_vibration_cavitation_calculate_t29_js.bak"
+    },
+    {
+      "id": 1373,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "converters/engineering-calculations/adapters/vibration-cavitation.js",
+      "context": "R3.5 cavitation",
+      "backupFile": "1373_converters_engineering_calculations_adapters_vibration_cavitation_js.bak"
+    },
+    {
+      "id": 1374,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "scripts/data/build-liquid-vapour-pressure-table.py",
+      "context": "R3.5 cavitation",
+      "backupFile": "1374_scripts_data_build_liquid_vapour_pressure_table_py.bak"
+    },
+    {
+      "id": 1375,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "converters/vibration/cavitation/liquid-vapour-pressure-data.js",
+      "context": "R3.5 cavitation",
+      "backupFile": "1375_converters_vibration_cavitation_liquid_vapour_pressure_data_js.bak"
+    },
+    {
+      "id": 1376,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "tests/fixtures/cavitation-t29-benchmark-cases.json",
+      "context": "R3.5 cavitation",
+      "backupFile": "1376_tests_fixtures_cavitation_t29_benchmark_cases_json.bak"
+    },
+    {
+      "id": 1377,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "converters/vibration/benchmark-registry.js",
+      "context": "R3.5 cavitation",
+      "backupFile": "1377_converters_vibration_benchmark_registry_js.bak"
+    },
+    {
+      "id": 1378,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "tests/engineering-calculation-core.test.mjs",
+      "context": "R3.5 cavitation",
+      "backupFile": "1378_tests_engineering_calculation_core_test_mjs.bak"
+    },
+    {
+      "id": 1379,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "tests/engineering-calculation-validation-reports.test.mjs",
+      "context": "R3.5 cavitation",
+      "backupFile": "1379_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1380,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "tests/engineering-calculation-console-fit-preflight.test.mjs",
+      "context": "R3.5 cavitation",
+      "backupFile": "1380_tests_engineering_calculation_console_fit_preflight_test_mjs.bak"
     }
   ]
 }

@@ -6,7 +6,7 @@ import { lookupLiquidVapourPressure } from './liquid-vapour-pressure.js';
 
 export const T29_DISCONTINUITY_TYPES = Object.freeze(['VALVE', 'RESTRICTION']);
 // LIQUID_TABLE: pick the liquid and temperature; ENTERED: Pv typed; NOT_KNOWN_EI_B5: oil, glycol or condensate
-// with no known Pv, which EI Appendix B.5 (printed p. 159) scores LOF 1 without further calculation.
+// with no known Pv, which EI Appendix B.5 (printed p. 157) scores LOF 1 without further calculation.
 export const T29_PV_BASES = Object.freeze(['LIQUID_TABLE', 'ENTERED', 'NOT_KNOWN_EI_B5']);
 // EI's simplified critical pressure ratio factor in delta = FL^2 (P1 - 0.96 Pv) (T2.9.2 note).
 export const T29_PV_FACTOR = 0.96;
@@ -85,8 +85,9 @@ export function calculateT29CavitationFlashing(input = {}) {
   const flRes = type === 'VALVE' ? resolveFl(input) : { ok: true, valveType: null, fl: null, flSource: 'NOT_USED (restriction)' };
   if (!flRes.ok) return flRes;
   const { deltaPa, deltaRule } = criticalDrop(type, p, flRes);
-  if (!(deltaPa > 0)) {
-    return fail('T29_DELTA_NOT_POSITIVE', `${deltaRule} is ${deltaPa.toFixed(1)} Pa: P1 is at or below the vapour threshold, so the liquid already flashes upstream. EI T2.9 does not cover this; treat the line as two-phase.`, 'upstreamPressurePa');
+  // Below Pv the upstream fluid is already boiling, so T2.9's liquid-side test does not describe it.
+  if (!(deltaPa > 0) || p.p1 < p.pv) {
+    return fail('T29_P1_AT_OR_BELOW_PV', `P1 (${p.p1.toFixed(0)} Pa) is at or below the vapour pressure (${p.pv.toFixed(0)} Pa), so the liquid already flashes upstream (${deltaRule} = ${deltaPa.toFixed(0)} Pa). EI T2.9 does not cover this; treat the line as two-phase.`, 'upstreamPressurePa');
   }
   const pressureDropPa = p.p1 - p.p2;
   const ratio = pressureDropPa / deltaPa;

@@ -1,7 +1,7 @@
 {
   "schema": "CavitationT29BenchmarkCases.v1",
   "sources": {
-    "eiGuidelines": "EI AVIFF Guidelines 2nd Edition (2008), T2.9 printed p. 69 and Appendix B.5 printed p. 159, reallakshman19/Common at 1b31aeb9",
+    "eiGuidelines": "EI AVIFF Guidelines 2nd Edition (2008), T2.9 printed p. 69 and Appendix B.5 printed p. 157, reallakshman19/Common at 1b31aeb9",
     "coolprop": "CoolProp 8.1.0, PropsSI saturation pressure on each fluid reference EOS (Bell et al., Ind. Eng. Chem. Res. 2014, doi:10.1021/ie4033999), evaluated outside the app",
     "veridian": "Energy-Institute-AVIFF---Worked-Examples.eit line 12 caf_data, git blob aaf3afe2, reallakshman19/Common at 1b31aeb9"
   },
@@ -353,7 +353,7 @@
   "eiRule": {
     "id": "EI_B5_PV_NOT_KNOWN",
     "label": "EI Appendix B.5: oil, glycol or condensate with no known Pv",
-    "locator": "Appendix B.5, printed p. 159: \"if the vapour pressures are not known then a Likelihood of Failure (LOF) of 1 should automatically be assigned to the line\"",
+    "locator": "Appendix B.5, printed p. 157: \"if the vapour pressures are not known then a Likelihood of Failure (LOF) of 1 should automatically be assigned to the line\"",
     "inputs": {
       "discontinuityType": "VALVE",
       "vapourPressureBasis": "NOT_KNOWN_EI_B5"

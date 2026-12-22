@@ -48,32 +48,40 @@ function validateInput(input = {}) {
   };
 }
 
+// EI scores a drop ratio under 1 as LOF 0 even when P2 is below Pv (possible only close to boiling upstream).
+const outletBelowPvAtLofZero = (res) => res.lof === 0 && res.downstreamPressurePa < res.vapourPressurePa;
+
+// The LOF is a likelihood, not a pass or fail; anything above the first limit is left for the engineer to judge.
+const NEEDS_REVIEW = 'INDETERMINATE';
+
 function buildChecks(res) {
   const ratio = res.pressureDropRatio;
   return [
     {
       id: 'T29_PRESSURE_DROP_RATIO', title: 'Flowchart T2-9: (P1 - P2) / delta >= 1',
-      status: res.regime === 'NO_CAVITATION_OR_FLASHING' ? 'PASS' : 'REVIEW',
+      status: res.regime === 'NO_CAVITATION_OR_FLASHING' && !outletBelowPvAtLofZero(res) ? 'PASS' : NEEDS_REVIEW,
       observed: ratio === null ? null : Number(ratio.toFixed(6)), limit: ratio === null ? null : 1, message: res.flowchartPath,
     },
     {
       id: 'T29_SBC_TRIGGER', title: 'EI T3.1: SBC assessment when the main-line LOF is 0.3 or more',
-      status: res.sbcAssessmentTriggered ? 'REVIEW' : 'PASS', observed: res.lof, limit: 0.3,
+      status: res.sbcAssessmentTriggered ? NEEDS_REVIEW : 'PASS', observed: res.lof, limit: 0.3,
       message: res.sbcAssessmentTriggered ? 'Assess the small-bore connections within two supports either side.' : 'Below the EI T3.1 trigger.',
     },
   ];
 }
 
-function warningsFor(res, screening) {
+function warningsFor(res, screening, input) {
   const warnings = [screening
     ? { code: 'SCREENING_ONLY_NOT_DESIGN_AUTHORITY', message: 'EI AVIFF T2.9 screening only; design authority remains false.' }
     : { code: 'BENCHMARK_MODE_ONLY', message: 'Benchmark mode.' }];
   if (res.flSource?.startsWith('EI AVIFF')) warnings.push({ code: 'EI_TYPICAL_FL_USED', message: `FL ${res.fl} is the EI typical value for a ${res.valveType} valve; enter the datasheet FL when you have it.` });
   if (res.vapourPressureBasis === 'LIQUID_TABLE') warnings.push({ code: 'PURE_LIQUID_PV', message: 'Pv is for the pure liquid; a mixture (crude, condensate, glycol solution) needs its own Pv.' });
+  if (res.vapourPressureBasis !== 'ENTERED' && ![undefined, null, ''].includes(input.vapourPressurePa)) warnings.push({ code: 'ENTERED_PV_NOT_USED', message: `The typed Pv is not used with the ${res.vapourPressureBasis} choice; choose ENTERED to use it.` });
+  if (outletBelowPvAtLofZero(res)) warnings.push({ code: 'P2_BELOW_PV_AT_LOF_ZERO', message: 'EI Flowchart T2-9 gives LOF 0 because the drop ratio is under 1, but P2 is below Pv: some liquid still flashes. Review this line by hand.' });
   return warnings;
 }
 
-function successResult(res, mode) {
+function successResult(res, mode, input) {
   const screening = mode === 'screening';
   return {
     ok: true,
@@ -98,7 +106,7 @@ function successResult(res, mode) {
       benchmarkFixture: 'tests/fixtures/cavitation-t29-benchmark-cases.json', validationRecords: 'ValidationRecords/EngineeringCalculations/VIB.CAVITATION.FLASHING',
     },
     evidence: { domainResult: res },
-    warnings: warningsFor(res, screening),
+    warnings: warningsFor(res, screening, input),
   };
 }
 
@@ -120,7 +128,7 @@ function calculate(input = {}, runtime = {}) {
       evidence: { domainResult: res },
     };
   }
-  return successResult(res, mode);
+  return successResult(res, mode, input);
 }
 
 // No input has a default. The user picks the discontinuity, valve type and Pv basis; FL and Pv come from the
