@@ -53,6 +53,8 @@ export function setupFEAMaster(doc,{getDesign,getLibrary,useAllHistory}={}){
  add(host,'p','Enter each value once. Every check receives exactly the inputs it would get from its own panel, and the seven solvers are unchanged. Each result tab shows one failure check.');
  const r50=add(host,'div');r50.className='bar';
  const sizeLabel=add(r50,'label','R50 pipe size '),size=add(sizeLabel,'select');size.setAttribute('aria-label','R50 pipe size');
+ const stripLabel=add(r50,'label','Strip and joint '),strip=add(stripLabel,'select');strip.setAttribute('aria-label','Fill the strip and joint checks as');
+ for(const [v,t] of [['web','Shoe web (R50)'],['ear','Ear (drawing -0022)']]){const o=add(strip,'option',t);o.value=v;}
  const fill=add(r50,'button','Fill from R50');fill.type='button';
  const clear=add(r50,'button','Clear all inputs');clear.type='button';
  const status=add(host,'p','Choose a size and fill from R50, or enter values.');status.setAttribute('role','status');
@@ -95,7 +97,7 @@ export function setupFEAMaster(doc,{getDesign,getLibrary,useAllHistory}={}){
  function fillFromR50(){
   const nps=Number(size.value),loaded=getDesign?.()?.bands?.[0]?.linkedInputs?.nps;let lead='';
   if(size.value&&nps!==loaded){if(!useAllHistory){status.textContent='Load R50 data on the Design tab first.';return;}const r=useAllHistory(nps);if(!r.ok){status.textContent=r.message;return;}lead='The working design now holds R50 data for NPS '+nps+'. ';}
-  const r=r50Master(getDesign?.());if(!r.ok){status.textContent=r.message;return;}
+  const r=r50Master(getDesign?.(),{strip:strip.value});if(!r.ok){status.textContent=r.message;return;}
   for(const k of Object.keys(m))delete m[k];for(const k of Object.keys(src))delete src[k];Object.assign(m,r.values);Object.assign(src,r.sources);touched=true;
   status.textContent=lead+r.message;gaps.textContent='Not in R50, so check or enter: '+r.gaps.map(g=>g[1]).join('; ')+'.';send();refresh();
  }
