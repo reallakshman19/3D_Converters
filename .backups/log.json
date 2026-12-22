@@ -1,5 +1,5 @@
 {
-  "lastId": 1373,
+  "lastId": 1377,
   "entries": [
     {
       "id": 1,
@@ -9611,6 +9611,34 @@
       "file": "tabs/engineering-console-datasheet-bar.js",
       "context": "R4.2 hide header/branch role select for single-pipe B31.3 calcs",
       "backupFile": "1373_tabs_engineering_console_datasheet_bar_js.bak"
+    },
+    {
+      "id": 1374,
+      "timestamp": "2026-12-22 04:00:41",
+      "file": "converters/engineering-calculations/catalog/index.js",
+      "context": "R9.1 route selectors through the selector hub",
+      "backupFile": "1374_converters_engineering_calculations_catalog_index_js.bak"
+    },
+    {
+      "id": 1375,
+      "timestamp": "2026-12-22 04:01:11",
+      "file": "tabs/engineering-console-datasheet-bar.js",
+      "context": "R9.1 render the piping class picker",
+      "backupFile": "1375_tabs_engineering_console_datasheet_bar_js.bak"
+    },
+    {
+      "id": 1376,
+      "timestamp": "2026-12-22 04:01:12",
+      "file": "tabs/engineering-console-actions.js",
+      "context": "R9.1 piping class picker actions",
+      "backupFile": "1376_tabs_engineering_console_actions_js.bak"
+    },
+    {
+      "id": 1377,
+      "timestamp": "2026-12-22 04:02:43",
+      "file": "tests/engineering-console-prefill.test.mjs",
+      "context": "R9.1 branch reinforcement now lists the piping class picker first",
+      "backupFile": "1377_tests_engineering_console_prefill_test_mjs.bak"
     }
   ]
 }
