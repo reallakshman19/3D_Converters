@@ -3,6 +3,7 @@ import {
   VIBRATION_MECHANISM_REGISTRY,
 } from './mechanisms/registry.js';
 import { heldActiveCapabilityIds } from './benchmark-held-capabilities.js';
+import { EI_T2_COVERAGE_BENCHMARKS } from './benchmark-families-t2-coverage.js';
 
 export const VIBRATION_BENCHMARK_REGISTRY_SCHEMA = 'VibrationBenchmarkRegistry.v1';
 export const VIBRATION_BENCHMARK_COMPLIANCE_SCHEMA = 'VibrationBenchmarkCompliance.v1';
@@ -167,6 +168,7 @@ const EXECUTABLE = new Map([
     branchCoverage: branchCoverage('FROZEN_WITHIN_QUALIFIED_SCOPE', [SLUG_CUSTODY,
       artifact('tests/vibration-slug-loads.test.mjs', 'MATERIAL_BRANCH_COVERAGE')]),
   }],
+  ...EI_T2_COVERAGE_BENCHMARKS,
 ]);
 const REGISTRY_MECHANISMS = VIBRATION_MECHANISM_IDS.map((mechanismId) => {
   const executable = EXECUTABLE.get(mechanismId);

@@ -1,5 +1,5 @@
 {
-  "lastId": 1381,
+  "lastId": 1391,
   "entries": [
     {
       "id": 1,
@@ -8916,21 +8916,21 @@
       "id": 1274,
       "timestamp": "2026-10-08 07:00:00",
       "file": "agents/PR981_workreport.md",
-      "context": "P0 live Single mode actual entrypoint Smart→ATTA→MDS patch qualification evidence",
+      "context": "P0 live Single mode actual entrypoint Smart\u2192ATTA\u2192MDS patch qualification evidence",
       "backupFile": "13360_issue980_entrypoint_report.bak"
     },
     {
       "id": 1275,
       "timestamp": "2026-10-08 07:00:00",
       "file": "agents/status/PR981.yaml",
-      "context": "P0 live Single mode actual entrypoint Smart→ATTA→MDS patch qualification evidence",
+      "context": "P0 live Single mode actual entrypoint Smart\u2192ATTA\u2192MDS patch qualification evidence",
       "backupFile": "13361_issue980_entrypoint_report.bak"
     },
     {
       "id": 1276,
       "timestamp": "2026-10-08 07:00:00",
       "file": "agents/claims/PR981.yaml",
-      "context": "P0 live Single mode actual entrypoint Smart→ATTA→MDS patch qualification evidence",
+      "context": "P0 live Single mode actual entrypoint Smart\u2192ATTA\u2192MDS patch qualification evidence",
       "backupFile": "13362_issue980_entrypoint_report.bak"
     },
     {
@@ -9667,6 +9667,76 @@
       "file": "agents/PR511_cavitation-t29_workreport.md",
       "context": "R3.5 CI result",
       "backupFile": "1381_agents_PR511_cavitation_t29_workreport_md.bak"
+    },
+    {
+      "id": 1382,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "converters/engineering-calculations/default-registry.js",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1381_converters_engineering_calculations_default_registry_js.bak"
+    },
+    {
+      "id": 1383,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "converters/engineering-calculations/validation/index.js",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1382_converters_engineering_calculations_validation_index_js.bak"
+    },
+    {
+      "id": 1384,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "converters/engineering-calculations/validation/analysis-formatter.js",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1383_converters_engineering_calculations_validation_analysis_formatter_js.bak"
+    },
+    {
+      "id": 1385,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "tabs/engineering-schematics/index.js",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1384_tabs_engineering_schematics_index_js.bak"
+    },
+    {
+      "id": 1386,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "converters/vibration/benchmark-registry.js",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1385_converters_vibration_benchmark_registry_js.bak"
+    },
+    {
+      "id": 1387,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "tests/vibration-benchmark-registry.test.mjs",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1386_tests_vibration_benchmark_registry_test_mjs.bak"
+    },
+    {
+      "id": 1388,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "tests/engineering-calculation-core.test.mjs",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1387_tests_engineering_calculation_core_test_mjs.bak"
+    },
+    {
+      "id": 1389,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "tests/engineering-calculation-validation-reports.test.mjs",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1388_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1390,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "tests/engineering-calculation-console-fit-preflight.test.mjs",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1389_tests_engineering_calculation_console_fit_preflight_test_mjs.bak"
+    },
+    {
+      "id": 1391,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "tests/vibration-ei-mainline-aggregation.test.mjs",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1390_tests_vibration_ei_mainline_aggregation_test_mjs.bak"
     }
   ]
 }

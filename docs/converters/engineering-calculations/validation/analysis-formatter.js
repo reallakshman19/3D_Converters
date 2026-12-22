@@ -200,6 +200,14 @@ function cavitationAnalysis(o = {}, i = {}) {
   ];
 }
 
+function mechanicalAnalysis(o = {}, i = {}) {
+  return [
+    step('Extent of excitation', i.extentOfExcitation ?? '', i.distanceM === null ? '—' : `${fmtVal(i.distanceM)} m from the machine, skid ${fmtVal(i.skidMaxLengthM)} m`, ''),
+    ...(i.items ?? []).map((item, k) => step(`Source ${k + 1}: ${item.source}`, item.reduced ? `Table T2-3 gives ${fmtVal(item.tableLof)}; dynamic analysis found no coincidence (T2.3.2)` : 'Table T2-3', item.lof, 'LOF')),
+    step('Mechanical excitation LOF', `Highest of the sources: ${o.governingSource}`, o.lof, 'LOF'),
+  ];
+}
+
 const ANALYZERS = Object.freeze({
   'PIPE.BRANCH.REINFORCEMENT': (o, i) => branchAnalysis(o, i),
   'PIPE.EXTERNAL_PRESSURE.CHECK': (o, i) => externalPressureAnalysis(o, i),
@@ -217,6 +225,7 @@ const ANALYZERS = Object.freeze({
   'VIB.SLUG.TIME_HISTORY': (o, i) => slugAnalysis(o, i),
   'HAZARD.BLAST.SCREENING': (o, i) => blastAnalysis(o, i),
   'VIB.CAVITATION.FLASHING': (o, i) => cavitationAnalysis(o, i),
+  'VIB.MECHANICAL.EXCITATION': (o, i) => mechanicalAnalysis(o, i),
 });
 
 export function buildCaseLedgerDetails(calculationId, testCase, result) {
