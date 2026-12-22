@@ -208,6 +208,7 @@ test('central unit resolver normalizes explicit gauge pressure and geometric inp
     {
       designPressure: 10, outsideDiameter: 10, allowableStress: 20,
       qualityFactorE: 1, weldStrengthReductionW: 1, coefficientY: 0.4,
+      corrosionAllowance: 0, mechanicalAllowance: 0, erosionAllowance: 0, otherAllowance: 0,
       negativeMillTolerance: { basis: 'percent', value: 12.5 },
     }, {},
     { inputUnits: { designPressure: 'barg', outsideDiameter: 'in', allowableStress: 'ksi' } },
@@ -228,6 +229,7 @@ test('validation and resolution remain independently callable and fail closed', 
     {
       designPressure: 10, outsideDiameter: 10, allowableStress: 20,
       qualityFactorE: 1, weldStrengthReductionW: 1, coefficientY: 0.4,
+      corrosionAllowance: 0, mechanicalAllowance: 0, erosionAllowance: 0, otherAllowance: 0,
       negativeMillTolerance: { basis: 'percent', value: 12.5 },
     }, {},
     { inputUnits: { designPressure: 'psig', outsideDiameter: 'in', allowableStress: 'ksi' } },
@@ -396,4 +398,21 @@ test('mixed batch preserves benchmark FIT, successful empirical, and blocked mec
   assert.equal(batch.results[1].ok, true);
   assert.equal(batch.results[2].errors[0].code, 'ENGINEERING_METHOD_BLOCKED');
   assert(Object.isFrozen(batch));
+});
+
+test('B31.3 thickness refuses a blank allowance instead of using 0 (owner decision, 21 Dec 2026)', () => {
+  const base = {
+    designPressure: 1, outsideDiameter: 273, allowableStress: 138,
+    qualityFactorE: 1, weldStrengthReductionW: 1, coefficientY: 0.4,
+    negativeMillTolerance: { basis: 'percent', value: 12.5 },
+  };
+  const blank = resolveEngineeringCalculationInputs('PIPE.B313.THICKNESS', { ...base, corrosionAllowance: 3 }, {}, {});
+  assert.equal(blank.ok, false);
+  assert.deepEqual(blank.errors.map((error) => error.field).sort(), ['erosionAllowance', 'mechanicalAllowance', 'otherAllowance']);
+  assert(blank.errors.every((error) => error.code === 'INPUT_REQUIRED'));
+  const typed = resolveEngineeringCalculationInputs('PIPE.B313.THICKNESS', {
+    ...base, corrosionAllowance: 3, mechanicalAllowance: 0, erosionAllowance: 0, otherAllowance: 0,
+  }, {}, {});
+  assert.equal(typed.ok, true, JSON.stringify(typed.errors));
+  assert.equal(typed.canonicalInput.otherAllowance, 0);
 });

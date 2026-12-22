@@ -25,7 +25,14 @@ export {
 } from './flange-relief-catalog.js';
 
 export { STARTER_SEEDS, getStarterSeedForDefinition } from './starter-seeds.js';
-export { listCatalogSelectors, resolveCatalogPrefill } from './prefill-presets.js';
+export { listCatalogSelectors, resolveCatalogPrefill } from './selector-hub.js';
+export {
+  PIPING_CLASS_CALC_IDS,
+  PIPING_CLASS_MASTER_URLS,
+  listPipingClasses,
+  pipingClassesLoaded,
+  setPipingClassRows,
+} from './piping-class-prefill.js';
 export {
   BASIS_PREFILL_CONTRACT_VERSION,
   MILL_TOLERANCE_SOURCE,

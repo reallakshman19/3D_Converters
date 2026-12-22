@@ -1,5 +1,5 @@
 {
-  "lastId": 1391,
+  "lastId": 1408,
   "entries": [
     {
       "id": 1,
@@ -8916,21 +8916,21 @@
       "id": 1274,
       "timestamp": "2026-10-08 07:00:00",
       "file": "agents/PR981_workreport.md",
-      "context": "P0 live Single mode actual entrypoint Smart\u2192ATTA\u2192MDS patch qualification evidence",
+      "context": "P0 live Single mode actual entrypoint Smart→ATTA→MDS patch qualification evidence",
       "backupFile": "13360_issue980_entrypoint_report.bak"
     },
     {
       "id": 1275,
       "timestamp": "2026-10-08 07:00:00",
       "file": "agents/status/PR981.yaml",
-      "context": "P0 live Single mode actual entrypoint Smart\u2192ATTA\u2192MDS patch qualification evidence",
+      "context": "P0 live Single mode actual entrypoint Smart→ATTA→MDS patch qualification evidence",
       "backupFile": "13361_issue980_entrypoint_report.bak"
     },
     {
       "id": 1276,
       "timestamp": "2026-10-08 07:00:00",
       "file": "agents/claims/PR981.yaml",
-      "context": "P0 live Single mode actual entrypoint Smart\u2192ATTA\u2192MDS patch qualification evidence",
+      "context": "P0 live Single mode actual entrypoint Smart→ATTA→MDS patch qualification evidence",
       "backupFile": "13362_issue980_entrypoint_report.bak"
     },
     {
@@ -9600,139 +9600,258 @@
     },
     {
       "id": 1372,
+      "timestamp": "2026-12-22 03:53:53",
+      "file": "converters/engineering-calculations/catalog/prefill-presets.js",
+      "context": "R4.2 wire B31.3 thickness and material design prefill",
+      "backupFile": "1372_converters_engineering_calculations_catalog_prefill_presets_js.bak"
+    },
+    {
+      "id": 1373,
+      "timestamp": "2026-12-22 03:54:00",
+      "file": "tabs/engineering-console-datasheet-bar.js",
+      "context": "R4.2 hide header/branch role select for single-pipe B31.3 calcs",
+      "backupFile": "1373_tabs_engineering_console_datasheet_bar_js.bak"
+    },
+    {
+      "id": 1374,
+      "timestamp": "2026-12-22 04:00:41",
+      "file": "converters/engineering-calculations/catalog/index.js",
+      "context": "R9.1 route selectors through the selector hub",
+      "backupFile": "1374_converters_engineering_calculations_catalog_index_js.bak"
+    },
+    {
+      "id": 1375,
+      "timestamp": "2026-12-22 04:01:11",
+      "file": "tabs/engineering-console-datasheet-bar.js",
+      "context": "R9.1 render the piping class picker",
+      "backupFile": "1375_tabs_engineering_console_datasheet_bar_js.bak"
+    },
+    {
+      "id": 1376,
+      "timestamp": "2026-12-22 04:01:12",
+      "file": "tabs/engineering-console-actions.js",
+      "context": "R9.1 piping class picker actions",
+      "backupFile": "1376_tabs_engineering_console_actions_js.bak"
+    },
+    {
+      "id": 1377,
+      "timestamp": "2026-12-22 04:02:43",
+      "file": "tests/engineering-console-prefill.test.mjs",
+      "context": "R9.1 branch reinforcement now lists the piping class picker first",
+      "backupFile": "1377_tests_engineering_console_prefill_test_mjs.bak"
+    },
+    {
+      "id": 1378,
+      "timestamp": "2026-12-22 04:17:55",
+      "file": "converters/engineering-calculations/catalog/pipe-catalog.js",
+      "context": "R9.9 exact pipe ODs from the inch column",
+      "backupFile": "1378_converters_engineering_calculations_catalog_pipe_catalog_js.bak"
+    },
+    {
+      "id": 1379,
+      "timestamp": "2026-12-22 04:18:37",
+      "file": "tests/engineering-console-prefill.test.mjs",
+      "context": "R9.9 exact OD expectation",
+      "backupFile": "1379_tests_engineering_console_prefill_test_mjs.bak"
+    },
+    {
+      "id": 1380,
+      "timestamp": "2026-12-22 04:29:01",
+      "file": "tabs/engineering-console-datasheet-bar.js",
+      "context": "R4.3 weight component picker",
+      "backupFile": "1380_tabs_engineering_console_datasheet_bar_js.bak"
+    },
+    {
+      "id": 1381,
+      "timestamp": "2026-12-22 04:29:01",
+      "file": "tabs/engineering-console-actions.js",
+      "context": "R4.3 weight component picker actions",
+      "backupFile": "1381_tabs_engineering_console_actions_js.bak"
+    },
+    {
+      "id": 1382,
+      "timestamp": "2026-12-21 08:22:43",
+      "file": "converters/engineering-calculations/adapters/b313.js",
+      "context": "B31.3 allowances required (owner decision 21 Dec)",
+      "backupFile": "1301_converters_engineering_calculations_adapters_b313_js.bak"
+    },
+    {
+      "id": 1383,
+      "timestamp": "2026-12-21 08:23:01",
+      "file": "converters/xml-cii2019-core/b313-preview-wall-update.js",
+      "context": "B31.3 allowances explicit",
+      "backupFile": "1302_converters_xml_cii2019_core_b313_preview_wall_update_js.bak"
+    },
+    {
+      "id": 1384,
+      "timestamp": "2026-12-21 08:23:19",
+      "file": "tests/engineering-calculation-core.test.mjs",
+      "context": "B31.3 allowances explicit",
+      "backupFile": "1303_tests_engineering_calculation_core_test_mjs.bak"
+    },
+    {
+      "id": 1385,
+      "timestamp": "2026-12-22 04:41:13",
+      "file": "converters/engineering-calculations/supports/cl-a1/fea-master-r50.mjs",
+      "context": "R7 CL-A1 ear fill from drawing -0022 (owner choice 22 Dec)",
+      "backupFile": "1301_converters_engineering_calculations_supports_cl_a1_fea_master_r50_mjs.bak"
+    },
+    {
+      "id": 1386,
+      "timestamp": "2026-12-22 04:41:13",
+      "file": "converters/engineering-calculations/supports/cl-a1/fea-master-view.mjs",
+      "context": "R7 CL-A1 ear fill from drawing -0022 (owner choice 22 Dec)",
+      "backupFile": "1302_converters_engineering_calculations_supports_cl_a1_fea_master_view_mjs.bak"
+    },
+    {
+      "id": 1387,
+      "timestamp": "2026-12-22 04:41:13",
+      "file": "tests/cl-a1-fea-master.test.mjs",
+      "context": "R7 CL-A1 ear fill from drawing -0022 (owner choice 22 Dec)",
+      "backupFile": "1303_tests_cl_a1_fea_master_test_mjs.bak"
+    },
+    {
+      "id": 1388,
+      "timestamp": "2026-12-22 04:41:13",
+      "file": "converters/engineering-calculations/supports/cl-a1/INPUT_BASIS.md",
+      "context": "R7 CL-A1 ear fill from drawing -0022 (owner choice 22 Dec)",
+      "backupFile": "1304_converters_engineering_calculations_supports_cl_a1_INPUT_BASIS_md.bak"
+    },
+    {
+      "id": 1389,
       "timestamp": "2026-12-22 04:38:05",
       "file": "converters/vibration/cavitation/calculate-t29.js",
       "context": "R3.5 cavitation",
       "backupFile": "1372_converters_vibration_cavitation_calculate_t29_js.bak"
     },
     {
-      "id": 1373,
+      "id": 1390,
       "timestamp": "2026-12-22 04:38:05",
       "file": "converters/engineering-calculations/adapters/vibration-cavitation.js",
       "context": "R3.5 cavitation",
       "backupFile": "1373_converters_engineering_calculations_adapters_vibration_cavitation_js.bak"
     },
     {
-      "id": 1374,
+      "id": 1391,
       "timestamp": "2026-12-22 04:38:05",
       "file": "scripts/data/build-liquid-vapour-pressure-table.py",
       "context": "R3.5 cavitation",
       "backupFile": "1374_scripts_data_build_liquid_vapour_pressure_table_py.bak"
     },
     {
-      "id": 1375,
+      "id": 1392,
       "timestamp": "2026-12-22 04:38:05",
       "file": "converters/vibration/cavitation/liquid-vapour-pressure-data.js",
       "context": "R3.5 cavitation",
       "backupFile": "1375_converters_vibration_cavitation_liquid_vapour_pressure_data_js.bak"
     },
     {
-      "id": 1376,
+      "id": 1393,
       "timestamp": "2026-12-22 04:38:05",
       "file": "tests/fixtures/cavitation-t29-benchmark-cases.json",
       "context": "R3.5 cavitation",
       "backupFile": "1376_tests_fixtures_cavitation_t29_benchmark_cases_json.bak"
     },
     {
-      "id": 1377,
+      "id": 1394,
       "timestamp": "2026-12-22 04:38:05",
       "file": "converters/vibration/benchmark-registry.js",
       "context": "R3.5 cavitation",
       "backupFile": "1377_converters_vibration_benchmark_registry_js.bak"
     },
     {
-      "id": 1378,
+      "id": 1395,
       "timestamp": "2026-12-22 04:38:05",
       "file": "tests/engineering-calculation-core.test.mjs",
       "context": "R3.5 cavitation",
       "backupFile": "1378_tests_engineering_calculation_core_test_mjs.bak"
     },
     {
-      "id": 1379,
+      "id": 1396,
       "timestamp": "2026-12-22 04:38:05",
       "file": "tests/engineering-calculation-validation-reports.test.mjs",
       "context": "R3.5 cavitation",
       "backupFile": "1379_tests_engineering_calculation_validation_reports_test_mjs.bak"
     },
     {
-      "id": 1380,
+      "id": 1397,
       "timestamp": "2026-12-22 04:38:05",
       "file": "tests/engineering-calculation-console-fit-preflight.test.mjs",
       "context": "R3.5 cavitation",
       "backupFile": "1380_tests_engineering_calculation_console_fit_preflight_test_mjs.bak"
     },
     {
-      "id": 1381,
+      "id": 1398,
       "timestamp": "2026-12-22 04:50:56",
       "file": "agents/PR511_cavitation-t29_workreport.md",
       "context": "R3.5 CI result",
       "backupFile": "1381_agents_PR511_cavitation_t29_workreport_md.bak"
     },
     {
-      "id": 1382,
+      "id": 1399,
       "timestamp": "2026-12-22 04:46:28",
       "file": "converters/engineering-calculations/default-registry.js",
       "context": "R6.2 mechanical excitation",
       "backupFile": "1381_converters_engineering_calculations_default_registry_js.bak"
     },
     {
-      "id": 1383,
+      "id": 1400,
       "timestamp": "2026-12-22 04:46:28",
       "file": "converters/engineering-calculations/validation/index.js",
       "context": "R6.2 mechanical excitation",
       "backupFile": "1382_converters_engineering_calculations_validation_index_js.bak"
     },
     {
-      "id": 1384,
+      "id": 1401,
       "timestamp": "2026-12-22 04:46:28",
       "file": "converters/engineering-calculations/validation/analysis-formatter.js",
       "context": "R6.2 mechanical excitation",
       "backupFile": "1383_converters_engineering_calculations_validation_analysis_formatter_js.bak"
     },
     {
-      "id": 1385,
+      "id": 1402,
       "timestamp": "2026-12-22 04:46:28",
       "file": "tabs/engineering-schematics/index.js",
       "context": "R6.2 mechanical excitation",
       "backupFile": "1384_tabs_engineering_schematics_index_js.bak"
     },
     {
-      "id": 1386,
+      "id": 1403,
       "timestamp": "2026-12-22 04:46:28",
       "file": "converters/vibration/benchmark-registry.js",
       "context": "R6.2 mechanical excitation",
       "backupFile": "1385_converters_vibration_benchmark_registry_js.bak"
     },
     {
-      "id": 1387,
+      "id": 1404,
       "timestamp": "2026-12-22 04:46:28",
       "file": "tests/vibration-benchmark-registry.test.mjs",
       "context": "R6.2 mechanical excitation",
       "backupFile": "1386_tests_vibration_benchmark_registry_test_mjs.bak"
     },
     {
-      "id": 1388,
+      "id": 1405,
       "timestamp": "2026-12-22 04:46:28",
       "file": "tests/engineering-calculation-core.test.mjs",
       "context": "R6.2 mechanical excitation",
       "backupFile": "1387_tests_engineering_calculation_core_test_mjs.bak"
     },
     {
-      "id": 1389,
+      "id": 1406,
       "timestamp": "2026-12-22 04:46:28",
       "file": "tests/engineering-calculation-validation-reports.test.mjs",
       "context": "R6.2 mechanical excitation",
       "backupFile": "1388_tests_engineering_calculation_validation_reports_test_mjs.bak"
     },
     {
-      "id": 1390,
+      "id": 1407,
       "timestamp": "2026-12-22 04:46:28",
       "file": "tests/engineering-calculation-console-fit-preflight.test.mjs",
       "context": "R6.2 mechanical excitation",
       "backupFile": "1389_tests_engineering_calculation_console_fit_preflight_test_mjs.bak"
     },
     {
-      "id": 1391,
+      "id": 1408,
       "timestamp": "2026-12-22 04:46:28",
       "file": "tests/vibration-ei-mainline-aggregation.test.mjs",
       "context": "R6.2 mechanical excitation",
