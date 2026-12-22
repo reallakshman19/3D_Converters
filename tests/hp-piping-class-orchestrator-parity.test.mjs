@@ -160,5 +160,5 @@ test('production orchestrator uses the public central API and contains no UI or 
   assert.doesNotMatch(source, /engineering\/hp-class-standardization|document\.|getElementById|querySelector/);
   assert.doesNotMatch(source, /requiredPressureWall|pressureRating\s*\(|calculateAutomaticSeq|interpolateFatigueLife/);
   assert.match(source, /PIPE\.B313\.CH9\.STRAIGHT_PRESSURE_FROM_BASIS/);
-  assert.match(source, /PIPE\.B313\.CH9\.FATIGUE_USER_CALCULATED/);
+  assert.match(source, /PIPE\.B313\.CH9\.FATIGUE_USER_REVIEW/);
 });

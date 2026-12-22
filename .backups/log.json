@@ -1,5 +1,5 @@
 {
-  "lastId": 1453,
+  "lastId": 1454,
   "entries": [
     {
       "id": 1,
@@ -10171,6 +10171,13 @@
       "file": "tabs/engineering-calculations.css",
       "context": "R9.4 choice field layout",
       "backupFile": "1399_tabs_engineering_calculations_css.bak"
+    },
+    {
+      "id": 1454,
+      "timestamp": "2026-12-22 14:38:41",
+      "file": "tests/hp-piping-class-orchestrator-parity.test.mjs",
+      "context": "Update stale fatigue calculation ID in HP orchestrator parity test",
+      "backupFile": "1454_tests_hp_piping_class_orchestrator_parity_test_mjs.bak"
     }
   ]
 }
