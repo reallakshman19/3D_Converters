@@ -43,7 +43,7 @@ Empirical weight:
 
 ## Data gaps on these pages
 - Bolts: size, thread geometry and grade stresses (R9.6, another agent); nut factors and friction coefficients have no named source in the repo.
-- Empirical weight: component type and rating are typed; the choices exist in the weight model, so R9.4 turns them into dropdowns.
+- Empirical weight: component type, rating and size are typed on this branch. PR 508 (R4.3, another agent) adds their dropdowns; it is also based on PR 507 and shares only `.backups/log.json` with this PR.
 - B31.3: allowances still default to 0 here; PR 500 makes them required.
 
 ## For the owner
