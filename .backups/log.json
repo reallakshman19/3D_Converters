@@ -10640,6 +10640,41 @@
       "file": ".github/workflows/xml229-simple-applied-weight-ui.yml",
       "context": "Pin browser jobs to ubuntu-24.04",
       "backupFile": "1519__github_workflows_xml229_simple_applied_weight_ui_yml.bak"
+    },
+    {
+      "id": 1455,
+      "timestamp": "2026-12-22 15:12:59",
+      "file": "tabs/hp-piping-class-intake-package-review.js",
+      "context": "HP: accept v1 review packages; show why a calculation is blocked",
+      "backupFile": "1455_tabs_hp_piping_class_intake_package_review_js.bak"
+    },
+    {
+      "id": 1456,
+      "timestamp": "2026-12-22 15:12:59",
+      "file": "tabs/hp-piping-class-review-package-verifier.js",
+      "context": "HP: accept v1 review packages; show why a calculation is blocked",
+      "backupFile": "1456_tabs_hp_piping_class_review_package_verifier_js.bak"
+    },
+    {
+      "id": 1457,
+      "timestamp": "2026-12-22 15:12:59",
+      "file": "tabs/hp-piping-class-workbench-tab.js",
+      "context": "HP: accept v1 review packages; show why a calculation is blocked",
+      "backupFile": "1457_tabs_hp_piping_class_workbench_tab_js.bak"
+    },
+    {
+      "id": 1458,
+      "timestamp": "2026-12-22 15:12:59",
+      "file": "tests/hp-piping-class-intake-package.test.mjs",
+      "context": "HP: accept v1 review packages; show why a calculation is blocked",
+      "backupFile": "1458_tests_hp_piping_class_intake_package_test_mjs.bak"
+    },
+    {
+      "id": 1459,
+      "timestamp": "2026-12-22 15:12:59",
+      "file": "tests/hp-piping-class-review-package-verifier-v2.test.mjs",
+      "context": "HP: accept v1 review packages; show why a calculation is blocked",
+      "backupFile": "1459_tests_hp_piping_class_review_package_verifier_v2_test_mjs.bak"
     }
   ]
 }

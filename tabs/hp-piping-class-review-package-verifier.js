@@ -1,6 +1,5 @@
 import {
   HP_PIPING_CLASS_REVIEW_DISPOSITION_PACKAGE_V1_VERSION,
-  HP_PIPING_CLASS_REVIEW_DISPOSITION_PACKAGE_VERSION,
   HP_PIPING_CLASS_REVIEW_CHAIN_INTEGRITY,
   HP_PIPING_CLASS_REVIEW_CHAIN_NOT_AVAILABLE_V1,
   parseHpPipingClassReviewDispositionLedger,
@@ -89,7 +88,7 @@ function assertPackageShape(pkg) {
       code: 'HP_REVIEW_PACKAGE_OBJECT_REQUIRED',
     });
   }
-  if (![HP_PIPING_CLASS_REVIEW_DISPOSITION_PACKAGE_VERSION,
+  if (![HP_PIPING_CLASS_REVIEW_DISPOSITION_PACKAGE_V1_VERSION,
     HP_PIPING_CLASS_REVIEW_DISPOSITION_PACKAGE_VERSION_V2].includes(pkg.schemaVersion)) {
     throw Object.assign(
       new TypeError(`Unsupported HP review package schema ${text(pkg.schemaVersion) || '(blank)'}.`),

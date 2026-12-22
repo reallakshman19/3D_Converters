@@ -25,6 +25,7 @@ import {
   addAllHpPipingClassExternalResults,
   copyFirstHpPipingClassKdBasisToAll,
 } from './hp-piping-class-kd-productivity.js';
+import { renderHpPipingClassCalculationBlockersHtml } from './hp-piping-class-calculation-blockers.js';
 
 const STEPS = Object.freeze([
   { id: 'design', number: 1, label: 'Design Basis', caption: 'Code, class and product data' },
@@ -125,7 +126,7 @@ function calcNotice(snapshot) {
   const issues = snapshot.validation?.issues ?? [];
   if (issues.length) return `<div class="hpwb-notice error"><strong>${issues.length} setup issue(s) block calculation.</strong><ul>${issues.slice(0, 10).map((item) => `<li>${esc(item.path || 'project')}: ${esc(item.message)}</li>`).join('')}</ul></div>`;
   if (!snapshot.calculation) return '<div class="hpwb-notice warn"><strong>Ready.</strong> Run the review calculation to refresh CORE static, wall-state and fatigue bookkeeping.</div>';
-  if (!snapshot.calculation.ok) return `<div class="hpwb-notice error"><strong>${esc(snapshot.calculation.projectState || 'CALCULATION BLOCKED')}</strong> · Review the inputs/evidence before proceeding.</div>`;
+  if (!snapshot.calculation.ok) return `<div class="hpwb-notice error"><strong>${esc(snapshot.calculation.projectState || 'CALCULATION BLOCKED')}</strong> · Review the inputs/evidence before proceeding.${renderHpPipingClassCalculationBlockersHtml(snapshot.calculation)}</div>`;
   return `<div class="hpwb-notice good"><strong>${esc(snapshot.calculation.projectState)}</strong> · Canonical calculation path executed. Results remain review-only.</div>`;
 }
 
