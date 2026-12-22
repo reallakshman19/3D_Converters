@@ -42,6 +42,11 @@ function sbcLine(o) {
   return `The small-bore connection has an LOF of ${num(o.sbcLof, 3)}, ${SBC_ACTIONS[o.actionBand]}.`;
 }
 
+function slugLine(o) {
+  if (o.fxKn !== null && o.fxKn !== undefined) return `The slug pushes the elbow with ${num(o.maxTotalForceKn)} kN: ${num(o.fxKn)} kN along the incoming pipe and ${num(o.fyKn)} kN across it, dynamic factor included.`;
+  return `The largest slug force is ${num(o.maxTotalForceKn)} kN, over ${o.bendCount} bends in ${num(o.totalDurationMs, 0)} ms.`;
+}
+
 const LINES = Object.freeze({
   'PIPE.B313.THICKNESS': wallLine,
   'PIPE.B313.MATERIAL_DESIGN': materialLine,
@@ -51,6 +56,7 @@ const LINES = Object.freeze({
   'ESTIMATION.WEIGHT.EMPIRICAL': weightLine,
   'VIB.AIV.ACOUSTIC': aivLine,
   'VIB.SBC.SMALL_BORE': sbcLine,
+  'VIB.SLUG.TIME_HISTORY': slugLine,
 });
 
 export function plainResultText(calculationId, result) {
