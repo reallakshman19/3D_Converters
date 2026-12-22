@@ -48,5 +48,6 @@
 - PASS: suite 21/21 (88 checks); records rebuild identically.
 - PASS: 59 touched test files compared with PR 515: 0 new failures (12 fail on both).
 - PASS: Chromium run: blank form refused; EI sidebranch 2 gives 0.94 and 0.29; mixed units (in, mm, ft, kg/h, cP) give LOF 1.0; validation view 21/21. Screenshot `agents/evidence/PR516-r63/deadleg.png`.
-- PENDING: eng-calc-test-set on the PR (see the PR checks).
+- PASS: eng-calc-test-set on PR 516 at 9840aa1.
+- FAIL, not caused here: 26 other jobs are red. 25 of them fail in the same way on PR 503's head (job logs compared). The other one, `node-and-chromium`, runs the whole repository suite and fails the same 187 tests as on PRs 502, 511 and 515. Causes are listed in the CI comment on the PR.
 - NOT_RUN: the full local test set (CI does this).
