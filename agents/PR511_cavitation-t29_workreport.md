@@ -1,7 +1,7 @@
 # Work report: cavitation and flashing calc (R3.5, EI AVIFF T2.9)
 
 ## Recovery first
-- PR 511, branch `claude/eager-dijkstra-c8bpbt`, base `feat/hazard-blast-r34` (PR 503). Merge order 496, 497, 498, 499, 501, 502, 503, then this.
+- PR 511, branch `claude/eager-dijkstra-c8bpbt`, base `main` (PRs 496 to 503 are merged; main 7886f18 was merged in on 2026-12-22). Merge order: this, then 515, then 516.
 - Started from `wip/r35-cavitation` at ff62e566 (kernel, adapter, Pv table, fixture), which applied cleanly on PR 503 head a416bd4a.
 - Merge waits for the owner's explicit yes.
 - **Open decision (owner):** how the EI line total treats cavitation. Commit "R3.5: hold cavitation out of the EI line total" is a proposal, not approved. See below.
@@ -44,6 +44,6 @@
 - PASS: cavitation suite 22/22; records rebuild identically.
 - PASS: touched suites compared with PR 503: 0 new failures (10 fail on both).
 - PASS: Chromium run: blank form refused, water at 80 degC through a globe valve gives LOF 0.7, validation view 22/22. Screenshot `agents/evidence/PR511-r35/cavitation.png`.
-- PASS: eng-calc-test-set on PR 511 at 26a79963 (no new failures against PR 503).
-- FAIL, inherited: 16 other workflows are red on this PR and were red on PR 503's head a416bd4a. `Vibration Production Freeze Validation` runs the whole test suite, known failures included; it failed on every earlier vibration PR (499, 501, 502) and does not run on PR 503.
+- PASS: eng-calc-test-set on PR 511 at 513bfc7, after main was merged in. Only the backup log conflicted; entries of both sides are kept.
+- FAIL, not caused here: 33 other jobs are red at 513bfc7. 31 of them show the same errors in the job logs of PR 513, the last PR merged to main. `node-and-chromium` runs the whole repository suite and fails the same 187 tests as on PR 502. `controlled-source-qualification` clones `reallaksh19/Common`, which GitHub reports as not found. Causes are listed in the CI comment on the PR.
 - NOT_RUN: the full local test set (CI does this).

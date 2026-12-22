@@ -1,7 +1,7 @@
 # Work report: mechanical excitation calc (R6.2, EI AVIFF T2.3)
 
 ## Recovery first
-- PR 515, branch `feat/vib-mech-excitation-r62`, base `claude/eager-dijkstra-c8bpbt` (PR 511, R3.5). Merge order 496, 497, 498, 499, 501, 502, 503, 511, then this.
+- PR 515, branch `feat/vib-mech-excitation-r62`, base `claude/eager-dijkstra-c8bpbt` (PR 511, R3.5; contains main 7886f18). Merge order: 511, this, 516.
 - Merge waits for the owner's explicit yes.
 - Exact next action: owner review. R6.3 (deadleg pulsation, EI T2.6) is stacked on this branch.
 
@@ -42,6 +42,6 @@
 - PASS: suite 18/18; records rebuild identically.
 - PASS: 26 touched test files compared with PR 511: 0 new failures (11 fail on both).
 - PASS: Chromium run: blank form refused; EI D.2.4 gives 0.4; mixed units (20 ft, 9 m) with the reduction gives 0.4 and both warnings; validation view 18/18. Screenshot `agents/evidence/PR515-r62/mechanical.png`.
-- PASS: eng-calc-test-set on PR 515 at 8edf170.
-- FAIL, not caused here: 26 other jobs are red. 25 of them are also red on PR 503's head. The other one, `node-and-chromium` (Vibration Production Freeze Validation), runs the whole repository suite and fails the same 187 tests here as on PR 511 and PR 502 (names compared from the job logs); its browser journey was skipped for that reason.
+- PASS: eng-calc-test-set on PR 515 at 1752457, after main was merged in. Only the backup log conflicted; entries of both sides are kept.
+- FAIL, not caused here: 26 other jobs are red at 1752457. 25 of them show the same errors in the job logs of PR 511 and of PR 513, the last PR merged to main. The other one, `node-and-chromium`, runs the whole repository suite and fails the same 187 tests as on PRs 502 and 511. Causes are listed in the CI comment on the PR.
 - NOT_RUN: the full local test set (CI does this). The facility tab was not opened in a browser; its line total is covered by the Node test only.
