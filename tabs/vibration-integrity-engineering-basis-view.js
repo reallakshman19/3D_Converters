@@ -1,5 +1,6 @@
 import { FIT_SOURCE_BASIS_EVIDENCE } from '../converters/vibration/fit/source-basis-evidence.js';
 import { vibrationIntegrityInputCellState } from './vibration-integrity-input-model.js';
+import { renderVibrationIntegrityFluidFill, vibrationIntegrityFluidFillSource } from './vibration-integrity-fluid-fill.js';
 import {
   buildVibrationEngineeringBasisProjection,
   vibrationEngineeringBasisSourceCellId,
@@ -57,7 +58,7 @@ function scalarEditor(state, field) {
   return `<div class="vi-basis-editor${editState.edited ? ' is-edited' : ''}">${input(field.valueRef, field.value, field.label)}${revertButton(field, editState)}${sourceLink(field.valueRef)}</div>`;
 }
 
-function quantityEditor(state, field) {
+function quantityEditor(state, field, filledFrom = null) {
   if (!field?.valueRef) return '<span class="vi-empty">—</span>';
   const editState = fieldEditState(state, field);
   const selection = field.sourceSelection && field.sourceSelection !== 'GLOBAL'
@@ -66,6 +67,7 @@ function quantityEditor(state, field) {
     ${input(field.valueRef, field.value, `${field.label} value`, ' vi-basis-value')}
     ${field.unitRef ? input(field.unitRef, field.unit, `${field.label} unit`, ' vi-basis-unit') : ''}
     ${revertButton(field, editState)}${sourceLink(field.valueRef)}${selection}
+    ${filledFrom ? `<small class="vi-basis-filled">Filled from: ${esc(filledFrom)}</small>` : ''}
   </div>`;
 }
 
@@ -84,17 +86,18 @@ function sourceContext(row) {
 function basisRow(state, row) {
   const p = row.process;
   const f = row.fit;
+  const filled = (key) => vibrationIntegrityFluidFillSource(state, p.phase.valueRef?.rowId, key);
   return `<tr>
     <td>${identityCell(row.line, row.identity.lineRef)}</td>
     <td>${identityCell(row.caseId, row.identity.caseIdRef)}</td>
     <td class="vi-mono">${identityCell(row.canonicalId, row.identity.canonicalIdRef)}</td>
     <td>${scalarEditor(state, p.phase)}</td>
     <td>${quantityEditor(state, p.massFlow)}</td>
-    <td>${quantityEditor(state, p.density)}</td>
+    <td>${quantityEditor(state, p.density, filled('density'))}</td>
     <td>${quantityEditor(state, p.pressure)}</td>
     <td>${scalarEditor(state, p.pressureReference)}</td>
     <td>${quantityEditor(state, p.temperature)}</td>
-    <td>${quantityEditor(state, p.viscosity)}</td>
+    <td>${quantityEditor(state, p.viscosity, filled('gasDynamicViscosity'))}</td>
     <td>${quantityEditor(state, p.velocity)}</td>
     <td>${quantityEditor(state, f.outsideDiameter)}</td>
     <td>${quantityEditor(state, f.wallThickness)}</td>
@@ -131,6 +134,7 @@ export function renderVibrationEngineeringBasis(state) {
     ${methodBasis()}
     <div class="vi-banner warn"><strong>Method custody.</strong><span>EI T2.2 is the product FIT reference method. Official EI corrections to T2-5 and T2-8 do not alter this FIT chain. FIT is qualified for the declared bounded SCREENING scope only; design authority remains false, and each project/client must still confirm its adopted basis.</span></div>
     <div class="vi-banner warn"><strong>One backing state.</strong><span>This table is a projection, not a second data store. FIT geometry remains mechanism-specific; non-FIT inputs will be added only through their qualified mechanism modules.</span></div>
+    ${renderVibrationIntegrityFluidFill(state)}
     <div class="vi-table-wrap vi-basis-table-wrap"><table class="vi-table vi-basis-table">
       <thead>
         <tr><th colspan="3">Identity</th><th colspan="8">Shared process basis</th><th colspan="5">FIT basis · current mechanism</th><th>Provenance</th></tr>

@@ -18,6 +18,10 @@ import {
 } from './engineering-calculation-validation-controller.js';
 import { handleValidationRecordAction, openValidationProjectFile } from './engineering-calculation-validation-records.js';
 import { loadPipingClassMaster } from './engineering-console-piping-class-control.js';
+import { readFluidSelection } from './engineering-console-fluid-control.js';
+
+// Pickers whose choices survive a redraw of the page.
+const REMEMBERED_PICKERS = Object.freeze(['b313Material', 'pipingClass', 'fluid']);
 
 function readCatalogSelection(role, groupEl) {
   if (!groupEl) return {};
@@ -30,7 +34,7 @@ function readCatalogSelection(role, groupEl) {
   const rawOpt = val('option');
   if (role === 'ug28Material' || role === 'greFlange' || role === 'nc3658Joint' || role === 'equipLayout') return { presetId: rawOpt };
   if (role === 'orifice') return { orificeLetter: rawOpt };
-  if (role === 'fluid') return { fluidId: rawOpt };
+  if (role === 'fluid') return readFluidSelection(val);
   if (role === 'ug44Flange') {
     const [pressureClass, nps] = rawOpt.split('|');
     return { pressureClass: Number(pressureClass), nps: Number(nps) };
@@ -110,7 +114,7 @@ export function handleEnhancedConsoleClick(actionEl, { state, definition, contai
     const groupEl = actionEl.closest('[data-catalog-group]');
     const role = actionEl.dataset.catalogRole;
     const sel = readCatalogSelection(role, groupEl);
-    if (role === 'b313Material' || role === 'pipingClass') state.catalogSelections = { ...(state.catalogSelections ?? {}), [role]: sel };
+    if (REMEMBERED_PICKERS.includes(role)) state.catalogSelections = { ...(state.catalogSelections ?? {}), [role]: sel };
     applyCatalogSelectionToState(state, definition, sel);
     render();
     return true;
@@ -147,12 +151,12 @@ function syncNozzleJsonLiveDom(container, definition, rawValue) {
 }
 
 function handleCatalogParamInput(target, { state, eventType, render }) {
-  const groupEl = target?.closest?.('[data-catalog-group="b313Material"], [data-catalog-group="pipingClass"]');
+  const groupEl = target?.closest?.(REMEMBERED_PICKERS.map((key) => `[data-catalog-group="${key}"]`).join(', '));
   if (!groupEl) return false;
   const role = groupEl.dataset.catalogGroup;
   if (eventType === 'change') {
     state.catalogSelections = { ...(state.catalogSelections ?? {}), [role]: readCatalogSelection(role, groupEl) };
-    if (target.dataset.catalogParam === 'materialId' || target.dataset.catalogParam === 'pipingClass') render?.();
+    if (['materialId', 'pipingClass', 'fluid'].includes(target.dataset.catalogParam)) render?.();
   }
   return true;
 }

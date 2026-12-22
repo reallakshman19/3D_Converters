@@ -2,8 +2,6 @@ import { listPipeSizes, listB313Materials, lookupPipeDimensions, resolveB313UiPr
 import { B313_PREFILL_CALC_IDS, listB313PrefillSelectors, resolveB313Prefill } from './b313-prefill.js';
 import {
   API_526_ORIFICES,
-  RELIEF_GAS_PRESETS,
-  RELIEF_LIQUID_PRESETS,
   GRE_FLANGE_PRESETS,
   NC3658_JOINT_PRESETS,
   listUg44Options,
@@ -11,8 +9,6 @@ import {
   lookupUg44Flange,
   lookupGrePreset,
   lookupNc3658Preset,
-  lookupReliefGasPreset,
-  lookupReliefLiquidPreset,
 } from './flange-relief-catalog.js';
 import { getStarterSeedForDefinition } from './starter-seeds.js';
 import { MILL_TOLERANCE_SOURCE, addFieldSources } from './basis-prefill.js';
@@ -58,14 +54,12 @@ function reliefGasSelectors() {
   return [
     { key: 'orifice', label: 'API 526 Valve Orifice (Flow Area)', options: API_526_ORIFICES },
     { key: 'tailpipe', label: 'Discharge Tailpipe Size (Exit Area)', sizes: tailSizes },
-    { key: 'fluid', label: 'Gas / Vapor Fluid Preset (k, MW)', options: RELIEF_GAS_PRESETS },
   ];
 }
 
 function reliefLiquidSelectors() {
   return [
     { key: 'orifice', label: 'API 526 Valve Orifice (Selected Area)', options: API_526_ORIFICES },
-    { key: 'fluid', label: 'Liquid Fluid Preset (Density)', options: RELIEF_LIQUID_PRESETS },
   ];
 }
 
@@ -177,26 +171,7 @@ function resolveExternalPressurePrefill({ nps, schedule, presetId }) {
   return { ok: true, values, inputUnits, clearKeys, activeModes, fieldSources, metadata: { source: notes.join(' · ') || 'UG-28 catalog', disclaimer: 'UI convenience lookup only.' } };
 }
 
-// A fluid preset fills fluid properties only. The relieving temperature is a process condition the user enters.
-function applyReliefFluid(id, fluidId, values, inputUnits, notes, fieldSources) {
-  if (!fluidId) return;
-  if (id === 'RELIEF.GAS.REACTION_FORCE') {
-    const f = lookupReliefGasPreset(fluidId);
-    if (!f) return;
-    Object.assign(values, { specificHeatRatio: f.k, molecularWeight: f.mw });
-    addFieldSources(fieldSources, ['specificHeatRatio', 'molecularWeight'], `Fluid preset ${f.label}: ${UNRECORDED}`);
-    notes.push(f.label);
-  } else {
-    const f = lookupReliefLiquidPreset(fluidId);
-    if (!f) return;
-    values.density = f.densityKgM3;
-    inputUnits.density = 'kg/m3';
-    addFieldSources(fieldSources, ['density'], `Fluid preset ${f.label}: ${UNRECORDED}`);
-    notes.push(f.label);
-  }
-}
-
-function resolveReliefPrefill(id, { orificeLetter, nps, schedule, fluidId }) {
+function resolveReliefPrefill(id, { orificeLetter, nps, schedule }) {
   const values = {};
   const fieldSources = {};
   const inputUnits = {};
@@ -219,8 +194,7 @@ function resolveReliefPrefill(id, { orificeLetter, nps, schedule, fluidId }) {
       notes.push(`Exit tailpipe NPS ${dim.nps} ${dim.schedule} (ID ${dim.insideDiameterMm.toFixed(1)} mm)`);
     }
   }
-  applyReliefFluid(id, fluidId, values, inputUnits, notes, fieldSources);
-  return { ok: true, values, inputUnits, fieldSources, metadata: { source: notes.join(' · ') || 'API 526 / Fluid catalog', disclaimer: 'UI convenience lookup only.' } };
+  return { ok: true, values, inputUnits, fieldSources, metadata: { source: notes.join(' · ') || 'API 526 catalog', disclaimer: 'UI convenience lookup only.' } };
 }
 
 function resolveFlangePrefill(id, sel) {
