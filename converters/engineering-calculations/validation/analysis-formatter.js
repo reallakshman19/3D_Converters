@@ -1,3 +1,5 @@
+import { pipeBoltWeightAnalyzers } from './pipe-bolt-weight-analyzers.js';
+
 function fmtVal(v) {
   if (v === null || v === undefined) return '—';
   if (typeof v === 'boolean') return v ? 'true' : 'false';
@@ -246,6 +248,7 @@ const ANALYZERS = Object.freeze({
   'VIB.CAVITATION.FLASHING': (o, i) => cavitationAnalysis(o, i),
   'VIB.MECHANICAL.EXCITATION': (o, i) => mechanicalAnalysis(o, i),
   'VIB.DEADLEG.PULSATION': (o, i) => deadlegAnalysis(o, i),
+  ...pipeBoltWeightAnalyzers({ step, fmtVal }),
 });
 
 export function buildCaseLedgerDetails(calculationId, testCase, result) {

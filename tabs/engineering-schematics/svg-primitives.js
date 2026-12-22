@@ -36,11 +36,11 @@ export function svgDimLine(x1, y1, x2, y2, label, { lx, ly, anchor = 'middle', f
   return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#94a3b8" stroke-width="1.5" marker-start="url(#arr-dim)" marker-end="url(#arr-dim)"/>${svgText(mx, my, label, { fill, anchor })}`;
 }
 
-export function wrapSchematicFigure(title, subtitle, bodySvg, { isPlaceholder = false, statusText = '' } = {}) {
+export function wrapSchematicFigure(title, subtitle, bodySvg, { isPlaceholder = false, statusText = '', statusKind = 'ok' } = {}) {
   const badge = isPlaceholder
     ? '<span class="engineering-schematic-badge warn">Incomplete / awaiting inputs</span>'
     : statusText
-      ? `<span class="engineering-schematic-badge ok">${svgEsc(statusText)}</span>`
+      ? `<span class="engineering-schematic-badge ${statusKind === 'warn' ? 'warn' : 'ok'}">${svgEsc(statusText)}</span>`
       : '<span class="engineering-schematic-badge info">Live parametric geometry</span>';
   return `<section class="engineering-schematic-card" aria-label="${svgEsc(title)} parametric pictorial">
     <div class="engineering-schematic-head">

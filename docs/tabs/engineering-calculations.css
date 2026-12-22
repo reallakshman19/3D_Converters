@@ -80,4 +80,4 @@
 .engineering-console-calc-title strong{white-space:normal;overflow-wrap:anywhere;text-align:left;line-height:1.25;font-size:13px}
 .engineering-console-definition,.engineering-console-actions,.engineering-console-actions-bar{display:flex;flex-wrap:wrap;gap:8px;max-width:100%}
 @media (max-width:640px){.engineering-console-card,.engineering-console-definition{padding:10px}.engineering-console-actions-bar .engineering-console-actions{width:100%}.engineering-console-control-row{flex-wrap:wrap}}
-.engineering-console-field{grid-template-columns:minmax(0,1fr)}.engineering-console-field-source{overflow-wrap:anywhere}
+.engineering-console-field{align-content:start;grid-template-columns:minmax(0,1fr)}.engineering-console-field-source{overflow-wrap:anywhere}
