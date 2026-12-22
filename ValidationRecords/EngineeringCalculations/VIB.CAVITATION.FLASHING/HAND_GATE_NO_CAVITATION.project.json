@@ -1,0 +1,62 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.CAVITATION.FLASHING",
+  "caseId": "HAND_GATE_NO_CAVITATION",
+  "label": "Hand: gate valve, 20 to 15 bara, Pv 0.1 bara",
+  "basis": "HAND",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd Ed. (2008), Flowchart T2-9 and the typical FL table, printed p. 69",
+    "detail": "Method source. Expected values are worked by hand from it; EI prints no T2.9 example.",
+    "url": null
+  },
+  "note": "delta = 0.6^2 (20 - 0.096) bar = 7.16544 bar; ratio = 5 / 7.16544 = 0.6978 < 1: LOF 0",
+  "request": {
+    "inputs": {
+      "discontinuityType": "VALVE",
+      "vapourPressureBasis": "ENTERED",
+      "vapourPressurePa": 0.1,
+      "upstreamPressurePa": 20,
+      "downstreamPressurePa": 15,
+      "valveType": "GATE"
+    },
+    "inputUnits": {
+      "vapourPressurePa": "bara",
+      "upstreamPressurePa": "bara",
+      "downstreamPressurePa": "bara"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "FL used",
+      "unit": "",
+      "value": 0.6,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Critical pressure drop delta",
+      "unit": "Pa",
+      "value": 716544,
+      "tolerance": 1e-11,
+      "note": ""
+    },
+    {
+      "quantity": "Drop ratio (P1 - P2) / delta",
+      "unit": "",
+      "value": 0.697793854948,
+      "tolerance": 1e-11,
+      "note": ""
+    },
+    {
+      "quantity": "Main line LOF",
+      "unit": "",
+      "value": 0,
+      "tolerance": 1e-12,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "be34515a",
+  "designAuthority": false
+}

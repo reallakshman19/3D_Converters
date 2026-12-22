@@ -1,5 +1,5 @@
 {
-  "lastId": 1388,
+  "lastId": 1398,
   "entries": [
     {
       "id": 1,
@@ -8916,21 +8916,21 @@
       "id": 1274,
       "timestamp": "2026-10-08 07:00:00",
       "file": "agents/PR981_workreport.md",
-      "context": "P0 live Single mode actual entrypoint Smart\u2192ATTA\u2192MDS patch qualification evidence",
+      "context": "P0 live Single mode actual entrypoint Smart→ATTA→MDS patch qualification evidence",
       "backupFile": "13360_issue980_entrypoint_report.bak"
     },
     {
       "id": 1275,
       "timestamp": "2026-10-08 07:00:00",
       "file": "agents/status/PR981.yaml",
-      "context": "P0 live Single mode actual entrypoint Smart\u2192ATTA\u2192MDS patch qualification evidence",
+      "context": "P0 live Single mode actual entrypoint Smart→ATTA→MDS patch qualification evidence",
       "backupFile": "13361_issue980_entrypoint_report.bak"
     },
     {
       "id": 1276,
       "timestamp": "2026-10-08 07:00:00",
       "file": "agents/claims/PR981.yaml",
-      "context": "P0 live Single mode actual entrypoint Smart\u2192ATTA\u2192MDS patch qualification evidence",
+      "context": "P0 live Single mode actual entrypoint Smart→ATTA→MDS patch qualification evidence",
       "backupFile": "13362_issue980_entrypoint_report.bak"
     },
     {
@@ -9716,6 +9716,76 @@
       "file": "converters/engineering-calculations/supports/cl-a1/INPUT_BASIS.md",
       "context": "R7 CL-A1 ear fill from drawing -0022 (owner choice 22 Dec)",
       "backupFile": "1304_converters_engineering_calculations_supports_cl_a1_INPUT_BASIS_md.bak"
+    },
+    {
+      "id": 1389,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "converters/vibration/cavitation/calculate-t29.js",
+      "context": "R3.5 cavitation",
+      "backupFile": "1372_converters_vibration_cavitation_calculate_t29_js.bak"
+    },
+    {
+      "id": 1390,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "converters/engineering-calculations/adapters/vibration-cavitation.js",
+      "context": "R3.5 cavitation",
+      "backupFile": "1373_converters_engineering_calculations_adapters_vibration_cavitation_js.bak"
+    },
+    {
+      "id": 1391,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "scripts/data/build-liquid-vapour-pressure-table.py",
+      "context": "R3.5 cavitation",
+      "backupFile": "1374_scripts_data_build_liquid_vapour_pressure_table_py.bak"
+    },
+    {
+      "id": 1392,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "converters/vibration/cavitation/liquid-vapour-pressure-data.js",
+      "context": "R3.5 cavitation",
+      "backupFile": "1375_converters_vibration_cavitation_liquid_vapour_pressure_data_js.bak"
+    },
+    {
+      "id": 1393,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "tests/fixtures/cavitation-t29-benchmark-cases.json",
+      "context": "R3.5 cavitation",
+      "backupFile": "1376_tests_fixtures_cavitation_t29_benchmark_cases_json.bak"
+    },
+    {
+      "id": 1394,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "converters/vibration/benchmark-registry.js",
+      "context": "R3.5 cavitation",
+      "backupFile": "1377_converters_vibration_benchmark_registry_js.bak"
+    },
+    {
+      "id": 1395,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "tests/engineering-calculation-core.test.mjs",
+      "context": "R3.5 cavitation",
+      "backupFile": "1378_tests_engineering_calculation_core_test_mjs.bak"
+    },
+    {
+      "id": 1396,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "tests/engineering-calculation-validation-reports.test.mjs",
+      "context": "R3.5 cavitation",
+      "backupFile": "1379_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1397,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "tests/engineering-calculation-console-fit-preflight.test.mjs",
+      "context": "R3.5 cavitation",
+      "backupFile": "1380_tests_engineering_calculation_console_fit_preflight_test_mjs.bak"
+    },
+    {
+      "id": 1398,
+      "timestamp": "2026-12-22 04:50:56",
+      "file": "agents/PR511_cavitation-t29_workreport.md",
+      "context": "R3.5 CI result",
+      "backupFile": "1381_agents_PR511_cavitation_t29_workreport_md.bak"
     }
   ]
 }
