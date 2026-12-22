@@ -11,6 +11,7 @@ const GOOD = '#34d399';
 const BAD = '#f87171';
 const FLOOR = 262;
 const HEIGHT = 170;
+const ALLOWANCE_KEYS = ['corrosionAllowance', 'mechanicalAllowance', 'erosionAllowance', 'otherAllowance'];
 
 function parseTolerance(raw) {
   if (raw && typeof raw === 'object') return raw;
@@ -85,9 +86,9 @@ function providedColumn(out, provided, providedLabel) {
 
 function allowanceText(values, units, out) {
   if (out) return fmtDim(out.requiredMinimumThicknessMm - out.pressureDesignThicknessMm, 'mm');
-  const keys = ['corrosionAllowance', 'mechanicalAllowance', 'erosionAllowance', 'otherAllowance'];
-  const parts = keys.filter((k) => numVal(values[k]) !== null).map((k) => ({ n: numVal(values[k]), unit: units[k] || 'mm' }));
-  if (!parts.length) return '?';
+  // All four are required inputs: a blank one is unknown, never 0.
+  const parts = ALLOWANCE_KEYS.map((k) => ({ n: numVal(values[k]), unit: units[k] || 'mm' }));
+  if (parts.some((p) => p.n === null)) return '?';
   const same = parts.every((p) => p.unit === parts[0].unit);
   return same ? fmtDim(parts.reduce((sum, p) => sum + p.n, 0), parts[0].unit) : 'sum of four';
 }
@@ -113,7 +114,7 @@ export function renderB313ThicknessSvg(values = {}, units = {}, result = null) {
     ${svgText(20, 226, `S = ${fmtDim(values.allowableStress, units.allowableStress || 'MPa')}`, { fill: DIM })}
     ${svgText(20, 248, factors, { fill: DIM })}${svgText(20, 282, 't = P D / 2(S E W + P Y)', { fill: '#94a3b8' })}
     ${wallBuildUp(values, units, out, provided, typed === null ? '' : fmtDim(typed, units.providedNominalThickness || 'mm'))}`;
-  const isPlaceholder = missing(values, ['designPressure', 'outsideDiameter', 'allowableStress', 'qualityFactorE', 'weldStrengthReductionW', 'coefficientY', 'negativeMillTolerance']);
+  const isPlaceholder = missing(values, ['designPressure', 'outsideDiameter', 'allowableStress', 'qualityFactorE', 'weldStrengthReductionW', 'coefficientY', 'negativeMillTolerance', ...ALLOWANCE_KEYS]);
   const checked = typeof out?.pass === 'boolean';
   const statusText = !out ? '' : checked ? `Provided wall ${out.pass ? 'PASS' : 'FAIL'}` : `Order at least ${fmtDim(out.requiredNominalThicknessMm, 'mm')}`;
   return wrapSchematicFigure('B31.3 straight pipe wall', 'Internal pressure on the pipe, and how the wall is built up',
@@ -133,7 +134,7 @@ export function renderB313MaterialDesignSvg(values = {}, units = {}, result = nu
     ${svgText(20, 258, factors, { fill: DIM })}${svgText(20, 282, 't = P D / 2(S E W + P Y)', { fill: '#94a3b8' })}
     ${wallBuildUp(values, units, out, wall, wall === null ? '' : fmtDim(wall, 'mm'))}`;
   const hasMaterial = values.materialId || values.materialFamily || values.material;
-  const isPlaceholder = !hasMaterial || missing(values, ['designTemperature', 'designPressure', 'outsideDiameter', 'negativeMillTolerance']);
+  const isPlaceholder = !hasMaterial || missing(values, ['designTemperature', 'designPressure', 'outsideDiameter', 'negativeMillTolerance', ...ALLOWANCE_KEYS]);
   const schedule = out?.selectedSchedule ? ` (Sch ${out.selectedSchedule})` : '';
   const statusText = !out ? '' : wall === null ? `Order at least ${fmtDim(out.requiredNominalThicknessMm, 'mm')}` : `Selected wall ${fmtDim(wall, 'mm')}${schedule}`;
   return wrapSchematicFigure('B31.3 material design and wall', 'Factors for the material and temperature, and how the wall is built up',

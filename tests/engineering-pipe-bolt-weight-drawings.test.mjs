@@ -91,10 +91,20 @@ test('R9.5: a pipe size pick puts readable mill tolerance JSON in the field and 
   applyPatchToDraft(state, def, resolveCatalogPrefill(def.id, { nps: '6', schedule: '40' }));
   assert.deepEqual(JSON.parse(state.draft.values.negativeMillTolerance), { basis: 'percent', value: 12.5 });
   assert.match(renderInputForm(def, { ...state, result: null }), /mill 12\.5 %/u);
-  Object.assign(state.draft.values, { designPressure: '5', allowableStress: '137.9', qualityFactorE: '1', weldStrengthReductionW: '1', coefficientY: '0.4' });
+  Object.assign(state.draft.values, { designPressure: '5', allowableStress: '137.9', qualityFactorE: '1', weldStrengthReductionW: '1', coefficientY: '0.4', corrosionAllowance: '3', mechanicalAllowance: '0', erosionAllowance: '0', otherAllowance: '0' });
   const built = buildEngineeringConsoleRequest(def, state.draft);
   assert.equal(built.ok, true, JSON.stringify(built.errors));
   assert.equal(calculateEngineering(built.request).ok, true);
+});
+
+test('R9.5: a blank B31.3 allowance is shown as unknown, never as 0', () => {
+  for (const id of ['PIPE.B313.THICKNESS', 'PIPE.B313.MATERIAL_DESIGN']) {
+    const def = getEngineeringCalculationDefinition(id);
+    const svg = renderEngineeringSchematicPanel(def, { ...CASES[id].inputs, erosionAllowance: '' }, {}, null);
+    assert.match(svg, /c = \?/u, id);
+    assert.match(svg, /Incomplete \/ awaiting inputs/u, id);
+    assert.equal(run(id, { ...CASES[id], inputs: { ...CASES[id].inputs, erosionAllowance: undefined } }).ok, false, id);
+  }
 });
 
 test('R9.5: stacked wall labels never sit on top of each other', () => {
