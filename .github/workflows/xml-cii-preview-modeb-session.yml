@@ -15,7 +15,7 @@ on:
       - 'scripts/run-xml-cii-preview-modeb-worker.mjs'
 jobs:
   worker-source-facts:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 7
     steps:
       - uses: actions/checkout@v4
