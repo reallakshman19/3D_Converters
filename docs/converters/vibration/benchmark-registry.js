@@ -83,6 +83,25 @@ const AIV_FAMILIES = Object.freeze([
   }),
 ]);
 
+// Surge (EI T2.8, roadmap R3.1): B1 is the printed EI D.2.5 / D.4.2 examples, B2 the Veridian .eit results and
+// the closed-form hand cases. Expected values live in the fixture, never here.
+const T28_CUSTODY = artifact('tests/fixtures/surge-t28-benchmark-cases.json', CUSTODY_ROLE);
+const T28_FAMILIES = Object.freeze([
+  family({
+    familyId: 'T28-EI-D25-D42', evidenceClass: 'B1', countsTowardMinimum: true,
+    engineeringExampleId: 'EI-AVIFF-D2.5-D4.2-SURGE', independenceBasis: 'CONTROLLED_PUBLISHED_EXAMPLE',
+    artifactRefs: [artifact('converters/engineering-calculations/validation/suites/vibration-surge.js', 'CONTROLLED_BENCHMARK_SET'), T28_CUSTODY],
+    caseIds: ['EI_D25_RELIEF_UPSTREAM', 'EI_D25_RELIEF_DOWNSTREAM', 'EI_D42_FCV1002_CLOSURE'], oracleCustody: 'CONTROLLED_PUBLISHED_ORACLE',
+  }),
+  family({
+    familyId: 'T28-VERIDIAN-AND-HAND-V1', evidenceClass: 'B2', countsTowardMinimum: true,
+    engineeringExampleId: 'T28-VERIDIAN-EIT-AND-HAND-V1', independenceBasis: 'INDEPENDENT_ANALYTICAL_DERIVATION',
+    artifactRefs: [artifact('tests/vibration-surge-t28.test.mjs', 'INDEPENDENT_VERIFICATION_SUITE'), T28_CUSTODY],
+    caseIds: ['VERIDIAN_LINE_7', 'VERIDIAN_LINE_8', 'VERIDIAN_LINE_12', 'HAND_LIQUID_OPENING', 'HAND_DRY_GAS_CLOSURE'],
+    oracleCustody: 'INDEPENDENT_ANALYTICAL_ORACLE',
+  }),
+]);
+
 const EXECUTABLE = new Map([
   ['fit', {
     capabilityId: 'VIB.FIV.FLOW_TURBULENCE', families: FIT_FAMILIES,
@@ -93,6 +112,11 @@ const EXECUTABLE = new Map([
     capabilityId: 'VIB.AIV.ACOUSTIC', families: AIV_FAMILIES,
     branchCoverage: branchCoverage('FROZEN_WITHIN_QUALIFIED_SCOPE', [AIV_CUSTODY,
       artifact('tests/vibration-aiv-independent-benchmarks.test.mjs', 'MATERIAL_BRANCH_COVERAGE')]),
+  }],
+  ['valveTransients', {
+    capabilityId: 'VIB.SURGE.MOMENTUM', families: T28_FAMILIES,
+    branchCoverage: branchCoverage('FROZEN_WITHIN_QUALIFIED_SCOPE', [T28_CUSTODY,
+      artifact('tests/vibration-surge-t28.test.mjs', 'MATERIAL_BRANCH_COVERAGE')]),
   }],
 ]);
 const REGISTRY_MECHANISMS = VIBRATION_MECHANISM_IDS.map((mechanismId) => {

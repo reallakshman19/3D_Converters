@@ -48,3 +48,28 @@ export function renderAivSourceToFittingSvg({ source = '?', flow = '?', pressure
   `;
   return wrapSchematicFigure('Acoustic-Induced Vibration (EI AVIFF T2.6)', 'Source valve, run length and first discontinuity', body, {});
 }
+
+// Surge / momentum (EI AVIFF T2.8): the valve, the upstream run to the first large volume and the force it puts
+// on the pipework when it opens or closes.
+export function renderSurgeSvg(values = {}, units = {}, result = null) {
+  const op = String(values.operationCase || '?').replaceAll('_', ' ').toLowerCase();
+  const size = `OD ${fmtDim(values.outsideDiameterMm, units.outsideDiameterMm || 'mm')} x T ${fmtDim(values.wallThicknessMm, units.wallThicknessMm || 'mm')}`;
+  const flow = numVal(values.massFlowKgS) ? `W = ${fmtDim(values.massFlowKgS, units.massFlowKgS || 'kg/s')}` : `v = ${fmtDim(values.velocityMS, units.velocityMS || 'm/s')}`;
+  const lup = fmtDim(values.upstreamLengthM, units.upstreamLengthM || 'm');
+  const lof = result?.outputs?.lof;
+  const body = `
+    <rect x="70" y="150" width="150" height="26" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <rect x="320" y="150" width="150" height="26" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <polygon points="220,140 270,163 220,186" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+    <polygon points="320,140 270,163 320,186" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+    <line x1="90" y1="163" x2="205" y2="163" stroke="#34d399" stroke-width="2.4" marker-end="url(#arr-cyan)"/>
+    <line x1="270" y1="132" x2="270" y2="76" stroke="#f472b6" stroke-width="2.6" marker-end="url(#arr-pink)"/>
+    ${svgDimLine(70, 210, 220, 210, `Lup = ${lup}`, { ly: 236 })}
+    ${svgText(270, 56, `Fmax on the pipework${Number.isFinite(lof) ? ` (LOF ${lof.toFixed(2)})` : ''}`, { anchor: 'middle', fill: '#f472b6' })}
+    ${svgText(270, 268, `${op} | ${flow}`, { anchor: 'middle', fill: '#34d399' })}
+    ${svgText(470, 240, size, { anchor: 'end', fill: '#e2e8f0' })}
+    ${svgText(270, 206, 'Valve', { anchor: 'middle', fill: '#fbbf24' })}
+  `;
+  const missing = !values.operationCase || !numVal(values.outsideDiameterMm);
+  return wrapSchematicFigure('Surge / Momentum Change (EI AVIFF T2.8)', 'Fast-acting valve, upstream run and the force on the pipework', body, { isPlaceholder: missing, statusText: Number.isFinite(lof) ? `LOF ${lof.toFixed(2)}` : '' });
+}

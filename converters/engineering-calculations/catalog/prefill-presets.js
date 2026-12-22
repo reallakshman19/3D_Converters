@@ -87,6 +87,7 @@ export function listCatalogSelectors(calculationId) {
   if (calculationId === 'RELIEF.GAS.REACTION_FORCE') return reliefGasSelectors();
   if (calculationId === 'RELIEF.LIQUID.REACTION_FORCE') return reliefLiquidSelectors();
   if (calculationId.startsWith('FLANGE.')) return flangeSelectors(calculationId);
+  if (calculationId === 'VIB.SURGE.MOMENTUM') return [{ key: 'shellPipe', label: 'Pipe Size (B36.10M / B36.19M); also fills the Sch 40 wall of that size', sizes: listPipeSizes() }];
   if (calculationId === 'VIB.FIV.FLOW_TURBULENCE') return [{ key: 'shellPipe', label: 'Pipe Size (B36.10M / B36.19M)', sizes: listPipeSizes() }];
   if (EQUIP_LAYOUT_PRESETS[calculationId]) return [{ key: 'equipLayout', label: 'Equipment Axis & Factor Preset', options: EQUIP_LAYOUT_PRESETS[calculationId] }];
   return [];
@@ -254,6 +255,20 @@ function resolveFitPipePrefill({ nps, schedule }) {
   return { ok: true, values, inputUnits: { outsideDiameter: 'mm', wallThickness: 'mm' }, fieldSources: sourcesFor(values, source), metadata: { source, disclaimer: 'Nominal wall; FIT uses it as entered.' } };
 }
 
+// Surge (R3.1): the pipe size fills Dext and T, and T_sch40 from the Sch 40 row of the same size for psi.
+function resolveSurgePipePrefill({ nps, schedule }) {
+  const dim = nps && schedule ? lookupPipeDimensions(nps, schedule) : null;
+  if (!dim) return { ok: false, message: `Pipe NPS ${nps} Sch ${schedule} not found in B36.10M/B36.19M table.` };
+  const sch40 = lookupPipeDimensions(nps, '40') ?? lookupPipeDimensions(nps, 'STD');
+  const values = { outsideDiameterMm: dim.outsideDiameterMm, wallThicknessMm: dim.nominalWallMm };
+  const fieldSources = sourcesFor(values, pipeSource(dim));
+  if (sch40) {
+    values.schedule40ThicknessMm = sch40.nominalWallMm;
+    fieldSources.schedule40ThicknessMm = pipeSource(sch40);
+  }
+  return { ok: true, values, inputUnits: { outsideDiameterMm: 'mm', wallThicknessMm: 'mm', ...(sch40 ? { schedule40ThicknessMm: 'mm' } : {}) }, fieldSources, metadata: { source: pipeSource(dim), disclaimer: sch40 ? 'Nominal walls.' : 'No Sch 40 row for this size: enter T_sch40.' } };
+}
+
 export function resolveCatalogPrefill(calculationId, selection = {}) {
   if (selection.starterSeed) return getStarterSeedForDefinition(calculationId) ?? { ok: false, message: 'No starter seed defined.' };
   if (calculationId === 'PIPE.BRANCH.REINFORCEMENT') return resolveBranchPrefill(selection);
@@ -261,6 +276,7 @@ export function resolveCatalogPrefill(calculationId, selection = {}) {
   if (calculationId === 'RELIEF.GAS.REACTION_FORCE' || calculationId === 'RELIEF.LIQUID.REACTION_FORCE') return resolveReliefPrefill(calculationId, selection);
   if (calculationId.startsWith('FLANGE.')) return resolveFlangePrefill(calculationId, selection);
   if (calculationId === 'VIB.FIV.FLOW_TURBULENCE') return resolveFitPipePrefill(selection);
+  if (calculationId === 'VIB.SURGE.MOMENTUM') return resolveSurgePipePrefill(selection);
   const equipList = EQUIP_LAYOUT_PRESETS[calculationId];
   if (equipList) {
     const match = equipList.find((x) => x.id === selection.presetId);

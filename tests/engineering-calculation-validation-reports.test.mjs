@@ -33,6 +33,7 @@ const EXPECTED_CASES = Object.freeze({
   'PIPE.EXTERNAL_PRESSURE.CHECK': 57,
   'FLANGE.LEAKAGE.CHECK': 13,
   'VIB.FIV.FLOW_TURBULENCE': 18,
+  'VIB.SURGE.MOMENTUM': 8,
 });
 
 test('each finished calc listed has exactly one registered, runnable validation suite', () => {

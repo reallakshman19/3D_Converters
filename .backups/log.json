@@ -1,5 +1,5 @@
 {
-  "lastId": 1323,
+  "lastId": 1334,
   "entries": [
     {
       "id": 1,
@@ -8916,21 +8916,21 @@
       "id": 1274,
       "timestamp": "2026-10-08 07:00:00",
       "file": "agents/PR981_workreport.md",
-      "context": "P0 live Single mode actual entrypoint Smart\u2192ATTA\u2192MDS patch qualification evidence",
+      "context": "P0 live Single mode actual entrypoint Smart→ATTA→MDS patch qualification evidence",
       "backupFile": "13360_issue980_entrypoint_report.bak"
     },
     {
       "id": 1275,
       "timestamp": "2026-10-08 07:00:00",
       "file": "agents/status/PR981.yaml",
-      "context": "P0 live Single mode actual entrypoint Smart\u2192ATTA\u2192MDS patch qualification evidence",
+      "context": "P0 live Single mode actual entrypoint Smart→ATTA→MDS patch qualification evidence",
       "backupFile": "13361_issue980_entrypoint_report.bak"
     },
     {
       "id": 1276,
       "timestamp": "2026-10-08 07:00:00",
       "file": "agents/claims/PR981.yaml",
-      "context": "P0 live Single mode actual entrypoint Smart\u2192ATTA\u2192MDS patch qualification evidence",
+      "context": "P0 live Single mode actual entrypoint Smart→ATTA→MDS patch qualification evidence",
       "backupFile": "13362_issue980_entrypoint_report.bak"
     },
     {
@@ -9261,6 +9261,83 @@
       "file": "docs/APIEngineeringCalcContracts.md",
       "context": "R4.1 contract section",
       "backupFile": "1313_docs_APIEngineeringCalcContracts_md.bak"
+    },
+    {
+      "id": 1324,
+      "timestamp": "2026-12-21 08:01:33",
+      "file": "converters/engineering-calculations/pending-definitions.js",
+      "context": "R3.1 surge registration",
+      "backupFile": "1324_converters_engineering_calculations_pending_definitions_js.bak"
+    },
+    {
+      "id": 1325,
+      "timestamp": "2026-12-21 08:01:33",
+      "file": "converters/engineering-calculations/default-registry.js",
+      "context": "R3.1 surge registration",
+      "backupFile": "1325_converters_engineering_calculations_default_registry_js.bak"
+    },
+    {
+      "id": 1326,
+      "timestamp": "2026-12-21 08:03:23",
+      "file": "converters/engineering-calculations/validation/index.js",
+      "context": "R3.1 surge suite",
+      "backupFile": "1326_converters_engineering_calculations_validation_index_js.bak"
+    },
+    {
+      "id": 1327,
+      "timestamp": "2026-12-21 08:03:46",
+      "file": "tabs/engineering-schematics/index.js",
+      "context": "R3.1 surge schematic",
+      "backupFile": "1327_tabs_engineering_schematics_index_js.bak"
+    },
+    {
+      "id": 1328,
+      "timestamp": "2026-12-21 08:03:57",
+      "file": "converters/engineering-calculations/catalog/prefill-presets.js",
+      "context": "R3.1 surge pipe prefill",
+      "backupFile": "1328_converters_engineering_calculations_catalog_prefill_presets_js.bak"
+    },
+    {
+      "id": 1329,
+      "timestamp": "2026-12-21 08:04:18",
+      "file": "tests/engineering-calculation-validation-reports.test.mjs",
+      "context": "R3.1 surge count",
+      "backupFile": "1329_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1330,
+      "timestamp": "2026-12-21 08:05:37",
+      "file": "converters/vibration/benchmark-registry.js",
+      "context": "R3.1 surge benchmark custody",
+      "backupFile": "1330_converters_vibration_benchmark_registry_js.bak"
+    },
+    {
+      "id": 1331,
+      "timestamp": "2026-12-21 08:06:33",
+      "file": "tests/engineering-calculation-console-fit-preflight.test.mjs",
+      "context": "R3.1 surge active",
+      "backupFile": "1331_tests_engineering_calculation_console_fit_preflight_test_mjs.bak"
+    },
+    {
+      "id": 1332,
+      "timestamp": "2026-12-21 08:06:33",
+      "file": "tests/engineering-calculation-core.test.mjs",
+      "context": "R3.1 surge active",
+      "backupFile": "1332_tests_engineering_calculation_core_test_mjs.bak"
+    },
+    {
+      "id": 1333,
+      "timestamp": "2026-12-21 08:06:33",
+      "file": "tests/vibration-benchmark-registry.test.mjs",
+      "context": "R3.1 surge active",
+      "backupFile": "1333_tests_vibration_benchmark_registry_test_mjs.bak"
+    },
+    {
+      "id": 1334,
+      "timestamp": "2026-12-21 08:12:20",
+      "file": "converters/engineering-calculations/adapters/vibration-surge.js",
+      "context": "R3.1 reasons fix",
+      "backupFile": "1334_converters_engineering_calculations_adapters_vibration_surge_js.bak"
     }
   ]
 }
