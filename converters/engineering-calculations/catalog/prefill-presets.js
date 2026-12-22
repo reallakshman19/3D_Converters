@@ -21,6 +21,9 @@ import {
   lookupReliefLiquidPreset,
 } from './flange-relief-catalog.js';
 import { getStarterSeedForDefinition } from './starter-seeds.js';
+import { MILL_TOLERANCE_SOURCE, addFieldSources } from './basis-prefill.js';
+
+const UNRECORDED = 'source not recorded in the repository; check against your process data';
 
 const EQUIP_LAYOUT_PRESETS = Object.freeze({
   'EQUIP.API610.NOZZLE_LOADS': Object.freeze([
@@ -84,12 +87,18 @@ export function listCatalogSelectors(calculationId) {
   if (calculationId === 'RELIEF.GAS.REACTION_FORCE') return reliefGasSelectors();
   if (calculationId === 'RELIEF.LIQUID.REACTION_FORCE') return reliefLiquidSelectors();
   if (calculationId.startsWith('FLANGE.')) return flangeSelectors(calculationId);
+  if (calculationId === 'VIB.FIV.FLOW_TURBULENCE') return [{ key: 'shellPipe', label: 'Pipe Size (B36.10M / B36.19M)', sizes: listPipeSizes() }];
   if (EQUIP_LAYOUT_PRESETS[calculationId]) return [{ key: 'equipLayout', label: 'Equipment Axis & Factor Preset', options: EQUIP_LAYOUT_PRESETS[calculationId] }];
   return [];
 }
 
+// Pipe sizes come from the project pipe master (B36.10M / B36.19M sizes as tabulated there), so say so.
+const pipeSource = (dim) => `${dim.dimensionStandard} size, NPS ${dim.nps} Sch ${dim.schedule}, from the project pipe master ${dim.source ?? ''}`.trim();
+const sourcesFor = (values, source) => addFieldSources({}, Object.keys(values), source);
+
 function resolveBranchPrefill({ role = 'header', nps, schedule, materialId, temperatureC, manufacturingRoute = 'SEAMLESS' }) {
   const values = {};
+  const fieldSources = {};
   const inputUnits = {};
   const clearKeys = [];
   const activeModes = {};
@@ -103,6 +112,8 @@ function resolveBranchPrefill({ role = 'header', nps, schedule, materialId, temp
     values[`${p}MillTolerancePercent`] = 12.5;
     inputUnits[`${p}OutsideDiameter`] = 'mm';
     inputUnits[`${p}NominalThickness`] = 'mm';
+    fieldSources[`${p}MillTolerancePercent`] = MILL_TOLERANCE_SOURCE;
+    addFieldSources(fieldSources, [`${p}OutsideDiameter`, `${p}NominalThickness`], pipeSource(dim));
     clearKeys.push(`${p}MillToleranceThickness`);
     activeModes.tolBasis = 'PERCENT';
     notes.push(`${dim.dimensionStandard} NPS ${dim.nps} ${dim.schedule} (OD ${dim.outsideDiameterMm} mm, t ${dim.nominalWallMm} mm)`);
@@ -122,13 +133,15 @@ function resolveBranchPrefill({ role = 'header', nps, schedule, materialId, temp
       values.padAllowableStress = mat.allowableStressMPa;
       inputUnits.padAllowableStress = 'MPa';
     }
+    addFieldSources(fieldSources, Object.keys(values), `ASME B31.3 Table A-1 and 302.3, ${mat.specGrade} (${mat.manufacturingRoute}) at ${mat.temperatureC} °C`);
     notes.push(`${mat.specGrade} (${mat.manufacturingRoute}) @ ${mat.temperatureC}°C (S=${mat.allowableStressMPa} MPa, E=${mat.qualityFactorE})`);
   }
-  return { ok: true, values, inputUnits, clearKeys, activeModes, metadata: { source: notes.join(' · ') || 'Pipe catalog', disclaimer: 'UI convenience lookup only.' } };
+  return { ok: true, values, inputUnits, clearKeys, activeModes, fieldSources, metadata: { source: notes.join(' · ') || 'Pipe catalog', disclaimer: 'UI convenience lookup only.' } };
 }
 
 function resolveExternalPressurePrefill({ nps, schedule, presetId }) {
   const values = {};
+  const fieldSources = {};
   const inputUnits = {};
   const clearKeys = [];
   const activeModes = {};
@@ -141,6 +154,8 @@ function resolveExternalPressurePrefill({ nps, schedule, presetId }) {
     values.millTolerancePercent = 12.5;
     inputUnits.outsideDiameter = 'mm';
     inputUnits.nominalThickness = 'mm';
+    fieldSources.millTolerancePercent = MILL_TOLERANCE_SOURCE;
+    addFieldSources(fieldSources, ['outsideDiameter', 'nominalThickness'], pipeSource(dim));
     clearKeys.push('millToleranceThickness');
     activeModes.tolBasis = 'PERCENT';
     notes.push(`${dim.dimensionStandard} NPS ${dim.nps} ${dim.schedule}`);
@@ -158,30 +173,34 @@ function resolveExternalPressurePrefill({ nps, schedule, presetId }) {
     });
     clearKeys.push('factorB');
     Object.assign(inputUnits, { elasticModulus: 'MPa', allowableStress: 'MPa', yieldStress: 'MPa', tensileStrength: 'MPa' });
+    addFieldSources(fieldSources, ['factorBMethod', 'materialClass', 'elasticModulus', 'allowableStress', 'yieldStress', 'tensileStrength'], `${mat.label}: ${mat.source ?? UNRECORDED}`);
     notes.push(mat.label);
   }
-  return { ok: true, values, inputUnits, clearKeys, activeModes, metadata: { source: notes.join(' · ') || 'UG-28 catalog', disclaimer: 'UI convenience lookup only.' } };
+  return { ok: true, values, inputUnits, clearKeys, activeModes, fieldSources, metadata: { source: notes.join(' · ') || 'UG-28 catalog', disclaimer: 'UI convenience lookup only.' } };
 }
 
-function applyReliefFluid(id, fluidId, values, inputUnits, notes) {
+// A fluid preset fills fluid properties only. The relieving temperature is a process condition the user enters.
+function applyReliefFluid(id, fluidId, values, inputUnits, notes, fieldSources) {
   if (!fluidId) return;
   if (id === 'RELIEF.GAS.REACTION_FORCE') {
     const f = lookupReliefGasPreset(fluidId);
     if (!f) return;
-    Object.assign(values, { specificHeatRatio: f.k, molecularWeight: f.mw, reliefTemperature: f.tempC });
-    inputUnits.reliefTemperature = 'C';
+    Object.assign(values, { specificHeatRatio: f.k, molecularWeight: f.mw });
+    addFieldSources(fieldSources, ['specificHeatRatio', 'molecularWeight'], `Fluid preset ${f.label}: ${UNRECORDED}`);
     notes.push(f.label);
   } else {
     const f = lookupReliefLiquidPreset(fluidId);
     if (!f) return;
     values.density = f.densityKgM3;
     inputUnits.density = 'kg/m3';
+    addFieldSources(fieldSources, ['density'], `Fluid preset ${f.label}: ${UNRECORDED}`);
     notes.push(f.label);
   }
 }
 
 function resolveReliefPrefill(id, { orificeLetter, nps, schedule, fluidId }) {
   const values = {};
+  const fieldSources = {};
   const inputUnits = {};
   const notes = [];
   if (orificeLetter) {
@@ -190,6 +209,7 @@ function resolveReliefPrefill(id, { orificeLetter, nps, schedule, fluidId }) {
     const areaKey = id === 'RELIEF.GAS.REACTION_FORCE' ? 'closedSystemFlowArea' : 'selectedOrificeArea';
     values[areaKey] = orf.areaIn2;
     inputUnits[areaKey] = 'in2';
+    fieldSources[areaKey] = `API 526 effective orifice area, letter ${orf.letter}`;
     notes.push(`API 526 Orifice ${orf.letter} (${orf.areaIn2} in²)`);
   }
   if (nps && schedule && id === 'RELIEF.GAS.REACTION_FORCE') {
@@ -197,29 +217,41 @@ function resolveReliefPrefill(id, { orificeLetter, nps, schedule, fluidId }) {
     if (dim) {
       values.dischargeExitArea = Number(dim.flowAreaMm2.toFixed(2));
       inputUnits.dischargeExitArea = 'mm2';
+      fieldSources.dischargeExitArea = `${pipeSource(dim)} flow area`;
       notes.push(`Exit tailpipe NPS ${dim.nps} ${dim.schedule} (ID ${dim.insideDiameterMm.toFixed(1)} mm)`);
     }
   }
-  applyReliefFluid(id, fluidId, values, inputUnits, notes);
-  return { ok: true, values, inputUnits, metadata: { source: notes.join(' · ') || 'API 526 / Fluid catalog', disclaimer: 'UI convenience lookup only.' } };
+  applyReliefFluid(id, fluidId, values, inputUnits, notes, fieldSources);
+  return { ok: true, values, inputUnits, fieldSources, metadata: { source: notes.join(' · ') || 'API 526 / Fluid catalog', disclaimer: 'UI convenience lookup only.' } };
 }
 
 function resolveFlangePrefill(id, sel) {
   if (id === 'FLANGE.RATED_LOAD.UG44B') {
     const f = lookupUg44Flange(sel.pressureClass, sel.nps);
     if (!f) return { ok: false, message: `Class #${sel.pressureClass} NPS ${sel.nps} not in UG-44 Rev.3 table.` };
-    return { ok: true, values: { ratedPressure: f.ratedPressure, gasketReactionDiameter: f.gasketReactionDiameter, momentFactor: f.momentFactor }, inputUnits: f.units, metadata: { source: `B16.5 / Rev.3 #${f.pressureClass} NPS ${f.nps}`, disclaimer: 'Workbook-derived lookup; verify project rating.' } };
+    const values = { ratedPressure: f.ratedPressure, gasketReactionDiameter: f.gasketReactionDiameter, momentFactor: f.momentFactor };
+    return { ok: true, values, inputUnits: f.units, fieldSources: sourcesFor(values, `UG-44(b) workbook Rev.3, class ${f.pressureClass} NPS ${f.nps} (tests/fixtures/flange-ug44-workbook-rows.json)`), metadata: { source: `B16.5 / Rev.3 #${f.pressureClass} NPS ${f.nps}`, disclaimer: 'Workbook-derived lookup; verify project rating.' } };
   }
   if (id === 'FLANGE.GRE.CHECK') {
     const p = lookupGrePreset(sel.presetId);
     if (!p) return { ok: false, message: `Unknown GRE preset ${sel.presetId}` };
     const { id: _id, label, ...rest } = p;
-    return { ok: true, values: { ...rest, meanGasketDiameter: Number((rest.meanGasketDiameter * 1000).toFixed(1)), flangeRating: rest.flangeRating / 1e5 }, inputUnits: { meanGasketDiameter: 'mm', flangeRating: 'barg' }, metadata: { source: label, disclaimer: 'GRE workbook reference preset.' } };
+    const values = { ...rest, meanGasketDiameter: Number((rest.meanGasketDiameter * 1000).toFixed(1)), flangeRating: rest.flangeRating / 1e5 };
+    return { ok: true, values, inputUnits: { meanGasketDiameter: 'mm', flangeRating: 'barg' }, fieldSources: sourcesFor(values, `GRE workbook preset: ${label}`), metadata: { source: label, disclaimer: 'GRE workbook reference preset.' } };
   }
   const j = lookupNc3658Preset(sel.presetId);
   if (!j) return { ok: false, message: `Unknown NC-3658.3 preset ${sel.presetId}` };
   const { id: _id, label, ...values } = j;
-  return { ok: true, values, inputUnits: { boltCircleDiameter: 'mm', boltRootArea: 'mm2', flangeYieldStrength: 'MPa', boltingAllowableAt38C: 'MPa', ratedPressure: 'MPa' }, activeModes: { boltEntry: 'COUNT_TIMES_AREA' }, clearKeys: ['totalBoltRootArea'], metadata: { source: label, disclaimer: 'NC-3658.3 reference preset.' } };
+  return { ok: true, values, fieldSources: sourcesFor(values, `NC-3658.3 benchmark joint preset: ${label}`), inputUnits: { boltCircleDiameter: 'mm', boltRootArea: 'mm2', flangeYieldStrength: 'MPa', boltingAllowableAt38C: 'MPa', ratedPressure: 'MPa' }, activeModes: { boltEntry: 'COUNT_TIMES_AREA' }, clearKeys: ['totalBoltRootArea'], metadata: { source: label, disclaimer: 'NC-3658.3 reference preset.' } };
+}
+
+// FIT (R4.3): the pipe size fills OD and wall; flow, density and span stay the user's.
+function resolveFitPipePrefill({ nps, schedule }) {
+  const dim = nps && schedule ? lookupPipeDimensions(nps, schedule) : null;
+  if (!dim) return { ok: false, message: `Pipe NPS ${nps} Sch ${schedule} not found in B36.10M/B36.19M table.` };
+  const values = { outsideDiameter: dim.outsideDiameterMm, wallThickness: dim.nominalWallMm };
+  const source = pipeSource(dim);
+  return { ok: true, values, inputUnits: { outsideDiameter: 'mm', wallThickness: 'mm' }, fieldSources: sourcesFor(values, source), metadata: { source, disclaimer: 'Nominal wall; FIT uses it as entered.' } };
 }
 
 export function resolveCatalogPrefill(calculationId, selection = {}) {
@@ -228,11 +260,12 @@ export function resolveCatalogPrefill(calculationId, selection = {}) {
   if (calculationId === 'PIPE.EXTERNAL_PRESSURE.CHECK') return resolveExternalPressurePrefill(selection);
   if (calculationId === 'RELIEF.GAS.REACTION_FORCE' || calculationId === 'RELIEF.LIQUID.REACTION_FORCE') return resolveReliefPrefill(calculationId, selection);
   if (calculationId.startsWith('FLANGE.')) return resolveFlangePrefill(calculationId, selection);
+  if (calculationId === 'VIB.FIV.FLOW_TURBULENCE') return resolveFitPipePrefill(selection);
   const equipList = EQUIP_LAYOUT_PRESETS[calculationId];
   if (equipList) {
     const match = equipList.find((x) => x.id === selection.presetId);
     return match
-      ? { ok: true, values: { ...match.values }, inputUnits: {}, clearKeys: match.clearKeys ?? [], metadata: { source: match.label, disclaimer: 'Equipment orientation preset.' } }
+      ? { ok: true, values: { ...match.values }, inputUnits: {}, clearKeys: match.clearKeys ?? [], fieldSources: sourcesFor(match.values, `Equipment preset you picked: ${match.label}`), metadata: { source: match.label, disclaimer: 'Equipment orientation preset.' } }
       : { ok: false, message: `Unknown layout preset ${selection.presetId}` };
   }
   return { ok: false, message: `No catalog selector available for ${calculationId}` };

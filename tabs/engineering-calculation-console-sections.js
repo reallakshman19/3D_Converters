@@ -121,7 +121,9 @@ function renderFieldBlock(field, state, definition, inactiveSet) {
       ? 'Inactive under selected mode'
       : (field.required === false ? 'Optional' : '');
   const metaHtml = meta ? `<div class="engineering-console-field-meta">${meta}${field.quantity ? ` · ${esc(field.quantity)}` : ''}</div>` : '';
-  return `<div class="engineering-console-field ${errors.length ? 'has-error' : ''} ${isInactive ? 'is-inactive-mode' : ''}"><label for="${id}">${esc(field.label || field.key)}${field.required ? ' *' : ''}</label>${helpHtml}<div class="engineering-console-control-row">${fieldControl(field, state, definition)}${renderUnitControl(field, state)}</div>${metaHtml}${errors.map((item) => `<div class="engineering-console-field-error">${esc(item.message)}</div>`).join('')}</div>`;
+  const filled = state.draft.fieldSources?.[field.key];
+  const sourceHtml = filled ? `<div class="engineering-console-field-source" data-field-source="${esc(field.key)}">Filled from: ${esc(filled.source)}. Type over it to use your own value.</div>` : '';
+  return `<div class="engineering-console-field ${errors.length ? 'has-error' : ''} ${isInactive ? 'is-inactive-mode' : ''}"><label for="${id}">${esc(field.label || field.key)}${field.required ? ' *' : ''}</label>${helpHtml}<div class="engineering-console-control-row">${fieldControl(field, state, definition)}${renderUnitControl(field, state)}</div>${metaHtml}${sourceHtml}${errors.map((item) => `<div class="engineering-console-field-error">${esc(item.message)}</div>`).join('')}</div>`;
 }
 
 export function renderInputForm(definition, state) {
