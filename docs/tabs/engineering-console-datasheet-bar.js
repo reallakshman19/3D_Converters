@@ -69,7 +69,7 @@ function materialTempControl(sel, state) {
       <select class="engineering-console-select" data-catalog-param="materialId" aria-label="B31.3 Material">${mats}</select>
       <select class="engineering-console-select" data-catalog-param="manufacturingRoute" aria-label="Manufacturing Route">${routes}</select>
       <select class="engineering-console-select" data-catalog-param="temperatureC" aria-label="Design Temperature">${temps}</select>
-      <select class="engineering-console-select" data-catalog-param="role" aria-label="Apply material to">${roleOpts}</select>
+      ${sel.roleSelect === false ? '' : `<select class="engineering-console-select" data-catalog-param="role" aria-label="Apply material to">${roleOpts}</select>`}
       <button type="button" class="engineering-console-btn secondary" data-action="apply-catalog" data-catalog-role="b313Material">Apply</button>
     </div>
   </div>`;
