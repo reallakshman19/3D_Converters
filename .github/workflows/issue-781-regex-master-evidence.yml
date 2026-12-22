@@ -67,7 +67,7 @@ jobs:
         run: node --test tests/xml-cii-master-dataset-coordinator.test.mjs
 
   regex-bounded-evidence-scale:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout exact PR head
         uses: actions/checkout@v4

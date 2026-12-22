@@ -33,7 +33,7 @@ function threadSources(series) {
     lead: `Single-start thread, lead = pitch (${H28_1969} par. 3.4); pitch from ${series.source}`,
     halfAngle: metric ? `60° ISO profile (${H28_1957_III} figure 14.3)` : `60° unified thread (${H28_1969} table 2.1)`,
     stressArea: `${area}; pitch from ${series.source}`,
-    stressDiameter: `Diameter of the circle whose area is the tensile stress area; ${area}`,
+    stressDiameter: `Diameter of the circle whose area is the tensile stress area, the d_S that VDI 2230 Part 1 (2003) uses for tightening torsion; ${area}`,
   };
 }
 

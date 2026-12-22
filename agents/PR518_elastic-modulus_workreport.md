@@ -1,6 +1,6 @@
 # Work report: R9.3 elastic modulus by material and temperature
 
-Assignment: roadmap R9.3, PR 518 (draft). Base: PR 517 (R9.6, `claude/r96-bolt-tables`). PR 514 is merged; main 2ee6dd1 is merged in here.
+Assignment: roadmap R9.3, PR 518 (draft). Base: PR 517 (R9.6, `claude/r96-bolt-tables`). Main 32b085d is merged in.
 Criticality: ENGINEERING_CRITICAL (the modulus feeds wave speed and buckling). No calc kernel, unit rule or tolerance is changed.
 Source decision: the owner chose NIST and ORNL, with an import for ASME B31.3 as the other path.
 
@@ -38,10 +38,12 @@ CSV, one row per material and one column per temperature. The file must name its
 | Static tables against the report's own equation (table 4) | PASS within 0.06 GPa, all 59 rows | Published |
 | NIST equation at 20 and 400 °C | PASS | HAND: the report prints no value table |
 | tests/engineering-modulus-prefill.test.mjs (new) | PASS 9/9 | |
-| Fluid, bolt, prefill, console, FIT, surge, slug and external pressure tests | 11 FAIL, the same 11 fail on main | Compared in a separate checkout |
+| Fluid, bolt, prefill, console, FIT, surge, slug and external pressure tests | 10 FAIL, the same 10 fail on main 32b085d | Compared in a separate checkout |
 | Validation records for surge and UG-28 regenerated | PASS, no file changes | |
 | Browser: surge, UG-28, UG-28 with an imported table | PASS: pick, source line, result, no page errors | Headless Chromium, screenshots below |
-| Values against ASME B31.3 Table C-6 | NOT_RUN: paid, not available here | |
+| Built-in values against ASME BPVC II-D (Metric) 2021 tables TM-1 and TM-4, 25 to 400 °C | Carbon steel 0 to 1.8 % higher; 2-1/4Cr -1.2 to -0.1 %; 304 -3.1 to +0.6 %; 316 -0.9 to +1.7 %; 800H -4.0 to -0.9 % | Owner's extract, supplied 2026-12-22, kept out of this repository. At 500 °C the largest gap is -4.5 % (800H) |
+| Import of that extract, 11 materials | PASS in the browser and in the reader | Carbon steel at 180 °C reads 193,200 MPa; the workbook preset has 192,805 |
+| Values against ASME B31.3 Table C-6 | NOT_RUN: not available here | |
 | eng-calc-test-set workflow | See the PR checks | |
 
 Misprints in ORNL-5377. The picker keeps the printed GPa values.

@@ -1,4 +1,5 @@
 import { evaluateHpPipingClassProject } from '../converters/b313-chapter-ix/hp-piping-class-orchestrator.js';
+import { collectHpPipingClassCalculationBlockers } from './hp-piping-class-calculation-blockers.js';
 import { previewHpPipingClassIntakePackage } from './hp-piping-class-intake-package.js';
 
 function clone(value) {
@@ -16,16 +17,12 @@ function calculationIssues(calculation) {
       stage: 'CANONICAL_PROJECT', path: row.path ?? null,
     }));
   }
-  for (const product of calculation?.products ?? []) {
-    if (product?.calculationOk) continue;
-    for (const [stage, trace] of Object.entries(product?.calculations ?? {})) {
-      if (trace?.ok !== false) continue;
-      issues.push(issue(
-        trace.code || 'INTAKE_PACKAGE_CANONICAL_CALCULATION_BLOCKED',
-        `${product.productId} ${stage} calculation blocked: ${trace.message || trace.reason || trace.state || 'unknown reason'}.`,
-        { stage: `CANONICAL_${String(stage).toUpperCase()}`, productId: product.productId, engineeringState: product.engineeringState },
-      ));
-    }
+  for (const blocker of collectHpPipingClassCalculationBlockers(calculation)) {
+    issues.push(issue(
+      blocker.code || 'INTAKE_PACKAGE_CANONICAL_CALCULATION_BLOCKED',
+      `${blocker.productId} ${blocker.stage} calculation blocked: ${blocker.message}`,
+      { stage: `CANONICAL_${blocker.stage.toUpperCase()}`, productId: blocker.productId, engineeringState: blocker.engineeringState },
+    ));
   }
   if (!issues.length && calculation?.ok === false) {
     issues.push(issue(

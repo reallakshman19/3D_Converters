@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  BOLT_CALC_IDS, BOLT_THREAD_SERIES, calculateEngineering, getEngineeringCalculationDefinition,
-  listCatalogSelectors, lookupBoltThread, resolveCatalogPrefill, unsourcedPrefillKeys,
+  BOLT_CALC_IDS, BOLT_GRADE_GROUPS, BOLT_THREAD_SERIES, calculateEngineering, getEngineeringCalculationDefinition,
+  listCatalogSelectors, lookupBoltThread, lookupBoltYield, resolveCatalogPrefill, unsourcedPrefillKeys,
 } from '../converters/engineering-calculations/index.js';
 import { convertEngineeringUnit } from '../converters/engineering-calculations/units.js';
 import { applyCatalogSelectionToState, markFieldUserEntered } from '../tabs/engineering-console-prefill-state.js';
@@ -94,7 +94,7 @@ test('R4.3: no pick or an unknown pick fills nothing', () => {
   }
 });
 
-test('R4.3: strength, preload and friction are never filled; leaving them blank stops the calc', () => {
+test('R4.3: without a grade no strength is filled, preload and friction never are; leaving them blank stops the calc', () => {
   const picked = pick(SHORT, 'UNC|3/4');
   const blank = calculateEngineering({ calculationId: SHORT, inputs: picked.values, inputUnits: picked.inputUnits });
   assert.notEqual(blank.ok, true);
@@ -133,6 +133,67 @@ test('R4.3: a second pick replaces the first and a typed value loses its source 
 
 test('R4.3: the page shows the picker grouped by series and keeps the choice', () => {
   const html = renderPrefillBar(getEngineeringCalculationDefinition(INSTALL), { catalogSelections: { boltThread: { boltThread: '8UN|2' } } });
-  assert.equal((html.match(/<optgroup/g) ?? []).length, 3);
+  assert.equal((html.match(/<optgroup/g) ?? []).length, 3 + BOLT_GRADE_GROUPS.length);
   assert.match(html, /<option value="8UN\|2" selected>2 in - 8UN<\/option>/);
+});
+
+const GRADES = BOLT_GRADE_GROUPS.flatMap((g) => g.grades);
+const yieldAt = (grade, thread) => lookupBoltYield(grade, lookupBoltThread(thread));
+
+test('R9.6: yield at the band edges matches the owner-supplied table, typed separately in the fixture', () => {
+  for (const [grade, thread, value, unit] of REF.gradeYield) {
+    const got = yieldAt(grade, thread);
+    assert.equal(got.ok, true, `${grade} ${thread}: ${got.message}`);
+    assert.deepEqual([got.minYield, got.unit], [value, unit], `${grade} ${thread}`);
+  }
+});
+
+test('R9.6: the inch and metric tables of each grade agree, band by band', () => {
+  // The two tables come from different pages. Published metric yields are the ksi value rounded to 5 MPa, or one step off.
+  let compared = 0;
+  for (const { label, bands } of GRADES) {
+    if (bands.in.length !== bands.mm.length) continue;
+    bands.in.forEach(([, , ksi], i) => {
+      const mpa = convertEngineeringUnit(ksi, 'stress', 'ksi', 'MPa');
+      assert.ok(Math.abs(mpa - bands.mm[i][2]) <= 5, `${label} band ${i + 1}: ${ksi} ksi against ${bands.mm[i][2]} MPa`);
+      compared += 1;
+    });
+  }
+  assert.equal(compared, 21);
+});
+
+test('R9.6: bands are in order and every row names its source', () => {
+  for (const { label, bands } of GRADES) for (const rows of [bands.in, bands.mm]) rows.forEach(([over, upTo, value, source], i) => {
+    assert.ok(upTo > over && value > 0, label);
+    if (i) assert.equal(over, rows[i - 1][1], `${label}: gap between bands`);
+    assert.match(source, /^(ASTM|ISO) .*(table \d|fsrak|autusbolts)/, label);
+  });
+});
+
+test('R9.6: a size outside the sourced bands fills nothing and says why', () => {
+  for (const [grade, thread] of [['A193-B8M-2', '8UN|1-5/8'], ['A320-L7', 'UNC|2-3/4'], ['A320-L7M', 'METRIC|M20'], ['A320-L43', 'METRIC|M20'],
+    ['ISO-8.8', 'METRIC|M42'], ['ISO-8.8', 'UNC|3/4'], ['A320-B8-2', 'METRIC|M20']]) {
+    const got = resolveCatalogPrefill(INSTALL, { boltThread: thread, boltGrade: grade });
+    assert.equal(got.ok, false, `${grade} ${thread}`);
+    assert.match(got.message, /no sourced yield/);
+  }
+  assert.match(resolveCatalogPrefill(INSTALL, { boltThread: 'UNC|3/4', boltGrade: 'A193-B99' }).message, /Pick a bolt grade/);
+});
+
+test('R9.6: a grade fills the reference stress on the two stress pages only, and dropping it clears the old value', () => {
+  for (const id of [SHORT, INSTALL]) {
+    const definition = getEngineeringCalculationDefinition(id);
+    const state = freshState();
+    applyCatalogSelectionToState(state, definition, { boltThread: 'UNC|3/4', boltGrade: 'A193-B8M-2' });
+    assert.deepEqual([state.draft.values.referenceStress, state.draft.units.referenceStress], ['95', 'ksi']);
+    assert.match(state.draft.fieldSources.referenceStress.source, /Minimum yield of A193 B8M class 2.*A193M-22 table 2/);
+    applyCatalogSelectionToState(state, definition, { boltThread: 'UNC|1', boltGrade: '' });
+    assert.equal(state.draft.values.referenceStress ?? '', '');
+    state.draft.values.referenceStress = '60';
+    markFieldUserEntered(state.draft, 'referenceStress');
+    applyCatalogSelectionToState(state, definition, { boltThread: 'UNC|3/4', boltGrade: '' });
+    assert.equal(state.draft.values.referenceStress, '60', 'a typed stress stays');
+  }
+  assert.equal(resolveCatalogPrefill(DETAILED, { boltThread: 'UNC|3/4', boltGrade: 'A193-B7' }).values.referenceStress, undefined);
+  assert.equal(listCatalogSelectors(DETAILED)[0].grades, undefined);
 });

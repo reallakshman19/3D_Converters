@@ -17,6 +17,8 @@ import {
   printValidationReport,
 } from './engineering-calculation-validation-controller.js';
 import { handleValidationRecordAction, openValidationProjectFile } from './engineering-calculation-validation-records.js';
+import { handleChoiceInput } from './engineering-console-choice-field.js';
+import { dropPickedLofSource, handleMainLineLofClick } from './engineering-console-main-line-lof-control.js';
 import { loadPipingClassMaster } from './engineering-console-piping-class-control.js';
 import { readFluidSelection } from './engineering-console-fluid-control.js';
 import { handleModulusImportAction } from './engineering-console-modulus-control.js';
@@ -38,7 +40,7 @@ function readCatalogSelection(role, groupEl) {
   if (role === 'orifice') return { orificeLetter: rawOpt };
   if (role === 'fluid') return readFluidSelection(val);
   if (role === 'elasticModulus') return { modulusMaterial: val('modulusMaterial'), modulusTemperatureC: val('modulusTemperatureC').trim() };
-  if (role === 'boltThread') return { boltThread: val('boltThread') };
+  if (role === 'boltThread') return { boltThread: val('boltThread'), boltGrade: val('boltGrade') };
   if (role === 'ug44Flange') {
     const [pressureClass, nps] = rawOpt.split('|');
     return { pressureClass: Number(pressureClass), nps: Number(nps) };
@@ -114,6 +116,7 @@ export function handleEnhancedConsoleClick(actionEl, { state, definition, contai
     return true;
   }
   if (handleModulusImportAction(action, { state, render })) return true;
+  if (handleMainLineLofClick(actionEl, { state, definition, render })) return true;
   if (action === 'apply-starter-seed') { applyStarterSeedToState(state, definition); render(); return true; }
   if (action === 'apply-catalog') {
     const groupEl = actionEl.closest('[data-catalog-group]');
@@ -167,12 +170,14 @@ function handleCatalogParamInput(target, { state, eventType, render }) {
 }
 
 export function handleEnhancedConsoleInput(target, { state, definition, container, eventType, render }) {
+  if (target?.dataset?.choiceFor) return handleChoiceInput(target, { state, definition, container, eventType, render });
   if (target?.dataset?.catalogParam) return handleCatalogParamInput(target, { state, eventType, render });
   if (target?.conditionalField === 'nozzles') {
     syncNozzleJsonLiveDom(container, definition, target.value);
     return false;
   }
   if (target?.conditionalField) {
+    dropPickedLofSource(target.conditionalField, state, container);
     return reconcileConditionalMethodFields(state, definition, target.conditionalField) ? 'rerender' : false;
   }
   if (target?.dataset?.nozzleRow === undefined) return false;
