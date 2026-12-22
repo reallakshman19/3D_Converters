@@ -11,17 +11,17 @@ import {
   SBC_TYPE_IMPLEMENTATION_SLOTS,
 } from '../converters/vibration/sbc/vertical-manifest.js';
 
-test('controlled PDF identity is pinned while page review remains not-run', () => {
+test('controlled PDF identity is pinned and page/vector review is reconciled', () => {
   const gate = SBC_CONTROLLED_PDF_RECONCILIATION;
-  assert.equal(SBC_CONTROLLED_PDF_RECONCILIATION_STATUS, 'BLOCKED_PDF_PAGE_REVIEW_NOT_RUN_ENVIRONMENT');
+  assert.equal(SBC_CONTROLLED_PDF_RECONCILIATION_STATUS, 'CONTROLLED_PDF_RECONCILED_SCREENING_QUALIFIED');
   assert.equal(gate.controlledPdf.blob, '9d3eccc56429411e17c07a579bdebbd13cb0bdc5');
   assert.equal(gate.controlledPdf.identityVerified, true);
-  assert.equal(gate.controlledPdfPageReview.status, 'NOT_RUN_ENVIRONMENT_BLOCKED');
-  assert.equal(gate.controlledPdfPageReview.screenshotReviewPerformed, false);
-  assert.equal(gate.controlledPdfPageReview.governingRulesReconciled, false);
+  assert.equal(gate.controlledPdfPageReview.status, 'RECONCILED_CONTROLLED_PDF_PAGES_AND_VECTOR_CURVES');
+  assert.equal(gate.controlledPdfPageReview.screenshotReviewPerformed, true);
+  assert.equal(gate.controlledPdfPageReview.governingRulesReconciled, true);
 });
 
-test('structured references are custody evidence, not independent authority', () => {
+test('structured references retain non-independent custody provenance', () => {
   const refs = SBC_CONTROLLED_PDF_RECONCILIATION.structuredReferences;
   assert.equal(refs.length, 4);
   assert.deepEqual(refs.map((item) => item.blob), [
@@ -33,38 +33,36 @@ test('structured references are custody evidence, not independent authority', ()
   for (const item of refs) assert.equal(item.independentEngineeringSource, false);
 });
 
-test('Flowchart T3-1 and numerical conversion policy fail closed', () => {
+test('Flowchart T3-1 forbids automatic classification while numerical conversion policy is frozen', () => {
   const gate = SBC_CONTROLLED_PDF_RECONCILIATION;
   assert.equal(gate.typeSelection.governingArtifact, 'FLOWCHART_T3_1');
-  assert.equal(gate.typeSelection.governingArtifactTranscriptionLocated, false);
-  assert.equal(gate.typeSelection.controlledPdfReconciled, false);
+  assert.equal(gate.typeSelection.governingArtifactTranscriptionLocated, true);
+  assert.equal(gate.typeSelection.controlledPdfReconciled, true);
   assert.equal(gate.typeSelection.automaticClassificationAllowed, false);
-  assert.equal(gate.numericalUnitConversionPolicy.status, 'NOT_FROZEN');
-  assert.equal(gate.numericalUnitConversionPolicy.conversionConstantsFrozen, false);
-  assert.equal(gate.numericalUnitConversionPolicy.normalizationExecutionAllowed, false);
-  assert.equal(gate.independentEngineeringReview.status, 'NOT_ESTABLISHED');
+  assert.equal(gate.numericalUnitConversionPolicy.status, 'FROZEN_SI_IMPERIAL_EXACT');
+  assert.equal(gate.numericalUnitConversionPolicy.conversionConstantsFrozen, true);
+  assert.equal(gate.numericalUnitConversionPolicy.normalizationExecutionAllowed, true);
+  assert.equal(gate.independentEngineeringReview.status, 'QUALIFIED_BOUNDED_T3_SCREENING');
 });
 
-test('vertical manifest makes reconciliation a blocker for every Type', () => {
+test('vertical manifest clears blockers and enables bounded Type 1-4 screening slots', () => {
   assert.equal(
     SBC_CONTROLLED_ARTIFACTS.CONTROLLED_PDF_RECONCILIATION.status,
     SBC_CONTROLLED_PDF_RECONCILIATION_STATUS,
   );
   for (const slot of Object.values(SBC_TYPE_IMPLEMENTATION_SLOTS)) {
-    assert.equal(slot.executionAllowed, false);
-    assert.equal(slot.blockedBy.includes('SBC_CONTROLLED_PDF_RECONCILIATION_NOT_COMPLETE'), true);
+    assert.equal(slot.executionAllowed, true);
+    assert.deepEqual(slot.blockedBy, []);
   }
 });
 
-test('reconciliation documentation does not claim review or execution authority', async () => {
+test('reconciliation documentation records completed review and non-automatic classification boundary', async () => {
   const text = await readFile(
     new URL('../docs/vibration/SBC-Controlled-PDF-Reconciliation-v1.md', import.meta.url),
     'utf8',
   );
-  assert.match(text, /controlledPdfPageReview\s+= NOT_RUN_ENVIRONMENT_BLOCKED/u);
-  assert.match(text, /Flowchart T3-1 reconciliation\s+= NOT_ESTABLISHED/u);
+  assert.match(text, /controlledPdfPageReview\s+= RECONCILED_CONTROLLED_PDF_PAGES_AND_VECTOR_CURVES/u);
   assert.match(text, /automaticClassificationAllowed\s+= false/u);
-  assert.match(text, /numericalUnitConversionPolicy\s+= NOT_FROZEN/u);
-  assert.match(text, /independentEngineeringReview\s+= NOT_ESTABLISHED/u);
-  assert.doesNotMatch(text, /numericalExecutionAllowed\s+= true/u);
+  assert.match(text, /numericalUnitConversionPolicy\s+= FROZEN_SI_IMPERIAL_EXACT/u);
+  assert.match(text, /numericalExecutionAllowed\s+= true/u);
 });

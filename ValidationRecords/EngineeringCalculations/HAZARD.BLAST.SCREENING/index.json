@@ -1,0 +1,191 @@
+{
+  "schema": "EngineeringValidationRecordManifest.v1",
+  "calculationId": "HAZARD.BLAST.SCREENING",
+  "title": "Blast loads on piping (equivalent wind load)",
+  "testedRevision": "e31f5978",
+  "status": "PASS",
+  "summary": {
+    "cases": 14,
+    "passedCases": 14,
+    "failedCases": 0,
+    "checks": 38,
+    "passedChecks": 38,
+    "byBasis": {
+      "ORACLE": {
+        "cases": 9,
+        "passed": 9,
+        "largestRelativeDeviation": 0
+      },
+      "HAND": {
+        "cases": 2,
+        "passed": 2,
+        "largestRelativeDeviation": 2.162004368659973e-16
+      },
+      "REFUSAL": {
+        "cases": 3,
+        "passed": 3,
+        "largestRelativeDeviation": 0
+      }
+    },
+    "largestRelativeDeviation": {
+      "caseId": "HAND_TABLE_3_1_AT_0_5_BAR",
+      "label": "Line load w = Cd P OD",
+      "deviation": 2.162004368659973e-16
+    }
+  },
+  "sources": [
+    {
+      "id": "fpf1-hc009",
+      "label": "FPF1-HC-009 Rev C, Blast Pressures for Caesar Input (workbook)",
+      "detail": "Values as transcribed into PR 494 (Benchmarks/HazardBlast/fpf1-hc009-blast-benchmarks-v1.json); workbook not in the repo; re-derived by hand."
+    },
+    {
+      "id": "hand-closed-form",
+      "label": "Closed-form hand cases",
+      "detail": "Table 3-1 interpolation, small-pipe branch and refusals, computed in the suite file."
+    }
+  ],
+  "scope": {
+    "covered": [
+      "Criticality 1 drag as entered",
+      "Criticality 2 drag as one third of criticality 1 (workbook convention)",
+      "Overpressure plus drag for OD 300 mm or more, drag only below",
+      "Table 3-1 interpolation",
+      "Refusals for missing factors and out-of-table pressure"
+    ],
+    "outOfScope": [
+      "Blast pressures: these come from the explosion study.",
+      "DNV-RP-D101 drag coefficients for other shapes (data gap D-11): Cd is an input.",
+      "Stresses: Cw goes into CAESAR as a wind shape factor."
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "WB_PEAK_CRIT2_PAR01",
+      "label": "FPF1-HC-009 peak, PAR-01: drag = criticality 1 / 3",
+      "basis": "ORACLE",
+      "sourceId": "fpf1-hc009",
+      "status": "PASS",
+      "record": "WB_PEAK_CRIT2_PAR01.pdf",
+      "project": "WB_PEAK_CRIT2_PAR01.project.json"
+    },
+    {
+      "caseId": "WB_PEAK_CRIT2_Z05",
+      "label": "FPF1-HC-009 peak, Z-05: drag = criticality 1 / 3",
+      "basis": "ORACLE",
+      "sourceId": "fpf1-hc009",
+      "status": "PASS",
+      "record": "WB_PEAK_CRIT2_Z05.pdf",
+      "project": "WB_PEAK_CRIT2_Z05.project.json"
+    },
+    {
+      "caseId": "WB_PEAK_CRIT2_UNDER_DECK",
+      "label": "FPF1-HC-009 peak, Under Deck: drag = criticality 1 / 3",
+      "basis": "ORACLE",
+      "sourceId": "fpf1-hc009",
+      "status": "PASS",
+      "record": "WB_PEAK_CRIT2_UNDER_DECK.pdf",
+      "project": "WB_PEAK_CRIT2_UNDER_DECK.project.json"
+    },
+    {
+      "caseId": "WB_PEAK_CRIT1_PAR01",
+      "label": "FPF1-HC-009 peak, PAR-01: drag as entered",
+      "basis": "ORACLE",
+      "sourceId": "fpf1-hc009",
+      "status": "PASS",
+      "record": "WB_PEAK_CRIT1_PAR01.pdf",
+      "project": "WB_PEAK_CRIT1_PAR01.project.json"
+    },
+    {
+      "caseId": "WB_AVERAGE_CRIT1_PAR01",
+      "label": "FPF1-HC-009 average, PAR-01: drag as entered",
+      "basis": "ORACLE",
+      "sourceId": "fpf1-hc009",
+      "status": "PASS",
+      "record": "WB_AVERAGE_CRIT1_PAR01.pdf",
+      "project": "WB_AVERAGE_CRIT1_PAR01.project.json"
+    },
+    {
+      "caseId": "WB_AVERAGE_CRIT1_UPPER_DECK",
+      "label": "FPF1-HC-009 average, Upper Deck: drag as entered",
+      "basis": "ORACLE",
+      "sourceId": "fpf1-hc009",
+      "status": "PASS",
+      "record": "WB_AVERAGE_CRIT1_UPPER_DECK.pdf",
+      "project": "WB_AVERAGE_CRIT1_UPPER_DECK.project.json"
+    },
+    {
+      "caseId": "WB_CRIT2_PAR01",
+      "label": "FPF1-HC-009 criticality 2, PAR-01: overpressure + drag",
+      "basis": "ORACLE",
+      "sourceId": "fpf1-hc009",
+      "status": "PASS",
+      "record": "WB_CRIT2_PAR01.pdf",
+      "project": "WB_CRIT2_PAR01.project.json"
+    },
+    {
+      "caseId": "WB_CRIT2_Z01",
+      "label": "FPF1-HC-009 criticality 2, Z-01: overpressure + drag",
+      "basis": "ORACLE",
+      "sourceId": "fpf1-hc009",
+      "status": "PASS",
+      "record": "WB_CRIT2_Z01.pdf",
+      "project": "WB_CRIT2_Z01.project.json"
+    },
+    {
+      "caseId": "WB_CRIT2_Z04",
+      "label": "FPF1-HC-009 criticality 2, Z-04: overpressure + drag",
+      "basis": "ORACLE",
+      "sourceId": "fpf1-hc009",
+      "status": "PASS",
+      "record": "WB_CRIT2_Z04.pdf",
+      "project": "WB_CRIT2_Z04.project.json"
+    },
+    {
+      "caseId": "HAND_TABLE_3_1_AT_0_5_BAR",
+      "label": "Hand case: Table 3-1 at 0.5 bar, 8\" pipe",
+      "basis": "HAND",
+      "sourceId": "hand-closed-form",
+      "status": "PASS",
+      "record": "HAND_TABLE_3_1_AT_0_5_BAR.pdf",
+      "project": "HAND_TABLE_3_1_AT_0_5_BAR.project.json"
+    },
+    {
+      "caseId": "HAND_SMALL_PIPE_DRAG_ONLY",
+      "label": "Hand case: OD under 300 mm takes drag only",
+      "basis": "HAND",
+      "sourceId": "hand-closed-form",
+      "status": "PASS",
+      "record": "HAND_SMALL_PIPE_DRAG_ONLY.pdf",
+      "project": "HAND_SMALL_PIPE_DRAG_ONLY.project.json"
+    },
+    {
+      "caseId": "REFUSE_NO_FDLF",
+      "label": "Refusal: no FDLF entered",
+      "basis": "REFUSAL",
+      "sourceId": "hand-closed-form",
+      "status": "PASS",
+      "record": "REFUSE_NO_FDLF.pdf",
+      "project": "REFUSE_NO_FDLF.project.json"
+    },
+    {
+      "caseId": "REFUSE_ABOVE_TABLE",
+      "label": "Refusal: 4.5 bar is above the end of Table 3-1",
+      "basis": "REFUSAL",
+      "sourceId": "hand-closed-form",
+      "status": "PASS",
+      "record": "REFUSE_ABOVE_TABLE.pdf",
+      "project": "REFUSE_ABOVE_TABLE.project.json"
+    },
+    {
+      "caseId": "REFUSE_NO_DRAG_BASIS",
+      "label": "Refusal: no drag basis chosen",
+      "basis": "REFUSAL",
+      "sourceId": "hand-closed-form",
+      "status": "PASS",
+      "record": "REFUSE_NO_DRAG_BASIS.pdf",
+      "project": "REFUSE_NO_DRAG_BASIS.project.json"
+    }
+  ],
+  "designAuthority": false
+}

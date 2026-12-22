@@ -1,0 +1,1043 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title (VIB.AIV.ACOUSTIC D23_RELIEF_LINE validation record) /Producer (3D_Converters validation records) >>
+endobj
+6 0 obj
+<< /Length 6133 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+407.82 817.89 Td
+(VIB.AIV.ACOUSTIC | D23_RELIEF_LINE) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(01 Inputs \227 D.2.3 relief line result from the discontinuities entered) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 1) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 732.84 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 738.39 Td
+(Item) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+134 738.39 Td
+(Record) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 732.84 m 555.28 732.84 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 721.34 Td
+(Calculation) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 721.34 Td
+(Acoustic-induced vibration \(EI AVIFF T2.6\), worked example D.2.3 \(VIB.AIV.ACOUSTIC\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 715.79 m 555.28 715.79 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 704.29 Td
+(Case) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 704.29 Td
+(D23_RELIEF_LINE \227 D.2.3 relief line result from the discontinuities entered) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 698.74 m 555.28 698.74 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 687.24 Td
+(Basis) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 687.24 Td
+(Published example) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 681.69 m 555.28 681.69 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 670.19 Td
+(Source) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 670.19 Td
+(EI AVIFF Guidelines 2nd edition, Appendix D.2.3 \(High frequency acoustic excitation\) \227 Owner-supplied EI) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 659.14 Td
+(worked examples, reallakshman19/Common at 1b31aeb9.) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 653.59 m 555.28 653.59 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 642.09 Td
+(Source link) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 642.09 Td
+(https://github.com/reallakshman19/Common/tree/1b31aeb9c63bd075465ad696bb8c19cba471cfb6) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 636.54 m 555.28 636.54 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 625.04 Td
+(Status) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 625.04 Td
+(PASS \267 1 of 1 checks match) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 619.49 m 555.28 619.49 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 8.5 Tf
+40 602.99 Td
+(Note: Run live through the AIV network calculation with the D.2.3 tables.) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 581.02 Td
+(Inputs as entered and as the engine uses them) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 556.26 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 561.81 Td
+(Field) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+234 561.81 Td
+(As entered) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+394 561.81 Td
+(Canonical \(SI\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 556.26 m 555.28 556.26 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 544.76 Td
+(Source Canonical ID) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 544.76 Td
+(AIV-D23-RELIEF-SOURCE) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 544.76 Td
+(AIV-D23-RELIEF-SOURCE) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 539.21 m 555.28 539.21 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 527.71 Td
+(Assessment Canonical ID) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 527.71 Td
+(AIV-D23-WELDOLET-01) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 527.71 Td
+(AIV-D23-WELDOLET-01) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 522.17 m 555.28 522.17 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 510.66 Td
+(Operating Case) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 510.66 Td
+(D2.3-RELIEF) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 510.66 Td
+(D2.3-RELIEF) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 505.11 m 555.28 505.11 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 493.61 Td
+(Physical Distance) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 493.61 Td
+(0.8 m) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 493.61 Td
+(0.8 m) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 488.06 m 555.28 488.06 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 476.56 Td
+(Distance Source) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 476.56 Td
+(EI D.2.3 source-to-first-discontinuity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 465.51 Td
+(distance) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 476.56 Td
+(EI D.2.3 source-to-first-discontinuity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 465.51 Td
+(distance) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 459.96 m 555.28 459.96 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 448.46 Td
+(Applicability Disposition) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 448.46 Td
+(APPLICABLE) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 448.46 Td
+(APPLICABLE) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 442.91 m 555.28 442.91 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 419.91 Td
+(Illustration \(drawn from these inputs\)) Tj
+ET
+q
+1 1 1 rg
+0.58 0.64 0.72 RG
+1.43 w
+41.91 118.31 511.46 291.99 re B
+Q
+q
+0.89 0.91 0.94 rg
+0.01 0.41 0.63 RG
+1.91 w
+106.8 278.62 m 144.96 259.54 l 106.8 240.45 l b
+Q
+q
+0.89 0.91 0.94 rg
+0.01 0.41 0.63 RG
+1.91 w
+183.13 278.62 m 144.96 259.54 l 183.13 240.45 l b
+Q
+q
+0.89 0.91 0.94 rg
+0.01 0.41 0.63 RG
+1.91 w
+183.13 246.18 314.89 26.72 re B
+Q
+q
+0.89 0.91 0.94 rg
+0.71 0.33 0.04 RG
+1.91 w
+387.34 272.9 17.18 47.71 re B
+Q
+q
+0.02 0.47 0.34 RG
+2.29 w
+202.22 259.54 m 478.94 259.54 l S
+Q
+q
+0.01 0.41 0.63 rg
+0.75 w
+478.94 259.54 m 472.93 256.63 l 472.93 262.44 l f
+Q
+q
+0.28 0.33 0.41 RG
+1.43 w
+183.13 215.65 m 395.92 215.65 l S
+Q
+q
+0.28 0.33 0.41 rg
+0.75 w
+395.92 215.65 m 389.91 212.74 l 389.91 218.55 l f
+Q
+q
+0.28 0.33 0.41 rg
+0.75 w
+183.13 215.65 m 189.15 218.55 l 189.15 212.74 l f
+Q
+BT
+0.12 0.16 0.23 rg
+/F2 13.36 Tf
+210.2 190.84 Td
+(Distance to fitting = 0.8 m) Tj
+ET
+BT
+0.06 0.09 0.16 rg
+/F2 13.36 Tf
+144.96 290.07 Td
+(Relief valve) Tj
+ET
+BT
+0.02 0.47 0.34 rg
+/F2 13.36 Tf
+202.24 156.48 Td
+(W = 53482 kg/h | P1 = 98 barg) Tj
+ET
+BT
+0.71 0.33 0.04 rg
+/F2 13.36 Tf
+215.26 326.33 Td
+(Weldolet 60.3 mm on 168.3 mm) Tj
+ET
+BT
+0.75 0.09 0.36 rg
+/F2 13.36 Tf
+109.37 374.05 Td
+(Acoustic energy from the valve reaches the first discontinuity) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 3456 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+407.82 817.89 Td
+(VIB.AIV.ACOUSTIC | D23_RELIEF_LINE) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(02 Calculation \227 D.2.3 relief line result from the discontinuities entered) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 2) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9.5 Tf
+40 740.39 Td
+(Source sound power, attenuation, fatigue cycles, fitting modifiers and LOF for the EI D.2.3 relief and recycle example, run) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9.5 Tf
+40 727.57 Td
+(through the AIV network calculation.) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 705.24 Td
+(Calculation steps and intermediate values from the app) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 680.49 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 686.04 Td
+(Step or quantity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+214 686.04 Td
+(Formula) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+424 686.04 Td
+(App value) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 680.49 m 555.28 680.49 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 668.99 Td
+(Source PWL relief / recycle \(after trim\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 668.99 Td
+(EI T2.6 source sound power) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 668.99 Td
+(164.6852 / 129.3648 dB) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 663.44 m 555.28 663.44 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 651.94 Td
+(Attenuation to the weldolet / point PWL) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 651.94 Td
+(EI T2.6 attenuation over the 0.8 m run) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 651.94 Td
+(0.3116883 / 164.3735 dB) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 646.39 m 555.28 646.39 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 634.89 Td
+(Published A / S / B) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 634.89 Td
+(EI D.2.3 values, entered as published) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 634.89 Td
+(0.93989 / 68.229 / 152.207) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 629.34 m 555.28 629.34 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 617.84 Td
+(Fatigue cycles N \(log10 N\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 617.84 Td
+(EI T2.6 with the published errata) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 617.84 Td
+(7990388000 \(9.902568\) cycles) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 612.29 m 555.28 612.29 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 600.79 Td
+(Fitting modifiers FLM1 / FLM2) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 600.79 Td
+(EI T2.6 fitting factors) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 600.79 Td
+(1.2133 / 0.2009306) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 595.24 m 555.28 595.24 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 583.74 Td
+(Loss factor Lf / LOF) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 583.74 Td
+(EI T2.6) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 583.74 Td
+(0.312876 / 0.29) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 578.19 m 555.28 578.19 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 555.19 Td
+(Tolerances) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+40 538.49 Td
+(Absolute bands from the published rounding: 0.05 dB for sound power, 0.001 dB attenuation, 0.0001 on log10 N and FLM2, 0.01) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+40 526.34 Td
+(on Lf and LOF.) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 3632 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+407.82 817.89 Td
+(VIB.AIV.ACOUSTIC | D23_RELIEF_LINE) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(03 Results \227 D.2.3 relief line result from the discontinuities entered) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 3) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F2 10 Tf
+40 739.89 Td
+(1 of 1 checks match the independent source. Case status: PASS.) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 715.34 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 720.89 Td
+(Quantity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+194 720.89 Td
+(Unit) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+234 720.89 Td
+(Source value) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+304 720.89 Td
+(App value) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+374 720.89 Td
+(Difference) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+432 720.89 Td
+(Tolerance) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+482 720.89 Td
+(Status) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 715.34 m 555.28 715.34 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 703.84 Td
+(Derived line candidate from available) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 692.79 Td
+(discontinuity inventory) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 703.84 Td
+() Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 703.84 Td
+(0.29) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 703.84 Td
+(0.29) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 703.84 Td
+(0 abs) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 703.84 Td
+(\261 1e-12) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 692.79 Td
+(abs) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 703.84 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 687.24 m 555.28 687.24 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 664.24 Td
+(Covered by this calculation) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 647.54 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 647.54 Td
+(Relief and recycle source PWL with a 30 dB low-noise trim) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 635.39 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 635.39 Td
+(Attenuation to the first discontinuity and point PWL) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 623.24 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 623.24 Td
+(Fatigue cycles, FLM1, FLM2, loss factor and LOF at the weldolet) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 611.09 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 611.09 Td
+(Line result as the greatest discontinuity entered) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 588.94 Td
+(Not covered) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 572.24 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 572.24 Td
+(The full relief line LOF of 1.48 in D.2.3 needs every discontinuity on the line; only the first is entered, so the line result here is) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 560.09 Td
+(0.29 and stays non-authoritative) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 547.94 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 547.94 Td
+(Veridian .eit AIV values \(0.29, 0.29, 1.48\) are imported as legacy review evidence, not compared here) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 535.79 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 535.79 Td
+(Screening authority for AIV \(blocked until the discontinuity inventory is complete\)) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 8.5 Tf
+40 520.14 Td
+(This record compares the app with an independent source. It does not establish design approval or code compliance.) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000225 00000 n 
+0000000327 00000 n 
+0000000453 00000 n 
+0000006638 00000 n 
+0000006780 00000 n 
+0000010288 00000 n 
+0000010430 00000 n 
+0000014115 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R /Info 5 0 R >>
+startxref
+14259
+%%EOF

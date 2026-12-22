@@ -1,0 +1,66 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "RELIEF.LIQUID.REACTION_FORCE",
+  "caseId": "LIQUID_FLOW_REV_A",
+  "label": "Relief Valve Reaction Force, Liquid Flow Rev A",
+  "basis": "WORKBOOK",
+  "source": {
+    "label": "Relief Valve Reaction Force Liquid Flow Calculation Rev A.xls",
+    "detail": "CRF-4-1, Enhanced stress report/extended calc, sheet RVALVE.",
+    "url": null
+  },
+  "note": "Reaction force includes DLF; Rh = Rv = 0.70710678 x R. Sheet constant 8.0498.",
+  "request": {
+    "inputs": {
+      "requiredMassFlowRate": 1864,
+      "requiredOrificeArea": 0.2124,
+      "selectedOrificeArea": 0.307,
+      "inletPressure": 87,
+      "dischargePressure": 0,
+      "density": 1000,
+      "dynamicLoadFactor": 2,
+      "componentAngle": 45
+    },
+    "inputUnits": {
+      "requiredMassFlowRate": "kg/h",
+      "requiredOrificeArea": "in2",
+      "selectedOrificeArea": "in2",
+      "inletPressure": "bara",
+      "dischargePressure": "bara"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "Actual mass flow",
+      "unit": "kg/h",
+      "value": 2694.19962335217,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Dynamic reaction R",
+      "unit": "N",
+      "value": 197.439618298059,
+      "tolerance": 0.00001,
+      "note": "Sheet constant 8.0498."
+    },
+    {
+      "quantity": "Dynamic horizontal Rh",
+      "unit": "N",
+      "value": 139.610892739169,
+      "tolerance": 0.00001,
+      "note": ""
+    },
+    {
+      "quantity": "Dynamic vertical Rv",
+      "unit": "N",
+      "value": 139.610892739169,
+      "tolerance": 0.00001,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

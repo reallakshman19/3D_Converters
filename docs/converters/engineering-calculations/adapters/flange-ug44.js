@@ -41,8 +41,8 @@ function componentField(key, label, quantity, canonicalUnit, help) {
 }
 
 const INPUTS = Object.freeze([
-  { key: 'ratedPressure', label: 'Rated pressure (PR)', type: 'number', required: true, quantity: 'pressure', canonicalUnit: 'Pa', minExclusive: 0, help: HELP.ratedPressure },
-  { key: 'designPressure', label: 'Design pressure (PD)', type: 'number', required: true, quantity: 'pressure', canonicalUnit: 'Pa', min: 0, help: HELP.designPressure },
+  { key: 'ratedPressure', label: 'Rated pressure (PR)', type: 'number', required: true, quantity: 'pressure', canonicalUnit: 'Pa', pressureReference: 'gauge', minExclusive: 0, help: HELP.ratedPressure },
+  { key: 'designPressure', label: 'Design pressure (PD)', type: 'number', required: true, quantity: 'pressure', canonicalUnit: 'Pa', pressureReference: 'gauge', min: 0, help: HELP.designPressure },
   { key: 'gasketReactionDiameter', label: 'Gasket reaction diameter (G)', type: 'number', required: true, quantity: 'length', canonicalUnit: 'm', minExclusive: 0, help: HELP.gasketReactionDiameter },
   { key: 'momentFactor', label: 'Moment factor (FM)', type: 'number', required: true, quantity: 'dimensionless', canonicalUnit: null, min: 0, help: HELP.momentFactor },
   { key: 'bendingMoment', label: 'Resolved bending moment (ME)', type: 'number', required: false, quantity: 'moment', canonicalUnit: 'N*m', min: 0, help: HELP.resolved },
@@ -168,6 +168,22 @@ function resultOutputs(result, loads) {
   };
 }
 
+function ug44Check(result) {
+  return [{
+    id: 'UG44B_REFERENCE_RELATIONSHIP',
+    label: 'UG-44(b) reference relationship',
+    actual: result.demandPressurePa,
+    allowable: result.availablePressurePa,
+    comparator: '<=',
+    utilization: result.utilization,
+    status: result.pass ? 'PASS' : 'FAIL',
+    authority: 'BENCHMARK_ONLY',
+    basis: 'REV3_WORKBOOK_AND_PV_ELITE_C101_CROSS_SOLVER',
+    satisfied: result.pass,
+    designAuthority: false,
+  }];
+}
+
 function calculate(input) {
   const loads = faceLoads(input);
   const result = calculateUg44RatedFlange(calculationInputs(input, loads));
@@ -185,19 +201,7 @@ function calculate(input) {
         transverseShear: loads.components.transverseShearN,
       } : {}),
     },
-    checks: [{
-      id: 'UG44B_REFERENCE_RELATIONSHIP',
-      label: 'UG-44(b) reference relationship',
-      actual: result.demandPressurePa,
-      allowable: result.availablePressurePa,
-      comparator: '<=',
-      utilization: result.utilization,
-      status: result.pass ? 'PASS' : 'FAIL',
-      authority: 'BENCHMARK_ONLY',
-      basis: 'REV3_WORKBOOK_AND_PV_ELITE_C101_CROSS_SOLVER',
-      satisfied: result.pass,
-      designAuthority: false,
-    }],
+    checks: ug44Check(result),
     assessment: {
       status: result.pass ? 'PASS' : 'FAIL',
       outcome: result.pass ? 'PASS' : 'FAIL',

@@ -1,0 +1,32 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.SURGE.MOMENTUM",
+  "caseId": "HAND_DRY_GAS_CLOSURE",
+  "label": "Hand case: dry gas valve closure (EI T2.8.1: LOF 0)",
+  "basis": "HAND",
+  "source": {
+    "label": "Closed-form hand cases",
+    "detail": "EI T2-8 liquid opening and T2.8.1 gas closure, computed in the suite file.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "operationCase": "DRY_GAS_CLOSURE"
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "LOF",
+      "unit": "",
+      "value": 0,
+      "tolerance": 0,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "9b2e2a93",
+  "designAuthority": false
+}

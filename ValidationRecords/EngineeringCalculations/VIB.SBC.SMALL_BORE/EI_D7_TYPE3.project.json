@@ -1,0 +1,92 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.SBC.SMALL_BORE",
+  "caseId": "EI_D7_TYPE3",
+  "label": "EI D.7: Type 3 chemical injection, 1.5\" on Sch 120",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd edition, T3 and Appendix D.5 to D.8",
+    "detail": "Owner-supplied guidelines PDF, git blob 9d3eccc5, reallakshman19/Common at 1b31aeb9.",
+    "url": "https://github.com/reallakshman19/Common/tree/1b31aeb9c63bd075465ad696bb8c19cba471cfb6"
+  },
+  "note": "Appendix D.7 (printed pages 213 to 216). First support 900 mm, span with mass 2300 mm, span without mass 1400 mm, main line LOF unknown. EI reads LOFGEOM(G) = 0.2 from Figure T3-4, whose lowest zone is labelled 0.3; the result is the same either way because LOFGEOM(F) = 0.6 governs.",
+  "request": {
+    "inputs": {
+      "fittingKey": "WELDOLET",
+      "valvePressureClass": "600",
+      "valveConfiguration": "ONE_VALVE_OR_INTEGRAL_DBB",
+      "sbcType": "TYPE_3",
+      "branchLengthMm": 700,
+      "parentSchedule": "120",
+      "sbcMinDiameterIn": "1.5",
+      "firstSpanHasUnsupportedMass": true,
+      "firstSpanLengthMm": 900,
+      "subsequentMassSpanMm": 2300,
+      "subsequentNoMassSpanMm": 1400,
+      "mainLineStatus": "UNKNOWN_OR_STANDALONE_CONSERVATIVE"
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "First span LOFGEOM(C), Flowchart T3-3",
+      "unit": "",
+      "value": 0.68,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "First span LOFGEOM(D), Figure T3-1 at 900/0.7 mm",
+      "unit": "",
+      "value": 0.2,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "First span LOFGEOM(E), Table T3-2 at 900 x 0.7 mm",
+      "unit": "",
+      "value": 0.7,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "First span SBC modifier",
+      "unit": "",
+      "value": 0.7,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Later spans LOFGEOM(F), Figure T3-3",
+      "unit": "",
+      "value": 0.6,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Later spans SBC modifier",
+      "unit": "",
+      "value": 0.6,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Overall SBC modifier (Flowchart T3-5)",
+      "unit": "",
+      "value": 0.7,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "SBC LOF",
+      "unit": "",
+      "value": 0.7,
+      "tolerance": 1e-9,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "8cfabe05",
+  "designAuthority": false
+}

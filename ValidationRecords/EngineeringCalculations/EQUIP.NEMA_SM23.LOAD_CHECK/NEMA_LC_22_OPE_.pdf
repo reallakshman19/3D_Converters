@@ -1,0 +1,1328 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title (EQUIP.NEMA_SM23.LOAD_CHECK NEMA_LC_22\(OPE\) validation record) /Producer (3D_Converters validation records) >>
+endobj
+6 0 obj
+<< /Length 6426 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+343.37 817.89 Td
+(EQUIP.NEMA_SM23.LOAD_CHECK | NEMA_LC_22\(OPE\)) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(01 Inputs \227 Workbook load case 22\(OPE\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 1) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 732.84 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 738.39 Td
+(Item) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+134 738.39 Td
+(Record) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 732.84 m 555.28 732.84 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 721.34 Td
+(Calculation) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 721.34 Td
+(NEMA SM 23 nozzle loads \(EQUIP.NEMA_SM23.LOAD_CHECK\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 715.79 m 555.28 715.79 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 704.29 Td
+(Case) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 704.29 Td
+(NEMA_LC_22\(OPE\) \227 Workbook load case 22\(OPE\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 698.74 m 555.28 698.74 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 687.24 Td
+(Basis) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 687.24 Td
+(Independent workbook) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 681.69 m 555.28 681.69 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 670.19 Td
+(Source) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 670.19 Td
+(4.1 NEMA SM23_B-unp.xlsx \(Rev B\), sheet NEMA SM-23 \227 CRF-4-1, Enhanced stress report/extended calc.) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 659.14 Td
+(20 load cases, 4 nozzles, allowable increase factor 21.5 from the sample project.) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 653.59 m 555.28 653.59 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 642.09 Td
+(Status) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 642.09 Td
+(PASS \267 7 of 7 checks match) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 636.54 m 555.28 636.54 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 613.54 Td
+(Inputs as entered and as the engine uses them) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 588.79 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 594.34 Td
+(Field) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+234 594.34 Td
+(As entered) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+394 594.34 Td
+(Canonical \(SI\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 588.79 m 555.28 588.79 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 577.29 Td
+(Piping model vertical axis \(modelVerticalAxis\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 577.29 Td
+(Y) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 577.29 Td
+(Y) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 571.74 m 555.28 571.74 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 560.24 Td
+(Equipment centerline \(shaft\) direction in model) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 549.19 Td
+(axes \(equipmentCenterlineAxis\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 560.24 Td
+(+Z) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 560.24 Td
+(+Z) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 543.64 m 555.28 543.64 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 532.14 Td
+(Allowable increase factor) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 521.09 Td
+(\(allowableIncreaseFactor\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 532.14 Td
+(21.5) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 532.14 Td
+(21.5) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 515.54 m 555.28 515.54 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 504.04 Td
+(Nozzles \(NPS in inches, position in mm from) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 492.99 Td
+(resolution point, forces in N, moments in N\267m,) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 481.94 Td
+(model axes\) \(nozzles\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 504.04 Td
+(4 items: 10210, 11740, 250, \205) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 504.04 Td
+(4 items: 10210, 11740, 250, \205) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 476.39 m 555.28 476.39 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 453.39 Td
+(Illustration \(drawn from these inputs\)) Tj
+ET
+q
+1 1 1 rg
+0.58 0.64 0.72 RG
+1.43 w
+41.91 151.79 511.46 291.99 re B
+Q
+q
+0.89 0.91 0.94 rg
+0.01 0.41 0.63 RG
+2.1 w
+240.39 241.49 248.1 83.97 re B
+Q
+BT
+0.06 0.09 0.16 rg
+/F2 13.36 Tf
+251.13 214.77 Td
+(Allowable Factor \327 21.5 | 4 nozzle\(s\)) Tj
+ET
+q
+0.89 0.91 0.94 rg
+0.02 0.47 0.34 RG
+1.72 w
+255.65 325.46 26.72 30.54 re B
+Q
+q
+0.75 0.09 0.36 RG
+1.91 w
+269.01 394.16 m 269.01 359.81 l S
+Q
+q
+0.75 0.09 0.36 rg
+0.75 w
+269.01 359.81 m 266.11 365.82 l 271.92 365.82 l f
+Q
+BT
+0.02 0.47 0.34 rg
+/F2 13.36 Tf
+237.28 401.8 Td
+(10210 24") Tj
+ET
+BT
+0.75 0.09 0.36 rg
+/F2 13.36 Tf
+246.4 300.65 Td
+(4671 N) Tj
+ET
+q
+0.89 0.91 0.94 rg
+0.02 0.47 0.34 RG
+1.72 w
+308.14 325.46 26.72 30.54 re B
+Q
+q
+0.75 0.09 0.36 RG
+1.91 w
+321.5 394.16 m 321.5 359.81 l S
+Q
+q
+0.75 0.09 0.36 rg
+0.75 w
+321.5 359.81 m 318.59 365.82 l 324.4 365.82 l f
+Q
+BT
+0.02 0.47 0.34 rg
+/F2 13.36 Tf
+289.76 401.8 Td
+(11740 20") Tj
+ET
+BT
+0.75 0.09 0.36 rg
+/F2 13.36 Tf
+294.98 300.65 Td
+(19687 N) Tj
+ET
+q
+0.89 0.91 0.94 rg
+0.02 0.47 0.34 RG
+1.72 w
+360.62 325.46 26.72 30.54 re B
+Q
+q
+0.75 0.09 0.36 RG
+1.91 w
+373.98 394.16 m 373.98 359.81 l S
+Q
+q
+0.75 0.09 0.36 rg
+0.75 w
+373.98 359.81 m 371.07 365.82 l 376.88 365.82 l f
+Q
+BT
+0.02 0.47 0.34 rg
+/F2 13.36 Tf
+350.04 401.8 Td
+(250 20") Tj
+ET
+BT
+0.75 0.09 0.36 rg
+/F2 13.36 Tf
+347.47 300.65 Td
+(13863 N) Tj
+ET
+q
+0.89 0.91 0.94 rg
+0.02 0.47 0.34 RG
+1.72 w
+413.1 325.46 26.72 30.54 re B
+Q
+q
+0.75 0.09 0.36 RG
+1.91 w
+426.46 394.16 m 426.46 359.81 l S
+Q
+q
+0.75 0.09 0.36 rg
+0.75 w
+426.46 359.81 m 423.55 365.82 l 429.37 365.82 l f
+Q
+BT
+0.02 0.47 0.34 rg
+/F2 13.36 Tf
+398.62 401.8 Td
+(1720 18") Tj
+ET
+BT
+0.75 0.09 0.36 rg
+/F2 13.36 Tf
+399.95 300.65 Td
+(15655 N) Tj
+ET
+q
+0.02 0.47 0.34 RG
+2.1 w
+122.06 228.13 m 122.06 291.11 l S
+Q
+q
+0.01 0.41 0.63 rg
+0.75 w
+122.06 291.11 m 124.97 285.09 l 119.16 285.09 l f
+Q
+q
+0.01 0.41 0.63 RG
+2.1 w
+122.06 228.13 m 185.04 228.13 l S
+Q
+q
+0.01 0.41 0.63 rg
+0.75 w
+185.04 228.13 m 179.03 225.22 l 179.03 231.03 l f
+Q
+q
+0.71 0.33 0.04 RG
+1.91 w
+122.06 228.13 m 91.53 195.68 l S
+Q
+q
+0.71 0.33 0.04 rg
+0.75 w
+91.53 195.68 m 93.53 202.05 l 97.77 198.07 l f
+Q
+BT
+0.02 0.47 0.34 rg
+/F2 13.36 Tf
+129.7 285.38 Td
+(Vert: Y) Tj
+ET
+BT
+0.01 0.41 0.63 rg
+/F2 13.36 Tf
+190.77 223.36 Td
+(Shaft: +Z) Tj
+ET
+BT
+0.71 0.33 0.04 rg
+/F2 13.36 Tf
+64.81 172.78 Td
+(3D Global Frame) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 2292 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+343.37 817.89 Td
+(EQUIP.NEMA_SM23.LOAD_CHECK | NEMA_LC_22\(OPE\)) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(02 Calculation \227 Workbook load case 22\(OPE\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 2) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9.5 Tf
+40 740.39 Td
+(Individual 3F + M and combined 2Fc + Mc and component checks, run through the registry and compared with the cached) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9.5 Tf
+40 727.57 Td
+(values of the 4.1 NEMA SM23 workbook.) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 705.24 Td
+(Calculation steps and intermediate values from the app) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 680.49 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 686.04 Td
+(Step or quantity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+214 686.04 Td
+(Formula) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+424 686.04 Td
+(App value) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 680.49 m 555.28 680.49 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 668.99 Td
+(Individual vs Combined utilization) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 668.99 Td
+(De / Dc limit equations \(NEMA SM 23 / API 617\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 668.99 Td
+(Ind=17.098722% /) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 657.94 Td
+(Comb=64.761884% %) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 652.39 m 555.28 652.39 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 640.89 Td
+(Governing combined components) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 640.89 Td
+(Fc / Mc translated to machine centerline) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 640.89 Td
+(9763.651992 N / 49199.502263) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 629.84 Td
+(N\267m N / N\267m) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 624.29 m 555.28 624.29 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 601.29 Td
+(Tolerances) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+40 584.59 Td
+(Workbook: 1e-5 relative \(the workbook rounds its lbf and lbf\267ft factors\). Hand cases: 1e-12.) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 6942 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+343.37 817.89 Td
+(EQUIP.NEMA_SM23.LOAD_CHECK | NEMA_LC_22\(OPE\)) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(03 Results \227 Workbook load case 22\(OPE\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 3) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F2 10 Tf
+40 739.89 Td
+(7 of 7 checks match the independent source. Case status: PASS.) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 715.34 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 720.89 Td
+(Quantity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+194 720.89 Td
+(Unit) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+234 720.89 Td
+(Source value) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+304 720.89 Td
+(App value) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+374 720.89 Td
+(Difference) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+432 720.89 Td
+(Tolerance) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+482 720.89 Td
+(Status) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 715.34 m 555.28 715.34 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 703.84 Td
+(Nozzle 10210 \(NPS 24\) individual 3F) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 692.79 Td
+(+ M) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 703.84 Td
+(% of) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 692.79 Td
+(limit) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 703.84 Td
+(10.59382) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 703.84 Td
+(10.59383) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 703.84 Td
+(+1.0e-4 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 703.84 Td
+(\261 0.001 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 703.84 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 687.24 m 555.28 687.24 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 675.74 Td
+(Nozzle 11740 \(NPS 20\) individual 3F) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 664.69 Td
+(+ M) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 675.74 Td
+(% of) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 664.69 Td
+(limit) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 675.74 Td
+(17.09868) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 675.74 Td
+(17.09872) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 675.74 Td
+(+2.6e-4 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 675.74 Td
+(\261 0.001 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 675.74 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 659.14 m 555.28 659.14 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 647.64 Td
+(Nozzle 250 \(NPS 20\) individual 3F +) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 636.59 Td
+(M) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 647.64 Td
+(% of) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 636.59 Td
+(limit) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 647.64 Td
+(16.34064) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 647.64 Td
+(16.34067) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 647.64 Td
+(+2.0e-4 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 647.64 Td
+(\261 0.001 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 647.64 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 631.04 m 555.28 631.04 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 619.54 Td
+(Nozzle 1720 \(NPS 18\) individual 3F +) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 608.49 Td
+(M) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 619.54 Td
+(% of) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 608.49 Td
+(limit) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 619.54 Td
+(14.00022) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 619.54 Td
+(14.00025) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 619.54 Td
+(+2.7e-4 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 619.54 Td
+(\261 0.001 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 619.54 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 602.94 m 555.28 602.94 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 591.44 Td
+(Combined components \(worst\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 591.44 Td
+(% of) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 580.39 Td
+(limit) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 591.44 Td
+(67.7166) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 591.44 Td
+(67.71662) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 591.44 Td
+(+2.0e-5 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 591.44 Td
+(\261 0.001 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 591.44 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 574.84 m 555.28 574.84 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 563.34 Td
+(Combined 2Fc + Mc) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 563.34 Td
+(% of) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 552.29 Td
+(limit) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 563.34 Td
+(64.7618) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 563.34 Td
+(64.76188) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 563.34 Td
+(+1.3e-4 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 563.34 Td
+(\261 0.001 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 563.34 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 546.74 m 555.28 546.74 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 535.24 Td
+(Combined equivalent diameter Dc) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 535.24 Td
+(in) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 535.24 Td
+(19.74369) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 535.24 Td
+(19.74369) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 535.24 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 535.24 Td
+(\261 1e-10 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 535.24 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 529.69 m 555.28 529.69 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 506.69 Td
+(Covered by this calculation) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 489.99 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 489.99 Td
+(Individual nozzle check) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 477.84 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 477.84 Td
+(Combined resultant 2Fc + Mc) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 465.69 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 465.69 Td
+(Six combined component limits) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 453.54 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 453.54 Td
+(Moment transfer ?\(M + r \327 F\)) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 441.39 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 441.39 Td
+(Y-up and Z-up model axes) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 419.24 Td
+(Not covered) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 402.54 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 402.54 Td
+(Manufacturer-specific allowables) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 390.39 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 390.39 Td
+(NEMA-IN.xlsx \(states no De, not used\)) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 378.24 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 378.24 Td
+(Vertical equipment centerline \(refused\)) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 8.5 Tf
+40 362.59 Td
+(This record compares the app with an independent source. It does not establish design approval or code compliance.) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000225 00000 n 
+0000000327 00000 n 
+0000000465 00000 n 
+0000006943 00000 n 
+0000007085 00000 n 
+0000009429 00000 n 
+0000009571 00000 n 
+0000016566 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R /Info 5 0 R >>
+startxref
+16710
+%%EOF

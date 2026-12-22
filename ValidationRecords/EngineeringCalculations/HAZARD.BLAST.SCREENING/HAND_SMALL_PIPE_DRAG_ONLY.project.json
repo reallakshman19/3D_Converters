@@ -1,0 +1,46 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "HAZARD.BLAST.SCREENING",
+  "caseId": "HAND_SMALL_PIPE_DRAG_ONLY",
+  "label": "Hand case: OD under 300 mm takes drag only",
+  "basis": "HAND",
+  "source": {
+    "label": "Closed-form hand cases",
+    "detail": "Table 3-1 interpolation, small-pipe branch and refusals, computed in the suite file.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "regime": "OVERPRESSURE_AND_DRAG",
+      "dragBasis": "ENTERED",
+      "dragPressureBar": 0.04,
+      "overpressureBar": 0.16,
+      "pipeOutsideDiameterMm": 168.3,
+      "fdlf": 1.25,
+      "dragCoefficient": 1,
+      "referenceWindPressureKpa": 10
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "P = drag x FDLF (overpressure left out)",
+      "unit": "kPa",
+      "value": 5,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Cw = Cd P / 10",
+      "unit": "",
+      "value": 0.5,
+      "tolerance": 1e-12,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "e31f5978",
+  "designAuthority": false
+}

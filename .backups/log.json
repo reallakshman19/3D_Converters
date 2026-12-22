@@ -1,5 +1,5 @@
 {
-  "lastId": 1303,
+  "lastId": 1384,
   "entries": [
     {
       "id": 1,
@@ -8916,21 +8916,21 @@
       "id": 1274,
       "timestamp": "2026-10-08 07:00:00",
       "file": "agents/PR981_workreport.md",
-      "context": "P0 live Single mode actual entrypoint Smart→ATTA→MDS patch qualification evidence",
+      "context": "P0 live Single mode actual entrypoint Smart\u2192ATTA\u2192MDS patch qualification evidence",
       "backupFile": "13360_issue980_entrypoint_report.bak"
     },
     {
       "id": 1275,
       "timestamp": "2026-10-08 07:00:00",
       "file": "agents/status/PR981.yaml",
-      "context": "P0 live Single mode actual entrypoint Smart→ATTA→MDS patch qualification evidence",
+      "context": "P0 live Single mode actual entrypoint Smart\u2192ATTA\u2192MDS patch qualification evidence",
       "backupFile": "13361_issue980_entrypoint_report.bak"
     },
     {
       "id": 1276,
       "timestamp": "2026-10-08 07:00:00",
       "file": "agents/claims/PR981.yaml",
-      "context": "P0 live Single mode actual entrypoint Smart→ATTA→MDS patch qualification evidence",
+      "context": "P0 live Single mode actual entrypoint Smart\u2192ATTA\u2192MDS patch qualification evidence",
       "backupFile": "13362_issue980_entrypoint_report.bak"
     },
     {
@@ -9103,20 +9103,587 @@
     },
     {
       "id": 1301,
+      "timestamp": "2026-12-21 07:27:53",
+      "file": "tabs/engineering-calculations-tab.js",
+      "context": "PR496 restore lifecycle and roadmap wiring names",
+      "backupFile": "1301_tabs_engineering_calculations_tab_js.bak"
+    },
+    {
+      "id": 1302,
+      "timestamp": "2026-12-21 07:28:18",
+      "file": "tabs/engineering-console-actions.js",
+      "context": "PR496 no automatic starter values",
+      "backupFile": "1302_tabs_engineering_console_actions_js.bak"
+    },
+    {
+      "id": 1303,
+      "timestamp": "2026-12-21 07:28:18",
+      "file": "tabs/engineering-console-datasheet-bar.js",
+      "context": "PR496 no automatic starter values",
+      "backupFile": "1303_tabs_engineering_console_datasheet_bar_js.bak"
+    },
+    {
+      "id": 1304,
+      "timestamp": "2026-12-21 07:28:18",
+      "file": "converters/engineering-calculations/catalog/starter-seeds.js",
+      "context": "PR496 no automatic starter values",
+      "backupFile": "1304_converters_engineering_calculations_catalog_starter_seeds_js.bak"
+    },
+    {
+      "id": 1305,
+      "timestamp": "2026-12-21 07:28:18",
+      "file": "scripts/validate-engineering-benchmark-apps-browser.mjs",
+      "context": "PR496 no automatic starter values",
+      "backupFile": "1305_scripts_validate_engineering_benchmark_apps_browser_mjs.bak"
+    },
+    {
+      "id": 1306,
+      "timestamp": "2026-12-21 07:41:38",
+      "file": "tabs/engineering-calculation-validation-sections.js",
+      "context": "R2.4 validation record icons",
+      "backupFile": "1306_tabs_engineering_calculation_validation_sections_js.bak"
+    },
+    {
+      "id": 1307,
+      "timestamp": "2026-12-21 07:41:38",
+      "file": "tabs/engineering-console-actions.js",
+      "context": "R2.4 validation record icons",
+      "backupFile": "1307_tabs_engineering_console_actions_js.bak"
+    },
+    {
+      "id": 1308,
+      "timestamp": "2026-12-21 07:41:44",
+      "file": "tabs/engineering-calculations.css",
+      "context": "R2.4 record buttons",
+      "backupFile": "1308_tabs_engineering_calculations_css.bak"
+    },
+    {
+      "id": 1309,
+      "timestamp": "2026-12-21 07:43:00",
+      "file": "tabs/engineering-calculation-validation-view.js",
+      "context": "R2.4 open project",
+      "backupFile": "1309_tabs_engineering_calculation_validation_view_js.bak"
+    },
+    {
+      "id": 1310,
+      "timestamp": "2026-12-21 07:47:34",
+      "file": "converters/engineering-calculations/validation/index.js",
+      "context": "R2.5 FIT suite",
+      "backupFile": "1310_converters_engineering_calculations_validation_index_js.bak"
+    },
+    {
+      "id": 1311,
+      "timestamp": "2026-12-21 07:47:59",
+      "file": "converters/engineering-calculations/validation/runner.js",
+      "context": "R2.5 absolute band display",
+      "backupFile": "1311_converters_engineering_calculations_validation_runner_js.bak"
+    },
+    {
+      "id": 1312,
+      "timestamp": "2026-12-21 07:47:59",
+      "file": "tabs/engineering-calculation-validation-sections.js",
+      "context": "R2.5 absolute band display",
+      "backupFile": "1312_tabs_engineering_calculation_validation_sections_js.bak"
+    },
+    {
+      "id": 1313,
+      "timestamp": "2026-12-21 07:48:17",
+      "file": "tabs/engineering-schematics/index.js",
+      "context": "R2.5 FIT schematic",
+      "backupFile": "1313_tabs_engineering_schematics_index_js.bak"
+    },
+    {
+      "id": 1314,
+      "timestamp": "2026-12-21 07:48:51",
+      "file": "converters/engineering-calculations/validation/analysis-formatter.js",
+      "context": "R2.5 FIT steps",
+      "backupFile": "1314_converters_engineering_calculations_validation_analysis_formatter_js.bak"
+    },
+    {
+      "id": 1315,
+      "timestamp": "2026-12-21 07:52:33",
+      "file": "tests/engineering-calculation-validation-reports.test.mjs",
+      "context": "R2.5 FIT count (after edit)",
+      "backupFile": "1315_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1316,
+      "timestamp": "2026-12-21 07:55:19",
+      "file": "converters/engineering-calculations/catalog/prefill-presets.js",
+      "context": "R4.1 field sources",
+      "backupFile": "1306_converters_engineering_calculations_catalog_prefill_presets_js.bak"
+    },
+    {
+      "id": 1317,
+      "timestamp": "2026-12-21 07:55:32",
+      "file": "converters/engineering-calculations/catalog/starter-seeds.js",
+      "context": "R4.1 seed field sources",
+      "backupFile": "1307_converters_engineering_calculations_catalog_starter_seeds_js.bak"
+    },
+    {
+      "id": 1318,
+      "timestamp": "2026-12-21 07:55:36",
+      "file": "converters/engineering-calculations/catalog/index.js",
+      "context": "R4.1 export",
+      "backupFile": "1308_converters_engineering_calculations_catalog_index_js.bak"
+    },
+    {
+      "id": 1319,
+      "timestamp": "2026-12-21 07:55:49",
+      "file": "tabs/engineering-console-prefill-state.js",
+      "context": "R4.1 field provenance",
+      "backupFile": "1309_tabs_engineering_console_prefill_state_js.bak"
+    },
+    {
+      "id": 1320,
+      "timestamp": "2026-12-21 07:55:49",
+      "file": "tabs/engineering-calculation-console-sections.js",
+      "context": "R4.1 field provenance",
+      "backupFile": "1310_tabs_engineering_calculation_console_sections_js.bak"
+    },
+    {
+      "id": 1321,
+      "timestamp": "2026-12-21 07:55:49",
+      "file": "tabs/engineering-calculations-tab.js",
+      "context": "R4.1 field provenance",
+      "backupFile": "1311_tabs_engineering_calculations_tab_js.bak"
+    },
+    {
+      "id": 1322,
+      "timestamp": "2026-12-21 07:55:49",
+      "file": "tabs/engineering-calculations.css",
+      "context": "R4.1 field provenance",
+      "backupFile": "1312_tabs_engineering_calculations_css.bak"
+    },
+    {
+      "id": 1323,
+      "timestamp": "2026-12-21 07:56:36",
+      "file": "docs/APIEngineeringCalcContracts.md",
+      "context": "R4.1 contract section",
+      "backupFile": "1313_docs_APIEngineeringCalcContracts_md.bak"
+    },
+    {
+      "id": 1324,
+      "timestamp": "2026-12-21 08:01:33",
+      "file": "converters/engineering-calculations/pending-definitions.js",
+      "context": "R3.1 surge registration",
+      "backupFile": "1324_converters_engineering_calculations_pending_definitions_js.bak"
+    },
+    {
+      "id": 1325,
+      "timestamp": "2026-12-21 08:01:33",
+      "file": "converters/engineering-calculations/default-registry.js",
+      "context": "R3.1 surge registration",
+      "backupFile": "1325_converters_engineering_calculations_default_registry_js.bak"
+    },
+    {
+      "id": 1326,
+      "timestamp": "2026-12-21 08:03:23",
+      "file": "converters/engineering-calculations/validation/index.js",
+      "context": "R3.1 surge suite",
+      "backupFile": "1326_converters_engineering_calculations_validation_index_js.bak"
+    },
+    {
+      "id": 1327,
+      "timestamp": "2026-12-21 08:03:46",
+      "file": "tabs/engineering-schematics/index.js",
+      "context": "R3.1 surge schematic",
+      "backupFile": "1327_tabs_engineering_schematics_index_js.bak"
+    },
+    {
+      "id": 1328,
+      "timestamp": "2026-12-21 08:03:57",
+      "file": "converters/engineering-calculations/catalog/prefill-presets.js",
+      "context": "R3.1 surge pipe prefill",
+      "backupFile": "1328_converters_engineering_calculations_catalog_prefill_presets_js.bak"
+    },
+    {
+      "id": 1329,
+      "timestamp": "2026-12-21 08:04:18",
+      "file": "tests/engineering-calculation-validation-reports.test.mjs",
+      "context": "R3.1 surge count",
+      "backupFile": "1329_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1330,
+      "timestamp": "2026-12-21 08:05:37",
+      "file": "converters/vibration/benchmark-registry.js",
+      "context": "R3.1 surge benchmark custody",
+      "backupFile": "1330_converters_vibration_benchmark_registry_js.bak"
+    },
+    {
+      "id": 1331,
+      "timestamp": "2026-12-21 08:06:33",
+      "file": "tests/engineering-calculation-console-fit-preflight.test.mjs",
+      "context": "R3.1 surge active",
+      "backupFile": "1331_tests_engineering_calculation_console_fit_preflight_test_mjs.bak"
+    },
+    {
+      "id": 1332,
+      "timestamp": "2026-12-21 08:06:33",
+      "file": "tests/engineering-calculation-core.test.mjs",
+      "context": "R3.1 surge active",
+      "backupFile": "1332_tests_engineering_calculation_core_test_mjs.bak"
+    },
+    {
+      "id": 1333,
+      "timestamp": "2026-12-21 08:06:33",
+      "file": "tests/vibration-benchmark-registry.test.mjs",
+      "context": "R3.1 surge active",
+      "backupFile": "1333_tests_vibration_benchmark_registry_test_mjs.bak"
+    },
+    {
+      "id": 1334,
+      "timestamp": "2026-12-21 08:12:20",
+      "file": "converters/engineering-calculations/adapters/vibration-surge.js",
+      "context": "R3.1 reasons fix",
+      "backupFile": "1334_converters_engineering_calculations_adapters_vibration_surge_js.bak"
+    },
+    {
+      "id": 1335,
+      "timestamp": "2026-12-21 08:11:48",
+      "file": "converters/vibration/masters/index.js",
+      "context": "R3.2 SBC activation",
+      "backupFile": "1334_converters_vibration_masters_index_js.bak"
+    },
+    {
+      "id": 1336,
+      "timestamp": "2026-12-21 08:11:48",
+      "file": "converters/engineering-calculations/default-registry.js",
+      "context": "R3.2 SBC activation",
+      "backupFile": "1335_converters_engineering_calculations_default_registry_js.bak"
+    },
+    {
+      "id": 1337,
+      "timestamp": "2026-12-21 08:11:48",
+      "file": "converters/engineering-calculations/pending-definitions.js",
+      "context": "R3.2 SBC activation",
+      "backupFile": "1336_converters_engineering_calculations_pending_definitions_js.bak"
+    },
+    {
+      "id": 1338,
+      "timestamp": "2026-12-21 08:11:49",
+      "file": "converters/vibration/validation/worked-examples.js",
+      "context": "R3.2 SBC activation",
+      "backupFile": "1337_converters_vibration_validation_worked_examples_js.bak"
+    },
+    {
+      "id": 1339,
+      "timestamp": "2026-12-21 08:11:49",
+      "file": "converters/vibration/benchmark-registry.js",
+      "context": "R3.2 SBC activation",
+      "backupFile": "1338_converters_vibration_benchmark_registry_js.bak"
+    },
+    {
+      "id": 1340,
+      "timestamp": "2026-12-21 08:15:20",
+      "file": "converters/engineering-calculations/adapters/vibration-sbc.js",
+      "context": "R3.2 adapter rewrite",
+      "backupFile": "1340_converters_engineering_calculations_adapters_vibration_sbc_js.bak"
+    },
+    {
+      "id": 1341,
+      "timestamp": "2026-12-21 08:17:50",
+      "file": "converters/engineering-calculations/validation/index.js",
+      "context": "R3.2 register SBC suite",
+      "backupFile": "1341_converters_engineering_calculations_validation_index_js.bak"
+    },
+    {
+      "id": 1342,
+      "timestamp": "2026-12-21 08:18:42",
+      "file": "tests/vibration-benchmark-registry.test.mjs",
+      "context": "R3.2",
+      "backupFile": "1342_tests_vibration_benchmark_registry_test_mjs.bak"
+    },
+    {
+      "id": 1343,
+      "timestamp": "2026-12-21 08:18:58",
+      "file": "converters/engineering-calculations/validation/analysis-formatter.js",
+      "context": "R3.2 SBC steps",
+      "backupFile": "1343_converters_engineering_calculations_validation_analysis_formatter_js.bak"
+    },
+    {
+      "id": 1344,
+      "timestamp": "2026-12-21 08:19:29",
+      "file": "tabs/engineering-schematics/index.js",
+      "context": "R3.2",
+      "backupFile": "1344_tabs_engineering_schematics_index_js.bak"
+    },
+    {
+      "id": 1345,
+      "timestamp": "2026-12-21 08:20:47",
+      "file": "tabs/vibration-integrity-sbc-workspace-view.js",
+      "context": "R3.2 SBC active",
+      "backupFile": "1345_tabs_vibration_integrity_sbc_workspace_view_js.bak"
+    },
+    {
+      "id": 1346,
+      "timestamp": "2026-12-21 08:20:47",
+      "file": "tabs/vibration-integrity-sbc-workspace-model.js",
+      "context": "R3.2 SBC active",
+      "backupFile": "1346_tabs_vibration_integrity_sbc_workspace_model_js.bak"
+    },
+    {
+      "id": 1347,
+      "timestamp": "2026-12-21 08:20:47",
+      "file": "tests/vibration-sbc-full-workspace.test.mjs",
+      "context": "R3.2 SBC active",
+      "backupFile": "1347_tests_vibration_sbc_full_workspace_test_mjs.bak"
+    },
+    {
+      "id": 1348,
+      "timestamp": "2026-12-21 08:21:20",
+      "file": "tests/engineering-calculation-console-fit-preflight.test.mjs",
+      "context": "R3.2",
+      "backupFile": "1348_tests_engineering_calculation_console_fit_preflight_test_mjs.bak"
+    },
+    {
+      "id": 1349,
+      "timestamp": "2026-12-21 08:21:20",
+      "file": "tests/engineering-calculation-core.test.mjs",
+      "context": "R3.2",
+      "backupFile": "1349_tests_engineering_calculation_core_test_mjs.bak"
+    },
+    {
+      "id": 1350,
+      "timestamp": "2026-12-21 08:21:20",
+      "file": "tests/engineering-calculation-validation-reports.test.mjs",
+      "context": "R3.2",
+      "backupFile": "1350_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1351,
+      "timestamp": "2026-12-22 03:06:23",
+      "file": "converters/engineering-calculations/validation/analysis-formatter.js",
+      "context": "R3.2 readable SBC LOF step",
+      "backupFile": "1351_converters_engineering_calculations_validation_analysis_formatter_js.bak"
+    },
+    {
+      "id": 1352,
+      "timestamp": "2026-12-22 03:16:44",
+      "file": "converters/engineering-calculations/catalog/prefill-presets.js",
+      "context": "R3.3 slug pipe-size prefill",
+      "backupFile": "1352_converters_engineering_calculations_catalog_prefill_presets_js.bak"
+    },
+    {
+      "id": 1353,
+      "timestamp": "2026-12-22 03:17:36",
+      "file": "converters/engineering-calculations/default-registry.js",
+      "context": "R3.3 register slug",
+      "backupFile": "1353_converters_engineering_calculations_default_registry_js.bak"
+    },
+    {
+      "id": 1354,
+      "timestamp": "2026-12-22 03:17:36",
+      "file": "converters/engineering-calculations/pending-definitions.js",
+      "context": "R3.3 register slug",
+      "backupFile": "1354_converters_engineering_calculations_pending_definitions_js.bak"
+    },
+    {
+      "id": 1355,
+      "timestamp": "2026-12-22 03:19:19",
+      "file": "converters/engineering-calculations/validation/index.js",
+      "context": "R3.3 register slug suite",
+      "backupFile": "1355_converters_engineering_calculations_validation_index_js.bak"
+    },
+    {
+      "id": 1356,
+      "timestamp": "2026-12-22 03:20:07",
+      "file": "converters/engineering-calculations/validation/analysis-formatter.js",
+      "context": "R3.3 slug steps",
+      "backupFile": "1356_converters_engineering_calculations_validation_analysis_formatter_js.bak"
+    },
+    {
+      "id": 1357,
+      "timestamp": "2026-12-22 03:20:39",
+      "file": "tabs/engineering-schematics/index.js",
+      "context": "R3.3 slug schematic",
+      "backupFile": "1357_tabs_engineering_schematics_index_js.bak"
+    },
+    {
+      "id": 1358,
+      "timestamp": "2026-12-22 03:21:04",
+      "file": "tabs/engineering-calculation-console-json-guidance.js",
+      "context": "R3.3 bends guidance",
+      "backupFile": "1358_tabs_engineering_calculation_console_json_guidance_js.bak"
+    },
+    {
+      "id": 1359,
+      "timestamp": "2026-12-22 03:21:16",
+      "file": "tests/engineering-calculation-core.test.mjs",
+      "context": "R3.3 slug active",
+      "backupFile": "1359_tests_engineering_calculation_core_test_mjs.bak"
+    },
+    {
+      "id": 1360,
+      "timestamp": "2026-12-22 03:21:16",
+      "file": "tests/engineering-calculation-validation-reports.test.mjs",
+      "context": "R3.3 slug active",
+      "backupFile": "1360_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1361,
+      "timestamp": "2026-12-22 03:24:28",
+      "file": "converters/vibration/benchmark-registry.js",
+      "context": "R3.3 slug families",
+      "backupFile": "1361_converters_vibration_benchmark_registry_js.bak"
+    },
+    {
+      "id": 1362,
+      "timestamp": "2026-12-22 03:25:39",
+      "file": "tests/engineering-calculation-console-fit-preflight.test.mjs",
+      "context": "R3.3 slug active",
+      "backupFile": "1362_tests_engineering_calculation_console_fit_preflight_test_mjs.bak"
+    },
+    {
+      "id": 1363,
+      "timestamp": "2026-12-22 03:25:39",
+      "file": "tests/vibration-benchmark-registry.test.mjs",
+      "context": "R3.3 slug active",
+      "backupFile": "1363_tests_vibration_benchmark_registry_test_mjs.bak"
+    },
+    {
+      "id": 1364,
+      "timestamp": "2026-12-22 03:30:09",
+      "file": "converters/engineering-calculations/default-registry.js",
+      "context": "R3.4 blast",
+      "backupFile": "1364_converters_engineering_calculations_default_registry_js.bak"
+    },
+    {
+      "id": 1365,
+      "timestamp": "2026-12-22 03:30:09",
+      "file": "converters/engineering-calculations/pending-definitions.js",
+      "context": "R3.4 blast",
+      "backupFile": "1365_converters_engineering_calculations_pending_definitions_js.bak"
+    },
+    {
+      "id": 1366,
+      "timestamp": "2026-12-22 03:30:10",
+      "file": "tests/engineering-calculation-core.test.mjs",
+      "context": "R3.4 blast",
+      "backupFile": "1366_tests_engineering_calculation_core_test_mjs.bak"
+    },
+    {
+      "id": 1367,
+      "timestamp": "2026-12-22 03:30:10",
+      "file": "tests/engineering-calculation-validation-reports.test.mjs",
+      "context": "R3.4 blast",
+      "backupFile": "1367_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1368,
+      "timestamp": "2026-12-22 03:30:10",
+      "file": "converters/engineering-calculations/catalog/prefill-presets.js",
+      "context": "R3.4 blast",
+      "backupFile": "1368_converters_engineering_calculations_catalog_prefill_presets_js.bak"
+    },
+    {
+      "id": 1369,
+      "timestamp": "2026-12-22 03:30:10",
+      "file": "converters/engineering-calculations/validation/index.js",
+      "context": "R3.4 blast",
+      "backupFile": "1369_converters_engineering_calculations_validation_index_js.bak"
+    },
+    {
+      "id": 1370,
+      "timestamp": "2026-12-22 03:30:10",
+      "file": "converters/engineering-calculations/validation/analysis-formatter.js",
+      "context": "R3.4 blast",
+      "backupFile": "1370_converters_engineering_calculations_validation_analysis_formatter_js.bak"
+    },
+    {
+      "id": 1371,
+      "timestamp": "2026-12-22 03:30:10",
+      "file": "tabs/engineering-schematics/index.js",
+      "context": "R3.4 blast",
+      "backupFile": "1371_tabs_engineering_schematics_index_js.bak"
+    },
+    {
+      "id": 1372,
+      "timestamp": "2026-12-22 03:53:53",
+      "file": "converters/engineering-calculations/catalog/prefill-presets.js",
+      "context": "R4.2 wire B31.3 thickness and material design prefill",
+      "backupFile": "1372_converters_engineering_calculations_catalog_prefill_presets_js.bak"
+    },
+    {
+      "id": 1373,
+      "timestamp": "2026-12-22 03:54:00",
+      "file": "tabs/engineering-console-datasheet-bar.js",
+      "context": "R4.2 hide header/branch role select for single-pipe B31.3 calcs",
+      "backupFile": "1373_tabs_engineering_console_datasheet_bar_js.bak"
+    },
+    {
+      "id": 1374,
+      "timestamp": "2026-12-22 04:00:41",
+      "file": "converters/engineering-calculations/catalog/index.js",
+      "context": "R9.1 route selectors through the selector hub",
+      "backupFile": "1374_converters_engineering_calculations_catalog_index_js.bak"
+    },
+    {
+      "id": 1375,
+      "timestamp": "2026-12-22 04:01:11",
+      "file": "tabs/engineering-console-datasheet-bar.js",
+      "context": "R9.1 render the piping class picker",
+      "backupFile": "1375_tabs_engineering_console_datasheet_bar_js.bak"
+    },
+    {
+      "id": 1376,
+      "timestamp": "2026-12-22 04:01:12",
+      "file": "tabs/engineering-console-actions.js",
+      "context": "R9.1 piping class picker actions",
+      "backupFile": "1376_tabs_engineering_console_actions_js.bak"
+    },
+    {
+      "id": 1377,
+      "timestamp": "2026-12-22 04:02:43",
+      "file": "tests/engineering-console-prefill.test.mjs",
+      "context": "R9.1 branch reinforcement now lists the piping class picker first",
+      "backupFile": "1377_tests_engineering_console_prefill_test_mjs.bak"
+    },
+    {
+      "id": 1378,
+      "timestamp": "2026-12-22 04:17:55",
+      "file": "converters/engineering-calculations/catalog/pipe-catalog.js",
+      "context": "R9.9 exact pipe ODs from the inch column",
+      "backupFile": "1378_converters_engineering_calculations_catalog_pipe_catalog_js.bak"
+    },
+    {
+      "id": 1379,
+      "timestamp": "2026-12-22 04:18:37",
+      "file": "tests/engineering-console-prefill.test.mjs",
+      "context": "R9.9 exact OD expectation",
+      "backupFile": "1379_tests_engineering_console_prefill_test_mjs.bak"
+    },
+    {
+      "id": 1380,
+      "timestamp": "2026-12-22 04:29:01",
+      "file": "tabs/engineering-console-datasheet-bar.js",
+      "context": "R4.3 weight component picker",
+      "backupFile": "1380_tabs_engineering_console_datasheet_bar_js.bak"
+    },
+    {
+      "id": 1381,
+      "timestamp": "2026-12-22 04:29:01",
+      "file": "tabs/engineering-console-actions.js",
+      "context": "R4.3 weight component picker actions",
+      "backupFile": "1381_tabs_engineering_console_actions_js.bak"
+    },
+    {
+      "id": 1382,
       "timestamp": "2026-12-21 08:22:43",
       "file": "converters/engineering-calculations/adapters/b313.js",
       "context": "B31.3 allowances required (owner decision 21 Dec)",
       "backupFile": "1301_converters_engineering_calculations_adapters_b313_js.bak"
     },
     {
-      "id": 1302,
+      "id": 1383,
       "timestamp": "2026-12-21 08:23:01",
       "file": "converters/xml-cii2019-core/b313-preview-wall-update.js",
       "context": "B31.3 allowances explicit",
       "backupFile": "1302_converters_xml_cii2019_core_b313_preview_wall_update_js.bak"
     },
     {
-      "id": 1303,
+      "id": 1384,
       "timestamp": "2026-12-21 08:23:19",
       "file": "tests/engineering-calculation-core.test.mjs",
       "context": "B31.3 allowances explicit",

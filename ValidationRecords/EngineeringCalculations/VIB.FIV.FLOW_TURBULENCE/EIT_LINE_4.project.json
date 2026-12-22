@@ -1,0 +1,45 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.FIV.FLOW_TURBULENCE",
+  "caseId": "EIT_LINE_4",
+  "label": "Line 4: Downstream of K402 (Figure D-1)",
+  "basis": "ORACLE",
+  "source": {
+    "label": "Energy-Institute-AVIFF---Worked-Examples.eit (Veridian)",
+    "detail": "Owner-supplied Veridian project of the EI AVIFF 2nd edition worked examples, git blob aaf3afe2, repository reallakshman19/Common at 1b31aeb9.",
+    "url": "https://github.com/reallakshman19/Common/tree/1b31aeb9c63bd075465ad696bb8c19cba471cfb6"
+  },
+  "note": "8'' 120, Stream 7, gas phase.",
+  "request": {
+    "inputs": {
+      "phase": "GAS",
+      "outsideDiameter": 219.075,
+      "wallThickness": 18.263,
+      "maximumUnsupportedSpan": 8.32,
+      "massFlow": 53482,
+      "density": 62,
+      "gasDynamicViscosity": 0.00002
+    },
+    "inputUnits": {
+      "outsideDiameter": "mm",
+      "wallThickness": "mm",
+      "maximumUnsupportedSpan": "m",
+      "massFlow": "kg/h",
+      "density": "kg/m3",
+      "gasDynamicViscosity": "Pa*s"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "FIT likelihood of failure (LOF)",
+      "unit": "",
+      "value": 0.02,
+      "tolerance": 0.005,
+      "note": "Veridian value rounded to two decimals."
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

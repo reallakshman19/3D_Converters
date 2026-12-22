@@ -1,0 +1,221 @@
+{
+  "schema": "EngineeringValidationRecordManifest.v1",
+  "calculationId": "VIB.FIV.FLOW_TURBULENCE",
+  "title": "Flow-induced turbulence (EI AVIFF T2.6)",
+  "testedRevision": "92ec149",
+  "status": "PASS",
+  "summary": {
+    "cases": 18,
+    "passedCases": 18,
+    "failedCases": 0,
+    "checks": 42,
+    "passedChecks": 42,
+    "byBasis": {
+      "PUBLISHED": {
+        "cases": 8,
+        "passed": 8,
+        "largestRelativeDeviation": 0.0022223813488654325
+      },
+      "ORACLE": {
+        "cases": 10,
+        "passed": 10,
+        "largestRelativeDeviation": 0.00150942984137471
+      }
+    },
+    "largestRelativeDeviation": {
+      "caseId": "EI_D21_LINE_7",
+      "label": "Flow-induced vibration factor Fv",
+      "deviation": 0.0022223813488654325
+    }
+  },
+  "sources": [
+    {
+      "id": "ei-d21",
+      "label": "EI AVIFF Guidelines 2nd edition, Appendix D.2.1 (Flow induced turbulence)",
+      "detail": "Step 5 results table, printed page 180 of the owner-supplied worked examples PDF (reallakshman19/Common at 1b31aeb9).",
+      "url": "https://github.com/reallakshman19/Common/tree/1b31aeb9c63bd075465ad696bb8c19cba471cfb6"
+    },
+    {
+      "id": "veridian-eit",
+      "label": "Energy-Institute-AVIFF---Worked-Examples.eit (Veridian)",
+      "detail": "Owner-supplied Veridian project of the EI AVIFF 2nd edition worked examples, git blob aaf3afe2, repository reallakshman19/Common at 1b31aeb9.",
+      "url": "https://github.com/reallakshman19/Common/tree/1b31aeb9c63bd075465ad696bb8c19cba471cfb6"
+    }
+  ],
+  "scope": {
+    "covered": [
+      "Standard FIT LOF for gas, liquid and aggregate multiphase lines",
+      "Pipe size, span, mass flow and density as stored in the .eit"
+    ],
+    "outOfScope": [
+      "Refined LOF with a measured natural frequency (the .eit stores none)",
+      "Separated two-phase inputs",
+      "Small-bore, AIV, pulsation and surge mechanisms (their own calcs)"
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "EI_D21_LINE_1",
+      "label": "EI D.2.1 Step 5, line 1: Upstream of E401",
+      "basis": "PUBLISHED",
+      "sourceId": "ei-d21",
+      "status": "PASS",
+      "record": "EI_D21_LINE_1.pdf",
+      "project": "EI_D21_LINE_1.project.json"
+    },
+    {
+      "caseId": "EI_D21_LINE_2",
+      "label": "EI D.2.1 Step 5, line 2: Downstream of E401, upstream of 402",
+      "basis": "PUBLISHED",
+      "sourceId": "ei-d21",
+      "status": "PASS",
+      "record": "EI_D21_LINE_2.pdf",
+      "project": "EI_D21_LINE_2.project.json"
+    },
+    {
+      "caseId": "EI_D21_LINE_3",
+      "label": "EI D.2.1 Step 5, line 3: Downstream of V402, upstream of K402",
+      "basis": "PUBLISHED",
+      "sourceId": "ei-d21",
+      "status": "PASS",
+      "record": "EI_D21_LINE_3.pdf",
+      "project": "EI_D21_LINE_3.project.json"
+    },
+    {
+      "caseId": "EI_D21_LINE_4",
+      "label": "EI D.2.1 Step 5, line 4: Downstream of K402",
+      "basis": "PUBLISHED",
+      "sourceId": "ei-d21",
+      "status": "PASS",
+      "record": "EI_D21_LINE_4.pdf",
+      "project": "EI_D21_LINE_4.project.json"
+    },
+    {
+      "caseId": "EI_D21_LINE_5",
+      "label": "EI D.2.1 Step 5, line 5: From downstream of K402 back to upstream of recycle valve",
+      "basis": "PUBLISHED",
+      "sourceId": "ei-d21",
+      "status": "PASS",
+      "record": "EI_D21_LINE_5.pdf",
+      "project": "EI_D21_LINE_5.project.json"
+    },
+    {
+      "caseId": "EI_D21_LINE_6",
+      "label": "EI D.2.1 Step 5, line 6: From upstream of recycle valve to upstream of E401",
+      "basis": "PUBLISHED",
+      "sourceId": "ei-d21",
+      "status": "PASS",
+      "record": "EI_D21_LINE_6.pdf",
+      "project": "EI_D21_LINE_6.project.json"
+    },
+    {
+      "caseId": "EI_D21_LINE_7",
+      "label": "EI D.2.1 Step 5, line 7: Downstream of K402 to upstream of PSV",
+      "basis": "PUBLISHED",
+      "sourceId": "ei-d21",
+      "status": "PASS",
+      "record": "EI_D21_LINE_7.pdf",
+      "project": "EI_D21_LINE_7.project.json"
+    },
+    {
+      "caseId": "EI_D21_LINE_8",
+      "label": "EI D.2.1 Step 5, line 8: Downstream of PSV to flare",
+      "basis": "PUBLISHED",
+      "sourceId": "ei-d21",
+      "status": "PASS",
+      "record": "EI_D21_LINE_8.pdf",
+      "project": "EI_D21_LINE_8.project.json"
+    },
+    {
+      "caseId": "EIT_LINE_1",
+      "label": "Line 1: Upstream of E401 (Figure D-1)",
+      "basis": "ORACLE",
+      "sourceId": "veridian-eit",
+      "status": "PASS",
+      "record": "EIT_LINE_1.pdf",
+      "project": "EIT_LINE_1.project.json"
+    },
+    {
+      "caseId": "EIT_LINE_2",
+      "label": "Line 2: Downstream of E401, upstream of 402 (Figure D-1)",
+      "basis": "ORACLE",
+      "sourceId": "veridian-eit",
+      "status": "PASS",
+      "record": "EIT_LINE_2.pdf",
+      "project": "EIT_LINE_2.project.json"
+    },
+    {
+      "caseId": "EIT_LINE_3",
+      "label": "Line 3: Downstream of V402, upstream of K402 (Figure D-1)",
+      "basis": "ORACLE",
+      "sourceId": "veridian-eit",
+      "status": "PASS",
+      "record": "EIT_LINE_3.pdf",
+      "project": "EIT_LINE_3.project.json"
+    },
+    {
+      "caseId": "EIT_LINE_4",
+      "label": "Line 4: Downstream of K402 (Figure D-1)",
+      "basis": "ORACLE",
+      "sourceId": "veridian-eit",
+      "status": "PASS",
+      "record": "EIT_LINE_4.pdf",
+      "project": "EIT_LINE_4.project.json"
+    },
+    {
+      "caseId": "EIT_LINE_5",
+      "label": "Line 5: From downstream of K402 back to upstream of recycle valve (Figure D-1)",
+      "basis": "ORACLE",
+      "sourceId": "veridian-eit",
+      "status": "PASS",
+      "record": "EIT_LINE_5.pdf",
+      "project": "EIT_LINE_5.project.json"
+    },
+    {
+      "caseId": "EIT_LINE_6",
+      "label": "Line 6: From upstream of recycle valve to upstream of E401 (Figure D-1)",
+      "basis": "ORACLE",
+      "sourceId": "veridian-eit",
+      "status": "PASS",
+      "record": "EIT_LINE_6.pdf",
+      "project": "EIT_LINE_6.project.json"
+    },
+    {
+      "caseId": "EIT_LINE_7",
+      "label": "Line 7: Downstream of K402 to upstream of PSV (Figure D-1)",
+      "basis": "ORACLE",
+      "sourceId": "veridian-eit",
+      "status": "PASS",
+      "record": "EIT_LINE_7.pdf",
+      "project": "EIT_LINE_7.project.json"
+    },
+    {
+      "caseId": "EIT_LINE_8",
+      "label": "Line 8: Downstream of PSV to flare (Figure D-1)",
+      "basis": "ORACLE",
+      "sourceId": "veridian-eit",
+      "status": "PASS",
+      "record": "EIT_LINE_8.pdf",
+      "project": "EIT_LINE_8.project.json"
+    },
+    {
+      "caseId": "EIT_LINE_9",
+      "label": "Line 9: From production header (Figure D-3)",
+      "basis": "ORACLE",
+      "sourceId": "veridian-eit",
+      "status": "PASS",
+      "record": "EIT_LINE_9.pdf",
+      "project": "EIT_LINE_9.project.json"
+    },
+    {
+      "caseId": "EIT_LINE_12",
+      "label": "Line 12: Produced water (Figure D-3)",
+      "basis": "ORACLE",
+      "sourceId": "veridian-eit",
+      "status": "PASS",
+      "record": "EIT_LINE_12.pdf",
+      "project": "EIT_LINE_12.project.json"
+    }
+  ],
+  "designAuthority": false
+}

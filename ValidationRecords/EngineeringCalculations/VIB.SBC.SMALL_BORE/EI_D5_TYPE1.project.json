@@ -1,0 +1,64 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.SBC.SMALL_BORE",
+  "caseId": "EI_D5_TYPE1",
+  "label": "EI D.5: Type 1 pressure tapping, 1\" on Sch 120",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd edition, T3 and Appendix D.5 to D.8",
+    "detail": "Owner-supplied guidelines PDF, git blob 9d3eccc5, reallakshman19/Common at 1b31aeb9.",
+    "url": "https://github.com/reallakshman19/Common/tree/1b31aeb9c63bd075465ad696bb8c19cba471cfb6"
+  },
+  "note": "Appendix D.5, Steps 1 to 4 (printed pages 207 to 209). 500 mm includes 200 mm of lagging. Sch 120 is scored as Sch 80. Main line LOF 1.0 from Example D.2 (Stream 7).",
+  "request": {
+    "inputs": {
+      "fittingKey": "WELDOLET",
+      "valvePressureClass": "600",
+      "valveConfiguration": "ONE_VALVE_OR_INTEGRAL_DBB",
+      "sbcType": "TYPE_1",
+      "branchLengthMm": 500,
+      "parentSchedule": "120",
+      "sbcMinDiameterIn": "1",
+      "mainLineStatus": "QUALIFIED_ASSESSED",
+      "mainLineLof": 1,
+      "mainLineSourceRef": "EI Example D.2, Stream 7",
+      "locationKey": "MID_SPAN",
+      "tonalExcitationPresent": true
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Geometry LOFGEOM",
+      "unit": "",
+      "value": 0.66,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Location LOFLOC (Flowchart T3-9)",
+      "unit": "",
+      "value": 1,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "SBC modifier = min(LOFGEOM, LOFLOC)",
+      "unit": "",
+      "value": 0.66,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "SBC LOF = min(1.42 x main line LOF, modifier)",
+      "unit": "",
+      "value": 0.66,
+      "tolerance": 1e-9,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "8cfabe05",
+  "designAuthority": false
+}

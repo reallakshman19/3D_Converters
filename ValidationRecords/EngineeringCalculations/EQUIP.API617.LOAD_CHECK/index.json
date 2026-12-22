@@ -1,0 +1,199 @@
+{
+  "schema": "EngineeringValidationRecordManifest.v1",
+  "calculationId": "EQUIP.API617.LOAD_CHECK",
+  "title": "API 617 nozzle loads (Annex E, SI)",
+  "testedRevision": "92ec149",
+  "status": "PASS",
+  "summary": {
+    "cases": 15,
+    "passedCases": 15,
+    "failedCases": 0,
+    "checks": 158,
+    "passedChecks": 158,
+    "byBasis": {
+      "WORKBOOK": {
+        "cases": 14,
+        "passed": 14,
+        "largestRelativeDeviation": 0.00333170731707347
+      },
+      "HAND": {
+        "cases": 1,
+        "passed": 1,
+        "largestRelativeDeviation": 0
+      }
+    },
+    "largestRelativeDeviation": {
+      "caseId": "API617_METRIC_KG",
+      "label": "Combined component My",
+      "deviation": 0.00333170731707347
+    }
+  },
+  "sources": [
+    {
+      "id": "api617-master",
+      "label": "API-617-Result Check-MASTER.xlsx",
+      "detail": "CRF-4-1, Enhanced stress report. 13 load cases, suction DN 200 and discharge DN 150, multiplier 3.24."
+    },
+    {
+      "id": "api617-metric",
+      "label": "API 617 calculation spread sheet.xls",
+      "detail": "CRF-4-1, Stress tool box/API 617. 4 nozzles in kg units, NEMA multiplier f = 6."
+    },
+    {
+      "id": "hand-closed-form",
+      "label": "Closed-form hand case",
+      "detail": "DN 150 nozzle loaded to exactly 54.1 × D."
+    }
+  ],
+  "scope": {
+    "covered": [
+      "Individual nozzle check",
+      "Combined Fc + 1.64 Mc",
+      "Six combined component limits",
+      "Moment transfer to the combined point"
+    ],
+    "outOfScope": [
+      "Inch (NPS) sizes, refused: Annex E SI form takes DN in mm",
+      "MASTER workbook combined cell with 1.6·Mc (shown as a note, not compared)",
+      "Manufacturer-specific allowables"
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "API617_MASTER_7",
+      "label": "MASTER workbook load case 7 (OPE W+T4+P1+H)",
+      "basis": "WORKBOOK",
+      "sourceId": "api617-master",
+      "status": "PASS",
+      "record": "API617_MASTER_7.pdf",
+      "project": "API617_MASTER_7.project.json"
+    },
+    {
+      "caseId": "API617_MASTER_8",
+      "label": "MASTER workbook load case 8 (OPE W+T4+P1+H)",
+      "basis": "WORKBOOK",
+      "sourceId": "api617-master",
+      "status": "PASS",
+      "record": "API617_MASTER_8.pdf",
+      "project": "API617_MASTER_8.project.json"
+    },
+    {
+      "caseId": "API617_MASTER_9",
+      "label": "MASTER workbook load case 9 (OPE W+T4+P1+H)",
+      "basis": "WORKBOOK",
+      "sourceId": "api617-master",
+      "status": "PASS",
+      "record": "API617_MASTER_9.pdf",
+      "project": "API617_MASTER_9.project.json"
+    },
+    {
+      "caseId": "API617_MASTER_10",
+      "label": "MASTER workbook load case 10 (OPE W+T4+P1+H)",
+      "basis": "WORKBOOK",
+      "sourceId": "api617-master",
+      "status": "PASS",
+      "record": "API617_MASTER_10.pdf",
+      "project": "API617_MASTER_10.project.json"
+    },
+    {
+      "caseId": "API617_MASTER_11",
+      "label": "MASTER workbook load case 11 (OPE W+T4+P1+H)",
+      "basis": "WORKBOOK",
+      "sourceId": "api617-master",
+      "status": "PASS",
+      "record": "API617_MASTER_11.pdf",
+      "project": "API617_MASTER_11.project.json"
+    },
+    {
+      "caseId": "API617_MASTER_12",
+      "label": "MASTER workbook load case 12 (OPE W+T4+P1+H)",
+      "basis": "WORKBOOK",
+      "sourceId": "api617-master",
+      "status": "PASS",
+      "record": "API617_MASTER_12.pdf",
+      "project": "API617_MASTER_12.project.json"
+    },
+    {
+      "caseId": "API617_MASTER_13",
+      "label": "MASTER workbook load case 13 (OPE W+T4+P1+H)",
+      "basis": "WORKBOOK",
+      "sourceId": "api617-master",
+      "status": "PASS",
+      "record": "API617_MASTER_13.pdf",
+      "project": "API617_MASTER_13.project.json"
+    },
+    {
+      "caseId": "API617_MASTER_14",
+      "label": "MASTER workbook load case 14 (OPE W+T4+P1+H)",
+      "basis": "WORKBOOK",
+      "sourceId": "api617-master",
+      "status": "PASS",
+      "record": "API617_MASTER_14.pdf",
+      "project": "API617_MASTER_14.project.json"
+    },
+    {
+      "caseId": "API617_MASTER_15",
+      "label": "MASTER workbook load case 15 (OPE W+T4+P1+H)",
+      "basis": "WORKBOOK",
+      "sourceId": "api617-master",
+      "status": "PASS",
+      "record": "API617_MASTER_15.pdf",
+      "project": "API617_MASTER_15.project.json"
+    },
+    {
+      "caseId": "API617_MASTER_16",
+      "label": "MASTER workbook load case 16 (OPE W+T4+P1+H)",
+      "basis": "WORKBOOK",
+      "sourceId": "api617-master",
+      "status": "PASS",
+      "record": "API617_MASTER_16.pdf",
+      "project": "API617_MASTER_16.project.json"
+    },
+    {
+      "caseId": "API617_MASTER_17",
+      "label": "MASTER workbook load case 17 (OPE W+T4+P1+H)",
+      "basis": "WORKBOOK",
+      "sourceId": "api617-master",
+      "status": "PASS",
+      "record": "API617_MASTER_17.pdf",
+      "project": "API617_MASTER_17.project.json"
+    },
+    {
+      "caseId": "API617_MASTER_18",
+      "label": "MASTER workbook load case 18 (OPE W+T4+P1+H)",
+      "basis": "WORKBOOK",
+      "sourceId": "api617-master",
+      "status": "PASS",
+      "record": "API617_MASTER_18.pdf",
+      "project": "API617_MASTER_18.project.json"
+    },
+    {
+      "caseId": "API617_MASTER_19",
+      "label": "MASTER workbook load case 19 (OPE W+T4+P1+H)",
+      "basis": "WORKBOOK",
+      "sourceId": "api617-master",
+      "status": "PASS",
+      "record": "API617_MASTER_19.pdf",
+      "project": "API617_MASTER_19.project.json"
+    },
+    {
+      "caseId": "API617_METRIC_KG",
+      "label": "API 617 calculation spread sheet (kg units, NEMA × f = 6)",
+      "basis": "WORKBOOK",
+      "sourceId": "api617-metric",
+      "status": "PASS",
+      "record": "API617_METRIC_KG.pdf",
+      "project": "API617_METRIC_KG.project.json"
+    },
+    {
+      "caseId": "API617_HAND_DN150",
+      "label": "Hand case: DN 150 nozzle at the multiplier 1.0 limit",
+      "basis": "HAND",
+      "sourceId": "hand-closed-form",
+      "status": "PASS",
+      "record": "API617_HAND_DN150.pdf",
+      "project": "API617_HAND_DN150.project.json"
+    }
+  ],
+  "designAuthority": false
+}

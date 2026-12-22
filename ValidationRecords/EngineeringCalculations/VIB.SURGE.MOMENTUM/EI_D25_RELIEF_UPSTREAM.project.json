@@ -1,0 +1,57 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.SURGE.MOMENTUM",
+  "caseId": "EI_D25_RELIEF_UPSTREAM",
+  "label": "EI D.2.5: relief valve, 4\" sch 120 upstream of PSV",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd edition, Appendix D.2.5 and D.4.2",
+    "detail": "Owner-supplied worked examples PDF, reallakshman19/Common at 1b31aeb9.",
+    "url": "https://github.com/reallakshman19/Common/tree/1b31aeb9c63bd075465ad696bb8c19cba471cfb6"
+  },
+  "note": "Appendix D.2.5, Steps 1 to 3 (printed pages 182 to 183). EI prints W 14.86 kg/s and Te 410 K, rounded from the stream data (53482 kg/h, 136.7 C) used here, and both lines with one Fmax.",
+  "request": {
+    "inputs": {
+      "operationCase": "DRY_GAS_OPENING",
+      "massFlowKgS": 53482,
+      "gamma": 1.33,
+      "upstreamTemperatureK": 136.7,
+      "molecularWeightKgPerKmol": 21.75,
+      "outsideDiameterMm": 114.3,
+      "wallThicknessMm": 11.125,
+      "schedule40ThicknessMm": 6.0198,
+      "supportStiffness": "MEDIUM_STIFF"
+    },
+    "inputUnits": {
+      "massFlowKgS": "kg/h",
+      "upstreamTemperatureK": "C"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "Peak force Fmax",
+      "unit": "kN",
+      "value": 6.28,
+      "tolerance": 0.0007961783439490445,
+      "note": "EI prints 2 decimals."
+    },
+    {
+      "quantity": "Limit force Flim",
+      "unit": "kN",
+      "value": 1.67,
+      "tolerance": 0.0029940119760479044,
+      "note": ""
+    },
+    {
+      "quantity": "LOF = Fmax / Flim",
+      "unit": "",
+      "value": 3.77,
+      "tolerance": 0.001326259946949602,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "9b2e2a93",
+  "designAuthority": false
+}

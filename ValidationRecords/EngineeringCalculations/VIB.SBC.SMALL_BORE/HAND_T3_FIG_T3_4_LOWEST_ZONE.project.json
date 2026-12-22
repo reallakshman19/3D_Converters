@@ -1,0 +1,56 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.SBC.SMALL_BORE",
+  "caseId": "HAND_T3_FIG_T3_4_LOWEST_ZONE",
+  "label": "Hand case: Type 3, later span in the lowest zone of Figure T3-4 (0.3)",
+  "basis": "HAND",
+  "source": {
+    "label": "Hand cases from the EI T3 tables",
+    "detail": "Scores from Flowcharts T3-3 and T3-9, Tables T3-1 to T3-3 and Figures T3-1 to T3-4; each step is written in the case note.",
+    "url": null
+  },
+  "note": "Set-on (0.55), 1/2\", first span 2000 mm without mass: D at 3.64 m in Figure T3-2 is 0.6, E at 1.1 m against 0.8 m is 0.2. Later span without mass 1500 mm is below the 1.8 m curve: Figure T3-4 labels that zone 0.3. Modifier max(0.6, 0.3) = 0.6; main line unknown, so SBC LOF 0.6.",
+  "request": {
+    "inputs": {
+      "valvePressureClass": "600",
+      "valveConfiguration": "ONE_VALVE_OR_INTEGRAL_DBB",
+      "sbcType": "TYPE_3",
+      "fittingKey": "SET_ON",
+      "parentSchedule": "40",
+      "sbcMinDiameterIn": "0.5",
+      "firstSpanHasUnsupportedMass": false,
+      "firstSpanLengthMm": 2000,
+      "noSubsequentMassSpans": true,
+      "subsequentNoMassSpanMm": 1500,
+      "mainLineStatus": "UNKNOWN_OR_STANDALONE_CONSERVATIVE"
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "First span LOFGEOM(D)",
+      "unit": "",
+      "value": 0.6,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Later spans LOFGEOM(G)",
+      "unit": "",
+      "value": 0.3,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "SBC LOF",
+      "unit": "",
+      "value": 0.6,
+      "tolerance": 1e-9,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "8cfabe05",
+  "designAuthority": false
+}

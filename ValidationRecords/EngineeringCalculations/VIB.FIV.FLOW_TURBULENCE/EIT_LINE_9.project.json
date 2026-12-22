@@ -1,0 +1,44 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.FIV.FLOW_TURBULENCE",
+  "caseId": "EIT_LINE_9",
+  "label": "Line 9: From production header (Figure D-3)",
+  "basis": "ORACLE",
+  "source": {
+    "label": "Energy-Institute-AVIFF---Worked-Examples.eit (Veridian)",
+    "detail": "Owner-supplied Veridian project of the EI AVIFF 2nd edition worked examples, git blob aaf3afe2, repository reallakshman19/Common at 1b31aeb9.",
+    "url": "https://github.com/reallakshman19/Common/tree/1b31aeb9c63bd075465ad696bb8c19cba471cfb6"
+  },
+  "note": "20'' STD, Stream 1 (revised), multiphase phase.",
+  "request": {
+    "inputs": {
+      "phase": "MULTIPHASE",
+      "outsideDiameter": 508,
+      "wallThickness": 9.525,
+      "maximumUnsupportedSpan": 9.03,
+      "massFlow": 855976,
+      "density": 136,
+      "multiphaseResolutionMode": "AGGREGATE_EFFECTIVE"
+    },
+    "inputUnits": {
+      "outsideDiameter": "mm",
+      "wallThickness": "mm",
+      "maximumUnsupportedSpan": "m",
+      "massFlow": "kg/h",
+      "density": "kg/m3"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "FIT likelihood of failure (LOF)",
+      "unit": "",
+      "value": 0.26,
+      "tolerance": 0.005,
+      "note": "Veridian value rounded to two decimals."
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

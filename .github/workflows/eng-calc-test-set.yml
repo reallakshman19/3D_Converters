@@ -1,0 +1,80 @@
+# Engineering calculation test set, compared with the base branch (roadmap R8.1, owner decision 22 Dec 2026).
+# Runs the vibration, engineering, hazard and app test files on the PR head and on its base branch, and fails only
+# on tests that fail on the head but pass (or do not exist) on the base. Tests that fail only in the full run are
+# run again on their own in both trees before they count. This includes the validation record staleness checks.
+name: eng-calc-test-set
+
+on:
+  pull_request:
+    paths:
+      - 'converters/**'
+      - 'tabs/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - 'ValidationRecords/**'
+      - 'Benchmarks/**'
+      - 'docs/**'
+      - '.github/workflows/eng-calc-test-set.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eng-calc-test-set-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          path: head
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check out the base branch
+        if: github.event_name == 'pull_request'
+        run: git -C head worktree add ../base "origin/${{ github.event.pull_request.base.ref }}"
+      - name: Install dependencies
+        run: |
+          (cd head && npm ci --ignore-scripts --no-audit --no-fund)
+          if [ -d base ]; then (cd base && npm ci --ignore-scripts --no-audit --no-fund); fi
+      - name: Run the test set on the head
+        run: |
+          cd head
+          files=$(ls tests/*.test.mjs | grep -E 'vibration|engineering|hazard|app-')
+          node --test --test-reporter=tap --test-concurrency=4 $files > ../head.tap 2>&1 || true
+          grep -E '^# (tests|pass|fail)' ../head.tap
+      - name: Run the test set on the base
+        if: github.event_name == 'pull_request'
+        run: |
+          cd base
+          files=$(ls tests/*.test.mjs | grep -E 'vibration|engineering|hazard|app-')
+          node --test --test-reporter=tap --test-concurrency=4 $files > ../base.tap 2>&1 || true
+          grep -E '^# (tests|pass|fail)' ../base.tap
+      - name: Compare, then rerun new failures on their own
+        if: github.event_name == 'pull_request'
+        run: |
+          echo "## Engineering calculation test set" >> "$GITHUB_STEP_SUMMARY"
+          if node head/scripts/ci/compare-test-failures.mjs base.tap head.tap --files-out new-files.txt --summary "$GITHUB_STEP_SUMMARY"; then
+            exit 0
+          fi
+          echo "### Rerun of the new failures, one file at a time in each tree" >> "$GITHUB_STEP_SUMMARY"
+          : > head-rerun.tap; : > base-rerun.tap
+          while read -r file; do
+            [ -z "$file" ] && continue
+            (cd head && node --test --test-reporter=tap "$file" >> ../head-rerun.tap 2>&1 || true)
+            if [ -f "base/$file" ]; then (cd base && node --test --test-reporter=tap "$file" >> ../base-rerun.tap 2>&1 || true); fi
+          done < new-files.txt
+          node head/scripts/ci/compare-test-failures.mjs base-rerun.tap head-rerun.tap --summary "$GITHUB_STEP_SUMMARY"
+      - name: Keep the TAP outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eng-calc-test-set-tap
+          path: '*.tap'
+          if-no-files-found: ignore

@@ -1,4 +1,13 @@
 const GUIDANCE = Object.freeze({
+  'VIB.SLUG.TIME_HISTORY': Object.freeze({
+    bends: Object.freeze({
+      help: 'One entry per bend in flow order: outsideDiameterMm, wallThicknessMm, bendRadiusMm, bendAngleDeg, and from the second bend on tanToTanMm (tangent-to-tangent length from the previous bend). Optional bendNo and nodeNo label the CAESAR export.',
+      example: Object.freeze([
+        Object.freeze({ bendNo: 1, nodeNo: '120', outsideDiameterMm: 219.1, wallThicknessMm: 8.18, bendRadiusMm: 305, bendAngleDeg: 90 }),
+        Object.freeze({ bendNo: 2, nodeNo: '140', outsideDiameterMm: 219.1, wallThicknessMm: 8.18, bendRadiusMm: 305, bendAngleDeg: 90, tanToTanMm: 4255 }),
+      ]),
+    }),
+  }),
   'EQUIP.API610.NOZZLE_LOADS': Object.freeze({
     nozzles: Object.freeze({
       help: 'One entry per pump nozzle, in the piping model axes: id, nominalSizeIn (NPS 2, 3, 4, 6, 8, 10, 12, 14 or 16), centerlineAxis (X, Y or Z), forceN [Fx, Fy, Fz] and momentNm [Mx, My, Mz] acting on the flange.',

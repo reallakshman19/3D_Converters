@@ -1,0 +1,88 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "EQUIP.API610.NOZZLE_LOADS",
+  "caseId": "API610_HAND_END_TOP",
+  "label": "Hand case: end-suction top-discharge, Y-up, shaft X",
+  "basis": "HAND",
+  "source": {
+    "label": "Hand cases on Table 5 values",
+    "detail": "Utilizations worked by hand from the SI Table 5 rows.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "modelVerticalAxis": "Y",
+      "pumpArrangement": "HORIZONTAL",
+      "shaftAxis": "X",
+      "allowableMultiplier": 1,
+      "nozzles": [
+        {
+          "id": "Suction",
+          "nominalSizeIn": 6,
+          "centerlineAxis": "X",
+          "forceN": [
+            1000,
+            -2000,
+            500
+          ],
+          "momentNm": [
+            800,
+            -300,
+            1500
+          ]
+        },
+        {
+          "id": "Discharge",
+          "nominalSizeIn": 4,
+          "centerlineAxis": "Y",
+          "forceN": [
+            100,
+            1500,
+            -900
+          ],
+          "momentNm": [
+            200,
+            900,
+            -400
+          ]
+        }
+      ]
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Suction FZ (model Fy vertical): 2000 / 2050",
+      "unit": "-",
+      "value": 0.975609756097561,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Suction MY: 1500 / 1180",
+      "unit": "-",
+      "value": 1.271186440677966,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Discharge FZ: 1500 / 1780",
+      "unit": "-",
+      "value": 0.8426966292134831,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Governing",
+      "unit": "",
+      "value": "Suction MY",
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

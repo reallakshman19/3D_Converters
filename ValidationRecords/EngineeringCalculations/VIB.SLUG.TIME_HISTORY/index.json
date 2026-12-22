@@ -1,0 +1,170 @@
+{
+  "schema": "EngineeringValidationRecordManifest.v1",
+  "calculationId": "VIB.SLUG.TIME_HISTORY",
+  "title": "Slug loads at bends",
+  "testedRevision": "8153c232",
+  "status": "PASS",
+  "summary": {
+    "cases": 11,
+    "passedCases": 11,
+    "failedCases": 0,
+    "checks": 87,
+    "passedChecks": 87,
+    "byBasis": {
+      "ORACLE": {
+        "cases": 3,
+        "passed": 3,
+        "largestRelativeDeviation": 0.3913362523309152
+      },
+      "HAND": {
+        "cases": 4,
+        "passed": 4,
+        "largestRelativeDeviation": 1.3567268871731592e-16
+      },
+      "REFUSAL": {
+        "cases": 4,
+        "passed": 4,
+        "largestRelativeDeviation": 0
+      }
+    },
+    "largestRelativeDeviation": {
+      "caseId": "WB_REVA_SHORT_SLUG",
+      "label": "Full-load time, bend 1 (L / v - ramp)",
+      "deviation": 0.3913362523309152
+    }
+  },
+  "sources": [
+    {
+      "id": "slugflow-reva",
+      "label": "Slugflow Time History master, Rev A (workbook)",
+      "detail": "Values as transcribed into PR 494 (Benchmarks/VibrationSlug/slug-tha-benchmarks-v1.json); workbook not in the repo; re-derived by hand."
+    },
+    {
+      "id": "ithaca",
+      "label": "ITHACA slug loads workbook",
+      "detail": "Values as transcribed into PR 494; workbook not in the repo; re-derived by hand."
+    },
+    {
+      "id": "hand-closed-form",
+      "label": "Closed-form hand cases",
+      "detail": "Biggs (1964) ramped-step DLF, momentum on a 180 deg bend, and refusals, computed in the suite file."
+    }
+  ],
+  "scope": {
+    "covered": [
+      "Bend force 2 rho A v^2 sin(theta/2) and its two components",
+      "Ramp, plateau and start/end times along 7 bends",
+      "Short slug (plateau shorter than the ramp)",
+      "Single elbow Fx, Fy",
+      "Dynamic load factor for a ramped load",
+      "Refusals for missing engineering inputs"
+    ],
+    "outOfScope": [
+      "Slug length, density and velocity: these come from a multiphase flow study, not from this calc.",
+      "Stresses: the force table goes into the piping time-history model.",
+      "The workbook files themselves: values were transcribed in PR 494 and checked by hand here."
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "WB_REVA_LONG_SLUG",
+      "label": "Slugflow master Rev A, long slug (100.0 m), 7 bends on 8\" Sch 40",
+      "basis": "ORACLE",
+      "sourceId": "slugflow-reva",
+      "status": "PASS",
+      "record": "WB_REVA_LONG_SLUG.pdf",
+      "project": "WB_REVA_LONG_SLUG.project.json"
+    },
+    {
+      "caseId": "WB_REVA_SHORT_SLUG",
+      "label": "Slugflow master Rev A, short slug (0.6 m), 7 bends on 8\" Sch 40",
+      "basis": "ORACLE",
+      "sourceId": "slugflow-reva",
+      "status": "PASS",
+      "record": "WB_REVA_SHORT_SLUG.pdf",
+      "project": "WB_REVA_SHORT_SLUG.project.json"
+    },
+    {
+      "caseId": "WB_ITHACA_ELBOW_78",
+      "label": "ITHACA slug loads workbook, 78 deg elbow on line 12\"-FDH-3636-006",
+      "basis": "ORACLE",
+      "sourceId": "ithaca",
+      "status": "PASS",
+      "record": "WB_ITHACA_ELBOW_78.pdf",
+      "project": "WB_ITHACA_ELBOW_78.project.json"
+    },
+    {
+      "caseId": "HAND_DLF_TR_EQUALS_T",
+      "label": "Hand case: ramped step, tr = 1 T (Biggs closed form)",
+      "basis": "HAND",
+      "sourceId": "hand-closed-form",
+      "status": "PASS",
+      "record": "HAND_DLF_TR_EQUALS_T.pdf",
+      "project": "HAND_DLF_TR_EQUALS_T.project.json"
+    },
+    {
+      "caseId": "HAND_DLF_TR_HALF_T",
+      "label": "Hand case: ramped step, tr = 0.5 T (Biggs closed form)",
+      "basis": "HAND",
+      "sourceId": "hand-closed-form",
+      "status": "PASS",
+      "record": "HAND_DLF_TR_HALF_T.pdf",
+      "project": "HAND_DLF_TR_HALF_T.project.json"
+    },
+    {
+      "caseId": "HAND_DLF_TR_QUARTER_T",
+      "label": "Hand case: ramped step, tr = 0.25 T (Biggs closed form)",
+      "basis": "HAND",
+      "sourceId": "hand-closed-form",
+      "status": "PASS",
+      "record": "HAND_DLF_TR_QUARTER_T.pdf",
+      "project": "HAND_DLF_TR_QUARTER_T.project.json"
+    },
+    {
+      "caseId": "HAND_RETURN_BEND_180",
+      "label": "Hand case: 180 deg return bend, DLF 1 (F = 2 rho A v^2 along the inlet)",
+      "basis": "HAND",
+      "sourceId": "hand-closed-form",
+      "status": "PASS",
+      "record": "HAND_RETURN_BEND_180.pdf",
+      "project": "HAND_RETURN_BEND_180.project.json"
+    },
+    {
+      "caseId": "REFUSE_NO_DLF",
+      "label": "Refusal: elbow without a dynamic load factor",
+      "basis": "REFUSAL",
+      "sourceId": "hand-closed-form",
+      "status": "PASS",
+      "record": "REFUSE_NO_DLF.pdf",
+      "project": "REFUSE_NO_DLF.project.json"
+    },
+    {
+      "caseId": "REFUSE_FN_WITHOUT_DAMPING",
+      "label": "Refusal: natural frequency without a damping ratio",
+      "basis": "REFUSAL",
+      "sourceId": "hand-closed-form",
+      "status": "PASS",
+      "record": "REFUSE_FN_WITHOUT_DAMPING.pdf",
+      "project": "REFUSE_FN_WITHOUT_DAMPING.project.json"
+    },
+    {
+      "caseId": "REFUSE_NO_TAN_TO_TAN",
+      "label": "Refusal: second bend without its tangent-to-tangent length",
+      "basis": "REFUSAL",
+      "sourceId": "hand-closed-form",
+      "status": "PASS",
+      "record": "REFUSE_NO_TAN_TO_TAN.pdf",
+      "project": "REFUSE_NO_TAN_TO_TAN.project.json"
+    },
+    {
+      "caseId": "REFUSE_NO_METHOD",
+      "label": "Refusal: no method chosen",
+      "basis": "REFUSAL",
+      "sourceId": "hand-closed-form",
+      "status": "PASS",
+      "record": "REFUSE_NO_METHOD.pdf",
+      "project": "REFUSE_NO_METHOD.project.json"
+    }
+  ],
+  "designAuthority": false
+}

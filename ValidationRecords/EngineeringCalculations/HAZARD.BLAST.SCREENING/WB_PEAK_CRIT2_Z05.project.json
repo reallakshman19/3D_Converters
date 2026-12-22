@@ -1,0 +1,56 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "HAZARD.BLAST.SCREENING",
+  "caseId": "WB_PEAK_CRIT2_Z05",
+  "label": "FPF1-HC-009 peak, Z-05: drag = criticality 1 / 3",
+  "basis": "ORACLE",
+  "source": {
+    "label": "FPF1-HC-009 Rev C, Blast Pressures for Caesar Input (workbook)",
+    "detail": "Values as transcribed into PR 494 (Benchmarks/HazardBlast/fpf1-hc009-blast-benchmarks-v1.json); workbook not in the repo; re-derived by hand.",
+    "url": null
+  },
+  "note": "Sheet \"Blast (Peak)\", columns I, P, AB.",
+  "request": {
+    "inputs": {
+      "regime": "DRAG_ONLY",
+      "dragBasis": "ONE_THIRD_OF_CRITICALITY_1_DRAG",
+      "criticality1DragPressureBar": 0.6700813284244361,
+      "pipeOutsideDiameterMm": 168.3,
+      "fdlf": 1.25,
+      "dragCoefficient": 1,
+      "referenceWindPressureKpa": 10
+    },
+    "inputUnits": {
+      "criticality1DragPressureBar": "bar",
+      "referenceWindPressureKpa": "kPa",
+      "pipeOutsideDiameterMm": "mm"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "Drag pressure used",
+      "unit": "bar",
+      "value": 0.22336044280814538,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Equivalent pressure P = drag x FDLF",
+      "unit": "kPa",
+      "value": 27.92005535101817,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Wind shape factor Cw = Cd P / 10",
+      "unit": "",
+      "value": 2.792005535101817,
+      "tolerance": 1e-9,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "e31f5978",
+  "designAuthority": false
+}

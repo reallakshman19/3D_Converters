@@ -47,8 +47,8 @@ test('VIB-BREG-001/002: registry uses governed universe and self-verifying truth
 test('VIB-BREG-003: current active VIB capabilities map exactly and are READY', () => {
   const result = evaluateVibrationBenchmarkRegistry({ activeCapabilityIds: activeVibIds() });
   assert.equal(result.state, 'READY');
-  assert.deepEqual(result.mechanisms.filter((item) => item.executable).map((item) => item.mechanismId), ['fit', 'aiv']);
-  for (const mechanismId of ['fit', 'aiv']) {
+  assert.deepEqual(result.mechanisms.filter((item) => item.executable).map((item) => item.mechanismId), ['fit', 'slugFlow', 'aiv', 'valveTransients', 'smallBoreConnections']);
+  for (const mechanismId of ['fit', 'aiv', 'valveTransients', 'slugFlow', 'smallBoreConnections']) {
     const compliance = result.mechanisms.find((item) => item.mechanismId === mechanismId);
     assert.equal(compliance.state, 'READY');
     assert.equal(compliance.branchCoverageReady, true);

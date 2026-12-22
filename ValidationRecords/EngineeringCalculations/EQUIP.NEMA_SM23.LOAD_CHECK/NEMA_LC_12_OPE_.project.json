@@ -1,0 +1,154 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "EQUIP.NEMA_SM23.LOAD_CHECK",
+  "caseId": "NEMA_LC_12(OPE)",
+  "label": "Workbook load case 12(OPE)",
+  "basis": "WORKBOOK",
+  "source": {
+    "label": "4.1 NEMA SM23_B-unp.xlsx (Rev B), sheet NEMA SM-23",
+    "detail": "CRF-4-1, Enhanced stress report/extended calc. 20 load cases, 4 nozzles, allowable increase factor 21.5 from the sample project.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "modelVerticalAxis": "Y",
+      "equipmentCenterlineAxis": "+Z",
+      "allowableIncreaseFactor": 21.5,
+      "nozzles": [
+        {
+          "id": "10210",
+          "nominalSizeIn": 24,
+          "positionMm": [
+            0,
+            0,
+            0
+          ],
+          "forceN": [
+            2131,
+            3149,
+            -5272
+          ],
+          "momentNm": [
+            -12741,
+            -16130,
+            2174
+          ]
+        },
+        {
+          "id": "11740",
+          "nominalSizeIn": 20,
+          "positionMm": [
+            -500,
+            0,
+            -650
+          ],
+          "forceN": [
+            14454,
+            -12260,
+            -7152
+          ],
+          "momentNm": [
+            -8707,
+            6083,
+            -7742
+          ]
+        },
+        {
+          "id": "250",
+          "nominalSizeIn": 20,
+          "positionMm": [
+            0,
+            0,
+            -1630
+          ],
+          "forceN": [
+            12917,
+            -7845,
+            -637
+          ],
+          "momentNm": [
+            5344,
+            -7915,
+            -16645
+          ]
+        },
+        {
+          "id": "1720",
+          "nominalSizeIn": 18,
+          "positionMm": [
+            500,
+            0,
+            -1150
+          ],
+          "forceN": [
+            4964,
+            -15900,
+            -2243
+          ],
+          "momentNm": [
+            -7257,
+            -617,
+            3481
+          ]
+        }
+      ]
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Nozzle 10210 (NPS 24) individual 3F + M",
+      "unit": "% of limit",
+      "value": 13.694655905741643,
+      "tolerance": 0.00001,
+      "note": ""
+    },
+    {
+      "quantity": "Nozzle 11740 (NPS 20) individual 3F + M",
+      "unit": "% of limit",
+      "value": 18.10582427351269,
+      "tolerance": 0.00001,
+      "note": ""
+    },
+    {
+      "quantity": "Nozzle 250 (NPS 20) individual 3F + M",
+      "unit": "% of limit",
+      "value": 18.880093184312898,
+      "tolerance": 0.00001,
+      "note": ""
+    },
+    {
+      "quantity": "Nozzle 1720 (NPS 18) individual 3F + M",
+      "unit": "% of limit",
+      "value": 14.190707153238415,
+      "tolerance": 0.00001,
+      "note": ""
+    },
+    {
+      "quantity": "Combined components (worst)",
+      "unit": "% of limit",
+      "value": 86.74067206020796,
+      "tolerance": 0.00001,
+      "note": ""
+    },
+    {
+      "quantity": "Combined 2Fc + Mc",
+      "unit": "% of limit",
+      "value": 81.73002311271996,
+      "tolerance": 0.00001,
+      "note": ""
+    },
+    {
+      "quantity": "Combined equivalent diameter Dc",
+      "unit": "in",
+      "value": 19.743685418725537,
+      "tolerance": 1e-12,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

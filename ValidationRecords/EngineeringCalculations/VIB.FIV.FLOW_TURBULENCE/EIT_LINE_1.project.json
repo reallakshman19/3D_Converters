@@ -1,0 +1,45 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.FIV.FLOW_TURBULENCE",
+  "caseId": "EIT_LINE_1",
+  "label": "Line 1: Upstream of E401 (Figure D-1)",
+  "basis": "ORACLE",
+  "source": {
+    "label": "Energy-Institute-AVIFF---Worked-Examples.eit (Veridian)",
+    "detail": "Owner-supplied Veridian project of the EI AVIFF 2nd edition worked examples, git blob aaf3afe2, repository reallakshman19/Common at 1b31aeb9.",
+    "url": "https://github.com/reallakshman19/Common/tree/1b31aeb9c63bd075465ad696bb8c19cba471cfb6"
+  },
+  "note": "14'' STD, Stream 4, gas phase.",
+  "request": {
+    "inputs": {
+      "phase": "GAS",
+      "outsideDiameter": 355.6,
+      "wallThickness": 9.525,
+      "maximumUnsupportedSpan": 10.84,
+      "massFlow": 59358,
+      "density": 18,
+      "gasDynamicViscosity": 0.00002
+    },
+    "inputUnits": {
+      "outsideDiameter": "mm",
+      "wallThickness": "mm",
+      "maximumUnsupportedSpan": "m",
+      "massFlow": "kg/h",
+      "density": "kg/m3",
+      "gasDynamicViscosity": "Pa*s"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "FIT likelihood of failure (LOF)",
+      "unit": "",
+      "value": 0.01,
+      "tolerance": 0.005,
+      "note": "Veridian value rounded to two decimals."
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

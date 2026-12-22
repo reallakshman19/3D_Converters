@@ -1,0 +1,70 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "FLANGE.LEAKAGE.CHECK",
+  "caseId": "TRN001_N01_BENDING_5KNM",
+  "label": "TRN-001 NC-3658.3 sheet: N01: 5 kN·m bending, pass",
+  "basis": "WORKBOOK",
+  "source": {
+    "label": "TRN-001_NC3658_Kellogg_SourceData_Benchmarks_Rev1.xlsx, sheet 02_NC3658_BENCHMARK",
+    "detail": "Owner's Drive workbook. NPS 4 Class 300, 8 × 3/4 in bolts at root area, Sy 250 MPa (synthetic), cases N01 to N04.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "constantsBasis": "SI_EDITION",
+      "momentCategory": "SUSTAINED_MFS",
+      "boltCircleDiameter": 200,
+      "boltCount": 8,
+      "boltRootArea": 0.302,
+      "flangeYieldStrength": 250,
+      "boltingAllowableAt38C": 172.4,
+      "ratedPressure": 5.11,
+      "designPressure": 2,
+      "flangeAxis": "X",
+      "momentX": 0,
+      "momentY": 5,
+      "momentZ": 0
+    },
+    "inputUnits": {
+      "boltRootArea": "in2",
+      "momentX": "kN*m",
+      "momentY": "kN*m",
+      "momentZ": "kN*m"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "Allowable moment",
+      "unit": "kN·m",
+      "value": 6.765,
+      "tolerance": 0.0001,
+      "note": "Sheet shows 3 decimals."
+    },
+    {
+      "quantity": "Equivalent stress S = (250/21.7) M / (C Ab)",
+      "unit": "MPa",
+      "value": 184.78,
+      "tolerance": 0.000005,
+      "note": ""
+    },
+    {
+      "quantity": "Moment utilization",
+      "unit": "",
+      "value": 0.739,
+      "tolerance": 0.0005,
+      "note": "Sheet shows 3 decimals."
+    },
+    {
+      "quantity": "Pass",
+      "unit": "",
+      "value": true,
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

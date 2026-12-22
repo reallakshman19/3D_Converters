@@ -22,24 +22,23 @@ function state(overrides = {}) {
   };
 }
 
-test('workspace projection exposes the governed four-type vertical without authority promotion', () => {
+test('workspace projection exposes the four-type vertical with bounded screening authority', () => {
   const projection = buildSbcWorkspaceProjection(state());
   assert.equal(projection.calculationId, 'VIB.SBC.SMALL_BORE');
   assert.equal(projection.assessmentUnitType, 'SBC_CONNECTION');
-  assert.equal(projection.lifecycleState, 'RESERVED');
+  assert.equal(projection.lifecycleState, 'ACTIVE');
   assert.equal(projection.explicitTypeConfirmationRequired, true);
   assert.equal(projection.automaticClassificationAllowed, false);
   assert.deepEqual(projection.types.map((item) => item.typeId), TYPE_IDS);
-  assert.equal(projection.authority.screeningAuthority, 'NOT_AUTHORIZED_FOR_FULL_VERTICAL');
+  assert.equal(projection.authority.screeningAuthority, 'AUTHORIZED_BOUNDED');
   assert.equal(projection.authority.designAuthority, false);
 });
 
-test('every type remains non-executable and requires independent benchmark evidence', () => {
+test('every type is executable under screening and keeps independent benchmark evidence', () => {
   const projection = buildSbcWorkspaceProjection(state());
   for (const type of projection.types) {
-    assert.equal(type.lifecycleState, 'RESERVED');
-    assert.equal(type.executionAllowed, false);
-    assert.equal(type.numericalExecutionAllowed, false);
+    assert.equal(type.lifecycleState, 'ACTIVE');
+    assert.equal(type.executionAllowed, true);
     assert.equal(type.automaticClassificationAllowed, false);
     assert.equal(type.independentBenchmarkRequired, true);
   }
@@ -52,13 +51,11 @@ test('main-line dependency rejects FIT-only authority', () => {
   assert.equal(projection.mainLineRequirement.assessmentCompletenessRequired, true);
 });
 
-test('Type 3 remains visibly quarantined while other types do not inherit its curve blocker', () => {
+test('no type carries a curve quarantine once the T3 figures are checked against the EI pages', () => {
   const projection = buildSbcWorkspaceProjection(state());
-  const type3 = projection.types.find((item) => item.typeId === 'TYPE_3');
-  assert.equal(type3.curveQuarantine, true);
-  assert.equal(type3.blockedBy.includes('SBC_T3_CURVES_BLOCKED_SOURCE_DATA_CONFLICT'), true);
-  for (const type of projection.types.filter((item) => item.typeId !== 'TYPE_3')) {
+  for (const type of projection.types) {
     assert.equal(type.curveQuarantine, false);
+    assert.deepEqual(type.blockedBy, []);
   }
 });
 
@@ -82,11 +79,12 @@ test('workspace UI presents all types and only reveals Type-3 candidate controls
 
   const type1Html = renderSbcConnectionWorkspace(state({ sbcWorkspaceType: 'TYPE_1' }));
   assert.match(type1Html, /TYPE 1 · qualification readiness/u);
-  assert.match(type1Html, /Numerical execution blocked by qualification gates/u);
+  assert.match(type1Html, /Run it in Engineering Calculations/u);
+  assert.doesNotMatch(type1Html, /Numerical execution blocked by qualification gates/u);
   assert.doesNotMatch(type1Html, /SBC Type-3 · facility candidate assessment/u);
 
   const type3Html = renderSbcConnectionWorkspace(state({ sbcWorkspaceType: 'TYPE_3' }));
-  assert.match(type3Html, /TYPE-3 CURVE SOURCE CONFLICT/u);
+  assert.doesNotMatch(type3Html, /TYPE-3 CURVE SOURCE CONFLICT/u);
   assert.match(type3Html, /SBC Type-3 · facility candidate assessment/u);
   assert.match(type3Html, /NOT SCREENING AUTHORITY/u);
 });
