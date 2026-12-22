@@ -1,6 +1,6 @@
 # Work report: R9.3 elastic modulus by material and temperature
 
-Assignment: roadmap R9.3, PR 518 (draft). Base: PR 517 (R9.6, `claude/r96-bolt-tables`). Main 32b085d is merged in.
+Assignment: roadmap R9.3, PR 518 (draft). Base: main. PRs 514 and 517 are merged; main b5c86f3 is merged in.
 Criticality: ENGINEERING_CRITICAL (the modulus feeds wave speed and buckling). No calc kernel, unit rule or tolerance is changed.
 Source decision: the owner chose NIST and ORNL, with an import for ASME B31.3 as the other path.
 
@@ -70,4 +70,4 @@ UG-28 with an imported table of made-up test values:
 ![UG-28 import](screenshots/R9.3/ug28-imported-table.png)
 
 ## Handover
-EXACT_NEXT_ACTION: owner reviews and decides on the merge, after PR 517.
+EXACT_NEXT_ACTION: owner reviews and decides on the merge.

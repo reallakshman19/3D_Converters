@@ -6,12 +6,14 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '..');
+const controller = fs.readFileSync(path.join(repo, 'tabs/hp-piping-class-workspace-controller.js'), 'utf8');
 const source = fs.readFileSync(path.join(repo, 'tabs/hp-piping-class-tab.js'), 'utf8');
 
 test('native HP shell consumes HpPipingClassProject/v2 instead of making legacy iframe the root surface', () => {
   assert.match(source, /HP_PIPING_CLASS_PROJECT_VERSION/);
-  assert.match(source, /createHpPipingClassProject/);
-  assert.match(source, /validateHpPipingClassProject/);
+  assert.match(source, /createHpPipingClassWorkspaceController/);
+  assert.match(controller, /createHpPipingClassProject/);
+  assert.match(controller, /validateHpPipingClassProject/);
   assert.match(source, /from '\.\.\/converters\/b313-chapter-ix\/hp-piping-class-project\.js'/);
   assert.doesNotMatch(source, /from '\.\.\/converters\/b313-chapter-ix\/hp-piping-class\.js'/);
   assert.match(source, /data-hp-piping-class-native/);
@@ -35,9 +37,10 @@ test('native shell keeps authority fail-closed', () => {
   assert.doesNotMatch(source, /fatigueCurveData/);
 });
 
-test('I4 shell exposes native product lifecycle sections before editor wiring', () => {
+test('native shell exposes product lifecycle sections and leaves calculation to the controller', () => {
   for (const label of ['Overview', 'Class Matrix', 'Cycles & Fatigue', 'Evidence', 'Legacy compatibility']) {
     assert.match(source, new RegExp(label.replace(/[&]/g, '\\&')));
   }
-  assert.match(source, /Data editors and calculation consumers are intentionally deferred/);
+  assert.match(source, /No engineering equations execute in this UI layer/);
+  assert.match(source, /controller\.calculate\(/);
 });
