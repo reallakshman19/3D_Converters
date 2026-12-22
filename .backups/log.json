@@ -1,5 +1,5 @@
 {
-  "lastId": 1387,
+  "lastId": 1393,
   "entries": [
     {
       "id": 1,
@@ -9709,6 +9709,48 @@
       "file": "tabs/engineering-console-prefill-state.js",
       "context": "R9.5: object prefill values (mill tolerance) reached the page as [object Object]",
       "backupFile": "1387_tabs_engineering_console_prefill_state_js.bak"
+    },
+    {
+      "id": 1388,
+      "timestamp": "2026-12-22 04:35:21",
+      "file": "tabs/vibration-integrity-actions.js",
+      "context": "R9.7 main-line LOF into SBC",
+      "backupFile": "1388_tabs_vibration_integrity_actions_js.bak"
+    },
+    {
+      "id": 1389,
+      "timestamp": "2026-12-22 04:35:21",
+      "file": "tabs/vibration-aiv-screening-session.js",
+      "context": "R9.7 main-line LOF into SBC",
+      "backupFile": "1389_tabs_vibration_aiv_screening_session_js.bak"
+    },
+    {
+      "id": 1390,
+      "timestamp": "2026-12-22 04:35:21",
+      "file": "tabs/engineering-console-actions.js",
+      "context": "R9.7 main-line LOF into SBC",
+      "backupFile": "1390_tabs_engineering_console_actions_js.bak"
+    },
+    {
+      "id": 1391,
+      "timestamp": "2026-12-22 04:35:21",
+      "file": "tabs/engineering-console-datasheet-bar.js",
+      "context": "R9.7 main-line LOF into SBC",
+      "backupFile": "1391_tabs_engineering_console_datasheet_bar_js.bak"
+    },
+    {
+      "id": 1392,
+      "timestamp": "2026-12-22 04:37:20",
+      "file": "tabs/engineering-calculations-tab.js",
+      "context": "R9.7 Calculate follows the run mode",
+      "backupFile": "1392_tabs_engineering_calculations_tab_js.bak"
+    },
+    {
+      "id": 1393,
+      "timestamp": "2026-12-22 04:37:58",
+      "file": "tabs/engineering-console-plain-result.js",
+      "context": "R9.7 SBC result line",
+      "backupFile": "1393_tabs_engineering_console_plain_result_js.bak"
     }
   ]
 }

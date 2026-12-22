@@ -17,6 +17,7 @@ import {
   printValidationReport,
 } from './engineering-calculation-validation-controller.js';
 import { handleValidationRecordAction, openValidationProjectFile } from './engineering-calculation-validation-records.js';
+import { dropPickedLofSource, handleMainLineLofClick } from './engineering-console-main-line-lof-control.js';
 import { loadPipingClassMaster } from './engineering-console-piping-class-control.js';
 
 function readCatalogSelection(role, groupEl) {
@@ -105,6 +106,7 @@ export function handleEnhancedConsoleClick(actionEl, { state, definition, contai
     loadPipingClassMaster().then((r) => { state.pipingClassStatus = r.ok ? null : r.message; render(); });
     return true;
   }
+  if (handleMainLineLofClick(actionEl, { state, definition, render })) return true;
   if (action === 'apply-starter-seed') { applyStarterSeedToState(state, definition); render(); return true; }
   if (action === 'apply-catalog') {
     const groupEl = actionEl.closest('[data-catalog-group]');
@@ -164,6 +166,7 @@ export function handleEnhancedConsoleInput(target, { state, definition, containe
     return false;
   }
   if (target?.conditionalField) {
+    dropPickedLofSource(target.conditionalField, state, container);
     return reconcileConditionalMethodFields(state, definition, target.conditionalField) ? 'rerender' : false;
   }
   if (target?.dataset?.nozzleRow === undefined) return false;

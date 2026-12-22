@@ -11,6 +11,7 @@ import { downloadVibrationIntegrityText } from './vibration-integrity-dom.js';
 import {
   appendVibrationIntegrityAuditEvent, createVibrationIntegrityAuditLog, serializeVibrationIntegrityAuditExport,
 } from './vibration-integrity-audit-log.js';
+import { noteFitLofEvent } from './main-line-lof-session.js';
 import { vibrationIntegrityCapturedInputDrifted } from './vibration-integrity-run-controller.js';
 import { createVibrationActionVerificationUiState } from './vibration-integrity-action-verification-controller.js';
 import { createVibrationUserDataUiState } from './vibration-integrity-user-data-shell.js?v=20260819-sbc-connection-authoring-1';
@@ -71,6 +72,7 @@ export function appendIntegrityAudit(state, workflowId, eventType, details = {},
   state.auditLog = appendVibrationIntegrityAuditEvent(state.auditLog, {
     timestamp: new Date().toISOString(), eventType, workflowBefore: before, workflowAfter, scopeId, details,
   });
+  noteFitLofEvent(state, eventType);
 }
 
 export function dispatchIntegrityCustomEvent(container, eventName, initOrDetail) {

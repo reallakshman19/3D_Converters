@@ -32,6 +32,16 @@ function aivLine(o) {
   return top ? `The highest LOF is ${num(top.lof)} at ${top.assessmentCanonicalId} (${top.caseId}), of ${rows.length} assessed. It covers only the discontinuities entered.` : '';
 }
 
+const SBC_ACTIONS = Object.freeze({
+  LOF_GE_0_7: '0.7 or more, so redesign, resupport or analyse it in detail (EI T3)',
+  LOF_0_4_TO_LT_0_7: 'from 0.4 up to 0.7, so monitor its vibration or brace it, and survey it (EI T3)',
+  LOF_LT_0_4: 'below 0.4, so a visual survey is enough (EI T3)',
+});
+
+function sbcLine(o) {
+  return `The small-bore connection has an LOF of ${num(o.sbcLof, 3)}, ${SBC_ACTIONS[o.actionBand]}.`;
+}
+
 const LINES = Object.freeze({
   'PIPE.B313.THICKNESS': wallLine,
   'PIPE.B313.MATERIAL_DESIGN': materialLine,
@@ -40,6 +50,7 @@ const LINES = Object.freeze({
   'BOLT.STRENGTH.INSTALLATION_AXIAL_TORSION': (o) => `Tightening stresses the bolt to ${num(o.vonMisesStress / 1e6, 1)} MPa, ${share(o.utilization)} of the reference stress entered, so it is ${o.withinReferenceStress ? 'within' : 'over'} the reference.`,
   'ESTIMATION.WEIGHT.EMPIRICAL': weightLine,
   'VIB.AIV.ACOUSTIC': aivLine,
+  'VIB.SBC.SMALL_BORE': sbcLine,
 });
 
 export function plainResultText(calculationId, result) {
