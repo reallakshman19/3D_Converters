@@ -9,7 +9,6 @@ const PENDING = Object.freeze([
   ['VIB.CAVITATION.FLASHING', 'VIB', 'Cavitation / Flashing Screening', 429],
   ['SUPPORT.TRUNNION.LOCAL_STRESS', 'SUPPORT', 'Trunnion Local Stress Assessment', 431],
   ['SUPPORT.WELDED_SHOE.CHECK', 'SUPPORT', 'Welded Shoe Assessment', 431],
-  ['HAZARD.BLAST.SCREENING', 'HAZARD', 'Blast Screening', 434],
 ]);
 
 function blockedCalculation(id, issueNumber) {

@@ -89,6 +89,7 @@ export function listCatalogSelectors(calculationId) {
   if (calculationId.startsWith('FLANGE.')) return flangeSelectors(calculationId);
   if (calculationId === 'VIB.SURGE.MOMENTUM') return [{ key: 'shellPipe', label: 'Pipe Size (B36.10M / B36.19M); also fills the Sch 40 wall of that size', sizes: listPipeSizes() }];
   if (calculationId === 'VIB.FIV.FLOW_TURBULENCE') return [{ key: 'shellPipe', label: 'Pipe Size (B36.10M / B36.19M)', sizes: listPipeSizes() }];
+  if (calculationId === 'HAZARD.BLAST.SCREENING') return [{ key: 'shellPipe', label: 'Pipe size (B36.10M / B36.19M); fills the outside diameter', sizes: listPipeSizes() }];
   if (calculationId === 'VIB.SLUG.TIME_HISTORY') return [{ key: 'shellPipe', label: 'Base pipe size (B36.10M / B36.19M); fills OD, wall and bore', sizes: listPipeSizes() }];
   if (EQUIP_LAYOUT_PRESETS[calculationId]) return [{ key: 'equipLayout', label: 'Equipment Axis & Factor Preset', options: EQUIP_LAYOUT_PRESETS[calculationId] }];
   return [];
@@ -269,7 +270,7 @@ function resolveSurgePipePrefill({ nps, schedule }) {
   }
   return { ok: true, values, inputUnits: { outsideDiameterMm: 'mm', wallThicknessMm: 'mm', ...(sch40 ? { schedule40ThicknessMm: 'mm' } : {}) }, fieldSources, metadata: { source: pipeSource(dim), disclaimer: sch40 ? 'Nominal walls.' : 'No Sch 40 row for this size: enter T_sch40.' } };
 }
-
+const pickKeys = (r, map) => (!r.ok ? r : { ...r, values: Object.fromEntries(Object.entries(map).map(([a, b]) => [b, r.values[a]])), inputUnits: Object.fromEntries(Object.values(map).map((b) => [b, 'mm'])), fieldSources: Object.fromEntries(Object.entries(map).map(([a, b]) => [b, r.fieldSources[a]])), metadata: { ...r.metadata, disclaimer: 'Outside diameter from the pipe master.' } });
 function resolveSlugPipePrefill({ nps, schedule }) {
   const dim = nps && schedule ? lookupPipeDimensions(nps, schedule) : null;
   if (!dim) return { ok: false, message: `Pipe NPS ${nps} Sch ${schedule} not found in B36.10M/B36.19M table.` };
@@ -286,6 +287,7 @@ export function resolveCatalogPrefill(calculationId, selection = {}) {
   if (calculationId === 'VIB.FIV.FLOW_TURBULENCE') return resolveFitPipePrefill(selection);
   if (calculationId === 'VIB.SURGE.MOMENTUM') return resolveSurgePipePrefill(selection);
   if (calculationId === 'VIB.SLUG.TIME_HISTORY') return resolveSlugPipePrefill(selection);
+  if (calculationId === 'HAZARD.BLAST.SCREENING') return pickKeys(resolveSlugPipePrefill(selection), { baseOutsideDiameterMm: 'pipeOutsideDiameterMm' });
   const equipList = EQUIP_LAYOUT_PRESETS[calculationId];
   if (equipList) {
     const match = equipList.find((x) => x.id === selection.presetId);

@@ -5,6 +5,7 @@ import { renderReliefSvg } from './relief-schematic.js';
 import { renderFitSvg, renderSurgeSvg } from './vibration-schematic.js';
 import { renderSbcSvg } from './sbc-schematic.js';
 import { renderSlugSvg } from './slug-schematic.js';
+import { renderBlastSvg } from './blast-schematic.js';
 
 const RENDERERS = Object.freeze({
   'PIPE.BRANCH.REINFORCEMENT': (v, u, r) => renderBranchReinforcementSvg(v, u, r),
@@ -21,6 +22,7 @@ const RENDERERS = Object.freeze({
   'VIB.SURGE.MOMENTUM': (v, u, r) => renderSurgeSvg(v, u, r),
   'VIB.SBC.SMALL_BORE': (v, u, r) => renderSbcSvg(v, u, r),
   'VIB.SLUG.TIME_HISTORY': (v, u, r) => renderSlugSvg(v, u, r),
+  'HAZARD.BLAST.SCREENING': (v, u, r) => renderBlastSvg(v, u, r),
 });
 
 export function hasEngineeringSchematic(calculationId) {
