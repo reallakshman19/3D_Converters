@@ -211,3 +211,12 @@ test('R9.2: the bar lists liquids and gases with the table range, and the temper
   assert.match(picked, /table covers/u);
   assert.doesNotMatch(renderPrefillBar(getEngineeringCalculationDefinition(RELIEF_GAS), {}), /<optgroup label="Liquids">/u);
 });
+
+test('R9.2 cross-check: NIST WebBook gas viscosity within 1 %, water within 0.1 %, molecular weight to 0.001', () => {
+  for (const r of REF.nistGasViscosity) within(lookupGas(r.fluid, r.temperatureC).viscosityPaS, r.viscosityPaS, 0.01 * r.viscosityPaS, `${r.fluid} viscosity at ${r.temperatureC}`);
+  for (const r of REF.nistWaterLiquid) {
+    const got = lookupLiquid('WATER', r.temperatureC);
+    for (const key of ['densityKgM3', 'speedOfSoundMS', 'viscosityPaS']) within(got[key], r[key], 0.001 * r[key], `water ${key} at ${r.temperatureC}`);
+  }
+  for (const r of REF.nistMolecularWeight) within(lookupGas(r.fluid, 150).molecularWeight, r.molecularWeight, 0.001, `${r.fluid} molecular weight`);
+});

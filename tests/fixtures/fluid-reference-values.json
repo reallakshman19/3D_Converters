@@ -1,6 +1,6 @@
 {
  "scope": "Independent values for the fluid table checks (tests/engineering-fluid-prefill.test.mjs). None comes from CoolProp or from the app.",
- "sources": { "IAPWS": "iapws 1.5.5 (PyPI), an independent implementation of IAPWS R6-95(2018) and R12-08; 1 atm below 100 degC, saturated liquid above. A software cross-check, not a printed table.", "VDI": "VDI Heat Atlas, 2nd ed., Springer 2010, section D3.1 saturation tables, as carried in the MIT-licensed \"chemicals\" 1.5.2 data files; several of its columns come from the same reference equations as the table, so agreement there is weaker evidence", "PERRY": "Perry's Chemical Engineers' Handbook, 8th ed., Table 2-32 (DIPPR equation 105), rho = C1/C2^(1+(1-T/C3)^C4) mol/m3, as carried in \"chemicals\" 1.5.2; molar masses from the standard atomic weights", "CRC": "CRC Handbook of Chemistry and Physics, Standard Thermodynamic Properties of Chemical Substances, ideal-gas Cp at 25 degC in J/(mol K), as carried in \"chemicals\" 1.5.2" },
+ "sources": { "NIST": "NIST Chemistry WebBook, SRD 69 (webbook.nist.gov/chemistry/fluid), read 2026-12-22 and carried in reallakshman19/CFDEI frontend/qualification/fluid/reference.json at commit 16b6b9b; gases at 0.1 MPa, water at 0.2 MPa abs. NIST often uses the same reference equations as the table.", "IAPWS": "iapws 1.5.5 (PyPI), an independent implementation of IAPWS R6-95(2018) and R12-08; 1 atm below 100 degC, saturated liquid above. A software cross-check, not a printed table.", "VDI": "VDI Heat Atlas, 2nd ed., Springer 2010, section D3.1 saturation tables, as carried in the MIT-licensed \"chemicals\" 1.5.2 data files; several of its columns come from the same reference equations as the table, so agreement there is weaker evidence", "PERRY": "Perry's Chemical Engineers' Handbook, 8th ed., Table 2-32 (DIPPR equation 105), rho = C1/C2^(1+(1-T/C3)^C4) mol/m3, as carried in \"chemicals\" 1.5.2; molar masses from the standard atomic weights", "CRC": "CRC Handbook of Chemistry and Physics, Standard Thermodynamic Properties of Chemical Substances, ideal-gas Cp at 25 degC in J/(mol K), as carried in \"chemicals\" 1.5.2" },
  "waterLiquid": [
   { "temperatureC": 5, "densityKgM3": 999.967, "speedOfSoundMS": 1426.17, "viscosityPaS": 0.0015182 },
   { "temperatureC": 20, "densityKgM3": 998.207, "speedOfSoundMS": 1482.35, "viscosityPaS": 0.0010016 },
@@ -215,5 +215,24 @@
   { "fluid": "HYDROGEN_SULFIDE", "C1": 2767.2, "C2": 0.27369, "C3": 373.53, "C4": 0.29015, "molarMass": 34.082 },
   { "fluid": "SULFUR_DIOXIDE", "C1": 2106.0, "C2": 0.25842, "C3": 430.75, "C4": 0.2895, "molarMass": 64.065 }
  ],
- "crcIdealGasCp": { "NITROGEN": 29.1, "OXYGEN": 29.4, "ARGON": 20.8, "HYDROGEN": 28.8, "HELIUM": 20.8, "CARBON_DIOXIDE": 37.1, "CARBON_MONOXIDE": 29.1, "METHANE": 35.7, "ETHANE": 52.5, "ETHYLENE": 42.9, "PROPANE": 73.6, "AMMONIA": 35.1, "HYDROGEN_SULFIDE": 34.2, "SULFUR_DIOXIDE": 39.9 }
+ "crcIdealGasCp": { "NITROGEN": 29.1, "OXYGEN": 29.4, "ARGON": 20.8, "HYDROGEN": 28.8, "HELIUM": 20.8, "CARBON_DIOXIDE": 37.1, "CARBON_MONOXIDE": 29.1, "METHANE": 35.7, "ETHANE": 52.5, "ETHYLENE": 42.9, "PROPANE": 73.6, "AMMONIA": 35.1, "HYDROGEN_SULFIDE": 34.2, "SULFUR_DIOXIDE": 39.9 },
+ "nistGasViscosity": [
+  {"fluid": "METHANE", "temperatureC": 6.85, "viscosityPaS": 1.0482321e-05},
+  {"fluid": "METHANE", "temperatureC": 66.85, "viscosityPaS": 1.2394477e-05},
+  {"fluid": "NITROGEN", "temperatureC": -13.15, "viscosityPaS": 1.5992078e-05},
+  {"fluid": "NITROGEN", "temperatureC": 66.85, "viscosityPaS": 1.968343e-05},
+  {"fluid": "CARBON_DIOXIDE", "temperatureC": 16.85, "viscosityPaS": 1.4523247e-05},
+  {"fluid": "CARBON_DIOXIDE", "temperatureC": 46.85, "viscosityPaS": 1.5954594e-05}
+ ],
+ "nistWaterLiquid": [
+  {"temperatureC": 11.85, "densityKgM3": 999.56403, "speedOfSoundMS": 1454.6093, "viscosityPaS": 0.001239135},
+  {"temperatureC": 71.85, "densityKgM3": 976.74278, "speedOfSoundMS": 1555.1736, "viscosityPaS": 0.00039355564}
+ ],
+ "nistMolecularWeight": [
+  {"fluid": "METHANE", "molecularWeight": 16.0425},
+  {"fluid": "NITROGEN", "molecularWeight": 28.0134},
+  {"fluid": "CARBON_DIOXIDE", "molecularWeight": 44.0095},
+  {"fluid": "STEAM", "molecularWeight": 18.0153},
+  {"fluid": "PROPANE", "molecularWeight": 44.0956}
+ ]
 }
