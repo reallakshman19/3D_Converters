@@ -17,6 +17,7 @@ import {
   printValidationReport,
 } from './engineering-calculation-validation-controller.js';
 import { handleValidationRecordAction, openValidationProjectFile } from './engineering-calculation-validation-records.js';
+import { handleChoiceInput } from './engineering-console-choice-field.js';
 import { dropPickedLofSource, handleMainLineLofClick } from './engineering-console-main-line-lof-control.js';
 import { loadPipingClassMaster } from './engineering-console-piping-class-control.js';
 
@@ -160,6 +161,7 @@ function handleCatalogParamInput(target, { state, eventType, render }) {
 }
 
 export function handleEnhancedConsoleInput(target, { state, definition, container, eventType, render }) {
+  if (target?.dataset?.choiceFor) return handleChoiceInput(target, { state, definition, container, eventType, render });
   if (target?.dataset?.catalogParam) return handleCatalogParamInput(target, { state, eventType, render });
   if (target?.conditionalField === 'nozzles') {
     syncNozzleJsonLiveDom(container, definition, target.value);

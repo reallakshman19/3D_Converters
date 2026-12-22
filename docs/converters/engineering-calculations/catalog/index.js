@@ -26,6 +26,7 @@ export {
 
 export { STARTER_SEEDS, getStarterSeedForDefinition } from './starter-seeds.js';
 export { listCatalogSelectors, resolveCatalogPrefill } from './selector-hub.js';
+export { getStandardChoices, listStandardChoiceFields } from './standard-choices.js';
 export {
   PIPING_CLASS_CALC_IDS,
   PIPING_CLASS_MASTER_URLS,
