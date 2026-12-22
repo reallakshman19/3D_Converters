@@ -44,5 +44,6 @@
 - PASS: cavitation suite 22/22; records rebuild identically.
 - PASS: touched suites compared with PR 503: 0 new failures (10 fail on both).
 - PASS: Chromium run: blank form refused, water at 80 degC through a globe valve gives LOF 0.7, validation view 22/22. Screenshot `agents/evidence/PR511-r35/cavitation.png`.
-- PENDING: eng-calc-test-set on the PR (see the PR checks).
+- PASS: eng-calc-test-set on PR 511 at 26a79963 (no new failures against PR 503).
+- FAIL, inherited: 16 other workflows are red on this PR and were red on PR 503's head a416bd4a. `Vibration Production Freeze Validation` runs the whole test suite, known failures included; it failed on every earlier vibration PR (499, 501, 502) and does not run on PR 503.
 - NOT_RUN: the full local test set (CI does this).
