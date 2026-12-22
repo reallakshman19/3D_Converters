@@ -21,7 +21,7 @@ import { loadPipingClassMaster } from './engineering-console-piping-class-contro
 import { readFluidSelection } from './engineering-console-fluid-control.js';
 
 // Pickers whose choices survive a redraw of the page.
-const REMEMBERED_PICKERS = Object.freeze(['b313Material', 'pipingClass', 'fluid']);
+const REMEMBERED_PICKERS = Object.freeze(['b313Material', 'pipingClass', 'fluid', 'boltThread']);
 
 function readCatalogSelection(role, groupEl) {
   if (!groupEl) return {};
@@ -35,6 +35,7 @@ function readCatalogSelection(role, groupEl) {
   if (role === 'ug28Material' || role === 'greFlange' || role === 'nc3658Joint' || role === 'equipLayout') return { presetId: rawOpt };
   if (role === 'orifice') return { orificeLetter: rawOpt };
   if (role === 'fluid') return readFluidSelection(val);
+  if (role === 'boltThread') return { boltThread: val('boltThread') };
   if (role === 'ug44Flange') {
     const [pressureClass, nps] = rawOpt.split('|');
     return { pressureClass: Number(pressureClass), nps: Number(nps) };

@@ -4,8 +4,10 @@
 import { listCatalogSelectors as listOwnSelectors, resolveCatalogPrefill as resolveOwnPrefill } from './prefill-presets.js';
 import { PIPING_CLASS_CALC_IDS, pipingClassSelector, resolvePipingClassPrefill } from './piping-class-prefill.js';
 import { FLUID_CALC_IDS, fluidSelector, resolveFluidPrefill } from './fluid-prefill.js';
+import { BOLT_CALC_IDS, boltThreadSelector, resolveBoltThreadPrefill } from './bolt-prefill.js';
 
 export function listCatalogSelectors(calculationId) {
+  if (BOLT_CALC_IDS.includes(calculationId)) return [boltThreadSelector()];
   const own = [...listOwnSelectors(calculationId), ...(FLUID_CALC_IDS.includes(calculationId) ? [fluidSelector(calculationId)] : [])];
   return PIPING_CLASS_CALC_IDS.includes(calculationId) ? [pipingClassSelector(calculationId), ...own] : own;
 }
@@ -13,5 +15,6 @@ export function listCatalogSelectors(calculationId) {
 export function resolveCatalogPrefill(calculationId, selection = {}) {
   if (selection?.pipingClass !== undefined) return resolvePipingClassPrefill(calculationId, selection);
   if (selection?.fluidKey !== undefined) return resolveFluidPrefill(calculationId, selection);
+  if (selection?.boltThread !== undefined) return resolveBoltThreadPrefill(calculationId, selection);
   return resolveOwnPrefill(calculationId, selection);
 }
