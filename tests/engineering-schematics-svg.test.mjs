@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   calculateEngineering,
@@ -95,4 +96,23 @@ test('F3: category filters, collapsible sidebar, and legacy state defaults rende
   assert.match(html, /data-action="toggle-sidebar"/);
   assert.match(html, /data-action="apply-starter-seed"/);
   assert.match(html, /data-calc-datasheet="PIPE\.BRANCH\.REINFORCEMENT"/);
+});
+
+// LIGO/PSI 1996 COMPRESS run, spool B-5 corroded: printed Pa = 14.8162 psi.
+test('UG-28 drawing shows the allowable pressure in MPa and marks a failed check', () => {
+  const { publicWorkedCases } = JSON.parse(readFileSync(new URL('./fixtures/external-pressure-ug28-cases.json', import.meta.url), 'utf8'));
+  const { inputs, expected } = publicWorkedCases.find((c) => c.id === 'LIGO_B5_corroded');
+  const def = getEngineeringCalculationDefinition('PIPE.EXTERNAL_PRESSURE.CHECK');
+  const draw = (designExternalPressure) => {
+    const values = { ...inputs, designExternalPressure };
+    return renderEngineeringSchematicPanel(def, values, {}, calculateEngineering({ calculationId: def.id, inputs: values, inputUnits: {} }));
+  };
+  const pass = draw(inputs.designExternalPressure);
+  const shown = Number(/Pa ([\d.]+) MPa \(PASS\)/.exec(pass)?.[1]);
+  const printedMPa = expected.Pa_psi * 0.0068947572931683625;
+  assert.ok(Math.abs(shown - printedMPa) <= 0.00005, `drawing shows ${shown} MPa, source prints ${printedMPa}`);
+  assert.match(pass, /badge ok/);
+  assert.match(pass, /P_ext = 0\.1014 MPa/);
+  assert.match(pass, /Factor B from the material chart/);
+  assert.match(draw(0.2), /badge warn">Pa [\d.]+ MPa \(FAIL\)/);
 });
