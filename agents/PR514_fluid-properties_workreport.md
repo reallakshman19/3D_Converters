@@ -1,6 +1,6 @@
 # Work report: R9.2 sourced fluid property table and pickers
 
-Assignment: roadmap R9.2. Base: PR 507 (`fix/pipe-od-exact-r99`, c3cf7f4), checked on GitHub as the top of the open engineering stack.
+Assignment: roadmap R9.2, PR 514 (draft). Base: PR 507 (`fix/pipe-od-exact-r99`, c3cf7f4), checked on GitHub as the top of the open engineering stack.
 Criticality: ENGINEERING_CRITICAL (fluid properties feed FIT, surge, slug and relief inputs). No calc kernel, unit rule or tolerance is changed.
 
 ## What changes
