@@ -25,7 +25,9 @@ const allowanceFields = [
   type: 'number',
   quantity: 'length',
   canonicalUnit: 'mm',
-  engineeringDefault: 0,
+  // Owner decision 21 Dec 2026: no silent 0. A blank allowance is refused; type 0 when you mean zero.
+  required: true,
+  help: 'Required. Type 0 if there is none.',
   min: 0,
 }));
 

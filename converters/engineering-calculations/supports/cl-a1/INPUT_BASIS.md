@@ -47,5 +47,11 @@ CL-A1 enters kₙ in N/mm³ (contact pressure per mm of closure). 1 MPa/µm = 1,
   -0022 calls for on SS/DSS lines.
 - Still R50 trial values, not measured: tangential penalty kₜ = 100 N/mm³, split clearance 3 mm, prescribed
   closure 1 mm, split springs 1×10⁵ N/mm, Young's modulus 210,000 MPa, Poisson ratio 0.3, twist history and meshes.
-- Ear sizes are available from drawing -0022 (thickness B, width A, hole G direct; lever = C/2 − OD/2 − B derived)
-  but are not filled, because the fill models the shoe web strip, not the ear strip.
+- Ear fill (owner's choice, 22 Dec 2026): choosing **Strip and joint → Ear (drawing -0022)** before **Fill from R50**
+  fills the ear root strip and the perforated-ear joint from clamp drawing STD-00-000000-MP-4337-00001-0022 Rev 02,
+  clamp table (NPS 2 to 48 are the same in Rev 01): strip length = lever = C/2 − OD/2 − B, strip depth = ear
+  thickness B (the ear bends through its thickness), strip width = ear root width A; perforated plate length =
+  lever + D, plate width = A, plate thickness = B, hole radius = G/2 at the lever from the root, centred on the
+  width as drawn in detail 1. Code: `fea-master-ear.mjs`.
+- The bolt force per ear is in no supplied file, so the ear strip and joint loads and the hole bearing pressure
+  stay blank and are listed as the gap.

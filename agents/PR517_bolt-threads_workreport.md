@@ -35,7 +35,7 @@ The stress-section diameter is the diameter of the circle whose area is the tens
 | Metric M12 and M36 stress area and pitch diameter | PASS | HAND: no free source prints a metric stress area table |
 | 3/4-10 UNC short-form torque from a pick, 219.19 lbf ft | PASS | HAND, from H28's printed area |
 | tests/engineering-bolt-prefill.test.mjs (new) | PASS 9/9 | |
-| Prefill contract, console, B31.3, fluid, piping class and bolt suites | PASS, except 4 console tests that also fail on the base | |
+| Prefill contract, console, B31.3, fluid, piping class and bolt suites | PASS, except 10 console, core and FIT tests that also fail on main 7886f18 (main merged in) | |
 | Browser, three pages with a pick applied | PASS: pick, source line, result, no page errors | Headless Chromium, screenshots below |
 | Validation suites and records for the three bolt calcs | NOT_RUN: none exist (PR 509 reports the same) | |
 | eng-calc-test-set workflow | See the PR checks | |

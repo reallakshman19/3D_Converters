@@ -1,6 +1,6 @@
 # Work report: R9.2 sourced fluid property table and pickers
 
-Assignment: roadmap R9.2, PR 514 (draft). Base: PR 507 (`fix/pipe-od-exact-r99`, c3cf7f4), checked on GitHub as the top of the open engineering stack.
+Assignment: roadmap R9.2, PR 514 (draft). Base: main. Written on PR 507 (c3cf7f4); main at 7886f18, which holds PRs 496 to 508 and 513, is merged in.
 Criticality: ENGINEERING_CRITICAL (fluid properties feed FIT, surge, slug and relief inputs). No calc kernel, unit rule or tolerance is changed.
 
 ## What changes
@@ -32,13 +32,13 @@ Water uses IAPWS-95. Bulk modulus is isentropic, K = density x speed of sound sq
 | Density, VDI Heat Atlas D3.1, 169 points | PASS within 1 %, except four fluids below | Partly the same reference equations, so weaker evidence |
 | cp/cv at 25 °C against CRC ideal-gas Cp, 14 gases | PASS, 0 to 1.5 % above ideal (real gas at 1 atm) | Independent |
 | Molecular weight, cp/cv and gas viscosity (0 and 50 °C) against EI AVIFF Appendix B | PASS; viscosity band 2 % | Independent, already in the repo |
-| tests/engineering-fluid-prefill.test.mjs (new) | PASS 15/15 | |
+| tests/engineering-fluid-prefill.test.mjs (new) | PASS 16/16 | |
 | Prefill contract, console, B31.3, piping class, exact OD, relief suites | PASS | |
-| Console, validation, FIT workspace, surge and slug tests | 8 FAIL, the same 8 fail on the PR 507 head | Compared in a separate checkout |
+| Console, validation, FIT workspace, weight, surge and slug tests, after merging main | 10 FAIL, the same 10 fail on main 7886f18 | Compared in a separate checkout |
 | Validation records, all 16 calcs | PASS; regenerated files match except the revision stamp, so none are committed | |
 | Browser, five pages with a pick applied | PASS: pick, source line, result and drawing | Headless Chromium, screenshots below |
 | `scripts/validate-engineering-benchmark-apps-browser.mjs` | FAIL at its first step, before any calc page: it opens the 3D tabs, which load three.js from unpkg.com, and this session's network settings refuse that host | |
-| NIST WebBook cross-check | NOT_RUN: host refused by this session's network settings | |
+| NIST WebBook: gas viscosity (methane, nitrogen, CO2), liquid water, five molecular weights | PASS; worst 0.27 % gas viscosity, 0.09 % water. Values taken from the owner's CFDEI repo (commit 16b6b9b), since this session cannot reach NIST | Mostly the same reference equations, so weaker evidence |
 | eng-calc-test-set workflow | See the PR checks | |
 
 The cross-check bands (1 %, 2 %) are agreement limits between two sources, not kernel benchmarks. No expected value comes from CoolProp or the app.
