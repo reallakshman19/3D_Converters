@@ -1,5 +1,5 @@
 {
-  "lastId": 1408,
+  "lastId": 1418,
   "entries": [
     {
       "id": 1,
@@ -9856,6 +9856,76 @@
       "file": "tests/vibration-ei-mainline-aggregation.test.mjs",
       "context": "R6.2 mechanical excitation",
       "backupFile": "1390_tests_vibration_ei_mainline_aggregation_test_mjs.bak"
+    },
+    {
+      "id": 1409,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "converters/vibration/deadleg/method.js",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1392_converters_vibration_deadleg_method_js.bak"
+    },
+    {
+      "id": 1410,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "converters/engineering-calculations/default-registry.js",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1393_converters_engineering_calculations_default_registry_js.bak"
+    },
+    {
+      "id": 1411,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "converters/engineering-calculations/validation/index.js",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1394_converters_engineering_calculations_validation_index_js.bak"
+    },
+    {
+      "id": 1412,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "converters/engineering-calculations/validation/analysis-formatter.js",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1395_converters_engineering_calculations_validation_analysis_formatter_js.bak"
+    },
+    {
+      "id": 1413,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "tabs/engineering-schematics/index.js",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1396_tabs_engineering_schematics_index_js.bak"
+    },
+    {
+      "id": 1414,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "converters/vibration/benchmark-families-t2-coverage.js",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1397_converters_vibration_benchmark_families_t2_coverage_js.bak"
+    },
+    {
+      "id": 1415,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "tests/vibration-benchmark-registry.test.mjs",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1398_tests_vibration_benchmark_registry_test_mjs.bak"
+    },
+    {
+      "id": 1416,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "tests/engineering-calculation-core.test.mjs",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1399_tests_engineering_calculation_core_test_mjs.bak"
+    },
+    {
+      "id": 1417,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "tests/engineering-calculation-validation-reports.test.mjs",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1400_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1418,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "tests/engineering-calculation-console-fit-preflight.test.mjs",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1401_tests_engineering_calculation_console_fit_preflight_test_mjs.bak"
     }
   ]
 }

@@ -1,0 +1,93 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.DEADLEG.PULSATION",
+  "caseId": "HAND_MASS_FLOW",
+  "label": "Hand: flow given as 144000 kg/h",
+  "basis": "HAND",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd Ed. (2008), T2.6 and Flowchart T2-4, printed pp. 57 and 58",
+    "detail": "Method source. Hand cases are worked from it outside the app.",
+    "url": null
+  },
+  "note": "v = 40 / (30 x pi/4 x 0.25^2) m/s.",
+  "request": {
+    "inputs": {
+      "fluidPhase": "GAS",
+      "sidebranchGeometry": "SINGLE_LINE_TO_CLOSED_END",
+      "mainInsideDiameterMm": 250,
+      "branchInsideDiameterMm": 100,
+      "branchLengthM": 0.5,
+      "gasDensityKgM3": 30,
+      "flowBasis": "MASS_FLOW",
+      "dynamicViscosityPaS": 0.00002,
+      "soundSpeedBasis": "ENTERED",
+      "speedOfSoundMs": 410,
+      "massFlowKgS": 144000
+    },
+    "inputUnits": {
+      "massFlowKgS": "kg/h"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "Critical sidebranch diameter",
+      "unit": "mm",
+      "value": 75.8447622092,
+      "tolerance": 1e-10,
+      "note": ""
+    },
+    {
+      "quantity": "Reynolds number",
+      "unit": "",
+      "value": 10185916.3579,
+      "tolerance": 1e-10,
+      "note": ""
+    },
+    {
+      "quantity": "Strouhal number S",
+      "unit": "",
+      "value": 0.338705218028,
+      "tolerance": 1e-10,
+      "note": ""
+    },
+    {
+      "quantity": "Excitation frequency Fv",
+      "unit": "Hz",
+      "value": 92.0006138883,
+      "tolerance": 1e-10,
+      "note": ""
+    },
+    {
+      "quantity": "Acoustic natural frequency Fs",
+      "unit": "Hz",
+      "value": 168.92,
+      "tolerance": 1e-10,
+      "note": ""
+    },
+    {
+      "quantity": "Fv / Fs",
+      "unit": "",
+      "value": 0.544640148522,
+      "tolerance": 1e-10,
+      "note": ""
+    },
+    {
+      "quantity": "Deadleg pulsation LOF",
+      "unit": "",
+      "value": 0.29,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Main line velocity",
+      "unit": "m/s",
+      "value": 27.162443621,
+      "tolerance": 1e-10,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "d56ee8d168ed57a863b0879c8fafe46b1da61d4a",
+  "designAuthority": false
+}

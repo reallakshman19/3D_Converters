@@ -1,0 +1,1746 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title (VIB.DEADLEG.PULSATION EI_D22_PSV_BYPASS_UPSTREAM validation record) /Producer (3D_Converters validation records) >>
+endobj
+6 0 obj
+<< /Length 7035 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+315.34 817.89 Td
+(VIB.DEADLEG.PULSATION | EI_D22_PSV_BYPASS_UPSTREAM) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(01 Inputs \227 EI D.2.2 sidebranch 2: 2 in PSV bypass off the 4 in relief line) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: d56ee8d168ed) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 1) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 732.84 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 738.39 Td
+(Item) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+134 738.39 Td
+(Record) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 732.84 m 555.28 732.84 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 721.34 Td
+(Calculation) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 721.34 Td
+(Deadleg pulsation \(EI AVIFF T2.6\) \(VIB.DEADLEG.PULSATION\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 715.79 m 555.28 715.79 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 704.29 Td
+(Case) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 704.29 Td
+(EI_D22_PSV_BYPASS_UPSTREAM \227 EI D.2.2 sidebranch 2: 2 in PSV bypass off the 4 in relief line) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 698.74 m 555.28 698.74 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 687.24 Td
+(Basis) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 687.24 Td
+(Published example) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 681.69 m 555.28 681.69 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 670.19 Td
+(Source) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 670.19 Td
+(EI AVIFF Guidelines 2nd Ed. \(2008\), Appendix D.2.2, printed pp. 180 to 183 \227 Published example with every) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 659.14 Td
+(intermediate value.) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 653.59 m 555.28 653.59 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 642.09 Td
+(Status) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 642.09 Td
+(PASS \267 8 of 8 checks match) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 636.54 m 555.28 636.54 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 8.5 Tf
+40 620.04 Td
+(Note: D.2.2, printed pp. 180 to 183. v = \(printed rho v2 80203 / rho 62\)^0.5. Te = 136.7 + 273 K, which is what the printed sound speed) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 8.5 Tf
+40 608.56 Td
+(follows from.) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 586.59 Td
+(Inputs as entered and as the engine uses them) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 561.84 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 567.39 Td
+(Field) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+234 567.39 Td
+(As entered) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+394 567.39 Td
+(Canonical \(SI\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 561.84 m 555.28 561.84 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 550.34 Td
+(Fluid phase \(fluidPhase\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 550.34 Td
+(GAS) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 550.34 Td
+(GAS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 544.79 m 555.28 544.79 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 533.29 Td
+(Sidebranch geometry \(sidebranchGeometry\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 533.29 Td
+(SINGLE_LINE_TO_CLOSED_END) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 533.29 Td
+(SINGLE_LINE_TO_CLOSED_END) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 527.74 m 555.28 527.74 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 516.24 Td
+(Main line bore Dint \(mainInsideDiameterMm\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 516.24 Td
+(92 mm) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 516.24 Td
+(92 mm) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 510.69 m 555.28 510.69 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 499.19 Td
+(Sidebranch bore dint) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 488.14 Td
+(\(branchInsideDiameterMm\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 499.19 Td
+(43 mm) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 499.19 Td
+(43 mm) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 482.59 m 555.28 482.59 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 471.09 Td
+(Sidebranch length Lbranch \(branchLengthM\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 471.09 Td
+(0.3 m) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 471.09 Td
+(0.3 m) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 465.54 m 555.28 465.54 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 454.04 Td
+(Gas density at line conditions) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 442.99 Td
+(\(gasDensityKgM3\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 454.04 Td
+(62 kg/m3) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 454.04 Td
+(62 kg/m3) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 437.44 m 555.28 437.44 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 425.94 Td
+(Main line flow given as \(flowBasis\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 425.94 Td
+(VELOCITY) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 425.94 Td
+(VELOCITY) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 420.39 m 555.28 420.39 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 408.89 Td
+(Mean velocity in the main line \(meanVelocityMs\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 408.89 Td
+(35.966606 m/s) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 408.89 Td
+(35.966606 m/s) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 403.34 m 555.28 403.34 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 391.84 Td
+(Gas dynamic viscosity \(dynamicViscosityPaS\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 391.84 Td
+(0.00002 Pa*s) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 391.84 Td
+(0.00002 Pa*s) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 386.29 m 555.28 386.29 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 374.79 Td
+(Sound speed in the gas \(soundSpeedBasis\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 374.79 Td
+(FROM_GAS_DATA_EI_B8) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 374.79 Td
+(FROM_GAS_DATA_EI_B8) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 369.24 m 555.28 369.24 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 357.74 Td
+(Gas \(molecular weight from EI B.4\) \(gas\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 357.74 Td
+(OTHER) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 357.74 Td
+(OTHER) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 352.19 m 555.28 352.19 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 340.69 Td
+(Molecular weight Mw \(kg/kmol\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 329.64 Td
+(\(molecularWeight\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 340.69 Td
+(21.75) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 340.69 Td
+(21.75) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 324.09 m 555.28 324.09 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 312.59 Td
+(Specific heat ratio Cp/Cv \(specificHeatRatio\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 312.59 Td
+(1.33) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 312.59 Td
+(1.33) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 307.04 m 555.28 307.04 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 295.54 Td
+(Gas temperature \(gasTemperatureK\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 295.54 Td
+(409.7 K) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 295.54 Td
+(409.7 K) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 289.99 m 555.28 289.99 l S
+Q
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 3808 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+315.34 817.89 Td
+(VIB.DEADLEG.PULSATION | EI_D22_PSV_BYPASS_UPSTREAM) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(01 Inputs \227 EI D.2.2 sidebranch 2: 2 in PSV bypass off the 4 in relief line) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: d56ee8d168ed) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 2) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 734.89 Td
+(Illustration \(drawn from these inputs\)) Tj
+ET
+q
+1 1 1 rg
+0.58 0.64 0.72 RG
+1.43 w
+41.91 433.29 511.46 291.99 re B
+Q
+q
+0.01 0.41 0.63 RG
+2.86 w
+78.17 599.32 m 249.45 599.32 l S
+Q
+q
+0.01 0.41 0.63 RG
+2.86 w
+269.49 599.32 m 517.11 599.32 l S
+Q
+q
+0.01 0.41 0.63 RG
+2.86 w
+78.17 557.34 m 517.11 557.34 l S
+Q
+q
+0.01 0.41 0.63 RG
+2.86 w
+249.45 599.32 m 249.45 692.84 l S
+Q
+q
+0.01 0.41 0.63 RG
+2.86 w
+269.49 599.32 m 269.49 692.84 l S
+Q
+q
+0.01 0.41 0.63 RG
+5.73 w
+241.82 692.84 m 277.12 692.84 l S
+Q
+q
+0.71 0.33 0.04 RG
+1.72 w
+259.47 599.32 m 258.71 606.67 l 257.85 613.92 l 257.09 621.27 l 256.42 628.62 l 255.65 635.87 l 255.08 643.22 l 254.51 650.57 l 254.13 657.82 l 253.75 665.17 l 253.46 672.51 l 253.36 679.77 l 253.27 687.11 l S
+Q
+q
+0.71 0.33 0.04 RG
+1.72 w
+259.47 599.32 m 260.23 606.67 l 261.09 613.92 l 261.86 621.27 l 262.62 628.62 l 263.29 635.87 l 263.86 643.22 l 264.43 650.57 l 264.81 657.82 l 265.2 665.17 l 265.48 672.51 l 265.58 679.77 l 265.67 687.11 l S
+Q
+q
+0.71 0.33 0.04 RG
+1.72 w
+257.32 594.55 m 257.23 593.81 l 256.94 593.12 l 256.49 592.53 l 255.89 592.07 l 255.2 591.79 l 254.46 591.69 l 253.72 591.79 l 253.03 592.07 l 252.44 592.53 l 251.98 593.12 l 251.7 593.81 l 251.6 594.55 l 251.7 595.29 l 251.98 595.98 l 252.44 596.58 l 253.03 597.03 l 253.72 597.32 l 254.46 597.42 l 255.2 597.32 l 255.89 597.03 l 256.49 596.58 l 256.94 595.98 l 257.23 595.29 l s
+Q
+q
+0.71 0.33 0.04 RG
+1.72 w
+267.34 594.55 m 267.25 593.81 l 266.96 593.12 l 266.5 592.53 l 265.91 592.07 l 265.22 591.79 l 264.48 591.69 l 263.74 591.79 l 263.05 592.07 l 262.46 592.53 l 262 593.12 l 261.72 593.81 l 261.62 594.55 l 261.72 595.29 l 262 595.98 l 262.46 596.58 l 263.05 597.03 l 263.74 597.32 l 264.48 597.42 l 265.22 597.32 l 265.91 597.03 l 266.5 596.58 l 266.96 595.98 l 267.25 595.29 l s
+Q
+q
+0.01 0.41 0.63 RG
+2.29 w
+97.25 578.33 m 183.13 578.33 l S
+Q
+q
+0.01 0.41 0.63 rg
+0.75 w
+183.13 578.33 m 177.12 575.43 l 177.12 581.24 l f
+Q
+BT
+0.01 0.41 0.63 rg
+/F2 13.36 Tf
+97.25 608.87 Td
+(v = 35.97 m/s) Tj
+ET
+q
+0.28 0.33 0.41 RG
+1.43 w
+290.48 599.32 m 290.48 692.84 l S
+Q
+q
+0.28 0.33 0.41 rg
+0.75 w
+290.48 692.84 m 293.39 686.82 l 287.58 686.82 l f
+Q
+q
+0.28 0.33 0.41 rg
+0.75 w
+290.48 599.32 m 287.58 605.34 l 293.39 605.34 l f
+Q
+BT
+0.12 0.16 0.23 rg
+/F2 13.36 Tf
+300.03 639.4 Td
+(L = 0.3 m) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F2 13.36 Tf
+300.03 687.11 Td
+(closed end) Tj
+ET
+BT
+0.06 0.09 0.16 rg
+/F2 13.36 Tf
+156.53 658.49 Td
+(dint = 43 mm) Tj
+ET
+BT
+0.06 0.09 0.16 rg
+/F2 13.36 Tf
+423.77 573.56 Td
+(Dint = 92 mm) Tj
+ET
+q
+0.02 0.47 0.34 rg
+0.95 w
+97.25 477.18 200.39 15.27 re f
+Q
+q
+0.75 0.09 0.36 rg
+0.95 w
+297.64 477.18 200.39 15.27 re f
+Q
+q
+0.06 0.09 0.16 RG
+1.43 w
+297.64 496.27 m 297.64 471.46 l S
+Q
+q
+0.06 0.09 0.16 rg
+0.95 w
+278.08 505.81 m 291.44 505.81 l 284.76 494.36 l f
+Q
+BT
+0.06 0.09 0.16 rg
+/F2 13.36 Tf
+241.68 511.54 Td
+(Fv / Fs = 0.94) Tj
+ET
+BT
+0.06 0.09 0.16 rg
+/F2 13.36 Tf
+287.89 456.19 Td
+(1.0) Tj
+ET
+BT
+0.02 0.47 0.34 rg
+/F2 13.36 Tf
+97.25 456.19 Td
+(LOF 0.29) Tj
+ET
+BT
+0.75 0.09 0.36 rg
+/F2 13.36 Tf
+447.35 456.19 Td
+(LOF 1.0) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F2 13.36 Tf
+214.22 534.44 Td
+(Fv 293.2 Hz, Fs 313.39 Hz) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 3718 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+315.34 817.89 Td
+(VIB.DEADLEG.PULSATION | EI_D22_PSV_BYPASS_UPSTREAM) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(02 Calculation \227 EI D.2.2 sidebranch 2: 2 in PSV bypass off the 4 in relief line) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: d56ee8d168ed) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 3) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9.5 Tf
+40 740.39 Td
+(EI example D.2.2 step by step for its three deadlegs, the Veridian LOF for two of them, and hand cases for the other) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9.5 Tf
+40 727.57 Td
+(flowchart paths. Veridian disagrees with EI on the third deadleg; see the scope.) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 705.24 Td
+(Calculation steps and intermediate values from the app) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 680.49 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 686.04 Td
+(Step or quantity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+214 686.04 Td
+(Formula) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+424 686.04 Td
+(App value) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 680.49 m 555.28 680.49 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 668.99 Td
+(Critical sidebranch diameter) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 668.99 Td
+(1000 \(400 / \(pi rho v2\)\)^0.5, rho v2 = 80203 Pa) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 668.99 Td
+(39.843708 mm) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 663.44 m 555.28 663.44 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 651.94 Td
+(Reynolds number) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 651.94 Td
+(rho v D / mu, D = main line bore) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 651.94 Td
+(10257700) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 646.39 m 555.28 646.39 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 634.89 Td
+(Sound speed) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 634.89 Td
+(EI B.8.1: c = sqrt\(gamma R Te / Mw\), Mw 21.75) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 623.84 Td
+(\(ENTERED\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 634.89 Td
+(456.387963 m/s) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 618.29 m 555.28 618.29 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 606.79 Td
+(Strouhal number) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 606.79 Td
+(S = S1 = 0.420 \(d/D\)^0.316 \(v/c\)^-0.083) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 595.74 Td
+(\(Re/1e6\)^-0.065) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 606.79 Td
+(0.350538) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 590.19 m 555.28 590.19 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 578.69 Td
+(Fv / Fs) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 578.69 Td
+(Fv = 1000 S v / d; Fs = 0.206 c / L) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 578.69 Td
+(293.201558 Hz / 313.386401 Hz) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 567.64 Td
+(= 0.935591) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 562.09 m 555.28 562.09 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 550.59 Td
+(Flowchart T2-4) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 550.59 Td
+(Fv / Fs of 1 or more: LOF 1.0, otherwise 0.29) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 550.59 Td
+(0.29 LOF) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 545.04 m 555.28 545.04 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 522.04 Td
+(Tolerances) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+40 505.34 Td
+(Published values: half a unit in the last printed digit, with 0.14 % on Fv and 0.001 on S for sidebranch 2, whose inputs EI prints to) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+40 493.19 Td
+(two or three figures. Hand cases: 1e-10. LOF: exact.) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 7761 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+315.34 817.89 Td
+(VIB.DEADLEG.PULSATION | EI_D22_PSV_BYPASS_UPSTREAM) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(03 Results \227 EI D.2.2 sidebranch 2: 2 in PSV bypass off the 4 in relief line) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: d56ee8d168ed) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 4) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F2 10 Tf
+40 739.89 Td
+(8 of 8 checks match the independent source. Case status: PASS.) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 715.34 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 720.89 Td
+(Quantity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+194 720.89 Td
+(Unit) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+234 720.89 Td
+(Source value) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+304 720.89 Td
+(App value) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+374 720.89 Td
+(Difference) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+432 720.89 Td
+(Tolerance) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+482 720.89 Td
+(Status) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 715.34 m 555.28 715.34 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 703.84 Td
+(Critical sidebranch diameter) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 703.84 Td
+(mm) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 703.84 Td
+(40) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 703.84 Td
+(39.84371) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 703.84 Td
+(-0.391 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 703.84 Td
+(\261 1.3 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 703.84 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 698.29 m 555.28 698.29 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 686.79 Td
+(Reynolds number) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 686.79 Td
+() Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 686.79 Td
+(10300000) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 686.79 Td
+(10257680) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 686.79 Td
+(-0.411 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 686.79 Td
+(\261 0.49 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 686.79 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 681.24 m 555.28 681.24 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 669.74 Td
+(Sound speed) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 669.74 Td
+(m/s) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 669.74 Td
+(456.4) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 669.74 Td
+(456.388) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 669.74 Td
+(-0.00264 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 669.74 Td
+(\261 0.011 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 669.74 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 664.19 m 555.28 664.19 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 652.69 Td
+(Strouhal number S) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 652.69 Td
+() Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 652.69 Td
+(0.35) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 652.69 Td
+(0.3505381) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 652.69 Td
+(+0.000538) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 641.64 Td
+(abs) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 652.69 Td
+(\261 0.001) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 641.64 Td
+(abs) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 652.69 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 636.09 m 555.28 636.09 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 624.59 Td
+(Excitation frequency Fv) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 624.59 Td
+(Hz) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 624.59 Td
+(293.4) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 624.59 Td
+(293.2016) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 624.59 Td
+(-0.0676 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 624.59 Td
+(\261 0.14 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 624.59 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 619.04 m 555.28 619.04 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 607.54 Td
+(Acoustic natural frequency Fs) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 607.54 Td
+(Hz) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 607.54 Td
+(313.4) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 607.54 Td
+(313.3864) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 607.54 Td
+(-0.00434 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 607.54 Td
+(\261 0.016 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 607.54 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 601.99 m 555.28 601.99 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 590.49 Td
+(Fv / Fs) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 590.49 Td
+() Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 590.49 Td
+(0.94) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 590.49 Td
+(0.9355912) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 590.49 Td
+(-0.00441 abs) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 590.49 Td
+(\261 0.005) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 579.44 Td
+(abs) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 590.49 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 573.89 m 555.28 573.89 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 562.39 Td
+(Deadleg pulsation LOF) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 562.39 Td
+() Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 562.39 Td
+(0.29) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 562.39 Td
+(0.29) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 562.39 Td
+(0 abs) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 562.39 Td
+(\261 1e-12) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 551.34 Td
+(abs) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 562.39 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 545.79 m 555.28 545.79 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 522.79 Td
+(Covered by this calculation) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 506.09 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 506.09 Td
+(Critical diameter, Reynolds number, Strouhal number, both frequencies, their ratio and the LOF) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 493.94 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 493.94 Td
+(All three Strouhal paths of Flowchart T2-4, with the 1.6e7 switch met exactly) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 481.79 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 481.79 Td
+(All three LOF values: 0.2, 0.29 and 1.0) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 469.64 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 469.64 Td
+(Sound speed typed or from the gas data \(EI B.8.1\); flow as velocity or mass flow) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 457.49 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 457.49 Td
+(Refusals for blank inputs, liquid lines, divided sidebranches and velocity above the sound speed) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 435.34 Td
+(Not covered) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 418.64 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 418.64 Td
+(Known disagreement: for the PSV bypass upstream \(line 7\) Veridian stores LOF 1.00, while EI prints Fv/Fs 0.94 and LOF) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 406.49 Td
+(0.29. The app gives 0.29. The file does not show how 1.00 was reached, so this line is not used as a benchmark.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 394.34 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 394.34 Td
+(No published example reaches Re above 1.6e7; that path is HAND only.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 382.19 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 382.19 Td
+(Sidebranches that divide, the advanced assessment \(dynamic stress\) and structural response.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 370.04 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 370.04 Td
+(The operating range: each run is one flow, pressure, temperature and gas.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 8.5 Tf
+40 354.39 Td
+(This record compares the app with an independent source. It does not establish design approval or code compliance.) Tj
+ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000135 00000 n 
+0000000232 00000 n 
+0000000334 00000 n 
+0000000476 00000 n 
+0000007563 00000 n 
+0000007705 00000 n 
+0000011565 00000 n 
+0000011707 00000 n 
+0000015478 00000 n 
+0000015622 00000 n 
+0000023436 00000 n 
+trailer
+<< /Size 14 /Root 1 0 R /Info 5 0 R >>
+startxref
+23580
+%%EOF

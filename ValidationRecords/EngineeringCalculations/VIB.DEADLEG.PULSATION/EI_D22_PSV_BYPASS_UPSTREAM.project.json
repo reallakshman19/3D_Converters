@@ -1,0 +1,94 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.DEADLEG.PULSATION",
+  "caseId": "EI_D22_PSV_BYPASS_UPSTREAM",
+  "label": "EI D.2.2 sidebranch 2: 2 in PSV bypass off the 4 in relief line",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd Ed. (2008), Appendix D.2.2, printed pp. 180 to 183",
+    "detail": "Published example with every intermediate value.",
+    "url": null
+  },
+  "note": "D.2.2, printed pp. 180 to 183. v = (printed rho v2 80203 / rho 62)^0.5. Te = 136.7 + 273 K, which is what the printed sound speed follows from.",
+  "request": {
+    "inputs": {
+      "fluidPhase": "GAS",
+      "sidebranchGeometry": "SINGLE_LINE_TO_CLOSED_END",
+      "mainInsideDiameterMm": 92,
+      "branchInsideDiameterMm": 43,
+      "branchLengthM": 0.3,
+      "gasDensityKgM3": 62,
+      "flowBasis": "VELOCITY",
+      "meanVelocityMs": 35.9666063758,
+      "dynamicViscosityPaS": 0.00002,
+      "soundSpeedBasis": "FROM_GAS_DATA_EI_B8",
+      "gas": "OTHER",
+      "molecularWeight": 21.75,
+      "specificHeatRatio": 1.33,
+      "gasTemperatureK": 409.7
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Critical sidebranch diameter",
+      "unit": "mm",
+      "value": 40,
+      "tolerance": 0.0125,
+      "note": ""
+    },
+    {
+      "quantity": "Reynolds number",
+      "unit": "",
+      "value": 10300000,
+      "tolerance": 0.0049,
+      "note": ""
+    },
+    {
+      "quantity": "Sound speed",
+      "unit": "m/s",
+      "value": 456.4,
+      "tolerance": 0.00011,
+      "note": ""
+    },
+    {
+      "quantity": "Strouhal number S",
+      "unit": "",
+      "value": 0.35,
+      "tolerance": 0.001,
+      "note": ""
+    },
+    {
+      "quantity": "Excitation frequency Fv",
+      "unit": "Hz",
+      "value": 293.4,
+      "tolerance": 0.0014,
+      "note": ""
+    },
+    {
+      "quantity": "Acoustic natural frequency Fs",
+      "unit": "Hz",
+      "value": 313.4,
+      "tolerance": 0.00016,
+      "note": ""
+    },
+    {
+      "quantity": "Fv / Fs",
+      "unit": "",
+      "value": 0.94,
+      "tolerance": 0.005,
+      "note": ""
+    },
+    {
+      "quantity": "Deadleg pulsation LOF",
+      "unit": "",
+      "value": 0.29,
+      "tolerance": 1e-12,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "d56ee8d168ed57a863b0879c8fafe46b1da61d4a",
+  "designAuthority": false
+}

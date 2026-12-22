@@ -1,0 +1,266 @@
+{
+  "schema": "EngineeringValidationRecordManifest.v1",
+  "calculationId": "VIB.DEADLEG.PULSATION",
+  "title": "Deadleg pulsation (EI AVIFF T2.6)",
+  "testedRevision": "d56ee8d168ed57a863b0879c8fafe46b1da61d4a",
+  "status": "PASS",
+  "summary": {
+    "cases": 21,
+    "passedCases": 21,
+    "failedCases": 0,
+    "checks": 88,
+    "passedChecks": 88,
+    "byBasis": {
+      "PUBLISHED": {
+        "cases": 4,
+        "passed": 4,
+        "largestRelativeDeviation": 0.011207612579227977
+      },
+      "ORACLE": {
+        "cases": 2,
+        "passed": 2,
+        "largestRelativeDeviation": 0
+      },
+      "HAND": {
+        "cases": 8,
+        "passed": 8,
+        "largestRelativeDeviation": 1.9295477088648985e-12
+      },
+      "REFUSAL": {
+        "cases": 7,
+        "passed": 7,
+        "largestRelativeDeviation": 0
+      }
+    },
+    "largestRelativeDeviation": {
+      "caseId": "EI_D22_PSV_BYPASS_DOWNSTREAM",
+      "label": "Critical sidebranch diameter",
+      "deviation": 0.011207612579227977
+    }
+  },
+  "sources": [
+    {
+      "id": "ei-d22",
+      "label": "EI AVIFF Guidelines 2nd Ed. (2008), Appendix D.2.2, printed pp. 180 to 183",
+      "detail": "Published example with every intermediate value."
+    },
+    {
+      "id": "veridian-eit",
+      "label": "Energy-Institute-AVIFF---Worked-Examples.eit (Veridian)",
+      "detail": "fip and fip_data of lines 4 and 8, git blob aaf3afe2. LOF only, and the same EI example plant as D.2.2.",
+      "url": "https://github.com/reallakshman19/Common/tree/1b31aeb9c63bd075465ad696bb8c19cba471cfb6"
+    },
+    {
+      "id": "ei-t26",
+      "label": "EI AVIFF Guidelines 2nd Ed. (2008), T2.6 and Flowchart T2-4, printed pp. 57 and 58",
+      "detail": "Method source. Hand cases are worked from it outside the app."
+    }
+  ],
+  "scope": {
+    "covered": [
+      "Critical diameter, Reynolds number, Strouhal number, both frequencies, their ratio and the LOF",
+      "All three Strouhal paths of Flowchart T2-4, with the 1.6e7 switch met exactly",
+      "All three LOF values: 0.2, 0.29 and 1.0",
+      "Sound speed typed or from the gas data (EI B.8.1); flow as velocity or mass flow",
+      "Refusals for blank inputs, liquid lines, divided sidebranches and velocity above the sound speed"
+    ],
+    "outOfScope": [
+      "Known disagreement: for the PSV bypass upstream (line 7) Veridian stores LOF 1.00, while EI prints Fv/Fs 0.94 and LOF 0.29. The app gives 0.29. The file does not show how 1.00 was reached, so this line is not used as a benchmark.",
+      "No published example reaches Re above 1.6e7; that path is HAND only.",
+      "Sidebranches that divide, the advanced assessment (dynamic stress) and structural response.",
+      "The operating range: each run is one flow, pressure, temperature and gas."
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "EI_D22_RECYCLE_LINE",
+      "label": "EI D.2.2 sidebranch 1: 8 in recycle line off the 8 in compressor discharge",
+      "basis": "PUBLISHED",
+      "sourceId": "ei-d22",
+      "status": "PASS",
+      "record": "EI_D22_RECYCLE_LINE.pdf",
+      "project": "EI_D22_RECYCLE_LINE.project.json"
+    },
+    {
+      "caseId": "EI_D22_PSV_BYPASS_UPSTREAM",
+      "label": "EI D.2.2 sidebranch 2: 2 in PSV bypass off the 4 in relief line",
+      "basis": "PUBLISHED",
+      "sourceId": "ei-d22",
+      "status": "PASS",
+      "record": "EI_D22_PSV_BYPASS_UPSTREAM.pdf",
+      "project": "EI_D22_PSV_BYPASS_UPSTREAM.project.json"
+    },
+    {
+      "caseId": "EI_D22_PSV_BYPASS_DOWNSTREAM",
+      "label": "EI D.2.2 sidebranch 3: 2 in PSV bypass off the 6 in relief line",
+      "basis": "PUBLISHED",
+      "sourceId": "ei-d22",
+      "status": "PASS",
+      "record": "EI_D22_PSV_BYPASS_DOWNSTREAM.pdf",
+      "project": "EI_D22_PSV_BYPASS_DOWNSTREAM.project.json"
+    },
+    {
+      "caseId": "EI_D22_COOLER_SUPPLY_DCRIT",
+      "label": "EI D.2.2 step 1: critical diameter for the 14 in supply to the cooler",
+      "basis": "PUBLISHED",
+      "sourceId": "ei-d22",
+      "status": "PASS",
+      "record": "EI_D22_COOLER_SUPPLY_DCRIT.pdf",
+      "project": "EI_D22_COOLER_SUPPLY_DCRIT.project.json"
+    },
+    {
+      "caseId": "VERIDIAN_LINE_4",
+      "label": "Veridian line 4: 8 in recycle line",
+      "basis": "ORACLE",
+      "sourceId": "veridian-eit",
+      "status": "PASS",
+      "record": "VERIDIAN_LINE_4.pdf",
+      "project": "VERIDIAN_LINE_4.project.json"
+    },
+    {
+      "caseId": "VERIDIAN_LINE_8",
+      "label": "Veridian line 8: 2 in PSV bypass off the 6 in relief line",
+      "basis": "ORACLE",
+      "sourceId": "veridian-eit",
+      "status": "PASS",
+      "record": "VERIDIAN_LINE_8.pdf",
+      "project": "VERIDIAN_LINE_8.project.json"
+    },
+    {
+      "caseId": "HAND_HIGH_REYNOLDS",
+      "label": "Hand: Re 2.25e7, above the 1.6e7 switch",
+      "basis": "HAND",
+      "sourceId": "ei-t26",
+      "status": "PASS",
+      "record": "HAND_HIGH_REYNOLDS.pdf",
+      "project": "HAND_HIGH_REYNOLDS.project.json"
+    },
+    {
+      "caseId": "HAND_HIGH_RE_EQUAL_BORES",
+      "label": "Hand: equal bores above Re 1.6e7, S is not doubled",
+      "basis": "HAND",
+      "sourceId": "ei-t26",
+      "status": "PASS",
+      "record": "HAND_HIGH_RE_EQUAL_BORES.pdf",
+      "project": "HAND_HIGH_RE_EQUAL_BORES.project.json"
+    },
+    {
+      "caseId": "HAND_REYNOLDS_AT_SWITCH",
+      "label": "Hand: Re exactly 1.6e7 stays on the S1 path",
+      "basis": "HAND",
+      "sourceId": "ei-t26",
+      "status": "PASS",
+      "record": "HAND_REYNOLDS_AT_SWITCH.pdf",
+      "project": "HAND_REYNOLDS_AT_SWITCH.project.json"
+    },
+    {
+      "caseId": "HAND_EQUAL_BORES",
+      "label": "Hand: equal bores, S is doubled",
+      "basis": "HAND",
+      "sourceId": "ei-t26",
+      "status": "PASS",
+      "record": "HAND_EQUAL_BORES.pdf",
+      "project": "HAND_EQUAL_BORES.project.json"
+    },
+    {
+      "caseId": "HAND_BORES_NEARLY_EQUAL",
+      "label": "Hand: bores 200 and 196 mm, S is not doubled",
+      "basis": "HAND",
+      "sourceId": "ei-t26",
+      "status": "PASS",
+      "record": "HAND_BORES_NEARLY_EQUAL.pdf",
+      "project": "HAND_BORES_NEARLY_EQUAL.project.json"
+    },
+    {
+      "caseId": "HAND_STEAM_GAS_DATA",
+      "label": "Hand: steam, sound speed from the gas data",
+      "basis": "HAND",
+      "sourceId": "ei-t26",
+      "status": "PASS",
+      "record": "HAND_STEAM_GAS_DATA.pdf",
+      "project": "HAND_STEAM_GAS_DATA.project.json"
+    },
+    {
+      "caseId": "HAND_MASS_FLOW",
+      "label": "Hand: flow given as 144000 kg/h",
+      "basis": "HAND",
+      "sourceId": "ei-t26",
+      "status": "PASS",
+      "record": "HAND_MASS_FLOW.pdf",
+      "project": "HAND_MASS_FLOW.project.json"
+    },
+    {
+      "caseId": "HAND_BELOW_CRITICAL_DIAMETER",
+      "label": "Hand: sidebranch below the critical diameter, only the gate data entered",
+      "basis": "HAND",
+      "sourceId": "ei-t26",
+      "status": "PASS",
+      "record": "HAND_BELOW_CRITICAL_DIAMETER.pdf",
+      "project": "HAND_BELOW_CRITICAL_DIAMETER.project.json"
+    },
+    {
+      "caseId": "REFUSE_NO_PHASE",
+      "label": "Refusal: fluid phase left blank",
+      "basis": "REFUSAL",
+      "sourceId": "ei-t26",
+      "status": "PASS",
+      "record": "REFUSE_NO_PHASE.pdf",
+      "project": "REFUSE_NO_PHASE.project.json"
+    },
+    {
+      "caseId": "REFUSE_LIQUID",
+      "label": "Refusal: liquid line, T2.6 covers gas only",
+      "basis": "REFUSAL",
+      "sourceId": "ei-t26",
+      "status": "PASS",
+      "record": "REFUSE_LIQUID.pdf",
+      "project": "REFUSE_LIQUID.project.json"
+    },
+    {
+      "caseId": "REFUSE_DIVIDED_SIDEBRANCH",
+      "label": "Refusal: the sidebranch divides",
+      "basis": "REFUSAL",
+      "sourceId": "ei-t26",
+      "status": "PASS",
+      "record": "REFUSE_DIVIDED_SIDEBRANCH.pdf",
+      "project": "REFUSE_DIVIDED_SIDEBRANCH.project.json"
+    },
+    {
+      "caseId": "REFUSE_NO_LENGTH",
+      "label": "Refusal: bore above the critical diameter, length left blank",
+      "basis": "REFUSAL",
+      "sourceId": "ei-t26",
+      "status": "PASS",
+      "record": "REFUSE_NO_LENGTH.pdf",
+      "project": "REFUSE_NO_LENGTH.project.json"
+    },
+    {
+      "caseId": "REFUSE_NO_VISCOSITY",
+      "label": "Refusal: bore above the critical diameter, viscosity left blank",
+      "basis": "REFUSAL",
+      "sourceId": "ei-t26",
+      "status": "PASS",
+      "record": "REFUSE_NO_VISCOSITY.pdf",
+      "project": "REFUSE_NO_VISCOSITY.project.json"
+    },
+    {
+      "caseId": "REFUSE_NO_SOUND_SPEED",
+      "label": "Refusal: sound speed left blank",
+      "basis": "REFUSAL",
+      "sourceId": "ei-t26",
+      "status": "PASS",
+      "record": "REFUSE_NO_SOUND_SPEED.pdf",
+      "project": "REFUSE_NO_SOUND_SPEED.project.json"
+    },
+    {
+      "caseId": "REFUSE_ABOVE_SOUND_SPEED",
+      "label": "Refusal: velocity above the sound speed",
+      "basis": "REFUSAL",
+      "sourceId": "ei-t26",
+      "status": "PASS",
+      "record": "REFUSE_ABOVE_SOUND_SPEED.pdf",
+      "project": "REFUSE_ABOVE_SOUND_SPEED.project.json"
+    }
+  ],
+  "designAuthority": false
+}
