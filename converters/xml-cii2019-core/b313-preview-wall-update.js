@@ -8,6 +8,10 @@ import {
 import { selectPipeWallForCalculation } from '../pipe-wall-master/index.js';
 
 export const B313_PREVIEW_NEGATIVE_MILL_TOLERANCE_PCT = 12.5;
+// The XML/CII preview carries the piping-class corrosion allowance only. Since the central B31.3 calc no longer
+// treats a blank allowance as 0 (owner decision, 21 Dec 2026), this preview states its own basis: no mechanical,
+// erosion or other allowance is taken in the preview.
+export const B313_PREVIEW_UNMODELLED_ALLOWANCES_MM = Object.freeze({ mechanicalAllowance: 0, erosionAllowance: 0, otherAllowance: 0 });
 export const B313_PREVIEW_WALL_UPDATE_SCHEMA = 'xml-cii-b313-preview-wall-update/v1';
 export const B313_PREVIEW_MATERIAL_FACTOR_SCHEMA = 'xml-cii-b313-preview-material-factor-basis/v1';
 
@@ -415,6 +419,7 @@ export function calculateAndSelectPreviewB313Wall({
       weldStrengthReductionW: normalizedW,
       coefficientY: normalizedY,
       corrosionAllowance: normalizedCorrosion,
+      ...B313_PREVIEW_UNMODELLED_ALLOWANCES_MM,
       negativeMillTolerance: {
         basis: 'percent',
         value: B313_PREVIEW_NEGATIVE_MILL_TOLERANCE_PCT,
@@ -425,6 +430,9 @@ export function calculateAndSelectPreviewB313Wall({
       outsideDiameter: 'mm',
       allowableStress: String(stressUnit),
       corrosionAllowance: 'mm',
+      mechanicalAllowance: 'mm',
+      erosionAllowance: 'mm',
+      otherAllowance: 'mm',
     },
     options: { includeEvidence: true },
   });
