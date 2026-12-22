@@ -21,9 +21,10 @@ import { handleChoiceInput } from './engineering-console-choice-field.js';
 import { dropPickedLofSource, handleMainLineLofClick } from './engineering-console-main-line-lof-control.js';
 import { loadPipingClassMaster } from './engineering-console-piping-class-control.js';
 import { readFluidSelection } from './engineering-console-fluid-control.js';
+import { handleModulusImportAction } from './engineering-console-modulus-control.js';
 
 // Pickers whose choices survive a redraw of the page.
-const REMEMBERED_PICKERS = Object.freeze(['b313Material', 'pipingClass', 'weightComponent', 'fluid', 'boltThread']);
+const REMEMBERED_PICKERS = Object.freeze(['b313Material', 'pipingClass', 'weightComponent', 'fluid', 'boltThread', 'elasticModulus']);
 
 function readCatalogSelection(role, groupEl) {
   if (!groupEl) return {};
@@ -38,6 +39,7 @@ function readCatalogSelection(role, groupEl) {
   if (role === 'ug28Material' || role === 'greFlange' || role === 'nc3658Joint' || role === 'equipLayout') return { presetId: rawOpt };
   if (role === 'orifice') return { orificeLetter: rawOpt };
   if (role === 'fluid') return readFluidSelection(val);
+  if (role === 'elasticModulus') return { modulusMaterial: val('modulusMaterial'), modulusTemperatureC: val('modulusTemperatureC').trim() };
   if (role === 'boltThread') return { boltThread: val('boltThread'), boltGrade: val('boltGrade') };
   if (role === 'ug44Flange') {
     const [pressureClass, nps] = rawOpt.split('|');
@@ -113,6 +115,7 @@ export function handleEnhancedConsoleClick(actionEl, { state, definition, contai
     loadPipingClassMaster().then((r) => { state.pipingClassStatus = r.ok ? null : r.message; render(); });
     return true;
   }
+  if (handleModulusImportAction(action, { state, render })) return true;
   if (handleMainLineLofClick(actionEl, { state, definition, render })) return true;
   if (action === 'apply-starter-seed') { applyStarterSeedToState(state, definition); render(); return true; }
   if (action === 'apply-catalog') {
@@ -161,7 +164,7 @@ function handleCatalogParamInput(target, { state, eventType, render }) {
   const role = groupEl.dataset.catalogGroup;
   if (eventType === 'change') {
     state.catalogSelections = { ...(state.catalogSelections ?? {}), [role]: readCatalogSelection(role, groupEl) };
-    if (['materialId', 'pipingClass', 'target', 'typeDesc', 'rating', 'fluid'].includes(target.dataset.catalogParam)) render?.();
+    if (['materialId', 'pipingClass', 'target', 'typeDesc', 'rating', 'fluid', 'modulusMaterial'].includes(target.dataset.catalogParam)) render?.();
   }
   return true;
 }

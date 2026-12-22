@@ -7,6 +7,7 @@ import { renderMainLineLofControl } from './engineering-console-main-line-lof-co
 import { renderPipingClassControl } from './engineering-console-piping-class-control.js';
 import { renderFluidControl } from './engineering-console-fluid-control.js';
 import { renderBoltThreadControl } from './engineering-console-bolt-control.js';
+import { ensureModulusImportRestored, renderModulusControl } from './engineering-console-modulus-control.js';
 import { renderWeightComponentControl } from './engineering-console-weight-control.js';
 
 const CATEGORY_ORDER = Object.freeze(['ALL', 'PIPE', 'RELIEF', 'EQUIP', 'FLANGE', 'VIB', 'HAZARD', 'SUPPORT', 'ESTIMATION']);
@@ -98,6 +99,7 @@ function genericOptionControl(sel) {
 function renderSelectorGroup(sel, state) {
   if (sel.key === 'pipingClass') return renderPipingClassControl(sel, state);
   if (sel.key === 'fluid') return renderFluidControl(sel, state);
+  if (sel.key === 'elasticModulus') return renderModulusControl(sel, state);
   if (sel.key === 'boltThread') return renderBoltThreadControl(sel, state);
   if (sel.key === 'weightComponent') return renderWeightComponentControl(sel);
   if (sel.sizes) return sizeScheduleControls(sel.key, sel.label, sel.sizes);
@@ -121,6 +123,7 @@ function renderBenchmarkPicker(definitionId, validationReport) {
 }
 
 export function renderPrefillBar(definition, state, validationEntry = null) {
+  ensureModulusImportRestored();
   const selectors = listCatalogSelectors(definition.id, state?.catalogSelections ?? {});
   const seed = getStarterSeedForDefinition(definition.id);
   if (!selectors.length && !seed && !validationEntry) return '';
