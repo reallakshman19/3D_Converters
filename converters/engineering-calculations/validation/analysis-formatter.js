@@ -208,6 +208,25 @@ function mechanicalAnalysis(o = {}, i = {}) {
   ];
 }
 
+const STROUHAL_FORMULAS = Object.freeze({
+  S1: 'S = S1 = 0.420 (d/D)^0.316 (v/c)^-0.083 (Re/1e6)^-0.065',
+  EQUAL_BORES_2_S1: 'd/D = 1: S = 2 S1, S1 = 0.420 (v/c)^-0.083 (Re/1e6)^-0.065',
+  RE_ABOVE_1_6E7: 'Re above 1.6e7: S = 0.467 (d/D)^0.316',
+});
+
+function deadlegAnalysis(o = {}, i = {}) {
+  const gate = step('Critical sidebranch diameter', `1000 (400 / (pi rho v2))^0.5, rho v2 = ${fmtVal(o.rhoV2Pa)} Pa`, o.criticalBranchDiameterMm, 'mm');
+  if (!i.diameterGatePassed) return [gate, step('Flowchart T2-4', 'Sidebranch bore below the critical diameter', o.lof, 'LOF')];
+  return [
+    gate,
+    step('Reynolds number', 'rho v D / mu, D = main line bore', o.reynolds, ''),
+    step('Sound speed', i.soundSpeedSource ?? '', o.speedOfSoundMs, 'm/s'),
+    step('Strouhal number', STROUHAL_FORMULAS[i.strouhalRule] ?? '', o.strouhal, ''),
+    step('Fv / Fs', 'Fv = 1000 S v / d; Fs = 0.206 c / L', `${fmtVal(o.excitationHz)} Hz / ${fmtVal(o.naturalHz)} Hz = ${fmtVal(o.frequencyRatio)}`, ''),
+    step('Flowchart T2-4', 'Fv / Fs of 1 or more: LOF 1.0, otherwise 0.29', o.lof, 'LOF'),
+  ];
+}
+
 const ANALYZERS = Object.freeze({
   'PIPE.BRANCH.REINFORCEMENT': (o, i) => branchAnalysis(o, i),
   'PIPE.EXTERNAL_PRESSURE.CHECK': (o, i) => externalPressureAnalysis(o, i),
@@ -226,6 +245,7 @@ const ANALYZERS = Object.freeze({
   'HAZARD.BLAST.SCREENING': (o, i) => blastAnalysis(o, i),
   'VIB.CAVITATION.FLASHING': (o, i) => cavitationAnalysis(o, i),
   'VIB.MECHANICAL.EXCITATION': (o, i) => mechanicalAnalysis(o, i),
+  'VIB.DEADLEG.PULSATION': (o, i) => deadlegAnalysis(o, i),
 });
 
 export function buildCaseLedgerDetails(calculationId, testCase, result) {

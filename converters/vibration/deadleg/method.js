@@ -19,7 +19,11 @@ function validatedInput(input) {
   return Object.freeze(value);
 }
 
-function strouhalNumber(input, reynolds) {
+export function criticalBranchDiameterMm(rhoV2Pa) {
+  return 1000 * Math.sqrt(400 / (Math.PI * rhoV2Pa));
+}
+
+export function deadlegStrouhalNumber(input, reynolds) {
   const diameterRatio = input.branchInsideDiameterMm / input.mainInsideDiameterMm;
   if (reynolds > 1.6e7) return 0.467 * diameterRatio ** 0.316;
   const s1 = 0.420
@@ -31,13 +35,13 @@ function strouhalNumber(input, reynolds) {
 
 export function calculateDeadlegStandard(inputValue = {}) {
   const input = validatedInput(inputValue);
-  const criticalBranchDiameterMm = 1000 * Math.sqrt(400 / (Math.PI * input.rhoV2Pa));
-  if (input.branchInsideDiameterMm < criticalBranchDiameterMm) {
+  const criticalDiameterMm = criticalBranchDiameterMm(input.rhoV2Pa);
+  if (input.branchInsideDiameterMm < criticalDiameterMm) {
     return Object.freeze({
       methodId: DEADLEG_STANDARD_METHOD_ID,
       qualificationState: 'BENCHMARK_ONLY',
       engineeringAuthority: 'NONE',
-      criticalBranchDiameterMm,
+      criticalBranchDiameterMm: criticalDiameterMm,
       diameterGatePassed: false,
       lof: 0.2,
       advanced: null,
@@ -46,7 +50,7 @@ export function calculateDeadlegStandard(inputValue = {}) {
 
   const reynolds = input.densityKgM3 * input.velocityMS
     * (input.mainInsideDiameterMm / 1000) / input.dynamicViscosityPaS;
-  const strouhal = strouhalNumber(input, reynolds);
+  const strouhal = deadlegStrouhalNumber(input, reynolds);
   const excitationFrequencyHz = 1000 * strouhal * input.velocityMS / input.branchInsideDiameterMm;
   const acousticNaturalFrequencyHz = 0.206 * input.speedOfSoundMS / input.branchLengthM;
   const frequencyRatio = excitationFrequencyHz / acousticNaturalFrequencyHz;
@@ -54,7 +58,7 @@ export function calculateDeadlegStandard(inputValue = {}) {
     methodId: DEADLEG_STANDARD_METHOD_ID,
     qualificationState: 'BENCHMARK_ONLY',
     engineeringAuthority: 'NONE',
-    criticalBranchDiameterMm,
+    criticalBranchDiameterMm: criticalDiameterMm,
     diameterGatePassed: true,
     reynolds,
     strouhal,

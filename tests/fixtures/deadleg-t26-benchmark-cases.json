@@ -1,0 +1,443 @@
+{
+  "schema": "DeadlegT26BenchmarkCases.v1",
+  "sources": {
+    "eiExample": "EI AVIFF Guidelines 2nd Edition (2008), D.2.2 Flow Induced Pulsation, printed pp. 180 to 183, reallakshman19/Common at 1b31aeb9",
+    "eiFlowchart": "EI AVIFF Guidelines 2nd Edition (2008), T2.6 and Flowchart T2-4, printed pp. 57 and 58; Appendix B.4, B.8.1 and B.9, printed pp. 157 and 158, reallakshman19/Common at 1b31aeb9",
+    "veridian": "Energy-Institute-AVIFF---Worked-Examples.eit lines 4, 7 and 8, fip and fip_data, git blob aaf3afe2, reallakshman19/Common at 1b31aeb9"
+  },
+  "toleranceBasis": "Published values: half a unit in the last printed digit. Sidebranch 2 needs more on S and Fv, because EI prints its inputs to two or three figures (43 mm, 92 mm, 36.0 m/s): 0.14 % on Fv, 0.001 on S. Hand values: worked with 30-digit arithmetic outside the app and kept to 12 figures.",
+  "published": [
+    {
+      "id": "EI_D22_RECYCLE_LINE",
+      "label": "EI D.2.2 sidebranch 1: 8 in recycle line off the 8 in compressor discharge",
+      "locator": "D.2.2, printed pp. 180 to 183. v = (printed rho v2 5191 / rho 62)^0.5. Te = 136.7 + 273 K, which is what the printed sound speed follows from.",
+      "inputs": {
+        "fluidPhase": "GAS",
+        "sidebranchGeometry": "SINGLE_LINE_TO_CLOSED_END",
+        "mainInsideDiameterMm": 183,
+        "branchInsideDiameterMm": 183,
+        "branchLengthM": 5.1,
+        "gasDensityKgM3": 62,
+        "flowBasis": "VELOCITY",
+        "meanVelocityMs": 9.15018067863,
+        "dynamicViscosityPaS": 2e-05,
+        "soundSpeedBasis": "FROM_GAS_DATA_EI_B8",
+        "gas": "OTHER",
+        "molecularWeight": 21.75,
+        "specificHeatRatio": 1.33,
+        "gasTemperatureK": 409.7
+      },
+      "expected": {
+        "criticalBranchDiameterMm": 157,
+        "reynolds": 5190000.0,
+        "speedOfSoundMs": 456.4,
+        "strouhal": 1.044,
+        "excitationHz": 52.2,
+        "naturalHz": 18.4,
+        "frequencyRatio": 2.83,
+        "lof": 1
+      },
+      "tolerance": {
+        "criticalBranchDiameterMm": 0.0032,
+        "reynolds": 0.001,
+        "speedOfSoundMs": 0.00011,
+        "strouhal": 0.0005,
+        "excitationHz": 0.001,
+        "naturalHz": 0.0028,
+        "frequencyRatio": 0.0018
+      }
+    },
+    {
+      "id": "EI_D22_PSV_BYPASS_UPSTREAM",
+      "label": "EI D.2.2 sidebranch 2: 2 in PSV bypass off the 4 in relief line",
+      "locator": "D.2.2, printed pp. 180 to 183. v = (printed rho v2 80203 / rho 62)^0.5. Te = 136.7 + 273 K, which is what the printed sound speed follows from.",
+      "inputs": {
+        "fluidPhase": "GAS",
+        "sidebranchGeometry": "SINGLE_LINE_TO_CLOSED_END",
+        "mainInsideDiameterMm": 92,
+        "branchInsideDiameterMm": 43,
+        "branchLengthM": 0.3,
+        "gasDensityKgM3": 62,
+        "flowBasis": "VELOCITY",
+        "meanVelocityMs": 35.9666063758,
+        "dynamicViscosityPaS": 2e-05,
+        "soundSpeedBasis": "FROM_GAS_DATA_EI_B8",
+        "gas": "OTHER",
+        "molecularWeight": 21.75,
+        "specificHeatRatio": 1.33,
+        "gasTemperatureK": 409.7
+      },
+      "expected": {
+        "criticalBranchDiameterMm": 40,
+        "reynolds": 10300000.0,
+        "speedOfSoundMs": 456.4,
+        "strouhal": 0.35,
+        "excitationHz": 293.4,
+        "naturalHz": 313.4,
+        "frequencyRatio": 0.94,
+        "lof": 0.29
+      },
+      "tolerance": {
+        "criticalBranchDiameterMm": 0.0125,
+        "reynolds": 0.0049,
+        "speedOfSoundMs": 0.00011,
+        "strouhal": 0.001,
+        "excitationHz": 0.0014,
+        "naturalHz": 0.00016,
+        "frequencyRatio": 0.005
+      }
+    },
+    {
+      "id": "EI_D22_PSV_BYPASS_DOWNSTREAM",
+      "label": "EI D.2.2 sidebranch 3: 2 in PSV bypass off the 6 in relief line",
+      "locator": "D.2.2, printed pp. 180 to 183. v = (printed rho v2 158823 / rho 4)^0.5. Te = 88.0 + 273 K, which is what the printed sound speed follows from.",
+      "inputs": {
+        "fluidPhase": "GAS",
+        "sidebranchGeometry": "SINGLE_LINE_TO_CLOSED_END",
+        "mainInsideDiameterMm": 154,
+        "branchInsideDiameterMm": 49,
+        "branchLengthM": 1.1,
+        "gasDensityKgM3": 4,
+        "flowBasis": "VELOCITY",
+        "meanVelocityMs": 199.263017141,
+        "dynamicViscosityPaS": 1e-05,
+        "soundSpeedBasis": "FROM_GAS_DATA_EI_B8",
+        "gas": "OTHER",
+        "molecularWeight": 21.75,
+        "specificHeatRatio": 1.33,
+        "gasTemperatureK": 361.0
+      },
+      "expected": {
+        "criticalBranchDiameterMm": 28,
+        "reynolds": 12300000.0,
+        "speedOfSoundMs": 428.4,
+        "strouhal": 0.265,
+        "excitationHz": 1076.8,
+        "naturalHz": 80.2,
+        "frequencyRatio": 13.42,
+        "lof": 1
+      },
+      "tolerance": {
+        "criticalBranchDiameterMm": 0.018,
+        "reynolds": 0.0041,
+        "speedOfSoundMs": 0.00012,
+        "strouhal": 0.0005,
+        "excitationHz": 5e-05,
+        "naturalHz": 0.00063,
+        "frequencyRatio": 0.00038
+      }
+    },
+    {
+      "id": "EI_D22_COOLER_SUPPLY_DCRIT",
+      "label": "EI D.2.2 step 1: critical diameter for the 14 in supply to the cooler",
+      "locator": "D.2.2 step 1, printed p. 180: rho v2 1909, dcrit 258 mm. The 154 mm recycle line is below it (printed p. 181); LOF 0.2 is then read from Flowchart T2-4.",
+      "inputs": {
+        "fluidPhase": "GAS",
+        "sidebranchGeometry": "SINGLE_LINE_TO_CLOSED_END",
+        "mainInsideDiameterMm": 336.55,
+        "branchInsideDiameterMm": 154,
+        "gasDensityKgM3": 18,
+        "flowBasis": "VELOCITY",
+        "meanVelocityMs": 10.2983278039
+      },
+      "expected": {
+        "criticalBranchDiameterMm": 258,
+        "lof": 0.2
+      },
+      "tolerance": {
+        "criticalBranchDiameterMm": 0.002
+      }
+    }
+  ],
+  "veridian": [
+    {
+      "id": "VERIDIAN_LINE_4",
+      "label": "Veridian line 4: 8 in recycle line",
+      "locator": "fip 1.00. Inputs as stored: main line 219.075 x 18.263 mm, sidebranch bore 182.55 mm, 53482 kg/h.",
+      "inputs": {
+        "fluidPhase": "GAS",
+        "sidebranchGeometry": "SINGLE_LINE_TO_CLOSED_END",
+        "mainInsideDiameterMm": 182.549,
+        "branchInsideDiameterMm": 182.55,
+        "branchLengthM": 5.1,
+        "gasDensityKgM3": 62,
+        "flowBasis": "MASS_FLOW",
+        "massFlowKgS": 53482,
+        "dynamicViscosityPaS": 2e-05,
+        "soundSpeedBasis": "ENTERED",
+        "speedOfSoundMs": 456.4
+      },
+      "inputUnits": {
+        "massFlowKgS": "kg/h"
+      },
+      "expected": {
+        "lof": 1
+      }
+    },
+    {
+      "id": "VERIDIAN_LINE_8",
+      "label": "Veridian line 8: 2 in PSV bypass off the 6 in relief line",
+      "locator": "fip 1.00. Inputs as stored: main line 168.275 x 7.112 mm, sidebranch bore 49.25 mm, 53482 kg/h.",
+      "inputs": {
+        "fluidPhase": "GAS",
+        "sidebranchGeometry": "SINGLE_LINE_TO_CLOSED_END",
+        "mainInsideDiameterMm": 154.051,
+        "branchInsideDiameterMm": 49.25,
+        "branchLengthM": 1.1,
+        "gasDensityKgM3": 4,
+        "flowBasis": "MASS_FLOW",
+        "massFlowKgS": 53482,
+        "dynamicViscosityPaS": 1e-05,
+        "soundSpeedBasis": "ENTERED",
+        "speedOfSoundMs": 428.4
+      },
+      "inputUnits": {
+        "massFlowKgS": "kg/h"
+      },
+      "expected": {
+        "lof": 1
+      }
+    }
+  ],
+  "veridianDisagreement": {
+    "id": "VERIDIAN_LINE_7",
+    "label": "Veridian line 7: 2 in PSV bypass off the 4 in relief line",
+    "locator": "Not a benchmark case. Veridian stores fip 1.00. EI prints Fv/Fs 0.94 and LOF 0.29 for this same sidebranch (D.2.2, printed p. 183), and the stored inputs also give 0.94. The file does not show how 1.00 was reached; it also stores a throat edge radius, which T2.6 does not use. EI is followed.",
+    "inputs": {
+      "fluidPhase": "GAS",
+      "sidebranchGeometry": "SINGLE_LINE_TO_CLOSED_END",
+      "mainInsideDiameterMm": 92.05,
+      "branchInsideDiameterMm": 42.85,
+      "branchLengthM": 0.3,
+      "gasDensityKgM3": 62,
+      "flowBasis": "MASS_FLOW",
+      "massFlowKgS": 53482,
+      "dynamicViscosityPaS": 2e-05,
+      "soundSpeedBasis": "ENTERED",
+      "speedOfSoundMs": 456.4
+    },
+    "inputUnits": {
+      "massFlowKgS": "kg/h"
+    },
+    "expected": {
+      "lof": 0.29
+    },
+    "veridianLof": 1.0
+  },
+  "hand": [
+    {
+      "id": "HAND_HIGH_REYNOLDS",
+      "label": "Hand: Re 2.25e7, above the 1.6e7 switch",
+      "working": "Re = 50 x 30 x 0.3 / 2e-5 = 2.25e7 > 1.6e7, so S = 0.467 (150/300)^0.316.",
+      "inputs": {
+        "fluidPhase": "GAS",
+        "sidebranchGeometry": "SINGLE_LINE_TO_CLOSED_END",
+        "mainInsideDiameterMm": 300,
+        "branchInsideDiameterMm": 150,
+        "branchLengthM": 2,
+        "gasDensityKgM3": 50,
+        "flowBasis": "VELOCITY",
+        "meanVelocityMs": 30,
+        "dynamicViscosityPaS": 2e-05,
+        "soundSpeedBasis": "ENTERED",
+        "speedOfSoundMs": 400
+      },
+      "expected": {
+        "criticalBranchDiameterMm": 53.1923040535,
+        "reynolds": 22500000.0,
+        "strouhal": 0.375138296486,
+        "excitationHz": 75.0276592971,
+        "naturalHz": 41.2,
+        "frequencyRatio": 1.82105969168,
+        "lof": 1
+      }
+    },
+    {
+      "id": "HAND_HIGH_RE_EQUAL_BORES",
+      "label": "Hand: equal bores above Re 1.6e7, S is not doubled",
+      "working": "Re = 2.25e7, so S = 0.467 x 1^0.316 = 0.467. The flowchart has no doubling on this path. Doubled, the ratio would pass 1.",
+      "inputs": {
+        "fluidPhase": "GAS",
+        "sidebranchGeometry": "SINGLE_LINE_TO_CLOSED_END",
+        "mainInsideDiameterMm": 300,
+        "branchInsideDiameterMm": 300,
+        "branchLengthM": 1.5,
+        "gasDensityKgM3": 50,
+        "flowBasis": "VELOCITY",
+        "meanVelocityMs": 30,
+        "dynamicViscosityPaS": 2e-05,
+        "soundSpeedBasis": "ENTERED",
+        "speedOfSoundMs": 400
+      },
+      "expected": {
+        "criticalBranchDiameterMm": 53.1923040535,
+        "reynolds": 22500000.0,
+        "strouhal": 0.467,
+        "excitationHz": 46.7,
+        "naturalHz": 54.9333333333,
+        "frequencyRatio": 0.850121359223,
+        "lof": 0.29
+      }
+    },
+    {
+      "id": "HAND_REYNOLDS_AT_SWITCH",
+      "label": "Hand: Re exactly 1.6e7 stays on the S1 path",
+      "working": "Re = 40 x 20 x 0.4 / 2e-5 = 1.6e7, which is not above 1.6e7, so S = S1.",
+      "inputs": {
+        "fluidPhase": "GAS",
+        "sidebranchGeometry": "SINGLE_LINE_TO_CLOSED_END",
+        "mainInsideDiameterMm": 400,
+        "branchInsideDiameterMm": 200,
+        "branchLengthM": 4,
+        "gasDensityKgM3": 40,
+        "flowBasis": "VELOCITY",
+        "meanVelocityMs": 20,
+        "dynamicViscosityPaS": 2e-05,
+        "soundSpeedBasis": "ENTERED",
+        "speedOfSoundMs": 400
+      },
+      "expected": {
+        "criticalBranchDiameterMm": 89.2062058076,
+        "reynolds": 16000000.0,
+        "strouhal": 0.361277988767,
+        "excitationHz": 36.1277988767,
+        "naturalHz": 20.6,
+        "frequencyRatio": 1.7537766445,
+        "lof": 1
+      }
+    },
+    {
+      "id": "HAND_EQUAL_BORES",
+      "label": "Hand: equal bores, S is doubled",
+      "working": "dint / Dint = 1, so S = 2 S1.",
+      "inputs": {
+        "fluidPhase": "GAS",
+        "sidebranchGeometry": "SINGLE_LINE_TO_CLOSED_END",
+        "mainInsideDiameterMm": 200,
+        "branchInsideDiameterMm": 200,
+        "branchLengthM": 1.2,
+        "gasDensityKgM3": 10,
+        "flowBasis": "VELOCITY",
+        "meanVelocityMs": 20,
+        "dynamicViscosityPaS": 1.5e-05,
+        "soundSpeedBasis": "ENTERED",
+        "speedOfSoundMs": 340
+      },
+      "expected": {
+        "criticalBranchDiameterMm": 178.412411615,
+        "reynolds": 2666666.66667,
+        "strouhal": 0.997053767652,
+        "excitationHz": 99.7053767652,
+        "naturalHz": 58.3666666667,
+        "frequencyRatio": 1.70825888233,
+        "lof": 1
+      }
+    },
+    {
+      "id": "HAND_BORES_NEARLY_EQUAL",
+      "label": "Hand: bores 200 and 196 mm, S is not doubled",
+      "working": "dint / Dint = 0.98, so S = S1 as printed. Doubled, the ratio would be 1.73, so the app flags it.",
+      "inputs": {
+        "fluidPhase": "GAS",
+        "sidebranchGeometry": "SINGLE_LINE_TO_CLOSED_END",
+        "mainInsideDiameterMm": 200,
+        "branchInsideDiameterMm": 196,
+        "branchLengthM": 1.2,
+        "gasDensityKgM3": 10,
+        "flowBasis": "VELOCITY",
+        "meanVelocityMs": 20,
+        "dynamicViscosityPaS": 1.5e-05,
+        "soundSpeedBasis": "ENTERED",
+        "speedOfSoundMs": 340
+      },
+      "expected": {
+        "criticalBranchDiameterMm": 178.412411615,
+        "reynolds": 2666666.66667,
+        "strouhal": 0.495354397963,
+        "excitationHz": 50.5463671391,
+        "naturalHz": 58.3666666667,
+        "frequencyRatio": 0.86601428565,
+        "lof": 0.29
+      }
+    },
+    {
+      "id": "HAND_STEAM_GAS_DATA",
+      "label": "Hand: steam, sound speed from the gas data",
+      "working": "c = sqrt(1.3 x 8314 x 500 / 18.0), with Mw 18.0 from EI B.4.",
+      "inputs": {
+        "fluidPhase": "GAS",
+        "sidebranchGeometry": "SINGLE_LINE_TO_CLOSED_END",
+        "mainInsideDiameterMm": 150,
+        "branchInsideDiameterMm": 80,
+        "branchLengthM": 0.8,
+        "gasDensityKgM3": 10,
+        "flowBasis": "VELOCITY",
+        "meanVelocityMs": 60,
+        "dynamicViscosityPaS": 2e-05,
+        "soundSpeedBasis": "FROM_GAS_DATA_EI_B8",
+        "gas": "STEAM",
+        "specificHeatRatio": 1.3,
+        "gasTemperatureK": 500
+      },
+      "expected": {
+        "criticalBranchDiameterMm": 59.4708038718,
+        "reynolds": 4500000.0,
+        "strouhal": 0.375188685036,
+        "excitationHz": 281.391513777,
+        "naturalHz": 141.092090814,
+        "frequencyRatio": 1.99438191151,
+        "lof": 1,
+        "speedOfSoundMs": 547.930449763
+      }
+    },
+    {
+      "id": "HAND_MASS_FLOW",
+      "label": "Hand: flow given as 144000 kg/h",
+      "working": "v = 40 / (30 x pi/4 x 0.25^2) m/s.",
+      "inputs": {
+        "fluidPhase": "GAS",
+        "sidebranchGeometry": "SINGLE_LINE_TO_CLOSED_END",
+        "mainInsideDiameterMm": 250,
+        "branchInsideDiameterMm": 100,
+        "branchLengthM": 0.5,
+        "gasDensityKgM3": 30,
+        "flowBasis": "MASS_FLOW",
+        "dynamicViscosityPaS": 2e-05,
+        "soundSpeedBasis": "ENTERED",
+        "speedOfSoundMs": 410,
+        "massFlowKgS": 144000
+      },
+      "expected": {
+        "criticalBranchDiameterMm": 75.8447622092,
+        "reynolds": 10185916.3579,
+        "strouhal": 0.338705218028,
+        "excitationHz": 92.0006138883,
+        "naturalHz": 168.92,
+        "frequencyRatio": 0.544640148522,
+        "lof": 0.29,
+        "velocityMs": 27.162443621
+      },
+      "inputUnits": {
+        "massFlowKgS": "kg/h"
+      }
+    },
+    {
+      "id": "HAND_BELOW_CRITICAL_DIAMETER",
+      "label": "Hand: sidebranch below the critical diameter, only the gate data entered",
+      "working": "rho v2 = 20 x 10^2 = 2000; dcrit = 1000 (400 / (2000 pi))^0.5 = 252.3 mm > 150 mm, so LOF 0.2. Length, viscosity and sound speed are not needed.",
+      "inputs": {
+        "fluidPhase": "GAS",
+        "sidebranchGeometry": "SINGLE_LINE_TO_CLOSED_END",
+        "mainInsideDiameterMm": 300,
+        "branchInsideDiameterMm": 150,
+        "gasDensityKgM3": 20,
+        "flowBasis": "VELOCITY",
+        "meanVelocityMs": 10
+      },
+      "expected": {
+        "criticalBranchDiameterMm": 252.313252202,
+        "lof": 0.2
+      }
+    }
+  ]
+}
