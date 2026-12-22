@@ -25,7 +25,18 @@ No kernel, factor, default, unit or export changed.
 | Other red checks on the PR | Same as on PR 507 |
 | Validation suites and records for the six B31.3, bolt and weight calcs | NOT_RUN: none exist (see below) |
 
-In the browser run, cdn.sheetjs.com is blocked here, so the AIV page was given the npm `xlsx` 0.18.5 module in its place. The bolt and weight pages have no picker yet, so their values were typed.
+In the browser run, cdn.sheetjs.com is blocked here, so the AIV page was given the npm `xlsx` 0.18.5 module in its place. The bolt pages have no picker yet and the weight page had none at that time, so their values were typed.
+
+## After merging main (7886f18)
+| Check | Result |
+| --- | --- |
+| tests/engineering-pipe-bolt-weight-drawings.test.mjs | PASS 18/18 |
+| Engineering, vibration, bolt, weight, hazard and app tests, against main 7886f18 | Same 87 failures as main, none new |
+| Headless Chromium on the top of the stack (PR 512) | PASS, no page errors |
+
+Main made the four B31.3 allowances required. The drawing used to add up the ones entered, as if a blank were 0; it now shows "c = ?" and "Incomplete" until all four are entered. A new test covers it. The screenshots further down were taken before the merge; these two after it:
+![B31.3 with blank allowances](evidence/PR509-r95/b313-blank-allowance-after-main.png)
+![Weight page filled by the picker](evidence/PR509-r95/weight-picker-after-main.png)
 
 ## Screenshots
 B31.3 thickness, NPS 6 Sch 40 and A106 B picked:
@@ -45,7 +56,7 @@ Empirical weight:
 
 ## Data gaps on these pages
 - Bolts: size, thread geometry and grade stresses (R9.6, another agent); nut factors and friction coefficients have no named source in the repo.
-- Empirical weight: component type, rating and size are typed on this branch. PR 508 (R4.3, another agent) adds their dropdowns; it is also based on PR 507 and shares only `.backups/log.json` with this PR.
+- Empirical weight: type, rating and size now come from the picker of PR 508, merged in from main.
 - B31.3: the four allowances are required on main (owner decision, 21 Dec). The drawing shows "c = ?" and "Incomplete" until all four are entered.
 
 ## For the owner

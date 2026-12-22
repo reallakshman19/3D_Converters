@@ -25,6 +25,13 @@ EI T3.1 needs the main-line assessment LOF, the highest of all the main-line mec
 
 The FIT hook cannot run in Node here (its page module needs xlsx), so the test checks the line in the source and the browser run exercises it. cdn.sheetjs.com is blocked here, so the browser used the npm `xlsx` 0.18.5 module in its place.
 
+## After merging main (7886f18)
+| Check | Result |
+| --- | --- |
+| tests/engineering-sbc-main-line-lof.test.mjs | PASS 12/12 |
+| Engineering, vibration, bolt, weight, hazard and app tests, against main 7886f18 | Same 87 failures as main, none new |
+| Headless Chromium on the top of the stack (PR 512): FIT and AIV run, AIV picked, SBC calculated | PASS, LOF 0.412, no page errors |
+
 ## Screenshots
 ![SBC page with a pick applied](evidence/PR510-r97/sbc-page.png)
 ![SBC result](evidence/PR510-r97/sbc-result.png)
