@@ -38,7 +38,7 @@ function readCatalogSelection(role, groupEl) {
   if (role === 'ug28Material' || role === 'greFlange' || role === 'nc3658Joint' || role === 'equipLayout') return { presetId: rawOpt };
   if (role === 'orifice') return { orificeLetter: rawOpt };
   if (role === 'fluid') return readFluidSelection(val);
-  if (role === 'boltThread') return { boltThread: val('boltThread') };
+  if (role === 'boltThread') return { boltThread: val('boltThread'), boltGrade: val('boltGrade') };
   if (role === 'ug44Flange') {
     const [pressureClass, nps] = rawOpt.split('|');
     return { pressureClass: Number(pressureClass), nps: Number(nps) };

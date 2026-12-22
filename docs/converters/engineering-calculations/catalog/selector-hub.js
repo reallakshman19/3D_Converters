@@ -8,7 +8,7 @@ import { BOLT_CALC_IDS, boltThreadSelector, resolveBoltThreadPrefill } from './b
 import { WEIGHT_CALC_ID, resolveWeightComponentPrefill, weightComponentSelector } from './weight-component-prefill.js';
 
 export function listCatalogSelectors(calculationId, saved = {}) {
-  if (BOLT_CALC_IDS.includes(calculationId)) return [boltThreadSelector()];
+  if (BOLT_CALC_IDS.includes(calculationId)) return [boltThreadSelector(calculationId)];
   if (calculationId === WEIGHT_CALC_ID) return [weightComponentSelector(saved.weightComponent)];
   const own = [...listOwnSelectors(calculationId), ...(FLUID_CALC_IDS.includes(calculationId) ? [fluidSelector(calculationId)] : [])];
   return PIPING_CLASS_CALC_IDS.includes(calculationId) ? [pipingClassSelector(calculationId), ...own] : own;
