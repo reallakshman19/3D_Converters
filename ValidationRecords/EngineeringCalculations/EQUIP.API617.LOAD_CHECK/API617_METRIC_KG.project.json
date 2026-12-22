@@ -1,0 +1,182 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "EQUIP.API617.LOAD_CHECK",
+  "caseId": "API617_METRIC_KG",
+  "label": "API 617 calculation spread sheet (kg units, NEMA × f = 6)",
+  "basis": "WORKBOOK",
+  "source": {
+    "label": "API 617 calculation spread sheet.xls",
+    "detail": "CRF-4-1, Stress tool box/API 617. 4 nozzles in kg units, NEMA multiplier f = 6.",
+    "url": null
+  },
+  "note": "f = 6 on NEMA equals 6 / 1.85 on API 617; the workbook kg constants differ from 54.1, 16.1 … by up to 0.34 %.",
+  "request": {
+    "inputs": {
+      "modelVerticalAxis": "Y",
+      "equipmentCenterlineAxis": "+X",
+      "allowableMultiplier": 3.243243243243243,
+      "nozzles": [
+        {
+          "id": "S1",
+          "nominalDiameterMm": 300,
+          "positionMm": [
+            0,
+            0,
+            0
+          ],
+          "forceN": [
+            20,
+            127,
+            -93
+          ],
+          "momentNm": [
+            46,
+            -74,
+            107
+          ]
+        },
+        {
+          "id": "D1",
+          "nominalDiameterMm": 200,
+          "positionMm": [
+            -313,
+            0,
+            380
+          ],
+          "forceN": [
+            19,
+            -10,
+            3
+          ],
+          "momentNm": [
+            85,
+            -30,
+            53
+          ]
+        },
+        {
+          "id": "S2",
+          "nominalDiameterMm": 200,
+          "positionMm": [
+            -537,
+            0,
+            0
+          ],
+          "forceN": [
+            185,
+            318,
+            -671
+          ],
+          "momentNm": [
+            -502,
+            19,
+            -234
+          ]
+        },
+        {
+          "id": "D2",
+          "nominalDiameterMm": 150,
+          "positionMm": [
+            -730,
+            0,
+            380
+          ],
+          "forceN": [
+            6,
+            24,
+            18
+          ],
+          "momentNm": [
+            -35,
+            -17,
+            61
+          ]
+        }
+      ]
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "S1 individual",
+      "unit": "% of limit",
+      "value": 0.7552019574070643,
+      "tolerance": 0.005,
+      "note": ""
+    },
+    {
+      "quantity": "D1 individual",
+      "unit": "% of limit",
+      "value": 0.3866989904266054,
+      "tolerance": 0.005,
+      "note": ""
+    },
+    {
+      "quantity": "S2 individual",
+      "unit": "% of limit",
+      "value": 3.903301888329491,
+      "tolerance": 0.005,
+      "note": ""
+    },
+    {
+      "quantity": "D2 individual",
+      "unit": "% of limit",
+      "value": 0.4160298996526971,
+      "tolerance": 0.005,
+      "note": ""
+    },
+    {
+      "quantity": "Combined component Fx",
+      "unit": "% of limit",
+      "value": 1.4705072505112669,
+      "tolerance": 0.005,
+      "note": ""
+    },
+    {
+      "quantity": "Combined component Fy",
+      "unit": "% of limit",
+      "value": 1.1672685288017228,
+      "tolerance": 0.005,
+      "note": ""
+    },
+    {
+      "quantity": "Combined component Fz",
+      "unit": "% of limit",
+      "value": 2.360551866725602,
+      "tolerance": 0.005,
+      "note": ""
+    },
+    {
+      "quantity": "Combined component Mx",
+      "unit": "% of limit",
+      "value": 1.7214859634289137,
+      "tolerance": 0.005,
+      "note": ""
+    },
+    {
+      "quantity": "Combined component My",
+      "unit": "% of limit",
+      "value": 3.6590571364173297,
+      "tolerance": 0.005,
+      "note": ""
+    },
+    {
+      "quantity": "Combined component Mz",
+      "unit": "% of limit",
+      "value": 1.6525753414805597,
+      "tolerance": 0.005,
+      "note": ""
+    },
+    {
+      "quantity": "Combined resultant",
+      "unit": "% of limit",
+      "value": 4.937571529716939,
+      "tolerance": 0.005,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

@@ -1,0 +1,1338 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title (EQUIP.API610.NOZZLE_LOADS API610_CRF_4 validation record) /Producer (3D_Converters validation records) >>
+endobj
+6 0 obj
+<< /Length 6051 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+374.02 817.89 Td
+(EQUIP.API610.NOZZLE_LOADS | API610_CRF_4) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(01 Inputs \227 CRF type 2 \(Side suction Side discharge\), NPS 3/4, factor 2) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 1) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 732.84 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 738.39 Td
+(Item) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+134 738.39 Td
+(Record) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 732.84 m 555.28 732.84 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 721.34 Td
+(Calculation) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 721.34 Td
+(API 610 pump nozzle loads \(Table 5\) \(EQUIP.API610.NOZZLE_LOADS\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 715.79 m 555.28 715.79 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 704.29 Td
+(Case) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 704.29 Td
+(API610_CRF_4 \227 CRF type 2 \(Side suction Side discharge\), NPS 3/4, factor 2) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 698.74 m 555.28 698.74 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 687.24 Td
+(Basis) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 687.24 Td
+(Reference code \(parity\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 681.69 m 555.28 681.69 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 670.19 Td
+(Source) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 670.19 Td
+(CRF-4-1 misc-calc API 610 kernel and master tables \227 Reference code, not an independent source: pump) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 659.14 Td
+(types 2, 3 and 5 in a Z-up model, factors 1 and 2 \(scripts/api610-crf-parity-fixture.mjs\).) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 653.59 m 555.28 653.59 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 642.09 Td
+(Status) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 642.09 Td
+(PASS \267 9 of 9 checks match) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 636.54 m 555.28 636.54 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 613.54 Td
+(Inputs as entered and as the engine uses them) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 588.79 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 594.34 Td
+(Field) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+234 594.34 Td
+(As entered) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+394 594.34 Td
+(Canonical \(SI\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 588.79 m 555.28 588.79 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 577.29 Td
+(Piping model vertical axis \(modelVerticalAxis\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 577.29 Td
+(Z) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 577.29 Td
+(Z) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 571.74 m 555.28 571.74 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 560.24 Td
+(Pump arrangement \(pumpArrangement\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 560.24 Td
+(HORIZONTAL) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 560.24 Td
+(HORIZONTAL) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 554.69 m 555.28 554.69 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 543.19 Td
+(Pump shaft axis in model axes \(horizontal) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 532.14 Td
+(pumps\) \(shaftAxis\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 543.19 Td
+(X) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 543.19 Td
+(X) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 526.59 m 555.28 526.59 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 515.09 Td
+(Allowable multiplier on API 610 Table 5) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 504.04 Td
+(\(allowableMultiplier\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 515.09 Td
+(2) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 515.09 Td
+(2) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 498.49 m 555.28 498.49 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 486.99 Td
+(Pump nozzles \(NPS, centerline axis, forces in N) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 475.94 Td
+(and moments in N\267m on the flange, model) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 464.89 Td
+(axes\) \(nozzles\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 486.99 Td
+(2 items: Suction, Discharge) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 486.99 Td
+(2 items: Suction, Discharge) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 459.34 m 555.28 459.34 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 436.34 Td
+(Illustration \(drawn from these inputs\)) Tj
+ET
+q
+1 1 1 rg
+0.58 0.64 0.72 RG
+1.43 w
+41.91 134.74 511.46 291.99 re B
+Q
+q
+0.89 0.91 0.94 rg
+0.01 0.41 0.63 RG
+2.1 w
+240.39 224.44 248.1 83.97 re B
+Q
+BT
+0.06 0.09 0.16 rg
+/F2 13.36 Tf
+260.88 197.72 Td
+(Allowable Factor \327 2 | 2 nozzle\(s\)) Tj
+ET
+q
+0.89 0.91 0.94 rg
+0.02 0.47 0.34 RG
+1.72 w
+255.65 308.41 26.72 30.54 re B
+Q
+q
+0.75 0.09 0.36 RG
+1.91 w
+269.01 377.11 m 269.01 342.76 l S
+Q
+q
+0.75 0.09 0.36 rg
+0.75 w
+269.01 342.76 m 266.11 348.77 l 271.92 348.77 l f
+Q
+BT
+0.02 0.47 0.34 rg
+/F2 13.36 Tf
+237.28 384.75 Td
+(Suction 3") Tj
+ET
+BT
+0.75 0.09 0.36 rg
+/F2 13.36 Tf
+246.4 283.6 Td
+(2707 N) Tj
+ET
+q
+0.89 0.91 0.94 rg
+0.02 0.47 0.34 RG
+1.72 w
+333.9 308.41 26.72 30.54 re B
+Q
+q
+0.75 0.09 0.36 RG
+1.91 w
+347.26 377.11 m 347.26 342.76 l S
+Q
+q
+0.75 0.09 0.36 rg
+0.75 w
+347.26 342.76 m 344.35 348.77 l 350.16 348.77 l f
+Q
+BT
+0.02 0.47 0.34 rg
+/F2 13.36 Tf
+307.35 384.75 Td
+(Discharge 4") Tj
+ET
+BT
+0.75 0.09 0.36 rg
+/F2 13.36 Tf
+324.65 283.6 Td
+(4342 N) Tj
+ET
+q
+0.02 0.47 0.34 RG
+2.1 w
+122.06 211.08 m 122.06 274.06 l S
+Q
+q
+0.01 0.41 0.63 rg
+0.75 w
+122.06 274.06 m 124.97 268.04 l 119.16 268.04 l f
+Q
+q
+0.01 0.41 0.63 RG
+2.1 w
+122.06 211.08 m 185.04 211.08 l S
+Q
+q
+0.01 0.41 0.63 rg
+0.75 w
+185.04 211.08 m 179.03 208.17 l 179.03 213.98 l f
+Q
+q
+0.71 0.33 0.04 RG
+1.91 w
+122.06 211.08 m 91.53 178.63 l S
+Q
+q
+0.71 0.33 0.04 rg
+0.75 w
+91.53 178.63 m 93.53 185 l 97.77 181.02 l f
+Q
+BT
+0.02 0.47 0.34 rg
+/F2 13.36 Tf
+129.7 268.33 Td
+(Vert: Z) Tj
+ET
+BT
+0.01 0.41 0.63 rg
+/F2 13.36 Tf
+190.77 206.31 Td
+(Shaft: X) Tj
+ET
+BT
+0.71 0.33 0.04 rg
+/F2 13.36 Tf
+64.81 155.73 Td
+(3D Global Frame) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 2337 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+374.02 817.89 Td
+(EQUIP.API610.NOZZLE_LOADS | API610_CRF_4) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(02 Calculation \227 CRF type 2 \(Side suction Side discharge\), NPS 3/4, factor 2) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 2) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9.5 Tf
+40 740.39 Td
+(Table 5 component and resultant allowables for top, side and end nozzles, checked against a published USC Table 5 and) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9.5 Tf
+40 727.57 Td
+(worked example, and against the CRF-4-1 kernel on 18 load runs.) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 705.24 Td
+(Calculation steps and intermediate values from the app) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 680.49 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 686.04 Td
+(Step or quantity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+214 686.04 Td
+(Formula) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+424 686.04 Td
+(App value) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 680.49 m 555.28 680.49 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 668.99 Td
+(Pump orientation & governing nozzle) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 668.99 Td
+(Max utilization across 2 nozzles) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 668.99 Td
+(Discharge \(MY\) u=1.505882) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 663.44 m 555.28 663.44 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 651.94 Td
+(Resultant forces / moments checked) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 651.94 Td
+(8 criteria/nozzle: FX, FY, FZ, FR, MX, MY, MZ, MR) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 651.94 Td
+(Exceeded Table 5 limit N / N\267m) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 646.39 m 555.28 646.39 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 623.39 Td
+(Tolerances) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+40 606.69 Td
+(Published table: 0.4 % forces, 1 % moments, 1.6 % FR/MR \(USC rounding\). Worked example: FR and MR 0.01 %, utilization) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+40 594.54 Td
+(ratios 1 %. CRF parity and hand cases: 1e-12.) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 7447 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+374.02 817.89 Td
+(EQUIP.API610.NOZZLE_LOADS | API610_CRF_4) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(03 Results \227 CRF type 2 \(Side suction Side discharge\), NPS 3/4, factor 2) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 3) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F2 10 Tf
+40 739.89 Td
+(9 of 9 checks match the independent source. Case status: PASS.) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 715.34 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 720.89 Td
+(Quantity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+194 720.89 Td
+(Unit) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+234 720.89 Td
+(Source value) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+304 720.89 Td
+(App value) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+374 720.89 Td
+(Difference) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+432 720.89 Td
+(Tolerance) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+482 720.89 Td
+(Status) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 715.34 m 555.28 715.34 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 703.84 Td
+(suction FR allowable) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 703.84 Td
+(N) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 703.84 Td
+(3850.143) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 703.84 Td
+(3850.143) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 703.84 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 703.84 Td
+(\261 1e-10 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 703.84 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 698.29 m 555.28 698.29 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 686.79 Td
+(suction MR allowable) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 686.79 Td
+(N\267m) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 686.79 Td
+(2562.655) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 686.79 Td
+(2562.655) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 686.79 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 686.79 Td
+(\261 1e-10 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 686.79 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 681.24 m 555.28 681.24 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 669.74 Td
+(suction FR demand) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 669.74 Td
+(N) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 669.74 Td
+(2707.079) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 669.74 Td
+(2707.079) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 669.74 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 669.74 Td
+(\261 1e-10 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 669.74 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 664.19 m 555.28 664.19 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 652.69 Td
+(suction MR demand) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 652.69 Td
+(N\267m) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 652.69 Td
+(1507.368) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 652.69 Td
+(1507.368) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 652.69 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 652.69 Td
+(\261 1e-10 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 652.69 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 647.14 m 555.28 647.14 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 635.64 Td
+(discharge FR allowable) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 635.64 Td
+(N) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 635.64 Td
+(5110.929) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 635.64 Td
+(5110.929) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 635.64 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 635.64 Td
+(\261 1e-10 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 635.64 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 630.09 m 555.28 630.09 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 618.59 Td
+(discharge MR allowable) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 618.59 Td
+(N\267m) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 618.59 Td
+(3595.163) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 618.59 Td
+(3595.163) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 618.59 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 618.59 Td
+(\261 1e-10 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 618.59 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 613.04 m 555.28 613.04 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 601.54 Td
+(discharge FR demand) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 601.54 Td
+(N) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 601.54 Td
+(4342.297) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 601.54 Td
+(4342.297) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 601.54 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 601.54 Td
+(\261 1e-10 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 601.54 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 595.99 m 555.28 595.99 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 584.49 Td
+(discharge MR demand) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 584.49 Td
+(N\267m) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 584.49 Td
+(2325.438) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 584.49 Td
+(2325.438) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 584.49 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 584.49 Td
+(\261 1e-10 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 584.49 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 578.94 m 555.28 578.94 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 567.44 Td
+(Overall pass \(CRF verdict\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 567.44 Td
+() Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 567.44 Td
+(false) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 567.44 Td
+(false) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 567.44 Td
+(match) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 567.44 Td
+(exact) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 567.44 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 561.89 m 555.28 561.89 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 538.89 Td
+(Covered by this calculation) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 522.19 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 522.19 Td
+(Table 5 rows for NPS 2 to 16, top / side / end nozzles) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 510.04 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 510.04 Td
+(FR and MR as root-sum-square of components) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 497.89 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 497.89 Td
+(Model-to-pump axis mapping \(Y-up and Z-up\)) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 485.74 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 485.74 Td
+(User-entered multiplier) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 463.59 Td
+(Not covered) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 446.89 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 446.89 Td
+(Annex F \(F.1.2 b and c\)) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 434.74 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 434.74 Td
+(Sizes outside NPS 2 to 16 \(refused\)) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 422.59 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 422.59 Td
+(Vertical suspended pumps) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 410.44 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 410.44 Td
+(Manufacturer limits) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 398.29 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 398.29 Td
+(Vertical in-line axis assignment is assumed and flagged) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 8.5 Tf
+40 382.64 Td
+(This record compares the app with an independent source. It does not establish design approval or code compliance.) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000225 00000 n 
+0000000327 00000 n 
+0000000459 00000 n 
+0000006562 00000 n 
+0000006704 00000 n 
+0000009093 00000 n 
+0000009235 00000 n 
+0000016735 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R /Info 5 0 R >>
+startxref
+16879
+%%EOF

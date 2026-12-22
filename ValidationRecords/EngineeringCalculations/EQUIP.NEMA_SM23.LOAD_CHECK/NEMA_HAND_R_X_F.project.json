@@ -1,0 +1,88 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "EQUIP.NEMA_SM23.LOAD_CHECK",
+  "caseId": "NEMA_HAND_R_X_F",
+  "label": "Hand case: 1 kN at 1 m adds r × F to the combined moment",
+  "basis": "HAND",
+  "source": {
+    "label": "Closed-form hand cases",
+    "detail": "NPS 6 single nozzle; r × F moment transfer and Dc rule.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "modelVerticalAxis": "Y",
+      "equipmentCenterlineAxis": "+X",
+      "allowableIncreaseFactor": 1,
+      "nozzles": [
+        {
+          "id": "Exhaust",
+          "nominalSizeIn": 12,
+          "positionMm": [
+            0,
+            0,
+            0
+          ],
+          "forceN": [
+            0,
+            0,
+            0
+          ],
+          "momentNm": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "Inlet",
+          "nominalSizeIn": 8,
+          "positionMm": [
+            1000,
+            0,
+            0
+          ],
+          "forceN": [
+            0,
+            1000,
+            0
+          ],
+          "momentNm": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Combined Mz",
+      "unit": "N·m",
+      "value": 1000,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Dc = (18 + √208) / 3",
+      "unit": "in",
+      "value": 10.807401700618653,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "De of 12 in nozzle = (16 + 12) / 3",
+      "unit": "in",
+      "value": 9.333333333333334,
+      "tolerance": 1e-12,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

@@ -1,0 +1,117 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.BRANCH.REINFORCEMENT",
+  "caseId": "S0_original_R35",
+  "label": "Filled case S0_original_R35: 6 in Sch10 × 4 in Sch10 at 45°",
+  "basis": "WORKBOOK",
+  "source": {
+    "label": "PEC-EN-VSS-L-3478 Rev 0, row 35 (filled case)",
+    "detail": "CRF-4-1, Stress tool box/Branch Pipe Reinforcement, sheet Appendix 1. Calculation. DC-28014;S1A, 6 in × 4 in Sch10 at 45°, 3.5 barg.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "designPressure": 0.35,
+      "headerOutsideDiameter": 168.3,
+      "headerNominalThickness": 3.4,
+      "headerAllowableStress": 136.551724137931,
+      "headerQualityFactor": 1,
+      "headerWeldStrengthFactor": 1,
+      "headerCoefficientY": 0.4,
+      "headerCorrosionAllowance": 0,
+      "headerMillTolerancePercent": 12.5,
+      "branchOutsideDiameter": 114.3,
+      "branchNominalThickness": 3.05,
+      "branchAllowableStress": 136.551724137931,
+      "branchQualityFactor": 1,
+      "branchWeldStrengthFactor": 1,
+      "branchCoefficientY": 0.4,
+      "branchCorrosionAllowance": 0,
+      "branchMillTolerancePercent": 12.5,
+      "branchAngle": 45,
+      "weldAreaBasis": "CODE_MINIMUM_328_5_4",
+      "padOutsideDiameter": 228,
+      "padNominalThickness": 3.4,
+      "padAllowableStress": 136.551724137931,
+      "padMillTolerancePercent": 12.5
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Header pressure design thickness th",
+      "unit": "mm",
+      "value": 0.215466592332104,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Branch pressure design thickness tb",
+      "unit": "mm",
+      "value": 0.146332926343194,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Reinforcement zone half width d2",
+      "unit": "mm",
+      "value": 154.096245290078,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Reinforcement zone height L4",
+      "unit": "mm",
+      "value": 7.4375,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Required area A1",
+      "unit": "mm²",
+      "value": 42.9274071606635,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Run excess area A2",
+      "unit": "mm²",
+      "value": 425.233736874158,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Branch excess area A3",
+      "unit": "mm²",
+      "value": 53.0626419784628,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Pad and weld area A4",
+      "unit": "mm²",
+      "value": 212.303734716747,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Available area A2 + A3 + A4",
+      "unit": "mm²",
+      "value": 690.600113569368,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Adequate (A2 + A3 + A4 ≥ A1)",
+      "unit": "",
+      "value": true,
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

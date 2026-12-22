@@ -1,0 +1,599 @@
+{
+  "schema": "EngineeringValidationRecordManifest.v1",
+  "calculationId": "PIPE.EXTERNAL_PRESSURE.CHECK",
+  "title": "External pressure (ASME VIII Div 1 UG-28)",
+  "testedRevision": "92ec149",
+  "status": "PASS",
+  "summary": {
+    "cases": 57,
+    "passedCases": 57,
+    "failedCases": 0,
+    "checks": 146,
+    "passedChecks": 146,
+    "byBasis": {
+      "WORKBOOK": {
+        "cases": 28,
+        "passed": 28,
+        "largestRelativeDeviation": 0.14919027397937498
+      },
+      "PUBLISHED": {
+        "cases": 28,
+        "passed": 28,
+        "largestRelativeDeviation": 0.09561644637394374
+      },
+      "REFUSAL": {
+        "cases": 1,
+        "passed": 1,
+        "largestRelativeDeviation": 0
+      }
+    },
+    "largestRelativeDeviation": {
+      "caseId": "UG28_FACTOR_B_WB_CS2_A333_180C_4",
+      "label": "Factor B (Annex 3-D estimate)",
+      "deviation": -0.14919027397937498
+    }
+  },
+  "sources": [
+    {
+      "id": "ug28-workbook",
+      "label": "CRF-4-1 External Pressure Calculation to ASME VIII Div1 (13 columns)",
+      "detail": "Extended calc2/External Pressure Calculation to ASME VIII Div1.xls, A333 Gr 6 at 180 °C, A and B read by hand in the workbook."
+    },
+    {
+      "id": "ug28-workbook-recalculated",
+      "label": "Same workbook, 5 recalculated variants",
+      "detail": "Thick wall (Pa1 and Pa2 governing) and elastic B = 0 columns recalculated by LibreOffice from the workbook formulas (scripts/external-pressure-ug28-workbook-fixture.py)."
+    },
+    {
+      "id": "ligo-compress",
+      "label": "COMPRESS output, LIGO vacuum spools (1996)",
+      "detail": "https://dcc-llo.ligo.org/public/0048/C960964/000/C960964-00-V%20%28Att.3%29.pdf"
+    },
+    {
+      "id": "pveng",
+      "label": "Pressure Vessel Engineering calculation set (2010)",
+      "detail": "https://www.slideshare.net/IOANNISTZOURALAS1/externalpressurecalculationspdf"
+    },
+    {
+      "id": "class-slides",
+      "label": "UG-28 class slides (worked examples)",
+      "detail": "https://www.slideshare.net/ssuser3f7c9c/external-pressure-calcppt"
+    },
+    {
+      "id": "eng-tips",
+      "label": "Eng-Tips: Table G values at L/Do = 50",
+      "detail": "https://eng-tips.com/threads/factor-a-in-asme-section-ii-thk-for-external-pressure.500481"
+    }
+  ],
+  "scope": {
+    "covered": [
+      "Pa for Do/t ≥ 10 and Do/t < 10 (Pa1, Pa2)",
+      "Wall less mill tolerance and corrosion; L/Do limits",
+      "Factor A by equation (Table G comparison)",
+      "Factor B by Annex 3-D tangent modulus (chart comparison)",
+      "Do/t above 1000 refused"
+    ],
+    "outOfScope": [
+      "Stiffening rings (UG-29)",
+      "Cones and heads (UG-33)",
+      "Required-thickness search",
+      "Section II-D chart data (not copied)"
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "WB_NPS2_K",
+      "label": "Workbook column: NPS 2 (5.54 mm wall), Do/t 12.4",
+      "basis": "WORKBOOK",
+      "sourceId": "ug28-workbook",
+      "status": "PASS",
+      "record": "WB_NPS2_K.pdf",
+      "project": "WB_NPS2_K.project.json"
+    },
+    {
+      "caseId": "WB_NPS3_N",
+      "label": "Workbook column: NPS 3 (5.49 mm wall), Do/t 18.5",
+      "basis": "WORKBOOK",
+      "sourceId": "ug28-workbook",
+      "status": "PASS",
+      "record": "WB_NPS3_N.pdf",
+      "project": "WB_NPS3_N.project.json"
+    },
+    {
+      "caseId": "WB_NPS4_Q",
+      "label": "Workbook column: NPS 4 (6.02 mm wall), Do/t 21.7",
+      "basis": "WORKBOOK",
+      "sourceId": "ug28-workbook",
+      "status": "PASS",
+      "record": "WB_NPS4_Q.pdf",
+      "project": "WB_NPS4_Q.project.json"
+    },
+    {
+      "caseId": "WB_NPS6_T",
+      "label": "Workbook column: NPS 6 (7.11 mm wall), Do/t 27.1",
+      "basis": "WORKBOOK",
+      "sourceId": "ug28-workbook",
+      "status": "PASS",
+      "record": "WB_NPS6_T.pdf",
+      "project": "WB_NPS6_T.project.json"
+    },
+    {
+      "caseId": "WB_NPS8_W",
+      "label": "Workbook column: NPS 8 (7.04 mm wall), Do/t 35.6",
+      "basis": "WORKBOOK",
+      "sourceId": "ug28-workbook",
+      "status": "PASS",
+      "record": "WB_NPS8_W.pdf",
+      "project": "WB_NPS8_W.project.json"
+    },
+    {
+      "caseId": "WB_NPS10_Z",
+      "label": "Workbook column: NPS 10 (7.8 mm wall), Do/t 40.0",
+      "basis": "WORKBOOK",
+      "sourceId": "ug28-workbook",
+      "status": "PASS",
+      "record": "WB_NPS10_Z.pdf",
+      "project": "WB_NPS10_Z.project.json"
+    },
+    {
+      "caseId": "WB_NPS12_AC",
+      "label": "Workbook column: NPS 12 (8.38 mm wall), Do/t 44.2",
+      "basis": "WORKBOOK",
+      "sourceId": "ug28-workbook",
+      "status": "PASS",
+      "record": "WB_NPS12_AC.pdf",
+      "project": "WB_NPS12_AC.project.json"
+    },
+    {
+      "caseId": "WB_NPS14_AF",
+      "label": "Workbook column: NPS 14 (7.92 mm wall), Do/t 51.3",
+      "basis": "WORKBOOK",
+      "sourceId": "ug28-workbook",
+      "status": "PASS",
+      "record": "WB_NPS14_AF.pdf",
+      "project": "WB_NPS14_AF.project.json"
+    },
+    {
+      "caseId": "WB_NPS16_AI",
+      "label": "Workbook column: NPS 16 (7.92 mm wall), Do/t 58.6",
+      "basis": "WORKBOOK",
+      "sourceId": "ug28-workbook",
+      "status": "PASS",
+      "record": "WB_NPS16_AI.pdf",
+      "project": "WB_NPS16_AI.project.json"
+    },
+    {
+      "caseId": "WB_NPS18_AL",
+      "label": "Workbook column: NPS 18 (7.92 mm wall), Do/t 65.9",
+      "basis": "WORKBOOK",
+      "sourceId": "ug28-workbook",
+      "status": "PASS",
+      "record": "WB_NPS18_AL.pdf",
+      "project": "WB_NPS18_AL.project.json"
+    },
+    {
+      "caseId": "WB_NPS20_AO",
+      "label": "Workbook column: NPS 20 (9.53 mm wall), Do/t 60.9",
+      "basis": "WORKBOOK",
+      "sourceId": "ug28-workbook",
+      "status": "PASS",
+      "record": "WB_NPS20_AO.pdf",
+      "project": "WB_NPS20_AO.project.json"
+    },
+    {
+      "caseId": "WB_NPS24_AR",
+      "label": "Workbook column: NPS 24 (9.53 mm wall), Do/t 73.2",
+      "basis": "WORKBOOK",
+      "sourceId": "ug28-workbook",
+      "status": "PASS",
+      "record": "WB_NPS24_AR.pdf",
+      "project": "WB_NPS24_AR.project.json"
+    },
+    {
+      "caseId": "WB_NPS42_AU",
+      "label": "Workbook column: NPS 42 (9.53 mm wall), Do/t 96.2",
+      "basis": "WORKBOOK",
+      "sourceId": "ug28-workbook",
+      "status": "PASS",
+      "record": "WB_NPS42_AU.pdf",
+      "project": "WB_NPS42_AU.project.json"
+    },
+    {
+      "caseId": "WB_XXS_2in_thick_wall",
+      "label": "Recalculated variant: NPS 2 (11.07 mm wall), Do/t 6.2",
+      "basis": "WORKBOOK",
+      "sourceId": "ug28-workbook-recalculated",
+      "status": "PASS",
+      "record": "WB_XXS_2in_thick_wall.pdf",
+      "project": "WB_XXS_2in_thick_wall.project.json"
+    },
+    {
+      "caseId": "WB_XXS_3in_thick_wall",
+      "label": "Recalculated variant: NPS 3 (15.24 mm wall), Do/t 6.7",
+      "basis": "WORKBOOK",
+      "sourceId": "ug28-workbook-recalculated",
+      "status": "PASS",
+      "record": "WB_XXS_3in_thick_wall.pdf",
+      "project": "WB_XXS_3in_thick_wall.project.json"
+    },
+    {
+      "caseId": "WB_XXS_4in_thick_wall_Pa2_governs",
+      "label": "Recalculated variant: NPS 4 (17.12 mm wall), Do/t 7.6",
+      "basis": "WORKBOOK",
+      "sourceId": "ug28-workbook-recalculated",
+      "status": "PASS",
+      "record": "WB_XXS_4in_thick_wall_Pa2_governs.pdf",
+      "project": "WB_XXS_4in_thick_wall_Pa2_governs.project.json"
+    },
+    {
+      "caseId": "WB_elastic_B0_8in",
+      "label": "Recalculated variant: NPS 8 (7.04 mm wall), Do/t 35.6",
+      "basis": "WORKBOOK",
+      "sourceId": "ug28-workbook-recalculated",
+      "status": "PASS",
+      "record": "WB_elastic_B0_8in.pdf",
+      "project": "WB_elastic_B0_8in.project.json"
+    },
+    {
+      "caseId": "WB_elastic_B0_24in",
+      "label": "Recalculated variant: NPS 24 (9.53 mm wall), Do/t 73.2",
+      "basis": "WORKBOOK",
+      "sourceId": "ug28-workbook-recalculated",
+      "status": "PASS",
+      "record": "WB_elastic_B0_24in.pdf",
+      "project": "WB_elastic_B0_24in.project.json"
+    },
+    {
+      "caseId": "UG28_LIGO_B5_corroded",
+      "label": "COMPRESS output LIGO_B5_corroded: Do 31 in, t 0.14461 in, L 71 in",
+      "basis": "PUBLISHED",
+      "sourceId": "ligo-compress",
+      "status": "PASS",
+      "record": "UG28_LIGO_B5_corroded.pdf",
+      "project": "UG28_LIGO_B5_corroded.project.json"
+    },
+    {
+      "caseId": "UG28_LIGO_B5_MAEP",
+      "label": "COMPRESS output LIGO_B5_MAEP: Do 31 in, t 0.25 in, L 71 in",
+      "basis": "PUBLISHED",
+      "sourceId": "ligo-compress",
+      "status": "PASS",
+      "record": "UG28_LIGO_B5_MAEP.pdf",
+      "project": "UG28_LIGO_B5_MAEP.project.json"
+    },
+    {
+      "caseId": "UG28_LIGO_B6_corroded",
+      "label": "COMPRESS output LIGO_B6_corroded: Do 48.75 in, t 0.15297 in, L 43.375 in",
+      "basis": "PUBLISHED",
+      "sourceId": "ligo-compress",
+      "status": "PASS",
+      "record": "UG28_LIGO_B6_corroded.pdf",
+      "project": "UG28_LIGO_B6_corroded.project.json"
+    },
+    {
+      "caseId": "UG28_LIGO_B6_MAEP",
+      "label": "COMPRESS output LIGO_B6_MAEP: Do 48.75 in, t 0.25 in, L 43.375 in",
+      "basis": "PUBLISHED",
+      "sourceId": "ligo-compress",
+      "status": "PASS",
+      "record": "UG28_LIGO_B6_MAEP.pdf",
+      "project": "UG28_LIGO_B6_MAEP.project.json"
+    },
+    {
+      "caseId": "UG28_SLIDES_EX2_SA515_70",
+      "label": "Class worked example SLIDES_EX2_SA515_70: Do 40 in, t 1.25 in, L 70 in",
+      "basis": "PUBLISHED",
+      "sourceId": "class-slides",
+      "status": "PASS",
+      "record": "UG28_SLIDES_EX2_SA515_70.pdf",
+      "project": "UG28_SLIDES_EX2_SA515_70.project.json"
+    },
+    {
+      "caseId": "UG28_SLIDES_EX3_QUIZ",
+      "label": "Class worked example SLIDES_EX3_QUIZ: Do 54 in, t 1.123 in, L 98 in",
+      "basis": "PUBLISHED",
+      "sourceId": "class-slides",
+      "status": "PASS",
+      "record": "UG28_SLIDES_EX3_QUIZ.pdf",
+      "project": "UG28_SLIDES_EX3_QUIZ.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_A_ENGTIPS_DoT60_L50",
+      "label": "Factor A equation vs table g value: Do/t 60, L/Do 50",
+      "basis": "PUBLISHED",
+      "sourceId": "eng-tips",
+      "status": "PASS",
+      "record": "UG28_FACTOR_A_ENGTIPS_DoT60_L50.pdf",
+      "project": "UG28_FACTOR_A_ENGTIPS_DoT60_L50.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_A_ENGTIPS_DoT80_L50",
+      "label": "Factor A equation vs table g value: Do/t 80, L/Do 50",
+      "basis": "PUBLISHED",
+      "sourceId": "eng-tips",
+      "status": "PASS",
+      "record": "UG28_FACTOR_A_ENGTIPS_DoT80_L50.pdf",
+      "project": "UG28_FACTOR_A_ENGTIPS_DoT80_L50.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_A_LIGO_B5_corroded",
+      "label": "Factor A equation vs table g interpolated by compress: Do/t 214.3697, L/Do 2.2903",
+      "basis": "PUBLISHED",
+      "sourceId": "ligo-compress",
+      "status": "PASS",
+      "record": "UG28_FACTOR_A_LIGO_B5_corroded.pdf",
+      "project": "UG28_FACTOR_A_LIGO_B5_corroded.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_A_LIGO_B5_MAEP",
+      "label": "Factor A equation vs table g interpolated by compress: Do/t 124, L/Do 2.2903",
+      "basis": "PUBLISHED",
+      "sourceId": "ligo-compress",
+      "status": "PASS",
+      "record": "UG28_FACTOR_A_LIGO_B5_MAEP.pdf",
+      "project": "UG28_FACTOR_A_LIGO_B5_MAEP.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_A_LIGO_B6_corroded",
+      "label": "Factor A equation vs table g interpolated by compress: Do/t 318.6899, L/Do 0.8897",
+      "basis": "PUBLISHED",
+      "sourceId": "ligo-compress",
+      "status": "PASS",
+      "record": "UG28_FACTOR_A_LIGO_B6_corroded.pdf",
+      "project": "UG28_FACTOR_A_LIGO_B6_corroded.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_A_LIGO_B6_MAEP",
+      "label": "Factor A equation vs table g interpolated by compress: Do/t 195, L/Do 0.8897",
+      "basis": "PUBLISHED",
+      "sourceId": "ligo-compress",
+      "status": "PASS",
+      "record": "UG28_FACTOR_A_LIGO_B6_MAEP.pdf",
+      "project": "UG28_FACTOR_A_LIGO_B6_MAEP.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_A_PVENG_p5",
+      "label": "Factor A equation vs table g log interpolated: Do/t 213.333, L/Do 2.485",
+      "basis": "PUBLISHED",
+      "sourceId": "pveng",
+      "status": "PASS",
+      "record": "UG28_FACTOR_A_PVENG_p5.pdf",
+      "project": "UG28_FACTOR_A_PVENG_p5.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_A_PVENG_p10",
+      "label": "Factor A equation vs table g log interpolated: Do/t 284.024, L/Do 1.242",
+      "basis": "PUBLISHED",
+      "sourceId": "pveng",
+      "status": "PASS",
+      "record": "UG28_FACTOR_A_PVENG_p10.pdf",
+      "project": "UG28_FACTOR_A_PVENG_p10.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_A_PVENG_p15",
+      "label": "Factor A equation vs table g log interpolated: Do/t 298.137, L/Do 0.5",
+      "basis": "PUBLISHED",
+      "sourceId": "pveng",
+      "status": "PASS",
+      "record": "UG28_FACTOR_A_PVENG_p15.pdf",
+      "project": "UG28_FACTOR_A_PVENG_p15.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_A_PVENG_p23",
+      "label": "Factor A equation vs table g log interpolated: Do/t 503.145, L/Do 0.073",
+      "basis": "PUBLISHED",
+      "sourceId": "pveng",
+      "status": "PASS",
+      "record": "UG28_FACTOR_A_PVENG_p23.pdf",
+      "project": "UG28_FACTOR_A_PVENG_p23.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_A_PVENG_p33",
+      "label": "Factor A equation vs table g log interpolated: Do/t 360, L/Do 0.688",
+      "basis": "PUBLISHED",
+      "sourceId": "pveng",
+      "status": "PASS",
+      "record": "UG28_FACTOR_A_PVENG_p33.pdf",
+      "project": "UG28_FACTOR_A_PVENG_p33.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_A_PVENG_p38",
+      "label": "Factor A equation vs table g log interpolated: Do/t 311.688, L/Do 0.961",
+      "basis": "PUBLISHED",
+      "sourceId": "pveng",
+      "status": "PASS",
+      "record": "UG28_FACTOR_A_PVENG_p38.pdf",
+      "project": "UG28_FACTOR_A_PVENG_p38.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_A_SLIDES_EX1",
+      "label": "Factor A equation vs hand chart read: Do/t 20, L/Do 12",
+      "basis": "PUBLISHED",
+      "sourceId": "class-slides",
+      "status": "PASS",
+      "record": "UG28_FACTOR_A_SLIDES_EX1.pdf",
+      "project": "UG28_FACTOR_A_SLIDES_EX1.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_A_SLIDES_EX2",
+      "label": "Factor A equation vs hand chart read: Do/t 32, L/Do 1.75",
+      "basis": "PUBLISHED",
+      "sourceId": "class-slides",
+      "status": "PASS",
+      "record": "UG28_FACTOR_A_SLIDES_EX2.pdf",
+      "project": "UG28_FACTOR_A_SLIDES_EX2.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_A_SLIDES_EX3",
+      "label": "Factor A equation vs hand chart read: Do/t 48.08, L/Do 1.81",
+      "basis": "PUBLISHED",
+      "sourceId": "class-slides",
+      "status": "PASS",
+      "record": "UG28_FACTOR_A_SLIDES_EX3.pdf",
+      "project": "UG28_FACTOR_A_SLIDES_EX3.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_B_WB_CS2_A333_180C_1",
+      "label": "Factor B estimate vs CS-2 (as read in the workbook) at 180 C: A = 0.0033",
+      "basis": "WORKBOOK",
+      "sourceId": "ug28-workbook",
+      "status": "PASS",
+      "record": "UG28_FACTOR_B_WB_CS2_A333_180C_1.pdf",
+      "project": "UG28_FACTOR_B_WB_CS2_A333_180C_1.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_B_WB_CS2_A333_180C_2",
+      "label": "Factor B estimate vs CS-2 (as read in the workbook) at 180 C: A = 0.0015",
+      "basis": "WORKBOOK",
+      "sourceId": "ug28-workbook",
+      "status": "PASS",
+      "record": "UG28_FACTOR_B_WB_CS2_A333_180C_2.pdf",
+      "project": "UG28_FACTOR_B_WB_CS2_A333_180C_2.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_B_WB_CS2_A333_180C_3",
+      "label": "Factor B estimate vs CS-2 (as read in the workbook) at 180 C: A = 0.00123",
+      "basis": "WORKBOOK",
+      "sourceId": "ug28-workbook",
+      "status": "PASS",
+      "record": "UG28_FACTOR_B_WB_CS2_A333_180C_3.pdf",
+      "project": "UG28_FACTOR_B_WB_CS2_A333_180C_3.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_B_WB_CS2_A333_180C_4",
+      "label": "Factor B estimate vs CS-2 (as read in the workbook) at 180 C: A = 0.00088",
+      "basis": "WORKBOOK",
+      "sourceId": "ug28-workbook",
+      "status": "PASS",
+      "record": "UG28_FACTOR_B_WB_CS2_A333_180C_4.pdf",
+      "project": "UG28_FACTOR_B_WB_CS2_A333_180C_4.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_B_WB_CS2_A333_180C_5",
+      "label": "Factor B estimate vs CS-2 (as read in the workbook) at 180 C: A = 0.00048",
+      "basis": "WORKBOOK",
+      "sourceId": "ug28-workbook",
+      "status": "PASS",
+      "record": "UG28_FACTOR_B_WB_CS2_A333_180C_5.pdf",
+      "project": "UG28_FACTOR_B_WB_CS2_A333_180C_5.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_B_WB_CS2_A333_180C_6",
+      "label": "Factor B estimate vs CS-2 (as read in the workbook) at 180 C: A = 0.00042",
+      "basis": "WORKBOOK",
+      "sourceId": "ug28-workbook",
+      "status": "PASS",
+      "record": "UG28_FACTOR_B_WB_CS2_A333_180C_6.pdf",
+      "project": "UG28_FACTOR_B_WB_CS2_A333_180C_6.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_B_WB_CS2_A333_180C_7",
+      "label": "Factor B estimate vs CS-2 (as read in the workbook) at 180 C: A = 0.00034",
+      "basis": "WORKBOOK",
+      "sourceId": "ug28-workbook",
+      "status": "PASS",
+      "record": "UG28_FACTOR_B_WB_CS2_A333_180C_7.pdf",
+      "project": "UG28_FACTOR_B_WB_CS2_A333_180C_7.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_B_WB_CS2_A333_180C_8",
+      "label": "Factor B estimate vs CS-2 (as read in the workbook) at 180 C: A = 0.00025",
+      "basis": "WORKBOOK",
+      "sourceId": "ug28-workbook",
+      "status": "PASS",
+      "record": "UG28_FACTOR_B_WB_CS2_A333_180C_8.pdf",
+      "project": "UG28_FACTOR_B_WB_CS2_A333_180C_8.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_B_WB_CS2_A333_180C_9",
+      "label": "Factor B estimate vs CS-2 (as read in the workbook) at 180 C: A = 0.00019",
+      "basis": "WORKBOOK",
+      "sourceId": "ug28-workbook",
+      "status": "PASS",
+      "record": "UG28_FACTOR_B_WB_CS2_A333_180C_9.pdf",
+      "project": "UG28_FACTOR_B_WB_CS2_A333_180C_9.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_B_WB_CS2_A333_180C_10",
+      "label": "Factor B estimate vs CS-2 (as read in the workbook) at 180 C: A = 0.00015",
+      "basis": "WORKBOOK",
+      "sourceId": "ug28-workbook",
+      "status": "PASS",
+      "record": "UG28_FACTOR_B_WB_CS2_A333_180C_10.pdf",
+      "project": "UG28_FACTOR_B_WB_CS2_A333_180C_10.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_B_PVENG_HA1_304_150F_1",
+      "label": "Factor B estimate vs HA-1 at 150 F: A = 0.0001743",
+      "basis": "PUBLISHED",
+      "sourceId": "pveng",
+      "status": "PASS",
+      "record": "UG28_FACTOR_B_PVENG_HA1_304_150F_1.pdf",
+      "project": "UG28_FACTOR_B_PVENG_HA1_304_150F_1.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_B_PVENG_HA1_304_150F_2",
+      "label": "Factor B estimate vs HA-1 at 150 F: A = 0.0002332",
+      "basis": "PUBLISHED",
+      "sourceId": "pveng",
+      "status": "PASS",
+      "record": "UG28_FACTOR_B_PVENG_HA1_304_150F_2.pdf",
+      "project": "UG28_FACTOR_B_PVENG_HA1_304_150F_2.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_B_PVENG_HA1_304_150F_3",
+      "label": "Factor B estimate vs HA-1 at 150 F: A = 0.0002537",
+      "basis": "PUBLISHED",
+      "sourceId": "pveng",
+      "status": "PASS",
+      "record": "UG28_FACTOR_B_PVENG_HA1_304_150F_3.pdf",
+      "project": "UG28_FACTOR_B_PVENG_HA1_304_150F_3.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_B_PVENG_HA1_304_150F_4",
+      "label": "Factor B estimate vs HA-1 at 150 F: A = 0.0002938",
+      "basis": "PUBLISHED",
+      "sourceId": "pveng",
+      "status": "PASS",
+      "record": "UG28_FACTOR_B_PVENG_HA1_304_150F_4.pdf",
+      "project": "UG28_FACTOR_B_PVENG_HA1_304_150F_4.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_B_PVENG_HA1_304_150F_5",
+      "label": "Factor B estimate vs HA-1 at 150 F: A = 0.0004",
+      "basis": "PUBLISHED",
+      "sourceId": "pveng",
+      "status": "PASS",
+      "record": "UG28_FACTOR_B_PVENG_HA1_304_150F_5.pdf",
+      "project": "UG28_FACTOR_B_PVENG_HA1_304_150F_5.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_B_PVENG_HA1_304_150F_6",
+      "label": "Factor B estimate vs HA-1 at 150 F: A = 0.0005546",
+      "basis": "PUBLISHED",
+      "sourceId": "pveng",
+      "status": "PASS",
+      "record": "UG28_FACTOR_B_PVENG_HA1_304_150F_6.pdf",
+      "project": "UG28_FACTOR_B_PVENG_HA1_304_150F_6.project.json"
+    },
+    {
+      "caseId": "UG28_FACTOR_B_PVENG_HA1_304_150F_7",
+      "label": "Factor B estimate vs HA-1 at 150 F: A = 0.0023854",
+      "basis": "PUBLISHED",
+      "sourceId": "pveng",
+      "status": "PASS",
+      "record": "UG28_FACTOR_B_PVENG_HA1_304_150F_7.pdf",
+      "project": "UG28_FACTOR_B_PVENG_HA1_304_150F_7.project.json"
+    },
+    {
+      "caseId": "UG28_REFUSE_DO_T_ABOVE_1000",
+      "label": "Do/t above 1000 (outside Fig. G) is refused",
+      "basis": "REFUSAL",
+      "sourceId": "ug28-workbook",
+      "status": "PASS",
+      "record": "UG28_REFUSE_DO_T_ABOVE_1000.pdf",
+      "project": "UG28_REFUSE_DO_T_ABOVE_1000.project.json"
+    }
+  ],
+  "designAuthority": false
+}

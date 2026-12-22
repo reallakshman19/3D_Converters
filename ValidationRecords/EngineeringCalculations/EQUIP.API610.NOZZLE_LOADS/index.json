@@ -1,0 +1,351 @@
+{
+  "schema": "EngineeringValidationRecordManifest.v1",
+  "calculationId": "EQUIP.API610.NOZZLE_LOADS",
+  "title": "API 610 pump nozzle loads (Table 5)",
+  "testedRevision": "92ec149",
+  "status": "PASS",
+  "summary": {
+    "cases": 31,
+    "passedCases": 31,
+    "failedCases": 0,
+    "checks": 308,
+    "passedChecks": 308,
+    "byBasis": {
+      "PUBLISHED": {
+        "cases": 11,
+        "passed": 11,
+        "largestRelativeDeviation": 0.015578092121243737
+      },
+      "ORACLE": {
+        "cases": 18,
+        "passed": 18,
+        "largestRelativeDeviation": 2.1308086980128953e-16
+      },
+      "HAND": {
+        "cases": 2,
+        "passed": 2,
+        "largestRelativeDeviation": 0
+      }
+    },
+    "largestRelativeDeviation": {
+      "caseId": "API610_TABLE5_NPS10",
+      "label": "FR (root-sum-square, TOP)",
+      "deviation": -0.015578092121243737
+    }
+  },
+  "sources": [
+    {
+      "id": "public-guide",
+      "label": "midstreamcalculator.com, API 610 Nozzle Loads Guide (read 20 Dec 2026)",
+      "detail": "USC Table 5 for NPS 2 to 16 and a 6 NPS top-nozzle worked example. Its text calls FY vertical, but its own table only works with Z vertical, which the calc uses.",
+      "url": "https://midstreamcalculator.com/engineering/pumps/api610-nozzle-loads-fundamentals.html"
+    },
+    {
+      "id": "crf-kernel",
+      "label": "CRF-4-1 misc-calc API 610 kernel and master tables",
+      "detail": "Reference code, not an independent source: pump types 2, 3 and 5 in a Z-up model, factors 1 and 2 (scripts/api610-crf-parity-fixture.mjs)."
+    },
+    {
+      "id": "hand-table5",
+      "label": "Hand cases on Table 5 values",
+      "detail": "Utilizations worked by hand from the SI Table 5 rows."
+    }
+  ],
+  "scope": {
+    "covered": [
+      "Table 5 rows for NPS 2 to 16, top / side / end nozzles",
+      "FR and MR as root-sum-square of components",
+      "Model-to-pump axis mapping (Y-up and Z-up)",
+      "User-entered multiplier"
+    ],
+    "outOfScope": [
+      "Annex F (F.1.2 b and c)",
+      "Sizes outside NPS 2 to 16 (refused)",
+      "Vertical suspended pumps",
+      "Manufacturer limits",
+      "Vertical in-line axis assignment is assumed and flagged"
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "API610_TABLE5_NPS2",
+      "label": "Table 5 allowables, NPS 2 (top, side and end nozzles)",
+      "basis": "PUBLISHED",
+      "sourceId": "public-guide",
+      "status": "PASS",
+      "record": "API610_TABLE5_NPS2.pdf",
+      "project": "API610_TABLE5_NPS2.project.json"
+    },
+    {
+      "caseId": "API610_TABLE5_NPS3",
+      "label": "Table 5 allowables, NPS 3 (top, side and end nozzles)",
+      "basis": "PUBLISHED",
+      "sourceId": "public-guide",
+      "status": "PASS",
+      "record": "API610_TABLE5_NPS3.pdf",
+      "project": "API610_TABLE5_NPS3.project.json"
+    },
+    {
+      "caseId": "API610_TABLE5_NPS4",
+      "label": "Table 5 allowables, NPS 4 (top, side and end nozzles)",
+      "basis": "PUBLISHED",
+      "sourceId": "public-guide",
+      "status": "PASS",
+      "record": "API610_TABLE5_NPS4.pdf",
+      "project": "API610_TABLE5_NPS4.project.json"
+    },
+    {
+      "caseId": "API610_TABLE5_NPS6",
+      "label": "Table 5 allowables, NPS 6 (top, side and end nozzles)",
+      "basis": "PUBLISHED",
+      "sourceId": "public-guide",
+      "status": "PASS",
+      "record": "API610_TABLE5_NPS6.pdf",
+      "project": "API610_TABLE5_NPS6.project.json"
+    },
+    {
+      "caseId": "API610_TABLE5_NPS8",
+      "label": "Table 5 allowables, NPS 8 (top, side and end nozzles)",
+      "basis": "PUBLISHED",
+      "sourceId": "public-guide",
+      "status": "PASS",
+      "record": "API610_TABLE5_NPS8.pdf",
+      "project": "API610_TABLE5_NPS8.project.json"
+    },
+    {
+      "caseId": "API610_TABLE5_NPS10",
+      "label": "Table 5 allowables, NPS 10 (top, side and end nozzles)",
+      "basis": "PUBLISHED",
+      "sourceId": "public-guide",
+      "status": "PASS",
+      "record": "API610_TABLE5_NPS10.pdf",
+      "project": "API610_TABLE5_NPS10.project.json"
+    },
+    {
+      "caseId": "API610_TABLE5_NPS12",
+      "label": "Table 5 allowables, NPS 12 (top, side and end nozzles)",
+      "basis": "PUBLISHED",
+      "sourceId": "public-guide",
+      "status": "PASS",
+      "record": "API610_TABLE5_NPS12.pdf",
+      "project": "API610_TABLE5_NPS12.project.json"
+    },
+    {
+      "caseId": "API610_TABLE5_NPS14",
+      "label": "Table 5 allowables, NPS 14 (top, side and end nozzles)",
+      "basis": "PUBLISHED",
+      "sourceId": "public-guide",
+      "status": "PASS",
+      "record": "API610_TABLE5_NPS14.pdf",
+      "project": "API610_TABLE5_NPS14.project.json"
+    },
+    {
+      "caseId": "API610_TABLE5_NPS16",
+      "label": "Table 5 allowables, NPS 16 (top, side and end nozzles)",
+      "basis": "PUBLISHED",
+      "sourceId": "public-guide",
+      "status": "PASS",
+      "record": "API610_TABLE5_NPS16.pdf",
+      "project": "API610_TABLE5_NPS16.project.json"
+    },
+    {
+      "caseId": "API610_EXAMPLE_PASS",
+      "label": "Worked example: 6 NPS top nozzle passes",
+      "basis": "PUBLISHED",
+      "sourceId": "public-guide",
+      "status": "PASS",
+      "record": "API610_EXAMPLE_PASS.pdf",
+      "project": "API610_EXAMPLE_PASS.project.json"
+    },
+    {
+      "caseId": "API610_EXAMPLE_FX900",
+      "label": "Worked example: FX raised to 900 lbf fails on FX",
+      "basis": "PUBLISHED",
+      "sourceId": "public-guide",
+      "status": "PASS",
+      "record": "API610_EXAMPLE_FX900.pdf",
+      "project": "API610_EXAMPLE_FX900.project.json"
+    },
+    {
+      "caseId": "API610_CRF_1",
+      "label": "CRF type 2 (Side suction Side discharge), NPS 2/10, factor 1",
+      "basis": "ORACLE",
+      "sourceId": "crf-kernel",
+      "status": "PASS",
+      "record": "API610_CRF_1.pdf",
+      "project": "API610_CRF_1.project.json"
+    },
+    {
+      "caseId": "API610_CRF_2",
+      "label": "CRF type 2 (Side suction Side discharge), NPS 14/3, factor 1",
+      "basis": "ORACLE",
+      "sourceId": "crf-kernel",
+      "status": "PASS",
+      "record": "API610_CRF_2.pdf",
+      "project": "API610_CRF_2.project.json"
+    },
+    {
+      "caseId": "API610_CRF_3",
+      "label": "CRF type 2 (Side suction Side discharge), NPS 14/12, factor 1",
+      "basis": "ORACLE",
+      "sourceId": "crf-kernel",
+      "status": "PASS",
+      "record": "API610_CRF_3.pdf",
+      "project": "API610_CRF_3.project.json"
+    },
+    {
+      "caseId": "API610_CRF_4",
+      "label": "CRF type 2 (Side suction Side discharge), NPS 3/4, factor 2",
+      "basis": "ORACLE",
+      "sourceId": "crf-kernel",
+      "status": "PASS",
+      "record": "API610_CRF_4.pdf",
+      "project": "API610_CRF_4.project.json"
+    },
+    {
+      "caseId": "API610_CRF_5",
+      "label": "CRF type 2 (Side suction Side discharge), NPS 10/12, factor 2",
+      "basis": "ORACLE",
+      "sourceId": "crf-kernel",
+      "status": "PASS",
+      "record": "API610_CRF_5.pdf",
+      "project": "API610_CRF_5.project.json"
+    },
+    {
+      "caseId": "API610_CRF_6",
+      "label": "CRF type 2 (Side suction Side discharge), NPS 10/12, factor 2",
+      "basis": "ORACLE",
+      "sourceId": "crf-kernel",
+      "status": "PASS",
+      "record": "API610_CRF_6.pdf",
+      "project": "API610_CRF_6.project.json"
+    },
+    {
+      "caseId": "API610_CRF_7",
+      "label": "CRF type 3 (End suction Top discharge), NPS 3/6, factor 1",
+      "basis": "ORACLE",
+      "sourceId": "crf-kernel",
+      "status": "PASS",
+      "record": "API610_CRF_7.pdf",
+      "project": "API610_CRF_7.project.json"
+    },
+    {
+      "caseId": "API610_CRF_8",
+      "label": "CRF type 3 (End suction Top discharge), NPS 14/8, factor 1",
+      "basis": "ORACLE",
+      "sourceId": "crf-kernel",
+      "status": "PASS",
+      "record": "API610_CRF_8.pdf",
+      "project": "API610_CRF_8.project.json"
+    },
+    {
+      "caseId": "API610_CRF_9",
+      "label": "CRF type 3 (End suction Top discharge), NPS 16/6, factor 1",
+      "basis": "ORACLE",
+      "sourceId": "crf-kernel",
+      "status": "PASS",
+      "record": "API610_CRF_9.pdf",
+      "project": "API610_CRF_9.project.json"
+    },
+    {
+      "caseId": "API610_CRF_10",
+      "label": "CRF type 3 (End suction Top discharge), NPS 16/8, factor 2",
+      "basis": "ORACLE",
+      "sourceId": "crf-kernel",
+      "status": "PASS",
+      "record": "API610_CRF_10.pdf",
+      "project": "API610_CRF_10.project.json"
+    },
+    {
+      "caseId": "API610_CRF_11",
+      "label": "CRF type 3 (End suction Top discharge), NPS 12/14, factor 2",
+      "basis": "ORACLE",
+      "sourceId": "crf-kernel",
+      "status": "PASS",
+      "record": "API610_CRF_11.pdf",
+      "project": "API610_CRF_11.project.json"
+    },
+    {
+      "caseId": "API610_CRF_12",
+      "label": "CRF type 3 (End suction Top discharge), NPS 4/2, factor 2",
+      "basis": "ORACLE",
+      "sourceId": "crf-kernel",
+      "status": "PASS",
+      "record": "API610_CRF_12.pdf",
+      "project": "API610_CRF_12.project.json"
+    },
+    {
+      "caseId": "API610_CRF_13",
+      "label": "CRF type 5 (Top suction Top dishcarge), NPS 10/8, factor 1",
+      "basis": "ORACLE",
+      "sourceId": "crf-kernel",
+      "status": "PASS",
+      "record": "API610_CRF_13.pdf",
+      "project": "API610_CRF_13.project.json"
+    },
+    {
+      "caseId": "API610_CRF_14",
+      "label": "CRF type 5 (Top suction Top dishcarge), NPS 6/14, factor 1",
+      "basis": "ORACLE",
+      "sourceId": "crf-kernel",
+      "status": "PASS",
+      "record": "API610_CRF_14.pdf",
+      "project": "API610_CRF_14.project.json"
+    },
+    {
+      "caseId": "API610_CRF_15",
+      "label": "CRF type 5 (Top suction Top dishcarge), NPS 2/6, factor 1",
+      "basis": "ORACLE",
+      "sourceId": "crf-kernel",
+      "status": "PASS",
+      "record": "API610_CRF_15.pdf",
+      "project": "API610_CRF_15.project.json"
+    },
+    {
+      "caseId": "API610_CRF_16",
+      "label": "CRF type 5 (Top suction Top dishcarge), NPS 8/10, factor 2",
+      "basis": "ORACLE",
+      "sourceId": "crf-kernel",
+      "status": "PASS",
+      "record": "API610_CRF_16.pdf",
+      "project": "API610_CRF_16.project.json"
+    },
+    {
+      "caseId": "API610_CRF_17",
+      "label": "CRF type 5 (Top suction Top dishcarge), NPS 3/3, factor 2",
+      "basis": "ORACLE",
+      "sourceId": "crf-kernel",
+      "status": "PASS",
+      "record": "API610_CRF_17.pdf",
+      "project": "API610_CRF_17.project.json"
+    },
+    {
+      "caseId": "API610_CRF_18",
+      "label": "CRF type 5 (Top suction Top dishcarge), NPS 14/10, factor 2",
+      "basis": "ORACLE",
+      "sourceId": "crf-kernel",
+      "status": "PASS",
+      "record": "API610_CRF_18.pdf",
+      "project": "API610_CRF_18.project.json"
+    },
+    {
+      "caseId": "API610_HAND_END_TOP",
+      "label": "Hand case: end-suction top-discharge, Y-up, shaft X",
+      "basis": "HAND",
+      "sourceId": "hand-table5",
+      "status": "PASS",
+      "record": "API610_HAND_END_TOP.pdf",
+      "project": "API610_HAND_END_TOP.project.json"
+    },
+    {
+      "caseId": "API610_HAND_INLINE",
+      "label": "Hand case: vertical in-line, NPS 3 side row, factor 2",
+      "basis": "HAND",
+      "sourceId": "hand-table5",
+      "status": "PASS",
+      "record": "API610_HAND_INLINE.pdf",
+      "project": "API610_HAND_INLINE.project.json"
+    }
+  ],
+  "designAuthority": false
+}

@@ -13,6 +13,7 @@ import { FLANGE_UG44_VALIDATION_SUITE } from './suites/flange-ug44.js';
 import { NEMA_SM23_VALIDATION_SUITE } from './suites/nema-sm23.js';
 import { RELIEF_GAS_VALIDATION_SUITE } from './suites/relief-gas.js';
 import { RELIEF_LIQUID_VALIDATION_SUITE } from './suites/relief-liquid.js';
+import { VIBRATION_FIT_VALIDATION_SUITE } from './suites/vibration-fit.js';
 
 export { VALIDATION_BASIS_LABELS, VALIDATION_REPORT_VERSION, runValidationSuite } from './runner.js';
 
@@ -27,6 +28,7 @@ export const VALIDATION_SUITES = Object.freeze([
   BRANCH_REINFORCEMENT_VALIDATION_SUITE,
   EXTERNAL_PRESSURE_VALIDATION_SUITE,
   FLANGE_LEAKAGE_NC3658_VALIDATION_SUITE,
+  VIBRATION_FIT_VALIDATION_SUITE,
 ]);
 
 // Benchmark fixtures live with the calculation tests; this resolves them from the served app root.

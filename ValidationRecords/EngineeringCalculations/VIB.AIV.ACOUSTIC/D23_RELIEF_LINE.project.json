@@ -1,0 +1,32 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.AIV.ACOUSTIC",
+  "caseId": "D23_RELIEF_LINE",
+  "label": "D.2.3 relief line result from the discontinuities entered",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd edition, Appendix D.2.3 (High frequency acoustic excitation)",
+    "detail": "Owner-supplied EI worked examples, reallakshman19/Common at 1b31aeb9.",
+    "url": "https://github.com/reallakshman19/Common/tree/1b31aeb9c63bd075465ad696bb8c19cba471cfb6"
+  },
+  "note": "Run live through the AIV network calculation with the D.2.3 tables.",
+  "request": {
+    "inputs": {
+      "relationships": "Source Canonical ID,Assessment Canonical ID,Operating Case,Physical Distance,Physical Distance Unit,Distance Source,Distance Source Revision,Simultaneous Source Group,Applicability Disposition,Source,Source Revision,Record ID,Status,Reviewer\r\nAIV-D23-RELIEF-SOURCE,AIV-D23-WELDOLET-01,D2.3-RELIEF,0.8,m,EI D.2.3 source-to-first-discontinuity distance,8f243592d73ccf4790d9e308a311003ce7d8f5bb,,APPLICABLE,EI D.2.3 source-to-assessment relationship,8f243592d73ccf4790d9e308a311003ce7d8f5bb,D2.3-RELIEF-WELDOLET-01,CONTROLLED_BENCHMARK,QUALIFICATION_REFERENCE\r\n"
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Derived line candidate from available discontinuity inventory",
+      "unit": "",
+      "value": 0.29,
+      "tolerance": 1e-12,
+      "note": ""
+    }
+  ],
+  "loadable": false,
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

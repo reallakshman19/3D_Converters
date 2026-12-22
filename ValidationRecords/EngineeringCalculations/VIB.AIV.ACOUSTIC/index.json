@@ -1,0 +1,65 @@
+{
+  "schema": "EngineeringValidationRecordManifest.v1",
+  "calculationId": "VIB.AIV.ACOUSTIC",
+  "title": "Acoustic-induced vibration (EI AVIFF T2.6), worked example D.2.3",
+  "testedRevision": "92ec149",
+  "status": "PASS",
+  "summary": {
+    "cases": 3,
+    "passedCases": 3,
+    "failedCases": 0,
+    "checks": 19,
+    "passedChecks": 19
+  },
+  "sources": [
+    {
+      "id": "ei-d23",
+      "label": "EI AVIFF Guidelines 2nd edition, Appendix D.2.3 (High frequency acoustic excitation)",
+      "detail": "Owner-supplied EI worked examples, reallakshman19/Common at 1b31aeb9.",
+      "url": "https://github.com/reallakshman19/Common/tree/1b31aeb9c63bd075465ad696bb8c19cba471cfb6"
+    }
+  ],
+  "scope": {
+    "covered": [
+      "Relief and recycle source PWL with a 30 dB low-noise trim",
+      "Attenuation to the first discontinuity and point PWL",
+      "Fatigue cycles, FLM1, FLM2, loss factor and LOF at the weldolet",
+      "Line result as the greatest discontinuity entered"
+    ],
+    "outOfScope": [
+      "The full relief line LOF of 1.48 in D.2.3 needs every discontinuity on the line; only the first is entered, so the line result here is 0.29 and stays non-authoritative",
+      "Veridian .eit AIV values (0.29, 0.29, 1.48) are imported as legacy review evidence, not compared here",
+      "Screening authority for AIV (blocked until the discontinuity inventory is complete)"
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "D23_SOURCES",
+      "label": "D.2.3 sources: relief valve and recycle valve sound power",
+      "basis": "PUBLISHED",
+      "sourceId": "ei-d23",
+      "status": "PASS",
+      "record": "D23_SOURCES.pdf",
+      "project": "D23_SOURCES.project.json"
+    },
+    {
+      "caseId": "D23_WELDOLET_01",
+      "label": "D.2.3 first discontinuity: weldolet on the relief line",
+      "basis": "PUBLISHED",
+      "sourceId": "ei-d23",
+      "status": "PASS",
+      "record": "D23_WELDOLET_01.pdf",
+      "project": "D23_WELDOLET_01.project.json"
+    },
+    {
+      "caseId": "D23_RELIEF_LINE",
+      "label": "D.2.3 relief line result from the discontinuities entered",
+      "basis": "PUBLISHED",
+      "sourceId": "ei-d23",
+      "status": "PASS",
+      "record": "D23_RELIEF_LINE.pdf",
+      "project": "D23_RELIEF_LINE.project.json"
+    }
+  ],
+  "designAuthority": false
+}

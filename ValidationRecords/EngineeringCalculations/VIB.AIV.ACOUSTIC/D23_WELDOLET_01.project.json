@@ -1,0 +1,130 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.AIV.ACOUSTIC",
+  "caseId": "D23_WELDOLET_01",
+  "label": "D.2.3 first discontinuity: weldolet on the relief line",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd edition, Appendix D.2.3 (High frequency acoustic excitation)",
+    "detail": "Owner-supplied EI worked examples, reallakshman19/Common at 1b31aeb9.",
+    "url": "https://github.com/reallakshman19/Common/tree/1b31aeb9c63bd075465ad696bb8c19cba471cfb6"
+  },
+  "note": "Run live through the AIV network calculation with the D.2.3 tables.",
+  "request": {
+    "inputs": {
+      "assessments": "Assessment Canonical ID,Assessment Type,Main Outside Diameter,Main Outside Diameter Unit,Main Inside Diameter,Main Inside Diameter Unit,Main Wall Thickness,Main Wall Thickness Unit,Branch Outside Diameter,Branch Outside Diameter Unit,Branch Wall Thickness,Branch Wall Thickness Unit,Material,Duplex State,Source,Source Revision,Record ID,Status,Reviewer\r\nAIV-D23-WELDOLET-01,WELDOLET,168.3,mm,154,mm,7.11,mm,60.3,mm,,,Carbon Steel,NO,EI D.2.3 first discontinuity,8f243592d73ccf4790d9e308a311003ce7d8f5bb,D2.3-WELDOLET-01,CONTROLLED_BENCHMARK,QUALIFICATION_REFERENCE\r\n"
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Relief attenuation to first discontinuity",
+      "unit": "dB",
+      "value": 0.312,
+      "tolerance": 0.001,
+      "note": ""
+    },
+    {
+      "quantity": "Relief first-discontinuity point PWL",
+      "unit": "dB",
+      "value": 164.4,
+      "tolerance": 0.00030413625304136254,
+      "note": ""
+    },
+    {
+      "quantity": "Configured published A",
+      "unit": "",
+      "value": 0.93989,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Configured published S",
+      "unit": "",
+      "value": 68.229,
+      "tolerance": 1.4656524351815212e-11,
+      "note": ""
+    },
+    {
+      "quantity": "Configured published B",
+      "unit": "",
+      "value": 152.207,
+      "tolerance": 6.570000065700002e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Errata log10(N)",
+      "unit": "",
+      "value": 9.9026,
+      "tolerance": 0.000010098358006988064,
+      "note": ""
+    },
+    {
+      "quantity": "Fatigue cycles N",
+      "unit": "cycles",
+      "value": 7990000000,
+      "tolerance": 0.0012515644555694619,
+      "note": ""
+    },
+    {
+      "quantity": "Dext/dext ratio",
+      "unit": "",
+      "value": 2.791,
+      "tolerance": 0.0003582945180938732,
+      "note": ""
+    },
+    {
+      "quantity": "Published FLM1 branch",
+      "unit": "",
+      "value": 1.2133,
+      "tolerance": 8.241984669908515e-10,
+      "note": ""
+    },
+    {
+      "quantity": "Displayed-input FLM1 arithmetic variance",
+      "unit": "",
+      "value": 1.2133,
+      "tolerance": 0.001978076320778043,
+      "note": ""
+    },
+    {
+      "quantity": "FLM2",
+      "unit": "",
+      "value": 0.2009,
+      "tolerance": 0.0001,
+      "note": ""
+    },
+    {
+      "quantity": "N after FLM1",
+      "unit": "cycles",
+      "value": 9700000000,
+      "tolerance": 0.0010309278350515464,
+      "note": ""
+    },
+    {
+      "quantity": "N after FLM2",
+      "unit": "cycles",
+      "value": 1950000000,
+      "tolerance": 0.002564102564102564,
+      "note": ""
+    },
+    {
+      "quantity": "Loss factor Lf",
+      "unit": "",
+      "value": 0.31,
+      "tolerance": 0.01,
+      "note": ""
+    },
+    {
+      "quantity": "First-discontinuity LOF",
+      "unit": "",
+      "value": 0.29,
+      "tolerance": 0.01,
+      "note": ""
+    }
+  ],
+  "loadable": false,
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

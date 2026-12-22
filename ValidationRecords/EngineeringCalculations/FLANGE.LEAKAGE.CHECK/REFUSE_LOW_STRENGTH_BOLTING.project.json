@@ -1,0 +1,30 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "FLANGE.LEAKAGE.CHECK",
+  "caseId": "REFUSE_LOW_STRENGTH_BOLTING",
+  "label": "Bolting allowable below 138 MPa (20,000 psi) at 38 °C is outside NC-3658.3",
+  "basis": "REFUSAL",
+  "source": {
+    "label": "CAESAR II Users Guide v13, NC-3658.3 flange check",
+    "detail": "https://docs.hexagonppm.com/r/en-US/CAESAR-II-Users-Guide/Version-13/335599 — Mfs and Mfd limits, stress form, bolting S ≥ 20,000 psi at 100 °F.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {},
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Calculation refuses the input",
+      "unit": "",
+      "value": "METHOD_NOT_APPLICABLE",
+      "tolerance": null,
+      "note": "NC-3658.1 or NC-3658.2 applies instead."
+    }
+  ],
+  "loadable": false,
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

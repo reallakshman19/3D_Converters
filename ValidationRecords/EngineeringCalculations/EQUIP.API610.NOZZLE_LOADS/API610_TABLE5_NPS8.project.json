@@ -1,0 +1,173 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "EQUIP.API610.NOZZLE_LOADS",
+  "caseId": "API610_TABLE5_NPS8",
+  "label": "Table 5 allowables, NPS 8 (top, side and end nozzles)",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "midstreamcalculator.com, API 610 Nozzle Loads Guide (read 20 Dec 2026)",
+    "detail": "USC Table 5 for NPS 2 to 16 and a 6 NPS top-nozzle worked example. Its text calls FY vertical, but its own table only works with Z vertical, which the calc uses.",
+    "url": "https://midstreamcalculator.com/engineering/pumps/api610-nozzle-loads-fundamentals.html"
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "modelVerticalAxis": "Z",
+      "pumpArrangement": "HORIZONTAL",
+      "shaftAxis": "X",
+      "allowableMultiplier": 1,
+      "nozzles": [
+        {
+          "id": "TOP",
+          "nominalSizeIn": 8,
+          "centerlineAxis": "Z",
+          "forceN": [
+            0,
+            0,
+            0
+          ],
+          "momentNm": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "SIDE",
+          "nominalSizeIn": 8,
+          "centerlineAxis": "Y",
+          "forceN": [
+            0,
+            0,
+            0
+          ],
+          "momentNm": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "END",
+          "nominalSizeIn": 8,
+          "centerlineAxis": "X",
+          "forceN": [
+            0,
+            0,
+            0
+          ],
+          "momentNm": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "TOP FX",
+      "unit": "lbf",
+      "value": 850,
+      "tolerance": 0.004,
+      "note": ""
+    },
+    {
+      "quantity": "TOP FY",
+      "unit": "lbf",
+      "value": 700,
+      "tolerance": 0.004,
+      "note": ""
+    },
+    {
+      "quantity": "TOP FZ",
+      "unit": "lbf",
+      "value": 1100,
+      "tolerance": 0.004,
+      "note": ""
+    },
+    {
+      "quantity": "SIDE FX",
+      "unit": "lbf",
+      "value": 850,
+      "tolerance": 0.004,
+      "note": ""
+    },
+    {
+      "quantity": "SIDE FY",
+      "unit": "lbf",
+      "value": 1100,
+      "tolerance": 0.004,
+      "note": ""
+    },
+    {
+      "quantity": "SIDE FZ",
+      "unit": "lbf",
+      "value": 700,
+      "tolerance": 0.004,
+      "note": ""
+    },
+    {
+      "quantity": "END FX",
+      "unit": "lbf",
+      "value": 1100,
+      "tolerance": 0.004,
+      "note": ""
+    },
+    {
+      "quantity": "END FY",
+      "unit": "lbf",
+      "value": 850,
+      "tolerance": 0.004,
+      "note": ""
+    },
+    {
+      "quantity": "END FZ",
+      "unit": "lbf",
+      "value": 700,
+      "tolerance": 0.004,
+      "note": ""
+    },
+    {
+      "quantity": "Moment MX",
+      "unit": "ft·lbf",
+      "value": 2600,
+      "tolerance": 0.01,
+      "note": ""
+    },
+    {
+      "quantity": "Moment MY",
+      "unit": "ft·lbf",
+      "value": 1300,
+      "tolerance": 0.01,
+      "note": ""
+    },
+    {
+      "quantity": "Moment MZ",
+      "unit": "ft·lbf",
+      "value": 1900,
+      "tolerance": 0.01,
+      "note": ""
+    },
+    {
+      "quantity": "FR (root-sum-square, TOP)",
+      "unit": "lbf",
+      "value": 1560,
+      "tolerance": 0.016,
+      "note": "Published FR is rounded to 10 lbf."
+    },
+    {
+      "quantity": "MR (root-sum-square)",
+      "unit": "ft·lbf",
+      "value": 3500,
+      "tolerance": 0.016,
+      "note": "Published MR is rounded to 10 ft·lbf."
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}
