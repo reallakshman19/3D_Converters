@@ -1,0 +1,269 @@
+{
+  "schema": "EngineeringValidationRecordManifest.v1",
+  "calculationId": "VIB.CAVITATION.FLASHING",
+  "title": "Cavitation and flashing (EI AVIFF T2.9)",
+  "testedRevision": "be34515a",
+  "status": "PASS",
+  "summary": {
+    "cases": 22,
+    "passedCases": 22,
+    "failedCases": 0,
+    "checks": 58,
+    "passedChecks": 58,
+    "byBasis": {
+      "HAND": {
+        "cases": 12,
+        "passed": 12,
+        "largestRelativeDeviation": 3.2786887958593194e-12
+      },
+      "ORACLE": {
+        "cases": 3,
+        "passed": 3,
+        "largestRelativeDeviation": 0.0000036015096827244494
+      },
+      "REFUSAL": {
+        "cases": 7,
+        "passed": 7,
+        "largestRelativeDeviation": 0
+      }
+    },
+    "largestRelativeDeviation": {
+      "caseId": "DB_WATER_80_5C_INTERPOLATED",
+      "label": "Vapour pressure Pv",
+      "deviation": -0.0000036015096827244494
+    }
+  },
+  "sources": [
+    {
+      "id": "ei-t29",
+      "label": "EI AVIFF Guidelines 2nd Ed. (2008), Flowchart T2-9 and the typical FL table, printed p. 69",
+      "detail": "Method source. Expected values are worked by hand from it; EI prints no T2.9 example."
+    },
+    {
+      "id": "ei-b5",
+      "label": "EI AVIFF Guidelines 2nd Ed. (2008), Appendix B.5, printed p. 157",
+      "detail": "The rule that an oil, glycol or condensate line with no known Pv gets LOF 1. A rule, not a worked example."
+    },
+    {
+      "id": "coolprop",
+      "label": "CoolProp 8.1.0 saturation pressures (water: IAPWS-95)",
+      "detail": "Bell, Wronski, Quoilin, Lemort, Ind. Eng. Chem. Res. 2014, 53(6), 2498-2508, doi:10.1021/ie4033999. Run outside the app. The table in the app was generated with the same library, so these cases check the table and its interpolation, not CoolProp itself."
+    }
+  ],
+  "scope": {
+    "covered": [
+      "Valve and restriction forms of delta",
+      "LOF 0, 0.7 and 1.0, with both limits met exactly",
+      "EI typical FL for ball, butterfly, globe and gate, and a datasheet FL",
+      "Pv from the liquid table, entered, or not known (EI B.5)",
+      "Refusals for blank inputs, gauge pressure, a temperature outside the table and P1 below Pv"
+    ],
+    "outOfScope": [
+      "No published worked example: EI prints none for T2.9 and the Veridian report leaves the column blank. The hand cases show the flowchart is coded as printed, not that a third party got the same answer.",
+      "Mixtures (crude, condensate, glycol solutions): the table holds pure liquids only.",
+      "Whether the pressure drop is chosen correctly: P1, P2 and temperature come from the process data.",
+      "Valve noise, erosion and trim damage."
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "HAND_GLOBE_NO_CAVITATION",
+      "label": "Hand: globe valve, 10 to 6 bara, Pv 0.5 bara",
+      "basis": "HAND",
+      "sourceId": "ei-t29",
+      "status": "PASS",
+      "record": "HAND_GLOBE_NO_CAVITATION.pdf",
+      "project": "HAND_GLOBE_NO_CAVITATION.project.json"
+    },
+    {
+      "caseId": "HAND_GLOBE_CAVITATION",
+      "label": "Hand: globe valve, 10 to 1.5 bara, Pv 0.5 bara",
+      "basis": "HAND",
+      "sourceId": "ei-t29",
+      "status": "PASS",
+      "record": "HAND_GLOBE_CAVITATION.pdf",
+      "project": "HAND_GLOBE_CAVITATION.project.json"
+    },
+    {
+      "caseId": "HAND_BALL_FLASHING",
+      "label": "Hand: ball valve, 5 to 0.8 bara, Pv 1.0 bara",
+      "basis": "HAND",
+      "sourceId": "ei-t29",
+      "status": "PASS",
+      "record": "HAND_BALL_FLASHING.pdf",
+      "project": "HAND_BALL_FLASHING.project.json"
+    },
+    {
+      "caseId": "HAND_BUTTERFLY_CAVITATION",
+      "label": "Hand: butterfly valve, 6 to 3 bara, Pv 0.2 bara",
+      "basis": "HAND",
+      "sourceId": "ei-t29",
+      "status": "PASS",
+      "record": "HAND_BUTTERFLY_CAVITATION.pdf",
+      "project": "HAND_BUTTERFLY_CAVITATION.project.json"
+    },
+    {
+      "caseId": "HAND_GATE_NO_CAVITATION",
+      "label": "Hand: gate valve, 20 to 15 bara, Pv 0.1 bara",
+      "basis": "HAND",
+      "sourceId": "ei-t29",
+      "status": "PASS",
+      "record": "HAND_GATE_NO_CAVITATION.pdf",
+      "project": "HAND_GATE_NO_CAVITATION.project.json"
+    },
+    {
+      "caseId": "HAND_DATASHEET_FL",
+      "label": "Hand: datasheet FL 0.75 (valve type OTHER)",
+      "basis": "HAND",
+      "sourceId": "ei-t29",
+      "status": "PASS",
+      "record": "HAND_DATASHEET_FL.pdf",
+      "project": "HAND_DATASHEET_FL.project.json"
+    },
+    {
+      "caseId": "HAND_VALVE_RATIO_EXACTLY_ONE",
+      "label": "Hand: globe valve built so (P1 - P2) / delta = 1",
+      "basis": "HAND",
+      "sourceId": "ei-t29",
+      "status": "PASS",
+      "record": "HAND_VALVE_RATIO_EXACTLY_ONE.pdf",
+      "project": "HAND_VALVE_RATIO_EXACTLY_ONE.project.json"
+    },
+    {
+      "caseId": "HAND_RESTRICTION_FLASHING",
+      "label": "Hand: orifice, 8 to 1.9 bara, Pv 2 bara",
+      "basis": "HAND",
+      "sourceId": "ei-t29",
+      "status": "PASS",
+      "record": "HAND_RESTRICTION_FLASHING.pdf",
+      "project": "HAND_RESTRICTION_FLASHING.project.json"
+    },
+    {
+      "caseId": "HAND_RESTRICTION_NO_CAVITATION",
+      "label": "Hand: orifice, 8 to 3 bara, Pv 2 bara",
+      "basis": "HAND",
+      "sourceId": "ei-t29",
+      "status": "PASS",
+      "record": "HAND_RESTRICTION_NO_CAVITATION.pdf",
+      "project": "HAND_RESTRICTION_NO_CAVITATION.project.json"
+    },
+    {
+      "caseId": "HAND_RESTRICTION_P2_EQUALS_PV",
+      "label": "Hand: orifice with P2 equal to Pv",
+      "basis": "HAND",
+      "sourceId": "ei-t29",
+      "status": "PASS",
+      "record": "HAND_RESTRICTION_P2_EQUALS_PV.pdf",
+      "project": "HAND_RESTRICTION_P2_EQUALS_PV.project.json"
+    },
+    {
+      "caseId": "HAND_VERIDIAN_LINE_12",
+      "label": "Hand: Veridian .eit line 12 (FCV1002, globe, no pressure drop)",
+      "basis": "HAND",
+      "sourceId": "ei-t29",
+      "status": "PASS",
+      "record": "HAND_VERIDIAN_LINE_12.pdf",
+      "project": "HAND_VERIDIAN_LINE_12.project.json"
+    },
+    {
+      "caseId": "DB_WATER_80C_GLOBE",
+      "label": "Liquid table: water at 80 degC, globe valve, 4 to 1 bara",
+      "basis": "ORACLE",
+      "sourceId": "coolprop",
+      "status": "PASS",
+      "record": "DB_WATER_80C_GLOBE.pdf",
+      "project": "DB_WATER_80C_GLOBE.project.json"
+    },
+    {
+      "caseId": "DB_WATER_80_5C_INTERPOLATED",
+      "label": "Liquid table: water at 80.5 degC (between table rows), orifice",
+      "basis": "ORACLE",
+      "sourceId": "coolprop",
+      "status": "PASS",
+      "record": "DB_WATER_80_5C_INTERPOLATED.pdf",
+      "project": "DB_WATER_80_5C_INTERPOLATED.project.json"
+    },
+    {
+      "caseId": "DB_HEXANE_40C_ORIFICE",
+      "label": "Liquid table: n-hexane at 40 degC, orifice, 2 to 0.3 bara",
+      "basis": "ORACLE",
+      "sourceId": "coolprop",
+      "status": "PASS",
+      "record": "DB_HEXANE_40C_ORIFICE.pdf",
+      "project": "DB_HEXANE_40C_ORIFICE.project.json"
+    },
+    {
+      "caseId": "EI_B5_PV_NOT_KNOWN",
+      "label": "EI Appendix B.5: oil, glycol or condensate with no known Pv",
+      "basis": "HAND",
+      "sourceId": "ei-b5",
+      "status": "PASS",
+      "record": "EI_B5_PV_NOT_KNOWN.pdf",
+      "project": "EI_B5_PV_NOT_KNOWN.project.json"
+    },
+    {
+      "caseId": "REFUSE_NO_VALVE_TYPE",
+      "label": "Refusal: valve chosen but no valve type",
+      "basis": "REFUSAL",
+      "sourceId": "ei-t29",
+      "status": "PASS",
+      "record": "REFUSE_NO_VALVE_TYPE.pdf",
+      "project": "REFUSE_NO_VALVE_TYPE.project.json"
+    },
+    {
+      "caseId": "REFUSE_OTHER_VALVE_NO_FL",
+      "label": "Refusal: valve type OTHER without a datasheet FL",
+      "basis": "REFUSAL",
+      "sourceId": "ei-t29",
+      "status": "PASS",
+      "record": "REFUSE_OTHER_VALVE_NO_FL.pdf",
+      "project": "REFUSE_OTHER_VALVE_NO_FL.project.json"
+    },
+    {
+      "caseId": "REFUSE_NO_PV",
+      "label": "Refusal: entered Pv left blank",
+      "basis": "REFUSAL",
+      "sourceId": "ei-t29",
+      "status": "PASS",
+      "record": "REFUSE_NO_PV.pdf",
+      "project": "REFUSE_NO_PV.project.json"
+    },
+    {
+      "caseId": "REFUSE_NO_P2",
+      "label": "Refusal: P2 left blank",
+      "basis": "REFUSAL",
+      "sourceId": "ei-t29",
+      "status": "PASS",
+      "record": "REFUSE_NO_P2.pdf",
+      "project": "REFUSE_NO_P2.project.json"
+    },
+    {
+      "caseId": "REFUSE_TEMPERATURE_OUT_OF_TABLE",
+      "label": "Refusal: water at 320 degC is above the end of the Pv table",
+      "basis": "REFUSAL",
+      "sourceId": "ei-t29",
+      "status": "PASS",
+      "record": "REFUSE_TEMPERATURE_OUT_OF_TABLE.pdf",
+      "project": "REFUSE_TEMPERATURE_OUT_OF_TABLE.project.json"
+    },
+    {
+      "caseId": "REFUSE_P1_BELOW_PV",
+      "label": "Refusal: P1 below Pv, the liquid already flashes upstream",
+      "basis": "REFUSAL",
+      "sourceId": "ei-t29",
+      "status": "PASS",
+      "record": "REFUSE_P1_BELOW_PV.pdf",
+      "project": "REFUSE_P1_BELOW_PV.project.json"
+    },
+    {
+      "caseId": "REFUSE_GAUGE_PRESSURE",
+      "label": "Refusal: gauge pressure given for P1",
+      "basis": "REFUSAL",
+      "sourceId": "ei-t29",
+      "status": "PASS",
+      "record": "REFUSE_GAUGE_PRESSURE.pdf",
+      "project": "REFUSE_GAUGE_PRESSURE.project.json"
+    }
+  ],
+  "designAuthority": false
+}

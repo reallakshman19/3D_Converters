@@ -1,0 +1,55 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.CAVITATION.FLASHING",
+  "caseId": "HAND_VERIDIAN_LINE_12",
+  "label": "Hand: Veridian .eit line 12 (FCV1002, globe, no pressure drop)",
+  "basis": "HAND",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd Ed. (2008), Flowchart T2-9 and the typical FL table, printed p. 69",
+    "detail": "Method source. Expected values are worked by hand from it; EI prints no T2.9 example.",
+    "url": null
+  },
+  "note": "P1 = P2 = 6.5 bara: no drop, ratio 0: LOF 0 Inputs from the Veridian .eit caf_data for line 12 (git blob aaf3afe2). Veridian stores caf 0, but its cavitation module was not run on that line (modules fit,tra) and the report column is blank, so this is not an independent Veridian result.",
+  "request": {
+    "inputs": {
+      "discontinuityType": "VALVE",
+      "vapourPressureBasis": "ENTERED",
+      "vapourPressurePa": 2,
+      "upstreamPressurePa": 6.5,
+      "downstreamPressurePa": 6.5,
+      "valveType": "GLOBE"
+    },
+    "inputUnits": {
+      "vapourPressurePa": "bara",
+      "upstreamPressurePa": "bara",
+      "downstreamPressurePa": "bara"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "Critical pressure drop delta",
+      "unit": "Pa",
+      "value": 370980,
+      "tolerance": 1e-11,
+      "note": ""
+    },
+    {
+      "quantity": "Drop ratio (P1 - P2) / delta",
+      "unit": "",
+      "value": 0,
+      "tolerance": 1e-11,
+      "note": ""
+    },
+    {
+      "quantity": "Main line LOF",
+      "unit": "",
+      "value": 0,
+      "tolerance": 1e-12,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "be34515a",
+  "designAuthority": false
+}

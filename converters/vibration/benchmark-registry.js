@@ -2,6 +2,8 @@ import {
   VIBRATION_MECHANISM_IDS,
   VIBRATION_MECHANISM_REGISTRY,
 } from './mechanisms/registry.js';
+import { heldActiveCapabilityIds } from './benchmark-held-capabilities.js';
+import { EI_T2_COVERAGE_BENCHMARKS } from './benchmark-families-t2-coverage.js';
 
 export const VIBRATION_BENCHMARK_REGISTRY_SCHEMA = 'VibrationBenchmarkRegistry.v1';
 export const VIBRATION_BENCHMARK_COMPLIANCE_SCHEMA = 'VibrationBenchmarkCompliance.v1';
@@ -166,6 +168,7 @@ const EXECUTABLE = new Map([
     branchCoverage: branchCoverage('FROZEN_WITHIN_QUALIFIED_SCOPE', [SLUG_CUSTODY,
       artifact('tests/vibration-slug-loads.test.mjs', 'MATERIAL_BRANCH_COVERAGE')]),
   }],
+  ...EI_T2_COVERAGE_BENCHMARKS,
 ]);
 const REGISTRY_MECHANISMS = VIBRATION_MECHANISM_IDS.map((mechanismId) => {
   const executable = EXECUTABLE.get(mechanismId);
@@ -282,11 +285,12 @@ export function evaluateVibrationBenchmarkRegistry({ registry = VIBRATION_BENCHM
   const activeVib = [...new Set(activeCapabilityIds.filter((id) => String(id).startsWith('VIB.')))].sort();
   const activeSet = new Set(activeVib);
   const mapped = new Set(registry.mechanisms.map((item) => item.capabilityId).filter(Boolean));
-  const unmappedActiveCapabilityIds = activeVib.filter((id) => !mapped.has(id));
+  const heldCapabilityIds = heldActiveCapabilityIds(activeVib, registry.mechanisms);
+  const unmappedActiveCapabilityIds = activeVib.filter((id) => !mapped.has(id) && !heldCapabilityIds.includes(id));
   const mechanisms = registry.mechanisms.map((item) => mechanismCompliance(item, activeSet)); const reasons = [];
   if (unmappedActiveCapabilityIds.length) reasons.push('ACTIVE_VIB_CAPABILITY_UNMAPPED');
   if (mechanisms.some((item) => item.executable && item.state !== 'READY')) reasons.push('EXECUTABLE_MECHANISM_BENCHMARK_BLOCKED');
   return deepFreeze({ schema: VIBRATION_BENCHMARK_COMPLIANCE_SCHEMA, registryRevision: registry.revision,
     registryFingerprint: registry.fingerprint, state: reasons.length ? 'BLOCKED' : 'READY',
-    mechanisms, unmappedActiveCapabilityIds, reasons, authority: REGISTRY_AUTHORITY });
+    mechanisms, unmappedActiveCapabilityIds, heldCapabilityIds, reasons, authority: REGISTRY_AUTHORITY });
 }

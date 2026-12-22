@@ -1,0 +1,1136 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title (VIB.MECHANICAL.EXCITATION HAND_GAS_ENGINE_FAN validation record) /Producer (3D_Converters validation records) >>
+endobj
+6 0 obj
+<< /Length 6185 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+331.38 817.89 Td
+(VIB.MECHANICAL.EXCITATION | HAND_GAS_ENGINE_FAN) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(01 Inputs \227 Hand: gas engine driving a fan, offshore on the same deck) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 510a7b92ec2e) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 1) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 732.84 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 738.39 Td
+(Item) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+134 738.39 Td
+(Record) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 732.84 m 555.28 732.84 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 721.34 Td
+(Calculation) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 721.34 Td
+(Mechanical excitation \(EI AVIFF T2.3\) \(VIB.MECHANICAL.EXCITATION\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 715.79 m 555.28 715.79 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 704.29 Td
+(Case) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 704.29 Td
+(HAND_GAS_ENGINE_FAN \227 Hand: gas engine driving a fan, offshore on the same deck) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 698.74 m 555.28 698.74 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 687.24 Td
+(Basis) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 687.24 Td
+(Hand calculation) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 681.69 m 555.28 681.69 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 670.19 Td
+(Source) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 670.19 Td
+(EI AVIFF Guidelines 2nd Ed. \(2008\), T2.3 and Table T2-3, printed p. 54 \227 Method source. Hand cases read) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 659.14 Td
+(the table and its two rules directly.) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 653.59 m 555.28 653.59 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 642.09 Td
+(Status) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 642.09 Td
+(PASS \267 4 of 4 checks match) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 636.54 m 555.28 636.54 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 8.5 Tf
+40 620.04 Td
+(Note: Table T2-3: gas engine 0.8, fan 0.2. Highest: 0.8. Pipework on the same module or deck counts as close \(T2.3.1\).) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 598.06 Td
+(Inputs as entered and as the engine uses them) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 573.32 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 578.87 Td
+(Field) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+234 578.87 Td
+(As entered) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+394 578.87 Td
+(Canonical \(SI\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 573.32 m 555.28 573.32 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 561.82 Td
+(Where the pipe is \(EI T2.3.1\) \(pipeLocation\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 561.82 Td
+(OFFSHORE_SAME_MODULE_OR_DE) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 550.77 Td
+(CK) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 561.82 Td
+(OFFSHORE_SAME_MODULE_OR_DEC) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 550.77 Td
+(K) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 545.21 m 555.28 545.21 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 533.71 Td
+(Machine 1 \(EI Table T2-3\) \(machine1\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 533.71 Td
+(GAS_ENGINE) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 533.71 Td
+(GAS_ENGINE) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 528.17 m 555.28 528.17 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 516.67 Td
+(Machine 2 \(EI Table T2-3\) \(machine2\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 516.67 Td
+(FAN) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 516.67 Td
+(FAN) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 511.11 m 555.28 511.11 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 488.11 Td
+(Illustration \(drawn from these inputs\)) Tj
+ET
+q
+1 1 1 rg
+0.58 0.64 0.72 RG
+1.43 w
+41.91 186.51 511.46 291.99 re B
+Q
+q
+0.28 0.33 0.41 rg
+0.95 w
+78.17 373.54 438.94 7.63 re f
+Q
+q
+0.71 0.33 0.04 RG
+1.91 w
+150.69 405.03 m 196.49 405.03 l S
+Q
+q
+0.89 0.91 0.94 rg
+0.71 0.33 0.04 RG
+1.91 w
+133.51 388.81 34.35 32.44 re B
+Q
+BT
+0.71 0.33 0.04 rg
+/F2 13.36 Tf
+146.79 400.26 Td
+(1) Tj
+ET
+q
+0.89 0.91 0.94 rg
+0.71 0.33 0.04 RG
+1.91 w
+177.41 388.81 34.35 32.44 re B
+Q
+BT
+0.71 0.33 0.04 rg
+/F2 13.36 Tf
+190.68 400.26 Td
+(2) Tj
+ET
+q
+0.28 0.33 0.41 rg
+0.95 w
+125.88 381.18 93.51 7.63 re f
+Q
+q
+0.28 0.33 0.41 RG
+2.86 w
+393.06 373.54 m 393.06 358.27 l S
+Q
+q
+0.89 0.91 0.94 rg
+0.01 0.41 0.63 RG
+2.86 w
+401.65 348.73 m 401.36 346.51 l 400.5 344.44 l 399.13 342.66 l 397.36 341.29 l 395.28 340.44 l 393.06 340.14 l 390.84 340.44 l 388.77 341.29 l 386.99 342.66 l 385.62 344.44 l 384.77 346.51 l 384.47 348.73 l 384.77 350.96 l 385.62 353.03 l 386.99 354.8 l 388.77 356.17 l 390.84 357.03 l 393.06 357.32 l 395.28 357.03 l 397.36 356.17 l 399.13 354.8 l 400.5 353.03 l 401.36 350.96 l b
+Q
+BT
+0.01 0.41 0.63 rg
+/F2 13.36 Tf
+410.24 343.96 Td
+(below the deck) Tj
+ET
+q
+0.28 0.33 0.41 RG
+2.86 w
+450.32 404.08 m 450.32 381.18 l S
+Q
+q
+0.89 0.91 0.94 rg
+0.01 0.41 0.63 RG
+2.86 w
+458.9 412.67 m 458.61 410.44 l 457.75 408.37 l 456.39 406.59 l 454.61 405.23 l 452.54 404.37 l 450.32 404.08 l 448.09 404.37 l 446.02 405.23 l 444.24 406.59 l 442.88 408.37 l 442.02 410.44 l 441.73 412.67 l 442.02 414.89 l 442.88 416.96 l 444.24 418.74 l 446.02 420.1 l 448.09 420.96 l 450.32 421.25 l 452.54 420.96 l 454.61 420.1 l 456.39 418.74 l 457.75 416.96 l 458.61 414.89 l b
+Q
+BT
+0.01 0.41 0.63 rg
+/F2 13.36 Tf
+402.75 432.7 Td
+(above the deck) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F2 13.36 Tf
+89.62 354.46 Td
+(same module or deck) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F2 13.36 Tf
+78.17 322.01 Td
+(LOF by source) Tj
+ET
+BT
+0.06 0.09 0.16 rg
+/F2 13.36 Tf
+78.17 299.11 Td
+(1  gas engine) Tj
+ET
+q
+0.75 0.09 0.36 rg
+0.95 w
+261.38 297.2 175.58 13.36 re f
+Q
+BT
+0.75 0.09 0.36 rg
+/F2 13.36 Tf
+497.61 299.11 Td
+(0.8) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F2 13.36 Tf
+78.17 278.12 Td
+(2  fan) Tj
+ET
+q
+0.28 0.33 0.41 rg
+0.95 w
+261.38 276.21 43.89 13.36 re f
+Q
+BT
+0.28 0.33 0.41 rg
+/F2 13.36 Tf
+497.61 278.12 Td
+(0.2) Tj
+ET
+q
+0.06 0.09 0.16 RG
+1.15 w
+327.22 316.29 m 327.22 268.58 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F2 13.36 Tf
+263.68 322.01 Td
+(0.3: check the SBCs) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 2794 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+331.38 817.89 Td
+(VIB.MECHANICAL.EXCITATION | HAND_GAS_ENGINE_FAN) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(02 Calculation \227 Hand: gas engine driving a fan, offshore on the same deck) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 510a7b92ec2e) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 2) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9.5 Tf
+40 740.39 Td
+(The one published EI example \(D.2.4\), the Veridian results for the same compressor, and hand readings of every other) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9.5 Tf
+40 727.57 Td
+(row and rule of Table T2-3.) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 705.24 Td
+(Calculation steps and intermediate values from the app) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 680.49 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 686.04 Td
+(Step or quantity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+214 686.04 Td
+(Formula) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+424 686.04 Td
+(App value) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 680.49 m 555.28 680.49 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 668.99 Td
+(Extent of excitation) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 668.99 Td
+(EI T2.3.1 \(ii\), offshore: pipework supported from the) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 657.94 Td
+(same module or deck as the machine, above or) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 646.89 Td
+(below.) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 668.99 Td
+(\227) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 641.34 m 555.28 641.34 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 629.84 Td
+(Source 1: GAS_ENGINE) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 629.84 Td
+(Table T2-3) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 629.84 Td
+(0.8 LOF) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 624.29 m 555.28 624.29 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 612.79 Td
+(Source 2: FAN) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 612.79 Td
+(Table T2-3) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 612.79 Td
+(0.2 LOF) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 607.24 m 555.28 607.24 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 595.74 Td
+(Mechanical excitation LOF) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 595.74 Td
+(Highest of the sources: GAS_ENGINE) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 595.74 Td
+(0.8 LOF) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 590.19 m 555.28 590.19 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 567.19 Td
+(Tolerances) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+40 550.49 Td
+(Exact: every value is a table value or a copied input, so no rounding is involved.) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 5517 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+331.38 817.89 Td
+(VIB.MECHANICAL.EXCITATION | HAND_GAS_ENGINE_FAN) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(03 Results \227 Hand: gas engine driving a fan, offshore on the same deck) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 510a7b92ec2e) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 3) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F2 10 Tf
+40 739.89 Td
+(4 of 4 checks match the independent source. Case status: PASS.) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 715.34 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 720.89 Td
+(Quantity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+194 720.89 Td
+(Unit) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+234 720.89 Td
+(Source value) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+304 720.89 Td
+(App value) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+374 720.89 Td
+(Difference) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+432 720.89 Td
+(Tolerance) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+482 720.89 Td
+(Status) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 715.34 m 555.28 715.34 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 703.84 Td
+(Machine 1 LOF) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 703.84 Td
+() Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 703.84 Td
+(0.8) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 703.84 Td
+(0.8) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 703.84 Td
+(0 abs) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 703.84 Td
+(\261 1e-12) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 692.79 Td
+(abs) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 703.84 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 687.24 m 555.28 687.24 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 675.74 Td
+(Machine 2 LOF) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 675.74 Td
+() Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 675.74 Td
+(0.2) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 675.74 Td
+(0.2) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 675.74 Td
+(0 abs) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 675.74 Td
+(\261 1e-12) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 664.69 Td
+(abs) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 675.74 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 659.14 m 555.28 659.14 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 647.64 Td
+(Mechanical excitation LOF) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 647.64 Td
+() Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 647.64 Td
+(0.8) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 647.64 Td
+(0.8) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 647.64 Td
+(0 abs) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 647.64 Td
+(\261 1e-12) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 636.59 Td
+(abs) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 647.64 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 631.04 m 555.28 631.04 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 619.54 Td
+(Governing source) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 619.54 Td
+() Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 619.54 Td
+(GAS_ENGINE) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 619.54 Td
+(GAS_ENGINE) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 619.54 Td
+(match) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 619.54 Td
+(exact) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 619.54 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 613.99 m 555.28 613.99 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 590.99 Td
+(Covered by this calculation) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 574.29 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 574.29 Td
+(All nine machine rows of Table T2-3, with the highest LOF governing) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 562.14 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 562.14 Td
+(The reduction to 0.4 after a dynamic analysis, for the machines T2.3.2 names) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 549.99 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 549.99 Td
+(The LOF passed over from a line on shared supports, with the 0.5 limit met exactly) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 537.84 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 537.84 Td
+(All four pipe locations, with the skid-length radius met exactly) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 525.69 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 525.69 Td
+(Refusals for blank inputs and for cases outside the table) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 503.54 Td
+(Not covered) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 486.84 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 486.84 Td
+(Only the motor and centrifugal compressor rows have a published example. The other rows are HAND: they show the table is) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 474.69 Td
+(coded as printed.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 462.54 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 462.54 Td
+(Pulsation from reciprocating and PD machines \(EI T2.4\), which is a separate mechanism.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 450.39 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 450.39 Td
+(The dynamic analysis itself \(EI TM-09\): the reduction rests on the user statement.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 438.24 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 438.24 Td
+(Measured vibration, resonance and support stiffness: EI T2.3 does not use them.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 8.5 Tf
+40 422.59 Td
+(This record compares the app with an independent source. It does not establish design approval or code compliance.) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000225 00000 n 
+0000000327 00000 n 
+0000000466 00000 n 
+0000006703 00000 n 
+0000006845 00000 n 
+0000009691 00000 n 
+0000009833 00000 n 
+0000015403 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R /Info 5 0 R >>
+startxref
+15547
+%%EOF

@@ -1,0 +1,30 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.CAVITATION.FLASHING",
+  "caseId": "REFUSE_NO_P2",
+  "label": "Refusal: P2 left blank",
+  "basis": "REFUSAL",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd Ed. (2008), Flowchart T2-9 and the typical FL table, printed p. 69",
+    "detail": "Method source. Expected values are worked by hand from it; EI prints no T2.9 example.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {},
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Calculation refuses the input",
+      "unit": "",
+      "value": "INPUT_REQUIRED",
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": false,
+  "recordStatus": "PASS",
+  "testedRevision": "be34515a",
+  "designAuthority": false
+}

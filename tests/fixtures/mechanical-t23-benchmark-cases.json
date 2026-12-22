@@ -1,0 +1,85 @@
+{
+  "schema": "MechanicalT23BenchmarkCases.v1",
+  "sources": {
+    "eiExample": "EI AVIFF Guidelines 2nd Edition (2008), D.2.4 Mechanical Excitation, printed p. 185, reallakshman19/Common at 1b31aeb9",
+    "eiTable": "EI AVIFF Guidelines 2nd Edition (2008), T2.3 and Table T2-3, printed p. 54, reallakshman19/Common at 1b31aeb9",
+    "veridian": "Energy-Institute-AVIFF---Worked-Examples.eit lines 3, 4, 5 and 7, mex and mex_data, git blob aaf3afe2, reallakshman19/Common at 1b31aeb9"
+  },
+  "published": {
+    "id": "EI_D24_COMPRESSOR_LINES",
+    "label": "EI D.2.4: motor-driven centrifugal compressor, suction, discharge and recycle lines",
+    "locator": "D.2.4, printed p. 185: \"The compressor would score an LOF of 0.2 while the electric motor (which is > 15kW) scores 0.4. Therefore the overall LOF value to be used is 0.4.\"",
+    "inputs": { "pipeLocation": "ATTACHED_TO_MACHINE", "machine1": "CENTRIFUGAL_COMPRESSOR", "machine2": "ELECTRIC_MOTOR_ALTERNATOR_15KW_OR_MORE" },
+    "expectedMachineLof": [0.2, 0.4],
+    "expected": { "lof": 0.4, "governingSource": "ELECTRIC_MOTOR_ALTERNATOR_15KW_OR_MORE" }
+  },
+  "veridian": {
+    "id": "VERIDIAN_LINES_3_4_5_7",
+    "label": "Veridian lines 3, 4, 5 and 7: large motor and centrifugal compressor",
+    "locator": "All four lines store mex 0.40 from \"large motor/alternator\" 0.4 and \"centrifugal compressor\" 0.2, so they are one case here.",
+    "inputs": { "pipeLocation": "ATTACHED_TO_MACHINE", "machine1": "ELECTRIC_MOTOR_ALTERNATOR_15KW_OR_MORE", "machine2": "CENTRIFUGAL_COMPRESSOR" },
+    "expectedMachineLof": [0.4, 0.2],
+    "expected": { "lof": 0.4, "governingSource": "ELECTRIC_MOTOR_ALTERNATOR_15KW_OR_MORE" }
+  },
+  "hand": [
+    {
+      "id": "HAND_RECIP_PD", "label": "Hand: reciprocating pump, no dynamic analysis",
+      "working": "Table T2-3, Reciprocating/Positive Displacement Compressor/Pump: 0.9.",
+      "inputs": { "pipeLocation": "ATTACHED_TO_MACHINE", "machine1": "RECIPROCATING_OR_PD_COMPRESSOR_OR_PUMP", "dynamicAnalysis": "NOT_DONE" },
+      "expected": { "lof": 0.9, "lofBeforeReduction": 0.9 }
+    },
+    {
+      "id": "HAND_RECIP_REDUCED", "label": "Hand: reciprocating pump, dynamic analysis found no coincidence",
+      "working": "T2.3.2, last paragraph: the LOF can be reduced to 0.4. Table value before that: 0.9.",
+      "inputs": { "pipeLocation": "ATTACHED_TO_MACHINE", "machine1": "RECIPROCATING_OR_PD_COMPRESSOR_OR_PUMP", "dynamicAnalysis": "DONE_NO_COINCIDENCE" },
+      "expected": { "lof": 0.4, "lofBeforeReduction": 0.9 }
+    },
+    {
+      "id": "HAND_DIESEL_COINCIDENCE", "label": "Hand: diesel engine, dynamic analysis found a coincidence",
+      "working": "Table T2-3, Diesel Engine / Gas Engine: 0.8. The reduction needs a finding of no coincidence, so it does not apply.",
+      "inputs": { "pipeLocation": "ATTACHED_TO_MACHINE", "machine1": "DIESEL_ENGINE", "dynamicAnalysis": "DONE_COINCIDENCE_FOUND" },
+      "expected": { "lof": 0.8, "lofBeforeReduction": 0.8 }
+    },
+    {
+      "id": "HAND_DIESEL_SCREW_REDUCED", "label": "Hand: diesel engine driving a screw compressor, no coincidence found",
+      "working": "Diesel 0.8 drops to 0.4. The screw compressor stays at 0.6, because T2.3.2 does not name it. Highest: 0.6.",
+      "inputs": { "pipeLocation": "ATTACHED_TO_MACHINE", "machine1": "DIESEL_ENGINE", "machine2": "SCREW_COMPRESSOR_OR_PUMP", "dynamicAnalysis": "DONE_NO_COINCIDENCE" },
+      "expectedMachineLof": [0.4, 0.6],
+      "expected": { "lof": 0.6, "lofBeforeReduction": 0.8, "governingSource": "SCREW_COMPRESSOR_OR_PUMP" }
+    },
+    {
+      "id": "HAND_GAS_ENGINE_FAN", "label": "Hand: gas engine driving a fan, offshore on the same deck",
+      "working": "Table T2-3: gas engine 0.8, fan 0.2. Highest: 0.8. Pipework on the same module or deck counts as close (T2.3.1).",
+      "inputs": { "pipeLocation": "OFFSHORE_SAME_MODULE_OR_DECK", "machine1": "GAS_ENGINE", "machine2": "FAN" },
+      "expectedMachineLof": [0.8, 0.2],
+      "expected": { "lof": 0.8, "governingSource": "GAS_ENGINE" }
+    },
+    {
+      "id": "HAND_PUMP_AT_SKID_LENGTH", "label": "Hand: centrifugal pump with a small motor, onshore, at exactly one skid length",
+      "working": "Table T2-3: centrifugal pump 0.4, motor below 15 kW 0.2. Highest: 0.4. 20 ft from the pump equals the 20 ft skid, so the pipe is within the radius.",
+      "inputs": { "pipeLocation": "ONSHORE_NEAR_MACHINE", "machine1": "CENTRIFUGAL_PUMP", "machine2": "ELECTRIC_MOTOR_ALTERNATOR_BELOW_15KW", "distanceToMachineM": 20, "skidMaxLengthM": 20 },
+      "inputUnits": { "distanceToMachineM": "ft", "skidMaxLengthM": "ft" },
+      "expectedMachineLof": [0.4, 0.2],
+      "expected": { "lof": 0.4, "governingSource": "CENTRIFUGAL_PUMP" }
+    },
+    {
+      "id": "HAND_GAS_TURBINE_COMPRESSOR", "label": "Hand: gas turbine driving a centrifugal compressor",
+      "working": "Table T2-3: gas turbine 0.2, centrifugal compressor 0.2. Highest: 0.2, below the 0.3 that triggers an SBC assessment.",
+      "inputs": { "pipeLocation": "ATTACHED_TO_MACHINE", "machine1": "GAS_TURBINE", "machine2": "CENTRIFUGAL_COMPRESSOR" },
+      "expectedMachineLof": [0.2, 0.2],
+      "expected": { "lof": 0.2 }
+    },
+    {
+      "id": "HAND_SHARED_SUPPORTS", "label": "Hand: line on the same pipe rack as a line with LOF 0.7",
+      "working": "Table T2-3, last row: an adjacent LOF of 0.5 or more passes over unchanged, so 0.7.",
+      "inputs": { "pipeLocation": "SHARED_SUPPORTS_ONLY", "adjacentPipeworkLof": 0.7 },
+      "expected": { "lof": 0.7, "governingSource": "ADJACENT_PIPEWORK_ON_SHARED_SUPPORTS" }
+    },
+    {
+      "id": "HAND_SHARED_SUPPORTS_AT_LIMIT", "label": "Hand: centrifugal pump line that also shares supports with a line at LOF 0.5",
+      "working": "Table T2-3: centrifugal pump 0.4; adjacent line 0.5, which meets the 0.5 limit. Highest: 0.5.",
+      "inputs": { "pipeLocation": "ATTACHED_TO_MACHINE", "machine1": "CENTRIFUGAL_PUMP", "adjacentPipeworkLof": 0.5 },
+      "expected": { "lof": 0.5, "governingSource": "ADJACENT_PIPEWORK_ON_SHARED_SUPPORTS" }
+    }
+  ]
+}

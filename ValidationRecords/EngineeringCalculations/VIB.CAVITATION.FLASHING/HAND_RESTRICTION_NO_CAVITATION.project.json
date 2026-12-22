@@ -1,0 +1,54 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.CAVITATION.FLASHING",
+  "caseId": "HAND_RESTRICTION_NO_CAVITATION",
+  "label": "Hand: orifice, 8 to 3 bara, Pv 2 bara",
+  "basis": "HAND",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd Ed. (2008), Flowchart T2-9 and the typical FL table, printed p. 69",
+    "detail": "Method source. Expected values are worked by hand from it; EI prints no T2.9 example.",
+    "url": null
+  },
+  "note": "delta = 6 bar; ratio = 5 / 6 = 0.833 < 1: LOF 0",
+  "request": {
+    "inputs": {
+      "discontinuityType": "RESTRICTION",
+      "vapourPressureBasis": "ENTERED",
+      "vapourPressurePa": 2,
+      "upstreamPressurePa": 8,
+      "downstreamPressurePa": 3
+    },
+    "inputUnits": {
+      "vapourPressurePa": "bara",
+      "upstreamPressurePa": "bara",
+      "downstreamPressurePa": "bara"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "Critical pressure drop delta",
+      "unit": "Pa",
+      "value": 600000,
+      "tolerance": 1e-11,
+      "note": ""
+    },
+    {
+      "quantity": "Drop ratio (P1 - P2) / delta",
+      "unit": "",
+      "value": 0.833333333333,
+      "tolerance": 1e-11,
+      "note": ""
+    },
+    {
+      "quantity": "Main line LOF",
+      "unit": "",
+      "value": 0,
+      "tolerance": 1e-12,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "be34515a",
+  "designAuthority": false
+}

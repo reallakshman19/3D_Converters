@@ -1,0 +1,30 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.MECHANICAL.EXCITATION",
+  "caseId": "REFUSE_ADJACENT_BELOW_LIMIT",
+  "label": "Refusal: adjacent LOF 0.49, below the 0.5 the table counts",
+  "basis": "REFUSAL",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd Ed. (2008), T2.3 and Table T2-3, printed p. 54",
+    "detail": "Method source. Hand cases read the table and its two rules directly.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {},
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Calculation refuses the input",
+      "unit": "",
+      "value": "INPUT_OUTSIDE_APPLICABILITY",
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": false,
+  "recordStatus": "PASS",
+  "testedRevision": "510a7b92ec2e283b27ac6d6c319c5199e6aa9b2a",
+  "designAuthority": false
+}

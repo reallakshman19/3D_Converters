@@ -1,0 +1,55 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.MECHANICAL.EXCITATION",
+  "caseId": "HAND_GAS_ENGINE_FAN",
+  "label": "Hand: gas engine driving a fan, offshore on the same deck",
+  "basis": "HAND",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd Ed. (2008), T2.3 and Table T2-3, printed p. 54",
+    "detail": "Method source. Hand cases read the table and its two rules directly.",
+    "url": null
+  },
+  "note": "Table T2-3: gas engine 0.8, fan 0.2. Highest: 0.8. Pipework on the same module or deck counts as close (T2.3.1).",
+  "request": {
+    "inputs": {
+      "pipeLocation": "OFFSHORE_SAME_MODULE_OR_DECK",
+      "machine1": "GAS_ENGINE",
+      "machine2": "FAN"
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Machine 1 LOF",
+      "unit": "",
+      "value": 0.8,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Machine 2 LOF",
+      "unit": "",
+      "value": 0.2,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Mechanical excitation LOF",
+      "unit": "",
+      "value": 0.8,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Governing source",
+      "unit": "",
+      "value": "GAS_ENGINE",
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "510a7b92ec2e283b27ac6d6c319c5199e6aa9b2a",
+  "designAuthority": false
+}

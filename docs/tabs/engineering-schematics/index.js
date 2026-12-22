@@ -6,6 +6,8 @@ import { renderFitSvg, renderSurgeSvg } from './vibration-schematic.js';
 import { renderSbcSvg } from './sbc-schematic.js';
 import { renderSlugSvg } from './slug-schematic.js';
 import { renderBlastSvg } from './blast-schematic.js';
+import { renderCavitationSvg } from './cavitation-schematic.js';
+import { renderMechanicalSvg } from './mechanical-schematic.js';
 import { PIPE_BOLT_WEIGHT_RENDERERS } from './pipe-bolt-weight-renderers.js';
 
 const RENDERERS = Object.freeze({
@@ -24,6 +26,8 @@ const RENDERERS = Object.freeze({
   'VIB.SBC.SMALL_BORE': (v, u, r) => renderSbcSvg(v, u, r),
   'VIB.SLUG.TIME_HISTORY': (v, u, r) => renderSlugSvg(v, u, r),
   'HAZARD.BLAST.SCREENING': (v, u, r) => renderBlastSvg(v, u, r),
+  'VIB.CAVITATION.FLASHING': (v, u, r) => renderCavitationSvg(v, u, r),
+  'VIB.MECHANICAL.EXCITATION': (v, u, r) => renderMechanicalSvg(v, u, r),
   ...PIPE_BOLT_WEIGHT_RENDERERS,
 });
 
