@@ -1,6 +1,6 @@
 # Work report: R9.6 bolt thread table and R4.3 bolt pickers
 
-Assignment: roadmap R9.6 with R4.3, PR @N@ (draft). Base: PR 514 (R9.2, `claude/exciting-brown-8mtc3k`).
+Assignment: roadmap R9.6 with R4.3, PR 517 (draft). Base: PR 514 (R9.2, `claude/exciting-brown-8mtc3k`).
 Criticality: ENGINEERING_CRITICAL (thread geometry feeds preload, torque and bolt stress inputs). No calc kernel, unit rule or tolerance is changed.
 Status: thread half done. The bolt grade strength half waits for the owner's source decision (below).
 
