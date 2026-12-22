@@ -1,5 +1,5 @@
 {
-  "lastId": 1520,
+  "lastId": 1524,
   "entries": [
     {
       "id": 1,
@@ -10675,6 +10675,34 @@
       "file": "tests/hp-piping-class-review-package-verifier-v2.test.mjs",
       "context": "HP: accept v1 review packages; show why a calculation is blocked",
       "backupFile": "1459_tests_hp_piping_class_review_package_verifier_v2_test_mjs.bak"
+    },
+    {
+      "id": 1521,
+      "timestamp": "2026-12-22 15:30:22",
+      "file": "scripts/xml-cii-229-p3b3-authored-preview-browser.mjs",
+      "context": "Remove the 35-field cut-off",
+      "backupFile": "1521_scripts_xml_cii_229_p3b3_authored_preview_browser_mjs.bak"
+    },
+    {
+      "id": 1522,
+      "timestamp": "2026-12-22 15:30:23",
+      "file": "scripts/xml-cii-229-bundled-weight-existing-workflow-browser.mjs",
+      "context": "Remove the 35-field cut-off",
+      "backupFile": "1522_scripts_xml_cii_229_bundled_weight_existing_workflow_browser_mjs.bak"
+    },
+    {
+      "id": 1523,
+      "timestamp": "2026-12-22 15:30:23",
+      "file": "scripts/xml-cii-229-four-real-masters-existing-workflow-browser.mjs",
+      "context": "Remove the 35-field cut-off",
+      "backupFile": "1523_scripts_xml_cii_229_four_real_masters_existing_workflow_browser_mjs.bak"
+    },
+    {
+      "id": 1524,
+      "timestamp": "2026-12-22 15:30:23",
+      "file": "scripts/xml-cii-229-p263-existing-workflow-browser.mjs",
+      "context": "Remove the 35-field cut-off",
+      "backupFile": "1524_scripts_xml_cii_229_p263_existing_workflow_browser_mjs.bak"
     }
   ]
 }
