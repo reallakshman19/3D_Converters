@@ -43,7 +43,7 @@ jobs:
             tests/xml-cii-workflow-job-dataset-materialization.test.mjs
 
   c05-6-combined-browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - name: Checkout exact PR head
@@ -85,7 +85,7 @@ jobs:
           if-no-files-found: error
 
   c05-6-protected-browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - name: Checkout exact PR head

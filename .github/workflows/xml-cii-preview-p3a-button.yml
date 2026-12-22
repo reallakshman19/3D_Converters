@@ -15,7 +15,7 @@ on:
       - '.github/workflows/xml-cii-preview-p3a-button.yml'
 jobs:
   actual-button:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 14
     steps:
       - uses: actions/checkout@v4

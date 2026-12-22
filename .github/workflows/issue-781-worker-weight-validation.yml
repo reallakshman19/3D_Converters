@@ -74,7 +74,7 @@ jobs:
             tests/xml-cii-issue-776-stale-match1-no-auto-rerank.test.mjs
 
   browser-worker-scale:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Checkout literal source head
