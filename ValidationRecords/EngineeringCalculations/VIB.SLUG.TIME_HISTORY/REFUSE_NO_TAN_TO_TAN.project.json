@@ -1,0 +1,30 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.SLUG.TIME_HISTORY",
+  "caseId": "REFUSE_NO_TAN_TO_TAN",
+  "label": "Refusal: second bend without its tangent-to-tangent length",
+  "basis": "REFUSAL",
+  "source": {
+    "label": "Closed-form hand cases",
+    "detail": "Biggs (1964) ramped-step DLF, momentum on a 180 deg bend, and refusals, computed in the suite file.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {},
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Calculation refuses the input",
+      "unit": "",
+      "value": "INPUT_REQUIRED",
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": false,
+  "recordStatus": "PASS",
+  "testedRevision": "8153c232",
+  "designAuthority": false
+}

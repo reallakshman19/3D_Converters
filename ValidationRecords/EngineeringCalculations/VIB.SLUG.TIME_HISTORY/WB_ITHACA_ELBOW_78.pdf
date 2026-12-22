@@ -1,0 +1,1076 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title (VIB.SLUG.TIME_HISTORY WB_ITHACA_ELBOW_78 validation record) /Producer (3D_Converters validation records) >>
+endobj
+6 0 obj
+<< /Length 5414 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+357.14 817.89 Td
+(VIB.SLUG.TIME_HISTORY | WB_ITHACA_ELBOW_78) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(01 Inputs \227 ITHACA slug loads workbook, 78 deg elbow on line 12"-FDH-3636-006) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 8153c232) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 1) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 732.84 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 738.39 Td
+(Item) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+134 738.39 Td
+(Record) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 732.84 m 555.28 732.84 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 721.34 Td
+(Calculation) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 721.34 Td
+(Slug loads at bends \(VIB.SLUG.TIME_HISTORY\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 715.79 m 555.28 715.79 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 704.29 Td
+(Case) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 704.29 Td
+(WB_ITHACA_ELBOW_78 \227 ITHACA slug loads workbook, 78 deg elbow on line 12"-FDH-3636-006) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 698.74 m 555.28 698.74 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 687.24 Td
+(Basis) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 687.24 Td
+(Reference code \(parity\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 681.69 m 555.28 681.69 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 670.19 Td
+(Source) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 670.19 Td
+(ITHACA slug loads workbook \227 Values as transcribed into PR 494; workbook not in the repo; re-derived by) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 659.14 Td
+(hand.) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 653.59 m 555.28 653.59 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 642.09 Td
+(Status) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 642.09 Td
+(PASS \267 4 of 4 checks match) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 636.54 m 555.28 636.54 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 8.5 Tf
+40 620.04 Td
+(Note: The workbook uses pi = 3.142 and shows forces to 2 decimals.) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 598.06 Td
+(Inputs as entered and as the engine uses them) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 573.32 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 578.87 Td
+(Field) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+234 578.87 Td
+(As entered) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+394 578.87 Td
+(Canonical \(SI\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 573.32 m 555.28 573.32 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 561.82 Td
+(Method \(mode\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 561.82 Td
+(SINGLE_ELBOW_MOMENTUM) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 561.82 Td
+(SINGLE_ELBOW_MOMENTUM) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 556.27 m 555.28 556.27 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 544.77 Td
+(Slug density at the elbow \(densityKgM3\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 544.77 Td
+(900 kg/m3) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 544.77 Td
+(900 kg/m3) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 539.21 m 555.28 539.21 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 527.71 Td
+(Elbow bore \(insideDiameterMm\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 527.71 Td
+(350 mm) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 527.71 Td
+(350 mm) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 522.17 m 555.28 522.17 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 510.67 Td
+(Slug velocity at the elbow \(velocityMS\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 510.67 Td
+(20 m/s) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 510.67 Td
+(20 m/s) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 505.11 m 555.28 505.11 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 493.61 Td
+(Elbow angle \(deg\) \(elbowAngleDeg\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 493.61 Td
+(78) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 493.61 Td
+(78) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 488.06 m 555.28 488.06 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 476.56 Td
+(Dynamic load factor on the elbow force) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 465.51 Td
+(\(dynamicFactor\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 476.56 Td
+(2) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 476.56 Td
+(2) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 459.96 m 555.28 459.96 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 436.96 Td
+(Illustration \(drawn from these inputs\)) Tj
+ET
+q
+1 1 1 rg
+0.58 0.64 0.72 RG
+1.43 w
+41.91 135.36 511.46 291.99 re B
+Q
+q
+0.89 0.91 0.94 RG
+28.63 w
+116.34 231.74 m 288.1 231.74 l S
+Q
+q
+0.01 0.41 0.63 RG
+1.91 w
+116.34 231.74 m 288.1 231.74 l S
+Q
+q
+0.89 0.91 0.94 RG
+28.63 w
+288.1 231.74 m 313.86 353.12 l S
+Q
+q
+0.01 0.41 0.63 RG
+1.91 w
+288.1 231.74 m 313.86 353.12 l S
+Q
+q
+0.71 0.33 0.04 RG
+2.86 w
+288.1 231.74 m 421.69 231.74 l S
+Q
+q
+0.71 0.33 0.04 rg
+0.75 w
+421.69 231.74 m 415.67 228.84 l 415.67 234.65 l f
+Q
+q
+0.71 0.33 0.04 RG
+2.86 w
+288.1 231.74 m 288.1 157.31 l S
+Q
+q
+0.71 0.33 0.04 rg
+0.75 w
+288.1 157.31 m 285.19 163.33 l 291 163.33 l f
+Q
+BT
+0.71 0.33 0.04 rg
+/F2 13.36 Tf
+431.23 226.97 Td
+(Fx ) Tj
+ET
+BT
+0.71 0.33 0.04 rg
+/F2 13.36 Tf
+299.55 152.54 Td
+(Fy ) Tj
+ET
+BT
+0.01 0.41 0.63 rg
+/F2 13.36 Tf
+143.78 257.51 Td
+(slug in) Tj
+ET
+BT
+0.01 0.41 0.63 rg
+/F2 13.36 Tf
+325.31 353.12 Td
+(turned 78 deg) Tj
+ET
+BT
+0.12 0.16 0.23 rg
+/F2 13.36 Tf
+116.34 190.71 Td
+(bore 350 mm) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 2460 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+357.14 817.89 Td
+(VIB.SLUG.TIME_HISTORY | WB_ITHACA_ELBOW_78) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(02 Calculation \227 ITHACA slug loads workbook, 78 deg elbow on line 12"-FDH-3636-006) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 8153c232) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 2) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9.5 Tf
+40 740.39 Td
+(Bend forces and load timing for a travelling slug against the Slugflow Rev A workbook, a single elbow against the ITHACA) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9.5 Tf
+40 727.57 Td
+(workbook, and the dynamic load factor against the closed-form ramp response.) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 705.24 Td
+(Calculation steps and intermediate values from the app) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 680.49 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 686.04 Td
+(Step or quantity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+214 686.04 Td
+(Formula) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+424 686.04 Td
+(App value) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 680.49 m 555.28 680.49 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 668.99 Td
+(Ka / Kp) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 668.99 Td
+(Ka = 2 DLF sin^2\(theta/2\); Kp = 2 DLF sin\(theta/2\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 657.94 Td
+(cos\(theta/2\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 668.99 Td
+(1.584177 / 1.956295) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 652.39 m 555.28 652.39 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 640.89 Td
+(Fx / Fy / resultant) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 640.89 Td
+(F = rho A v^2 K, A = pi d^2 / 4) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 640.89 Td
+(54.869635 / 67.758356 /) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 629.84 Td
+(87.188713 kN) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 624.29 m 555.28 624.29 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 601.29 Td
+(Tolerances) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+40 584.59 Td
+(Workbook: half a unit where it shows whole numbers, 1e-9 for the 6-decimal components, 0.02 kN for ITHACA \(pi 3.142 and 2) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+40 572.44 Td
+(decimals\). DLF: 1e-4 \(sampled response\). Hand forces: 1e-12.) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 5137 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+357.14 817.89 Td
+(VIB.SLUG.TIME_HISTORY | WB_ITHACA_ELBOW_78) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(03 Results \227 ITHACA slug loads workbook, 78 deg elbow on line 12"-FDH-3636-006) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 8153c232) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 3) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F2 10 Tf
+40 739.89 Td
+(4 of 4 checks match the independent source. Case status: PASS.) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 715.34 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 720.89 Td
+(Quantity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+194 720.89 Td
+(Unit) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+234 720.89 Td
+(Source value) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+304 720.89 Td
+(App value) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+374 720.89 Td
+(Difference) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+432 720.89 Td
+(Tolerance) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+482 720.89 Td
+(Status) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 715.34 m 555.28 715.34 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 703.84 Td
+(Ka = 2 DLF sin^2\(theta/2\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 703.84 Td
+() Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 703.84 Td
+(1.584177) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 703.84 Td
+(1.584177) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 703.84 Td
+(+2.3e-8 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 703.84 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 703.84 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 698.29 m 555.28 698.29 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 686.79 Td
+(Kp = 2 DLF sin\(theta/2\) cos\(theta/2\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 686.79 Td
+() Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 686.79 Td
+(1.956295) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 686.79 Td
+(1.956295) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 686.79 Td
+(+2.4e-8 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 686.79 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 686.79 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 681.24 m 555.28 681.24 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 669.74 Td
+(Fx = rho A v^2 Ka) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 669.74 Td
+(kN) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 669.74 Td
+(54.88) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 669.74 Td
+(54.86963) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 669.74 Td
+(-0.0189 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 669.74 Td
+(\261 0.036 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 669.74 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 664.19 m 555.28 664.19 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 652.69 Td
+(Fy = rho A v^2 Kp) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 652.69 Td
+(kN) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 652.69 Td
+(67.77) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 652.69 Td
+(67.75836) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 652.69 Td
+(-0.0172 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 652.69 Td
+(\261 0.03 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 652.69 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 647.14 m 555.28 647.14 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 624.14 Td
+(Covered by this calculation) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 607.44 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 607.44 Td
+(Bend force 2 rho A v^2 sin\(theta/2\) and its two components) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 595.29 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 595.29 Td
+(Ramp, plateau and start/end times along 7 bends) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 583.14 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 583.14 Td
+(Short slug \(plateau shorter than the ramp\)) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 570.99 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 570.99 Td
+(Single elbow Fx, Fy) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 558.84 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 558.84 Td
+(Dynamic load factor for a ramped load) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 546.69 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 546.69 Td
+(Refusals for missing engineering inputs) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 524.54 Td
+(Not covered) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 507.84 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 507.84 Td
+(Slug length, density and velocity: these come from a multiphase flow study, not from this calc.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 495.69 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 495.69 Td
+(Stresses: the force table goes into the piping time-history model.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 483.54 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 483.54 Td
+(The workbook files themselves: values were transcribed in PR 494 and checked by hand here.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 8.5 Tf
+40 467.89 Td
+(This record compares the app with an independent source. It does not establish design approval or code compliance.) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000225 00000 n 
+0000000327 00000 n 
+0000000461 00000 n 
+0000005927 00000 n 
+0000006069 00000 n 
+0000008581 00000 n 
+0000008723 00000 n 
+0000013913 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R /Info 5 0 R >>
+startxref
+14057
+%%EOF

@@ -1,0 +1,44 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.SLUG.TIME_HISTORY",
+  "caseId": "HAND_RETURN_BEND_180",
+  "label": "Hand case: 180 deg return bend, DLF 1 (F = 2 rho A v^2 along the inlet)",
+  "basis": "HAND",
+  "source": {
+    "label": "Closed-form hand cases",
+    "detail": "Biggs (1964) ramped-step DLF, momentum on a 180 deg bend, and refusals, computed in the suite file.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "mode": "SINGLE_ELBOW_MOMENTUM",
+      "densityKgM3": 1000,
+      "insideDiameterMm": 200,
+      "velocityMS": 5,
+      "elbowAngleDeg": 180,
+      "dynamicFactor": 1
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Fx = 2 rho A v^2",
+      "unit": "kN",
+      "value": 1.5707963267948968,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Fy = 0",
+      "unit": "kN",
+      "value": 0,
+      "tolerance": 1e-12,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "8153c232",
+  "designAuthority": false
+}
