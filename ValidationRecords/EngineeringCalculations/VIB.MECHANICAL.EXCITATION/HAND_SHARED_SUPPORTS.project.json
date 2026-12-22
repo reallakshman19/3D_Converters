@@ -1,0 +1,40 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.MECHANICAL.EXCITATION",
+  "caseId": "HAND_SHARED_SUPPORTS",
+  "label": "Hand: line on the same pipe rack as a line with LOF 0.7",
+  "basis": "HAND",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd Ed. (2008), T2.3 and Table T2-3, printed p. 54",
+    "detail": "Method source. Hand cases read the table and its two rules directly.",
+    "url": null
+  },
+  "note": "Table T2-3, last row: an adjacent LOF of 0.5 or more passes over unchanged, so 0.7.",
+  "request": {
+    "inputs": {
+      "pipeLocation": "SHARED_SUPPORTS_ONLY",
+      "adjacentPipeworkLof": 0.7
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Mechanical excitation LOF",
+      "unit": "",
+      "value": 0.7,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Governing source",
+      "unit": "",
+      "value": "ADJACENT_PIPEWORK_ON_SHARED_SUPPORTS",
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "510a7b92ec2e283b27ac6d6c319c5199e6aa9b2a",
+  "designAuthority": false
+}

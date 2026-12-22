@@ -1,0 +1,63 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.MECHANICAL.EXCITATION",
+  "caseId": "HAND_DIESEL_SCREW_REDUCED",
+  "label": "Hand: diesel engine driving a screw compressor, no coincidence found",
+  "basis": "HAND",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd Ed. (2008), T2.3 and Table T2-3, printed p. 54",
+    "detail": "Method source. Hand cases read the table and its two rules directly.",
+    "url": null
+  },
+  "note": "Diesel 0.8 drops to 0.4. The screw compressor stays at 0.6, because T2.3.2 does not name it. Highest: 0.6.",
+  "request": {
+    "inputs": {
+      "pipeLocation": "ATTACHED_TO_MACHINE",
+      "machine1": "DIESEL_ENGINE",
+      "machine2": "SCREW_COMPRESSOR_OR_PUMP",
+      "dynamicAnalysis": "DONE_NO_COINCIDENCE"
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Machine 1 LOF",
+      "unit": "",
+      "value": 0.4,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Machine 2 LOF",
+      "unit": "",
+      "value": 0.6,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Mechanical excitation LOF",
+      "unit": "",
+      "value": 0.6,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Highest LOF before the reduction",
+      "unit": "",
+      "value": 0.8,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Governing source",
+      "unit": "",
+      "value": "SCREW_COMPRESSOR_OR_PUMP",
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "510a7b92ec2e283b27ac6d6c319c5199e6aa9b2a",
+  "designAuthority": false
+}

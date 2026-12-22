@@ -1,0 +1,41 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.MECHANICAL.EXCITATION",
+  "caseId": "HAND_RECIP_PD",
+  "label": "Hand: reciprocating pump, no dynamic analysis",
+  "basis": "HAND",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd Ed. (2008), T2.3 and Table T2-3, printed p. 54",
+    "detail": "Method source. Hand cases read the table and its two rules directly.",
+    "url": null
+  },
+  "note": "Table T2-3, Reciprocating/Positive Displacement Compressor/Pump: 0.9.",
+  "request": {
+    "inputs": {
+      "pipeLocation": "ATTACHED_TO_MACHINE",
+      "machine1": "RECIPROCATING_OR_PD_COMPRESSOR_OR_PUMP",
+      "dynamicAnalysis": "NOT_DONE"
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Mechanical excitation LOF",
+      "unit": "",
+      "value": 0.9,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Highest LOF before the reduction",
+      "unit": "",
+      "value": 0.9,
+      "tolerance": 1e-12,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "510a7b92ec2e283b27ac6d6c319c5199e6aa9b2a",
+  "designAuthority": false
+}

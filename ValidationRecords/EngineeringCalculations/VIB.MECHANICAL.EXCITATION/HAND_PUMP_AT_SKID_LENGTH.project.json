@@ -1,0 +1,60 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.MECHANICAL.EXCITATION",
+  "caseId": "HAND_PUMP_AT_SKID_LENGTH",
+  "label": "Hand: centrifugal pump with a small motor, onshore, at exactly one skid length",
+  "basis": "HAND",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd Ed. (2008), T2.3 and Table T2-3, printed p. 54",
+    "detail": "Method source. Hand cases read the table and its two rules directly.",
+    "url": null
+  },
+  "note": "Table T2-3: centrifugal pump 0.4, motor below 15 kW 0.2. Highest: 0.4. 20 ft from the pump equals the 20 ft skid, so the pipe is within the radius.",
+  "request": {
+    "inputs": {
+      "pipeLocation": "ONSHORE_NEAR_MACHINE",
+      "machine1": "CENTRIFUGAL_PUMP",
+      "machine2": "ELECTRIC_MOTOR_ALTERNATOR_BELOW_15KW",
+      "distanceToMachineM": 20,
+      "skidMaxLengthM": 20
+    },
+    "inputUnits": {
+      "distanceToMachineM": "ft",
+      "skidMaxLengthM": "ft"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "Machine 1 LOF",
+      "unit": "",
+      "value": 0.4,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Machine 2 LOF",
+      "unit": "",
+      "value": 0.2,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Mechanical excitation LOF",
+      "unit": "",
+      "value": 0.4,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Governing source",
+      "unit": "",
+      "value": "CENTRIFUGAL_PUMP",
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "510a7b92ec2e283b27ac6d6c319c5199e6aa9b2a",
+  "designAuthority": false
+}
