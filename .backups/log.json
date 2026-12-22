@@ -1,5 +1,5 @@
 {
-  "lastId": 1543,
+  "lastId": 1545,
   "entries": [
     {
       "id": 1,
@@ -10864,6 +10864,20 @@
       "file": "tabs/engineering-console-datasheet-bar.js",
       "context": "R9.3 elastic modulus picker",
       "backupFile": "1409_tabs_engineering_console_datasheet_bar_js.bak"
+    },
+    {
+      "id": 1544,
+      "timestamp": "2026-12-22 23:23:00",
+      "file": "tabs/engineering-schematics/pipe-schematic.js",
+      "context": "UG-28 drawing shows Pa 0.00 MPa",
+      "backupFile": "1544_tabs_engineering_schematics_pipe_schematic_js.bak"
+    },
+    {
+      "id": 1545,
+      "timestamp": "2026-12-22 23:23:00",
+      "file": "tests/engineering-schematics-svg.test.mjs",
+      "context": "UG-28 drawing test",
+      "backupFile": "1545_tests_engineering_schematics_svg_test_mjs.bak"
     }
   ]
 }
