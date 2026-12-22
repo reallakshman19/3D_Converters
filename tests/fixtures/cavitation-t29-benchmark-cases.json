@@ -1,0 +1,365 @@
+{
+  "schema": "CavitationT29BenchmarkCases.v1",
+  "sources": {
+    "eiGuidelines": "EI AVIFF Guidelines 2nd Edition (2008), T2.9 printed p. 69 and Appendix B.5 printed p. 157, reallakshman19/Common at 1b31aeb9",
+    "coolprop": "CoolProp 8.1.0, PropsSI saturation pressure on each fluid reference EOS (Bell et al., Ind. Eng. Chem. Res. 2014, doi:10.1021/ie4033999), evaluated outside the app",
+    "veridian": "Energy-Institute-AVIFF---Worked-Examples.eit line 12 caf_data, git blob aaf3afe2, reallakshman19/Common at 1b31aeb9"
+  },
+  "publishedWorkedExample": "NONE. EI prints no T2.9 worked example (its Appendix D examples are gas systems), and the Veridian report leaves the cavitation column blank. The hand cases below are labelled HAND.",
+  "hand": [
+    {
+      "id": "HAND_GLOBE_NO_CAVITATION",
+      "label": "Hand: globe valve, 10 to 6 bara, Pv 0.5 bara",
+      "working": "delta = 0.9^2 (10 - 0.96 x 0.5) bar = 7.7112 bar; ratio = 4 / 7.7112 = 0.5187 < 1: LOF 0",
+      "note": "",
+      "inputs": {
+        "discontinuityType": "VALVE",
+        "vapourPressureBasis": "ENTERED",
+        "vapourPressurePa": 0.5,
+        "upstreamPressurePa": 10,
+        "downstreamPressurePa": 6,
+        "valveType": "GLOBE"
+      },
+      "inputUnits": {
+        "vapourPressurePa": "bara",
+        "upstreamPressurePa": "bara",
+        "downstreamPressurePa": "bara"
+      },
+      "expected": {
+        "flUsed": 0.9,
+        "deltaPa": 771120,
+        "pressureDropRatio": 0.518726008922,
+        "lof": 0
+      }
+    },
+    {
+      "id": "HAND_GLOBE_CAVITATION",
+      "label": "Hand: globe valve, 10 to 1.5 bara, Pv 0.5 bara",
+      "working": "delta = 7.7112 bar; ratio = 8.5 / 7.7112 = 1.1023 >= 1; P2 1.5 >= Pv 0.5: cavitation, LOF 0.7",
+      "note": "",
+      "inputs": {
+        "discontinuityType": "VALVE",
+        "vapourPressureBasis": "ENTERED",
+        "vapourPressurePa": 0.5,
+        "upstreamPressurePa": 10,
+        "downstreamPressurePa": 1.5,
+        "valveType": "GLOBE"
+      },
+      "inputUnits": {
+        "vapourPressurePa": "bara",
+        "upstreamPressurePa": "bara",
+        "downstreamPressurePa": "bara"
+      },
+      "expected": {
+        "flUsed": 0.9,
+        "deltaPa": 771120,
+        "pressureDropRatio": 1.10229276896,
+        "lof": 0.7
+      }
+    },
+    {
+      "id": "HAND_BALL_FLASHING",
+      "label": "Hand: ball valve, 5 to 0.8 bara, Pv 1.0 bara",
+      "working": "delta = 0.6^2 (5 - 0.96) bar = 1.4544 bar; ratio = 4.2 / 1.4544 = 2.888; P2 0.8 < Pv 1.0: flashing, LOF 1.0",
+      "note": "",
+      "inputs": {
+        "discontinuityType": "VALVE",
+        "vapourPressureBasis": "ENTERED",
+        "vapourPressurePa": 1.0,
+        "upstreamPressurePa": 5,
+        "downstreamPressurePa": 0.8,
+        "valveType": "BALL"
+      },
+      "inputUnits": {
+        "vapourPressurePa": "bara",
+        "upstreamPressurePa": "bara",
+        "downstreamPressurePa": "bara"
+      },
+      "expected": {
+        "flUsed": 0.6,
+        "deltaPa": 145440,
+        "pressureDropRatio": 2.88778877888,
+        "lof": 1
+      }
+    },
+    {
+      "id": "HAND_BUTTERFLY_CAVITATION",
+      "label": "Hand: butterfly valve, 6 to 3 bara, Pv 0.2 bara",
+      "working": "delta = 0.62^2 (6 - 0.192) bar = 2.2325952 bar; ratio = 3 / 2.2326 = 1.3437; P2 >= Pv: LOF 0.7",
+      "note": "",
+      "inputs": {
+        "discontinuityType": "VALVE",
+        "vapourPressureBasis": "ENTERED",
+        "vapourPressurePa": 0.2,
+        "upstreamPressurePa": 6,
+        "downstreamPressurePa": 3,
+        "valveType": "BUTTERFLY"
+      },
+      "inputUnits": {
+        "vapourPressurePa": "bara",
+        "upstreamPressurePa": "bara",
+        "downstreamPressurePa": "bara"
+      },
+      "expected": {
+        "flUsed": 0.62,
+        "deltaPa": 223259.52,
+        "pressureDropRatio": 1.34372769412,
+        "lof": 0.7
+      }
+    },
+    {
+      "id": "HAND_GATE_NO_CAVITATION",
+      "label": "Hand: gate valve, 20 to 15 bara, Pv 0.1 bara",
+      "working": "delta = 0.6^2 (20 - 0.096) bar = 7.16544 bar; ratio = 5 / 7.16544 = 0.6978 < 1: LOF 0",
+      "note": "",
+      "inputs": {
+        "discontinuityType": "VALVE",
+        "vapourPressureBasis": "ENTERED",
+        "vapourPressurePa": 0.1,
+        "upstreamPressurePa": 20,
+        "downstreamPressurePa": 15,
+        "valveType": "GATE"
+      },
+      "inputUnits": {
+        "vapourPressurePa": "bara",
+        "upstreamPressurePa": "bara",
+        "downstreamPressurePa": "bara"
+      },
+      "expected": {
+        "flUsed": 0.6,
+        "deltaPa": 716544,
+        "pressureDropRatio": 0.697793854948,
+        "lof": 0
+      }
+    },
+    {
+      "id": "HAND_DATASHEET_FL",
+      "label": "Hand: datasheet FL 0.75 (valve type OTHER)",
+      "working": "delta = 0.75^2 (12 - 0.288) bar = 6.588 bar; ratio = 8 / 6.588 = 1.2143; P2 >= Pv: LOF 0.7",
+      "note": "",
+      "inputs": {
+        "discontinuityType": "VALVE",
+        "vapourPressureBasis": "ENTERED",
+        "vapourPressurePa": 0.3,
+        "upstreamPressurePa": 12,
+        "downstreamPressurePa": 4,
+        "valveType": "OTHER",
+        "liquidPressureRecoveryFactor": 0.75
+      },
+      "inputUnits": {
+        "vapourPressurePa": "bara",
+        "upstreamPressurePa": "bara",
+        "downstreamPressurePa": "bara"
+      },
+      "expected": {
+        "flUsed": 0.75,
+        "deltaPa": 658800,
+        "pressureDropRatio": 1.21432908318,
+        "lof": 0.7
+      }
+    },
+    {
+      "id": "HAND_VALVE_RATIO_EXACTLY_ONE",
+      "label": "Hand: globe valve built so (P1 - P2) / delta = 1",
+      "working": "delta = 0.81 (10 - 0.96) bar = 7.3224 bar; P2 = 10 - 7.3224 = 2.6776 bara; ratio = 1 meets \">= 1\"; P2 >= Pv: LOF 0.7",
+      "note": "Falsifier for a strict \">\" test at the flowchart boundary.",
+      "inputs": {
+        "discontinuityType": "VALVE",
+        "vapourPressureBasis": "ENTERED",
+        "vapourPressurePa": 1.0,
+        "upstreamPressurePa": 10,
+        "downstreamPressurePa": 2.6776,
+        "valveType": "GLOBE"
+      },
+      "inputUnits": {
+        "vapourPressurePa": "bara",
+        "upstreamPressurePa": "bara",
+        "downstreamPressurePa": "bara"
+      },
+      "expected": {
+        "deltaPa": 732240,
+        "pressureDropRatio": 1,
+        "lof": 0.7
+      }
+    },
+    {
+      "id": "HAND_RESTRICTION_FLASHING",
+      "label": "Hand: orifice, 8 to 1.9 bara, Pv 2 bara",
+      "working": "delta = P1 - Pv = 6 bar; ratio = 6.1 / 6 = 1.0167; P2 1.9 < Pv 2: flashing, LOF 1.0",
+      "note": "",
+      "inputs": {
+        "discontinuityType": "RESTRICTION",
+        "vapourPressureBasis": "ENTERED",
+        "vapourPressurePa": 2,
+        "upstreamPressurePa": 8,
+        "downstreamPressurePa": 1.9
+      },
+      "inputUnits": {
+        "vapourPressurePa": "bara",
+        "upstreamPressurePa": "bara",
+        "downstreamPressurePa": "bara"
+      },
+      "expected": {
+        "deltaPa": 600000,
+        "pressureDropRatio": 1.01666666667,
+        "lof": 1
+      }
+    },
+    {
+      "id": "HAND_RESTRICTION_NO_CAVITATION",
+      "label": "Hand: orifice, 8 to 3 bara, Pv 2 bara",
+      "working": "delta = 6 bar; ratio = 5 / 6 = 0.833 < 1: LOF 0",
+      "note": "",
+      "inputs": {
+        "discontinuityType": "RESTRICTION",
+        "vapourPressureBasis": "ENTERED",
+        "vapourPressurePa": 2,
+        "upstreamPressurePa": 8,
+        "downstreamPressurePa": 3
+      },
+      "inputUnits": {
+        "vapourPressurePa": "bara",
+        "upstreamPressurePa": "bara",
+        "downstreamPressurePa": "bara"
+      },
+      "expected": {
+        "deltaPa": 600000,
+        "pressureDropRatio": 0.833333333333,
+        "lof": 0
+      }
+    },
+    {
+      "id": "HAND_RESTRICTION_P2_EQUALS_PV",
+      "label": "Hand: orifice with P2 equal to Pv",
+      "working": "delta = 6 bar; ratio = 6 / 6 = 1; P2 = Pv meets \"P2 >= Pv\": cavitation, LOF 0.7",
+      "note": "For a restriction, delta = P1 - Pv, so ratio >= 1 means P2 <= Pv: cavitation only at P2 = Pv.",
+      "inputs": {
+        "discontinuityType": "RESTRICTION",
+        "vapourPressureBasis": "ENTERED",
+        "vapourPressurePa": 2,
+        "upstreamPressurePa": 8,
+        "downstreamPressurePa": 2
+      },
+      "inputUnits": {
+        "vapourPressurePa": "bara",
+        "upstreamPressurePa": "bara",
+        "downstreamPressurePa": "bara"
+      },
+      "expected": {
+        "deltaPa": 600000,
+        "pressureDropRatio": 1,
+        "lof": 0.7
+      }
+    },
+    {
+      "id": "HAND_VERIDIAN_LINE_12",
+      "label": "Hand: Veridian .eit line 12 (FCV1002, globe, no pressure drop)",
+      "working": "P1 = P2 = 6.5 bara: no drop, ratio 0: LOF 0",
+      "note": "Inputs from the Veridian .eit caf_data for line 12 (git blob aaf3afe2). Veridian stores caf 0, but its cavitation module was not run on that line (modules fit,tra) and the report column is blank, so this is not an independent Veridian result.",
+      "inputs": {
+        "discontinuityType": "VALVE",
+        "vapourPressureBasis": "ENTERED",
+        "vapourPressurePa": 2,
+        "upstreamPressurePa": 6.5,
+        "downstreamPressurePa": 6.5,
+        "valveType": "GLOBE"
+      },
+      "inputUnits": {
+        "vapourPressurePa": "bara",
+        "upstreamPressurePa": "bara",
+        "downstreamPressurePa": "bara"
+      },
+      "expected": {
+        "deltaPa": 370980,
+        "pressureDropRatio": 0,
+        "lof": 0
+      }
+    }
+  ],
+  "liquidTable": [
+    {
+      "id": "DB_WATER_80C_GLOBE",
+      "label": "Liquid table: water at 80 degC, globe valve, 4 to 1 bara",
+      "inputs": {
+        "discontinuityType": "VALVE",
+        "valveType": "GLOBE",
+        "vapourPressureBasis": "LIQUID_TABLE",
+        "liquid": "WATER",
+        "upstreamTemperatureC": 80,
+        "upstreamPressurePa": 4,
+        "downstreamPressurePa": 1
+      },
+      "inputUnits": {
+        "upstreamPressurePa": "bara",
+        "downstreamPressurePa": "bara"
+      },
+      "expected": {
+        "vapourPressurePa": 47414.474030233716,
+        "deltaPa": 287130.5049940903,
+        "pressureDropRatio": 1.044821064923682,
+        "lof": 0.7
+      },
+      "pvTolerance": 1e-05,
+      "working": "CoolProp 8.1.0 PropsSI(P, T=353.15 K, Q=0, Water) = 47414.474 Pa; delta = 0.81 (400000 - 0.96 x 47414.474) = 287130.5 Pa; ratio = 300000 / 287130.5 = 1.0448; P2 >= Pv: LOF 0.7"
+    },
+    {
+      "id": "DB_WATER_80_5C_INTERPOLATED",
+      "label": "Liquid table: water at 80.5 degC (between table rows), orifice",
+      "inputs": {
+        "discontinuityType": "RESTRICTION",
+        "vapourPressureBasis": "LIQUID_TABLE",
+        "liquid": "WATER",
+        "upstreamTemperatureC": 80.5,
+        "upstreamPressurePa": 5,
+        "downstreamPressurePa": 4
+      },
+      "inputUnits": {
+        "upstreamPressurePa": "bara",
+        "downstreamPressurePa": "bara"
+      },
+      "expected": {
+        "vapourPressurePa": 48382.60305351479,
+        "pressureDropRatio": 0.2214263681517335,
+        "lof": 0
+      },
+      "pvTolerance": 0.0001,
+      "working": "CoolProp direct at 353.65 K = 48382.603 Pa; the table interpolates ln(Pv) in 1/T between 80 and 81 degC (worst error 9e-5); ratio = 100000 / (500000 - 48382.6) = 0.2214: LOF 0"
+    },
+    {
+      "id": "DB_HEXANE_40C_ORIFICE",
+      "label": "Liquid table: n-hexane at 40 degC, orifice, 2 to 0.3 bara",
+      "inputs": {
+        "discontinuityType": "RESTRICTION",
+        "vapourPressureBasis": "LIQUID_TABLE",
+        "liquid": "N_HEXANE",
+        "upstreamTemperatureC": 40,
+        "upstreamPressurePa": 2,
+        "downstreamPressurePa": 0.3
+      },
+      "inputUnits": {
+        "upstreamPressurePa": "bara",
+        "downstreamPressurePa": "bara"
+      },
+      "expected": {
+        "vapourPressurePa": 37268.37765142257,
+        "deltaPa": 162731.62234857742,
+        "pressureDropRatio": 1.0446648140448906,
+        "lof": 1
+      },
+      "pvTolerance": 1e-05,
+      "working": "CoolProp PropsSI(P, T=313.15 K, Q=0, n-Hexane) = 37268.38 Pa; delta = 200000 - 37268.38 = 162731.6 Pa; ratio = 170000 / 162731.6 = 1.0447; P2 30000 < Pv: flashing, LOF 1.0"
+    }
+  ],
+  "eiRule": {
+    "id": "EI_B5_PV_NOT_KNOWN",
+    "label": "EI Appendix B.5: oil, glycol or condensate with no known Pv",
+    "locator": "Appendix B.5, printed p. 157: \"if the vapour pressures are not known then a Likelihood of Failure (LOF) of 1 should automatically be assigned to the line\"",
+    "inputs": {
+      "discontinuityType": "VALVE",
+      "vapourPressureBasis": "NOT_KNOWN_EI_B5"
+    },
+    "expected": {
+      "lof": 1
+    }
+  }
+}

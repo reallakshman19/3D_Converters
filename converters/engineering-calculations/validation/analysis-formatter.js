@@ -192,6 +192,24 @@ function blastAnalysis(o = {}, i = {}) {
   ];
 }
 
+function cavitationAnalysis(o = {}, i = {}) {
+  if (o.regime === 'PV_NOT_KNOWN_EI_B5') return [step('EI Appendix B.5', 'Pv not known (oil, glycol, condensate): LOF 1.0', o.lof, '')];
+  return [
+    step('Vapour pressure Pv', i.pvSource ?? '', o.vapourPressurePa, 'Pa'),
+    step('Critical drop delta', `${i.deltaRule ?? ''}${o.flUsed != null ? `, FL ${o.flUsed} (${i.flSource})` : ''}`, o.deltaPa, 'Pa'),
+    step('Drop ratio', '(P1 - P2) / delta', `${fmtVal(i.pressureDropPa)} Pa / ${fmtVal(o.deltaPa)} Pa = ${fmtVal(o.pressureDropRatio)}`, ''),
+    step('Flowchart T2-9', i.flowchartPath ?? '', o.lof, 'LOF'),
+  ];
+}
+
+function mechanicalAnalysis(o = {}, i = {}) {
+  return [
+    step('Extent of excitation', i.extentOfExcitation ?? '', i.distanceM === null ? '—' : `${fmtVal(i.distanceM)} m from the machine, skid ${fmtVal(i.skidMaxLengthM)} m`, ''),
+    ...(i.items ?? []).map((item, k) => step(`Source ${k + 1}: ${item.source}`, item.reduced ? `Table T2-3 gives ${fmtVal(item.tableLof)}; dynamic analysis found no coincidence (T2.3.2)` : 'Table T2-3', item.lof, 'LOF')),
+    step('Mechanical excitation LOF', `Highest of the sources: ${o.governingSource}`, o.lof, 'LOF'),
+  ];
+}
+
 const ANALYZERS = Object.freeze({
   'PIPE.BRANCH.REINFORCEMENT': (o, i) => branchAnalysis(o, i),
   'PIPE.EXTERNAL_PRESSURE.CHECK': (o, i) => externalPressureAnalysis(o, i),
@@ -208,6 +226,8 @@ const ANALYZERS = Object.freeze({
   'VIB.SBC.SMALL_BORE': (o, i) => sbcAnalysis(o, i),
   'VIB.SLUG.TIME_HISTORY': (o, i) => slugAnalysis(o, i),
   'HAZARD.BLAST.SCREENING': (o, i) => blastAnalysis(o, i),
+  'VIB.CAVITATION.FLASHING': (o, i) => cavitationAnalysis(o, i),
+  'VIB.MECHANICAL.EXCITATION': (o, i) => mechanicalAnalysis(o, i),
   ...pipeBoltWeightAnalyzers({ step, fmtVal }),
 });
 
