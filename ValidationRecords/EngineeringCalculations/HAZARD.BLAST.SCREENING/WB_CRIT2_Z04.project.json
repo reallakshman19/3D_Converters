@@ -1,0 +1,65 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "HAZARD.BLAST.SCREENING",
+  "caseId": "WB_CRIT2_Z04",
+  "label": "FPF1-HC-009 criticality 2, Z-04: overpressure + drag",
+  "basis": "ORACLE",
+  "source": {
+    "label": "FPF1-HC-009 Rev C, Blast Pressures for Caesar Input (workbook)",
+    "detail": "Values as transcribed into PR 494 (Benchmarks/HazardBlast/fpf1-hc009-blast-benchmarks-v1.json); workbook not in the repo; re-derived by hand.",
+    "url": null
+  },
+  "note": "Sheet \"Blast (Criticality 2)\", columns F, I, L, P, X, AB.",
+  "request": {
+    "inputs": {
+      "regime": "OVERPRESSURE_AND_DRAG",
+      "dragBasis": "ENTERED",
+      "dragPressureBar": 0.07,
+      "overpressureBar": 0.11,
+      "pipeOutsideDiameterMm": 323.9,
+      "fdlf": 1.25,
+      "dragCoefficient": 1,
+      "referenceWindPressureKpa": 10
+    },
+    "inputUnits": {
+      "dragPressureBar": "bar",
+      "overpressureBar": "bar",
+      "referenceWindPressureKpa": "kPa",
+      "pipeOutsideDiameterMm": "mm"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "P, OD 300 mm or more = (overpressure + drag) x FDLF",
+      "unit": "kPa",
+      "value": 22.499999999999996,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "P, OD under 300 mm = drag x FDLF",
+      "unit": "kPa",
+      "value": 8.75,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Cw, OD 300 mm or more",
+      "unit": "",
+      "value": 2.2499999999999996,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Cw, OD under 300 mm",
+      "unit": "",
+      "value": 0.875,
+      "tolerance": 1e-9,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "e31f5978",
+  "designAuthority": false
+}
