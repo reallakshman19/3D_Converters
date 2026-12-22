@@ -4,6 +4,7 @@ import {
 } from '../converters/engineering-calculations/index.js';
 import { esc } from './engineering-calculation-console-sections.js';
 import { renderPipingClassControl } from './engineering-console-piping-class-control.js';
+import { renderWeightComponentControl } from './engineering-console-weight-control.js';
 
 const CATEGORY_ORDER = Object.freeze(['ALL', 'PIPE', 'RELIEF', 'EQUIP', 'FLANGE', 'VIB', 'HAZARD', 'SUPPORT', 'ESTIMATION']);
 const CATEGORY_SHORT = Object.freeze({
@@ -93,6 +94,7 @@ function genericOptionControl(sel) {
 
 function renderSelectorGroup(sel, state) {
   if (sel.key === 'pipingClass') return renderPipingClassControl(sel, state);
+  if (sel.key === 'weightComponent') return renderWeightComponentControl(sel);
   if (sel.sizes) return sizeScheduleControls(sel.key, sel.label, sel.sizes);
   if (sel.materials) return materialTempControl(sel, state);
   return genericOptionControl(sel);
@@ -114,7 +116,7 @@ function renderBenchmarkPicker(definitionId, validationReport) {
 }
 
 export function renderPrefillBar(definition, state, validationEntry = null) {
-  const selectors = listCatalogSelectors(definition.id);
+  const selectors = listCatalogSelectors(definition.id, state?.catalogSelections ?? {});
   const seed = getStarterSeedForDefinition(definition.id);
   if (!selectors.length && !seed && !validationEntry) return '';
   const seedTitle = seed ? `Fill every input with example values from ${seed.metadata?.source ?? 'the benchmark catalog'}. They are not defaults: check each value against your datasheet.` : '';

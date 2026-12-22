@@ -1,5 +1,5 @@
 {
-  "lastId": 1379,
+  "lastId": 1381,
   "entries": [
     {
       "id": 1,
@@ -9653,6 +9653,20 @@
       "file": "tests/engineering-console-prefill.test.mjs",
       "context": "R9.9 exact OD expectation",
       "backupFile": "1379_tests_engineering_console_prefill_test_mjs.bak"
+    },
+    {
+      "id": 1380,
+      "timestamp": "2026-12-22 04:29:01",
+      "file": "tabs/engineering-console-datasheet-bar.js",
+      "context": "R4.3 weight component picker",
+      "backupFile": "1380_tabs_engineering_console_datasheet_bar_js.bak"
+    },
+    {
+      "id": 1381,
+      "timestamp": "2026-12-22 04:29:01",
+      "file": "tabs/engineering-console-actions.js",
+      "context": "R4.3 weight component picker actions",
+      "backupFile": "1381_tabs_engineering_console_actions_js.bak"
     }
   ]
 }
