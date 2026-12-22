@@ -1,0 +1,62 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.CAVITATION.FLASHING",
+  "caseId": "HAND_BUTTERFLY_CAVITATION",
+  "label": "Hand: butterfly valve, 6 to 3 bara, Pv 0.2 bara",
+  "basis": "HAND",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd Ed. (2008), Flowchart T2-9 and the typical FL table, printed p. 69",
+    "detail": "Method source. Expected values are worked by hand from it; EI prints no T2.9 example.",
+    "url": null
+  },
+  "note": "delta = 0.62^2 (6 - 0.192) bar = 2.2325952 bar; ratio = 3 / 2.2326 = 1.3437; P2 >= Pv: LOF 0.7",
+  "request": {
+    "inputs": {
+      "discontinuityType": "VALVE",
+      "vapourPressureBasis": "ENTERED",
+      "vapourPressurePa": 0.2,
+      "upstreamPressurePa": 6,
+      "downstreamPressurePa": 3,
+      "valveType": "BUTTERFLY"
+    },
+    "inputUnits": {
+      "vapourPressurePa": "bara",
+      "upstreamPressurePa": "bara",
+      "downstreamPressurePa": "bara"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "FL used",
+      "unit": "",
+      "value": 0.62,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Critical pressure drop delta",
+      "unit": "Pa",
+      "value": 223259.52,
+      "tolerance": 1e-11,
+      "note": ""
+    },
+    {
+      "quantity": "Drop ratio (P1 - P2) / delta",
+      "unit": "",
+      "value": 1.34372769412,
+      "tolerance": 1e-11,
+      "note": ""
+    },
+    {
+      "quantity": "Main line LOF",
+      "unit": "",
+      "value": 0.7,
+      "tolerance": 1e-12,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "be34515a",
+  "designAuthority": false
+}
