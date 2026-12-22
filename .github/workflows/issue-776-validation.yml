@@ -198,7 +198,7 @@ jobs:
           test "${{ steps.adjacent_diff.outputs.status }}" = "0"
 
   wsw-browser-e2e:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Checkout exact PR head

@@ -1,5 +1,5 @@
 {
-  "lastId": 1418,
+  "lastId": 1430,
   "entries": [
     {
       "id": 1,
@@ -9926,6 +9926,90 @@
       "file": "tests/engineering-calculation-console-fit-preflight.test.mjs",
       "context": "R6.3 deadleg pulsation",
       "backupFile": "1401_tests_engineering_calculation_console_fit_preflight_test_mjs.bak"
+    },
+    {
+      "id": 1419,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-776-validation.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1419__github_workflows_issue_776_validation_yml.bak"
+    },
+    {
+      "id": 1420,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-781-worker-weight-validation.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1420__github_workflows_issue_781_worker_weight_validation_yml.bak"
+    },
+    {
+      "id": 1421,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-836-c05-2-piping-class.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1421__github_workflows_issue_836_c05_2_piping_class_yml.bak"
+    },
+    {
+      "id": 1422,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-837-c05-3-mat-map.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1422__github_workflows_issue_837_c05_3_mat_map_yml.bak"
+    },
+    {
+      "id": 1423,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-841-c05-7-final-qualification.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1423__github_workflows_issue_841_c05_7_final_qualification_yml.bak"
+    },
+    {
+      "id": 1424,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-859-c05-4-5-valve-weight.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1424__github_workflows_issue_859_c05_4_5_valve_weight_yml.bak"
+    },
+    {
+      "id": 1425,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-860-c05-4-6-valve-weight-final.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1425__github_workflows_issue_860_c05_4_6_valve_weight_final_yml.bak"
+    },
+    {
+      "id": 1426,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-892-c05-6-1-three-master.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1426__github_workflows_issue_892_c05_6_1_three_master_yml.bak"
+    },
+    {
+      "id": 1427,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-893-c05-6-2-consumer-authority.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1427__github_workflows_issue_893_c05_6_2_consumer_authority_yml.bak"
+    },
+    {
+      "id": 1428,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-894-c05-6-3-dataset-scale.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1428__github_workflows_issue_894_c05_6_3_dataset_scale_yml.bak"
+    },
+    {
+      "id": 1429,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-895-c05-6-4-final-qualification.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1429__github_workflows_issue_895_c05_6_4_final_qualification_yml.bak"
+    },
+    {
+      "id": 1430,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-903-c06-3-topology-delta.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1430__github_workflows_issue_903_c06_3_topology_delta_yml.bak"
     }
   ]
 }
