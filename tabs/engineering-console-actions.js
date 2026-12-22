@@ -17,12 +17,14 @@ import {
   printValidationReport,
 } from './engineering-calculation-validation-controller.js';
 import { handleValidationRecordAction, openValidationProjectFile } from './engineering-calculation-validation-records.js';
+import { loadPipingClassMaster } from './engineering-console-piping-class-control.js';
 
 function readCatalogSelection(role, groupEl) {
   if (!groupEl) return {};
   const val = (p) => groupEl.querySelector(`[data-catalog-param="${p}"]`)?.value ?? '';
   if (role === 'headerPipe') return { role: 'header', nps: val('nps'), schedule: val('schedule') };
   if (role === 'branchPipe') return { role: 'branch', nps: val('nps'), schedule: val('schedule') };
+  if (role === 'pipingClass') return { pipingClass: val('pipingClass'), nps: val('nps'), role: val('role') || 'header' };
   if (role === 'shellPipe' || role === 'tailpipe') return { nps: val('nps'), schedule: val('schedule') };
   if (role === 'b313Material') return { materialId: val('materialId'), manufacturingRoute: val('manufacturingRoute') || 'SEAMLESS', temperatureC: val('temperatureC'), role: val('role') || 'both' };
   const rawOpt = val('option');
@@ -97,12 +99,18 @@ export function handleEnhancedConsoleClick(actionEl, { state, definition, contai
     return true;
   }
   if (action === 'toggle-sidebar') { state.sidebarCollapsed = !state.sidebarCollapsed; render(); return true; }
+  if (action === 'load-piping-classes') {
+    state.pipingClassStatus = 'Loading…';
+    render();
+    loadPipingClassMaster().then((r) => { state.pipingClassStatus = r.ok ? null : r.message; render(); });
+    return true;
+  }
   if (action === 'apply-starter-seed') { applyStarterSeedToState(state, definition); render(); return true; }
   if (action === 'apply-catalog') {
     const groupEl = actionEl.closest('[data-catalog-group]');
     const role = actionEl.dataset.catalogRole;
     const sel = readCatalogSelection(role, groupEl);
-    if (role === 'b313Material') state.catalogSelections = { ...(state.catalogSelections ?? {}), b313Material: sel };
+    if (role === 'b313Material' || role === 'pipingClass') state.catalogSelections = { ...(state.catalogSelections ?? {}), [role]: sel };
     applyCatalogSelectionToState(state, definition, sel);
     render();
     return true;
@@ -139,11 +147,12 @@ function syncNozzleJsonLiveDom(container, definition, rawValue) {
 }
 
 function handleCatalogParamInput(target, { state, eventType, render }) {
-  const groupEl = target?.closest?.('[data-catalog-group="b313Material"]');
+  const groupEl = target?.closest?.('[data-catalog-group="b313Material"], [data-catalog-group="pipingClass"]');
   if (!groupEl) return false;
+  const role = groupEl.dataset.catalogGroup;
   if (eventType === 'change') {
-    state.catalogSelections = { ...(state.catalogSelections ?? {}), b313Material: readCatalogSelection('b313Material', groupEl) };
-    if (target.dataset.catalogParam === 'materialId') render?.();
+    state.catalogSelections = { ...(state.catalogSelections ?? {}), [role]: readCatalogSelection(role, groupEl) };
+    if (target.dataset.catalogParam === 'materialId' || target.dataset.catalogParam === 'pipingClass') render?.();
   }
   return true;
 }

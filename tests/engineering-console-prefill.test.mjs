@@ -69,7 +69,7 @@ test('F1 & F2: UI starter seeds execute via central engine while backend remains
 });
 
 test('F1: catalog selectors resolve valid values for Pipe, Relief, Flange, and Equipment', () => {
-  assert.ok(listCatalogSelectors('PIPE.BRANCH.REINFORCEMENT').length === 3);
+  assert.deepEqual(listCatalogSelectors('PIPE.BRANCH.REINFORCEMENT').map((s) => s.key), ['pipingClass', 'headerPipe', 'branchPipe', 'b313Material']);
   const brRes = resolveCatalogPrefill('PIPE.BRANCH.REINFORCEMENT', { role: 'header', nps: '6', schedule: '40', materialId: 'CS-A106-B', temperatureC: 120 });
   assert.equal(brRes.ok, true);
   assert.equal(brRes.values.headerOutsideDiameter, 168);

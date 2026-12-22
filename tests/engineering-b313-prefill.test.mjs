@@ -16,7 +16,7 @@ const ALLOWANCES = { corrosionAllowance: 0, mechanicalAllowance: 0, erosionAllow
 test('R4.2: both B31.3 calcs offer a pipe size and a material picker', () => {
   for (const id of [THK, MAT]) {
     const keys = listCatalogSelectors(id).map((s) => s.key);
-    assert.deepEqual(keys, ['shellPipe', 'b313Material'], id);
+    assert.deepEqual(keys, ['pipingClass', 'shellPipe', 'b313Material'], id);
   }
 });
 
