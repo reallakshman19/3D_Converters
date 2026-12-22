@@ -20,7 +20,9 @@ No kernel, factor, default, unit or export changed.
 | Engineering, vibration, bolt, weight, hazard and app tests, against PR 507 | Same 87 failures before and after, none new |
 | docs/ mirrors | PASS, byte-identical |
 | Headless Chromium, seven pages, picks applied where a picker exists | PASS, no page errors |
-| eng-calc-test-set on the PR | See the PR checks |
+| eng-calc-test-set on the PR | PASS (`compare`) |
+| controlled-source-qualification on the PR | FAIL before any test runs: it cannot check out `reallaksh19/Common`. It runs only when AIV files change, so PR 507 never triggered it; it fails the same way on the earlier AIV branches |
+| Other red checks on the PR | Same as on PR 507 |
 | Validation suites and records for the six B31.3, bolt and weight calcs | NOT_RUN: none exist (see below) |
 
 In the browser run, cdn.sheetjs.com is blocked here, so the AIV page was given the npm `xlsx` 0.18.5 module in its place. The bolt and weight pages have no picker yet, so their values were typed.
