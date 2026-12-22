@@ -3,6 +3,7 @@
 // Anything R50 does not hold is either an R50 FEA trial constant (labelled as such) or left blank.
 import {liveDesignTransfer} from './fea-live-design.mjs';
 import {stdWall,SHOE_HEIGHT,RECTANGULAR_WEB,CONTACT_STIFFNESS} from './fea-master-sourced.mjs';
+import {earGeometry,EAR_FORCE_NOTE} from './fea-master-ear.mjs';
 export const SOURCE={
  drawing:'R50 drawing',pressure:'R50 historical pressure (pmin)',friction:'R50 historical friction',loads:'R50 workbook loads',
  limit:'R50 historical limit (S275), not a project allowable',trial:'R50 FEA trial value, not your actual value',
@@ -33,7 +34,19 @@ function limits(design){
  const weld=pos(c.fu)&&pos(c.betaW)&&pos(c.gammaM2)?c.fu/(Math.sqrt(3)*c.betaW*c.gammaM2):null;
  return {section:c.fy/c.gammaM0,weld,basis:c.basis};
 }
-export function r50Master(design){
+// Ear fill (owner's choice, 22 Dec 2026): the ear root strip and the perforated-ear joint take their sizes from
+// clamp drawing -0022. The bolt force per ear is in no supplied file, so the strip and joint loads stay blank.
+function fillEar(put,ear,lim,limitSrc){
+ put('localRegion','ear',ear.thickness.source.replace(/^Ear thickness B/,'Ear root strip'));
+ put('localLength',ear.lever.value,ear.lever.source);put('localDepth',ear.thickness.value,ear.thickness.source+' (bends through its thickness)');
+ put('localWidth',ear.rootWidth.value,ear.rootWidth.source);put('localLimit',lim.section,limitSrc);
+ put('jointModel','hole',ear.holeRadius.source.replace(/^Hole G \/ 2 = \S+/,'Perforated ear plate'));
+ put('jointLength',ear.plateLength.value,ear.plateLength.source);put('jointDepth',ear.rootWidth.value,ear.rootWidth.source+' (plate width in the ear plane)');
+ put('jointWidth',ear.thickness.value,ear.thickness.source);put('holeRadius',ear.holeRadius.value,ear.holeRadius.source);
+ put('holeX',ear.holeX.value,ear.holeX.source);put('holeY',0,'Hole centred on the ear width, as drawn in detail 1 of drawing -0022');
+ put('jointLimit',lim.section,limitSrc);
+}
+export function r50Master(design,{strip='web'}={}){
  const values={},sources={},put=(k,v,src)=>{if(v===null||v===undefined||(typeof v==='number'&&!Number.isFinite(v)))return;values[k]=structuredClone(v);sources[k]=src;};
  if(design?.bands?.[0]?.linkedInputs?.nps==null)return {values,sources,gaps:R50_GAPS,ok:false,message:'Choose an R50 pipe size first, so its drawing and historical data can be loaded.'};
  const ann=tryTransfer(design,'fea',{pressure:'pmin'}),split=tryTransfer(design,'fea-split',{pressure:'pmin'}),fric=tryTransfer(design,'fea-friction');
@@ -47,7 +60,10 @@ export function r50Master(design){
  if(num(split.E))put('clampE',split.E,SOURCE.drawing);if(num(split.nu))put('clampNu',split.nu,SOURCE.drawing);
  put('mu',fric.mu,SOURCE.friction);
  const web=tryTransfer(design,'fea-local',{plate:0,axes:'XY'},{region:'web'}),lim=limits(design),limitSrc=lim.basis==='project'?'Your project stress criteria':SOURCE.limit;
- if(pos(web.depth)){
+ const ear=strip==='ear'?earGeometry(design.bands[0].linkedInputs.nps):null;
+ if(strip==='ear'&&!ear)return {values:{},sources:{},gaps:R50_GAPS,ok:false,message:'Drawing -0022 has no ear row for NPS '+design.bands[0].linkedInputs.nps+'.'};
+ if(ear)fillEar(put,ear,lim,limitSrc);
+ else if(pos(web.depth)){
   put('localRegion','web',SOURCE.drawing+' (shoe web; no R50 ear data)');put('localDepth',web.depth,SOURCE.drawing+' (shoe plate width)');put('localWidth',web.width,SOURCE.drawing+' (shoe plate thickness)');
   for(const k of ['Fx','Fy','M'])put('local'+k,web[k],SOURCE.loads+' (whole assembly at the strip end)');
   put('localLimit',lim.section,limitSrc);
@@ -58,6 +74,7 @@ export function r50Master(design){
  }
  put('integration','segment',SOURCE.view);put('kn',CONTACT_STIFFNESS.value,CONTACT_STIFFNESS.source);
  for(const [k,v] of Object.entries(R50_TRIAL))if(!(k in values))put(k,v,SOURCE.trial);
- const gaps=R50_GAPS.filter(([k])=>k==='ear'||!(k in values)||sources[k].startsWith(SOURCE.trial)||sources[k].startsWith(ASSUMED));
- return {values,sources,gaps,ok:true,message:'Filled from R50 for NPS '+design.bands[0].linkedInputs.nps+'. Values marked as an R50 FEA trial are not your actual values.'};
+ const gaps=R50_GAPS.filter(([k])=>(k==='ear'&&!ear)||(k!=='ear'&&(!(k in values)||sources[k].startsWith(SOURCE.trial)||sources[k].startsWith(ASSUMED)))).filter(([k])=>!(ear&&k==='tipDepth'));
+ if(ear)gaps.push(['earForce',EAR_FORCE_NOTE+' (strip Fx, Fy, Mz and the hole bearing)']);
+ return {values,sources,gaps,ok:true,message:'Filled from R50 for NPS '+design.bands[0].linkedInputs.nps+(ear?', with the ear sizes from drawing -0022':'')+'. Values marked as an R50 FEA trial are not your actual values.'};
 }
