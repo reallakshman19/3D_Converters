@@ -15,19 +15,6 @@ export const API_526_ORIFICES = Object.freeze([
   Object.freeze({ letter: 'T', areaIn2: 26.000, areaMm2: 16774 }),
 ]);
 
-export const RELIEF_GAS_PRESETS = Object.freeze([
-  Object.freeze({ id: 'AIR_N2', label: 'Air / Nitrogen (k=1.40, MW=28.0)', k: 1.40, mw: 28.01, tempC: 25 }),
-  Object.freeze({ id: 'HYDROCARBON_GAS', label: 'Light Hydrocarbon Gas (k=1.29, MW=18.0)', k: 1.29, mw: 18.0, tempC: 110 }),
-  Object.freeze({ id: 'STEAM', label: 'Steam / Water Vapor (k=1.30, MW=18.02)', k: 1.30, mw: 18.02, tempC: 180 }),
-  Object.freeze({ id: 'H2_RICH', label: 'Hydrogen-Rich Gas (k=1.36, MW=6.52)', k: 1.36, mw: 6.52, tempC: 168 }),
-]);
-
-export const RELIEF_LIQUID_PRESETS = Object.freeze([
-  Object.freeze({ id: 'WATER_20C', label: 'Water (998 kg/m³)', densityKgM3: 998 }),
-  Object.freeze({ id: 'HC_CRUDE', label: 'Crude / Gas Oil (850 kg/m³)', densityKgM3: 850 }),
-  Object.freeze({ id: 'NAPHTHA', label: 'Light Naphtha (720 kg/m³)', densityKgM3: 720 }),
-]);
-
 // Derived directly from tests/fixtures/flange-ug44-workbook-rows.json (#150/#300/#600/#900)
 const UG44_CLASS_PR_KPA = Object.freeze({ 150: 1380, 300: 4660, 600: 9320, 900: 13980 });
 const UG44_BY_NPS = Object.freeze({
@@ -100,12 +87,4 @@ export function lookupGrePreset(id) {
 
 export function lookupNc3658Preset(id) {
   return NC3658_JOINT_PRESETS.find((item) => item.id === id) ?? null;
-}
-
-export function lookupReliefGasPreset(id) {
-  return RELIEF_GAS_PRESETS.find((item) => item.id === id) ?? null;
-}
-
-export function lookupReliefLiquidPreset(id) {
-  return RELIEF_LIQUID_PRESETS.find((item) => item.id === id) ?? null;
 }
