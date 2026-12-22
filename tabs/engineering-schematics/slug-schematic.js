@@ -1,4 +1,4 @@
-import { fmtDim, svgDimLine, svgText, wrapSchematicFigure } from './svg-primitives.js';
+import { fmtDim, svgText, wrapSchematicFigure } from './svg-primitives.js';
 import { calculateTravelingSlugTimeHistory } from '../../converters/vibration/slug/index.js';
 
 // Slug loads: the force pulse at each bend against time (travelling slug), or the elbow with its two force
@@ -41,17 +41,21 @@ function pulseTrain(bends) {
 
 function elbow(values, result) {
   const theta = Number(values.elbowAngleDeg);
+  const t = (Number.isFinite(theta) ? theta : 90) * Math.PI / 180;
+  const ox = (260 + 130 * Math.cos(t)).toFixed(1);
+  const oy = (207 - 130 * Math.sin(t)).toFixed(1);
   const fx = result?.outputs?.fxKn;
   const fy = result?.outputs?.fyKn;
-  return `<rect x="70" y="190" width="190" height="34" fill="#1e293b" stroke="${PIPE}" stroke-width="2"/>
-    <polygon points="260,190 300,190 340,150 340,110 306,110 306,140 284,224 260,224" fill="#1e293b" stroke="${PIPE}" stroke-width="2"/>
-    <line x1="290" y1="207" x2="420" y2="207" stroke="${FORCE}" stroke-width="3" marker-end="url(#arr-amber)"/>
-    <line x1="290" y1="207" x2="290" y2="270" stroke="${FORCE}" stroke-width="3" marker-end="url(#arr-amber)"/>
-    ${svgText(430, 212, `Fx ${Number.isFinite(fx) ? fmtDim(fx, 'kN') : ''}`, { fill: FORCE })}
-    ${svgText(300, 290, `Fy ${Number.isFinite(fy) ? fmtDim(fy, 'kN') : ''}`, { fill: FORCE })}
-    ${svgText(120, 175, 'slug in', { anchor: 'middle', fill: PIPE })}
-    ${svgText(360, 100, `theta ${Number.isFinite(theta) ? theta : '?'} deg`, { fill: PIPE })}
-    ${svgDimLine(70, 246, 250, 246, `bore ${fmtDim(values.insideDiameterMm, 'mm')}`, { ly: 262 })}`;
+  const pipe = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1e293b" stroke-width="30" stroke-linecap="round"/>
+    <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${PIPE}" stroke-width="2" stroke-dasharray="8 6"/>`;
+  return `${pipe(80, 207, 260, 207)}${pipe(260, 207, ox, oy)}
+    <line x1="260" y1="207" x2="400" y2="207" stroke="${FORCE}" stroke-width="3" marker-end="url(#arr-amber)"/>
+    <line x1="260" y1="207" x2="260" y2="285" stroke="${FORCE}" stroke-width="3" marker-end="url(#arr-amber)"/>
+    ${svgText(410, 212, `Fx ${Number.isFinite(fx) ? fmtDim(fx, 'kN') : ''}`, { fill: FORCE })}
+    ${svgText(272, 290, `Fy ${Number.isFinite(fy) ? fmtDim(fy, 'kN') : ''}`, { fill: FORCE })}
+    ${svgText(130, 180, 'slug in', { anchor: 'middle', fill: PIPE })}
+    ${svgText(Number(ox) + 12, Number(oy), `turned ${Number.isFinite(theta) ? theta : '?'} deg`, { fill: PIPE })}
+    ${svgText(80, 250, `bore ${fmtDim(values.insideDiameterMm, 'mm')}`, { fill: '#cbd5e1' })}`;
 }
 
 export function renderSlugSvg(values = {}, units = {}, result = null) {
