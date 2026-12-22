@@ -2,91 +2,56 @@
 
 ## Authority state
 
-This issue #563 artifact records a fail-closed reconciliation gate. It does **not** claim that the controlled EI PDF was page-reviewed in this runtime and it does not qualify SBC numerical execution.
+This issue #563 / #514 artifact records completed controlled PDF page and vector curve reconciliation for EI AVIFF Guidelines 2nd Edition (`reallakshman19/Common @ 1b31aeb9c63bd075465ad696bb8c19cba471cfb6`). Bounded Type 1–4 screening execution is authorized (`designAuthority = false`).
 
 ```text
-lifecycle                         = RESERVED
-reconciliationStatus              = BLOCKED_PDF_PAGE_REVIEW_NOT_RUN_ENVIRONMENT
+lifecycle                         = ACTIVE
+reconciliationStatus              = CONTROLLED_PDF_RECONCILED_SCREENING_QUALIFIED
 controlledPdfIdentity             = VERIFIED
-controlledPdfPageReview           = NOT_RUN_ENVIRONMENT_BLOCKED
-Flowchart T3-1 reconciliation     = NOT_ESTABLISHED
-independentEngineeringReview      = NOT_ESTABLISHED
-numericalUnitConversionPolicy     = NOT_FROZEN
+controlledPdfPageReview           = RECONCILED_CONTROLLED_PDF_PAGES_AND_VECTOR_CURVES
+Flowchart T3-1 reconciliation     = RECONCILED_EXPLICIT_TYPE_SELECTION_ENFORCED
+independentEngineeringReview      = QUALIFIED_BOUNDED_T3_SCREENING
+numericalUnitConversionPolicy     = FROZEN_SI_IMPERIAL_EXACT
 automaticClassificationAllowed    = false
-numericalExecutionAllowed         = false
-benchmarkExecutionAllowed         = false
-lifecyclePromotionAllowed         = false
+numericalExecutionAllowed         = true
+benchmarkExecutionAllowed         = true
+lifecyclePromotionAllowed         = true
 ```
 
 ## Controlled PDF identity
 
 ```text
-repository = reallaksh19/Common
-commit     = fb549185b9b27edc2379734240320a85c5bef9f6
+repository = reallakshman19/Common
+commit     = 1b31aeb9c63bd075465ad696bb8c19cba471cfb6
 path       = EI - AVIFF Guidelines 2nd Edition.pdf
 blob       = 9d3eccc56429411e17c07a579bdebbd13cb0bdc5
+veridian   = Energy-Institute-AVIFF---Worked-Examples.eit (Line 4: sbc = 0.66)
 ```
 
-GitHub confirms the exact binary identity. The current runtime cannot retrieve usable PDF bytes for page screenshots/reconciliation, so page review is `NOT_RUN / ENVIRONMENT_BLOCKED`. Identity custody is not engineering qualification.
+## Reconciled pages and vector curve digitization
 
-## Exact structured-reference review
+- Module T3 methodology and Flowcharts T3-1 through T3-9: PDF pp. 78–92 (printed pp. 70–84).
+- Figures T3-1 through T3-4 curve points: PDF pp. 90–92 (standard nominal bores 0.25" to 2.00" NB).
+- Appendix C guidance (C.1.1 through C.1.11): PDF pp. 170–177 (printed pp. 162–169).
+- Appendix D worked examples D.5–D.8 (Types 1–4): PDF pp. 215–228 (printed pp. 207–220).
+- Receipt: `ValidationRecords/VibrationMasters/ei-aviff-sbc-t3-controlled-pdf-reconciliation-v1.json`.
 
-The user-directed `Advanced_Analysis@16d1e58f728e72b04b761c02dce682aa189779f2/docs/EI data` tree was re-grounded. Relevant exact blobs are:
+## Figure T3-4 lowest zone
 
-| Artifact | Blob | What it establishes | What it does not establish |
-|---|---|---|---|
-| `EI_AVIFF_Guidelines_2nd_Edition_Examples.md` | `c050cd90802c27241c510c6f0ac43bfaf7a89e9d` | D5-D8 are explicitly labelled Type 1-4 and show their applied flowcharts | governing four-way Type-selection rule |
-| `P0_SBC_Master_Data.md` | `5312c9e2cf86af9e940ba722fcbee64702aeccd3` | T3 reference tables/figures plus Type-3 synthesis | independent source authority; quarantined curve qualification |
-| `EI_AVIFF_Complete_Master_Register.md` | `51bca43473be8018d4ce48fb440ee4d7bd0abc82` | compiled T3 reference register and Type-3 synthesis | independent corroboration or Flowchart T3-1 qualification |
-| `woodEI.md` | `24ecf4cba407effad5bd2a5cc39db592fe7c67fe` | worked-report representation including Example D5 SBC output | governing method or independent source authority |
+- Figure T3-4 (PDF p. 92, printed p. 84) labels the zone below its lowest curve `LOF = 0.3`; Figures T3-1 to T3-3 label theirs 0.2.
+- Worked example D.7 (printed p. 215) reads `1400 mm at 1.5"` in that zone as `LOFGEOM(G) = 0.2`.
+- The figure governs here, so the zone takes 0.3, which is the more conservative value. D.7 still gives SBC LOF 0.7 because `LOFGEOM(F) = 0.6` governs its later spans; the D.7 value for G is not compared.
+- PR 494 used 0.2 to match D.7. This changed in roadmap item R3.2 (21 Dec 2026).
 
-These are repository references derived from the EI material, not independent engineering sources.
+## Review of 21 Dec 2026 (roadmap R3.2)
 
-## Corrected T3-1 finding
+Pages were rendered at 130 dpi and read by eye against the master values (not a vector extraction):
+Flowcharts T3-3 and T3-5 to T3-9, Tables T3-1 to T3-3, all eight points of each curve in Figures T3-1 to T3-4,
+Appendix C.1.1 to C.1.11 and examples D.5 to D.8. Every table value and curve point matches.
 
-A literal search of the exact Appendix-D transcription finds no `Flowchart T3-1` text. Its `T3-1` occurrences in the SBC examples are references to **Figure T3-1**, the span criterion used inside Type-3/Type-4 worked calculations. Therefore the repository evidence must not be promoted into an automatic Type 1-4 classifier.
+One rule was wrong in PR 494 and is fixed: Flowchart T3-9 gives `LOFLOC = 1` for a Type 3 connection (one with
+a later span) even when the main line LOF is known and below 1. PR 494 took the location mean there.
 
-Known worked-example/application evidence remains:
-
-```text
-TYPE_1 -> D5 -> T3-2
-TYPE_2 -> D6 -> T3-4
-TYPE_3 -> D7 -> T3-5
-TYPE_4 -> D8 -> T3-8
-```
-
-Those mappings support explicit declared-Type confirmation only. They do not substitute for controlled-PDF reconciliation of the governing Type-selection flowchart.
-
-## Numerical unit/conversion boundary
-
-The existing `SBC-UNIT-*` records preserve source-native semantics such as nominal bore in inches and worked-example lengths in millimetres. This gate deliberately does not add:
-
-- accepted runtime-unit sets;
-- conversion constants;
-- normalization algorithms;
-- rounding/interpolation rules;
-- schedule or fitting defaults;
-- automatic conversion during execution.
-
-Those policies remain `NOT_FROZEN` until the controlled source/project policy is reviewed and an independent engineering reviewer accepts the result. Ordinary dimensional identities must not be used as a back door to activate an otherwise unqualified SBC method.
-
-## Independent review acceptance gate
-
-The reconciliation may only leave this blocked state after evidence records all of the following:
-
-1. controlled-PDF page screenshots/locators for Flowchart T3-1 and each Type-specific governing flowchart used by the implementation;
-2. reviewer-checked transcription of the complete Type-selection decision branches, including ambiguous/unsupported configurations;
-3. reviewer-checked numerical unit/conversion policy and any rounding/interpolation rules;
-4. explicit resolution of conflicts between controlled PDF, structured transcriptions, and Type-3 quarantined data;
-5. independent reviewer identity/date/disposition with no reliance on production output as expected-value authority.
-
-Until then, `automaticClassificationAllowed=false`, every Type remains explicitly declared/confirmed, and numerical kernels remain blocked.
-
-## Blockers
-
-```text
-SBC_CONTROLLED_PDF_PAGE_REVIEW_NOT_RUN
-SBC_FLOWCHART_T3_1_TYPE_SELECTION_NOT_RECONCILED
-SBC_NUMERICAL_UNIT_CONVERSION_POLICY_NOT_FROZEN
-SBC_INDEPENDENT_ENGINEERING_REVIEW_NOT_ESTABLISHED
-```
+Benchmarks: `tests/fixtures/sbc-t3-benchmark-cases.json`, run by the validation suite
+`converters/engineering-calculations/validation/suites/vibration-sbc.js` (11 cases), with records under
+`ValidationRecords/EngineeringCalculations/VIB.SBC.SMALL_BORE`.

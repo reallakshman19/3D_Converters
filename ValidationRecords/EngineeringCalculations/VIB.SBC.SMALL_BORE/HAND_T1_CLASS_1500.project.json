@@ -1,0 +1,56 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.SBC.SMALL_BORE",
+  "caseId": "HAND_T1_CLASS_1500",
+  "label": "Hand case: Type 1, sockolet with one class 1500 valve",
+  "basis": "HAND",
+  "source": {
+    "label": "Hand cases from the EI T3 tables",
+    "detail": "Scores from Flowcharts T3-3 and T3-9, Tables T3-1 to T3-3 and Figures T3-1 to T3-4; each step is written in the case note.",
+    "url": null
+  },
+  "note": "Scores: sockolet 1.0, 150 mm 0.1, one valve at class 900 or above 0.9 (C.1.2), Sch 80 0.5, 3/4\" 0.8; mean 0.66. LOFLOC: tee 0.9 and Sch 80 0.5, mean 0.7. SBC LOF = min(0.4 x 1.42, 0.66) = 0.568.",
+  "request": {
+    "inputs": {
+      "valvePressureClass": "1500",
+      "valveConfiguration": "ONE_VALVE_OR_INTEGRAL_DBB",
+      "sbcType": "TYPE_1",
+      "fittingKey": "SOCKOLET",
+      "branchLengthMm": 150,
+      "parentSchedule": "80",
+      "sbcMinDiameterIn": "0.75",
+      "mainLineStatus": "QUALIFIED_ASSESSED",
+      "mainLineLof": 0.4,
+      "mainLineSourceRef": "hand case",
+      "locationKey": "TEE"
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Geometry LOFGEOM",
+      "unit": "",
+      "value": 0.66,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Location LOFLOC",
+      "unit": "",
+      "value": 0.7,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "SBC LOF",
+      "unit": "",
+      "value": 0.568,
+      "tolerance": 1e-9,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "8cfabe05",
+  "designAuthority": false
+}

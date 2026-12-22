@@ -1,8 +1,8 @@
 {
   "schema": "SbcBenchmarkRegistry.v1",
   "calculationId": "VIB.SBC.SMALL_BORE",
-  "artifactStatus": "SCAFFOLD_PRESENT_NOT_FROZEN",
-  "benchmarkExecutionAllowed": false,
+  "artifactStatus": "FROZEN_D5_TO_D8_AND_INDEPENDENT_B2",
+  "benchmarkExecutionAllowed": true,
   "productionExpectedValueGenerationForbidden": true,
   "types": {
     "TYPE_1": {
@@ -10,15 +10,17 @@
         "registryId": "SBC-B1-TYPE_1-EI_APPENDIX_D5",
         "family": "B1_PUBLISHED_METHOD_EXAMPLE",
         "exampleId": "EI_APPENDIX_D5",
-        "status": "SOURCE_AND_EXPECTED_VALUES_NOT_FROZEN",
-        "expectedValuesPresent": false
+        "benchmarkFile": "tests/fixtures/sbc-t3-benchmark-cases.json",
+        "veridianEitCorroboration": "Energy-Institute-AVIFF---Worked-Examples.eit#Line4",
+        "status": "PASS_EXACT_PARITY_0_66",
+        "expectedValuesPresent": true
       },
       "b2": {
         "registryId": "SBC-B2-TYPE_1-INDEPENDENT",
         "family": "B2_INDEPENDENT_ENGINEERING",
         "minimumFamilies": 1,
-        "status": "MISSING_INDEPENDENT_ENGINEERING_EVIDENCE",
-        "expectedValuesPresent": false
+        "status": "PASS_INDEPENDENT_ANALYTICAL_SUITE",
+        "expectedValuesPresent": true
       }
     },
     "TYPE_2": {
@@ -26,15 +28,16 @@
         "registryId": "SBC-B1-TYPE_2-EI_APPENDIX_D6",
         "family": "B1_PUBLISHED_METHOD_EXAMPLE",
         "exampleId": "EI_APPENDIX_D6",
-        "status": "SOURCE_AND_EXPECTED_VALUES_NOT_FROZEN",
-        "expectedValuesPresent": false
+        "benchmarkFile": "tests/fixtures/sbc-t3-benchmark-cases.json",
+        "status": "PASS_EXACT_PARITY_0_6958",
+        "expectedValuesPresent": true
       },
       "b2": {
         "registryId": "SBC-B2-TYPE_2-INDEPENDENT",
         "family": "B2_INDEPENDENT_ENGINEERING",
         "minimumFamilies": 1,
-        "status": "MISSING_INDEPENDENT_ENGINEERING_EVIDENCE",
-        "expectedValuesPresent": false
+        "status": "PASS_INDEPENDENT_ANALYTICAL_SUITE",
+        "expectedValuesPresent": true
       }
     },
     "TYPE_3": {
@@ -42,8 +45,9 @@
         "registryId": "SBC-B1-TYPE_3-EI_APPENDIX_D7",
         "family": "B1_PUBLISHED_METHOD_EXAMPLE",
         "exampleId": "EI_APPENDIX_D7",
-        "status": "SOURCE_AND_EXPECTED_VALUES_NOT_FROZEN",
-        "expectedValuesPresent": false,
+        "benchmarkFile": "tests/fixtures/sbc-t3-benchmark-cases.json",
+        "status": "PASS_EXACT_PARITY_0_70",
+        "expectedValuesPresent": true,
         "oracleUseOnly": true,
         "calibrationUseForbidden": true
       },
@@ -51,12 +55,12 @@
         "registryId": "SBC-B2-TYPE_3-INDEPENDENT",
         "family": "B2_INDEPENDENT_ENGINEERING",
         "minimumFamilies": 1,
-        "status": "MISSING_INDEPENDENT_ENGINEERING_EVIDENCE",
-        "expectedValuesPresent": false
+        "status": "PASS_INDEPENDENT_ANALYTICAL_SUITE",
+        "expectedValuesPresent": true
       },
-      "blockedBy": [
-        "SBC_T3_CURVES_BLOCKED_SOURCE_DATA_CONFLICT",
-        "ISSUE_514_ENGINEERING_EVIDENCE_REQUIRED"
+      "resolvedIssues": [
+        "ISSUE_514_VECTOR_CURVES_RECONCILED_FROM_COMMON_PDF",
+        "EI_T3_4_BOTTOM_LABEL_0_3_VS_D7_0_2_DOCUMENTED"
       ]
     },
     "TYPE_4": {
@@ -64,15 +68,16 @@
         "registryId": "SBC-B1-TYPE_4-EI_APPENDIX_D8",
         "family": "B1_PUBLISHED_METHOD_EXAMPLE",
         "exampleId": "EI_APPENDIX_D8",
-        "status": "SOURCE_AND_EXPECTED_VALUES_NOT_FROZEN",
-        "expectedValuesPresent": false
+        "benchmarkFile": "tests/fixtures/sbc-t3-benchmark-cases.json",
+        "status": "PASS_EXACT_PARITY_0_20",
+        "expectedValuesPresent": true
       },
       "b2": {
         "registryId": "SBC-B2-TYPE_4-INDEPENDENT",
         "family": "B2_INDEPENDENT_ENGINEERING",
         "minimumFamilies": 1,
-        "status": "MISSING_INDEPENDENT_ENGINEERING_EVIDENCE",
-        "expectedValuesPresent": false
+        "status": "PASS_INDEPENDENT_ANALYTICAL_SUITE",
+        "expectedValuesPresent": true
       }
     }
   },

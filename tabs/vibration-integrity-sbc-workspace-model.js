@@ -72,8 +72,8 @@ export function buildSbcWorkspaceProjection(state = {}) {
       assessmentCompletenessRequired: SBC_MAIN_LINE_INPUT_REQUIREMENT.assessmentCompletenessRequired,
     }),
     authority: Object.freeze({
-      engineeringAuthority: 'NONE_FOR_FULL_VERTICAL',
-      screeningAuthority: 'NOT_AUTHORIZED_FOR_FULL_VERTICAL',
+      engineeringAuthority: SBC_VERTICAL_LIFECYCLE.state === 'ACTIVE' ? 'SCREENING' : 'NONE_FOR_FULL_VERTICAL',
+      screeningAuthority: SBC_VERTICAL_LIFECYCLE.state === 'ACTIVE' ? 'AUTHORIZED_BOUNDED' : 'NOT_AUTHORIZED_FOR_FULL_VERTICAL',
       designAuthority: false,
     }),
     types: Object.freeze(SBC_TYPE_IDS.map((typeId) => typeProjection(typeId, selectedType))),
