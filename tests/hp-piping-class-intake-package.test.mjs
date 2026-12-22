@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import {
+  collectHpPipingClassCalculationBlockers,
+  renderHpPipingClassCalculationBlockersHtml,
+} from '../tabs/hp-piping-class-calculation-blockers.js';
 import { HP_PIPING_CLASS_INTAKE_PACKAGE_VERSION } from '../tabs/hp-piping-class-intake-package.js';
 import {
   applyHpPipingClassIntakePackageForReview,
@@ -100,4 +105,53 @@ test('static reference fail remains an admissible engineering result rather than
   assert.equal(result.summary.staticReferenceFailed, 1);
   assert.equal(result.calculation.products[0].engineeringState, 'STATIC_REFERENCE_FAIL');
   assert.equal(result.calculation.products[0].assessment.staticPass, false);
+});
+
+test('a blocked package reports the calculation reason and code, for the blocked product only', () => {
+  const value = packageObject();
+  value.tables.kd[0].rows[0][2] = 10;
+  const result = previewHpPipingClassIntakePackageForReview(value);
+  assert.equal(result.ok, false);
+  assert.equal(result.project, null);
+  assert.deepEqual(result.issues.map((row) => row.code), ['USER_SALT_MISMATCH']);
+  assert.match(result.issues[0].message, /^NPS4-S160 fatigue calculation blocked: C1 user Salt does not reproduce/);
+  assert.equal(result.issues[0].details.stage, 'CANONICAL_FATIGUE');
+  assert.equal(result.issues[0].details.productId, 'NPS4-S160');
+
+  const html = renderHpPipingClassCalculationBlockersHtml(result.calculation);
+  assert.match(html, /USER_SALT_MISMATCH/);
+  assert.match(html, /NPS4-S160 · Fatigue: C1 user Salt does not reproduce/);
+  assert.doesNotMatch(html, /NPS6-XXS/);
+});
+
+test('blocker list keeps dependency reasons, never hides a missing reason, escapes text and is empty when nothing is blocked', () => {
+  const blocked = {
+    products: [{
+      productId: '<P1>',
+      calculationOk: false,
+      engineeringState: 'CALCULATION_BLOCKED',
+      calculations: {
+        basis: { ok: false, errors: [{ code: 'A', message: 'first' }, { code: 'B', message: 'second' }] },
+        static: { ok: true },
+        wallState: { ok: false, state: 'BLOCKED_DEPENDENCY', reason: 'Product basis resolution failed.' },
+        fatigue: { ok: false },
+      },
+    }],
+  };
+  assert.deepEqual(collectHpPipingClassCalculationBlockers(blocked).map((row) => [row.stage, row.code, row.message]), [
+    ['basis', 'A', 'first'],
+    ['basis', 'B', 'second'],
+    ['wallState', null, 'Product basis resolution failed.'],
+    ['fatigue', null, 'No reason was returned by the calculation.'],
+  ]);
+  const html = renderHpPipingClassCalculationBlockersHtml(blocked, 1);
+  assert.match(html, /&lt;P1&gt;/);
+  assert.match(html, /3 more blocked calculation\(s\) not listed/);
+  assert.equal(renderHpPipingClassCalculationBlockersHtml(previewHpPipingClassIntakePackageForReview(packageObject()).calculation), '');
+  assert.equal(renderHpPipingClassCalculationBlockersHtml(null), '');
+});
+
+test('workbench calculation notice lists the blockers', async () => {
+  const workbench = await readFile(new URL('../tabs/hp-piping-class-workbench-tab.js', import.meta.url), 'utf8');
+  assert.match(workbench, /\$\{renderHpPipingClassCalculationBlockersHtml\(snapshot\.calculation\)\}/);
 });

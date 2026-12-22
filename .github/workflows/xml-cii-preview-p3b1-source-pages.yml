@@ -15,7 +15,7 @@ on:
       - '.github/workflows/xml-cii-preview-p3b1-source-pages.yml'
 jobs:
   original-source-pages:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 13
     steps:
       - uses: actions/checkout@v4

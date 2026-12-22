@@ -46,7 +46,7 @@ jobs:
       - name: Safe zero kg, viewport, source master integrity, and UI validations
         run: node --test tests/xml229-simple-applied-weight.test.mjs tests/xml-cii-229-p4-weight-presentation-adapter.test.mjs tests/xml229-weight-semantic-eligibility.test.mjs tests/xml229-two-click-match1-draft-confirmation.test.mjs tests/xml229-run-auto-native.test.mjs
   real-original-worker-chromium:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 22
     needs: source-regression
     steps:

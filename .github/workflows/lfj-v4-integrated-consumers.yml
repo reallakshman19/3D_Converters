@@ -65,7 +65,7 @@ jobs:
 
   modeb-real-browser:
     name: Retained 4 Preview actual Mode B Chromium source/button
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4

@@ -26,6 +26,7 @@ export { FLUID_CALC_IDS } from './fluid-prefill.js';
 export { BOLT_CALC_IDS } from './bolt-prefill.js';
 export { BOLT_THREAD_SERIES, lookupBoltThread } from './bolt-threads.js';
 export { UNIVERSAL_GAS_CONSTANT, listGases, listLiquids, lookupGas, lookupLiquid } from './fluid-properties.js';
+export { getStandardChoices, listStandardChoiceFields } from './standard-choices.js';
 export {
   PIPING_CLASS_CALC_IDS,
   PIPING_CLASS_MASTER_URLS,
