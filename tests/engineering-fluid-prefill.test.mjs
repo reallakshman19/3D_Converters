@@ -119,7 +119,7 @@ test('R9.2: each calc offers the fluid picker and fills only its fluid propertie
   assert.deepEqual([...new Set(cases.map((c) => c[0]))].sort(), [...FLUID_CALC_IDS].sort());
   for (const [id, pick, keys] of cases) {
     const inputKeys = getEngineeringCalculationDefinition(id).inputs.map((f) => f.key);
-    assert.equal(listCatalogSelectors(id).at(-1).key, 'fluid', id);
+    assert.ok(listCatalogSelectors(id).some((sel) => sel.key === 'fluid'), id);
     const r = resolveCatalogPrefill(id, pick);
     assert.equal(r.ok, true, r.message);
     assert.deepEqual(Object.keys(r.values).sort(), keys, id);

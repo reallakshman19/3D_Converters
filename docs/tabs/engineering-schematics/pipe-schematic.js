@@ -38,13 +38,23 @@ export function renderBranchReinforcementSvg(values = {}, units = {}, result = n
   return wrapSchematicFigure('Branch Connection (B31.3 304.3.3)', 'Area replacement zone A1 vs A2 + A3 + A4', body, { isPlaceholder: missing, statusText });
 }
 
+const FACTOR_B_LABELS = Object.freeze({
+  ENTERED_MATERIAL_CHART: 'Factor B from the material chart',
+  ELASTIC_LEFT_OF_MATERIAL_LINE: 'Factor B = A·E/2 (elastic)',
+  DIV2_ANNEX_3D_TANGENT_MODULUS: 'Factor B from Div 2 Annex 3-D',
+});
+// Four significant digits, so full vacuum reads 0.1013 and not 0.1.
+const pressureText = (value, unit) => (numVal(value) === null ? '?' : `${Number(numVal(value).toPrecision(4))} ${unit}`);
+
 export function renderExternalPressureSvg(values = {}, units = {}, result = null) {
   const doVal = fmtDim(values.outsideDiameter, units.outsideDiameter || 'mm');
   const tVal = fmtDim(values.nominalThickness, units.nominalThickness || 'mm');
   const lVal = fmtDim(values.unsupportedLength, units.unsupportedLength || 'mm');
-  const pExt = fmtDim(values.designExternalPressure, units.designExternalPressure || 'MPa');
+  const pExt = pressureText(values.designExternalPressure, units.designExternalPressure || 'MPa');
   const pa = result?.outputs?.allowableExternalPressure;
-  const statusText = pa ? `Pa ${(pa / 1e6).toFixed(2)} MPa (${result.outputs.adequate ? 'PASS' : 'FAIL'})` : '';
+  // The calc already returns the allowable pressure in MPa.
+  const adequate = result?.outputs?.adequate;
+  const statusText = pa ? `Pa ${pressureText(pa, 'MPa')} (${adequate ? 'PASS' : 'FAIL'})` : '';
   const pressureArrows = [145, 220, 295, 370].map((x) => `
     <line x1="${x}" y1="68" x2="${x}" y2="112" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr-amber)"/>
     <line x1="${x}" y1="258" x2="${x}" y2="214" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr-amber)"/>
@@ -56,10 +66,11 @@ export function renderExternalPressureSvg(values = {}, units = {}, result = null
     <line x1="425" y1="100" x2="425" y2="226" stroke="#94a3b8" stroke-width="2"/>
     ${pressureArrows}
     ${svgDimLine(115, 276, 425, 276, `Unsupported Span L = ${lVal}`, { ly: 297, fill: '#cbd5e1' })}
-    ${svgDimLine(82, 114, 82, 212, `Do ${doVal}`, { lx: 18, ly: 168, anchor: 'start', fill: '#38bdf8' })}
+    ${svgDimLine(82, 114, 82, 212, `Do ${doVal}`, { lx: 14, ly: 96, anchor: 'start', fill: '#38bdf8' })}
     ${svgText(270, 56, `P_ext = ${pExt} (External Buckling)`, { anchor: 'middle', fill: '#fbbf24' })}
-    ${svgText(270, 168, `t_nom = ${tVal} | ${values.factorBMethod || 'Annex 3-D'}`, { anchor: 'middle', fill: '#e2e8f0' })}
+    ${svgText(270, 158, `t_nom = ${tVal}`, { anchor: 'middle', fill: '#e2e8f0' })}
+    ${svgText(270, 180, FACTOR_B_LABELS[values.factorBMethod] ?? '', { anchor: 'middle', fill: '#e2e8f0' })}
   `;
   const missing = !numVal(values.outsideDiameter) || !numVal(values.unsupportedLength);
-  return wrapSchematicFigure('Cylinder External Pressure (UG-28)', 'External pressure & unsupported buckling span', body, { isPlaceholder: missing, statusText });
+  return wrapSchematicFigure('Cylinder External Pressure (UG-28)', 'External pressure & unsupported buckling span', body, { isPlaceholder: missing, statusText, statusKind: adequate ? 'ok' : 'warn' });
 }

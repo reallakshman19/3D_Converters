@@ -1,5 +1,5 @@
 {
-  "lastId": 1542,
+  "lastId": 1548,
   "entries": [
     {
       "id": 1,
@@ -10839,20 +10839,62 @@
     },
     {
       "id": 1540,
+      "timestamp": "2026-12-22 09:16:53",
+      "file": "converters/engineering-calculations/catalog/selector-hub.js",
+      "context": "R9.3 elastic modulus picker",
+      "backupFile": "1406_converters_engineering_calculations_catalog_selector_hub_js.bak"
+    },
+    {
+      "id": 1541,
+      "timestamp": "2026-12-22 09:16:53",
+      "file": "converters/engineering-calculations/catalog/index.js",
+      "context": "R9.3 elastic modulus picker",
+      "backupFile": "1407_converters_engineering_calculations_catalog_index_js.bak"
+    },
+    {
+      "id": 1542,
+      "timestamp": "2026-12-22 09:16:53",
+      "file": "tabs/engineering-console-actions.js",
+      "context": "R9.3 elastic modulus picker",
+      "backupFile": "1408_tabs_engineering_console_actions_js.bak"
+    },
+    {
+      "id": 1543,
+      "timestamp": "2026-12-22 09:16:53",
+      "file": "tabs/engineering-console-datasheet-bar.js",
+      "context": "R9.3 elastic modulus picker",
+      "backupFile": "1409_tabs_engineering_console_datasheet_bar_js.bak"
+    },
+    {
+      "id": 1544,
+      "timestamp": "2026-12-22 23:23:00",
+      "file": "tabs/engineering-schematics/pipe-schematic.js",
+      "context": "UG-28 drawing shows Pa 0.00 MPa",
+      "backupFile": "1544_tabs_engineering_schematics_pipe_schematic_js.bak"
+    },
+    {
+      "id": 1545,
+      "timestamp": "2026-12-22 23:23:00",
+      "file": "tests/engineering-schematics-svg.test.mjs",
+      "context": "UG-28 drawing test",
+      "backupFile": "1545_tests_engineering_schematics_svg_test_mjs.bak"
+    },
+    {
+      "id": 1546,
       "timestamp": "2026-12-22 19:13:29",
       "file": "scripts/xml-cii-229-p263-existing-workflow-browser.mjs",
       "context": "Before moving Weight Match checks to the v0.45 page",
       "backupFile": "1531_scripts_xml_cii_229_p263_existing_workflow_browser_mjs.bak"
     },
     {
-      "id": 1541,
+      "id": 1547,
       "timestamp": "2026-12-22 19:13:29",
       "file": "scripts/xml-cii-229-bundled-weight-existing-workflow-browser.mjs",
       "context": "Before moving Weight Match checks to the v0.45 page",
       "backupFile": "1532_scripts_xml_cii_229_bundled_weight_existing_workflow_browser_mjs.bak"
     },
     {
-      "id": 1542,
+      "id": 1548,
       "timestamp": "2026-12-22 19:13:29",
       "file": "scripts/xml-cii-229-four-real-masters-existing-workflow-browser.mjs",
       "context": "Before moving Weight Match checks to the v0.45 page",

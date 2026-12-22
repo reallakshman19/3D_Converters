@@ -29,6 +29,26 @@
 3. Run says "Preview has not been built yet" after a verified Preview.
 4. Run calls support mapper, JSON trace and manual restraints "missing" when they were not used.
 
+## Cause of finding 2 (read-only diagnosis, 22 Dec 2026; nothing in `v045/` changed)
+
+The v0.45 writer reads a rigid element's weight from the element's end node (`_rigid_weight_for_edge`, `v045/converters/scripts/xml_to_cii2019.py`). Two source layouts break that:
+
+- **A. Weight on the start node only** (`FirstpassXML`: every weighted component has Endpoint 1 only). The weight goes to the element before the component. 8 of those elements are 6 mm or shorter and are dropped with the weight; node 1700 is first in its branch and has no element before it. The other 22 weights are in the CII but on the wrong element: the 207 kg valve starting at node 160 is on the 150.2 mm element ending at 160, and the valve's own 613.2 mm element has the next flange's 38 kg. The guard in `converters/scripts/xml_cii_weight_output_custody.py` uses the same end-node rule, so it does not see this.
+- **B. Branch starting on an unnumbered BRAN node.** v0.45 writes no element from that node to the first numbered one, so geometry and weight are both missing and the first numbered node gets an open-end anchor. `converters/scripts/` writes the element.
+
+Step 10 preparation (`runUxmlSupportsStage`, run in Node, no page), then the v0.45 writer, 22 Dec 2026:
+
+| Model | Weights missing after preparation | Cause |
+|---|---|---|
+| `Benchmarks/1885Sjson/FirstpassXML` | 1 (100 kg), after 8 lost in preparation | A |
+| `Benchmarks/LAUNCHERTOPO.XML` | 5 (113 kg) | B |
+| `Benchmarks/1885Sjson/ExpectedXML` | 1 (139 kg) | B |
+| `Benchmarks/EF-05-PRO.TEST_enriched-3.xml` | 6 (78 kg) | B |
+| `agents/evidence/WIP-781-SINGLE-COMBINE-OWNERS-20261001/three-source-browser/ui-run.xml` | 1 (57.25 kg) | B |
+| `agents/evidence/WIP-781-OUTPUT-CUSTODY-20261001/ui-run.xml` | 6 (84.9 kg) | B |
+
+The `FirstpassXML` row matches the page's downloaded files. The other rows are NOT_RUN in a browser. `converters/scripts/` writes the EF-05 and LAUNCHERTOPO prepared files with no weight refused. A fix is planned separately and waits for the owner; it is not part of this PR.
+
 ## Seen, not covered by a check
 
 - Opening step 2 (Regex Tester) changes the CII: EF-05 with every weight skipped has 0 weighted rigids without that visit and 209 of 211 with it.
