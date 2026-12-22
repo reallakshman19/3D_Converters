@@ -4,8 +4,10 @@
 import { listCatalogSelectors as listOwnSelectors, resolveCatalogPrefill as resolveOwnPrefill } from './prefill-presets.js';
 import { PIPING_CLASS_CALC_IDS, pipingClassSelector, resolvePipingClassPrefill } from './piping-class-prefill.js';
 import { FLUID_CALC_IDS, fluidSelector, resolveFluidPrefill } from './fluid-prefill.js';
+import { WEIGHT_CALC_ID, resolveWeightComponentPrefill, weightComponentSelector } from './weight-component-prefill.js';
 
-export function listCatalogSelectors(calculationId) {
+export function listCatalogSelectors(calculationId, saved = {}) {
+  if (calculationId === WEIGHT_CALC_ID) return [weightComponentSelector(saved.weightComponent)];
   const own = [...listOwnSelectors(calculationId), ...(FLUID_CALC_IDS.includes(calculationId) ? [fluidSelector(calculationId)] : [])];
   return PIPING_CLASS_CALC_IDS.includes(calculationId) ? [pipingClassSelector(calculationId), ...own] : own;
 }
@@ -13,5 +15,6 @@ export function listCatalogSelectors(calculationId) {
 export function resolveCatalogPrefill(calculationId, selection = {}) {
   if (selection?.pipingClass !== undefined) return resolvePipingClassPrefill(calculationId, selection);
   if (selection?.fluidKey !== undefined) return resolveFluidPrefill(calculationId, selection);
+  if (calculationId === WEIGHT_CALC_ID) return resolveWeightComponentPrefill(selection);
   return resolveOwnPrefill(calculationId, selection);
 }

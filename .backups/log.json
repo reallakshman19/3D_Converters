@@ -1,5 +1,5 @@
 {
-  "lastId": 1392,
+  "lastId": 1401,
   "entries": [
     {
       "id": 1,
@@ -9656,90 +9656,153 @@
     },
     {
       "id": 1380,
+      "timestamp": "2026-12-22 04:29:01",
+      "file": "tabs/engineering-console-datasheet-bar.js",
+      "context": "R4.3 weight component picker",
+      "backupFile": "1380_tabs_engineering_console_datasheet_bar_js.bak"
+    },
+    {
+      "id": 1381,
+      "timestamp": "2026-12-22 04:29:01",
+      "file": "tabs/engineering-console-actions.js",
+      "context": "R4.3 weight component picker actions",
+      "backupFile": "1381_tabs_engineering_console_actions_js.bak"
+    },
+    {
+      "id": 1382,
+      "timestamp": "2026-12-21 08:22:43",
+      "file": "converters/engineering-calculations/adapters/b313.js",
+      "context": "B31.3 allowances required (owner decision 21 Dec)",
+      "backupFile": "1301_converters_engineering_calculations_adapters_b313_js.bak"
+    },
+    {
+      "id": 1383,
+      "timestamp": "2026-12-21 08:23:01",
+      "file": "converters/xml-cii2019-core/b313-preview-wall-update.js",
+      "context": "B31.3 allowances explicit",
+      "backupFile": "1302_converters_xml_cii2019_core_b313_preview_wall_update_js.bak"
+    },
+    {
+      "id": 1384,
+      "timestamp": "2026-12-21 08:23:19",
+      "file": "tests/engineering-calculation-core.test.mjs",
+      "context": "B31.3 allowances explicit",
+      "backupFile": "1303_tests_engineering_calculation_core_test_mjs.bak"
+    },
+    {
+      "id": 1385,
+      "timestamp": "2026-12-22 04:41:13",
+      "file": "converters/engineering-calculations/supports/cl-a1/fea-master-r50.mjs",
+      "context": "R7 CL-A1 ear fill from drawing -0022 (owner choice 22 Dec)",
+      "backupFile": "1301_converters_engineering_calculations_supports_cl_a1_fea_master_r50_mjs.bak"
+    },
+    {
+      "id": 1386,
+      "timestamp": "2026-12-22 04:41:13",
+      "file": "converters/engineering-calculations/supports/cl-a1/fea-master-view.mjs",
+      "context": "R7 CL-A1 ear fill from drawing -0022 (owner choice 22 Dec)",
+      "backupFile": "1302_converters_engineering_calculations_supports_cl_a1_fea_master_view_mjs.bak"
+    },
+    {
+      "id": 1387,
+      "timestamp": "2026-12-22 04:41:13",
+      "file": "tests/cl-a1-fea-master.test.mjs",
+      "context": "R7 CL-A1 ear fill from drawing -0022 (owner choice 22 Dec)",
+      "backupFile": "1303_tests_cl_a1_fea_master_test_mjs.bak"
+    },
+    {
+      "id": 1388,
+      "timestamp": "2026-12-22 04:41:13",
+      "file": "converters/engineering-calculations/supports/cl-a1/INPUT_BASIS.md",
+      "context": "R7 CL-A1 ear fill from drawing -0022 (owner choice 22 Dec)",
+      "backupFile": "1304_converters_engineering_calculations_supports_cl_a1_INPUT_BASIS_md.bak"
+    },
+    {
+      "id": 1389,
       "timestamp": "2026-12-22 04:26:36",
       "file": "converters/engineering-calculations/catalog/selector-hub.js",
       "context": "R9.2 fluid table and picker",
       "backupFile": "1380_converters_engineering_calculations_catalog_selector_hub_js.bak"
     },
     {
-      "id": 1381,
+      "id": 1390,
       "timestamp": "2026-12-22 04:26:36",
       "file": "converters/engineering-calculations/catalog/index.js",
       "context": "R9.2 fluid table and picker",
       "backupFile": "1381_converters_engineering_calculations_catalog_index_js.bak"
     },
     {
-      "id": 1382,
+      "id": 1391,
       "timestamp": "2026-12-22 04:26:36",
       "file": "converters/engineering-calculations/catalog/flange-relief-catalog.js",
       "context": "R9.2 fluid table and picker",
       "backupFile": "1382_converters_engineering_calculations_catalog_flange_relief_catalog_js.bak"
     },
     {
-      "id": 1383,
+      "id": 1392,
       "timestamp": "2026-12-22 04:26:36",
       "file": "converters/engineering-calculations/catalog/prefill-presets.js",
       "context": "R9.2 fluid table and picker",
       "backupFile": "1383_converters_engineering_calculations_catalog_prefill_presets_js.bak"
     },
     {
-      "id": 1384,
+      "id": 1393,
       "timestamp": "2026-12-22 04:26:36",
       "file": "tabs/engineering-console-actions.js",
       "context": "R9.2 fluid table and picker",
       "backupFile": "1384_tabs_engineering_console_actions_js.bak"
     },
     {
-      "id": 1385,
+      "id": 1394,
       "timestamp": "2026-12-22 04:26:36",
       "file": "tabs/engineering-console-datasheet-bar.js",
       "context": "R9.2 fluid table and picker",
       "backupFile": "1385_tabs_engineering_console_datasheet_bar_js.bak"
     },
     {
-      "id": 1386,
+      "id": 1395,
       "timestamp": "2026-12-22 04:26:36",
       "file": "tabs/engineering-console-prefill-state.js",
       "context": "R9.2 fluid table and picker",
       "backupFile": "1386_tabs_engineering_console_prefill_state_js.bak"
     },
     {
-      "id": 1387,
+      "id": 1396,
       "timestamp": "2026-12-22 04:26:36",
       "file": "tests/engineering-console-prefill.test.mjs",
       "context": "R9.2 fluid table and picker",
       "backupFile": "1387_tests_engineering_console_prefill_test_mjs.bak"
     },
     {
-      "id": 1388,
+      "id": 1397,
       "timestamp": "2026-12-22 04:26:36",
       "file": "tests/engineering-basis-prefill-contract.test.mjs",
       "context": "R9.2 fluid table and picker",
       "backupFile": "1388_tests_engineering_basis_prefill_contract_test_mjs.bak"
     },
     {
-      "id": 1389,
+      "id": 1398,
       "timestamp": "2026-12-22 04:34:27",
       "file": "tabs/vibration-integrity-actions.js",
       "context": "R9.2 FIT workspace fluid picker",
       "backupFile": "1389_tabs_vibration_integrity_actions_js.bak"
     },
     {
-      "id": 1390,
+      "id": 1399,
       "timestamp": "2026-12-22 04:34:28",
       "file": "tabs/vibration-integrity-engineering-basis-view.js",
       "context": "R9.2 FIT workspace fluid picker",
       "backupFile": "1390_tabs_vibration_integrity_engineering_basis_view_js.bak"
     },
     {
-      "id": 1391,
+      "id": 1400,
       "timestamp": "2026-12-22 04:35:40",
       "file": "tabs/engineering-calculations.css",
       "context": "R9.2 field column and fluid bar layout",
       "backupFile": "1391_tabs_engineering_calculations_css.bak"
     },
     {
-      "id": 1392,
+      "id": 1401,
       "timestamp": "2026-12-22 04:35:40",
       "file": "tabs/vibration-integrity.css",
       "context": "R9.2 field column and fluid bar layout",

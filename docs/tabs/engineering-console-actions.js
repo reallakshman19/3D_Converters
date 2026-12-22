@@ -21,13 +21,14 @@ import { loadPipingClassMaster } from './engineering-console-piping-class-contro
 import { readFluidSelection } from './engineering-console-fluid-control.js';
 
 // Pickers whose choices survive a redraw of the page.
-const REMEMBERED_PICKERS = Object.freeze(['b313Material', 'pipingClass', 'fluid']);
+const REMEMBERED_PICKERS = Object.freeze(['b313Material', 'pipingClass', 'weightComponent', 'fluid']);
 
 function readCatalogSelection(role, groupEl) {
   if (!groupEl) return {};
   const val = (p) => groupEl.querySelector(`[data-catalog-param="${p}"]`)?.value ?? '';
   if (role === 'headerPipe') return { role: 'header', nps: val('nps'), schedule: val('schedule') };
   if (role === 'branchPipe') return { role: 'branch', nps: val('nps'), schedule: val('schedule') };
+  if (role === 'weightComponent') return { target: val('target'), typeDesc: val('typeDesc'), rating: val('rating'), ns: val('ns') };
   if (role === 'pipingClass') return { pipingClass: val('pipingClass'), nps: val('nps'), role: val('role') || 'header' };
   if (role === 'shellPipe' || role === 'tailpipe') return { nps: val('nps'), schedule: val('schedule') };
   if (role === 'b313Material') return { materialId: val('materialId'), manufacturingRoute: val('manufacturingRoute') || 'SEAMLESS', temperatureC: val('temperatureC'), role: val('role') || 'both' };
@@ -156,7 +157,7 @@ function handleCatalogParamInput(target, { state, eventType, render }) {
   const role = groupEl.dataset.catalogGroup;
   if (eventType === 'change') {
     state.catalogSelections = { ...(state.catalogSelections ?? {}), [role]: readCatalogSelection(role, groupEl) };
-    if (['materialId', 'pipingClass', 'fluid'].includes(target.dataset.catalogParam)) render?.();
+    if (['materialId', 'pipingClass', 'target', 'typeDesc', 'rating', 'fluid'].includes(target.dataset.catalogParam)) render?.();
   }
   return true;
 }
