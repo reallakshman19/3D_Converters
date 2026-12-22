@@ -134,16 +134,17 @@ function calculate(input = {}, runtime = {}) {
 // No input has a default. The user picks the discontinuity, valve type and Pv basis; FL and Pv come from the
 // EI table and the CoolProp liquid table with their sources shown, or from the user.
 const absPa = (key, label, extra = {}) => ({ key, label, type: 'number', quantity: 'pressure', canonicalUnit: 'Pa', pressureReference: 'absolute', required: false, ...extra });
+const PRESSURE_HELP = 'Needed unless Pv is NOT_KNOWN_EI_B5. Absolute.';
 const inputs = Object.freeze([
   { key: 'discontinuityType', label: 'Discrete pressure drop', type: 'enum', values: T29_DISCONTINUITY_TYPES, required: true, help: 'VALVE: delta = FL^2 (P1 - 0.96 Pv). RESTRICTION (orifice, reducer, other): delta = P1 - Pv.' },
-  { key: 'valveType', label: 'Valve type (EI T2.9.2 typical FL)', type: 'enum', values: T29_VALVE_TYPES, required: false, help: 'Ball 0.6, Butterfly 0.62, Globe 0.9, Gate 0.6 (EI p. 69). OTHER needs FL from the datasheet.' },
-  { key: 'liquidPressureRecoveryFactor', label: 'FL from the valve datasheet (overrides the EI value)', type: 'number', quantity: 'dimensionless', canonicalUnit: null, minExclusive: 0, max: 1, required: false },
+  { key: 'valveType', label: 'Valve type (EI T2.9.2 typical FL)', type: 'enum', values: T29_VALVE_TYPES, required: false, help: 'Needed for VALVE. Ball 0.6, Butterfly 0.62, Globe 0.9, Gate 0.6 (EI p. 69). OTHER needs FL from the datasheet.' },
+  { key: 'liquidPressureRecoveryFactor', label: 'FL from the valve datasheet (overrides the EI value)', type: 'number', quantity: 'dimensionless', canonicalUnit: null, minExclusive: 0, max: 1, required: false, help: 'Needed for valve type OTHER; blank uses the EI typical value.' },
   { key: 'vapourPressureBasis', label: 'Vapour pressure Pv from', type: 'enum', values: T29_PV_BASES, required: true, help: 'LIQUID_TABLE: pick the liquid and temperature. ENTERED: type Pv. NOT_KNOWN_EI_B5: oil, glycol or condensate with no known Pv scores LOF 1 (EI Appendix B.5).' },
-  { key: 'liquid', label: 'Liquid (pure-liquid Pv table)', type: 'enum', values: PV_LIQUID_KEYS, required: false },
-  { key: 'upstreamTemperatureC', label: 'Upstream liquid temperature', type: 'number', quantity: 'temperature', canonicalUnit: 'C', required: false },
-  absPa('vapourPressurePa', 'Vapour pressure Pv (entered)', { minExclusive: 0 }),
-  absPa('upstreamPressurePa', 'Upstream pressure P1', { minExclusive: 0 }),
-  absPa('downstreamPressurePa', 'Downstream pressure P2', { min: 0 }),
+  { key: 'liquid', label: 'Liquid (pure-liquid Pv table)', type: 'enum', values: PV_LIQUID_KEYS, required: false, help: 'Needed for LIQUID_TABLE. CoolProp 8.1.0 saturation pressures; pure liquids only.' },
+  { key: 'upstreamTemperatureC', label: 'Upstream liquid temperature', type: 'number', quantity: 'temperature', canonicalUnit: 'C', required: false, help: 'Needed for LIQUID_TABLE.' },
+  absPa('vapourPressurePa', 'Vapour pressure Pv (entered)', { minExclusive: 0, help: 'Needed for ENTERED. Absolute.' }),
+  absPa('upstreamPressurePa', 'Upstream pressure P1', { minExclusive: 0, help: PRESSURE_HELP }),
+  absPa('downstreamPressurePa', 'Downstream pressure P2', { min: 0, help: PRESSURE_HELP }),
   { key: 'tag', label: 'Valve or restriction tag', type: 'string', required: false },
 ]);
 
