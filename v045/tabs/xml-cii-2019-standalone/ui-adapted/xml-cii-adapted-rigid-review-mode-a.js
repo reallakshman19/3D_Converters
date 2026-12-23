@@ -2,7 +2,7 @@ import { isApprovedPhysicalMassCandidate } from '../../../converters/xml-cii2019
 import { valveHintLengthToleranceMm, classifySourceWeightFamily, isWeightMasterPhysicalFamilyMatch } from '../../../converters/xml-cii2019-core/weight-valve-hints.js?v=20261107-glrd-bore-family-r2';
 import { proposedRigidReviewWeight, stageRigidReviewProposal, clearRigidReviewProposal, rigidReviewProposalNeedsVerification, isRigidWeightReviewEligibleIssue } from './xml-cii-adapted-rigid-review-prefill.js?v=20261108-rigid-choice-buttons-1';
 import { resolveStandaloneWeightReviewRating, standaloneWeightReviewRatingInfo } from '../../../../tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-weight-rating-authority.js';
-import { collectXmlCiiWeightMatchRows, collectXmlCiiZeroRigidWeightIssues, reconcileXmlCiiWeightMatchSourceBores } from '../../../converters/xml-cii2019-core/weight-match-model.js?v=20261107-glrd-bore-family-r2';
+import { collectXmlCiiRunWeightRows, reconcileXmlCiiWeightMatchSourceBores } from '../../../converters/xml-cii2019-core/weight-match-model.js?v=20261223-run-weight-rows';
 import { applyXmlCiiFlangeWeightFallbackToIssue } from '../../../converters/xml-cii2019-core/flange-weight-fallback.js';
 import { rankXmlCiiWeightCandidates } from '../../../converters/xml-cii2019-core/weight-valve-hints.js?v=20261107-glrd-bore-family-r2';
 import { flattenModeARigidReviewEntries } from './xml-cii-adapted-rigid-review-mode-a-state.js';
@@ -43,8 +43,8 @@ export function formatModeARigidDtxrEvidenceTooltip(issue = {}) {
 
 
 export async function collectModeARigidWeightReviewIssues(state = {}, config = {}, {includeSkipped = false, includeMapped = false} = {}) {
-  const sourceRows=includeMapped ? collectXmlCiiWeightMatchRows : collectXmlCiiZeroRigidWeightIssues;
-  return reconcileXmlCiiWeightMatchSourceBores(sourceRows(state.sourceText || '', state.stagedJsonText || '', config), state.sourceText || '').filter(isRigidWeightReviewEligibleIssue).map((issue) => {
+  const sourceRows=collectXmlCiiRunWeightRows(state.sourceText || '', state.stagedJsonText || '', config, {includeMapped});
+  return reconcileXmlCiiWeightMatchSourceBores(sourceRows, state.sourceText || '').filter(isRigidWeightReviewEligibleIssue).map((issue) => {
     const authority = resolveStandaloneWeightReviewRating(issue, config);
     const rating = authority.rating;
     const ranking = rating && !issue.sourceBoreHold
@@ -266,6 +266,7 @@ function rowMarkup(issue, rowIndex) {
     <td style="padding:7px;border-bottom:1px solid rgba(148,163,184,.1);min-width:140px;" title="Original source component: ${attr(issue.componentRefNo || 'n/a')} / endpoint ${attr(issue.endpoint || 'n/a')}">
       <strong>${esc(issue.nodeNumberDisplay || issue.nodeNumber)}</strong>
       <div data-rigid-review-source-ref style="font-size:10px;color:#9fb5d1;overflow-wrap:anywhere;">${esc(issue.componentRefNo || 'No ref')}${issue.endpoint ? '_' + esc(issue.endpoint) : ''}</div>
+      ${issue.runEndNote?`<small data-rigid-review-run-end>${esc(issue.runEndNote)}</small>`:''}
       ${issue.phase6?phase6EvidenceDetails(issue):''}</td>
     <td title="${attr(formatModeARigidDtxrEvidenceTooltip(issue))}" data-dtxr-source-path="${attr(issue.dtxrSourcePath||'')}" style="padding:7px;border-bottom:1px solid rgba(148,163,184,.1);min-width:180px;">${esc(issue.dtxr || 'Not found')}</td>
     <td style="padding:7px;border-bottom:1px solid rgba(148,163,184,.1);white-space:nowrap;">${esc(issue.lengthMm == null ? '' : `${Number(issue.lengthMm).toFixed(1)} mm`)}</td>

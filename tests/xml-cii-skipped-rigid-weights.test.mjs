@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { installWeightBasisXmlDom } from '../tabs/xml-cii-2019-standalone/workers/weight-basis-xml-dom.js';
-import { collectXmlCiiZeroRigidWeightIssues } from '../v045/converters/xml-cii2019-core/weight-match-model.js';
+import { collectXmlCiiRunWeightRows } from '../v045/converters/xml-cii2019-core/weight-match-model.js';
 import { skippedRigidWeightParts } from '../v045/converters/xml-cii2019-core/rigid-weight-skip.js';
 import { enrichStandaloneXmlForRun } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-standalone-run-parity-mds-restraints.js';
 import { enrichStandaloneXmlForUxmlRoute, runUxmlSupportsStage } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-route.js';
@@ -32,9 +32,25 @@ function nodesOf(xmlText) {
 const configWith = (overrides = {}) => ({ weight: { masterRows }, overrides: { rating: { [BRANCH]: '300' }, ...overrides } });
 const jobOf = (overrides, sourceText = SOURCE, stagedJsonText = '') => ({ sourceKind: 'xml', sourceName: 'EF-05-one-branch.xml', sourceText,
   stagedJsonText, supportConfigJson: JSON.stringify(configWith(overrides)), options: { outputMode: 'both' } });
-const issues = collectXmlCiiZeroRigidWeightIssues(SOURCE, '', configWith());
-const skipAll = Object.fromEntries(issues.map((i) => [i.key, SKIP]));
-const askedRefs = new Set(issues.map((i) => i.componentRefNo));
+const issues = collectXmlCiiRunWeightRows(SOURCE, '', configWith());
+// Every row is skipped but the valve's: the valve is the control that keeps its automatic weight.
+const skippedIssues = issues.filter((i) => i.componentRefNo !== VALVE_REF);
+const skipAll = Object.fromEntries(skippedIssues.map((i) => [i.key, SKIP]));
+const askedRefs = new Set(skippedIssues.map((i) => i.componentRefNo));
+/**
+ * The CII gets no element of 6 mm or less, so such a piece (here 3 mm gaskets) has no row and takes no weight once the
+ * review is answered. Measured here from the positions in the run's own XML: the places in the list of nodes.
+ */
+function shortPieces(nodes) {
+  const short = new Set();
+  let from = null;
+  nodes.forEach((n, i) => {
+    if (!(Number(textOf(n.rest, 'NodeNumber')) > 0)) return;
+    const at = textOf(n.rest, 'Position').split(/\s+/).map(Number);
+    if (from && Math.hypot(...at.map((v, axis) => v - from[axis])) <= 6) short.add(i); else from = at;
+  });
+  return short;
+}
 const ROUTES = [['UXML route', enrichStandaloneXmlForUxmlRoute], ["today's route", enrichStandaloneXmlForRun]];
 
 async function run(route, job) {
@@ -52,9 +68,11 @@ for (const [name, route] of ROUTES) {
     assert.ok(auto.length >= 5, `control: the automatic match weighs the asked parts when they are not skipped (${auto.length})`);
     assert.deepEqual(skipped.nodes.filter((n) => askedRefs.has(n.ref) && n.weight !== 0), []);
     assert.equal(skipped.nodes.length, plain.nodes.length);
+    const short = shortPieces(plain.nodes);
     plain.nodes.forEach((n, i) => {
       assert.equal(skipped.nodes[i].rest, n.rest, `node ${i}: only weights may differ`);
-      if (!askedRefs.has(n.ref)) assert.equal(skipped.nodes[i].weight, n.weight, `${n.ref} was not skipped`);
+      if (short.has(i)) assert.equal(skipped.nodes[i].weight, 0, `${n.ref} is on a piece the CII does not get`);
+      else if (!askedRefs.has(n.ref)) assert.equal(skipped.nodes[i].weight, n.weight, `${n.ref} was not skipped`);
     });
     assert.ok(skipped.nodes.some((n) => n.weight > 0), 'control: parts nobody skipped keep their automatic weight');
   });
@@ -66,7 +84,7 @@ for (const [name, route] of ROUTES) {
     const part = await run(route, jobOf({ rigidWeightSkipped: { [one.key]: SKIP, [typed.key]: SKIP }, rigidWeight: { [typed.key]: 41.5 } }));
     assert.ok(weightOf(part.nodes, one.componentRefNo).every((w) => w === 0));
     assert.ok(weightOf(part.nodes, typed.componentRefNo).includes(41.5));
-    const others = (nodes) => nodes.filter((n) => ![one.componentRefNo, typed.componentRefNo].includes(n.ref));
+    const others = (nodes) => nodes.filter((n, i) => ![one.componentRefNo, typed.componentRefNo].includes(n.ref) && !shortPieces(plain.nodes).has(i));
     assert.deepEqual(others(part.nodes), others(plain.nodes));
   });
 
