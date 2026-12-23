@@ -4,6 +4,7 @@ import {
   buildEngineeringResultViewModel,
   engineeringResultLabel,
 } from '../tabs/engineering-calculation-console-model.js';
+// renderResults takes (result, validation, definition) since R9.5 (f1889cb5, 22 Dec 2026).
 import { renderResults } from '../tabs/engineering-calculation-console-sections.js';
 
 const definition = {
@@ -38,7 +39,7 @@ test('canonical NOT_ASSESSED remains internal while the legacy result label is h
 });
 
 test('NOT_ASSESSED rendering distinguishes completed execution from engineering assessment', () => {
-  const html = renderResults(definition, {
+  const html = renderResults({
     ok: true,
     outputs: { value: 1 },
     checks: [],
@@ -51,7 +52,7 @@ test('NOT_ASSESSED rendering distinguishes completed execution from engineering 
     },
     qualification: { effective: 'BENCHMARK_ONLY', designAuthority: false },
     execution: { executionId: 'exec-unassessed' },
-  }, null);
+  }, null, definition);
 
   assert.match(html, /No top-level acceptance decision/);
   assert.match(html, /Numerical execution is not an engineering PASS/);
@@ -61,7 +62,7 @@ test('NOT_ASSESSED rendering distinguishes completed execution from engineering 
 });
 
 test('INDETERMINATE rendering remains distinct from FAIL and execution failure', () => {
-  const html = renderResults(definition, {
+  const html = renderResults({
     ok: true,
     outputs: { value: 1 },
     checks: [],
@@ -74,7 +75,7 @@ test('INDETERMINATE rendering remains distinct from FAIL and execution failure',
     },
     qualification: { effective: 'BENCHMARK_ONLY', designAuthority: false },
     execution: { executionId: 'exec-indeterminate' },
-  }, null);
+  }, null, definition);
 
   assert.match(html, /Assessment indeterminate/);
   assert.match(html, /INSUFFICIENT_BASIS/);

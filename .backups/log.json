@@ -1,5 +1,5 @@
 {
-  "lastId": 1652,
+  "lastId": 1659,
   "entries": [
     {
       "id": 1,
@@ -11774,6 +11774,55 @@
       "file": "tests/vibration-sbc-type3-live-integration.test.mjs",
       "context": "Old failures R84: test brought up to the current vibration behaviour",
       "backupFile": "1646_tests_vibration_sbc_type3_live_integration_test_mjs.bak"
+    },
+    {
+      "id": 1653,
+      "timestamp": "2026-12-23 13:49:49",
+      "file": "tabs/engineering-calculation-console-model.js",
+      "context": "Old failures R85: canonical assessment outcome in the console label",
+      "backupFile": "1636_tabs_engineering_calculation_console_model_js.bak"
+    },
+    {
+      "id": 1654,
+      "timestamp": "2026-12-23 13:49:49",
+      "file": "tabs/engineering-calculation-console-sections.js",
+      "context": "Old failures R85: assessment outcome banner and cards in results",
+      "backupFile": "1637_tabs_engineering_calculation_console_sections_js.bak"
+    },
+    {
+      "id": 1655,
+      "timestamp": "2026-12-23 13:50:20",
+      "file": "tests/engineering-calculation-console-assessment-presentation.test.mjs",
+      "context": "Old failures R85: renderResults argument order is (result, validation, definition) since R9.5",
+      "backupFile": "1638_tests_engineering_calculation_console_assessment_presentation_test_mjs.bak"
+    },
+    {
+      "id": 1656,
+      "timestamp": "2026-12-23 13:50:33",
+      "file": "docs/tabs/engineering-calculation-console-model.js",
+      "context": "Old failures R85: docs mirror",
+      "backupFile": "1639_docs_tabs_engineering_calculation_console_model_js.bak"
+    },
+    {
+      "id": 1657,
+      "timestamp": "2026-12-23 13:50:33",
+      "file": "docs/tabs/engineering-calculation-console-sections.js",
+      "context": "Old failures R85: docs mirror",
+      "backupFile": "1640_docs_tabs_engineering_calculation_console_sections_js.bak"
+    },
+    {
+      "id": 1658,
+      "timestamp": "2026-12-23 14:37:17",
+      "file": "tests/engineering-calculation-console-model.test.mjs",
+      "context": "Old failures R85: retire console tests for features removed on 11 Sep (owner decision 23 Dec)",
+      "backupFile": "1641_tests_engineering_calculation_console_model_test_mjs.bak"
+    },
+    {
+      "id": 1659,
+      "timestamp": "2026-12-23 14:37:17",
+      "file": "tests/engineering-calculation-console-json-guidance.test.mjs",
+      "context": "Old failures R85: retire the two JSON-guidance tests for removed features (owner decision 23 Dec)",
+      "backupFile": "1642_tests_engineering_calculation_console_json_guidance_test_mjs.bak"
     }
   ]
 }

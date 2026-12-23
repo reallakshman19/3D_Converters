@@ -1,3 +1,9 @@
+import {
+  buildEngineeringResultViewModel,
+  displayEngineeringAssessmentStatus,
+  engineeringAssessmentKind,
+} from './engineering-calculation-console-assessment.js';
+
 const NON_EXECUTABLE_STATES = new Set(['CONCEPT', 'SOURCE_INVENTORIED', 'METHOD_SPECIFIED', 'BLOCKED']);
 
 function own(object, key) {
@@ -155,31 +161,18 @@ export function invalidateEngineeringConsoleExecution(state) {
   return state;
 }
 
+export {
+  buildEngineeringAuditManifest,
+  buildEngineeringResultViewModel,
+  normalizeEngineeringCheck,
+} from './engineering-calculation-console-assessment.js';
+
+// The label is the canonical assessment outcome (PASS, FAIL, INDETERMINATE, NOT ASSESSED), never the bare fact
+// that the solver ran: a completed run with no accepted checks is NOT ASSESSED, not PASS.
 export function engineeringResultLabel(result) {
-  if (!result) return 'NOT RUN';
-  if (!result.ok) return result.errors?.[0]?.code ?? 'FAILED';
-  if (result.assessment?.status) return result.assessment.status;
-  const disposition = String(result.assessment?.disposition || '').toUpperCase();
-  if (disposition.includes('NOT_EXCEEDED') || disposition.endsWith('_SATISFIED') || disposition === 'PASS') {
-    return 'PASS';
-  }
-  if (disposition.includes('EXCEEDED') || disposition === 'FAIL') {
-    return 'FAIL';
-  }
-  if (Array.isArray(result.checks) && result.checks.length > 0) {
-    const hasFail = result.checks.some((c) => c.satisfied === false || c.status === 'FAIL');
-    if (hasFail) return 'FAIL';
-    const allPass = result.checks.every((c) => c.satisfied === true || c.status === 'PASS');
-    if (allPass) return 'PASS';
-  }
-  return 'CALCULATED';
+  return displayEngineeringAssessmentStatus(buildEngineeringResultViewModel(null, result).assessment.status);
 }
 
 export function engineeringResultKind(result) {
-  const label = engineeringResultLabel(result);
-  if (label === 'PASS') return 'ok';
-  if (label === 'FAIL' || (!result?.ok && result !== null)) return 'bad';
-  if (label === 'CALCULATED') return 'ok';
-  return '';
+  return engineeringAssessmentKind(buildEngineeringResultViewModel(null, result).assessment.status);
 }
-
