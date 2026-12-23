@@ -1,4 +1,4 @@
-# Work report: PR __N__, R2 rebuild the external-pressure validation records
+# Work report: PR 546, R2 rebuild the external-pressure validation records
 
 Assignment: the owner said "Rebuild the records" on 23 Dec 2026. Records only. MERGE_AUTHORITY = OWNER_ONLY.
 Branch `claude/amazing-lovelace-3faxwa`, base main `298c3f6b9`.
