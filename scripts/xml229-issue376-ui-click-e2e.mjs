@@ -1,36 +1,15 @@
-/** User-facing XML-only UI path; no master, Preview, JSON or Final approval.
- * This test downloads actual native CII; release governance remains separate. */
+/** User-facing path with the source XML alone; no master, Preview or JSON.
+ * Runs the current (v0.45) Run page and downloads the actual CII; it approves no weight. */
 import assert from 'node:assert/strict';
 import {readFile,mkdtemp,rm,writeFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
+import {runAndDownloadCii,checkCiiAgainstSource} from './xml229-ef05-v045-run-route.mjs';
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 
-async function selectXmlOnlyAndRun(page){
- await page.locator('[data-phase="run"]').click();
- const chooser=page.locator('[data-action="xml229-output-participation"]');
- await chooser.waitFor({timeout:60000});
- assert.equal(await chooser.inputValue(),'governed');
- await chooser.selectOption('xml-only');
- await page.waitForFunction(()=>{
-   return document.querySelector('[data-action="run"]')?.disabled===false;
- },null,{timeout:60000});
- await page.locator('[data-action="run"]').click();
- await page.waitForFunction(()=>{
-   return !!document.querySelector('[data-rigid-review-skip]')||
-     document.querySelector('.xml-cii-adapted-cii-download')?.disabled===false||
-     [...document.querySelectorAll('[data-active-phase="run"] tbody tr')]
-       .some(row=>row.children[0]?.textContent==='run-result'&&
-         row.children[2]?.textContent?.trim()==='ready');
- },null,{timeout:300000});
- if(await page.locator('[data-rigid-review-skip]').count())
-   await page.locator('[data-rigid-review-skip]').click();
- await page.waitForFunction(()=>document.querySelector(
-   '.xml-cii-adapted-cii-download')?.disabled===false,null,{timeout:300000});
-}
-async function independent2019Syntax(download){
+async function independent2019Syntax(download,sourcePath){
  const dir=await mkdtemp(join(tmpdir(),'xml229-ui-issue376-'));
  try{
   const path=join(dir,'out.cii'),result=join(dir,'syntax.json');
@@ -42,8 +21,11 @@ async function independent2019Syntax(download){
   assert.equal(data.ok,true,JSON.stringify(data.errors));
   assert.deepEqual(data.errors,[]);
   assert(data.metrics.elements>0);
+  const weights=checkCiiAgainstSource(cii.toString('utf8'),await readFile(sourcePath,'utf8'));
+  // EF-05 has no weights, no master is loaded and every part was skipped: any weight here would be invented.
+  assert.deepEqual(weights.filter(value=>value!==0),[],'the CII has weights nobody gave');
   return {ciiBytes:cii.length,ciiSha256:hash(cii),
-    syntaxOk:true,elements:data.metrics.elements};
+    syntaxOk:true,elements:data.metrics.elements,rigids:weights.length};
  }finally{await rm(dir,{recursive:true,force:true});}
 }
 export async function proveXml229Issue376UiDownload(browser,url,sourcePath,record){
@@ -60,14 +42,10 @@ export async function proveXml229Issue376UiDownload(browser,url,sourcePath,recor
     const header=document.querySelector('.xml-cii-header-status-row')?.textContent||'';
     return header.includes('Branches:')&&header.includes('41/41');
   },null,{timeout:60000});
-  await selectXmlOnlyAndRun(page);
-  const [download]=await Promise.all([
-    page.waitForEvent('download'),
-    page.locator('.xml-cii-adapted-cii-download').click(),
-  ]);
-  const syntax=await independent2019Syntax(download);
+  const {download,reviews}=await runAndDownloadCii(page);
+  const syntax=await independent2019Syntax(download,sourcePath);
   record.stages.issue376UiXmlOnly={
-   ...syntax,filename:download.suggestedFilename(),
+   ...syntax,reviews,filename:download.suggestedFilename(),
    sourceKind:'PUBLIC_EF05_XML',masterImports:0,
    stagedJsonSelected:false,governedFinalReleaseAuthorized:false,
    elapsedMs:Date.now()-started,
