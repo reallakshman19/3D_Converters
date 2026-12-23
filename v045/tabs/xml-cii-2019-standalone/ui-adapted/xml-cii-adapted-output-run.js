@@ -80,6 +80,8 @@ function renderArtifacts(parent, state, report) {
       const details = createElement('details');
       const [code] = String(message).split(':');
       const title = {
+        CII_PIPE_WALL: 'Check reclassified pipe walls (0.01 mm or less)',
+        CII_RIGID_RETAINED: 'Original components retained as rigid',
         CII_WEIGHT_RECOVERED: 'Weight assignments from staged JSON',
         CII_WEIGHT_NOT_WRITTEN: 'Omitted component weights',
         CII_WEIGHT_NOT_IN_CII: 'Weights without a CII element',

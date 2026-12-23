@@ -13,6 +13,9 @@ The weight review leaves these pieces out by the same rule (run-weight-ends.js, 
 """
 from __future__ import annotations
 
+import math
+import re
+
 from cii2019_weight_check import Place, _key, _named, _places, _rule_line, _with_elements
 from cii2019_weight_custody import SourceNode, source_branches
 
@@ -48,11 +51,50 @@ def plain_pieces(branches: list[list[SourceNode]], model, matched: set) -> list[
             if place.kg is not None and (place.kg == 0 or _key(place.end) in matched) and holds_only_pipe(rows, place)]
 
 
+def _pipeline(name):
+    # Preparation can collapse /B1 into its parent line.
+    return re.sub(r"/B[0-9]+$", "", name.split("|")[0], flags=re.I)
+
+
+def _same_boundary(node, number, position):
+    if position and node.position:
+        return math.dist(position[:3], node.position) < 0.001
+    return number and number > 0 and node.number == number
+
+
+def _original_parts(place, spans):
+    for span in spans:
+        if (_pipeline(place.end.branch) == _pipeline(span["branch"])
+                and _same_boundary(place.start, span["start"], span["from"])
+                and _same_boundary(place.end, span["end"], span["to"])):
+            return span["parts"]
+    return None
+
+
 def plain_pipe_as_pipe(path, model, support_config: dict):
     """The model with the plain pieces as pipe when the switch is on; the Run log names each."""
     if support_config.get(SWITCH_KEY) is not True:
         return model
-    pieces = plain_pieces(source_branches(path), model, _named(support_config, MATCHED_KEY))
+    candidates = plain_pieces(source_branches(path), model, _named(support_config, MATCHED_KEY))
+    pieces, walls, protected = [], [], []
+    for place in candidates:
+        edge = model.edges[place.k]
+        label = f"{edge.from_node.node_number}-{edge.to_node.node_number}"
+        parts = _original_parts(place, support_config.get("originalRigidSpans") or [])
+        if parts:
+            basis = f"app match {place.kg:g} kg" if place.kg else "unresolved weight"
+            protected.append(f"{label} ({parts}; {basis})")
+            continue
+        pieces.append(place)
+        if edge.from_node.wall_thickness <= 0.01:
+            walls.append(label)
+    if protected:
+        noun = "span" if len(protected) == 1 else "spans"
+        print(f"CII_RIGID_RETAINED: Kept {len(protected)} rigid {noun} containing original components. "
+              f"Check weights: {', '.join(protected)}.")
+    if walls:
+        print(f"CII_PIPE_WALL: Reclassified pipe spans with wall thickness at or below 0.01 mm ({len(walls)}). "
+              f"Verify the piping class and wall before analysis: {', '.join(walls)}.")
     if not pieces:
         return model
     for place in pieces:

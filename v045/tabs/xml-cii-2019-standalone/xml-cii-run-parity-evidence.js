@@ -36,6 +36,7 @@ function authorityKey(entry) {
   return [
     entry?.scope || '',
     entry?.branchName || '',
+    entry?.branchOccurrence || 0,
     entry?.nodeNumber || '',
     Number.isSafeInteger(entry?.nodeOrdinal) ? `#${entry.nodeOrdinal}` : '',
     ...(Array.isArray(entry?.path) ? entry.path : []),
@@ -79,11 +80,13 @@ export function extractXmlCiiParityAuthorityEntries(xmlText, expectedEntries = [
   const branches = new Map();
   for (const branch of [...document.getElementsByTagName('Branch')]) {
     const branchName = childText(branch, 'Branchname');
-    if (branchName && !branches.has(branchName)) branches.set(branchName, branch);
+    if (!branchName) continue;
+    if (!branches.has(branchName)) branches.set(branchName, []);
+    branches.get(branchName).push(branch);
   }
 
   return (expectedEntries || []).map((entry) => {
-    const branch = branches.get(text(entry?.branchName));
+    const branch = branches.get(text(entry?.branchName))?.[entry.branchOccurrence || 0];
     if (!branch) return { ...entry, actual: '', found: false, missing: 'branch' };
     let owner = branch;
     if (entry?.scope === 'node') {

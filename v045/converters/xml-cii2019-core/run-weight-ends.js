@@ -77,14 +77,21 @@ function isPipeEnd(ends, end) {
 /**
  * Whether the element that stops at this end holds no component: it is only pipe up to where a part starts. The CII engine
  * writes it as pipe (cii2019_plain_pipe.py, holds_only_pipe; the conditions here are the same), so there is nothing to ask.
- * Gaskets do not count, because the Run drops them.
+ * Keep evidence of original parts even when preparation drops their nodes.
  */
-function isPlainPiece(ends, before, end) {
-  if (!before || end.weighed || end.end !== '1') return false;
-  const between = ends.slice(ends.indexOf(before) + 1, ends.indexOf(end)).filter((other) => other.type !== 'GASK');
+function occupiedSpan(ends, before, end) {
+  if (!before || end.end !== '1') return null;
+  const between = ends.slice(ends.indexOf(before) + 1, ends.indexOf(end));
+  const parts = between.filter(other => !isPipeEnd(ends, other));
+  if (before.end === '1' && !isPipeEnd(ends, before)) parts.unshift(before);
+  return { before, end, between, parts };
+}
+
+function isPlainPiece(span) {
+  const { before, end, between, parts } = span;
+  if (end.weighed || parts.length) return false;
   if (end.ref && [before, ...between].some((other) => other.ref === end.ref)) return false;
-  if (before.end === '1' && !isPipeEnd(ends, before)) return false;
-  return between.every((other) => isPipeEnd(ends, other));
+  return true;
 }
 
 function addedKind({ end, lengthMm }) {
@@ -110,13 +117,16 @@ export function runWeightEnds(nodes, readText) {
   const added = new Map();
   const blinds = new Set();
   const plain = new Set();
+  const occupied = [];
   for (const [i, runNode] of kept.entries()) {
     if (isWeighedBlind(ends, kept[i - 1]?.end, runNode.end)) blinds.add(runNode.end.node);
-    if (isPlainPiece(ends, kept[i - 1]?.end, runNode.end)) plain.add(runNode.end.node);
+    const span = occupiedSpan(ends, kept[i - 1]?.end, runNode.end);
+    if (span?.parts.length) occupied.push(span);
+    if (span && isPlainPiece(span)) plain.add(runNode.end.node);
     const kind = addedKind(runNode);
     if (!kind) continue;
     const own = kind === 'far' ? distance(mateOf(runNode.end, ends), runNode.end) : null;
     added.set(runNode.end.node, { kind, lengthMm: own > SHORT_MM ? own : runNode.lengthMm });
   }
-  return { added, blinds, plain, leftOut: new Set(short.filter((end) => !end.weighed).map((end) => end.node)) };
+  return { added, blinds, plain, occupied, leftOut: new Set(short.filter((end) => !end.weighed).map((end) => end.node)) };
 }
