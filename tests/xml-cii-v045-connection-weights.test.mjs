@@ -11,7 +11,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { installWeightBasisXmlDom } from '../tabs/xml-cii-2019-standalone/workers/weight-basis-xml-dom.js';
-import { xmlCiiWeightReviewNodeOverrideKey } from '../v045/converters/xml-cii2019-core/weight-match-model.js';
+import { collectXmlCiiRunWeightRows, xmlCiiWeightReviewNodeOverrideKey } from '../v045/converters/xml-cii2019-core/weight-match-model.js';
 import { enrichStandaloneXmlForUxmlRoute } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-route.js';
 import { runXmlCii2019WorkflowService } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-workflow-service.js';
 import { LOST_WEIGHTS_KEY } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-weight-custody.js';
@@ -156,6 +156,19 @@ async function blindCase({ given = 0, matched = 117.085, overrides = none, next 
   assert.equal(refusal, null);
   return { named: (facts[BLIND_BRANCH_WEIGHTS_KEY] || []).map((n) => n.weight), kg: ciiRigidWeights(cii).map((v) => v / 10), kept: /its own weight is kept/.test(log) };
 }
+
+test('the review leaves out exactly the elements that get the blind\'s weight', () => {
+  const kinds = (nodes, config = {}) => collectXmlCiiRunWeightRows(xml(nodes), '', { weight: { masterRows: [] }, ...config }).map((r) => Number(r.nodeNumber));
+  const flange = node(30, 259, { kg: 43, rigid: 2, type: 'FLAN', ref: 'F' });
+  const blind = (over = {}, far = 332.7, start = 262.2) => [node(-1, start, { type: 'FBLI', ref: 'BL', end: 1 }), node(-1, far, { kg: 70, type: 'FBLI', ref: 'BL', ...over })];
+  const upTo = (parts, end = connection(40, 332.7, 0, 2)) => [node(10, 0), node(20, 100), flange, ...parts, end];
+  assert.deepEqual(kinds(upTo(blind())), []);
+  assert.deepEqual(kinds(upTo(blind({ kg: 0 }))), [40], 'the source gives the blind no weight');
+  assert.deepEqual(kinds(upTo(blind({}, 320))), [40], 'the element goes on after the blind');
+  assert.deepEqual(kinds(upTo(blind({}, 332.7, 280))), [40], 'the element starts before the blind');
+  assert.deepEqual(kinds(upTo(blind({ rigid: 2 }))), [40], 'a weight marked rigid is written as every other');
+  assert.deepEqual(kinds(upTo([...blind({}, 300), node(-1, 332.7, { kg: 9, type: 'FBLI', ref: 'BL2' })])), [40], 'two blinds');
+});
 
 test('a blind\'s source weight goes before the app\'s match on its element; a typed or source weight there stays', async () => {
   assert.deepEqual(await blindCase(), { named: [117.085], kg: [43, 70], kept: false });

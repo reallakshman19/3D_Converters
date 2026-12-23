@@ -35,19 +35,29 @@ export function weightlessParts(nodes){
  * The part ends the Run gives a weight to and the source does not, in source order; the review must list exactly these.
  * From the source alone: an element runs from one node to the next. Gaskets are dropped, and so are ends without a
  * number, unless the app numbers them (rigid types, or the first of a branch), and elements of 6 mm or less.
+ * An element that is only a blind flange with a source weight gets that weight (Owner 23 Dec 2026), so it is no such part.
  */
 export function partsWithoutWeight(nodes){
   const types=['RIGID','FLAN','VALV','INST'],found=[];
-  let from=null;
+  let from=null,blind=[];
+  const apart=(a,b)=>Math.hypot(...a.position.map((value,axis)=>value-b.position[axis]));
+  // One blind, from one end of the element to the other, with one weight that stands on a node without the Rigid flag.
+  const isBlind=node=>{
+    const heavy=blind.filter(item=>item.kg>0);
+    return heavy.length>0&&heavy.every(item=>item.kg===heavy[0].kg&&!item.rigid)&&blind.every(item=>item.ref===blind[0].ref)&&
+      (blind[0].endpoint==='2'||apart(blind[0],from)<=6)&&apart(blind[blind.length-1],node)<=6;
+  };
   nodes.forEach((node,index)=>{
     const first=nodes[index-1]?.branch!==node.branch,typed=types.includes(node.type);
-    if(first)from=null;
+    if(first){from=null;blind=[];}
+    if(node.type==='FBLI'&&!(node.number>0))blind.push(node);
     if(node.type==='GASK'||!(node.number>0||typed||first))return;
-    const mm=from?Math.hypot(...node.position.map((value,axis)=>value-from.position[axis])):0;
+    const mm=from?apart(node,from):0;
     if(from&&mm<=6)return;
-    from=node;
+    const blindOnly=from!==null&&(node.endpoint==='1'||node.type==='RIGID')&&isBlind(node);
+    from=node;blind=[];
     const rigid=node.rigid||typed&&(node.endpoint==='2'||node.number<0);
-    if(mm>0&&rigid&&!(node.kg>0))found.push(node.ref+'_'+node.endpoint);
+    if(mm>0&&rigid&&!(node.kg>0)&&!blindOnly)found.push(node.ref+'_'+node.endpoint);
   });
   return found;
 }

@@ -121,6 +121,26 @@ test('the list is exactly what the browser checks work out from the source file,
   }
 });
 
+test('an element that is only a blind with a source weight is not asked about; a weight typed for it before stays listed', async () => {
+  // Read from the files: the end connection behind each weighted blind that has no weight of its own.
+  for (const [file, blinds] of [['enriched', { '=67131094/66': 70 }], ['EF-05-PRO.TEST_enriched-3.xml', { '=1006649732/120959': 15.4, '=1006649732/120890': 15.4, '=1006649732/120644': 15.4 }]]) {
+    const xml = read(`../Benchmarks/${file}`);
+    const nodes = readSourceNodes(xml);
+    for (const [ref, kg] of Object.entries(blinds)) {
+      const at = nodes.findIndex((n) => n.ref === ref && n.endpoint === '2');
+      assert.deepEqual([nodes[at - 1].type, nodes[at - 1].kg, nodes[at].kg], ['FBLI', kg, 0], `${file} ${ref}`);
+    }
+    const rows = await rowsOf(xml);
+    assert.deepEqual(rows.filter((r) => blinds[r.componentRefNo]), [], file);
+    const listed = rows.map((r) => `${r.componentRefNo}_${r.endpoint}`);
+    assert.deepEqual(listed.sort(), partsWithoutWeight(nodes).sort(), file);
+  }
+  const xml = read('../Benchmarks/enriched');
+  const key = '/BMOL-1000-PL-6"-O1610002(R-161001)-01/B1::260';
+  const typed = await rowsOf(xml, { rigidWeight: { [key]: 29.292 } }, { includeMapped: true });
+  assert.deepEqual(typed.filter((r) => r.key === key).map((r) => [r.componentRefNo, r.weight]), [['=67131094/66', 29.292]]);
+});
+
 test('the gasket after a valve is not asked about and takes no weight, also not one typed when it still had a row', async () => {
   const branch = [...picked].find((b) => nodeTexts(b).some((n) => textOf(n, 'ComponentType') === 'VALV' && textOf(n, 'Endpoint') === '2'));
   const nodes = nodeTexts(branch);
