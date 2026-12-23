@@ -1,5 +1,5 @@
 {
-  "lastId": 1579,
+  "lastId": 1582,
   "entries": [
     {
       "id": 1,
@@ -11147,34 +11147,55 @@
     },
     {
       "id": 1575,
+      "timestamp": "2026-12-23 05:55:52",
+      "file": "converters/engineering-calculations/catalog/flange-relief-catalog.js",
+      "context": "R4.2 cite API 526 orifice source",
+      "backupFile": "1575_converters_engineering_calculations_catalog_flange_relief_catalog_js.bak"
+    },
+    {
+      "id": 1576,
+      "timestamp": "2026-12-23 05:55:52",
+      "file": "converters/engineering-calculations/catalog/prefill-presets.js",
+      "context": "R4.2 cite API 526 orifice source",
+      "backupFile": "1576_converters_engineering_calculations_catalog_prefill_presets_js.bak"
+    },
+    {
+      "id": 1577,
+      "timestamp": "2026-12-23 05:56:14",
+      "file": "converters/engineering-calculations/catalog/index.js",
+      "context": "R4.2 export orifice source",
+      "backupFile": "1577_converters_engineering_calculations_catalog_index_js.bak"
+    },
+    {
+      "id": 1578,
       "timestamp": "2026-12-23 05:59:28",
       "file": "converters/engineering-calculations/default-registry.js",
       "context": "R6.1 register thermowell scope",
       "backupFile": "1575_converters_engineering_calculations_default_registry_js.bak"
     },
     {
-      "id": 1576,
+      "id": 1579,
       "timestamp": "2026-12-23 06:00:46",
       "file": "converters/engineering-calculations/validation/index.js",
       "context": "R6.1 thermowell suite",
       "backupFile": "1576_converters_engineering_calculations_validation_index_js.bak"
     },
     {
-      "id": 1577,
+      "id": 1580,
       "timestamp": "2026-12-23 06:00:56",
       "file": "tests/engineering-calculation-validation-reports.test.mjs",
       "context": "R6.1 thermowell suite count",
       "backupFile": "1577_tests_engineering_calculation_validation_reports_test_mjs.bak"
     },
     {
-      "id": 1578,
+      "id": 1581,
       "timestamp": "2026-12-23 06:02:05",
       "file": "tabs/engineering-schematics/index.js",
       "context": "R6.1 thermowell schematic",
       "backupFile": "1578_tabs_engineering_schematics_index_js.bak"
     },
     {
-      "id": 1579,
+      "id": 1582,
       "timestamp": "2026-12-23 06:02:53",
       "file": "converters/engineering-calculations/validation/analysis-formatter.js",
       "context": "R6.1 thermowell analysis steps",
