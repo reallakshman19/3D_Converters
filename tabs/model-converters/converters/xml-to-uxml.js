@@ -1,4 +1,6 @@
 import { convertPsi116ToUxml } from '../../../converters/xml-to-uxml/convert.js';
+import { auditRepairTopology } from '../../../converters/xml-to-uxml/repair-topology.js';
+import { openUxmlRepairPopup } from './uxml-repair-popup.js';
 import { geometryReview } from '../../../converters/xml-to-uxml/review.js';
 import { toUxmlXml } from '../../../converters/uxml-cii/uxml-writer.js';
 import { baseNameWithoutExtension,decodeTextUtf8 } from '../core/output-utils.js';
@@ -12,7 +14,27 @@ export async function run(context) {
   audit.geometryReviewAvailable=!!review;
   audit.analysisReleaseBlocked=result.releaseBlocked;
   if(review){audit.reviewKind=review.header.reviewKind;audit.reviewWarning=review.header.notes;audit.reviewDiagnostics=review.diagnostics.slice(result.diagnostics.length);}
+  const original=result.releaseBlocked?review:doc;
   const stem=baseNameWithoutExtension(input.name);
+  if(original){
+    audit.topology=auditRepairTopology(original);
+    // UI invocation only. Direct programmatic conversions still return the original.
+    if(context.converterId==='xml_to_uxml'&&typeof document!=='undefined'&&document.body){
+      const choice=await openUxmlRepairPopup(original,{sourceName:input.name});
+      audit.repairScan=choice.scan;
+      if(choice.action==='cancel')return {ok:false,blocked:true,blockedMessage:'UXML repair cancelled; no UXML exported.',
+        outputs:[{name:stem+'.xml-to-uxml.audit.json',text:JSON.stringify({...audit,repairCancelled:true},null,2),mime:'application/json;charset=utf-8'}]};
+      if(choice.action==='apply'){
+        const repaired=choice.result.doc;
+        audit.repair=repaired.header.repairSummary;audit.analysisReleaseBlocked=true;audit.repairWarning=repaired.header.notes;
+        context.setStatus?.(repaired.header.notes,'warn');
+        return {ok:true,blocked:false,reviewOnly:true,reviewMessage:repaired.header.notes,outputs:[
+          {name:stem+'.repaired.geometry-review.uxml',text:toUxmlXml(repaired),mime:'application/xml;charset=utf-8'},
+          {name:stem+'.xml-to-uxml.audit.json',text:JSON.stringify(audit,null,2),mime:'application/json;charset=utf-8'}],
+          logs:{stdout:[repaired.header.notes],stderr:result.diagnostics.filter(d=>d.severity==='error').map(d=>d.code+': '+d.message)}};
+      }
+    }
+  }
   const outputs=[{name:stem+'.xml-to-uxml.audit.json',text:JSON.stringify(audit,null,2),mime:'application/json;charset=utf-8'}];
   if(!result.releaseBlocked)outputs.unshift({name:stem+'.uxml',text:toUxmlXml(doc),mime:'application/xml;charset=utf-8'});
   if(review)outputs.unshift({name:stem+'.geometry-review.uxml',text:toUxmlXml(review),mime:'application/xml;charset=utf-8'});
