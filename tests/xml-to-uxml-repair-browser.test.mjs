@@ -64,8 +64,8 @@ test('browser: scan, explicit selection, preview invalidation, apply, original a
       const large=readFileSync(new URL('../Benchmarks/1885Sjson/FirstpassXML',import.meta.url),'utf8');
       await start(page,large);await page.getByLabel('Connection tolerance (mm)').fill('500');
       await page.getByRole('button',{name:'Connect nearby ends · scan'}).click();
-      assert.match(await page.locator('.repair-summary').innerText(),/22\s*Connected networks/);
-      assert.match(await page.locator('.repair-body').innerText(),/0 eligible · 39 ineligible/);
+      assert.match(await page.locator('.repair-summary').innerText(),/1\s*Connected networks/);
+      assert.match(await page.locator('.repair-body').innerText(),/No nearby free ends/);
       assert.equal(await page.getByRole('button',{name:'Select eligible',exact:true}).isDisabled(),true);
       assert.equal(await apply.isDisabled(),true);
       assert.match(await page.locator('.repair-body').innerText(),/36 location-only eligible/);

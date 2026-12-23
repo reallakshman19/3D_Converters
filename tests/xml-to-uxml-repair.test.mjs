@@ -65,7 +65,7 @@ test('non-collinear, incompatible section, source gap, supported span and ambigu
   assert.ok(proposeRepairs(ambiguous,5).candidates.every(c=>!c.eligible&&/ambiguous/.test(c.reason)));
 });
 test('real 1885, WSW and GOLDEN topology census: no speculative repairs at 500 mm',()=>{
-  for(const [path,networks,free] of [['Benchmarks/1885Sjson/FirstpassXML',22,44],['Benchmarks/WSW-2-RE-AFC.xml',1,9],['tests/fixtures/uxml-golden-30/golden-30.xml',2,7]]){
+  for(const [path,networks,free] of [['Benchmarks/1885Sjson/FirstpassXML',1,7],['Benchmarks/WSW-2-RE-AFC.xml',1,9],['tests/fixtures/uxml-golden-30/golden-30.xml',2,7]]){
     const xml=readFileSync(new URL('../'+path,import.meta.url),'utf8');
     const r=convertPsi116ToUxml(xml,{sha256:createHash('sha256').update(xml).digest('hex')});
     const d=r.releaseBlocked?geometryReview(r):r.doc,a=auditRepairTopology(d);

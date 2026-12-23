@@ -6,7 +6,7 @@ import {problems} from '../../vendor/uxml-axes/uxml-axes.mjs';
 const WALL_CODES=new Set(['SECTION_NOT_STATED','REDUCER_OUTLET_SECTION_MISSING','BRANCH_SECTION_MISSING']);
 const REVIEW_CODES=new Set([...WALL_CODES,'BEND_LEG_NOT_QUALIFIED']);
 const CARRIER_REVIEW_CODES=new Set([...REVIEW_CODES,'INCOMPLETE_COMPONENT_PORTS','CARRIER_BEND_PORTS_UNRESOLVED',
-  'UNRESOLVED_BRANCH_PORT','CARRIER_SUPPORT_SUBTOLERANCE','CARRIER_ROUTE_GAP','CARRIER_SUPPORT_HOST_UNRESOLVED','RESTRAINT_NOT_REPRESENTABLE']);
+  'CONDENSED_GEOMETRY_REVIEW','UNRESOLVED_BRANCH_PORT','CARRIER_SUPPORT_SUBTOLERANCE','CARRIER_ROUTE_GAP','CARRIER_SUPPORT_HOST_UNRESOLVED','RESTRAINT_NOT_REPRESENTABLE']);
 const missing=wall=>wall==null||wall===0;
 function sectionValidForReview(od,wall){return Number.isFinite(od)&&od>0&&(missing(wall)||Number.isFinite(wall)&&wall>0&&wall*2<od);}
 function reviewSections(c){
@@ -44,7 +44,8 @@ export function geometryReview(result) {
   if(!kind)return null;
   const doc=structuredClone(result.doc);
   const partial=kind==='PARTIAL_CARRIER';
-  const message=partial?'GEOMETRY REVIEW ONLY — incomplete carrier route, fittings and supports unresolved. Working walls withheld (0 mm); stated source dimensions retained separately. No stress-analysis release. See audit for every omission.':
+  const reconstructed=errors.some(d=>d.code==='CONDENSED_GEOMETRY_REVIEW');
+  const message=reconstructed?'GEOMETRY REVIEW ONLY — condensed source fittings reconstructed from witnessed geometry; unresolved terminal and restraint details remain. Working walls withheld (0 mm); source sections retained separately. No stress-analysis release. See audit.':partial?'GEOMETRY REVIEW ONLY — incomplete carrier route, fittings and supports unresolved. Working walls withheld (0 mm); stated source dimensions retained separately. No stress-analysis release. See audit for every omission.':
     'GEOMETRY REVIEW ONLY — missing source wall thickness is explicitly 0 mm (unavailable), not a physical section. No stress-analysis release. Review source elbows and resolve all audit errors before analysis.';
   doc.header={...doc.header,purpose:'geometry-review-only',analysisRelease:'BLOCKED',reviewKind:kind,notes:message};
   for(const c of doc.components){

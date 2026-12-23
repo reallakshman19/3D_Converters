@@ -138,10 +138,10 @@ test('WSW missing walls and rounded diagonal bends are separate review-only outp
   assert.equal(result.reviewOnly,true);assert.match(result.reviewMessage,/No stress-analysis release/);assert.match(file('tabs/model-converters/legacy-adapter.js'),/GEOMETRY REVIEW ONLY — NOT FOR ANALYSIS/);assert.deepEqual(result.outputs.map(o=>o.name),['WSW.geometry-review.uxml','WSW.xml-to-uxml.audit.json']);
   const audit=JSON.parse(result.outputs[1].text);assert.equal(audit.analysisReleaseBlocked,true);assert.equal(audit.reviewDiagnostics.filter(d=>d.code==='REVIEW_BEND_ROUNDING').length,2);
 });
-test('1885 carrier review recovers 11 witnessed elbows, withholds working sections, and retains all source bytes including entities',()=>{
+test('1885 carrier review recovers all 14 witnessed elbows, withholds working sections, and retains all source bytes including entities',()=>{
   const input=file('Benchmarks/1885Sjson/FirstpassXML'),r=convert(input);assert.equal(r.releaseBlocked,true);
-  assert.equal(r.summary.elbows,11);assert.equal(r.summary.segments,95);
-  assert.equal(r.diagnostics.filter(d=>d.code==='CARRIER_BEND_PORTS_UNRESOLVED').length,3);
+  assert.equal(r.summary.elbows,14);assert.equal(r.summary.segments,156);
+  assert.equal(r.diagnostics.filter(d=>d.code==='CONDENSED_ELBOW_PORTS').length,14);
   assert.equal(r.diagnostics.filter(d=>d.code==='FINITE_SPAN_OVERLAP').length,0);
   const review=geometryReview(r);assert.ok(review);assert.equal(review.header.reviewKind,'PARTIAL_CARRIER');
   const c=review.components.find(c=>c.type==='PIPE');
@@ -149,7 +149,7 @@ test('1885 carrier review recovers 11 witnessed elbows, withholds working sectio
   assert.ok(c.rawAttributes['PSI116-REVIEW-SOURCE-SECTION'].wallThicknessMm>0);
   const reread=fromUxmlXml(toUxmlXml(review));assert.equal(reread.sources[0].sourceText,input);
   assert.equal(reread.sources[0].hash,hash(input));
-  assert.equal(reread.components.length,106);
+  assert.equal(reread.components.length,167);
 });
 test('review never bypasses conflicting source identity, overlap or invalid sections',()=>{
   const a=xml([branch([start(10,[0,0,0]),end(20,[1000,0,0])]),branch([start(10,[0,5,0]),end(30,[0,100,0])],'B')]).replaceAll('<WallThickness>6.02','<WallThickness>0');

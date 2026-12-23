@@ -7,6 +7,8 @@ import { graphFor, addComponent, addAnchor, addSpan, pipeBetween, inline, branch
 import { identities, checkNumberedRows, resolveBranchStarts, linkPorts, guardCoincidence } from './connections.js';
 import { addSupports } from './supports.js';
 import { checkFiniteGeometry } from './geometry-checks.js';
+import { isCondensed } from './condensed-fittings.js';
+import { condensedPlans } from './condensed.js';
 import { hasCarriers, prepareCarriers, emitCarrier, resolveCarrierBends } from './carriers.js';
 
 export const XML_TO_UXML_SCHEMA='psi116-xml-to-uxml/v1';
@@ -32,7 +34,7 @@ function emitBranch(ctx,plan) {
       ctx.diag('error','OLET_HEADER_PORTS_UNSUPPORTED','Olet requires explicit coincident header-centre roles.',g.rows);continue;
     }
     const [entry,exit]=routeEnds(g);
-    if(prev){
+    if(prev&&!plan.condensed){
       if(!carrierLayout||same(prev.p,entry.p))pipeBetween(ctx,branch,prev,entry);
       else ctx.diag('error','CARRIER_ROUTE_GAP','No finite explicit carrier or fully witnessed fitting spans this source gap.',[prev,entry]);
     }
@@ -96,8 +98,9 @@ export function convertPsi116ToUxml(xml,{sourceName='model.xml',sha256}={}) {
     doc=graphFor(source,xml,sourceName,sha256);
     const ids=identities(),ctx={doc,units:source.units,diag,...ids,edges:[],portRows:[],bends:[]};
     checkNumberedRows(source.branches,diag);
-    const plans=source.branches.map(branch=>({branch,groups:resolveCarrierBends(ctx,occurrences(branch,diag))}));
-    resolveBranchStarts(plans,ctx);
+    const condensed=isCondensed(source);
+    const plans=condensed?condensedPlans(source,ctx):source.branches.map(branch=>({branch,groups:resolveCarrierBends(ctx,occurrences(branch,diag))}));
+    if(!condensed)resolveBranchStarts(plans,ctx);
     for(const plan of plans)emitBranch(ctx,plan);
     addSupports(ctx,plans);
     linkPorts(ctx);guardCoincidence(ctx);checkFiniteGeometry(ctx);checkBends(ctx);

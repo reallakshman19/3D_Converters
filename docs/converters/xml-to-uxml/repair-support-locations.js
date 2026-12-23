@@ -1,7 +1,8 @@
 // Source-backed support-location audit. A location is not a restraint.
 // Only valid source restraint rows can become active supports; otherwise
 // user-selected locations remain non-restraint exchange hints.
-import {readSource,section,value} from './source.js';
+import {readSource,section,value,same} from './source.js';
+import {carrierPair} from './carriers.js';
 import {sourceRestraintRows} from './supports.js';
 import {repairTolerance} from './repair-candidates.js';
 import {xyz,subtract,dot,length,gap,unit} from './repair-topology.js';
@@ -89,6 +90,25 @@ function nearBendWitness(doc,g,p){
   }
   return false;
 }
+// A newly reconstructed fitting may touch a previously eligible support
+// station. Preserve exact original carrier endpoint evidence, never promote
+// such a fitting-adjacent station into an active restraint.
+function condensedEndpointEvidence(doc,g,source,branch,row){
+  if(doc.header.reviewKind!=='PARTIAL_CARRIER'||!doc.diagnostics.some(d=>d.code==='CONDENSED_GEOMETRY_REVIEW'))return null;
+  const actual=section(row,source.units),pairs=branch.rows.flatMap((a,i)=>{
+    if(!carrierPair(branch.rows,i))return [];
+    const b=branch.rows[i+1],s=section(a,source.units);
+    return (same(a.p,row.p)||same(b.p,row.p))&&actual.odMm===s.odMm&&actual.wallThicknessMm===s.wallThicknessMm?[[a,b]]:[];
+  });
+  if(pairs.length!==1)return null;
+  const [a,b]=pairs[0],candidates=g.segments.filter(e=>e.c.pipelineRef==='B'+branch.index&&
+    (e.c.rawAttributes?.['PSI116-EXPLICIT-CARRIER']===a.ref||
+     e.c.rawAttributes?.['PSI116-CONDENSED-MASS-OWNER']&&[a.key,b.key].every(k=>e.c.rawAttributes['PSI116-RECORD-KEYS'].includes(k)))&&
+    (same(e.a,row.p)||same(e.b,row.p)));
+  if(candidates.length!==1)return null;
+  const e=candidates[0];
+  return {e,q:row.p,stationMm:same(e.a,row.p)?0:e.l,distanceMm:0};
+}
 function sourceCandidate(doc,g,source,branch,row,tol){
   const base={id:'SUPPORT:'+row.key,sourceRecordKey:row.key,nodeNumber:row.nodeNumber,sourceLine:branch.name,
     originalPoint:row.p,sourceTypes:row.restraints.map(r=>value(r,'Type')),eligible:false,status:'blocked'};
@@ -102,9 +122,11 @@ function sourceCandidate(doc,g,source,branch,row,tol){
   if(!finite(row.p))return {...base,reason:'Missing or invalid source coordinates'};
   if(row.type!=='ATTA')return {...base,reason:'Support is not a standalone source attachment; manual review required'};
   const found=uniqueHost(g,row,branch,source.units,tol);
-  if(!found.host)return {...base,reason:found.reason};
-  const h=found.host,host={componentId:h.e.c.id,segmentId:h.e.s.id,stationMm:h.stationMm,distanceMm:0,confidence:'EXPLICIT_ENGINEERING'};
+  const evidence=!found.host&&!existing.length?condensedEndpointEvidence(doc,g,source,branch,row):null;
+  if(!found.host&&!evidence)return {...base,reason:found.reason};
+  const h=found.host||evidence,host={componentId:h.e.c.id,segmentId:h.e.s.id,stationMm:h.stationMm,distanceMm:0,confidence:'EXPLICIT_ENGINEERING'};
   const result={...base,host,segmentId:host.segmentId,targetPoint:h.q,stationMm:h.stationMm,distanceMm:h.distanceMm,supportId:existing[0]?.s.id};
+  if(evidence)return {...result,eligible:true,status:'location-only',reason:'Exact original carrier endpoint at reconstructed fitting — location evidence only'};
   let restraints;
   try{restraints=sourceRestraintRows(source.units,row);}
   catch(e){

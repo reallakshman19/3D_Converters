@@ -31,7 +31,7 @@ export function addComponent(ctx,type,branch,rows,representative,extra={}) {
 }
 export function addAnchor(ctx,c,role,r) {
   const id=c.id+':'+role;
-  ctx.doc.anchors.push({id,componentId:c.id,role,point:point(r.p),sourceField:r.derivedPosition?'Carrier axes and source radius intersection':'Position',
+  ctx.doc.anchors.push({id,componentId:c.id,role,point:point(r.p),sourceField:r.derivedPosition?'Derived from witnessed source geometry':'Position',
     nodeNumber:r.nodeNumber===null?'':String(r.nodeNumber),sourceRefs:['PSI116'],sourceRecordKey:r.key,confidence:r.derivedPosition?'DERIVED':'EXACT_SOURCE'});
   c.anchorIds.push(id);
   return id;
@@ -75,20 +75,27 @@ export function pipeBetween(ctx,branch,a,b) {
 }
 export function inline(ctx,branch,g) {
   const {entry:a,exit:b}=g, geometry={}, raw={};
-  const weights=[...new Set(g.rows.map(r=>num(r.node,'Weight')).filter(v=>v!==null&&v!==0))];
+  const massRows=g.massOwner?[g.massOwner]:g.rows;
+  if(g.massOwner)raw['PSI116-CONDENSED-MASS-OWNER']=g.massOwner.key;
+  const span=(type,left,right,owner,extra)=>{
+    const c=addSpan(ctx,type,branch,g.rows,left,right,owner,extra);
+    if(g.massOwner){c.refNo=g.massOwner.ref;c.confidence='DERIVED';if(g.massOwner.name)c.name=g.massOwner.name;}
+    return c;
+  };
+  const weights=[...new Set(massRows.map(r=>num(r.node,'Weight')).filter(v=>v!==null&&v!==0))];
   if(weights.length>1||weights.some(v=>v<0))ctx.diag('error','WEIGHT_OWNER_CONFLICT','Unclear inline component mass ownership.',g.rows);
   if(weights.length===1)raw.WEIGHT=weights[0];
-  else if(g.rows.every(r=>num(r.node,'Weight')===0))raw.WEIGHT=0;
+  else if(massRows.every(r=>num(r.node,'Weight')===0))raw.WEIGHT=0;
   if(g.type==='REDUCER'){
     const end=section(b,ctx.units);
     if(!valid(end))ctx.diag('error','REDUCER_OUTLET_SECTION_MISSING','Reducer needs a physical outlet OD and wall.',g.rows);
     geometry.reducerSmallOdMm=Math.min(section(a,ctx.units).odMm??Infinity,end.odMm??Infinity);
     // Existing reverse writer and consumers use large-to-small EP1/EP2.
-    if(section(a,ctx.units).odMm<end.odMm)return addSpan(ctx,g.type,branch,g.rows,b,a,b,{raw,geometry:{...geometry,reducerSmallWallThicknessMm:section(a,ctx.units).wallThicknessMm}});
+    if(section(a,ctx.units).odMm<end.odMm)return span(g.type,b,a,b,{raw,geometry:{...geometry,reducerSmallWallThicknessMm:section(a,ctx.units).wallThicknessMm}});
     geometry.reducerSmallWallThicknessMm=end.wallThicknessMm;
   }
   if(['RIGID','INSTRUMENT','COUPLING'].includes(g.type))raw['PSI116-RIGID-TYPE']=g.type;
-  const c=addSpan(ctx,['INSTRUMENT','COUPLING'].includes(g.type)?'RIGID':g.type,branch,g.rows,a,b,a,{raw,geometry});
+  const c=span(['INSTRUMENT','COUPLING'].includes(g.type)?'RIGID':g.type,a,b,a,{raw,geometry});
   return c;
 }
 export function branchFitting(ctx,branch,g) {
@@ -106,6 +113,7 @@ export function branchFitting(ctx,branch,g) {
   if(!valid(bs))ctx.diag('error','BRANCH_SECTION_MISSING','Branch port needs its declared section.',g.rows);
   const c=addComponent(ctx,g.type,branch,g.boundBranchRow?[...g.rows,g.boundBranchRow]:g.rows,g.type==='OLET'?(g.boundBranchRow||t):m,
     {geometry:{branchOdMm:bs.odMm,branchWallThicknessMm:bs.wallThicknessMm}});
+  if(g.detached){c.refNo=m.ref;c.confidence='DERIVED';}
   if(g.type==='OLET')c.derived.engineeringGeometry.headerOdMm=header.odMm;
   const cp=addAnchor(ctx,c,'CP',m);
   if(g.type==='TEE'){

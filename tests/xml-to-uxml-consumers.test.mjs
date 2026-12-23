@@ -41,9 +41,25 @@ test('PipeComponentData actual 3D ISO Draw UXML intake: anchors, spans, three fo
   console.log('PCD import:',result.nodes.length,result.segments.length,bends.length,'formed arcs');
 });
 
+// Independent connected-component traversal of the actual consumer's node IDs.
+function graphCensus(nodes,segments,start,end){
+  const adj=new Map(nodes.map(id=>[String(id),new Set()]));
+  for(const s of segments){
+    const a=String(start(s)),b=String(end(s));
+    assert.ok(adj.has(a)&&adj.has(b)&&a!==b,'Every imported span must have two valid endpoints');
+    adj.get(a).add(b);adj.get(b).add(a);
+  }
+  const visited=new Set();let networks=0;
+  for(const id of adj.keys()){
+    if(visited.has(id))continue;
+    networks++;const queue=[id];visited.add(id);
+    for(let i=0;i<queue.length;i++)for(const next of adj.get(queue[i]))if(!visited.has(next)){visited.add(next);queue.push(next);}
+  }
+  return {networks,orphans:[...adj.values()].filter(n=>!n.size).length,freeEnds:[...adj.values()].filter(n=>n.size===1).length};
+}
 const plantCases=[
   {path:'Benchmarks/WSW-2-RE-AFC.xml',saNodes:138,saSegments:137,pcNodes:137,pcSegments:136,bends:5},
-  {path:'Benchmarks/1885Sjson/FirstpassXML',saNodes:117,saSegments:95,pcNodes:106,pcSegments:84,bends:11},
+  {path:'Benchmarks/1885Sjson/FirstpassXML',saNodes:160,saSegments:159,pcNodes:146,pcSegments:145,bends:14},
 ];
 for(const fixture of plantCases){
   const source=readFileSync(new URL('../'+fixture.path,import.meta.url),'utf8');
@@ -56,6 +72,7 @@ for(const fixture of plantCases){
     const x=prepareSourceImport('uxml',uxml),bends=Object.values(x.nodes).flatMap(n=>n.meta?.uxmlElbows??[]);
     assert.deepEqual([Object.keys(x.nodes).length,x.segments.length,bends.length],[fixture.saNodes,fixture.saSegments,fixture.bends]);
     assert.ok(x.segments.every(s=>!(s.properties.wall_mm>0)));
+    if(fixture.path.includes('1885'))assert.deepEqual(graphCensus(Object.keys(x.nodes),x.segments,s=>s.startNode,s=>s.endNode),{networks:1,orphans:0,freeEnds:7});
   });
   test('PipeComponentData actual intake: '+fixture.path+' geometry review, all qualified arcs',{skip:!pcd&&'Set PIPE_COMPONENT_DATA_ROOT'},async()=>{
     const {fromIsoUxmlXml}=await imp(pcd,'src/iso3d/isoUxmlParser.js');const x=fromIsoUxmlXml(uxml);
@@ -63,6 +80,7 @@ for(const fixture of plantCases){
     assert.deepEqual([x.nodes.length,x.segments.length,bends.length],[fixture.pcNodes,fixture.pcSegments,fixture.bends]);
     assert.ok(bends.every(s=>s.meta.arc&&Number.isFinite(s.meta.arc.sweepRad)));
     assert.ok(x.segments.every(s=>!(s.thickness>0)));
+    if(fixture.path.includes('1885'))assert.deepEqual(graphCensus(x.nodes.map(n=>n.id),x.segments,s=>s.startNodeId,s=>s.endNodeId),{networks:1,orphans:0,freeEnds:7});
   });
 }
 // A larger complete synthetic benchmark, many independent instances of the
