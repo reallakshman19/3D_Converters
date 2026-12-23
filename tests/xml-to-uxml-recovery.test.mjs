@@ -22,10 +22,39 @@ async function review(xml,unit){
   assert.ok(g.ports.every(p=>p.connectsTo==='ENDPOINT'||ports.has(p.connectsTo)));
   return g;
 }
-test('Launcher retains omitted components in review with no broken port references',async()=>{
+test('Launcher keeps both FBLI point records without inventing spans',async()=>{
   const g=await review(read('Benchmarks/Launcher_XML.xml'));
   assert.equal(g.segments.length,244);
-  assert.equal(g.lossContract.filter(x=>x.kind==='unprojected-component').length,2);
+  assert.equal(g.lossContract.length,0);
+  const markers=g.components.filter(c=>c.rawAttributes['PSI116-POINT-RECORD']);
+  assert.equal(markers.length,2);
+  assert.ok(markers.every(c=>!c.segmentIds.length && c.anchorIds.length===2));
+});
+test('Short source pipes and supports keep distinct station ownership',async()=>{
+  const g=await review(read('Benchmarks/XML to CII 2019/GLRD-1000-PI-01.xml'));
+  const short=g.segments.filter(s=>s.length<=1);
+  assert.equal(short.length,10);
+  const key=id=>g.anchors.find(a=>a.id===id).meta.psiStationId;
+  for(const s of short){
+    assert.ok(s.length>0.001);
+    assert.notEqual(key(s.startAnchorId),key(s.endAnchorId));
+  }
+  const attached=g.supports.filter(r=>short.some(s=>s.id===r.hostCandidates[0].segmentId));
+  assert.equal(attached.length,10);
+  for(const r of attached){
+    const h=r.hostCandidates[0],s=short.find(s=>s.id===h.segmentId);
+    assert.equal(key(r.supportAnchorId),key(h.stationMm===0?s.startAnchorId:s.endAnchorId));
+  }
+});
+test('Only matching source ODs qualify for a review span',async()=>{
+  const g=await review(read('Benchmarks/XMLwithseveralOrigins'));
+  const c=g.components.find(c=>c.id==='PSI:B9:C158');
+  assert.equal(c.confidence,'DERIVED');
+  assert.equal(c.bore,114.3);
+  assert.equal(c.rawAttributes['PSI116-ORIGINAL-OD'],0);
+  assert.equal(c.derived.engineeringGeometry.wallThicknessMm,0);
+  assert.equal(c.rawAttributes['PSI116-UNCONFIRMED-SPAN-TYPE'],true);
+  assert.deepEqual(c.rawAttributes['PSI116-BRACKETING-OD'].sourceRecords,['B9:N1198:S24','B9:N1200:S26']);
 });
 test('C04 missing units use the selected length scale',async()=>{
   const mm=await review(c04),cm=await review(c04,'cm');

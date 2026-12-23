@@ -31,7 +31,7 @@ function withholdSection(c,partial){
   if(!g||c.type==='SUPPORT'||c.type==='UNKNOWN')return;
   // No stress-ready section in a partial route. Preserve the original
   // physical dimensions separately; zero is a withheld review value.
-  if(partial)c.rawAttributes['PSI116-REVIEW-SOURCE-SECTION']=structuredClone(g);
+  if(partial)c.rawAttributes['PSI116-REVIEW-SOURCE-SECTION']={...structuredClone(g),odMm:c.rawAttributes['PSI116-ORIGINAL-OD']??g.odMm};
   if(partial||missing(g.wallThicknessMm)){
     g.wallThicknessMm=0;
     c.rawAttributes['WALL-THICKNESS']=0;
@@ -58,7 +58,7 @@ export function geometryReview(result,{recover=false}={}) {
   }
   if(!partial)projectReviewBends(doc);
   doc.diagnostics.push({severity:'warning',code:'GEOMETRY_REVIEW_ONLY',message,sourceRecords:[]});
-  if(validateUxmlDocument(doc).blockers.length||problems(doc).length||doc.segments.some(s=>s.length<=1))return null;
+  if(validateUxmlDocument(doc).blockers.length||problems(doc).length||(!recovering&&doc.segments.some(s=>s.length<=1)))return null;
   doc.diagnostics=doc.diagnostics.map(d=>d.severity==='error'?{...d,severity:'warning',sourceSeverity:'error'}:d);
   return doc;
 }
