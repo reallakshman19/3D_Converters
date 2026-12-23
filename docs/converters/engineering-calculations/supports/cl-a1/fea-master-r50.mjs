@@ -85,7 +85,7 @@ export function r50Master(design,{strip='web'}={}){
  const gaps=R50_GAPS.filter(([k])=>(k==='ear'&&!ear)||(k!=='ear'&&(!(k in values)||sources[k].startsWith(SOURCE.trial)||sources[k].startsWith(ASSUMED)))).filter(([k])=>!(ear&&k==='tipDepth'));
  if(ear&&!bolt)gaps.push(['earForce',EAR_FORCE_NOTE+' (strip Fx, Fy, Mz)']);
  if(ear)gaps.push(['earPlane',EAR_PLANE_NOTE]);
- if(bolt?.warning)gaps.push(['boltFit',bolt.warning]);
- const earText=ear?', with the ear sizes from drawing -0022'+(bolt?' and the bolt force from torque calc 0014':''):'';
+ if(bolt)gaps.push(...bolt.notes);
+ const earText=ear?', with the ear sizes from drawing -0022'+(bolt?' and the bolt force on one ear from torque calc 0014':''):'';
  return {values,sources,gaps,ok:true,message:'Filled from R50 for NPS '+design.bands[0].linkedInputs.nps+earText+'. Values marked as an R50 FEA trial are not your actual values.'};
 }
