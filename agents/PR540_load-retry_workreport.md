@@ -1,6 +1,6 @@
 # Load retry: app files the server does not deliver are asked for again
 
-- Branch `claude/amazing-lovelace-3faxwa`, base `main` (998983ff). Owner asked for it on 23 Dec 2026 ("Build the load retry").
+- PR 540, branch `claude/amazing-lovelace-3faxwa`, base `main` (998983ff). Owner asked for it on 23 Dec 2026 ("Build the load retry").
 - Criticality: STANDARD. How app files are fetched; no calculation, unit, export, topology or saved data is touched.
 - State: draft. MERGE_AUTHORITY = OWNER_ONLY.
 
