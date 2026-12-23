@@ -1,3 +1,11 @@
+// API 526 effective orifice areas. Checked 23 Dec 2026 against the Crosby J-Series data sheet (Emerson
+// VCTDS-00597-EN, pp. 30-60, letters D to P) and the Neutrium API RP 526 table (all 14 letters, citing API RP 526 5th ed.).
+export const API_526_ORIFICE_SOURCE = Object.freeze({
+  document: 'API RP 526 effective orifice areas, as listed in the Crosby J-Series data sheet (Emerson VCTDS-00597-EN, pp. 30-60) and the Neutrium API RP 526 table',
+  url: 'https://www.emerson.com/is/content/emerson/en/final-control/pressure-management/documents/data-sheets-j-series-direct-spring-pressure-relief-valves-crosby.pdf',
+  crossCheckUrl: 'https://neutrium.net/articles/equipment/relief-valve-orifice-area-to-api-rp-526/',
+});
+
 export const API_526_ORIFICES = Object.freeze([
   Object.freeze({ letter: 'D', areaIn2: 0.110, areaMm2: 71 }),
   Object.freeze({ letter: 'E', areaIn2: 0.196, areaMm2: 126 }),
