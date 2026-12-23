@@ -1,6 +1,6 @@
-# PR (draft): v0.45 CII, app-matched weights on a branch's connection nodes no longer stop the CII
+# PR 533: v0.45 CII, app-matched weights on a branch's connection nodes no longer stop the CII
 
-- WIP `connection-weights`, branch `claude/eager-dijkstra-c8bpbt`, base `main` e8d7338. Asked for by the Owner on 23 Dec 2026 ("Fix enriched refusal"; one small draft PR).
+- PR 533 (was WIP `connection-weights`), branch `claude/eager-dijkstra-c8bpbt`, base `main` e8d7338. Asked for by the Owner on 23 Dec 2026 ("Fix enriched refusal"; one small draft PR).
 - Criticality: ENGINEERING_CRITICAL (decides which weights stop a CII on the live Run page). No CII that main makes changes.
 - Merge: Owner only, not given.
 - Exact next action: the Owner decides on the merge.
