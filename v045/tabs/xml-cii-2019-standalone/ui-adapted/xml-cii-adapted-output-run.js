@@ -129,6 +129,14 @@ function renderArtifacts(parent, state, report) {
     btn.dataset.action = row.downloadAction || `download-${row.kind}`;
     buttonsDiv.appendChild(btn);
   }
+  const bends = createElement('input');
+  bends.type = 'checkbox';
+  bends.checked = true;
+  if (state.result?.isoBendProofs?.length) {
+    const label = createElement('label');
+    label.append(bends, ' Use verified staged elbows in UXML (CII unchanged)');
+    panel.appendChild(label);
+  }
   const iso = button('download-uxml', 'Download UXML', !state.result?.ciiText);
   iso.title = 'Open this .uxml file in PipeComponentData → 3D Iso Draw → UXML import';
   const status = createElement('details');
@@ -136,7 +144,7 @@ function renderArtifacts(parent, state, report) {
     status.replaceChildren();
     try {
       const { buildIsoDrawDownload } = await import('../xml-cii-iso-download.js');
-      const file = buildIsoDrawDownload(state.result);
+      const file = buildIsoDrawDownload(state.result, { useStagedBends:bends.checked });
       downloadTextFile(file.name, file.text, 'application/xml;charset=utf-8');
       status.append(createElement('summary', '3D Iso Draw · ' + file.axes + ' axes · ' + file.warnings.length + ' warnings'));
       for (const row of file.warnings) status.append(createElement('div', row.message));

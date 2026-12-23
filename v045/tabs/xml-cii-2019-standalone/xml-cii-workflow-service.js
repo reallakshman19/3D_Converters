@@ -1,3 +1,4 @@
+import { elbowWitnesses } from './xml-cii-iso-elbows.js';
 import { parseCiiEngineeringFields } from '../../../tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-propagation-proof.mjs';
 import { checkAssignmentPointers } from './xml-cii-weight-spans.js';
 import { omissionReview } from './xml-cii-omission-review.js';
@@ -204,6 +205,10 @@ async function runWorkflow(job, runtime) {
   }
   if (Array.isArray(result?.logs) && parity.logs.length) result.logs = [...parity.logs, ...result.logs];
   const normalized = normalizeXmlEngineResult(result);
+  if (factedJob.stagedJsonText && !factedJob.options?.useTopoFixForCii && normalized.ciiText) {
+    try { normalized.isoBendProofs = elbowWitnesses(factedJob.sourceText, factedJob.stagedJsonText); }
+    catch { normalized.isoBendProofs = []; }
+  }
   normalized.isoWeightScale = factedJob.options?.kgToNewton === false ? 1 : 10;
   normalized.restraintAudit=await captureActiveRestraintAudit(parity.restraintAuditJournal,normalized);
   // Non-published, run-pinned review evidence: exact XML handed to the engine,

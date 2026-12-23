@@ -141,3 +141,36 @@ All six passed per-rigid mass checks and endpoint checks. The four restored face
 | 5 | Integration | Replay 6 files through the full receiving UI and 3 native CII imports when available | 10% / 10 min |
 
 Prioritize restraint mapping because three unapplied constraints can change the load path. Keep exact geometry and explicit warnings until the receiving host and restraint directions agree.
+
+## Status • 23 December 2026 • Full 3D Iso Draw UI replay
+
+Draft, unmerged. Development validation only. Tested the actual PipeComponentData web app at 0c8286503a6556103a548d23ead3539733cdd904 served locally in Chromium. No receiver changes or rollout. In Run, leave **Use verified staged elbows in UXML** checked for the staged exchange or clear it to export the CII geometry. This choice leaves CII unchanged.
+
+1. **Restraints.** PS-12243 now lands on the straight host after correction of the adjacent bend. Two unapplied supports remain among 40. PS-12171 and PS-12166 each carry two REST entries in one direction with 0 and 10 mm gaps. Preserve both, flag both and never choose a gap based on record order.
+2. **Bends.** Reconstructed 11 staged right angles including the five former corners. Nine radii are 229 mm, one 305 and one 381. Verified 33 absolute tangent and corner coordinates within 0.005 mm. Reject projection on coordinate disagreement and retain CII geometry. At 1430 the projected station wall is 7.11 mm and the original start wall is 10.97 mm. Review before analysis. TopoFix runs bypass this projection.
+3. **Mass.** 27 verified assignments total 1,418.2 kg. No additional verified mass. XML references ending 51485, 51463, 51476 and 51483 report 12, 32, 3.8 and 3.8 kg. In Sjson.json, EnrichedSjson and 1885_NC.json each has coincident ends and zero CMPWEIGHTDRY, PSIWEIGHT and WEIGHT. No verified load attachment. The four warnings totaling 51.6 kg survive re-export.
+4. **History.** Combined B has 78/78 verified records with zero history gaps. Four original Z to Y writer transfers at 290, 620, 100520 and 100680 retain the original scalar evidence and writer direction evidence. This traces a transformation without establishing physical intent. Staged coverage remains 108/139. The 25 coincident members and six locations with existing restraints have no verified independent type.
+5. **Integration.** Opened each file with the 3D Iso Draw file chooser, checked SVG content and used Export UXML in separate browser contexts. Each re-export retained components, anchors, ports, segments, supports, loss contract and diagnostics exactly. No page errors. Native CAESAR II unavailable here, 0/3 runs. Structural checks alone do not establish native acceptance.
+
+| Case | Nodes | Rendered segments | Elbow arcs | Receiver warnings |
+|---|---:|---:|---:|---:|
+| FirstpassXML + staged | 128 | 141 | 11 | 2 |
+| FirstpassXML alone | 123 | 141 | 0 | 13 |
+| LAUNCHERTOPO optional station split | 194 | 197 | 21 | 8 |
+| enriched | 227 | 227 | 27 | 14 |
+| EF-05 | 667 | 672 | 76 | 5 |
+| Combined B | 99 | 97 | 15 | 0 |
+
+Validation included 105 focused Node tests, 52 exchange tests, 10 bend tests, both weight checks and eight Python substage tests. Ten recoverable cases produced 20 CII downloads and 10 UXML downloads plus a separate opt-out export. Truncated XML produced no model. Staged and B CII matched previous bytes. Checked duplicate references, owner mismatch, angle, position, departure, radius, type, missing staging and opt-out. Challenged each transferred record with changed gap, original type, direction, source flag, duplicate entries, method and missing after data. Replayed seven point-mass conflicts, seven identity conflicts and seven station conflicts per station. No inferred mass or added restraint.
+
+### Next five
+
+| Priority | Task | Target | Effort |
+|---|---|---|---|
+| 1 | Paired REST handling | Compare both gaps at 2 supports in 4 load directions or contact states | 30% / 30 min |
+| 2 | Point load evidence | Match 4 refs to installed masses and attachment nodes, up to 51.6 kg | 25% / 25 min |
+| 3 | Section transition | Reconcile 2 wall values at 1430 against source sections | 15% / 15 min |
+| 4 | Support attribution | Resolve 25 peers and 6 existing locations against typed sources | 15% / 15 min |
+| 5 | Native validation | Import 3 CII examples when CAESAR II is available | 15% / 15 min |
+
+Prioritize the two unapplied contacts because choosing the smaller gap alone can alter the load path. Additional file-format checks cannot establish contact behavior.

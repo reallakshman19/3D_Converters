@@ -1,3 +1,4 @@
+import { projectIsoElbows } from './xml-cii-iso-elbows.js';
 // Exchange the finished writer model, including any verified flange faces.
 // The internal stage document is a different format from Iso Draw UXML.
 import { readCii } from '../../../converters/uxml-cii/cii-reader.js';
@@ -5,7 +6,7 @@ import { convertCiiToUxml } from '../../../converters/uxml-cii/cii-to-uxml.js';
 import { toUxmlXml } from '../../../converters/uxml-cii/uxml-writer.js';
 import { G } from '../../../converters/uxml-cii/cii-exchange-fields.js';
 
-export function buildIsoDrawDownload(result) {
+export function buildIsoDrawDownload(result, { useStagedBends = true } = {}) {
   const model = readCii(result.ciiText);
   const scale = result.isoWeightScale ?? result.finalRigidReviewEvidence?.weightScale;
   const sourceName = result.ciiName || 'model.cii';
@@ -15,17 +16,45 @@ export function buildIsoDrawDownload(result) {
   if (scale === 1 || scale === 10) {
     for (const row of model.rigids) row.weightN = row.weightN / scale * G;
   }
-  const { doc, diagnostics } = convertCiiToUxml(model, { sourceName, isoDrawReview: true });
-  const warnings = diagnostics.map(d => ({ ...d, severity: 'warning' }));
+  const warnings = [];
   const warn = (code, message) => warnings.push({ severity: 'warning', code, message });
+  const base = new Map(model.elements.map(e=>[e.index,e]));
+  const convert = input => convertCiiToUxml(input, { sourceName, isoDrawReview: true });
+  let exchange, bends = new Map();
+  if (useStagedBends && result.isoBendProofs?.length) {
+    try {
+      const projected = structuredClone(model);
+      bends = projectIsoElbows(projected,result.isoBendProofs,warn);
+      if (!bends.size) throw Error('No matched axes');
+      const candidate = convert(projected);
+      verifyProjection(candidate.doc,bends);
+      exchange = candidate;
+    } catch {
+      warnings.length = 0;
+      bends.clear();
+      warn('ISO_PROJECTION_SKIPPED','Staged bends could not be verified. Original CII axes retained.');
+    }
+  }
+  const { doc, diagnostics } = exchange || convert(model);
+  for (const support of doc.supports) {
+    const r = support.restraint;
+    const rests = [r,...(r?.additionalRestraints || [])].filter(x=>x?.kind==='REST');
+    if (rests.length>1) warn('ISO_MULTIPLE_RESTS',support.id+
+      ' has multiple REST entries. Iso Draw cannot apply them together. All entries retained for review.');
+  }
+  warnings.push(...diagnostics.map(d => ({ ...d, severity: 'warning' })));
   if (scale !== 1 && scale !== 10) warn('SCALE_UNKNOWN', 'No saved weight scale. Interpreted CII fields as newtons.');
   for (const message of result.diagnostics?.warnings || []) warn('RUN_WARNING', String(message));
   const assignments = new Map((result.diagnostics?.assignments || []).filter(r=>r.verified).map(r=>[r.element,r]));
   for (const c of doc.components) {
     const raw = c.rawAttributes;
+    if (c.type==='ELBOW' && bends.has(raw['CII-ELEMENT'])) {
+      raw['XML-STAGED-ELBOW']=bends.get(raw['CII-ELEMENT']);
+      raw['PIPETOOLS-ELBOW-TOLERANCE-MM']=0;
+    }
     if (raw['CII-ELEMENT-TYPE'] !== 'RIGID') continue;
     const index = raw['CII-ELEMENT'];
-    const ptr = model.elements[index-1]?.ptr.rigid;
+    const ptr = base.get(index)?.ptr.rigid;
     raw['CII-ORIGINAL-RIGID-FIELD'] = original[ptr-1];
     raw['CII-ORIGINAL-WEIGHT-SCALE'] = scale;
     raw['PIPETOOLS-COMPONENT-MASS-KG'] = raw['CII-RIGID-WEIGHT-N'] / G;
@@ -58,4 +87,22 @@ export function buildIsoDrawDownload(result) {
   const axes = doc.segments.filter(s=>s.type!=='SUPPORT_ASSOCIATION').length;
   if (!axes) throw Error(warnings[0]?.message || 'No usable element axes in this run.');
   return { name:sourceName.replace(/\.cii$/i,'')+'.uxml', text:toUxmlXml(doc), axes, warnings };
+}
+
+function verifyProjection(doc,bends) {
+  const remaining = new Map(bends);
+  for (const c of doc.components) {
+    if (c.type!=='ELBOW') continue;
+    const index=c.rawAttributes['CII-ELEMENT'], proof=remaining.get(index);
+    if (!proof) continue;
+    const anchors=doc.anchors.filter(a=>a.componentId===c.id);
+    for (const [role,expected] of [['EP1',proof.arrival],['CP',proof.corner],['EP2',proof.departure]]) {
+      const points=anchors.filter(a=>a.role===role);
+      if (points.length!==1) throw Error('Incomplete bend');
+      const {x,y,z}=points[0].point;
+      if (!(Math.hypot(x-expected[0],y-expected[1],z-expected[2])<=0.02)) throw Error('Coordinate mismatch');
+    }
+    remaining.delete(index);
+  }
+  if (remaining.size) throw Error('Missing projected elbow');
 }

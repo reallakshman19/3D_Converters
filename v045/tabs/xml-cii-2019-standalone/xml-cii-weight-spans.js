@@ -2,7 +2,7 @@ import { indexReferences, xyz, valid, same } from './xml-cii-omission-review.js'
 
 // Build proof from the original upload only. Positions are in the source frame.
 // A gasket extension must be adjacent, touch exactly and follow the same line.
-function sourceRows(text) {
+export function sourceRows(text) {
   const doc = new DOMParser().parseFromString(text, 'application/xml');
   const children = n => [...n.childNodes].filter(c => c.nodeType === 1);
   const read = (n, key) => children(n).find(c => c.nodeName.split(':').pop() === key)?.textContent.trim() || '';
