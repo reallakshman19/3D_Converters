@@ -9,6 +9,7 @@ import { collectXmlCiiZeroRigidWeightIssues } from '../v045/converters/xml-cii20
 import { skippedRigidWeightParts } from '../v045/converters/xml-cii2019-core/rigid-weight-skip.js';
 import { enrichStandaloneXmlForRun } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-standalone-run-parity-mds-restraints.js';
 import { enrichStandaloneXmlForUxmlRoute, runUxmlSupportsStage } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-route.js';
+import { weightsGone } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-weight-custody.js';
 import { settingsParts, stageJob } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-stage-files.js';
 
 installWeightBasisXmlDom(globalThis);
@@ -112,6 +113,12 @@ test('the Run record and the sub-stage XMLs of the UXML route carry the same 0 k
   assert.equal(plain.rows.length - rows.length, count);
   assert.equal(stage.result.engineeringProvenance.counts.values, rows.length);
   assert.equal(stage.result.engineeringProvenance.counts.byField.Weight, rows.filter((r) => r.field === 'Weight').length);
+});
+
+test('the "write every weight or make no CII" check does not take a skipped part for a lost weight', async () => {
+  const { out } = await run(enrichStandaloneXmlForUxmlRoute, jobOf({ rigidWeightSkipped: skipAll }));
+  assert.ok(out.weightCustody.beforeDrop, 'control: the check has the XML from before the short drop');
+  assert.deepEqual(weightsGone([SOURCE, out.weightCustody.beforeDrop], out.xmlText, out.weightCustody.moved).lost, []);
 });
 
 test('stage files: a skip is a weight choice, so the file before Weight Match leaves it out', () => {
