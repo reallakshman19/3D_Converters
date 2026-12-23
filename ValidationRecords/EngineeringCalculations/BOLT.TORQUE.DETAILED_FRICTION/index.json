@@ -1,0 +1,172 @@
+{
+  "schema": "EngineeringValidationRecordManifest.v1",
+  "calculationId": "BOLT.TORQUE.DETAILED_FRICTION",
+  "title": "Bolt torque from thread and nut-face friction",
+  "testedRevision": "825da2ed3e933956b7d557c57643734826cd5571",
+  "status": "PASS",
+  "summary": {
+    "cases": 12,
+    "passedCases": 12,
+    "failedCases": 0,
+    "checks": 16,
+    "passedChecks": 16,
+    "byBasis": {
+      "PUBLISHED": {
+        "cases": 8,
+        "passed": 8,
+        "largestRelativeDeviation": 0.014338732625876245
+      },
+      "HAND": {
+        "cases": 1,
+        "passed": 1,
+        "largestRelativeDeviation": 0
+      },
+      "REFUSAL": {
+        "cases": 3,
+        "passed": 3,
+        "largestRelativeDeviation": 0
+      }
+    },
+    "largestRelativeDeviation": {
+      "caseId": "PUB_NUREG_T5_CASE_1",
+      "label": "Preload / torque",
+      "deviation": 0.014338732625876245
+    }
+  },
+  "sources": [
+    {
+      "id": "nureg",
+      "label": "Yahr, Preloading of Bolted Connections in Nuclear Reactor Component Supports, NUREG/CR-3853, ORNL-6093 (1984), Table 5 and pages 31-33",
+      "detail": "https://www.osti.gov/servlets/purl/6278683. Equation (24), after Bickford and Motosh."
+    },
+    {
+      "id": "hand",
+      "label": "Hand calculation",
+      "detail": "T = F d2/2 (tan a + u/cos b) / (1 - tan a u/cos b) + F un rn."
+    }
+  ],
+  "scope": {
+    "covered": [
+      "Thread torque with helix and flank angle",
+      "Friction under the nut",
+      "Equal and unequal friction values from 0 to 0.78",
+      "Equivalent nut factor K"
+    ],
+    "outOfScope": [
+      "The report does not print the radii behind Table 5. Used here: half of the 0.6850 in pitch diameter, and 0.46875 in at the nut face (1-1/8 in hex nut, 3/4 in bolt).",
+      "The report's equation leaves out the small term 1 - tan a u/cos b that the app keeps. The term changes the total by up to 2 % here (case 1). With these radii the report's own equation gives 6.87 for case 3, printed 6.8; the app gives 6.84.",
+      "Friction values: they are typed in. Preload scatter, relaxation and lock-nut torque are not modelled."
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "PUB_NUREG_T5_CASE_1",
+      "label": "NUREG/CR-3853 Table 5 case 1: 3/4-10 UNC, static, dry",
+      "basis": "PUBLISHED",
+      "sourceId": "nureg",
+      "status": "PASS",
+      "record": "PUB_NUREG_T5_CASE_1.pdf",
+      "project": "PUB_NUREG_T5_CASE_1.project.json"
+    },
+    {
+      "caseId": "PUB_NUREG_T5_CASE_2",
+      "label": "NUREG/CR-3853 Table 5 case 2: 3/4-10 UNC, sliding, dry",
+      "basis": "PUBLISHED",
+      "sourceId": "nureg",
+      "status": "PASS",
+      "record": "PUB_NUREG_T5_CASE_2.pdf",
+      "project": "PUB_NUREG_T5_CASE_2.project.json"
+    },
+    {
+      "caseId": "PUB_NUREG_T5_CASE_3",
+      "label": "NUREG/CR-3853 Table 5 case 3: 3/4-10 UNC, static, castor oil",
+      "basis": "PUBLISHED",
+      "sourceId": "nureg",
+      "status": "PASS",
+      "record": "PUB_NUREG_T5_CASE_3.pdf",
+      "project": "PUB_NUREG_T5_CASE_3.project.json"
+    },
+    {
+      "caseId": "PUB_NUREG_T5_CASE_4",
+      "label": "NUREG/CR-3853 Table 5 case 4: 3/4-10 UNC, sliding, castor oil",
+      "basis": "PUBLISHED",
+      "sourceId": "nureg",
+      "status": "PASS",
+      "record": "PUB_NUREG_T5_CASE_4.pdf",
+      "project": "PUB_NUREG_T5_CASE_4.project.json"
+    },
+    {
+      "caseId": "PUB_NUREG_T5_CASE_5",
+      "label": "NUREG/CR-3853 Table 5 case 5: 3/4-10 UNC, static, lard oil on threads, castor oil on nut",
+      "basis": "PUBLISHED",
+      "sourceId": "nureg",
+      "status": "PASS",
+      "record": "PUB_NUREG_T5_CASE_5.pdf",
+      "project": "PUB_NUREG_T5_CASE_5.project.json"
+    },
+    {
+      "caseId": "PUB_NUREG_T5_CASE_6",
+      "label": "NUREG/CR-3853 Table 5 case 6: 3/4-10 UNC, static, lard oil",
+      "basis": "PUBLISHED",
+      "sourceId": "nureg",
+      "status": "PASS",
+      "record": "PUB_NUREG_T5_CASE_6.pdf",
+      "project": "PUB_NUREG_T5_CASE_6.project.json"
+    },
+    {
+      "caseId": "PUB_NUREG_T5_CASE_7",
+      "label": "NUREG/CR-3853 Table 5 case 7: 3/4-10 UNC, static, stearic acid",
+      "basis": "PUBLISHED",
+      "sourceId": "nureg",
+      "status": "PASS",
+      "record": "PUB_NUREG_T5_CASE_7.pdf",
+      "project": "PUB_NUREG_T5_CASE_7.project.json"
+    },
+    {
+      "caseId": "PUB_NUREG_T5_CASE_0",
+      "label": "NUREG/CR-3853 Table 5: 3/4-10 UNC, no friction (text below the table)",
+      "basis": "PUBLISHED",
+      "sourceId": "nureg",
+      "status": "PASS",
+      "record": "PUB_NUREG_T5_CASE_0.pdf",
+      "project": "PUB_NUREG_T5_CASE_0.project.json"
+    },
+    {
+      "caseId": "HAND_M10_PARTS",
+      "label": "M10 x 1.5 at 10 kN: each part of the torque",
+      "basis": "HAND",
+      "sourceId": "hand",
+      "status": "PASS",
+      "record": "HAND_M10_PARTS.pdf",
+      "project": "HAND_M10_PARTS.project.json"
+    },
+    {
+      "caseId": "REFUSE_NO_THREAD_FRICTION",
+      "label": "Refusal: thread friction left blank (no default)",
+      "basis": "REFUSAL",
+      "sourceId": "hand",
+      "status": "PASS",
+      "record": "REFUSE_NO_THREAD_FRICTION.pdf",
+      "project": "REFUSE_NO_THREAD_FRICTION.project.json"
+    },
+    {
+      "caseId": "REFUSE_NO_BEARING_FRICTION",
+      "label": "Refusal: nut-face friction left blank (no default)",
+      "basis": "REFUSAL",
+      "sourceId": "hand",
+      "status": "PASS",
+      "record": "REFUSE_NO_BEARING_FRICTION.pdf",
+      "project": "REFUSE_NO_BEARING_FRICTION.project.json"
+    },
+    {
+      "caseId": "REFUSE_THREAD_LOCKS",
+      "label": "Refusal: friction and slope so high that the thread locks",
+      "basis": "REFUSAL",
+      "sourceId": "hand",
+      "status": "PASS",
+      "record": "REFUSE_THREAD_LOCKS.pdf",
+      "project": "REFUSE_THREAD_LOCKS.project.json"
+    }
+  ],
+  "designAuthority": false
+}

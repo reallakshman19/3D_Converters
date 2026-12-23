@@ -1,0 +1,51 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.B313.MATERIAL_DESIGN",
+  "caseId": "PUB_INL_TP304_TUBE",
+  "label": "INL test loop: 10 mm TP304 tube at 1,350 psi",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "Kwon et al., Fabrication of Surrogate Oxide Spent Fuel ... Axial Gas Transport Apparatus, INL/JOU-23-74807 Rev. 2 (2025), section 2.2",
+    "detail": "https://www.osti.gov/servlets/purl/2527253. S = 20,000 psi for TP304 and the tube wall to ASME B31.3-2016 para. 304.1.2.",
+    "url": null
+  },
+  "note": "The paper prints S = 20,000 psi for A269 TP304 and t = 0.329 mm. The app holds TP304 as A312 pipe. The paper's E, W and Y are lost in its PDF.",
+  "request": {
+    "inputs": {
+      "materialId": "SS-A312-TP304",
+      "designTemperature": 20,
+      "manufacturingRoute": "SEAMLESS",
+      "designPressure": 9.307922345777285,
+      "outsideDiameter": 10,
+      "corrosionAllowance": 0,
+      "mechanicalAllowance": 0,
+      "erosionAllowance": 0,
+      "otherAllowance": 0,
+      "negativeMillTolerance": {
+        "basis": "percent",
+        "value": 0
+      }
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Allowable stress S from the table",
+      "unit": "psi",
+      "value": 20000,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Pressure design thickness t",
+      "unit": "mm",
+      "value": 0.329,
+      "tolerance": 0.0005,
+      "note": "Printed to 0.001 mm."
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "825da2ed3e933956b7d557c57643734826cd5571",
+  "designAuthority": false
+}

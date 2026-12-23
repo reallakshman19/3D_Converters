@@ -1,0 +1,30 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "BOLT.PRELOAD_TORQUE.SHORT_FORM",
+  "caseId": "REFUSE_NO_FRACTION",
+  "label": "Refusal: preload share left blank (no default)",
+  "basis": "REFUSAL",
+  "source": {
+    "label": "Brown et al., Guideline for Bolted Joint Design and Analysis: Version 1.0, SAND2008-0371 (2008), Table 4 and Appendix C",
+    "detail": "https://www.osti.gov/servlets/purl/929124. T = K d P, equation (1).",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {},
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Calculation refuses the input",
+      "unit": "",
+      "value": "INPUT_REQUIRED",
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": false,
+  "recordStatus": "PASS",
+  "testedRevision": "825da2ed3e933956b7d557c57643734826cd5571",
+  "designAuthority": false
+}

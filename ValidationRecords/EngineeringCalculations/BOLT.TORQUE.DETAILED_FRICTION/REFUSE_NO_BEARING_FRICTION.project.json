@@ -1,0 +1,30 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "BOLT.TORQUE.DETAILED_FRICTION",
+  "caseId": "REFUSE_NO_BEARING_FRICTION",
+  "label": "Refusal: nut-face friction left blank (no default)",
+  "basis": "REFUSAL",
+  "source": {
+    "label": "Hand calculation",
+    "detail": "T = F d2/2 (tan a + u/cos b) / (1 - tan a u/cos b) + F un rn.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {},
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Calculation refuses the input",
+      "unit": "",
+      "value": "INPUT_REQUIRED",
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": false,
+  "recordStatus": "PASS",
+  "testedRevision": "825da2ed3e933956b7d557c57643734826cd5571",
+  "designAuthority": false
+}

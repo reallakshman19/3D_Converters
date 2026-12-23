@@ -1,0 +1,81 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.B313.MATERIAL_DESIGN",
+  "caseId": "HAND_A106_NPS10",
+  "label": "A106-B, NPS 10, 51.1 bar, 6 mm corrosion, 12.5 % mill tolerance",
+  "basis": "HAND",
+  "source": {
+    "label": "Hand calculation",
+    "detail": "The table row at the exact temperature, then t = P D / (2 (S E W + P Y)). NPS 10 walls from ASME B36.10M.",
+    "url": null
+  },
+  "note": "The next standard NPS 10 wall above 12.55 mm is 0.500 in, schedule 60 / XS.",
+  "request": {
+    "inputs": {
+      "materialId": "CS-A106-B",
+      "designTemperature": 120,
+      "manufacturingRoute": "SEAMLESS",
+      "designPressure": 5.11,
+      "outsideDiameter": 273,
+      "corrosionAllowance": 6,
+      "mechanicalAllowance": 0,
+      "erosionAllowance": 0,
+      "otherAllowance": 0,
+      "negativeMillTolerance": {
+        "basis": "percent",
+        "value": 12.5
+      },
+      "dn": 250,
+      "dimensionStandard": "ASME B36.10M"
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Allowable stress S = 20 ksi",
+      "unit": "MPa",
+      "value": 137.89514586336722,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Pressure design thickness t",
+      "unit": "mm",
+      "value": 4.984416588343584,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Required minimum wall t + 6",
+      "unit": "mm",
+      "value": 10.984416588343583,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Required nominal wall",
+      "unit": "mm",
+      "value": 12.553618958106954,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Selected wall 0.500 in",
+      "unit": "mm",
+      "value": 12.7,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Selected schedule",
+      "unit": "",
+      "value": "60",
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "825da2ed3e933956b7d557c57643734826cd5571",
+  "designAuthority": false
+}

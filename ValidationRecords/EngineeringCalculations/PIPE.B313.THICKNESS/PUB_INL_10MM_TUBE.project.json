@@ -1,0 +1,45 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.B313.THICKNESS",
+  "caseId": "PUB_INL_10MM_TUBE",
+  "label": "INL test loop: 10 mm stainless tube at 1,350 psi",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "Kwon et al., Fabrication of Surrogate Oxide Spent Fuel ... Axial Gas Transport Apparatus, INL/JOU-23-74807 Rev. 2 (2025), section 2.2",
+    "detail": "https://www.osti.gov/servlets/purl/2527253. Tube wall to ASME B31.3-2016 para. 304.1.2.",
+    "url": null
+  },
+  "note": "The paper prints P, S, the 10 mm outside diameter and the answer. Its E, W and Y values are lost in the published PDF; E = 1 (seamless), W = 1 and Y = 0.4 are used here.",
+  "request": {
+    "inputs": {
+      "designPressure": 9.307922345777285,
+      "outsideDiameter": 10,
+      "allowableStress": 137.89514586336722,
+      "qualityFactorE": 1,
+      "weldStrengthReductionW": 1,
+      "coefficientY": 0.4,
+      "corrosionAllowance": 0,
+      "mechanicalAllowance": 0,
+      "erosionAllowance": 0,
+      "otherAllowance": 0,
+      "negativeMillTolerance": {
+        "basis": "percent",
+        "value": 0
+      }
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Pressure design thickness t",
+      "unit": "mm",
+      "value": 0.329,
+      "tolerance": 0.0005,
+      "note": "Printed to 0.001 mm."
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "825da2ed3e933956b7d557c57643734826cd5571",
+  "designAuthority": false
+}

@@ -1,0 +1,136 @@
+{
+  "schema": "EngineeringValidationRecordManifest.v1",
+  "calculationId": "PIPE.B313.MATERIAL_DESIGN",
+  "title": "ASME B31.3 material factors and wall selection",
+  "testedRevision": "825da2ed3e933956b7d557c57643734826cd5571",
+  "status": "PASS",
+  "summary": {
+    "cases": 8,
+    "passedCases": 8,
+    "failedCases": 0,
+    "checks": 17,
+    "passedChecks": 17,
+    "byBasis": {
+      "PUBLISHED": {
+        "cases": 1,
+        "passed": 1,
+        "largestRelativeDeviation": 1.8189894035458566e-16
+      },
+      "HAND": {
+        "cases": 3,
+        "passed": 3,
+        "largestRelativeDeviation": 1.617160843376316e-16
+      },
+      "REFUSAL": {
+        "cases": 4,
+        "passed": 4,
+        "largestRelativeDeviation": 0
+      }
+    },
+    "largestRelativeDeviation": {
+      "caseId": "PUB_INL_TP304_TUBE",
+      "label": "Allowable stress S from the table",
+      "deviation": 1.8189894035458566e-16
+    }
+  },
+  "sources": [
+    {
+      "id": "inl-tube",
+      "label": "Kwon et al., Fabrication of Surrogate Oxide Spent Fuel ... Axial Gas Transport Apparatus, INL/JOU-23-74807 Rev. 2 (2025), section 2.2",
+      "detail": "https://www.osti.gov/servlets/purl/2527253. S = 20,000 psi for TP304 and the tube wall to ASME B31.3-2016 para. 304.1.2."
+    },
+    {
+      "id": "hand",
+      "label": "Hand calculation",
+      "detail": "The table row at the exact temperature, then t = P D / (2 (S E W + P Y)). NPS 10 walls from ASME B36.10M."
+    }
+  ],
+  "scope": {
+    "covered": [
+      "Material and route lookup at an exact temperature",
+      "Wall thickness from the looked-up factors",
+      "Typed-in factors",
+      "Standard wall and schedule selection"
+    ],
+    "outOfScope": [
+      "The material table: S, E, W and Y are the owner's screening values. Only S for TP304 at room temperature is confirmed here by a published source.",
+      "Temperatures between table rows (refused, not interpolated) and materials outside the six held.",
+      "Strict mode, which has no accepted table rows yet and refuses."
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "PUB_INL_TP304_TUBE",
+      "label": "INL test loop: 10 mm TP304 tube at 1,350 psi",
+      "basis": "PUBLISHED",
+      "sourceId": "inl-tube",
+      "status": "PASS",
+      "record": "PUB_INL_TP304_TUBE.pdf",
+      "project": "PUB_INL_TP304_TUBE.project.json"
+    },
+    {
+      "caseId": "HAND_A106_NPS10",
+      "label": "A106-B, NPS 10, 51.1 bar, 6 mm corrosion, 12.5 % mill tolerance",
+      "basis": "HAND",
+      "sourceId": "hand",
+      "status": "PASS",
+      "record": "HAND_A106_NPS10.pdf",
+      "project": "HAND_A106_NPS10.project.json"
+    },
+    {
+      "caseId": "HAND_TP304_WELDED_300C",
+      "label": "TP304 at 300 C, double butt welded: E = 0.85",
+      "basis": "HAND",
+      "sourceId": "hand",
+      "status": "PASS",
+      "record": "HAND_TP304_WELDED_300C.pdf",
+      "project": "HAND_TP304_WELDED_300C.project.json"
+    },
+    {
+      "caseId": "HAND_OVERRIDE",
+      "label": "Factors typed in: S = 170 MPa, E = 1, W = 1, Y = 0.4",
+      "basis": "HAND",
+      "sourceId": "hand",
+      "status": "PASS",
+      "record": "HAND_OVERRIDE.pdf",
+      "project": "HAND_OVERRIDE.project.json"
+    },
+    {
+      "caseId": "REFUSE_NO_MATERIAL",
+      "label": "Refusal: no material given",
+      "basis": "REFUSAL",
+      "sourceId": "hand",
+      "status": "PASS",
+      "record": "REFUSE_NO_MATERIAL.pdf",
+      "project": "REFUSE_NO_MATERIAL.project.json"
+    },
+    {
+      "caseId": "REFUSE_NO_CORROSION",
+      "label": "Refusal: corrosion allowance left blank (no silent zero)",
+      "basis": "REFUSAL",
+      "sourceId": "hand",
+      "status": "PASS",
+      "record": "REFUSE_NO_CORROSION.pdf",
+      "project": "REFUSE_NO_CORROSION.project.json"
+    },
+    {
+      "caseId": "REFUSE_TEMPERATURE",
+      "label": "Refusal: 200 C has no table row (no interpolation)",
+      "basis": "REFUSAL",
+      "sourceId": "hand",
+      "status": "PASS",
+      "record": "REFUSE_TEMPERATURE.pdf",
+      "project": "REFUSE_TEMPERATURE.project.json"
+    },
+    {
+      "caseId": "REFUSE_STRICT",
+      "label": "Refusal: strict mode does not accept screening rows",
+      "basis": "REFUSAL",
+      "sourceId": "hand",
+      "status": "PASS",
+      "record": "REFUSE_STRICT.pdf",
+      "project": "REFUSE_STRICT.project.json"
+    }
+  ],
+  "designAuthority": false
+}

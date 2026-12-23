@@ -1,0 +1,38 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "BOLT.PRELOAD_TORQUE.SHORT_FORM",
+  "caseId": "PUB_NUREG_3_4_RATIO",
+  "label": "NUREG/CR-3853: preload is about 6.7 T for a plain 3/4-10 bolt",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "Yahr, Preloading of Bolted Connections in Nuclear Reactor Component Supports, NUREG/CR-3853, ORNL-6093 (1984), page 33",
+    "detail": "https://www.osti.gov/servlets/purl/6278683",
+    "url": null
+  },
+  "note": "The report quotes the ratio from assembly torque recommendations and does not print K. K = 0.2 is the as-received steel value in the Sandia guideline.",
+  "request": {
+    "inputs": {
+      "tensileStressArea": 0.00021548344000000001,
+      "referenceStress": 689475729.3168361,
+      "preloadFraction": 0.5,
+      "nominalDiameter": 0.019049999999999997,
+      "nutFactorMin": 0.2,
+      "nutFactor": 0.2,
+      "nutFactorMax": 0.2
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Preload / torque",
+      "unit": "1/in",
+      "value": 6.7,
+      "tolerance": 0.007462686567164179,
+      "note": "Printed to 0.1."
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "825da2ed3e933956b7d557c57643734826cd5571",
+  "designAuthority": false
+}

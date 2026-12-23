@@ -1,0 +1,57 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.B313.MATERIAL_DESIGN",
+  "caseId": "HAND_OVERRIDE",
+  "label": "Factors typed in: S = 170 MPa, E = 1, W = 1, Y = 0.4",
+  "basis": "HAND",
+  "source": {
+    "label": "Hand calculation",
+    "detail": "The table row at the exact temperature, then t = P D / (2 (S E W + P Y)). NPS 10 walls from ASME B36.10M.",
+    "url": null
+  },
+  "note": "There is no table row at 50 C, so the typed factors are the only source.",
+  "request": {
+    "inputs": {
+      "materialId": "DSS-A790-S31803",
+      "designTemperature": 50,
+      "manufacturingRoute": "SEAMLESS",
+      "designPressure": 5,
+      "outsideDiameter": 168.3,
+      "corrosionAllowance": 0,
+      "mechanicalAllowance": 0,
+      "erosionAllowance": 0,
+      "otherAllowance": 0,
+      "negativeMillTolerance": {
+        "basis": "percent",
+        "value": 0
+      },
+      "factorOverrides": {
+        "S": 170,
+        "E": 1,
+        "W": 1,
+        "Y": 0.4
+      }
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Pressure design thickness t",
+      "unit": "mm",
+      "value": 2.446220930232558,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "S is marked as typed in",
+      "unit": "",
+      "value": "CALLER_OVERRIDE",
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "825da2ed3e933956b7d557c57643734826cd5571",
+  "designAuthority": false
+}

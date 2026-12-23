@@ -1,0 +1,117 @@
+{
+  "schema": "EngineeringValidationRecordManifest.v1",
+  "calculationId": "BOLT.PRELOAD_TORQUE.SHORT_FORM",
+  "title": "Bolt preload and short-form torque",
+  "testedRevision": "825da2ed3e933956b7d557c57643734826cd5571",
+  "status": "PASS",
+  "summary": {
+    "cases": 6,
+    "passedCases": 6,
+    "failedCases": 0,
+    "checks": 11,
+    "passedChecks": 11,
+    "byBasis": {
+      "PUBLISHED": {
+        "cases": 2,
+        "passed": 2,
+        "largestRelativeDeviation": 0.004975124378109435
+      },
+      "HAND": {
+        "cases": 1,
+        "passed": 1,
+        "largestRelativeDeviation": 5.709605627796719e-16
+      },
+      "REFUSAL": {
+        "cases": 3,
+        "passed": 3,
+        "largestRelativeDeviation": 0
+      }
+    },
+    "largestRelativeDeviation": {
+      "caseId": "PUB_NUREG_3_4_RATIO",
+      "label": "Preload / torque",
+      "deviation": -0.004975124378109435
+    }
+  },
+  "sources": [
+    {
+      "id": "sandia",
+      "label": "Brown et al., Guideline for Bolted Joint Design and Analysis: Version 1.0, SAND2008-0371 (2008), Table 4 and Appendix C",
+      "detail": "https://www.osti.gov/servlets/purl/929124. T = K d P, equation (1)."
+    },
+    {
+      "id": "nureg",
+      "label": "Yahr, Preloading of Bolted Connections in Nuclear Reactor Component Supports, NUREG/CR-3853, ORNL-6093 (1984), page 33",
+      "detail": "https://www.osti.gov/servlets/purl/6278683"
+    }
+  ],
+  "scope": {
+    "covered": [
+      "Preload from area, reference stress and share",
+      "Torque at the lowest, nominal and highest K",
+      "Bolt stress and its share of the reference stress"
+    ],
+    "outOfScope": [
+      "Nut factors: they are typed in. Published values scatter widely (0.158 to 0.267 for as-received steel), and so does the real preload.",
+      "Twist stress from tightening; see BOLT.STRENGTH.INSTALLATION_AXIAL_TORSION.",
+      "Whether the reference stress is a Code allowable."
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "PUB_SANDIA_5_8",
+      "label": "Sandia guideline example: 5/8-11 cap screw, 14,400 lbf preload",
+      "basis": "PUBLISHED",
+      "sourceId": "sandia",
+      "status": "PASS",
+      "record": "PUB_SANDIA_5_8.pdf",
+      "project": "PUB_SANDIA_5_8.project.json"
+    },
+    {
+      "caseId": "PUB_NUREG_3_4_RATIO",
+      "label": "NUREG/CR-3853: preload is about 6.7 T for a plain 3/4-10 bolt",
+      "basis": "PUBLISHED",
+      "sourceId": "nureg",
+      "status": "PASS",
+      "record": "PUB_NUREG_3_4_RATIO.pdf",
+      "project": "PUB_NUREG_3_4_RATIO.project.json"
+    },
+    {
+      "caseId": "HAND_K_RANGE",
+      "label": "Same 5/8-11 screw over the as-received nut factor range 0.158 to 0.267",
+      "basis": "HAND",
+      "sourceId": "sandia",
+      "status": "PASS",
+      "record": "HAND_K_RANGE.pdf",
+      "project": "HAND_K_RANGE.project.json"
+    },
+    {
+      "caseId": "REFUSE_NO_K",
+      "label": "Refusal: nut factor K left blank (no default)",
+      "basis": "REFUSAL",
+      "sourceId": "sandia",
+      "status": "PASS",
+      "record": "REFUSE_NO_K.pdf",
+      "project": "REFUSE_NO_K.project.json"
+    },
+    {
+      "caseId": "REFUSE_NO_FRACTION",
+      "label": "Refusal: preload share left blank (no default)",
+      "basis": "REFUSAL",
+      "sourceId": "sandia",
+      "status": "PASS",
+      "record": "REFUSE_NO_FRACTION.pdf",
+      "project": "REFUSE_NO_FRACTION.project.json"
+    },
+    {
+      "caseId": "REFUSE_K_ORDER",
+      "label": "Refusal: lowest K above the nominal K",
+      "basis": "REFUSAL",
+      "sourceId": "sandia",
+      "status": "PASS",
+      "record": "REFUSE_K_ORDER.pdf",
+      "project": "REFUSE_K_ORDER.project.json"
+    }
+  ],
+  "designAuthority": false
+}

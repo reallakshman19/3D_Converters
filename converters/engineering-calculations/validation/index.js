@@ -23,6 +23,11 @@ import { VIBRATION_MECHANICAL_VALIDATION_SUITE } from './suites/vibration-mechan
 import { VIBRATION_DEADLEG_VALIDATION_SUITE } from './suites/vibration-deadleg.js';
 import { PIPE_THERMOWELL_VALIDATION_SUITE } from './suites/pipe-thermowell.js';
 import { PIPE_THERMOWELL_STRESS_VALIDATION_SUITE } from './suites/pipe-thermowell-stress.js';
+import { PIPE_B313_THICKNESS_VALIDATION_SUITE } from './suites/pipe-b313-thickness.js';
+import { PIPE_B313_MATERIAL_DESIGN_VALIDATION_SUITE } from './suites/pipe-b313-material-design.js';
+import { BOLT_SHORT_FORM_VALIDATION_SUITE } from './suites/bolt-short-form.js';
+import { BOLT_DETAILED_FRICTION_VALIDATION_SUITE } from './suites/bolt-detailed-friction.js';
+import { BOLT_INSTALLATION_STRENGTH_VALIDATION_SUITE } from './suites/bolt-installation-strength.js';
 
 export { VALIDATION_BASIS_LABELS, VALIDATION_REPORT_VERSION, runValidationSuite } from './runner.js';
 
@@ -47,6 +52,11 @@ export const VALIDATION_SUITES = Object.freeze([
   VIBRATION_DEADLEG_VALIDATION_SUITE,
   PIPE_THERMOWELL_VALIDATION_SUITE,
   PIPE_THERMOWELL_STRESS_VALIDATION_SUITE,
+  PIPE_B313_THICKNESS_VALIDATION_SUITE,
+  PIPE_B313_MATERIAL_DESIGN_VALIDATION_SUITE,
+  BOLT_SHORT_FORM_VALIDATION_SUITE,
+  BOLT_DETAILED_FRICTION_VALIDATION_SUITE,
+  BOLT_INSTALLATION_STRENGTH_VALIDATION_SUITE,
 ]);
 
 // Benchmark fixtures live with the calculation tests; this resolves them from the served app root.

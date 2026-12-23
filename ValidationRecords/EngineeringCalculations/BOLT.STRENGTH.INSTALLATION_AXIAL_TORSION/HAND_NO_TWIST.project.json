@@ -1,0 +1,36 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "BOLT.STRENGTH.INSTALLATION_AXIAL_TORSION",
+  "caseId": "HAND_NO_TWIST",
+  "label": "Same bolt pulled by a tensioner: no thread torque",
+  "basis": "HAND",
+  "source": {
+    "label": "Rodabaugh and Moore, Evaluation of the Bolting and Flanges of ANSI B16.5 Flanged Joints, ORNL/Sub/2913-3 (1976), pages 32-35",
+    "detail": "https://www.osti.gov/servlets/purl/7246900. Equations (19) and (20).",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "preload": 264205.3972051636,
+      "tensileStressArea": 0.0009579938276687067,
+      "threadTorque": 0,
+      "stressSectionDiameter": 0.034925,
+      "referenceStress": 723949515.7826779
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Combined stress equals axial stress",
+      "unit": "psi",
+      "value": 40000,
+      "tolerance": 1e-9,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "825da2ed3e933956b7d557c57643734826cd5571",
+  "designAuthority": false
+}

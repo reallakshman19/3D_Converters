@@ -1,0 +1,66 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "BOLT.PRELOAD_TORQUE.SHORT_FORM",
+  "caseId": "HAND_K_RANGE",
+  "label": "Same 5/8-11 screw over the as-received nut factor range 0.158 to 0.267",
+  "basis": "HAND",
+  "source": {
+    "label": "Brown et al., Guideline for Bolted Joint Design and Analysis: Version 1.0, SAND2008-0371 (2008), Table 4 and Appendix C",
+    "detail": "https://www.osti.gov/servlets/purl/929124. T = K d P, equation (1).",
+    "url": null
+  },
+  "note": "F d = 14,400 x 0.625 = 9,000 in-lbf, times each K from the guideline's Table 4.",
+  "request": {
+    "inputs": {
+      "tensileStressArea": 0.00014580616,
+      "referenceStress": 689475729.3168361,
+      "preloadFraction": 0.6371681415929203,
+      "nominalDiameter": 0.015875,
+      "nutFactorMin": 0.158,
+      "nutFactor": 0.2,
+      "nutFactorMax": 0.267
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Lowest torque 0.158 x 9,000",
+      "unit": "in-lbf",
+      "value": 1422,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Nominal torque 0.200 x 9,000",
+      "unit": "in-lbf",
+      "value": 1800,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Highest torque 0.267 x 9,000",
+      "unit": "in-lbf",
+      "value": 2403,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Bolt stress 14,400 / 0.226",
+      "unit": "psi",
+      "value": 63716.814159292,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Share of the reference stress",
+      "unit": "",
+      "value": 0.63716814159292,
+      "tolerance": 1e-9,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "825da2ed3e933956b7d557c57643734826cd5571",
+  "designAuthority": false
+}

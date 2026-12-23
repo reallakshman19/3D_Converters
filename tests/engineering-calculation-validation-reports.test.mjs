@@ -42,6 +42,11 @@ const EXPECTED_CASES = Object.freeze({
   'VIB.DEADLEG.PULSATION': 21,
   'PIPE.THERMOWELL.SCOPE': 15,
   'PIPE.THERMOWELL.STRESS': 9,
+  'PIPE.B313.THICKNESS': 8,
+  'PIPE.B313.MATERIAL_DESIGN': 8,
+  'BOLT.PRELOAD_TORQUE.SHORT_FORM': 6,
+  'BOLT.TORQUE.DETAILED_FRICTION': 12,
+  'BOLT.STRENGTH.INSTALLATION_AXIAL_TORSION': 6,
 });
 
 test('each finished calc listed has exactly one registered, runnable validation suite', () => {
@@ -52,7 +57,7 @@ test('each finished calc listed has exactly one registered, runnable validation 
     assert.ok(available.has(suite.calculationId), `${suite.calculationId} must be runnable`);
     assert.ok(suite.sources.length > 0 && suite.scope.covered.length > 0 && suite.scope.outOfScope.length > 0, suite.calculationId);
   }
-  assert.equal(hasValidationReport('PIPE.B313.THICKNESS'), false);
+  assert.equal(hasValidationReport('ESTIMATION.WEIGHT.EMPIRICAL'), false);
 });
 
 for (const suite of VALIDATION_SUITES) {
