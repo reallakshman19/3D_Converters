@@ -1,5 +1,5 @@
 {
-  "lastId": 1598,
+  "lastId": 1599,
   "entries": [
     {
       "id": 1,
@@ -11396,6 +11396,13 @@
       "file": "tests/engineering-calculation-validation-reports.test.mjs",
       "context": "R6.4 thermowell stress checks (PTC 19.3 TW form)",
       "backupFile": "1587_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1599,
+      "timestamp": "2026-12-23 06:59:00",
+      "file": "converters/engineering-calculations/validation/analysis-formatter.js",
+      "context": "move thermowell analyzers to their own file (size limit)",
+      "backupFile": "1599_converters_engineering_calculations_validation_analysis_formatter_js.bak"
     }
   ]
 }
