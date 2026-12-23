@@ -1,0 +1,20 @@
+schema: AgentClaim.v1
+repository: reallakshman19/3D_Converters
+pr_or_wip: PR545
+claim_state: DRAFT
+claim_modes: [IMPLEMENTATION, VALIDATION]
+authority_domains: [XML_CII_2019_STANDALONE]
+protected: [SOURCE_INPUTS, TOPOFIX_COMMIT, MERGE_OWNER_ONLY]
+files:
+  exact:
+    - tests/xml-cii-original-spans-browser.py
+    - tests/xml-cii-original-spans.test.mjs
+    - tests/xml-cii-v045-plain-pipe-switch.test.mjs
+    - v045/converters/scripts/cii2019_plain_pipe.py
+    - v045/converters/xml-cii-2019-standalone/engine.js
+    - v045/converters/xml-cii2019-core/run-weight-ends.js
+    - v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-output-run.js
+    - v045/tabs/xml-cii-2019-standalone/xml-cii-input-variants.js
+    - v045/tabs/xml-cii-2019-standalone/xml-cii-plain-pipe.js
+    - v045/tabs/xml-cii-2019-standalone/xml-cii-run-parity-evidence.js
+    - v045/tabs/xml-cii-2019-standalone/xml-cii-standalone-run-parity.js

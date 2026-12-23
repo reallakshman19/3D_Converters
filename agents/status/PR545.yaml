@@ -1,0 +1,12 @@
+schema: AgentPrStatus.v1
+repository: reallakshman19/3D_Converters
+pr_or_wip: PR545
+branch: codex/protect-original-rigid-spans
+mission: Preserve original rigid component evidence and keep plain pipe as pipe
+criticality: ENGINEERING_CRITICAL
+main_head_last_checked: bb18fef64d0fcfc74162de76717c24cbaccc8153
+current_stage: DRAFT
+report_path: agents/PR545_workreport.md
+highest_risk: Unverified masses and placeholder walls require engineering review before use
+exact_next_action: Keep unmerged and review warning evidence
+native_pr_state_authority: https://github.com/reallakshman19/3D_Converters/pull/545
