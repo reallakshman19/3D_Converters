@@ -129,7 +129,23 @@ function renderArtifacts(parent, state, report) {
     btn.dataset.action = row.downloadAction || `download-${row.kind}`;
     buttonsDiv.appendChild(btn);
   }
-  panel.appendChild(buttonsDiv);
+  const iso = button('download-uxml', 'Download UXML', !state.result?.ciiText);
+  iso.title = 'Open this .uxml file in PipeComponentData → 3D Iso Draw → UXML import';
+  const status = createElement('details');
+  iso.addEventListener('click', async () => {
+    status.replaceChildren();
+    try {
+      const { buildIsoDrawDownload } = await import('../xml-cii-iso-download.js');
+      const file = buildIsoDrawDownload(state.result);
+      downloadTextFile(file.name, file.text, 'application/xml;charset=utf-8');
+      status.append(createElement('summary', '3D Iso Draw · ' + file.axes + ' axes · ' + file.warnings.length + ' warnings'));
+      for (const row of file.warnings) status.append(createElement('div', row.message));
+    } catch (error) {
+      status.append(createElement('summary', 'UXML export warning — ' + error.message));
+    }
+  });
+  buttonsDiv.appendChild(iso);
+  panel.append(buttonsDiv, status);
   renderAdaptedCiiPreviewCanvas(panel, state, report);
 }
 
@@ -251,6 +267,8 @@ function renderRunOptions(parent, stateRef, state, render) {
   coordsSelect.addEventListener('change', (e) => { stateRef.current = updateWorkflowOptions(stateRef.current, { coordsMode: e.target.value }); if (typeof render === 'function') render(); });
   coordsLabel.appendChild(coordsSelect);
   optGrid.append(coordsLabel, optionCheckbox('createEnrichedXml', 'Create enriched XML before CII', !!state.options?.createEnrichedXml, stateRef, render), optionCheckbox('kgToNewton', 'kg -> N weight conversion (x10)', state.options?.kgToNewton !== false, stateRef, render));
+  if (actualSourceKind(state) === 'xml') optGrid.append(optionCheckbox('numberInteriorSupports',
+    'Split straight pipe at verified interior ATTA stations (uses configured restraints)', state.options?.numberInteriorSupports === true, stateRef, render));
   if (actualSourceKind(state) === 'xml') optGrid.append(optionCheckbox('recoverVerifiedWeights',
     'Recover rigid weights from verified staged spans (restore verified terminal gasket faces and reducer inlets)', state.options?.recoverVerifiedWeights !== false, stateRef, render));
   optCard.appendChild(optGrid);

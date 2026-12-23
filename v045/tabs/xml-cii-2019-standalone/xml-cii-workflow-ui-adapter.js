@@ -57,6 +57,7 @@ function enrichSupportConfigJson(state, branchScope = null) {
     config.weight.masterRows = weightMasterRows;
   }
   if (branchScope?.manifest) config.branchSelection = branchScope.manifest;
+  config.numberInteriorSupports = state.options?.numberInteriorSupports === true && !state.options?.useTopoFixForCii;
   config.recoverVerifiedWeights = state.options?.recoverVerifiedWeights !== false;
   return JSON.stringify(config, null, 2);
 }

@@ -50,7 +50,23 @@ with sync_playwright() as p:
   expected=page.evaluate('ref.current.result.ciiText').encode()
   assert b'#$ ELEMENTS' in expected
 
+  import xml.etree.ElementTree as ET
+  with page.expect_download() as iso:
+   page.locator('[data-action=download-uxml]').click()
+  assert iso.value.suggested_filename.endswith('.uxml')
+  root=ET.fromstring(iso.value.path().read_bytes())
+  assert root.attrib['schemaVersion']=='uxml-topology-v1'
+  assert json.loads(root.find('Header').attrib['data'])['axes']['stored']['up']=='+Z'
+  assert len(root.findall('Segments/Item'))>0
   if case=='verified':
+   raw=[json.loads(x.attrib['data'])['rawAttributes'] for x in root.findall('Components/Item')]
+   assert sum('XML-RESTORED-BOUNDARY' in x for x in raw)==4
+   assert sum('XML-COMPONENT-REF' in x for x in raw)==27
+   assert abs(sum(x.get('PIPETOOLS-COMPONENT-MASS-KG',0) for x in raw)-1418.2)<1e-6
+   losses=[json.loads(x.attrib['data']) for x in root.findall('LossContract/Item')]
+   assert len(losses)==4 and all(not x['written'] for x in losses)
+   assert abs(sum(x['kg'] for x in losses)-51.6)<1e-6
+   assert all(x['review']['stagedWeights']['PSIWEIGHT']=='0kg' for x in losses)
    with page.expect_download() as dl:
     page.locator('[data-action=download-weight-assignments]').click()
    evidence=json.loads(dl.value.path().read_bytes())
@@ -69,7 +85,8 @@ with sync_playwright() as p:
    reviews=page.evaluate('ref.current.result.restraintAudit.coverage.sources.filter(s=>s.review).map(s=>s.review)')
    assert sum(r['classification']=='coincident-group' for r in reviews)==25
    assert sum(r['classification']=='pipeline-location' for r in reviews)==6
-   assert page.evaluate('ref.current.result.restraintAudit.summary.provenanceGaps')==6
+   assert page.evaluate('ref.current.result.restraintAudit.summary.provenanceGaps')==0
+   assert page.evaluate("ref.current.result.restraintAudit.records.filter(r=>r.source.kind==='original-xml-completed').length")==6
    assert page.evaluate('ref.current.result.restraintAudit.coverage.summary.failed')==0
    assert page.evaluate('ref.current.result.restraintAudit.summary.failed')==0
   if case=='disabled':

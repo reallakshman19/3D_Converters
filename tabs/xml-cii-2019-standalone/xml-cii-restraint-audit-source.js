@@ -167,6 +167,23 @@ export function restraintAuditTarget(record,{nativeXmlText,finalizedGeometry,par
     const pos=point(target.position);
     const exact=n=>n&&pos&&point(field(n,'Position'))?.every((x,k)=>x===pos[k]);
     const id=n=>field(n,'NodeNumber'), kind=n=>field(n,'ComponentType');
+    const next=nodes[i+1];
+    if(exact(at)&&id(at)==='-2'&&kind(at)==='ATTA'&&prev&&next&&
+        target.componentRefNo&&field(at,'ComponentRefNo')===target.componentRefNo) {
+      const station=String(Math.floor((Number(id(prev))+Number(id(next)))/2));
+      const delta=(a,b)=>{
+        const x=point(field(a,'Position')),y=point(field(b,'Position'));
+        return x&&y?[y[0]-x[0],y[2]-x[2],x[1]-y[1]]:null;
+      };
+      const agrees=(e,d)=>d&&d.every((v,i)=>Math.abs(e.displacement?.[i]-v)<1e-6);
+      const edges=parsed.elements.filter(e=>e.branch===target.branch);
+      const incoming=edges.filter(e=>e.from===id(prev)&&e.to===station&&agrees(e,delta(prev,at)));
+      const outgoing=edges.filter(e=>e.from===station&&e.to===id(next)&&agrees(e,delta(at,next)));
+      if(Number(id(prev))>0&&Number(id(prev))<Number(station)&&Number(station)<Number(id(next))&&
+          incoming.length===1&&outgoing.length===1&&referenced(station)&&
+          !cache.branches.some(b=>children(b,'Node').some(n=>id(n)===station)))
+        return {status:'BOUND',node:station,method:'interior-split-vectors',sourceNode:target.nodeNumber};
+    }
     if(exact(at)&&id(at)===target.nodeNumber&&kind(at)==='ATTA'&&exact(prev)) {
       if(bend&&kind(prev)==='ELBO'&&field(prev,'Endpoint')==='2'&&Number(id(prev))<0&&
           kind(bend)==='ELBO'&&Number(id(bend))>0&&

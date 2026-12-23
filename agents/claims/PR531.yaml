@@ -7,7 +7,11 @@ authority_domains: [XML_CII_2019_STANDALONE]
 protected: [SOURCE_INPUTS, TOPOFIX_COMMIT, MERGE_OWNER_ONLY]
 files:
   exact:
+    - converters/uxml-cii/cii-exchange-fields.js
+    - converters/uxml-cii/cii-to-uxml.js
     - converters/xml-cii-2019-standalone/engine.js
+    - docs/converters/uxml-cii/cii-exchange-fields.js
+    - docs/converters/uxml-cii/cii-to-uxml.js
     - docs/converters/xml-cii-2019-standalone/engine.js
     - docs/tabs/model-converters-tab.js
     - docs/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-propagation-proof.mjs
@@ -23,6 +27,7 @@ files:
     - tabs/xml-cii-2019-standalone/xml-cii-active-restraint-journal.js
     - tabs/xml-cii-2019-standalone/xml-cii-restraint-audit-source.js
     - tabs/xml-cii-2019-standalone/xml-cii-restraint-audit-verify.js
+    - tests/xml-cii-iso-draw-readback.mjs
     - tests/xml-cii-v045-download-browser.py
     - tests/xml-cii-v045-unmarked-weights.test.py
     - tests/xml-cii-v045-weight-custody.test.mjs
@@ -42,6 +47,7 @@ files:
     - v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-run-workflow-mode-a-fast.js
     - v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-run-workflow.js
     - v045/tabs/xml-cii-2019-standalone/xml-cii-input-variants.js
+    - v045/tabs/xml-cii-2019-standalone/xml-cii-iso-download.js
     - v045/tabs/xml-cii-2019-standalone/xml-cii-omission-review.js
     - v045/tabs/xml-cii-2019-standalone/xml-cii-output-run-readiness.js
     - v045/tabs/xml-cii-2019-standalone/xml-cii-run-parity-evidence.js

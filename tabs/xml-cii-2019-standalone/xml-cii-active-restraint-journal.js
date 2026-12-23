@@ -99,13 +99,24 @@ function record(journal,row,original,after,ordinal,used) {
   const before=original?.restraints[beforeOrdinal]||null;
   const selected=origin(journal,row,after,ordinal),member=selected?.contributor;
   const policy=selected?.event?.policy;
-  const source=preserved?{kind:'original-xml',restraintOrdinal:beforeOrdinal}:
+  // A parent pass may complete blank numeric fields without changing
+  // a unique original restraint type. Keep each field's actual authority.
+  const event=selected?.event;
+  const inherited=!preserved && before?.Type && before.Type===after.Type &&
+    selected?.stage==='parent-enrichment' && event?.method==='unmatched' &&
+    event.entries?.[ordinal]?.fromExistingRestraint===true &&
+    original.restraints.filter(r=>r.Type===before.Type).length===1 &&
+    equal(event.before?.restraints?.[ordinal],before) &&
+    fields.every(name=>!before[name] || before[name]===after[name]);
+  const source=inherited?{kind:'original-xml-completed',restraintOrdinal:beforeOrdinal}:
+    preserved?{kind:'original-xml',restraintOrdinal:beforeOrdinal}:
     policy?.authority==='component-default-rest'?{kind:'config-default',corroboratingMembers:selected.event.sources}:
     policy?.authority==='staged-json-rest'&&selected.event.sources.length?
       {kind:'staged-json-group',members:selected.event.sources}:
     member?{kind:'staged-json',member:{path:member.path,name:member.name,fields:member.fields}}:
     {kind:selected?.stage==='atta-default'?'config-default':'pipeline-stage'};
-  const decision=preserved?{source:'original-xml',rule:{id:'preserve-original-xml'}}:
+  const decision=inherited?{source:'original-xml',rule:{id:'complete-existing-restraint-fields'}}:
+    preserved?{source:'original-xml',rule:{id:'preserve-original-xml'}}:
     policy?{source:policy.authority,rule:{id:'decideMissingStagedRestRestraint',reason:policy.reason,
       observedSupportTypes:policy.supportTypes},inputs:selected.event.policyInputs}:
     member?.decision||{source:selected?.stage||'unresolved',rule:{id:selected?.stage||'unresolved'}};
@@ -115,7 +126,7 @@ function record(journal,row,original,after,ordinal,used) {
     identity:original?'EXACT_ORIGINAL_IDENTITY':'NO_UNIQUE_ORIGINAL_IDENTITY',
     trace:selected?{stage:selected.stage,event:selected.event||null,details:selected.details}:null,
     fields:fields.map(name=>({name,before:before?.[name]??null,after:after[name],
-      evidence:fieldEvidence(name,before,preserved,selected,decision,member,ordinal)}))};
+      evidence:fieldEvidence(name,before,preserved||(inherited&&!!before[name]),selected,decision,member,ordinal)}))};
 }
 
 function fieldEvidence(name,before,preserved,selected,decision,member,ordinal) {

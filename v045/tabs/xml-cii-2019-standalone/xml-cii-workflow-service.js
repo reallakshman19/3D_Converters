@@ -126,7 +126,8 @@ async function runWorkflow(job, runtime) {
     if (factedJob.options.outputMode === 'enriched-only') return normalizeWorkflowResult(finalEnrichedResult);
     const engineJob = { ...factedJob, sourceText: sif.text, sourceName: enrichedResult.enrichedName, options: { ...factedJob.options, outputMode: 'cii-only' } };
     const engineResult = await runXmlCii2019StandaloneEngineJob(engineJob, runtime);
-    return mergeInputXmlEngineResult(finalEnrichedResult, engineResult, factedJob.options.outputMode);
+    return { ...mergeInputXmlEngineResult(finalEnrichedResult, engineResult, factedJob.options.outputMode),
+      isoWeightScale: factedJob.options?.kgToNewton === false ? 1 : 10 };
   }
 
   const parityRunner = typeof runtime.runParityEnricher === 'function'
@@ -203,6 +204,7 @@ async function runWorkflow(job, runtime) {
   }
   if (Array.isArray(result?.logs) && parity.logs.length) result.logs = [...parity.logs, ...result.logs];
   const normalized = normalizeXmlEngineResult(result);
+  normalized.isoWeightScale = factedJob.options?.kgToNewton === false ? 1 : 10;
   normalized.restraintAudit=await captureActiveRestraintAudit(parity.restraintAuditJournal,normalized);
   // Non-published, run-pinned review evidence: exact XML handed to the engine,
   // effective weight master, staged context and weight unit scale. The final CII

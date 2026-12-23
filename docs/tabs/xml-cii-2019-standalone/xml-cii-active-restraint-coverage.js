@@ -77,12 +77,13 @@ function classifyUnqualified(sources,records) {
     const unique=REF&&sources.filter(s=>s.fields.REF===REF).length===1;
     const matches=valid&&unique?records.filter(r=>{
       const t=r.originalTarget;
-      return r.source?.kind==='pipeline-stage'&&t?.componentRefNo===REF&&t.branch&&
+      return ['pipeline-stage','original-xml-completed'].includes(r.source?.kind)&&t?.componentRefNo===REF&&t.branch&&
         (OWNER===t.branch||OWNER.startsWith(t.branch+'/'))&&
         same(p,text(t.position).split(/\s+/).map(Number));
     }):[];
     row.review={classification:matches.length===1?'pipeline-location':peers.length?'coincident-group':'unresolved',
       peerPaths:peers.map(s=>s.path),pipelineRecordIds:matches.map(r=>r.id),
+      restraintOrigins:matches.map(r=>r.source.kind),
       reason:'No qualified support type. Location alone cannot authorize a restraint.'};
   }
 }

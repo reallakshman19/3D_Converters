@@ -80,8 +80,10 @@ export function parseCiiEngineeringFields(text) {
     if (!Number.isSafeInteger(from) || !Number.isSafeInteger(to)) {
       throw new Error('CII_NODE_NUMBER_INVALID');
     }
+    let displacement;
+    try { displacement=fields(block[0]).slice(2,5).map(Number); } catch { /* no station proof */ }
     elements.push({
-      index: i / 15 + 1, branch: branch[1], from: String(from), to: String(to),
+      displacement, index: i / 15 + 1, branch: branch[1], from: String(from), to: String(to),
       wallThickness: Number(r2[0]), corrosion: Number(r2[2]),
       t1: Number(r2[3]), t2: Number(r2[4]), t3: Number(r2[5]),
       p1: Number(r4[0]), density: Number(r6[1]), rigidPointer,

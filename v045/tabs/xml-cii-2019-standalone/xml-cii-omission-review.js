@@ -60,7 +60,14 @@ export function omissionReview(logs, lost, stagedText, sourceRows = [], assignme
     const nearby = assignments.filter(a => a.verified && a.branch === row.branch && same(a.spanEnd, row.position));
     const owned = nearby.filter(a => a.stagedOwner && a.stagedOwner === row.stagedOwner);
     const candidate = owned.length === 1 ? owned[0] : null;
+    const attrs = refs.get(row.reference);
+    // Keep staged zeros separate from the positive source XML. Never
+    // distribute a coincident mass along the neighbouring rigid body.
+    const stagedWeights = Object.fromEntries(['CMPWEIGHTDRY', 'PSIWEIGHT', 'WEIGHT']
+      .filter(k=>Object.hasOwn(attrs,k)).map(k=>[k,attrs[k]]));
     row.pointReview = {
+      sourceKg: row.weight, stagedWeights, componentName: attrs.NAME, description: attrs.DTXR,
+      catalogueReference: attrs['MESC OF SPREF'],
       status: candidate ? 'same-owner-endpoint' : nearby.length && !owned.length ? 'different-owner' : 'unresolved',
       node: candidate?.toNode ?? null, incomingElement: candidate?.element ?? null,
       written: false, reason: 'No finite span. Confirm point load and attachment before analysis.'

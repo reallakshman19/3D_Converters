@@ -184,6 +184,54 @@ def install_runtime_custody_patch() -> None:
     base._build_bend_payload = _runtime_bend_payload  # type: ignore[assignment]
 
 
+def _number_interior_supports(source):
+    """Only an explicit prepared restraint on an exact, unchanged straight section.
+    Preserve source ordinals. Use a vacant ID inside the bounding node interval.
+    """
+    tree = base._xml_tree(source)
+    root = tree.getroot()
+    ns = base._namespace(root.tag)
+    read = lambda row, key: base._child_text(row, ns, key)
+    numbers = {int(n.text) for n in root.iter() if n.tag.split('}')[-1].endswith('NodeNumber')
+               and (n.text or '').strip().isdigit()}
+    groups = [branch.findall(base._q(ns, 'Node')) for branch in root.iter(base._q(ns, 'Branch'))]
+    positions = Counter(read(n, 'Position') for group in groups for n in group)
+    for group in groups:
+        for a, n, b in zip(group, group[1:], group[2:]):
+            if read(n, 'ComponentType') != 'ATTA' or read(n, 'NodeNumber') != '-2':
+                continue
+            try:
+                if not base._parse_restraints(n, ns) or not read(n, 'ComponentRefNo'):
+                    continue
+                if any(read(row, 'ComponentType') not in ('PIPE', 'ATTA') or
+                       any(float(read(row, key) or 0) != 0 for key in ('Weight', 'Rigid', 'BendRadius'))
+                       for row in (a, n, b)):
+                    continue
+                if any(len({read(row, key) for row in (a, n, b)}) != 1
+                       for key in ('OutsideDiameter', 'WallThickness', 'MaterialCode', 'PipingClass')):
+                    continue
+                if any(not float(read(n, key)) > 0 for key in ('OutsideDiameter', 'WallThickness')):
+                    continue
+                lo, hi = int(read(a, 'NodeNumber')), int(read(b, 'NodeNumber'))
+                num = (lo + hi) // 2
+                if not (0 < lo < num < hi) or num in numbers or positions[read(n, 'Position')] != 1:
+                    continue
+                x, y, z = [base._parse_position(read(row, 'Position')) for row in (a, n, b)]
+                lengths = [math.dist(x,y), math.dist(y,z)]
+                if min(lengths) <= base.SHORT_ELEMENT_LENGTH_DROP_THRESHOLD_MM:
+                    continue
+                if not math.isclose(sum(lengths), math.dist(x,z), rel_tol=0, abs_tol=1e-9):
+                    continue
+                if not math.isclose(float(read(n,'ElementLengthMm')), lengths[0], rel_tol=0, abs_tol=1e-6):
+                    continue
+                n.find(base._q(ns,'NodeNumber')).text = str(num)
+                numbers.add(num)
+                print(f"INTERIOR_SUPPORT_PLACED {read(n,'ComponentRefNo')} -2 -> {num} between {lo} and {hi}")
+            except (TypeError, ValueError, OverflowError):
+                continue
+    return tree
+
+
 def main() -> None:
     global _PUBLISH_BEND_RADIUS_1_5D
 
@@ -231,6 +279,12 @@ def main() -> None:
             file=sys.stderr,
         )
 
+    if support_config.get("numberInteriorSupports") is True:
+        if args.input_uxml:
+            before_split = uxml_tree.values_by_uid(input_xml)
+        input_xml = _number_interior_supports(input_xml)
+        if args.input_uxml:
+            uxml_changes += uxml_tree.changes(before_split, uxml_tree.values_by_uid(input_xml), "engine:interior-support")
     tee_desc_by_node = direction._tee_description_by_node(input_xml)
     insulation_density_map = patched._branch_insulation_density_map(input_xml)
     hydro_pressure_map = patched._branch_hydro_pressure_map(input_xml)
