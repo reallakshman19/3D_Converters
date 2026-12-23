@@ -10,7 +10,6 @@ const POPUP_ROW='[data-mode-a-rigid-review-row]';
 const CII_BUTTON='[data-action="download-cii"]:enabled';
 const ELEMENT_LINES=15; // lines per element in the CII 2019 ELEMENTS section
 const CII_UNITS_PER_KG=10; // the Run page's own "kg -> N weight conversion (x10)", asserted to be on
-const WEIGHTED_TYPES=['RIGID','FLAN','VALV','INST'];
 const LONG_MS=600000; // a wait limit: with masters and staged JSON the conversion alone took 186 s locally
 
 function elementLines(ciiText){
@@ -133,20 +132,17 @@ export function rigidsByPart(ciiText){
 }
 
 /**
- * Parts skipped as 0 kg must be 0 kg in the CII. Where the part keeps its source node number that is checked part by
- * part. The app renumbers the others, so for them the count is checked: no more weighted rigids than the source has
- * weight-bearing parts that the review never asked about.
+ * Every part the Run weighs is asked about and every row but the typed one was skipped, so no other CII rigid may have a
+ * weight. Where a skipped part keeps its source node number it is also found by that number; the app renumbers the others.
  */
-export function assertSkippedStayZero(ciiText,xmlText,{keys,typedKey}){
+export function assertSkippedStayZero(ciiText,{keys,typedKey}){
   const skipped=new Set(keys.filter(key=>key!==typedKey)),rigids=rigidsByPart(ciiText);
   const checked=rigids.filter(rigid=>skipped.has(rigid.key));
   assert.ok(checked.length>0,'no CII rigid ends at a skipped part, so the skips cannot be checked');
   assert.deepEqual(checked.filter(rigid=>rigid.kg!==0),[],'parts skipped as 0 kg have a weight in the CII');
-  const parts=new Set(readSourceNodes(xmlText).filter(node=>WEIGHTED_TYPES.includes(node.type)).map(node=>node.branch+'|'+node.ref));
-  const notAsked=parts.size-keys.length;
-  const others=rigids.filter(rigid=>!skipped.has(rigid.key)&&rigid.key!==typedKey&&rigid.kg>0).length;
-  assert.ok(others<=notAsked,others+' other rigids have a weight, but only '+notAsked+' parts were never asked about');
-  return {skippedCheckedByNumber:checked.length,weightedNotAskedAbout:others,notAsked};
+  const others=rigids.filter(rigid=>!skipped.has(rigid.key)&&rigid.key!==typedKey&&rigid.kg>0);
+  assert.deepEqual(others,[],'rigids with a weight that the weight review never asked about');
+  return {skippedCheckedByNumber:checked.length,weightedNotAskedAbout:others.length};
 }
 
 /** How many rigids carry the typed weight; it must be exactly one. */

@@ -223,7 +223,7 @@ try{
   assert.deepEqual(syntax.errors,[]);
   const weights=checkCiiAgainstSource(cii.toString('utf8'),x.toString('utf8'));
   assertTypedWeightOnce(weights,TYPED_KG);
-  const skips=assertSkippedStayZero(cii.toString('utf8'),x.toString('utf8'),answers);
+  const skips=assertSkippedStayZero(cii.toString('utf8'),answers);
   record.stages.conversion.rigids={total:weights.length,weighted:weights.filter(value=>value>0).length,
     typed:1,skippedInReview:reviews.asked-1,...skips};
   // Preserve this test CII only as a test file, never as an engineering

@@ -58,5 +58,5 @@ export function keepSkippedWeightsAtZero(result, parts) {
 function skippedWeightDiagnostic(count) {
   if (!count) return null;
   return { type: 'rigid-weight-skip-kept', severity: 'info', count,
-    message: `${count} node(s) of parts skipped as 0 kg in the weight review stay 0 kg; their automatic weight match was not used.` };
+    message: `${count} node(s) take no automatic weight, because the weight review answers their part (0 kg, or a weight typed for its other end).` };
 }
