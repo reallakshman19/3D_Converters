@@ -37,7 +37,7 @@ Such a weight is named in the Run log and does not stop the CII, only when all o
 
 ## Other open work
 
-- PR 531 (draft, another agent) turns the same refusal into a warning. It changes four of the same files: COORDINATION_REQUIRED. A trial merge with its head e845c7a has no conflict, and `enriched` gives the same CII there. In `tests/xml-cii-v045-connection-weights.test.mjs` the "still refused" checks of the start connection then need PR 531's warning text instead. This PR says which weights are not lost, PR 531 what happens to lost ones.
+- PR 531 (draft, another agent) turns the same refusal into a warning. It changes four of the same files: COORDINATION_REQUIRED. A trial merge with its head e845c7a has no conflict, and the `enriched` test passes there. In `tests/xml-cii-v045-connection-weights.test.mjs` the "still refused" checks of the start connection then need PR 531's warning text instead. This PR says which weights are not lost, PR 531 what happens to lost ones.
 
 ## Found, not changed
 
