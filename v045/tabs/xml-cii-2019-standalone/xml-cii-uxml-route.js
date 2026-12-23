@@ -28,6 +28,7 @@ import { changeList } from '../../../vendor/uxml-v2/supports/ChangeList.js';
 import { noteLockStage } from '../../../vendor/uxml-v2/transfer/TransferStage.js';
 import { noteFromLocks, readTransferNote, withTransferNote, withoutTransferNote } from '../../../vendor/uxml-v2/transfer/TransferNote.js';
 import { ENGINE_SHORT_DROP_MM, topologyTolerances } from './ui-adapted/xml-cii-topology-tolerances.js';
+import { applyFlangeWeights } from './xml-cii-weight-custody.js';
 import { parsePlainXml, serializePlainXml } from '../../../vendor/uxml-v2/supports/PlainDom.js';
 /** The document's XML laid out as today's supports stage writes it (SupportsAsChanges.js engineXml), note taken out. */
 const asToday = (xmlText) => serializePlainXml(parsePlainXml(withoutTransferNote(xmlText)));
@@ -189,17 +190,21 @@ function stageOp({ before, ...op }) {
  */
 function dropAndJoinUnder(under, settings) {
   try {
-    const named = dropAndJoin(under.uxml, settings);
+    // The Owner's flange weight rules first (17 Nov): a weight on a node the drop removes goes on its flange.
+    const flange = applyFlangeWeights(under.uxml, settings);
+    const joined = dropAndJoin(flange.uxml, settings);
+    const named = flange.delta ? { ...joined, deltas: [flange.delta, ...joined.deltas] } : joined;
     let engineUxml = under.engineUxml;
     if (engineUxml.revision.id === under.uxml.revision.id) engineUxml = named.uxml;
     else {
       for (const d of named.deltas) {
         const stage = { id: d.stage, rulesVersion: d.rulesVersion, reads: ['topology', 'names', 'supports'],
-          writes: ['topology', 'names', 'supports'], run: () => ({ ops: d.ops.map(stageOp) }) };
+          writes: ['topology', 'names', 'supports', 'engineering'], run: () => ({ ops: d.ops.map(stageOp) }) };
         engineUxml = runStage(stage, engineUxml).uxml;
       }
     }
-    const record = { made: true, settings, dropped: named.dropped, joined: named.joined, listed: named.listed };
+    const record = { made: true, settings, dropped: named.dropped, joined: named.joined, listed: named.listed,
+      ...(flange.moved.length ? { flangeWeights: flange.moved } : {}) };
     // Nothing to drop or join: the documents stay as they were (a stage with no ops still makes a new revision, which
     // no recorded step would lead to). Otherwise every step is kept, also one with no ops, so each starts where the
     // one before ended.
@@ -514,6 +519,8 @@ export async function enrichStandaloneXmlForUxmlRoute(job, extraOptions = {}) {
   }
   const supportWarnings = stageSupportWarnings(stage);
   out.diagnostics.push(...supportWarnings.warnings);
+  // Component weights: the XML before the drop and join (the supports step can add weights), for the weight check.
+  out.weightCustody = { beforeDrop: stage.preTopology?.xmlText || null, moved: stage.changes?.topology?.flangeWeights || [] };
   // Support locks in step 10 (Owner 18 Nov): the stage's own line for nodes that keep their transferred supports.
   const keptSupports = stage.changes?.made ? keptSupportsDiagnostics(stage.changes)
     : (stage.result?.diagnostics || []).filter((d) => d?.type === 'transfer-supports');

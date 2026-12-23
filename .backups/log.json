@@ -1,5 +1,5 @@
 {
-  "lastId": 1548,
+  "lastId": 1555,
   "entries": [
     {
       "id": 1,
@@ -10899,6 +10899,55 @@
       "file": "scripts/xml-cii-229-four-real-masters-existing-workflow-browser.mjs",
       "context": "Before moving Weight Match checks to the v0.45 page",
       "backupFile": "1533_scripts_xml_cii_229_four_real_masters_existing_workflow_browser_mjs.bak"
+    },
+    {
+      "id": 1549,
+      "timestamp": "2026-12-22 23:38:44",
+      "file": "v045/converters/scripts/xml_to_cii2019.py",
+      "context": "before the CII weight fix (branch starts and weight guard)",
+      "backupFile": "1549_v045_converters_scripts_xml_to_cii2019_py.bak"
+    },
+    {
+      "id": 1550,
+      "timestamp": "2026-12-22 23:38:44",
+      "file": "v045/converters/scripts/xml_to_cii2019_runtime_custody.py",
+      "context": "before the CII weight fix (branch starts and weight guard)",
+      "backupFile": "1550_v045_converters_scripts_xml_to_cii2019_runtime_custody_py.bak"
+    },
+    {
+      "id": 1551,
+      "timestamp": "2026-12-22 23:38:44",
+      "file": "v045/converters/scripts/uxml_tree.py",
+      "context": "before the CII weight fix (branch starts and weight guard)",
+      "backupFile": "1551_v045_converters_scripts_uxml_tree_py.bak"
+    },
+    {
+      "id": 1552,
+      "timestamp": "2026-12-22 23:38:44",
+      "file": "v045/converters/xml-cii-2019-standalone/engine.js",
+      "context": "before the CII weight fix (branch starts and weight guard)",
+      "backupFile": "1552_v045_converters_xml_cii_2019_standalone_engine_js.bak"
+    },
+    {
+      "id": 1553,
+      "timestamp": "2026-12-22 23:38:44",
+      "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-route.js",
+      "context": "before the CII weight fix (branch starts and weight guard)",
+      "backupFile": "1553_v045_tabs_xml_cii_2019_standalone_xml_cii_uxml_route_js.bak"
+    },
+    {
+      "id": 1554,
+      "timestamp": "2026-12-22 23:38:44",
+      "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-workflow-service.js",
+      "context": "before the CII weight fix (branch starts and weight guard)",
+      "backupFile": "1554_v045_tabs_xml_cii_2019_standalone_xml_cii_workflow_service_js.bak"
+    },
+    {
+      "id": 1555,
+      "timestamp": "2026-12-23 00:23:29",
+      "file": "v045/roundtrip_foundation/lineage.py",
+      "context": "CII weight fix: lineage follows the branch-start node",
+      "backupFile": "1555_v045_roundtrip_foundation_lineage_py.bak"
     }
   ]
 }
