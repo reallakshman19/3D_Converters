@@ -74,6 +74,21 @@ def inventory_xml(xml: bytes, source_sha: str, *, stage="ENGINE_INPUT_XML"):
             })
     return result, len(branches)
 
+def blind_in_element(originals, source_from, source_to):
+    """The weighted blind flange (FBLI) without the Rigid mark that lies in the element between two source nodes, or None.
+    The writer puts its weight on that element (cii2019_weight_check.py, Owner 23 Dec 2026)."""
+    first = source_from["nodeOrdinal"] if source_from["branchOrdinal"] == source_to["branchOrdinal"] else 0
+    found = [n for n in originals if n["branchOrdinal"] == source_to["branchOrdinal"]
+             and first <= n["nodeOrdinal"] <= source_to["nodeOrdinal"]
+             and n["componentType"] == "FBLI" and n["fields"]["Rigid"] != "2" and _kg(n) > 0]
+    return found[0] if len(found) == 1 else None
+
+def _kg(node):
+    try:
+        return float(node["fields"]["Weight"] or 0)
+    except ValueError:
+        return math.nan
+
 def stable_match(a, b):
     # Original *node* identity must not require a physical ComponentRefNo.
     # Stable ordinal + exact branch, position, type and same (possibly empty)
@@ -566,8 +581,16 @@ def build_lineage_ledger(*, conversion_snapshot, engine_input_xml: bytes,
         owner = (source_to if source_to["fields"]["Rigid"] == "2" else None)
         if owner is None and source_from["fields"]["Rigid"] == "2" and source_to["componentType"] == "FLAN":
             owner = source_to
+        scale = float(conversion_snapshot["configuration"]["weightScale"])
+        blind = blind_in_element(originals, source_from, source_to)
+        if blind and abs(_kg(blind) * scale - aux["weight"]) <= 1e-5:
+            owner = blind
         if owner is None:
             aux["ownershipStatus"] = "CONFLICT"
+        elif blind and owner is not blind and abs((_kg(blind) + _kg(owner)) * scale - aux["weight"]) <= 1e-5:
+            aux["ownershipStatus"] = "AMBIGUOUS"
+            aux["reason"] = ("Two components in one element: RIGID is the sum of the source weights of blind flange "
+                             f"{blind['componentRefNo'] or blind['identity']} and {owner['componentRefNo'] or owner['identity']}")
         else:
             cref = owner["componentRefNo"]
             other_nodes = component_to_all_nodes.get(cref, []) if cref else []
@@ -577,7 +600,6 @@ def build_lineage_ledger(*, conversion_snapshot, engine_input_xml: bytes,
             aux["writerWeightSourceNode"] = owner["identity"]
             aux["ownerCandidates"] = [cref] if cref else []
             aux["observedSourceWeight"] = owner["fields"]["Weight"]
-            scale = float(conversion_snapshot["configuration"]["weightScale"])
             try:
                 expected = float(owner["fields"]["Weight"]) * scale
             except ValueError:

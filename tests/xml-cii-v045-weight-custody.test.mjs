@@ -13,7 +13,7 @@ import { runUxmlSupportsStage } from '../v045/tabs/xml-cii-2019-standalone/xml-c
 import { applyEffectiveFactsToJob, runXmlCii2019WorkflowService } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-workflow-service.js';
 import { normalizeWorkflowJob } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-workflow-types.js';
 import { APP_WEIGHTS_KEY, LOST_WEIGHTS_KEY, startWeightsAddedByApp, weightCustodyLog, weightsGone, withWeightFacts } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-weight-custody.js';
-import { ciiRigidWeights, readSourceNodes, sourceWeightsKg, weightsMissingFromCii } from '../scripts/xml229-v045-weight-source.mjs';
+import { ciiRigidWeights, readSourceNodes } from '../scripts/xml229-v045-weight-source.mjs';
 
 installWeightBasisXmlDom(globalThis);
 const repo = fileURLToPath(new URL('../', import.meta.url));
@@ -40,7 +40,7 @@ async function run(sourceText) {
     const done = spawnSync(process.env.PYTHON || 'python', ['-B', WRITER, '--input', input, '--output', out, '--weight-scale', '10',
       '--support-config-json', config, '--split-condensed-valve-flange', ...(more ? ['--input-uxml', '--uxml-changes-out', changes] : [])], { encoding: 'utf8' });
     assert.equal(done.status === 0, fs.existsSync(out), done.stderr.slice(-600));
-    return { cii: done.status === 0 ? fs.readFileSync(out, 'utf8') : null, refusal: done.stderr.match(/CII_WEIGHT_NOT_WRITTEN.*/)?.[0] || null,
+    return { cii: done.status === 0 ? fs.readFileSync(out, 'utf8') : null, log: done.stdout, refusal: done.stderr.match(/CII_WEIGHT_NOT_WRITTEN.*/)?.[0] || null,
       nodeMap: more && done.status === 0 ? JSON.parse(fs.readFileSync(changes, 'utf8')).nodeMap : null };
   };
   try {
@@ -52,17 +52,31 @@ async function run(sourceText) {
 }
 const benchmark = (name) => fs.readFileSync(path.join(repo, 'Benchmarks', name), 'utf8');
 
-test('ExpectedXML and LAUNCHERTOPO: every source weight is in the CII, a flange weight at both ends once', async () => {
-  // Source weights written at both flange ends, counted at one: read from the source (same component, same kg, two ends).
-  const once = (nodes) => nodes.filter((n) => !(n.rigid && n.kg > 0 && n.endpoint === '1'
-    && nodes.some((o) => o.branch === n.branch && o.ref === n.ref && o.endpoint === '2' && o.kg === n.kg)))
-    .map((n) => (nodes.some((o) => o.rigid && o.branch === n.branch && o.ref === n.ref && o.endpoint === '1' && o.kg === n.kg && n.kg > 0) ? { ...n, rigid: true } : n));
-  for (const [name, count] of [['1885Sjson/ExpectedXML', 17], ['LAUNCHERTOPO.XML', 51]]) {
-    const source = benchmark(name), expected = sourceWeightsKg(once(readSourceNodes(source)));
-    assert.equal(expected.length, count, `${name}: weights in the source`);
-    const { cii, refusal } = await run(source);
+// Read by hand from the source files: `sums` = a flange's kg and its blind's, both in one CII element; `twice` = the flange
+// weight over ExpectedXML's gasket set (nodes 1350-1369), which is only listed as unclear.
+const FILES = [
+  { name: '1885Sjson/ExpectedXML', parts: 18, sums: [], twice: [59], olets: [] },
+  { name: 'LAUNCHERTOPO.XML', parts: 58, sums: [[43, 51.281], [101.999, 129.99]], twice: [], olets: [101.189] },
+  { name: 'enriched', parts: 67, sums: [[259, 348.684]], twice: [], olets: [] },
+];
+const sorted = (list) => [...list].sort((a, b) => a - b);
+
+test('source files: each component weight is in the CII exactly once, olets apart', async () => {
+  for (const { name, parts, sums, twice, olets } of FILES) {
+    const weighted = readSourceNodes(benchmark(name)).filter((n) => n.kg > 0 && n.type !== 'GASK');
+    // One weight per component: the same kg at both of its ends is one.
+    const each = [...new Map(weighted.filter((n) => n.type !== 'OLET').map((n) => [`${n.branch} ${n.ref} ${n.kg}`, n.kg])).values()];
+    assert.equal(each.length, parts, `${name}: weighted components in the source`);
+    const expected = each;
+    for (const [flange, blind] of sums) {
+      for (const kg of [flange, blind]) expected.splice(expected.indexOf(kg), 1);
+      expected.push(Number((flange + blind).toFixed(3)));
+    }
+    const { cii, refusal, log } = await run(benchmark(name));
     assert.equal(refusal, null);
-    assert.deepEqual(weightsMissingFromCii(expected, ciiRigidWeights(cii), 10), [], name);
+    assert.deepEqual(sorted(ciiRigidWeights(cii).filter(Boolean).map((v) => Number((v / 10).toFixed(3)))), sorted([...expected, ...twice]), name);
+    assert.deepEqual([...log.matchAll(/CII_WEIGHT_NOT_IN_CII \S+ node \d+ ([\d.]+) kg: an olet/g)].map((m) => Number(m[1])), olets, name);
+    assert.equal((log.match(/CII_WEIGHT_UNCLEAR/g) || []).length, twice.length, name);
   }
 });
 
@@ -105,14 +119,19 @@ test('the 17 Nov flange rules run before the short drop, recorded on the documen
 
 test('weightsGone: lost weights, gaskets listed apart, and both-ends weights kept', () => {
   const before = xml([node(10, 0, { kg: 5, rigid: 2, ref: 'A' }), node(20, 9, { kg: 7, rigid: 2, ref: 'B' }), node(30, 12, { kg: 1, rigid: 2, type: 'GASK', ref: 'G' }),
-    node(40, 20, { kg: 8, rigid: 2, ref: 'F', end: 1 }), node(50, 40, { kg: 8, rigid: 2, ref: 'F' }), node(60, 50, { kg: 3, ref: 'N' })]);
-  const after = xml([node(10, 0, { kg: 5, rigid: 2, ref: 'A' }), node(50, 40, { kg: 8, rigid: 2, ref: 'F' })]);
-  const { lost, gaskets } = weightsGone([before, before], after);
-  assert.deepEqual(lost.map((n) => [n.branch, n.nodeNumber, n.weight]), [['/B1', '20', 7]]);
+    node(40, 20, { kg: 8, rigid: 2, ref: 'F', end: 1 }), node(50, 40, { kg: 8, rigid: 2, ref: 'F' }), node(60, 50, { kg: 3, type: 'OLET', ref: 'N', end: 0 }),
+    node(70, 60, { kg: 4, type: 'VALV', ref: 'U' }), node(80, 70, { kg: 6, type: 'REDU', ref: 'D' }), node(90, 80, { kg: 9, type: 'FLAN', ref: 'E', end: 1 }), node(91, 81, { kg: 9, type: 'FLAN', ref: 'E' })]);
+  const after = xml([node(10, 0, { kg: 5, rigid: 2, ref: 'A' }), node(50, 40, { kg: 8, rigid: 2, ref: 'F' }), node(91, 81, { kg: 9, type: 'FLAN', ref: 'E' })]);
+  const { lost, gaskets, olets } = weightsGone([before, before], after);
+  assert.deepEqual(lost.map((n) => [n.branch, n.nodeNumber, n.weight]), [['/B1', '20', 7], ['/B1', '70', 4]], 'marked or not; a reducer has no weight of its own');
   assert.deepEqual(gaskets.map((n) => n.nodeNumber), ['30']);
+  // The app's own match on an unmarked part (in the prepared text, not in the source) is no source weight.
+  const matched = before.replace('</Branch>', `${node(95, 90, { kg: 52.9, rigid: 1, type: 'FLAN', ref: 'M', end: 1 })}</Branch>`);
+  assert.deepEqual(weightsGone([before, matched], after).lost.map((n) => n.nodeNumber), ['20', '70']);
+  assert.match(weightCustodyLog([], [], olets)[0], /1 olet weight\(s\) are not in the CII.*node 60 \(3 kg\)/);
   assert.match(weightCustodyLog([], gaskets)[0], /1 gasket weight\(s\) are not in the CII.*node 30 \(1 kg\)/);
-  assert.deepEqual(weightsGone([after], after), { lost: [], gaskets: [] });
-  const blanked = xml([node(10, 0, { kg: 0, rigid: 2, ref: 'A' }), node(50, 40, { kg: 8, rigid: 2, ref: 'F' })]);
+  assert.deepEqual(weightsGone([after], after), { lost: [], gaskets: [], olets: [] });
+  const blanked = after.replace('<Weight>5<', '<Weight>0<');
   assert.deepEqual(weightsGone([after], blanked).lost.map((n) => n.nodeNumber), ['10'], 'a weight set to zero is lost too');
 });
 
@@ -137,6 +156,8 @@ test('a start weight the app adds is written on the element ending there; one th
     runParityEnricher: async () => ({ applied: true, error: null, xmlText: valve(18), evidence: { ok: true, engineInputDigest: 'x' }, logs: [], stats: {} }),
     engineRunner: async (job) => { engineJobs.push(job); return { ok: false, error: 'stop', logs: [] }; } });
   assert.deepEqual(JSON.parse(engineJobs[0].supportConfigJson)[APP_WEIGHTS_KEY], [{ branch: '/B1', nodeNumber: '20', weight: 18 }]);
+  const unmarked = (text) => text.replace('<Rigid>2', '<Rigid>1');
+  assert.deepEqual(startWeightsAddedByApp(unmarked(valve(0)), unmarked(valve(18))).map((n) => n.weight), [18], 'also without the Rigid mark');
   assert.deepEqual(startWeightsAddedByApp(valve(18), valve(18)), []);
   assert.deepEqual(startWeightsAddedByApp(valve(18, ''), valve(18)), [], 'in doubt it is the source\'s');
 });

@@ -1,6 +1,7 @@
 """Every component weight in the engine's input must reach its own CII element; else no CII is written.
 
-A component weight is a node's positive Weight with Rigid 2. The CII writes it on the element that ends at that node. It
+This file has the marked weights: a node's positive Weight with Rigid 2 (cii2019_weight_check.py has the unmarked ones
+and the refusal). The CII writes it on the element that ends at that node. It
 was lost without a word when that element was not there (a branch's first element, a piece of 6 mm or less), and it went
 on the element before the component when the source gives it only at the component's start node (Endpoint 1).
 
@@ -153,38 +154,3 @@ def apply_flange_rules(branches: list[list[SourceNode]], model):
         node = model.edges[k].to_node
         nodes[node.source_index] = replace(node, weight=node.weight + kg, rigid=2)
     return _with_nodes(model, nodes), left, lines
-
-
-def _listed(rows) -> str:
-    return "; ".join(f"{branch} node {number} ({kg:g} kg)" for branch, number, kg in rows)
-
-
-def refusal(lost: list[dict], left: list[tuple[SourceNode, str]]) -> str | None:
-    """Why there is no CII, naming every weight, or None when every weight has its element."""
-    groups = [
-        ("Removed in step 10 with a short piece", [(str(r.get("branch")), r.get("nodeNumber"), float(r.get("weight") or 0)) for r in lost]),
-        ("No element in the CII has this weight", [(n.branch, n.number, n.weight) for n, why in left if why == "missing"]),
-        ("The source gives the weight only at the component's start node, so it would go on the element before it",
-         [(n.branch, n.number, n.weight) for n, why in left if why == "start-only"]),
-    ]
-    rows = [row for _, some in groups for row in some]
-    if not rows:
-        return None
-    return (f"CII_WEIGHT_NOT_WRITTEN: no CII was made, because {len(rows)} component weight(s), "
-            f"{sum(row[2] for row in rows):.6g} kg in total, would be missing from it or on the wrong element. "
-            "The Enriched XML is not affected. "
-            + " ".join(f"{title}: {_listed(some)}." for title, some in groups if some))
-
-
-def require_weights_on_their_elements(path, model, support_config: dict):
-    """The model with the flange rules applied; stops the run (no CII) when a weight has no element of its own."""
-    model, left, lines = apply_flange_rules(source_branches(path), model)
-    for line in lines:
-        print(line)
-    added = {(str(row["branch"]), str(row["nodeNumber"]), float(row["weight"])) for row in support_config.get(APP_KEY) or []}
-    left = [(node, why) for node, why in left
-            if why != "start-only" or (node.branch.split("|")[0], str(node.number), node.weight) not in added]
-    message = refusal(list(support_config.get(LOST_KEY) or []), left)
-    if message:
-        raise SystemExit(message)
-    return model

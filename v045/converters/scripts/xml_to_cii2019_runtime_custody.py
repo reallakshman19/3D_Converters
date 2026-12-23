@@ -18,7 +18,7 @@ import sys
 import xml_to_cii2019 as base
 import xml_to_cii2019_patched as patched
 import xml_to_cii2019_direction as direction
-from cii2019_weight_custody import require_weights_on_their_elements
+from cii2019_weight_check import require_weights_on_their_elements
 from xml_to_cii2019_bend_radius_policy import apply_bend_radius_policy, publish_one_point_five_d
 
 

@@ -140,7 +140,7 @@ async function runWorkflow(job, runtime) {
   // Component weights (Owner 22 Dec 2026): what the preparation lost goes to the engine, which then makes no CII.
   const moved = parity.weightCustody?.moved || [];
   const weights = weightsGone([factedJob.sourceText, parity.weightCustody?.beforeDrop].filter(Boolean), parity.xmlText, moved);
-  parity.logs = [...(parity.logs || []), ...weightCustodyLog(moved, weights.gaskets)];
+  parity.logs = [...(parity.logs || []), ...weightCustodyLog(moved, weights.gaskets, weights.olets)];
   // E3 (Owner 21 Nov 2026): with "Engine reads UXML" on, the route also hands the document parity.xmlText is written from.
   const engineJob = { ...withWeightFacts(factedJob, weights.lost, startWeightsAddedByApp(factedJob.sourceText, parity.xmlText)), sourceText: parity.xmlText, ...(parity.engineUxml ? { engineUxml: parity.engineUxml } : {}),
     // E4: the engine then skips its Enriched XML pass over the XML; the Enriched XML is written from the document below.
