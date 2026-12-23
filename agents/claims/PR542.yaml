@@ -1,0 +1,17 @@
+schema: AgentClaim.v1
+repository: reallakshman19/3D_Converters
+pr_or_wip: PR542
+claim_state: DRAFT
+claim_modes: [IMPLEMENTATION, VALIDATION]
+authority_domains: [XML_CII_2019_STANDALONE]
+protected: [SOURCE_INPUTS, TOPOFIX_COMMIT, MERGE_OWNER_ONLY]
+files:
+  exact:
+    - converters/uxml-cii/uxml-to-psi-xml.js
+    - tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-controls.js
+    - tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-events-mode-a.js
+    - tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-mode-a-panel-core.js
+    - tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-workflow-shell-mode-a-easy-bulk-v6.js
+    - tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-source-receipt.js
+    - tabs/xml-cii-2019-standalone/xml-cii-source-intake.js
+    - tests/xml-cii-source-intake.test.mjs

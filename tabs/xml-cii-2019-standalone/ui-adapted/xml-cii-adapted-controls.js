@@ -10,9 +10,10 @@ export function renderSourceControls(card, state) {
     createOption('xml', 'PSI116 XML', state.sourceKind === 'xml'),
     createOption('inputxml', 'Element-based InputXML', state.sourceKind === 'inputxml'),
   );
-  const file = appendLabeledControl(card, 'XML / InputXML file:', createElement('input'));
+  const file = appendLabeledControl(card, 'XML / InputXML / UXML file:', createElement('input'));
   file.type = 'file';
-  file.accept = XML_OR_TXT_ACCEPT;
+  file.accept = XML_OR_TXT_ACCEPT + ',.uxml,.UXML';
+  file.title = 'PSI116 XML, InputXML or Iso Draw UXML. Repairs are applied to a working copy.';
   file.dataset.field = 'source-file';
   card.appendChild(createElement('div', summarizeWorkflowFile(state.sourceFile), 'xml-cii-file-summary'));
 }

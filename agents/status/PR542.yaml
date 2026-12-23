@@ -1,0 +1,12 @@
+schema: AgentPrStatus.v1
+repository: reallakshman19/3D_Converters
+pr_or_wip: PR542
+branch: codex/standalone-source-uxml-repair
+mission: Import Iso Draw UXML through standalone Source and repair recoverable XML on a copy
+criticality: ENGINEERING_CRITICAL
+main_head_last_checked: 094f25faa496a1bd57f2283758bd83e602bab22d
+current_stage: DRAFT
+report_path: agents/PR542_workreport.md
+highest_risk: An off-route elbow was omitted by PSI116 projection. Warnings remain visible.
+exact_next_action: Trace the omitted elbow and verify source connectivity before changing the projection.
+native_pr_state_authority: https://github.com/reallakshman19/3D_Converters/pull/542
