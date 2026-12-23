@@ -1,5 +1,5 @@
 {
-  "lastId": 1642,
+  "lastId": 1659,
   "entries": [
     {
       "id": 1,
@@ -11658,48 +11658,167 @@
     },
     {
       "id": 1636,
+      "timestamp": "2026-12-23 13:40:01",
+      "file": "tests/engineering-calculation-core.test.mjs",
+      "context": "Old failures R81: core test fixtures restored to repo benchmark and master data",
+      "backupFile": "1636_tests_engineering_calculation_core_test_mjs.bak"
+    },
+    {
+      "id": 1637,
+      "timestamp": "2026-12-23 13:41:33",
+      "file": "docs/converters/engineering-calculations/supports/pu-a1-r10.html",
+      "context": "Old failures R82: docs mirror of PU-A1 R10 after PR 476",
+      "backupFile": "1636_docs_converters_engineering_calculations_supports_pu_a1_r10_html.bak"
+    },
+    {
+      "id": 1638,
+      "timestamp": "2026-12-23 13:41:33",
+      "file": "tests/engineering-pua1-workspace.test.mjs",
+      "context": "Old failures R82: R10 hash and versioned import chain",
+      "backupFile": "1637_tests_engineering_pua1_workspace_test_mjs.bak"
+    },
+    {
+      "id": 1639,
+      "timestamp": "2026-12-23 13:44:03",
+      "file": "tests/app-tab-lifecycle-cache-chain.test.mjs",
+      "context": "Old failures R83: cache keys updated to the current release on each edge",
+      "backupFile": "1636_tests_app_tab_lifecycle_cache_chain_test_mjs.bak"
+    },
+    {
+      "id": 1640,
+      "timestamp": "2026-12-23 13:44:03",
+      "file": "tests/vibration-sbc-full-workspace-cache-chain.test.mjs",
+      "context": "Old failures R83: cache keys updated to the current release on each edge",
+      "backupFile": "1637_tests_vibration_sbc_full_workspace_cache_chain_test_mjs.bak"
+    },
+    {
+      "id": 1641,
+      "timestamp": "2026-12-23 13:44:03",
+      "file": "tests/vibration-sbc-type3-runtime-cache-chain.test.mjs",
+      "context": "Old failures R83: cache keys updated to the current release on each edge",
+      "backupFile": "1638_tests_vibration_sbc_type3_runtime_cache_chain_test_mjs.bak"
+    },
+    {
+      "id": 1642,
+      "timestamp": "2026-12-23 13:45:19",
+      "file": "tabs/vibration-integrity-tab.js",
+      "context": "Old failures R84: one-line import keeps the tab under the 300-line module limit",
+      "backupFile": "1636_tabs_vibration_integrity_tab_js.bak"
+    },
+    {
+      "id": 1643,
+      "timestamp": "2026-12-23 13:45:19",
+      "file": "docs/tabs/vibration-integrity-tab.js",
+      "context": "Old failures R84: docs mirror of the vibration tab",
+      "backupFile": "1637_docs_tabs_vibration_integrity_tab_js.bak"
+    },
+    {
+      "id": 1644,
+      "timestamp": "2026-12-23 13:45:28",
+      "file": "tests/vibration-ei-mainline-aggregation.test.mjs",
+      "context": "Old failures R84: test brought up to the current vibration behaviour",
+      "backupFile": "1638_tests_vibration_ei_mainline_aggregation_test_mjs.bak"
+    },
+    {
+      "id": 1645,
+      "timestamp": "2026-12-23 13:45:28",
+      "file": "tests/vibration-mechanism-coverage-missing-identification.test.mjs",
+      "context": "Old failures R84: test brought up to the current vibration behaviour",
+      "backupFile": "1639_tests_vibration_mechanism_coverage_missing_identification_test_mjs.bak"
+    },
+    {
+      "id": 1646,
+      "timestamp": "2026-12-23 13:45:28",
+      "file": "tests/vibration-benchmark-registry.test.mjs",
+      "context": "Old failures R84: test brought up to the current vibration behaviour",
+      "backupFile": "1640_tests_vibration_benchmark_registry_test_mjs.bak"
+    },
+    {
+      "id": 1647,
+      "timestamp": "2026-12-23 13:45:28",
+      "file": "tests/vibration-roadmap-controller.test.mjs",
+      "context": "Old failures R84: test brought up to the current vibration behaviour",
+      "backupFile": "1641_tests_vibration_roadmap_controller_test_mjs.bak"
+    },
+    {
+      "id": 1648,
+      "timestamp": "2026-12-23 13:45:28",
+      "file": "tests/vibration-roadmap-projection.test.mjs",
+      "context": "Old failures R84: test brought up to the current vibration behaviour",
+      "backupFile": "1642_tests_vibration_roadmap_projection_test_mjs.bak"
+    },
+    {
+      "id": 1649,
+      "timestamp": "2026-12-23 13:45:28",
+      "file": "tests/vibration-roadmap-source-identity.test.mjs",
+      "context": "Old failures R84: test brought up to the current vibration behaviour",
+      "backupFile": "1643_tests_vibration_roadmap_source_identity_test_mjs.bak"
+    },
+    {
+      "id": 1650,
+      "timestamp": "2026-12-23 13:45:28",
+      "file": "tests/vibration-roadmap-linecase-context.test.mjs",
+      "context": "Old failures R84: test brought up to the current vibration behaviour",
+      "backupFile": "1644_tests_vibration_roadmap_linecase_context_test_mjs.bak"
+    },
+    {
+      "id": 1651,
+      "timestamp": "2026-12-23 13:45:28",
+      "file": "tests/vibration-sbc-full-workspace.test.mjs",
+      "context": "Old failures R84: test brought up to the current vibration behaviour",
+      "backupFile": "1645_tests_vibration_sbc_full_workspace_test_mjs.bak"
+    },
+    {
+      "id": 1652,
+      "timestamp": "2026-12-23 13:45:28",
+      "file": "tests/vibration-sbc-type3-live-integration.test.mjs",
+      "context": "Old failures R84: test brought up to the current vibration behaviour",
+      "backupFile": "1646_tests_vibration_sbc_type3_live_integration_test_mjs.bak"
+    },
+    {
+      "id": 1653,
       "timestamp": "2026-12-23 13:49:49",
       "file": "tabs/engineering-calculation-console-model.js",
       "context": "Old failures R85: canonical assessment outcome in the console label",
       "backupFile": "1636_tabs_engineering_calculation_console_model_js.bak"
     },
     {
-      "id": 1637,
+      "id": 1654,
       "timestamp": "2026-12-23 13:49:49",
       "file": "tabs/engineering-calculation-console-sections.js",
       "context": "Old failures R85: assessment outcome banner and cards in results",
       "backupFile": "1637_tabs_engineering_calculation_console_sections_js.bak"
     },
     {
-      "id": 1638,
+      "id": 1655,
       "timestamp": "2026-12-23 13:50:20",
       "file": "tests/engineering-calculation-console-assessment-presentation.test.mjs",
       "context": "Old failures R85: renderResults argument order is (result, validation, definition) since R9.5",
       "backupFile": "1638_tests_engineering_calculation_console_assessment_presentation_test_mjs.bak"
     },
     {
-      "id": 1639,
+      "id": 1656,
       "timestamp": "2026-12-23 13:50:33",
       "file": "docs/tabs/engineering-calculation-console-model.js",
       "context": "Old failures R85: docs mirror",
       "backupFile": "1639_docs_tabs_engineering_calculation_console_model_js.bak"
     },
     {
-      "id": 1640,
+      "id": 1657,
       "timestamp": "2026-12-23 13:50:33",
       "file": "docs/tabs/engineering-calculation-console-sections.js",
       "context": "Old failures R85: docs mirror",
       "backupFile": "1640_docs_tabs_engineering_calculation_console_sections_js.bak"
     },
     {
-      "id": 1641,
+      "id": 1658,
       "timestamp": "2026-12-23 14:37:17",
       "file": "tests/engineering-calculation-console-model.test.mjs",
       "context": "Old failures R85: retire console tests for features removed on 11 Sep (owner decision 23 Dec)",
       "backupFile": "1641_tests_engineering_calculation_console_model_test_mjs.bak"
     },
     {
-      "id": 1642,
+      "id": 1659,
       "timestamp": "2026-12-23 14:37:17",
       "file": "tests/engineering-calculation-console-json-guidance.test.mjs",
       "context": "Old failures R85: retire the two JSON-guidance tests for removed features (owner decision 23 Dec)",

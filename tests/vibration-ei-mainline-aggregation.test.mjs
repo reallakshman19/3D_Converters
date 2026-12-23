@@ -151,7 +151,9 @@ test('VIB-M4-009/010/011: stale, candidate and M3-pending mechanisms cannot cont
   });
   assert.equal(stale.state, 'INCOMPLETE');
   assert.equal(stale.eiMainLineLof, null);
-  assert.equal(stale.mechanismLineResults[0].state, 'INCOMPLETE');
+  // Since #615 the coverage gate rejects a stale result before any mechanism line result is built.
+  assert.ok(stale.reasons.includes('MAINLINE_COVERAGE:fit:STALE_RESULT'), JSON.stringify(stale.reasons));
+  assert.ok(stale.mechanismLineResults.every((item) => item.state !== 'COMPLETE'));
 
   const candidate = evaluate({
     ids: identifications({ required: ['mechanicalExcitation'] }),

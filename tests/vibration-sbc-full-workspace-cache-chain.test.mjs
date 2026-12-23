@@ -6,18 +6,22 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const KEY = '20260819-sbc-connection-authoring-1';
 const TYPE3_KEY = '20260815-sbc-pf05-cache-1';
+// Later releases re-versioned the start-up edges above the SBC workspace; these are their current keys.
+const ROOT_KEY = '20261214-pua1-r10-1';
+const FEA_HANDOFF_KEY = '20261216-fea-handoff-1';
+const M14_KEY = '20260821-m14-verification-authoring-1';
 
 function source(path) {
   return readFileSync(`${root}/${path}`, 'utf8');
 }
 
 const EDGES = Object.freeze([
-  ['index.html', `./main-rhbg-fitguard.js?v=${KEY}`],
-  ['main-rhbg-fitguard.js', `./core/app.js?v=${KEY}`],
-  ['core/app.js', `./engineering-tabs-extension.js?v=${KEY}`],
-  ['core/engineering-tabs-extension.js', `../tabs/engineering-workspace-tab.js?v=${KEY}`],
-  ['tabs/engineering-workspace-tab.js', `./engineering-calculations-tab.js?v=${KEY}`],
-  ['tabs/engineering-calculations-tab.js', `./vibration-integrity-tab.js?v=${KEY}`],
+  ['index.html', `./main-rhbg-fitguard.js?v=${ROOT_KEY}`],
+  ['main-rhbg-fitguard.js', `./core/app.js?v=${ROOT_KEY}`],
+  ['core/app.js', `./engineering-tabs-extension.js?v=${FEA_HANDOFF_KEY}`],
+  ['core/engineering-tabs-extension.js', `../tabs/engineering-workspace-tab.js?v=${ROOT_KEY}`],
+  ['tabs/engineering-workspace-tab.js', `./engineering-calculations-tab.js?v=${ROOT_KEY}`],
+  ['tabs/engineering-calculations-tab.js', `./vibration-integrity-tab.js?v=${M14_KEY}`],
   ['tabs/vibration-integrity-tab.js', `./vibration-integrity-user-data-shell.js?v=${KEY}`],
   ['tabs/vibration-integrity-user-data-shell.js', `./vibration-integrity-sbc-connection-model.js?v=${KEY}`],
   ['tabs/vibration-integrity-user-data-shell.js', `./vibration-integrity-sbc-workspace-model.js?v=${KEY}`],

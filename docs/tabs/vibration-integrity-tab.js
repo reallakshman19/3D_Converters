@@ -8,10 +8,7 @@ import {
 import { captureVibrationIntegrityExecutionState } from './vibration-integrity-input-runtime.js';
 import { downloadVibrationIntegrityText, ensureVibrationIntegrityStylesheet } from './vibration-integrity-dom.js';
 import { buildVibrationIntegritySelectedAssessmentContext } from './vibration-integrity-roadmap-bridge.js';
-import {
-  serializeVibrationIntegrityRunEvidence,
-  vibrationIntegrityRunEvidenceExportKind,
-} from './vibration-integrity-run-evidence.js';
+import { serializeVibrationIntegrityRunEvidence, vibrationIntegrityRunEvidenceExportKind } from './vibration-integrity-run-evidence.js';
 import { executeVibrationIntegrityRun, vibrationIntegrityRunInputDrifted } from './vibration-integrity-run-controller.js';
 import {
   handleVibrationActionVerificationChange, handleVibrationActionVerificationClick,

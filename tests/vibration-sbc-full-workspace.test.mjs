@@ -86,7 +86,16 @@ test('workspace UI presents all types and only reveals Type-3 candidate controls
   const type3Html = renderSbcConnectionWorkspace(state({ sbcWorkspaceType: 'TYPE_3' }));
   assert.doesNotMatch(type3Html, /TYPE-3 CURVE SOURCE CONFLICT/u);
   assert.match(type3Html, /SBC Type-3 · facility candidate assessment/u);
-  assert.match(type3Html, /NOT SCREENING AUTHORITY/u);
+  // With no candidate yet the panel asks for input and shows no LOF; the authority banner comes with a result.
+  assert.match(type3Html, /INPUT REQUIRED/u);
+  assert.doesNotMatch(type3Html, /NOT SCREENING AUTHORITY/u);
+
+  const evaluatedHtml = renderSbcConnectionWorkspace(state({
+    sbcWorkspaceType: 'TYPE_3',
+    sbcType3Result: { ok: true, lof: 0.42, firstSpan: {}, subsequentSpans: {}, mainline: {} },
+  }));
+  assert.match(evaluatedHtml, /SBC CANDIDATE · NOT SCREENING AUTHORITY/u);
+  assert.match(evaluatedHtml, /FIT remains the authorized Screening governing mechanism/u);
 });
 
 test('SBC has a dedicated workspace tab and facility actions route to it', async () => {

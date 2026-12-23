@@ -32,6 +32,7 @@ test('VIB-COV-001: current mechanism results cannot substitute for missing ident
     assessmentSets: [currentFitAssessmentSet()],
   });
   assert.equal(result.completeness.state, 'INCOMPLETE');
-  assert.deepEqual(result.completeness.reasons, ['IDENTIFICATION_EVIDENCE_MISSING']);
+  // coverage.js also names each known mechanism that has no identification record.
+  assert.deepEqual(result.completeness.reasons, ['IDENTIFICATION_EVIDENCE_MISSING', 'MISSING_MECHANISM_IDENTIFICATION:fit']);
   assert.equal(result.completeness.completeCount, 0);
 });
