@@ -896,6 +896,7 @@ const CONVERTER_ORDER = Object.freeze([
   'pdf_to_inputxml',
   'pdf_to_inputxml_cii14',
   'inputxml_to_xml',
+  'xml_to_uxml',
   'xml_to_cii',
   'uxml_cii',
   'uxml_cii_v14',

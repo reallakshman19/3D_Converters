@@ -518,6 +518,15 @@ const CONVERTER_DEFS = {
       { key: 'defaultCorrosionAllowance', label: 'Default Corrosion', type: 'number', step: '0.001' },
     ],
   },
+  xml_to_uxml: {
+    id: 'xml_to_uxml',
+    label: 'XML->UXML',
+    primaryAccept: '.xml,.XML',
+    primaryLabel: 'PSI116 XML Input',
+    description: 'Convert PSI116 XML directly to physical UXML with a conversion audit. Ambiguous geometry or unsupported source data blocks release.',
+    defaults: {},
+    fields: [],
+  },
   xml_to_cii: {
     id: 'xml_to_cii',
     label: 'XML->CII(2019)',
@@ -839,6 +848,7 @@ const CONVERTER_ORDER = [
   'pdf_to_inputxml',
   'pdf_to_inputxml_cii14',
   'inputxml_to_xml',
+  'xml_to_uxml',
   'xml_to_cii',
   'uxml_cii',
   'uxml_cii_v14',
@@ -860,6 +870,7 @@ import { run as selJsonToInputXmlRun } from './converters/seljson-to-inputxml.js
 import { run as selJsonToXmlRun } from './converters/seljson-to-xml.js';
 import { run as stagedJsonToCsvRun } from './converters/stagedjson-to-csv.js';
 import { run as inputXmlToXmlRun } from './converters/inputxml-to-xml.js';
+import { run as xmlToUxmlRun } from './converters/xml-to-uxml.js';
 import { run as xmlToCiiRun } from './converters/xmltocii2019_runner.js?v=20260620-weight-ready-1';
 import { run as inputXmlToCii2019Run } from './converters/inputxml-to-cii2019.js?v=20260729-inputxml-live-release-1';
 import { run as fbxToStagedJsonRun } from './converters/fbx-to-stagedjson.js';
@@ -884,6 +895,7 @@ const RUNNERS = {
   pdf_to_inputxml_cii14: pythonWorkerRun,
   inputxml_to_xml: inputXmlToXmlRun,
   xml_to_cii: xmlToCiiRun,
+  xml_to_uxml: xmlToUxmlRun,
   cii_syntax_check_2019: pythonWorkerRun,
   inputxml_to_cii: pythonWorkerRun,
   inputxml14_to_cii: pythonWorkerRun,
