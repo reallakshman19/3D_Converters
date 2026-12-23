@@ -1,6 +1,6 @@
-# PR (draft): v0.45 CII, a blind flange's source weight goes before the app's match
+# PR 537: v0.45 CII, a blind flange's source weight goes before the app's match
 
-- WIP `blind-source-weight`, branch `claude/eager-dijkstra-c8bpbt`, base `main` fd48b64. Rule given by the Owner on 23 Dec 2026 ("Use source weight"; one small draft PR).
+- PR 537 (was WIP `blind-source-weight`), branch `claude/eager-dijkstra-c8bpbt`, base `main` fd48b64. Rule given by the Owner on 23 Dec 2026 ("Use source weight"; one small draft PR).
 - Criticality: ENGINEERING_CRITICAL (changes CII rigid weights on the live Run page).
 - Merge: Owner only, not given.
 - Exact next action: the Owner decides on the merge.
