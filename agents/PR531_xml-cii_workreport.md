@@ -174,3 +174,27 @@ Validation included 105 focused Node tests, 52 exchange tests, 10 bend tests, bo
 | 5 | Native validation | Import 3 CII examples when CAESAR II is available | 15% / 15 min |
 
 Prioritize the two unapplied contacts because choosing the smaller gap alone can alter the load path. Additional file-format checks cannot establish contact behavior.
+
+## Status • 23 December 2026 • Paired contacts and component sections
+
+Draft. Updated the UXML projection only. No changes to the receiver, CII writer, source files, solver defaults or committed TopoFix. Clearing **Use verified rigid first contact in UXML** retains the separate records and the original receiving limitation.
+
+1. **Paired REST contacts.** At PS-12171 and PS-12166, verified datum and SH shoe have the same owner, position, vertical direction, rigid classification and friction 0.3. The simultaneous rigid bounds dz ≥ 0 and dz ≥ −10 mm reduce to dz ≥ 0. Export the datum with free lift-off and retain both native slots, names, references and gaps in XML-RIGID-CONTACT-SOURCES. At PS-12166 retain both ±10 mm X stop limits. The reduction applies to rigid admissible motion only. It does not predict force sharing after finite penetration. UXML warns about this distinction. Unverified pairs remain intact with warnings.
+2. **Mass.** No verified additions. Searched the benchmark tree for all four references and instrument tags. The older Firstpass CII has a raw 32 on element 117 ending at instrument node 1930. That is a 60.2 mm rigid span, not a separate point load. The current element 118 already carries 7.5 kg for flange 51462 there. Older records also shift other component weights. No independent authority for adding 32, 12, 3.8 or 3.8 kg. All four omissions remain explicit. The 27 verified assignments still total 1,418.2 kg.
+3. **Walls.** XML nodes 1400, 1410, 1420 and 1450 specify 7.11 mm, while 1430 specifies 10.97 mm. Confirmed with adjacent CII wall values, common OD and staged tangent geometry. Preserve the elbow-specific wall in UXML engineeringGeometry at 880, 940, 1200 and 1430. Retain adjacent pipe values and flag transitions. This verifies exchange fields only, without assuming the solver uses the fitting wall.
+4. **Source attribution.** 18 of 25 coincident untyped rows now link to a uniquely identified DATUM and verified group records. Seven lack this exact link and six more have original pipeline evidence only. Group membership does not authorize independent restraints. All 31 remain reviewable.
+5. **Integration.** Six full UI imports and re-exports in Chromium on PipeComponentData 0c82865. All seven compared collections survived on each file. Staged readback has 128 nodes, 141 segments, 11 arcs, four restored faces and zero receiver warnings. The exporter retains engineering warnings. Staged CII unchanged byte for byte. Structural readback succeeded. Native CAESAR II unavailable, 0/3 imports.
+
+Reproduce with node tests/xml-cii-iso-contact-readback.mjs followed by the PipeComponentData checkout, staged CII, downloaded restraint audit JSON and re-exported UXML. Verified six vertical positions per pair and five axial positions. Eleven challenges per pair cover failed audit, direction, gap, stiffness, friction, owner, position, host, missing identity, shoe classification and duplicate. Seven section challenges and seven group identity challenges passed. Also passed 167 Node tests, ten Python checks and both CII downloads across ten recoverable variants, including UXML and opt-out checks. Truncated input still has no model to serialize.
+
+### Next five
+
+| Priority | Task | Objective | Effort |
+|---|---|---|---|
+| 1 | Receiver section use | Trace 4 elbow wall values through mesh and stiffness | 25% / 25 min |
+| 2 | Contact response | Compare 2 supports across 6 vertical and 5 axial states using the receiver solver | 25% / 25 min |
+| 3 | Installed load evidence | Obtain or reconcile 4 item-specific load and attachment records, 51.6 kg | 20% / 20 min |
+| 4 | Support identity | Trace 7 unmatched groups and 6 original locations | 15% / 15 min |
+| 5 | Native validation | Run 3 CAESAR II imports when available | 15% / 15 min |
+
+Check receiver section use first because a preserved wall field alone cannot establish the stiffness used in analysis.

@@ -1,3 +1,4 @@
+import { applyIsoContacts } from './xml-cii-iso-contacts.js';
 import { projectIsoElbows } from './xml-cii-iso-elbows.js';
 // Exchange the finished writer model, including any verified flange faces.
 // The internal stage document is a different format from Iso Draw UXML.
@@ -6,7 +7,7 @@ import { convertCiiToUxml } from '../../../converters/uxml-cii/cii-to-uxml.js';
 import { toUxmlXml } from '../../../converters/uxml-cii/uxml-writer.js';
 import { G } from '../../../converters/uxml-cii/cii-exchange-fields.js';
 
-export function buildIsoDrawDownload(result, { useStagedBends = true } = {}) {
+export function buildIsoDrawDownload(result, { useStagedBends = true, useRigidContacts = true } = {}) {
   const model = readCii(result.ciiText);
   const scale = result.isoWeightScale ?? result.finalRigidReviewEvidence?.weightScale;
   const sourceName = result.ciiName || 'model.cii';
@@ -36,12 +37,7 @@ export function buildIsoDrawDownload(result, { useStagedBends = true } = {}) {
     }
   }
   const { doc, diagnostics } = exchange || convert(model);
-  for (const support of doc.supports) {
-    const r = support.restraint;
-    const rests = [r,...(r?.additionalRestraints || [])].filter(x=>x?.kind==='REST');
-    if (rests.length>1) warn('ISO_MULTIPLE_RESTS',support.id+
-      ' has multiple REST entries. Iso Draw cannot apply them together. All entries retained for review.');
-  }
+  applyIsoContacts(doc,result.restraintAudit?.records||[],useRigidContacts,warn);
   warnings.push(...diagnostics.map(d => ({ ...d, severity: 'warning' })));
   if (scale !== 1 && scale !== 10) warn('SCALE_UNKNOWN', 'No saved weight scale. Interpreted CII fields as newtons.');
   for (const message of result.diagnostics?.warnings || []) warn('RUN_WARNING', String(message));
@@ -51,6 +47,13 @@ export function buildIsoDrawDownload(result, { useStagedBends = true } = {}) {
     if (c.type==='ELBOW' && bends.has(raw['CII-ELEMENT'])) {
       raw['XML-STAGED-ELBOW']=bends.get(raw['CII-ELEMENT']);
       raw['PIPETOOLS-ELBOW-TOLERANCE-MM']=0;
+      const section=raw['XML-STAGED-ELBOW'].section;
+      const geometry=c.derived?.engineeringGeometry;
+      if(section && geometry?.wallThicknessMm===section.pipeMm && section.elbowMm!==section.pipeMm) {
+        geometry.wallThicknessMm=section.elbowMm;
+        warn('ISO_ELBOW_WALL',c.id+' uses the XML elbow wall '+section.elbowMm+
+          ' mm. Adjacent pipe wall '+section.pipeMm+' mm. Check the section transition before analysis.');
+      }
     }
     if (raw['CII-ELEMENT-TYPE'] !== 'RIGID') continue;
     const index = raw['CII-ELEMENT'];

@@ -27,6 +27,7 @@ files:
     - tabs/xml-cii-2019-standalone/xml-cii-active-restraint-journal.js
     - tabs/xml-cii-2019-standalone/xml-cii-restraint-audit-source.js
     - tabs/xml-cii-2019-standalone/xml-cii-restraint-audit-verify.js
+    - tests/xml-cii-iso-contact-readback.mjs
     - tests/xml-cii-iso-draw-readback.mjs
     - tests/xml-cii-iso-elbows.test.mjs
     - tests/xml-cii-v045-download-browser.py
@@ -48,6 +49,7 @@ files:
     - v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-run-workflow-mode-a-fast.js
     - v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-run-workflow.js
     - v045/tabs/xml-cii-2019-standalone/xml-cii-input-variants.js
+    - v045/tabs/xml-cii-2019-standalone/xml-cii-iso-contacts.js
     - v045/tabs/xml-cii-2019-standalone/xml-cii-iso-download.js
     - v045/tabs/xml-cii-2019-standalone/xml-cii-iso-elbows.js
     - v045/tabs/xml-cii-2019-standalone/xml-cii-omission-review.js

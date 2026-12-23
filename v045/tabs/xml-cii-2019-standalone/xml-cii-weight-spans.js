@@ -12,6 +12,7 @@ export function sourceRows(text) {
       branch, reference: read(n, 'ComponentRefNo').split('|')[0], type: read(n, 'ComponentType').toUpperCase(),
       nodeNumber: read(n, 'NodeNumber'), name: read(n, 'NodeName'), description: read(n, 'DTXR_POS'),
       rigid: read(n, 'Rigid'), endpoint: read(n, 'Endpoint'), weight: Number(read(n, 'Weight').replace(/kg$/i, '')),
+      wallMm: Number(read(n, 'WallThickness')), odMm: Number(read(n, 'OutsideDiameter')),
       position: read(n, 'Position').split(/\s+/).map(Number),
     }));
   });

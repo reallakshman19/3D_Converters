@@ -81,7 +81,15 @@ function classifyUnqualified(sources,records) {
         (OWNER===t.branch||OWNER.startsWith(t.branch+'/'))&&
         same(p,text(t.position).split(/\s+/).map(Number));
     }):[];
-    row.review={classification:matches.length===1?'pipeline-location':peers.length?'coincident-group':'unresolved',
+    const tag=/^\/([^/]+)\/SREF$/.exec(row.name)?.[1];
+    const datums=unique&&tag?peers.filter(s=>s.name==='/'+tag+'/DATUM'&&
+      s.fields.SUPPORT_TAG===tag&&s.fields.REF&&s.fields.REF!==REF&&
+      sources.filter(other=>other.fields.REF===s.fields.REF).length===1):[];
+    const datum=datums.length===1?datums[0]:null;
+    const ids=datum?records.filter(r=>datum.recordIds.includes(r.id)&&r.status==='VERIFIED'&&
+      r.target.nodeName===tag&&r.target.componentRefNo===datum.fields.REF).map(r=>r.id):[];
+    row.review={...(ids.length?{referenceGroup:{tag,datum:datum.path,verifiedRecordIds:ids,
+      independentRestraint:false}}:{}),classification:matches.length===1?'pipeline-location':peers.length?'coincident-group':'unresolved',
       peerPaths:peers.map(s=>s.path),pipelineRecordIds:matches.map(r=>r.id),
       restraintOrigins:matches.map(r=>r.source.kind),
       reason:'No qualified support type. Location alone cannot authorize a restraint.'};

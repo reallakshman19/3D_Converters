@@ -137,6 +137,14 @@ function renderArtifacts(parent, state, report) {
     label.append(bends, ' Use verified staged elbows in UXML (CII unchanged)');
     panel.appendChild(label);
   }
+  const contacts = createElement('input');
+  contacts.type = 'checkbox';
+  contacts.checked = true;
+  if (state.result?.restraintAudit?.records?.some(r=>r.source?.member?.fields?.CMPSUPTYPE?.startsWith?.('SH-'))) {
+    const label = createElement('label');
+    label.append(contacts, ' Use verified rigid first contact in UXML (keep both REST records in CII)');
+    panel.appendChild(label);
+  }
   const iso = button('download-uxml', 'Download UXML', !state.result?.ciiText);
   iso.title = 'Open this .uxml file in PipeComponentData → 3D Iso Draw → UXML import';
   const status = createElement('details');
@@ -144,7 +152,7 @@ function renderArtifacts(parent, state, report) {
     status.replaceChildren();
     try {
       const { buildIsoDrawDownload } = await import('../xml-cii-iso-download.js');
-      const file = buildIsoDrawDownload(state.result, { useStagedBends:bends.checked });
+      const file = buildIsoDrawDownload(state.result, { useStagedBends:bends.checked, useRigidContacts:contacts.checked });
       downloadTextFile(file.name, file.text, 'application/xml;charset=utf-8');
       status.append(createElement('summary', '3D Iso Draw · ' + file.axes + ' axes · ' + file.warnings.length + ' warnings'));
       for (const row of file.warnings) status.append(createElement('div', row.message));

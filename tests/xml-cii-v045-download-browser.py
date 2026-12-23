@@ -61,12 +61,15 @@ with sync_playwright() as p:
   if case=='verified':
    raw=[json.loads(x.attrib['data'])['rawAttributes'] for x in root.findall('Components/Item')]
    assert sum('XML-STAGED-ELBOW' in x for x in raw)==11
-   assert sum('ISO_MULTIPLE_RESTS' in x.attrib['data'] for x in root.findall('Diagnostics/Item'))==2
+   assert sum('ISO_RIGID_CONTACT' in x.attrib['data'] for x in root.findall('Diagnostics/Item'))==2
+   assert sum('XML-RIGID-CONTACT-SOURCES' in x for x in raw)==2
+   page.get_by_label('Use verified rigid first contact').uncheck()
    page.get_by_label('Use verified staged elbows').uncheck()
    with page.expect_download() as plain:
     page.locator('[data-action=download-uxml]').click()
    original=plain.value.path().read_bytes()
    assert b'XML-STAGED-ELBOW' not in original
+   assert b'XML-RIGID-CONTACT-SOURCES' not in original and original.count(b'ISO_MULTIPLE_RESTS')==2
    assert len(ET.fromstring(original).findall('LossContract/Item'))==4
    assert sum('XML-RESTORED-BOUNDARY' in x for x in raw)==4
    assert sum('XML-COMPONENT-REF' in x for x in raw)==27

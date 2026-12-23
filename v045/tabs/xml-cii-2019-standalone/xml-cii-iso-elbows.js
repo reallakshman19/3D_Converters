@@ -37,7 +37,13 @@ function witness(rows,i,refs) {
   // Short-drop may retain the first number of a coincident source run.
   const aliases=[];
   for(let k=j-1;k>=0&&same(rows[k].position,head.position);k--)aliases.push(number(rows[k]));
-  return {aliases,branch:elbow.branch,reference:elbow.reference,owner:a.OWNER,radius,start,corner,end,
+  const section=head.type==='PIPE' && head.endpoint==='1' && head.reference===pipe.reference &&
+    next.type==='PIPE' && next.endpoint==='1' && elbow.wallMm>0 && elbow.wallMm<elbow.odMm/2 &&
+    pipe.wallMm>0 && pipe.wallMm<pipe.odMm/2 && pipe.odMm===elbow.odMm &&
+    [head,...stations,next].every(s=>s.odMm===pipe.odMm && s.wallMm===pipe.wallMm)
+    ? {pipeMm:pipe.wallMm,elbowMm:elbow.wallMm,odMm:pipe.odMm,pipeReference:pipe.reference}
+    : undefined;
+  return {section,aliases,branch:elbow.branch,reference:elbow.reference,owner:a.OWNER,radius,start,corner,end,
     head:number(head),tip:number(pipe),stations:stations.map(number),node:number(elbow),next:number(next),
     entry:cii(u),exit:cii(v),outgoing:cii(minus(next.position,start)),lead:cii(minus(start,head.position)),
     offsets:stations.map(s=>cii(minus(s.position,start)))};
@@ -119,7 +125,9 @@ export function projectIsoElbows(m,proofs,warn) {
     out.delta=minus(out.delta,p.entry);
     m.bends.push({...rec,radius:p.radius,points:rec?.points||[],miters:0});
     incoming.ptr.bend=m.bends.length;
-    applied.set(incoming.index,{reference:p.reference,owner:p.owner,arrival:p.start,corner:p.corner,
+    const section=p.section?.odMm===incoming.od && p.section.pipeMm===incoming.wall &&
+      p.section.elbowMm===out.wall ? p.section : undefined;
+    applied.set(incoming.index,{section,reference:p.reference,owner:p.owner,arrival:p.start,corner:p.corner,
       departure:p.end,radiusMm:p.radius,stations:p.stations,pipeEnd:p.tip,sourceNode:p.node,
       sourceElements:[...new Set([head.index,back.index,incoming.index,out.index])]});
   }
