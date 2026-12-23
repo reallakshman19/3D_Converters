@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { installWeightBasisXmlDom } from '../tabs/xml-cii-2019-standalone/workers/weight-basis-xml-dom.js';
 import { rigidsByPart } from '../scripts/xml229-ef05-v045-run-route.mjs';
+import { partsWithoutWeight, readSourceNodes } from '../scripts/xml229-v045-weight-source.mjs';
 import { runWeightEnds } from '../v045/converters/xml-cii2019-core/run-weight-ends.js';
 import { skippedRigidWeightParts } from '../v045/converters/xml-cii2019-core/rigid-weight-skip.js';
 import { collectModeARigidWeightReviewIssues } from '../v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-rigid-review-mode-a.js';
@@ -108,6 +109,16 @@ test('the whole of EF-05: 58 parts more, 48 pieces the CII does not get less', a
   const added = rows.filter((r) => r.runEndNote || ['VALV', 'INST'].includes(r.componentType));
   assert.equal(added.length, 58); // counted in the Run's XML: 25 valves, 14 instruments, 3 closed ends, 4 tees, 12 valve starts
   assert.equal(rows.length, 189 - 48 + 58);
+});
+
+test('the list is exactly what the browser checks work out from the source file, without app code', async () => {
+  const files = ['EF-05-PRO.TEST.xml', 'Launcher_XML.xml', 'LAUNCHERTOPO.XML', 'WSW-2-RE-AFC.xml', 'XML to CII 2014/TEST HEADER/GH-TESTHEADER-TY-04.xml'];
+  for (const file of files) {
+    const xml = read(`../Benchmarks/${file}`);
+    const listed = (await rowsOf(xml)).map((row) => `${row.componentRefNo}_${row.endpoint}`);
+    assert.ok(listed.length > 0, file);
+    assert.deepEqual(listed.sort(), partsWithoutWeight(readSourceNodes(xml)).sort(), file);
+  }
 });
 
 test('the gasket after a valve is not asked about and takes no weight, also not one typed when it still had a row', async () => {

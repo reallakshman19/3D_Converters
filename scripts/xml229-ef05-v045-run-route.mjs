@@ -4,7 +4,7 @@
  * Expected values are read from the source XML or typed by the check, never taken from the app's own output.
  */
 import assert from 'node:assert/strict';
-import {readSourceNodes,ciiRigidWeights} from './xml229-v045-weight-source.mjs';
+import {readSourceNodes,partsWithoutWeight,ciiRigidWeights} from './xml229-v045-weight-source.mjs';
 
 const POPUP_ROW='[data-mode-a-rigid-review-row]';
 const CII_BUTTON='[data-action="download-cii"]:enabled';
@@ -42,7 +42,7 @@ export function checkCiiAgainstSource(ciiText,xmlText){
   return weights;
 }
 
-/** Step 6: "Recheck missing weights" must list parts of this source that have no weight in it, each once. */
+/** Step 6: "Recheck missing weights" must list exactly the parts of this source that the Run weighs and that have no weight in it. */
 export async function checkWeightMatchList(page,xmlText){
   await page.locator('[data-phase="weight-match"]').click();
   await page.locator('[data-phase6-refresh-review]').click();
@@ -54,8 +54,8 @@ export async function checkWeightMatchList(page,xmlText){
   assert.equal(Number(status.match(/^(\d+) unresolved/)?.[1]),keys.length,'status and table disagree: '+status);
   assert.ok(keys.length>0,'EF-05 has no weights, so parts must be listed: '+status);
   assert.equal(new Set(keys).size,keys.length,'a part is listed twice');
-  const weightless=new Set(readSourceNodes(xmlText).filter(node=>!(node.kg>0)).map(node=>node.ref+'_'+node.endpoint));
-  assert.deepEqual(keys.filter(key=>!weightless.has(key)),[],'listed parts that are not weightless in the source');
+  assert.deepEqual([...keys].sort(),partsWithoutWeight(readSourceNodes(xmlText)).sort(),
+    'the list is not exactly the parts without a weight in the source');
   return {status:status.slice(0,300),listed:keys.length};
 }
 
