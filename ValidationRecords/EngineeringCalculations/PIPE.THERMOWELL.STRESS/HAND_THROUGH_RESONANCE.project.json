@@ -1,0 +1,72 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.THERMOWELL.STRESS",
+  "caseId": "HAND_THROUGH_RESONANCE",
+  "label": "Velocity raised so 2 fs = 1.2 fc",
+  "basis": "HAND",
+  "source": {
+    "label": "ASME, PTC 19.3 TW example problem \"Proper Design of a Thermowell in Power Piping\"",
+    "detail": "Inputs, equation numbers and every intermediate result, to ASME PTC 19.3 TW-2010; Sf from Table 6-12.3-1 (Class A, welded).",
+    "url": "https://Asme.org/wwwasmeorg/media/ResourceFiles/AboutASME/PTC-19-3-TW-Example_Problem.pdf"
+  },
+  "note": "Above in-line resonance F'M is undefined. The well passes through resonance, where the peak stress is 58,430 psi against the 2,816 psi fatigue limit, a fail.",
+  "request": {
+    "inputs": {
+      "rootDiameterMm": 38.099999999999994,
+      "tipDiameterMm": 25.4,
+      "boreDiameterMm": 6.604,
+      "unsupportedLengthMm": 103.12399999999998,
+      "fluidDensityKgM3": 7.993213223606039,
+      "fluidViscosityPaS": 0.000017099003711614173,
+      "velocityMS": 150.71861304194707,
+      "pressureMPa": 1.620267963894565,
+      "elasticModulusGPa": 189.60582556212992,
+      "referenceModulusGPa": 202.01638868983298,
+      "allowableStressMPa": 136.51619440473354,
+      "fatigueLimitMPa": 20.684271879505083,
+      "environmentFactor": 1,
+      "materialDensityKgM3": 7861.092937697652,
+      "dampingRatio": 0.0005,
+      "strouhalNumber": 0.22,
+      "steadyDragCoefficient": 1.4,
+      "cyclicDragCoefficient": 0.1,
+      "liftCoefficient": 1,
+      "hf": 1.352,
+      "haFluid": 0.9995,
+      "haSensor": 0.9922,
+      "hc": 0.7746,
+      "gsp": 29.05,
+      "kt": 2.2,
+      "shankPressureRatingMPa": 64.73487622555774,
+      "tipPressureRatingMPa": 549.0295232549965
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Dynamic stress",
+      "unit": "",
+      "value": "INDETERMINATE",
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "quantity": "In-line resonance pass-through",
+      "unit": "",
+      "value": "FAIL",
+      "tolerance": null,
+      "note": ""
+    },
+    {
+      "quantity": "Verdict",
+      "unit": "",
+      "value": "INDETERMINATE",
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "5d35dbfb222c5eef2546f8b03ddda787ebd20d13",
+  "designAuthority": false
+}
