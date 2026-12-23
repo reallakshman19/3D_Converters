@@ -22,6 +22,7 @@ const SCRIPT_FILE_NAMES = Object.freeze([
   'cii2019_reparse_proof.py', // R1 independent CII reparser for R4A bridge
   'cii2019_weight_custody.py', // component weight reconciliation
   'cii2019_weight_check.py', // the same for parts without the Rigid mark, and the warning
+  'cii2019_plain_pipe.py', // a piece without a component is pipe, not rigid (switch on the Run page)
   'uxml_tree.py', // E3: the engine's input tree built from the UXML document (--input-uxml)
 ]);
 

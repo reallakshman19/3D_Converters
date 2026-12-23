@@ -19,6 +19,7 @@ import xml_to_cii2019 as base
 import xml_to_cii2019_patched as patched
 import xml_to_cii2019_direction as direction
 from cii2019_weight_check import require_weights_on_their_elements
+from cii2019_plain_pipe import plain_pipe_as_pipe
 from xml_to_cii2019_bend_radius_policy import apply_bend_radius_policy, publish_one_point_five_d
 
 
@@ -313,6 +314,7 @@ def main() -> None:
     )
     # Report any weight that cannot be placed on its own element.
     model = require_weights_on_their_elements(input_xml, model, support_config)
+    model = plain_pipe_as_pipe(input_xml, model, support_config)
     temperature_map, pressure_map = patched._branch_case_maps(document)
     base._build_restraint_payload = direction._direction_enabled_restraint_payload_factory(support_config)
     base._build_elements_payload = patched._patched_elements_payload_factory(

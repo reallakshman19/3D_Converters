@@ -5,6 +5,7 @@ import { resolveBranchProcessData } from './branch-process-resolver.js';
 import { buildDtxrContext, resolveDtxrForXmlNode } from './dtxr-resolver.js';
 import { rankXmlCiiWeightCandidates } from './weight-valve-hints.js';
 import { RUN_END_NOTES, runWeightEnds } from './run-weight-ends.js';
+import { plainPipeIsOn } from './plain-pipe-option.js';
 
 function toText(value) {
   return value === undefined || value === null ? '' : String(value);
@@ -569,6 +570,7 @@ function collectWeightRows(xmlTextVal, stagedJsonText, config, mode = 'zero-rigi
       const weight = xmlCiiNumberText(xmlText(node, 'Weight'));
       const overrideWeight = xmlCiiRigidWeightOverrideForNode(branchName, node, config, nodeIdx);
       if (runEnds?.blinds.has(node) && overrideWeight === null) return;
+      if (runEnds?.plain.has(node) && overrideWeight === null && plainPipeIsOn(config)) return;
       const mappedWeight = overrideWeight ?? weight;
       const isMapped = mappedWeight !== null && mappedWeight > 0;
       const reviewEndpoint = runEnd !== null || isXmlCiiWeightReviewEndpoint(node);

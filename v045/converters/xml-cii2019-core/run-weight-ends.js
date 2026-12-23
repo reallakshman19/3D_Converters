@@ -8,6 +8,7 @@ const RIGID_TYPES = new Set(['FLAN', 'VALV', 'VLV', 'RIGID', 'INST']);
 const FAR_END_TYPES = new Set(['VALV', 'VLV', 'INST']);
 const SHORT_MM = 6;
 const BLIND_GAP_MM = 6; // as in cii2019_weight_check.py
+const PIPE_TYPES = new Set(['PIPE', 'ATTA', 'BRAN', 'ELBO', 'BEND', 'REDU', 'TEE', 'OLET']); // as in cii2019_plain_pipe.py
 
 /** What a row the review did not have before stands for. */
 export const RUN_END_NOTES = Object.freeze({
@@ -66,6 +67,26 @@ function isWeighedBlind(ends, before, end) {
     && (blind[0].end !== '1' || near(before, blind[0])) && near(blind.at(-1), end);
 }
 
+/** Whether the end belongs to pipe, a fitting or a support; a RIGID end is told by its part's other ends. */
+function isPipeEnd(ends, end) {
+  if (end.type !== 'RIGID') return PIPE_TYPES.has(end.type);
+  const others = ends.filter((other) => end.ref && other.ref === end.ref && other.type !== 'RIGID');
+  return others.length > 0 && others.every((other) => PIPE_TYPES.has(other.type));
+}
+
+/**
+ * Whether the element that stops at this end holds no component: it is only pipe up to where a part starts. The CII engine
+ * writes it as pipe (cii2019_plain_pipe.py, holds_only_pipe; the conditions here are the same), so there is nothing to ask.
+ * Gaskets do not count, because the Run drops them.
+ */
+function isPlainPiece(ends, before, end) {
+  if (!before || end.weighed || end.end !== '1') return false;
+  const between = ends.slice(ends.indexOf(before) + 1, ends.indexOf(end)).filter((other) => other.type !== 'GASK');
+  if (end.ref && [before, ...between].some((other) => other.ref === end.ref)) return false;
+  if (before.end === '1' && !isPipeEnd(ends, before)) return false;
+  return between.every((other) => isPipeEnd(ends, other));
+}
+
 function addedKind({ end, lengthMm }) {
   const rigid = end.rigid === '2' || (end.number < 0 && end.rigid === '' && RIGID_TYPES.has(end.type));
   if (!rigid || end.weighed || !(lengthMm > SHORT_MM)) return '';
@@ -78,21 +99,24 @@ function addedKind({ end, lengthMm }) {
 /**
  * @param {object[]} nodes one branch's nodes, in source order
  * @param {(node: object, name: string) => string} readText
- * @returns {{added: Map<object, {kind: string, lengthMm: number}>, leftOut: Set<object>, blinds: Set<object>}} `added`: ends
+ * @returns {{added: Map<object, {kind: string, lengthMm: number}>, leftOut: Set<object>, blinds: Set<object>, plain: Set<object>}} `added`: ends
  *   to ask about; `leftOut`: ends on a piece the CII does not get (mostly 3 mm gaskets), so nothing to ask and no weight to
- *   give; `blinds`: ends whose element is a blind with a source weight, to ask about only if a weight was typed
+ *   give; `blinds`: ends whose element is a blind with a source weight, to ask about only if a weight was typed; `plain`: ends of a
+ *   piece without a component, the same while the "Plain pipe as pipe" switch is on
  */
 export function runWeightEnds(nodes, readText) {
   const ends = [...nodes].map((node) => readEnd(node, readText));
   const { kept, short } = runNodes(ends);
   const added = new Map();
   const blinds = new Set();
+  const plain = new Set();
   for (const [i, runNode] of kept.entries()) {
     if (isWeighedBlind(ends, kept[i - 1]?.end, runNode.end)) blinds.add(runNode.end.node);
+    if (isPlainPiece(ends, kept[i - 1]?.end, runNode.end)) plain.add(runNode.end.node);
     const kind = addedKind(runNode);
     if (!kind) continue;
     const own = kind === 'far' ? distance(mateOf(runNode.end, ends), runNode.end) : null;
     added.set(runNode.end.node, { kind, lengthMm: own > SHORT_MM ? own : runNode.lengthMm });
   }
-  return { added, blinds, leftOut: new Set(short.filter((end) => !end.weighed).map((end) => end.node)) };
+  return { added, blinds, plain, leftOut: new Set(short.filter((end) => !end.weighed).map((end) => end.node)) };
 }
