@@ -12,10 +12,20 @@ export function normalizeEngineeringCheck(check = {}, result = null) {
   return { ...normalized, authority: check.authority ?? result?.qualification?.effective ?? normalized.authority };
 }
 
+const OUTCOMES = new Set(['PASS', 'FAIL', 'INDETERMINATE', 'NOT_ASSESSED']);
+
+// An outcome the calculator states wins. When it states none, its checks decide, so a failed check is never
+// hidden behind the NOT_ASSESSED default that normalisation gives an assessment with no outcome.
+function explicitOutcome(raw, assessment) {
+  const stated = OUTCOMES.has(raw?.outcome) || typeof raw?.pass === 'boolean' || OUTCOMES.has(raw?.status);
+  return stated ? assessment.outcome : null;
+}
+
 function assessmentStatus(result, checks, assessment) {
   if (!result) return 'NOT RUN';
   if (!result.ok) return 'NOT AVAILABLE';
-  if (assessment?.outcome) return assessment.outcome;
+  const stated = explicitOutcome(result.assessment, assessment);
+  if (stated) return stated;
   if (checks.some((check) => check.status === 'FAIL')) return 'FAIL';
   if (checks.some((check) => check.status === 'INDETERMINATE')) return 'INDETERMINATE';
   const evaluated = checks.filter((check) => !NOT_COUNTED.has(check.status));

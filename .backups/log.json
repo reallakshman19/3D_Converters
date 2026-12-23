@@ -1,5 +1,5 @@
 {
-  "lastId": 1640,
+  "lastId": 1642,
   "entries": [
     {
       "id": 1,
@@ -11690,6 +11690,20 @@
       "file": "docs/tabs/engineering-calculation-console-sections.js",
       "context": "Old failures R85: docs mirror",
       "backupFile": "1640_docs_tabs_engineering_calculation_console_sections_js.bak"
+    },
+    {
+      "id": 1641,
+      "timestamp": "2026-12-23 14:37:17",
+      "file": "tests/engineering-calculation-console-model.test.mjs",
+      "context": "Old failures R85: retire console tests for features removed on 11 Sep (owner decision 23 Dec)",
+      "backupFile": "1641_tests_engineering_calculation_console_model_test_mjs.bak"
+    },
+    {
+      "id": 1642,
+      "timestamp": "2026-12-23 14:37:17",
+      "file": "tests/engineering-calculation-console-json-guidance.test.mjs",
+      "context": "Old failures R85: retire the two JSON-guidance tests for removed features (owner decision 23 Dec)",
+      "backupFile": "1642_tests_engineering_calculation_console_json_guidance_test_mjs.bak"
     }
   ]
 }

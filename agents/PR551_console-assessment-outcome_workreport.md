@@ -14,9 +14,15 @@ engineeringResultLabel ignored result.assessment.outcome. Checked on main with P
 - Docs mirrors copied for the three console files. The presentation test calls renderResults with today's argument order (result, validation, definition), set by R9.5.
 - After the fix: thermowell ASME example reads PASS, the 3x-velocity case INDETERMINATE.
 
-## Not fixed here (open question for the owner)
-The same squash also removed keyboard tab navigation, the structured editor for object inputs (basis + value + unit instead of raw JSON), and the "example values are not defaults and are not submitted" note. Three failures need these back: tests/engineering-calculation-console-model.test.mjs (17 tests, none run because its import fails) and two tests in engineering-calculation-console-json-guidance.test.mjs. Restoring them is UI work that overlaps the R9.4 dropdowns, so it waits for the owner's decision.
+## Retired tests (owner decision, 23 Dec 2026: "Retire those tests")
+The same squash removed features that are not coming back. Nine tests that covered only those features are removed:
+- engineering-calculation-console-model.test.mjs: startup selection, structured mill-tolerance editor, family disclosure, tab keyboard navigation, field ARIA error descriptions, ARIA tablist with audit export, object-editor stylesheet (7 of 17).
+- engineering-calculation-console-json-guidance.test.mjs: structured basis editor, "example values are not defaults" note (2).
+The other 10 console-model tests now load and pass: drafts, typed parser, request building, batch parsing, result label, view model, audit manifest, results renderer, invalidation. One of them, like the presentation test, now calls renderResults with today's argument order.
+
+## Follow-up found while doing it
+With an assessment that states no outcome, normalisation fills in NOT_ASSESSED, so a failed check was shown as NOT ASSESSED. The console now uses the calculator's outcome only when it states one (outcome, pass or an outcome status) and otherwise lets the checks decide, so a failed check reads FAIL.
 
 ## Results
 - engineering-calculation-assessment-outcome + console-assessment-presentation + engineering-pipe-bolt-weight-drawings: PASS 27 of 27.
-- Full engineering test set on this branch: only the failures handled by PRs 547-550 and the 3 above remain.
+- Console model + JSON guidance: PASS 14 of 14. Full engineering test set on this branch: 23 failures left, all handled by PRs 547-550.

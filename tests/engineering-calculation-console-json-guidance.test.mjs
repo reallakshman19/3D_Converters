@@ -4,10 +4,7 @@ import {
   getEngineeringCalculationDefinition,
   listEngineeringCalculations,
 } from '../converters/engineering-calculations/index.js';
-import {
-  createEngineeringConsoleDraft,
-  isEngineeringCalculationExecutable,
-} from '../tabs/engineering-calculation-console-model.js';
+import { isEngineeringCalculationExecutable } from '../tabs/engineering-calculation-console-model.js';
 import { renderInputForm } from '../tabs/engineering-calculation-console-sections.js';
 import {
   engineeringConsoleJsonExampleText,
@@ -19,6 +16,10 @@ import {
 function aggregateInputs(definition) {
   return (definition?.inputs ?? []).filter(isEngineeringConsoleAggregateField);
 }
+
+// Retired 23 Dec 2026 (owner decision): two tests covered the structured basis editor and the
+// "example values are not defaults" note, which the 11 Sep squash merge e16fe79f removed and which are not
+// coming back. See agents/PR551_console-assessment-outcome_workreport.md.
 
 test('every executable generic-console aggregate input has trusted JSON guidance or a custom editor', () => {
   const missing = [];
@@ -40,29 +41,6 @@ test('dedicated product workspaces are exempt from generic JSON-editor guidance 
   assert.ok(aiv);
   assert.equal(usesGenericEngineeringConsoleInputSurface(aiv), false);
   assert(aggregateInputs(aiv).length > 0);
-});
-
-test('structured aggregate editors do not receive irrelevant JSON-editor instructions', () => {
-  const definition = getEngineeringCalculationDefinition('PIPE.B313.THICKNESS');
-  const draft = createEngineeringConsoleDraft(definition);
-  const html = renderInputForm(definition, { draft, editorErrors: [] });
-  assert.match(html, /data-object-property="basis"/);
-  assert.doesNotMatch(html, /Enter a JSON object/);
-  assert.doesNotMatch(html, /No calculator-specific example shape/);
-});
-
-test('material-design examples render as placeholders without becoming engineering defaults', () => {
-  const definition = getEngineeringCalculationDefinition('PIPE.B313.MATERIAL_DESIGN');
-  const draft = createEngineeringConsoleDraft(definition);
-  assert.equal(draft.values.material, '');
-  assert.equal(draft.values.factorOverrides, '');
-
-  const html = renderInputForm(definition, { draft, editorErrors: [] });
-  assert.match(html, /data-field="material"[^>]+placeholder="[^\"]*&quot;family&quot;: &quot;DSS&quot;/s);
-  assert.match(html, /data-field="factorOverrides"[^>]+placeholder="[^\"]*&quot;S&quot;: 170/s);
-  assert.match(html, /example values are not defaults and are not submitted/i);
-  assert.equal(draft.values.material, '');
-  assert.equal(draft.values.factorOverrides, '');
 });
 
 test('governed Chapter IX basis guidance exposes the required package shape without supplying master authority', () => {
