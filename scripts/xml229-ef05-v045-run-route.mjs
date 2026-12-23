@@ -73,7 +73,7 @@ async function answerFirstReview(page,typedKg){
   if(typedKg)await rows.first().locator('input[type="number"]').fill(String(typedKg));
   await page.locator('[data-mode-a-rigid-skip-blanks]').click();
   await page.locator('[data-mode-a-rigid-apply]').click();
-  return {asked,keys,typedKey:typedKg?keys[0]:''};
+  return {asked,keys,typedKey:typedKg?keys[0]:'',typedKg};
 }
 
 /** Waits for the CII. v0.45 asks a second time for the skipped weights; answered if shown, so not required. */
@@ -107,14 +107,14 @@ export async function runAndDownloadCii(page,{typedKg=0}={}){
   assert.equal(await page.locator('label',{hasText:'weight conversion'}).locator('input').isChecked(),true);
   assert.equal(await page.locator(CII_BUTTON).count(),0,'a CII is offered before Run');
   await run.click();
-  const {asked,keys,typedKey}=await answerFirstReview(page,typedKg);
+  const {asked,...answers}=await answerFirstReview(page,typedKg);
   const askedAgain=await waitForCii(page);
   const [download]=await Promise.all([
     page.waitForEvent('download'),
     page.locator(CII_BUTTON).first().click(),
   ]);
   assert.match(download.suggestedFilename(),/\.cii$/i);
-  return {download,answers:{keys,typedKey},reviews:{asked,askedAgain,typedKg}};
+  return {download,answers,reviews:{asked,askedAgain,typedKg}};
 }
 
 /** Each CII rigid as {key, kg}: the branch name and the node its element ends at, as the weight review names a part. */
@@ -133,14 +133,16 @@ export function rigidsByPart(ciiText){
 
 /**
  * Every part the Run weighs is asked about and every row but the typed one was skipped, so no other CII rigid may have a
- * weight. Where a skipped part keeps its source node number it is also found by that number; the app renumbers the others.
+ * weight. The typed row can be a part the app numbers itself, so it is known by its weight (assertTypedWeightOnce).
+ * Where a skipped part keeps its source node number it is also found by that number; the app renumbers the others.
  */
-export function assertSkippedStayZero(ciiText,{keys,typedKey}){
+export function assertSkippedStayZero(ciiText,{keys,typedKey,typedKg}){
   const skipped=new Set(keys.filter(key=>key!==typedKey)),rigids=rigidsByPart(ciiText);
   const checked=rigids.filter(rigid=>skipped.has(rigid.key));
   assert.ok(checked.length>0,'no CII rigid ends at a skipped part, so the skips cannot be checked');
   assert.deepEqual(checked.filter(rigid=>rigid.kg!==0),[],'parts skipped as 0 kg have a weight in the CII');
-  const others=rigids.filter(rigid=>!skipped.has(rigid.key)&&rigid.key!==typedKey&&rigid.kg>0);
+  const isTyped=rigid=>typedKg>0&&Math.abs(rigid.kg-typedKg)<0.001;
+  const others=rigids.filter(rigid=>!skipped.has(rigid.key)&&!isTyped(rigid)&&rigid.kg>0);
   assert.deepEqual(others,[],'rigids with a weight that the weight review never asked about');
   return {skippedCheckedByNumber:checked.length,weightedNotAskedAbout:others.length};
 }
