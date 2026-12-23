@@ -68,11 +68,28 @@ CL-A1 enters kₙ in N/mm³ (contact pressure per mm of closure). 1 MPa/µm = 1,
     M20 x 120 for 14 to 20, M24 x 145 for 24 to 36, M30 x 145 for 42 and 48). Each passes the drawing's hole G
     (14, 22, 26, 33 mm, about 2 to 3 mm clearance). 0014's own bolt (row 19: M16 for NPS 4 to 12, M24 for 42 and
     48, M8 and M10 for NPS 1 and 1-1/2) does not match the drawing and is kept for comparison only.
-  - Bolt stress: force in one bolt / one bolt's minor area (ISO 724 d3 = d - 1.22687 P, coarse pitch), against
-    0014's own criterion of 225 MPa (cell G50 and note B52: 75 % of proof stress; a screening criterion, not a
-    code allowable). With the drawing bolts, NPS 10 (M12, 420 MPa), NPS 12 (M12, 510 MPa) and NPS 14 (M20,
-    245 MPa) are above 225 MPa; the fill lists them as a gap to confirm with the drawing owner. With 0014's own
-    bolts the sheet is above 225 MPa at DN300 (276 MPa) and DN1050 and DN1200 as well.
+  - Bolt stress and bolt limit (R7.4, 23 Dec 2026): stress in one bolt = force in one bolt / one bolt's minor area
+    (ISO 724 d3 = d - 1.22687 P, coarse pitch). Torque calc 0014's criterion is 225 MPa (cell G50, note B52: 75 % of
+    proof stress; a screening criterion, not a code allowable). Where row 41 would stress the drawing bolt above
+    225 MPa, the force in each bolt is capped at 225 MPa × the minor area. This is the method 0014 itself uses for
+    DN300 (note B52: "the bolt torque is calculated based on maximum bolt stress = 225MPa ... Stress in clamp strip is
+    back-calculated to ensure that it is greater than the maximum static stress required"). The force on one ear is
+    then the capped force × the bolts per ear, and the matching torque per bolt is 0.2 × F × d (Shigley eq. 8-16, the
+    formula 0014 cites in J47).
+  - Clamp strip check: strip stress at the capped force = force on all bolts / (row 11 OD × row 18 clamp width). It
+    must be at least 0014's maximum static stress, 1.5 MPa (row 21, J24), which is the stress 0014's allowable friction
+    loads come from (rows 29 and 34). Below 1.5 MPa the clamp carries strip stress / 1.5 of those loads.
+
+    | NPS | Drawing bolt | Force per bolt at 225 MPa | Torque per bolt | Strip stress | Result |
+    | --- | --- | --- | --- | --- | --- |
+    | 10 | M12 (76.25 mm²) | 17,156 N (row 41 / 2 = 32,040 N) | 41.2 N·m | 2 × 17,156 / (267 × 80) = 1.606 MPa | PASS |
+    | 12 | M12 (76.25 mm²) | 17,156 N (row 41 / 2 = 38,868 N) | 41.2 N·m | 2 × 17,156 / (323.9 × 80) = 1.324 MPa | FAIL, 88 % of 0014's friction load |
+    | 14 | M20 (225.19 mm²) | 50,668 N (row 41 / 2 = 55,200 N) | 202.7 N·m | 2 × 50,668 / (368 × 100) = 2.754 MPa | PASS |
+
+    Every other size stays below 225 MPa with 0014's full 3 MPa strip stress. NPS 12 needs 255 MPa in an M12 (35 %
+    of the A320 L7 105 ksi minimum yield) to reach 1.5 MPa, or a bigger bolt, which the 14 mm hole does not take.
+    The drawing's own torque column (310 and 375 N·m at NPS 10 and 12) is far above the 41 N·m an M12 takes at 225 MPa
+    and is not used.
   - NPS map: 1, 1-1/2, 2, 3, 4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 28, 32, 42 and 48 to DN 25 to 1200. Sizes with no
     column, or with no drawing row (for example NPS 1/2, 3/4, 5, 28, 30, 32 and 36), get no force and show a message instead.
   - The sheet's ODs are its own (DN150 = 159 mm, DN250 = 267 mm), not the B36.10M ODs CL-A1 uses elsewhere, so
