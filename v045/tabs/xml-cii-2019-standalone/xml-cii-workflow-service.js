@@ -242,6 +242,11 @@ export async function runXmlCii2019WorkflowService(job, runtime = {}) {
   modeBSourceConfigWarning(job.modeBManifest);
   const input = job.sourceKind === 'xml' ? normalizePsiSpelling(job.sourceText) : { changes: [] };
   const result = await runWorkflow(input.changes.length ? { ...job, sourceText: input.source } : job, runtime);
+  if (result.ciiText && result.diagnostics && result.restraintAudit?.status === 'FAILED') {
+    const message = 'CII_RESTRAINT_AUDIT: Restraint verification failed. Check the restraint enrichment audit before analysis.';
+    result.diagnostics.warnings.push(message);
+    result.logs.push(message);
+  }
   if (input.processGaps?.length && result.diagnostics && result.ciiText) {
     const message = 'CII_PROCESS_SOURCE_GAPS: Check case 1 against the line list. Missing or invalid source fields: '
       + input.processGaps.join('; ');

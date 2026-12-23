@@ -177,3 +177,15 @@ test('optional enrichment discrepancies warn but missing owners and geometry sti
   assert.equal(check('p1', ['Pressure', 'Pressure1'], branchName + '-absent').status, 'BLOCKED');
   assert.equal(check('wallThickness', ['WallThickness']).status, 'BLOCKED');
 });
+
+test('Mode B writer endpoint spelling parses without losing either node ID', async () => {
+  const { parseCiiEngineeringFields } = await import('../tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-propagation-proof.mjs');
+  const source = benchmark('XML-CII-2019/SYS-6-S8810011-01.xml');
+  const offset = source.replace(/<NodeNumber>(\d+)<\/NodeNumber>/g, (tag, number) =>
+    Number(number) > 0 ? '<NodeNumber>' + (Number(number) + 100000) + '</NodeNumber>' : tag);
+  const { cii } = await run(offset);
+  assert.match(cii, /100010\.\s+100020\./);
+  const { elements } = parseCiiEngineeringFields(cii);
+  assert.deepEqual([elements[0].from, elements[0].to], ['100010', '100020']);
+  assert.throws(() => parseCiiEngineeringFields(cii.replace(/100010\.(?=\s+100020\.)/, '100010.5')), /CII_NODE_NUMBER_INVALID/);
+});

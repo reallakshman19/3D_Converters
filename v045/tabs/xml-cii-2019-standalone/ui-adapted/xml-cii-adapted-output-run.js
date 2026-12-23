@@ -76,7 +76,19 @@ function renderArtifacts(parent, state, report) {
     note.style.cssText = 'color:#ffda83;background:#302513;padding:12px;overflow-wrap:anywhere';
     for (const message of warnings) {
       const details = createElement('details');
-      details.append(createElement('summary', String(message).split(':')[0]), createElement('div', String(message)));
+      const [code] = String(message).split(':');
+      const title = {
+        CII_WEIGHT_NOT_WRITTEN: 'Omitted component weights',
+        CII_WEIGHT_NOT_IN_CII: 'Weights without a CII element',
+        CII_WEIGHT_UNCLEAR: 'Check weight assignment',
+        CII_WEIGHT_INCOMPLETE: 'Zero or missing weights',
+        CII_PROCESS_INCOMPLETE: 'Incomplete process data',
+        CII_PROCESS_SOURCE_GAPS: 'Check the source line list',
+        CII_XML_NORMALIZED: 'XML formatting corrected',
+        CII_ENRICHMENT_MISMATCH: 'Check values against the master data',
+        CII_RESTRAINT_AUDIT: 'Restraint verification failed',
+      }[code.split(' ')[0]];
+      details.append(createElement('summary', title || code), createElement('div', String(message)));
       note.appendChild(details);
     }
     panel.appendChild(note);

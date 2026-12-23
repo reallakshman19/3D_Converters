@@ -107,6 +107,7 @@ export async function runAndDownloadCii(page,{typedKg=0}={}){
   await run.waitFor({timeout:60000});
   assert.equal(await page.locator('label',{hasText:'weight conversion'}).locator('input').isChecked(),true);
   assert.equal(await page.locator(CII_BUTTON).count(),0,'a CII is offered before Run');
+  await page.getByLabel('Review unresolved rigid weights before conversion').check();
   await run.click();
   const {asked,keys,typedKey}=await answerFirstReview(page,typedKg);
   const askedAgain=await waitForCii(page);

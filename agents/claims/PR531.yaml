@@ -1,0 +1,38 @@
+schema: AgentClaim.v1
+repository: reallakshman19/3D_Converters
+pr_or_wip: PR531
+claim_state: DRAFT
+claim_modes: [IMPLEMENTATION, VALIDATION]
+authority_domains: [XML_CII_2019_STANDALONE]
+protected: [SOURCE_INPUTS, TOPOFIX_COMMIT, MERGE_OWNER_ONLY]
+files:
+  exact:
+    - docs/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-propagation-proof.mjs
+    - scripts/xml229-ef05-v045-run-route.mjs
+    - scripts/xml229-v045-weight-review-checks.mjs
+    - tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-propagation-proof.mjs
+    - tests/xml-cii-v045-download-browser.py
+    - tests/xml-cii-v045-unmarked-weights.test.py
+    - tests/xml-cii-v045-weight-custody.test.mjs
+    - tests/xml-cii-v045-weight-custody.test.py
+    - v045/converters/scripts/cii2019_weight_check.py
+    - v045/converters/scripts/cii2019_weight_custody.py
+    - v045/converters/scripts/xml_to_cii2019.py
+    - v045/converters/scripts/xml_to_cii2019_runtime_custody.py
+    - v045/converters/xml-cii-2019-standalone/engine.js
+    - v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-events-mode-a-consolidated-review-v2.js
+    - v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-events-smart.js
+    - v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-mode-a-panel-core.js
+    - v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-output-run.js
+    - v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-run-workflow-atta-default.js
+    - v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-run-workflow-mode-a-fast.js
+    - v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-run-workflow.js
+    - v045/tabs/xml-cii-2019-standalone/xml-cii-input-variants.js
+    - v045/tabs/xml-cii-2019-standalone/xml-cii-run-parity-evidence.js
+    - v045/tabs/xml-cii-2019-standalone/xml-cii-standalone-run-parity-atta-default.js
+    - v045/tabs/xml-cii-2019-standalone/xml-cii-standalone-run-parity-mds-restraints.js
+    - v045/tabs/xml-cii-2019-standalone/xml-cii-standalone-run-parity.js
+    - v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-route.js
+    - v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-run-record.js
+    - v045/tabs/xml-cii-2019-standalone/xml-cii-weight-custody.js
+    - v045/tabs/xml-cii-2019-standalone/xml-cii-workflow-service.js

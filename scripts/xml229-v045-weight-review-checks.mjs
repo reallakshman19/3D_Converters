@@ -157,9 +157,10 @@ export async function runSkippingWeights(page,timeoutMs=120000){
   return {cii:await readFile(await download.path(),'utf8'),failure:''};
 }
 
-/** Run must ask about the missing weights, refuse blanks, and give a CII only after they are answered. */
+/** When requested, Run must ask about the missing weights, refuse blanks, and give a CII only after they are answered. */
 export async function checkRunAsksForWeights(page,record){
   await page.locator('[data-phase="run"]').click();
+  await page.getByLabel('Review unresolved rigid weights before conversion').check();
   await page.locator('[data-action="run"]').click();
   await page.locator(POPUP_ROW).first().waitFor({timeout:60000});
   await page.locator('[data-mode-a-rigid-apply]').click();

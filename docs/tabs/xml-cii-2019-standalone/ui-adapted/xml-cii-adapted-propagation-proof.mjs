@@ -63,7 +63,8 @@ export function parseCiiEngineeringFields(text) {
   const elements = [];
   for (let i = 0; i < rows.length; i += 15) {
     const block = rows.slice(i, i + 15);
-    const endpoints = /^\s*([+-]?\d+(?:\.\d+)?)\s+([+-]?\d+(?:\.\d+)?)/.exec(block[0]);
+    // Six-digit Mode B IDs use the writer's integral "100010." form.
+    const endpoints = /^\s*([+-]?\d+(?:\.\d*)?)\s+([+-]?\d+(?:\.\d*)?)(?=\s|$|[+-])/.exec(block[0]);
     if (!endpoints) throw new Error('CII_ELEMENT_ENDPOINTS_INVALID');
     const branch = /^\s*\d+\s+(.+?)\s*$/.exec(block[10]);
     if (!branch) throw new Error('CII_ELEMENT_BRANCH_MISSING');
