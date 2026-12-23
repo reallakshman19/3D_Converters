@@ -13,6 +13,15 @@ import {
 } from '../tabs/vibration-integrity-sbc-type3-state.js';
 import { renderSbcType3UserInputPanel } from '../tabs/vibration-integrity-sbc-type3-view.js';
 import { createVibrationUserEngineeringDataTable } from '../tabs/vibration-integrity-user-data-model.js';
+import {
+  VIBRATION_OPERATING_SCENARIO_DECLARATION,
+  assembleVibrationIntegrityDataset,
+  buildVibrationOperatingScenario,
+} from '../converters/vibration/dataset/index.js';
+import {
+  VIBRATION_TABLE_EXCHANGE_INTEGRITY,
+  VIBRATION_TABLE_EXCHANGE_SCHEMA,
+} from '../converters/vibration/exchange/schema.js';
 
 function facilityRow() {
   return {
@@ -40,14 +49,55 @@ function candidate(scopeId, lof = 0.7) {
   });
 }
 
-function uiState(scopeId) {
+// Since #682 an SBC facility scope evaluates only inside a current facility run with a bound operating
+// scenario. This fixture is that run for the two scopes used below (same shape as the runtime guard test).
+const FACILITY_LINES = Object.freeze([['L-100', 'CAN-1'], ['L-200', 'CAN-2']]);
+
+function facilityRun() {
+  const exchange = {
+    schema: VIBRATION_TABLE_EXCHANGE_SCHEMA,
+    completeExchange: true,
+    integrityStatus: VIBRATION_TABLE_EXCHANGE_INTEGRITY.DECLARED_NOT_REVERIFIED,
+    authority: {
+      canonicalHash: 'sha256:canonical', projectionHash: 'sha256:projection',
+      sourceHash: 'sha256:source', datasetId: 'plant-a', datasetVersion: 'rev-1',
+    },
+    sourceFileName: 'plant-a.xlsx',
+    elements: FACILITY_LINES.map(([line, canonicalId]) => ({ canonicalId, line, type: 'PIPE' })),
+  };
+  const operatingCases = FACILITY_LINES.map(([line]) => ({
+    caseId: 'NORMAL', line, label: 'Normal operation', phase: 'GAS',
+    source: 'HMB-100', sourceRevision: 'C', recordId: `HMB-100-${line}-NORMAL`,
+    massFlow: { value: 100, unit: 'kg/s' }, density: { value: 8, unit: 'kg/m3' },
+    pressure: { value: 10, unit: 'barg', reference: 'gauge' }, temperature: { value: 40, unit: 'C' },
+  }));
+  const dataset = assembleVibrationIntegrityDataset({ exchange, operatingCases, enrichment: [] });
+  const scenarios = FACILITY_LINES.map(([line]) => buildVibrationOperatingScenario(dataset, {
+    line, caseId: 'NORMAL', coherenceDeclaration: VIBRATION_OPERATING_SCENARIO_DECLARATION,
+  }));
+  const rows = FACILITY_LINES.map(([line, canonicalId]) => ({
+    line, caseId: 'NORMAL', canonicalId, scenarioSetKey: 'VFSK1:test-current-set',
+  }));
   return {
+    resultState: 'CURRENT_RESULT',
+    runSnapshot: { runId: 'FIT-RUN-TEST' },
+    workspace: { rows },
+    envelope: { workflow: { operatingScenarios: scenarios } },
+    sbcType3ScenarioBindingsByScope: {},
+  };
+}
+
+function uiState(scopeId) {
+  const state = {
     ...createSbcType3UiState(),
+    ...facilityRun(),
     workspaceTab: 'screening',
     userEngineeringData: createVibrationUserEngineeringDataTable(),
     error: null,
     sbcType3ScopeId: scopeId,
   };
+  openSbcType3FacilityScope(state, scopeId, null, null);
+  return state;
 }
 
 function physicalChange(field, value) {

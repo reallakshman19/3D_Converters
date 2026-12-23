@@ -60,7 +60,8 @@ test('current and stale registered result states outrank imported history', () =
 
 test('panel is guidance-only and reuses existing calculation-id navigation seam', () => {
   const html = renderVibrationRoadmapPanel(buildVibrationRoadmapProjection({ eitImport: fixture() }));
-  assert.match(html, /Guidance only · not an applicability or completion gate/);
+  // #667 reworded the panel header; it now disclaims every kind of authority, source identity included.
+  assert.match(html, /Right-panel workflow guidance · no applicability, completeness, screening or design authority/);
   assert.match(html, /data-calc-id="VIB\.FIV\.FLOW_TURBULENCE"/);
   assert.match(html, /data-calc-id="VIB\.AIV\.ACOUSTIC"/);
   assert.doesNotMatch(html, /SAFE|PASS/i);

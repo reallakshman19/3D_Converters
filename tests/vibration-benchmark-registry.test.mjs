@@ -129,8 +129,15 @@ test('VIB-BREG-012: FIT D2/D4 and independent-hand custody reference exact froze
   assert.ok(family(VIBRATION_BENCHMARK_REGISTRY, 'fit', 'FIT-EI-D2').caseIds.every((id) => id.startsWith('EI-D2-')));
   assert.deepEqual(family(VIBRATION_BENCHMARK_REGISTRY, 'fit', 'FIT-EI-D4').caseIds,
     ['EI-D4-FIT-SEPARATOR-INLET-20IN', 'EI-D4-FIT-PRODUCED-WATER-10IN']);
-  assert.deepEqual(new Set(family(VIBRATION_BENCHMARK_REGISTRY, 'fit', 'FIT-INDEPENDENT-HAND-V1').caseIds),
-    new Set(independent.cases.map((item) => item.id)));
+  // Since #499 the frozen set keeps threshold, support-boundary, unit-invariance and fail-closed cases in
+  // their own sections. The registry must hold every primary case, and every id it names must be frozen there.
+  const frozenIds = new Set([
+    ...independent.cases, ...independent.thresholdCases, ...independent.failClosedCases,
+    independent.supportBoundaryCase, independent.unitInvariantGasCase,
+  ].map((item) => item.id));
+  const registered = new Set(family(VIBRATION_BENCHMARK_REGISTRY, 'fit', 'FIT-INDEPENDENT-HAND-V1').caseIds);
+  for (const item of independent.cases) assert.ok(registered.has(item.id), `${item.id} is not registered`);
+  for (const id of registered) assert.ok(frozenIds.has(id), `${id} is not in the frozen benchmark set`);
 });
 
 test('VIB-BREG-013: AIV D2.3 and independent analytical vector custody remain exact', () => {
