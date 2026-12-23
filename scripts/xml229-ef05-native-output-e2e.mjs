@@ -7,7 +7,8 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {proveXml229Issue376BrowserNative} from './xml229-issue376-browser-native-probe.mjs';
 import {proveXml229Issue376UiDownload} from './xml229-issue376-ui-click-e2e.mjs';
-import {checkWeightMatchList,runAndDownloadCii,checkCiiAgainstSource,assertTypedWeightOnce}
+import {checkWeightMatchList,runAndDownloadCii,checkCiiAgainstSource,assertTypedWeightOnce,
+  assertSkippedStayZero}
   from './xml229-ef05-v045-run-route.mjs';
 import {readFile,mkdir,writeFile,mkdtemp,rm} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
@@ -198,7 +199,7 @@ try{
   record.stages.weightMatch=await checkWeightMatchList(page,x.toString('utf8'));
   record.passes.push('Weight Match lists only parts that have no weight in the source XML');
 
-  const {download,reviews}=await runAndDownloadCii(page,{typedKg:TYPED_KG});
+  const {download,answers,reviews}=await runAndDownloadCii(page,{typedKg:TYPED_KG});
   const cii=await readFile(await download.path());
   assert(cii.length>0);
   record.stages.conversion={reviews,
@@ -222,9 +223,9 @@ try{
   assert.deepEqual(syntax.errors,[]);
   const weights=checkCiiAgainstSource(cii.toString('utf8'),x.toString('utf8'));
   assertTypedWeightOnce(weights,TYPED_KG);
-  // Recorded, not asserted: with masters loaded v0.45 still writes weights for parts skipped as 0 kg.
+  const skips=assertSkippedStayZero(cii.toString('utf8'),x.toString('utf8'),answers);
   record.stages.conversion.rigids={total:weights.length,weighted:weights.filter(value=>value>0).length,
-    typed:1,skippedInReview:reviews.asked-1};
+    typed:1,skippedInReview:reviews.asked-1,...skips};
   // Preserve this test CII only as a test file, never as an engineering
   // release. The attestation binds exact source bytes, executable revision
   // and output digest. The file name is the one the workflows upload.
@@ -245,7 +246,7 @@ try{
       engineeringFinalMassReconciled:false,
       syntax2019Ok:syntax.ok,
     },null,2)+'\n');
-  record.passes.push('Run asked for the weights; CII downloaded, syntax-checked, all 41 branches and the typed weight in it');
+  record.passes.push('Run asked for the weights; CII downloaded, syntax-checked, all 41 branches and the typed weight in it, skipped parts at 0 kg');
 
   assert.deepEqual(record.pageErrors,[]);
   record.ok=true;

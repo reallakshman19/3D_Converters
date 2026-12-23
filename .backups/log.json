@@ -1,5 +1,5 @@
 {
-  "lastId": 1561,
+  "lastId": 1563,
   "entries": [
     {
       "id": 1,
@@ -10964,42 +10964,105 @@
       "backupFile": "1555_v045_roundtrip_foundation_lineage_py.bak"
     },
     {
+      "id": 1549,
+      "timestamp": "2026-12-23 01:17:59",
+      "file": "v045/tabs/model-converters/converters/xmltocii2019_helper/enrichment-core.js",
+      "context": "Skipped rigid weights stay 0 kg in the CII",
+      "backupFile": "1549_v045_tabs_model_converters_converters_xmltocii2019_helper_enrichment_core_js.bak"
+    },
+    {
+      "id": 1550,
+      "timestamp": "2026-12-23 01:17:59",
+      "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-standalone-run-parity.js",
+      "context": "Skipped rigid weights stay 0 kg in the CII",
+      "backupFile": "1550_v045_tabs_xml_cii_2019_standalone_xml_cii_standalone_run_parity_js.bak"
+    },
+    {
+      "id": 1551,
+      "timestamp": "2026-12-23 01:17:59",
+      "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-route.js",
+      "context": "Skipped rigid weights stay 0 kg in the CII",
+      "backupFile": "1551_v045_tabs_xml_cii_2019_standalone_xml_cii_uxml_route_js.bak"
+    },
+    {
+      "id": 1552,
+      "timestamp": "2026-12-23 01:17:59",
+      "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-stage-files.js",
+      "context": "Skipped rigid weights stay 0 kg in the CII",
+      "backupFile": "1552_v045_tabs_xml_cii_2019_standalone_xml_cii_uxml_stage_files_js.bak"
+    },
+    {
+      "id": 1553,
+      "timestamp": "2026-12-23 01:17:59",
+      "file": "scripts/xml229-issue376-ui-click-e2e.mjs",
+      "context": "Skipped rigid weights stay 0 kg in the CII",
+      "backupFile": "1553_scripts_xml229_issue376_ui_click_e2e_mjs.bak"
+    },
+    {
+      "id": 1554,
+      "timestamp": "2026-12-23 01:17:59",
+      "file": "scripts/xml229-ef05-native-output-e2e.mjs",
+      "context": "Skipped rigid weights stay 0 kg in the CII",
+      "backupFile": "1554_scripts_xml229_ef05_native_output_e2e_mjs.bak"
+    },
+    {
+      "id": 1555,
+      "timestamp": "2026-12-23 01:24:17",
+      "file": "v045/converters/xml-cii2019-core/config.js",
+      "context": "Config parser keeps the weight review's skips",
+      "backupFile": "1555_v045_converters_xml_cii2019_core_config_js.bak"
+    },
+    {
       "id": 1556,
+      "timestamp": "2026-12-23 01:31:15",
+      "file": "scripts/xml229-ef05-v045-run-route.mjs",
+      "context": "Site check fails if a skipped part has weight in the CII",
+      "backupFile": "1556_scripts_xml229_ef05_v045_run_route_mjs.bak"
+    },
+    {
+      "id": 1557,
+      "timestamp": "2026-12-23 01:31:15",
+      "file": "scripts/xml229-v045-weight-source.mjs",
+      "context": "Site check fails if a skipped part has weight in the CII",
+      "backupFile": "1557_scripts_xml229_v045_weight_source_mjs.bak"
+    },
+    {
+      "id": 1558,
       "timestamp": "2026-12-23 01:57:33",
       "file": "v045/converters/scripts/cii2019_weight_custody.py",
       "context": "Unmarked weights: before blind/flange-once/olet rules",
       "backupFile": "1556_v045_converters_scripts_cii2019_weight_custody_py.bak"
     },
     {
-      "id": 1557,
+      "id": 1559,
       "timestamp": "2026-12-23 01:57:33",
       "file": "v045/converters/scripts/xml_to_cii2019_runtime_custody.py",
       "context": "Unmarked weights: before blind/flange-once/olet rules",
       "backupFile": "1557_v045_converters_scripts_xml_to_cii2019_runtime_custody_py.bak"
     },
     {
-      "id": 1558,
+      "id": 1560,
       "timestamp": "2026-12-23 01:57:33",
       "file": "v045/converters/xml-cii-2019-standalone/engine.js",
       "context": "Unmarked weights: before blind/flange-once/olet rules",
       "backupFile": "1558_v045_converters_xml_cii_2019_standalone_engine_js.bak"
     },
     {
-      "id": 1559,
+      "id": 1561,
       "timestamp": "2026-12-23 01:57:33",
       "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-weight-custody.js",
       "context": "Unmarked weights: before blind/flange-once/olet rules",
       "backupFile": "1559_v045_tabs_xml_cii_2019_standalone_xml_cii_weight_custody_js.bak"
     },
     {
-      "id": 1560,
+      "id": 1562,
       "timestamp": "2026-12-23 01:58:15",
       "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-workflow-service.js",
       "context": "Unmarked weights: olet line in the Run log",
       "backupFile": "1560_v045_tabs_xml_cii_2019_standalone_xml_cii_workflow_service_js.bak"
     },
     {
-      "id": 1561,
+      "id": 1563,
       "timestamp": "2026-12-23 02:03:28",
       "file": "v045/roundtrip_foundation/lineage.py",
       "context": "Unmarked weights: evidence follows a blind's own weight",

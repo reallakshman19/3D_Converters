@@ -34,6 +34,8 @@ import { parsePlainXml, serializePlainXml } from '../../../vendor/uxml-v2/suppor
 const asToday = (xmlText) => serializePlainXml(parsePlainXml(withoutTransferNote(xmlText)));
 import { carryTransferNote } from './xml-cii-transfer-protection.js';
 import { buildUxmlRunRecord, rememberUxmlRunRecord } from './xml-cii-uxml-run-record.js';
+import { skippedRigidWeightParts } from '../../converters/xml-cii2019-core/rigid-weight-skip.js';
+import { keepSkippedWeightsAtZero } from './xml-cii-uxml-skipped-weights.js';
 
 export const UXML_ROUTE_STORAGE_KEY = 'xmlCii.uxmlRoute';
 /** End-to-end plan E3 (Owner 21 Nov 2026): "Engine reads UXML", off unless turned on in step 10 of this browser. */
@@ -112,13 +114,14 @@ export async function runUxmlSupportsStage(job, extraOptions = {}) {
   const prepared = prepareSource(String(job?.sourceText ?? ''), options);
   const materialMapRows = await loadXmlCiiMaterialMap(parseXmlCiiEnrichmentConfig(options.supportConfigJson), []);
   const started = Date.now();
-  const runToday = (xmlText) => runSupportsStage({
+  const weightSkips = skippedRigidWeightParts(job?.sourceText, parseConfig(options.supportConfigJson));
+  const runToday = (xmlText) => keepSkippedWeightsAtZero(runSupportsStage({
     xmlText,
     stagedJsonText: String(job?.stagedJsonText ?? ''),
     supportConfig: parseConfig(options.supportConfigJson),
     masters: { materialMapRows },
     restraintAudit: true, // E5c: the restraint audit's records (recordStageAudit below)
-  });
+  }), weightSkips);
   let changes = null;
   if (prepared.uxml) {
     let last = null;
@@ -475,7 +478,8 @@ export async function enrichStandaloneXmlForUxmlRoute(job, extraOptions = {}) {
     // Today's parity on the stage's XML: the expectations today's preview gives for it, with the source walls and the
     // transfer's values winning, as in today's route (xml-cii-standalone-run-parity.js).
     const wallDiagnostics = [];
-    const expected = await expectStandaloneProcessParity(stageXml, config, String(job?.stagedJsonText ?? ''), wallDiagnostics);
+    const expected = await expectStandaloneProcessParity(stageXml, config, String(job?.stagedJsonText ?? ''), wallDiagnostics,
+      skippedRigidWeightParts(sourceText, config));
     out.branchRows = expected.branchRows;
     out.nodeRows = expected.nodeRows;
     const walls = snapshotSourceWalls(sourceText);
@@ -538,10 +542,12 @@ export async function enrichStandaloneXmlForUxmlRoute(job, extraOptions = {}) {
     if (stage.changes?.made) out.uxmlChanges = { names: stage.changes.names, conflicts: stage.changes.conflicts };
   }
   out.diagnostics.push(...keptSupports);
+  const keptSkips = (stage.result?.diagnostics || []).filter((d) => d?.type === 'rigid-weight-skip-kept');
+  out.diagnostics.push(...keptSkips);
   out.logs = [...out.logs,
     `Step 10 parity on the UXML stage's XML PASS (${evidence.status}): ${evidence.comparisons} comparison(s); today's route did not run.`,
     ...supportWarnings.logs,
-    ...keptSupports.map((d) => `UXML route: ${d.message}`),
+    ...[...keptSupports, ...keptSkips].map((d) => `UXML route: ${d.message}`),
     stage.document.refusal ? `UXML route: no UXML document (${stage.document.refusal}); today's gasket drop ran on the XML text.`
       : `UXML route: the source was read into a UXML document; the gasket drop removed ${stage.document.removed.length} node(s) (recorded in the Run record).`,
     `UXML route ON: CII input from the UXML supports stage (${UXML_ROUTE_VENDOR}, ${stage.ms} ms); parity PASS, input ${evidence.engineInputDigest}.`,

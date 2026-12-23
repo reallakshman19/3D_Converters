@@ -16,6 +16,7 @@ import { snapshotTransferProtection, restoreTransferProtection, protectExpectedE
 import { snapshotSourceWalls, restoreSourceWalls, expectSourceWalls } from './xml-cii-source-wall.js';
 import { findExactClassWall, nodeBoreMm } from './ui-adapted/xml-cii-adapted-preview-wall-evidence.js';
 import { xmlCiiClassSizeKey } from '../../converters/xml-cii2019-core/branch-process-resolver.js';
+import { skippedRigidWeightParts } from '../../converters/xml-cii2019-core/rigid-weight-skip.js';
 
 const PARITY_MODULE_URL = new URL(
   '../model-converters/converters/xmltocii2019_helper/enrichment-run-parity.js',
@@ -118,7 +119,7 @@ export function nodeWallThicknessForSize(row, node, config) {
   return { value: null, source: 'no-class-row-for-node-size', key };
 }
 
-async function applyStandaloneProcessParity(xmlText, config, stagedJsonText, diagnostics, { expectOnly = false } = {}) {
+async function applyStandaloneProcessParity(xmlText, config, stagedJsonText, diagnostics, { expectOnly = false, weightSkips = null } = {}) {
   const result = { xmlText, branchRows: [], nodeRows: [], expectedEntries: [], appliedFields: 0 };
   if (typeof DOMParser === 'undefined' || typeof XMLSerializer === 'undefined') {
     throw new Error('DOMParser/XMLSerializer is unavailable for standalone run parity enrichment.');
@@ -186,7 +187,8 @@ async function applyStandaloneProcessParity(xmlText, config, stagedJsonText, dia
         });
       }
 
-      const mapped = nodeWeights.get(`${branchName}|${nodeNumber}`);
+      // A part skipped as 0 kg in the weight review takes no automatic weight (rigid-weight-skip.js).
+      const mapped = weightSkips?.has(branchName, node) ? undefined : nodeWeights.get(`${branchName}|${nodeNumber}`);
       const existingWeight = numeric(childText(node, 'Weight'));
       // expectOnly (E5b): the XML already carries the run's weights, so a node whose weight is the mapped one is expected too.
       const weightOpen = existingWeight === null || existingWeight === 0 || (expectOnly && existingWeight === Number(mapped));
@@ -226,8 +228,8 @@ async function applyStandaloneProcessParity(xmlText, config, stagedJsonText, dia
  * corrosion, mapped weights) for an XML that already carries them, the UXML stage's XML, without today's route.
  * The XML is not changed: only branchRows, nodeRows and expectedEntries are returned.
  */
-export async function expectStandaloneProcessParity(xmlText, config, stagedJsonText, diagnostics = []) {
-  const { branchRows, nodeRows, expectedEntries } = await applyStandaloneProcessParity(xmlText, config, stagedJsonText, diagnostics, { expectOnly: true });
+export async function expectStandaloneProcessParity(xmlText, config, stagedJsonText, diagnostics = [], weightSkips = null) {
+  const { branchRows, nodeRows, expectedEntries } = await applyStandaloneProcessParity(xmlText, config, stagedJsonText, diagnostics, { expectOnly: true, weightSkips });
   return { branchRows, nodeRows, expectedEntries };
 }
 
@@ -313,6 +315,7 @@ export async function enrichStandaloneXmlForRun(job, extraOptions = {}) {
       config,
       text(job.stagedJsonText),
       out.diagnostics,
+      { weightSkips: skippedRigidWeightParts(sourceText, config) },
     );
     // Standalone does not use the parent runner's post-OD authority pass.
     // Freeze local DN by each effective node OD before CII engine-input custody.
