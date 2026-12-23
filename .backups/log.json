@@ -1,5 +1,5 @@
 {
-  "lastId": 1635,
+  "lastId": 1636,
   "entries": [
     {
       "id": 1,
@@ -11655,6 +11655,13 @@
       "file": "tests/engineering-calculation-validation-reports.test.mjs",
       "context": "B31.3 and bolt validation suites",
       "backupFile": "1635_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1636,
+      "timestamp": "2026-12-23 13:40:01",
+      "file": "tests/engineering-calculation-core.test.mjs",
+      "context": "Old failures R81: core test fixtures restored to repo benchmark and master data",
+      "backupFile": "1636_tests_engineering_calculation_core_test_mjs.bak"
     }
   ]
 }
