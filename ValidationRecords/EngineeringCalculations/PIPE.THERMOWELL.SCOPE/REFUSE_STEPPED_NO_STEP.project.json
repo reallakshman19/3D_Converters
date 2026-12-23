@@ -1,0 +1,30 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.THERMOWELL.SCOPE",
+  "caseId": "REFUSE_STEPPED_NO_STEP",
+  "label": "Refusal: stepped well with no step length",
+  "basis": "REFUSAL",
+  "source": {
+    "label": "WIKA data sheet IN 00.15, edition 08/2025, page 8",
+    "detail": "Design specifications per ASME PTC 19.3 TW-2016 Tables 4-1-1 and 4-2-1, with the one-piece note for L above 609.6 mm.",
+    "url": "https://www.wika.com/media/Technical-information/English/ds_in0015_en_co.pdf"
+  },
+  "note": "",
+  "request": {
+    "inputs": {},
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Calculation refuses the input",
+      "unit": "",
+      "value": "INPUT_REQUIRED",
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": false,
+  "recordStatus": "PASS",
+  "testedRevision": "c157d300",
+  "designAuthority": false
+}

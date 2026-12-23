@@ -1,0 +1,1290 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title (PIPE.THERMOWELL.SCOPE HAND_STRAIGHT_IN_SCOPE validation record) /Producer (3D_Converters validation records) >>
+endobj
+6 0 obj
+<< /Length 8782 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+329.15 817.89 Td
+(PIPE.THERMOWELL.SCOPE | HAND_STRAIGHT_IN_SCOPE) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(01 Inputs \227 Straight 150 mm well, B 16, d 6.6) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: c157d300) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 1) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 732.84 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 738.39 Td
+(Item) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+134 738.39 Td
+(Record) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 732.84 m 555.28 732.84 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 721.34 Td
+(Calculation) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 721.34 Td
+(Thermowell geometry scope \(ASME PTC 19.3 TW-2016\) \(PIPE.THERMOWELL.SCOPE\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 715.79 m 555.28 715.79 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 704.29 Td
+(Case) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 704.29 Td
+(HAND_STRAIGHT_IN_SCOPE \227 Straight 150 mm well, B 16, d 6.6) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 698.74 m 555.28 698.74 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 687.24 Td
+(Basis) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 687.24 Td
+(Hand calculation) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 681.69 m 555.28 681.69 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 670.19 Td
+(Source) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 670.19 Td
+(WIKA data sheet IN 00.15, edition 08/2025, page 8 \227 Design specifications per ASME PTC 19.3 TW-2016) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 659.14 Td
+(Tables 4-1-1 and 4-2-1, with the one-piece note for L above 609.6 mm.) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 653.59 m 555.28 653.59 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 642.09 Td
+(Source link) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 642.09 Td
+(https://www.wika.com/media/Technical-information/English/ds_in0015_en_co.pdf) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 636.54 m 555.28 636.54 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 625.04 Td
+(Status) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 625.04 Td
+(PASS \267 6 of 6 checks match) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 619.49 m 555.28 619.49 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 596.49 Td
+(Inputs as entered and as the engine uses them) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 571.74 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 577.29 Td
+(Field) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+234 577.29 Td
+(As entered) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+394 577.29 Td
+(Canonical \(SI\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 571.74 m 555.28 571.74 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 560.24 Td
+(Shank type \(shankType\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 560.24 Td
+(STRAIGHT) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 560.24 Td
+(STRAIGHT) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 554.69 m 555.28 554.69 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 543.19 Td
+(Insertion \(unsupported\) length L) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 532.14 Td
+(\(insertionLengthMm\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 543.19 Td
+(150 mm) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 543.19 Td
+(150 mm) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 526.59 m 555.28 526.59 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 515.09 Td
+(Tip diameter B \(tipDiameterMm\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 515.09 Td
+(16 mm) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 515.09 Td
+(16 mm) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 509.54 m 555.28 509.54 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 498.04 Td
+(Bore diameter d \(boreDiameterMm\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 498.04 Td
+(6.6 mm) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 498.04 Td
+(6.6 mm) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 492.49 m 555.28 492.49 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 469.49 Td
+(Illustration \(drawn from these inputs\)) Tj
+ET
+q
+1 1 1 rg
+0.58 0.64 0.72 RG
+1.43 w
+41.91 167.89 511.46 291.99 re B
+Q
+q
+0.89 0.91 0.94 rg
+0.28 0.33 0.41 RG
+1.43 w
+89.62 290.03 17.18 133.59 re B
+Q
+q
+0.06 0.16 0.24 rg
+0.01 0.41 0.63 RG
+2.29 w
+106.8 390.22 m 354.89 390.22 l 374.93 356.83 l 354.89 323.43 l 106.8 323.43 l b
+Q
+q
+1 1 1 rg
+0.28 0.33 0.41 RG
+1.15 w
+106.8 342.99 242.37 27.58 re B
+Q
+q
+0.01 0.41 0.63 RG
+1.91 w
+164.05 286.21 m 164.05 267.13 l S
+Q
+q
+0.01 0.41 0.63 rg
+0.75 w
+164.05 267.13 m 161.14 273.14 l 166.95 273.14 l f
+Q
+q
+0.01 0.41 0.63 RG
+1.91 w
+230.84 286.21 m 230.84 267.13 l S
+Q
+q
+0.01 0.41 0.63 rg
+0.75 w
+230.84 267.13 m 227.94 273.14 l 233.75 273.14 l f
+Q
+q
+0.01 0.41 0.63 RG
+1.91 w
+297.64 286.21 m 297.64 267.13 l S
+Q
+q
+0.01 0.41 0.63 rg
+0.75 w
+297.64 267.13 m 294.73 273.14 l 300.55 273.14 l f
+Q
+BT
+0.01 0.41 0.63 rg
+/F2 13.36 Tf
+318.63 269.04 Td
+(flow across the well) Tj
+ET
+q
+0.28 0.33 0.41 RG
+1.43 w
+106.8 251.86 m 354.89 251.86 l S
+Q
+q
+0.28 0.33 0.41 rg
+0.75 w
+354.89 251.86 m 348.88 248.96 l 348.88 254.77 l f
+Q
+q
+0.28 0.33 0.41 rg
+0.75 w
+106.8 251.86 m 112.81 254.77 l 112.81 248.96 l f
+Q
+BT
+0.12 0.16 0.23 rg
+/F2 13.36 Tf
+193.62 232.78 Td
+(L = 150 mm) Tj
+ET
+BT
+0.06 0.09 0.16 rg
+/F2 13.36 Tf
+85.8 431.25 Td
+(A = ?) Tj
+ET
+BT
+0.06 0.09 0.16 rg
+/F2 13.36 Tf
+277.14 399.77 Td
+(B = 16 mm) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F2 13.36 Tf
+164.05 352.05 Td
+(d = 6.6 mm) Tj
+ET
+q
+0.02 0.47 0.34 rg
+0.95 w
+400.7 428.39 m 400.5 426.91 l 399.93 425.53 l 399.02 424.34 l 397.83 423.43 l 396.45 422.86 l 394.97 422.67 l 393.49 422.86 l 392.11 423.43 l 390.92 424.34 l 390.01 425.53 l 389.44 426.91 l 389.25 428.39 l 389.44 429.87 l 390.01 431.25 l 390.92 432.44 l 392.11 433.35 l 393.49 433.92 l 394.97 434.12 l 396.45 433.92 l 397.83 433.35 l 399.02 432.44 l 399.93 431.25 l 400.5 429.87 l f
+Q
+BT
+0.02 0.47 0.34 rg
+/F2 13.36 Tf
+406.42 423.62 Td
+(length 150) Tj
+ET
+q
+0.02 0.47 0.34 rg
+0.95 w
+400.7 405.49 m 400.5 404.01 l 399.93 402.63 l 399.02 401.44 l 397.83 400.53 l 396.45 399.96 l 394.97 399.77 l 393.49 399.96 l 392.11 400.53 l 390.92 401.44 l 390.01 402.63 l 389.44 404.01 l 389.25 405.49 l 389.44 406.97 l 390.01 408.35 l 390.92 409.54 l 392.11 410.45 l 393.49 411.02 l 394.97 411.22 l 396.45 411.02 l 397.83 410.45 l 399.02 409.54 l 399.93 408.35 l 400.5 406.97 l f
+Q
+BT
+0.02 0.47 0.34 rg
+/F2 13.36 Tf
+406.42 400.72 Td
+(bore 6.6) Tj
+ET
+q
+0.02 0.47 0.34 rg
+0.95 w
+400.7 382.59 m 400.5 381.11 l 399.93 379.73 l 399.02 378.54 l 397.83 377.63 l 396.45 377.06 l 394.97 376.86 l 393.49 377.06 l 392.11 377.63 l 390.92 378.54 l 390.01 379.73 l 389.44 381.11 l 389.25 382.59 l 389.44 384.07 l 390.01 385.45 l 390.92 386.64 l 392.11 387.55 l 393.49 388.12 l 394.97 388.31 l 396.45 388.12 l 397.83 387.55 l 399.02 386.64 l 399.93 385.45 l 400.5 384.07 l f
+Q
+BT
+0.02 0.47 0.34 rg
+/F2 13.36 Tf
+406.42 377.82 Td
+(aspect 9.38) Tj
+ET
+q
+0.02 0.47 0.34 rg
+0.95 w
+400.7 359.69 m 400.5 358.21 l 399.93 356.83 l 399.02 355.64 l 397.83 354.73 l 396.45 354.16 l 394.97 353.96 l 393.49 354.16 l 392.11 354.73 l 390.92 355.64 l 390.01 356.83 l 389.44 358.21 l 389.25 359.69 l 389.44 361.17 l 390.01 362.55 l 390.92 363.74 l 392.11 364.65 l 393.49 365.22 l 394.97 365.41 l 396.45 365.22 l 397.83 364.65 l 399.02 363.74 l 399.93 362.55 l 400.5 361.17 l f
+Q
+BT
+0.02 0.47 0.34 rg
+/F2 13.36 Tf
+406.42 354.92 Td
+(wall 4.7) Tj
+ET
+q
+0.02 0.47 0.34 rg
+0.95 w
+400.7 336.79 m 400.5 335.31 l 399.93 333.92 l 399.02 332.74 l 397.83 331.83 l 396.45 331.26 l 394.97 331.06 l 393.49 331.26 l 392.11 331.83 l 390.92 332.74 l 390.01 333.92 l 389.44 335.31 l 389.25 336.79 l 389.44 338.27 l 390.01 339.65 l 390.92 340.84 l 392.11 341.75 l 393.49 342.32 l 394.97 342.51 l 396.45 342.32 l 397.83 341.75 l 399.02 340.84 l 399.93 339.65 l 400.5 338.27 l f
+Q
+BT
+0.02 0.47 0.34 rg
+/F2 13.36 Tf
+406.42 332.02 Td
+(tip 16) Tj
+ET
+q
+0.02 0.47 0.34 rg
+0.95 w
+400.7 313.89 m 400.5 312.4 l 399.93 311.02 l 399.02 309.84 l 397.83 308.93 l 396.45 308.36 l 394.97 308.16 l 393.49 308.36 l 392.11 308.93 l 390.92 309.84 l 390.01 311.02 l 389.44 312.4 l 389.25 313.89 l 389.44 315.37 l 390.01 316.75 l 390.92 317.93 l 392.11 318.84 l 393.49 319.42 l 394.97 319.61 l 396.45 319.42 l 397.83 318.84 l 399.02 317.93 l 399.93 316.75 l 400.5 315.37 l f
+Q
+BT
+0.02 0.47 0.34 rg
+/F2 13.36 Tf
+406.42 309.11 Td
+(taper 1) Tj
+ET
+q
+0.02 0.47 0.34 rg
+0.95 w
+400.7 290.98 m 400.5 289.5 l 399.93 288.12 l 399.02 286.94 l 397.83 286.03 l 396.45 285.45 l 394.97 285.26 l 393.49 285.45 l 392.11 286.03 l 390.92 286.94 l 390.01 288.12 l 389.44 289.5 l 389.25 290.98 l 389.44 292.47 l 390.01 293.85 l 390.92 295.03 l 392.11 295.94 l 393.49 296.51 l 394.97 296.71 l 396.45 296.51 l 397.83 295.94 l 399.02 295.03 l 399.93 293.85 l 400.5 292.47 l f
+Q
+BT
+0.02 0.47 0.34 rg
+/F2 13.36 Tf
+406.42 286.21 Td
+(bore ratio 0.41) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 3077 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+329.15 817.89 Td
+(PIPE.THERMOWELL.SCOPE | HAND_STRAIGHT_IN_SCOPE) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(02 Calculation \227 Straight 150 mm well, B 16, d 6.6) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: c157d300) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 2) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9.5 Tf
+40 740.39 Td
+(Thermowells placed exactly on the published scope limits, hand cases inside and outside the scope, and refusals. The) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9.5 Tf
+40 727.57 Td
+(PTC 19.3 TW frequency, stress and pressure checks are not part of this calc.) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 705.24 Td
+(Calculation steps and intermediate values from the app) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 680.49 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 686.04 Td
+(Step or quantity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+214 686.04 Td
+(Formula) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+424 686.04 Td
+(App value) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 680.49 m 555.28 680.49 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 668.99 Td
+(Minimum wall) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 668.99 Td
+(\(B - d\) / 2, at least 3 mm) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 668.99 Td
+(4.7 mm) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 663.44 m 555.28 663.44 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 651.94 Td
+(Aspect ratio) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 651.94 Td
+(L / B, at least 2) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 651.94 Td
+(9.375) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 646.39 m 555.28 646.39 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 634.89 Td
+(Taper ratio) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 634.89 Td
+(B / A, 0.58 to 1) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 634.89 Td
+(1) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 629.34 m 555.28 629.34 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 617.84 Td
+(Bore ratio) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 617.84 Td
+(d / B \(tapered and straight: 0.16 to 0.71\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 617.84 Td
+(0.4125) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 612.29 m 555.28 612.29 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 600.79 Td
+(Scope) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 600.79 Td
+(WIKA IN 00.15 p. 8 \(PTC 19.3 TW-2016 Tables) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 589.74 Td
+(4-1-1, 4-2-1\); stress and frequency checks not run) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 600.79 Td
+(inside the PTC 19.3 TW-2016) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 589.74 Td
+(scope) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 584.19 m 555.28 584.19 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 561.19 Td
+(Tolerances) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+40 544.49 Td
+(Outputs are rounded to 4 places \(wall to 3\) before comparison; comparison 1e-9.) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 5986 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+329.15 817.89 Td
+(PIPE.THERMOWELL.SCOPE | HAND_STRAIGHT_IN_SCOPE) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(03 Results \227 Straight 150 mm well, B 16, d 6.6) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: c157d300) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 3) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F2 10 Tf
+40 739.89 Td
+(6 of 6 checks match the independent source. Case status: PASS.) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 715.34 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 720.89 Td
+(Quantity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+194 720.89 Td
+(Unit) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+234 720.89 Td
+(Source value) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+304 720.89 Td
+(App value) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+374 720.89 Td
+(Difference) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+432 720.89 Td
+(Tolerance) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+482 720.89 Td
+(Status) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 715.34 m 555.28 715.34 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 703.84 Td
+(Limits outside the scope) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 703.84 Td
+() Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 703.84 Td
+(0) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 703.84 Td
+(0) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 703.84 Td
+(0 abs) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 703.84 Td
+(\261 1e-9 abs) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 703.84 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 698.29 m 555.28 698.29 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 686.79 Td
+(Minimum wall \(B - d\) / 2) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 686.79 Td
+(mm) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 686.79 Td
+(4.7) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 686.79 Td
+(4.7) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 686.79 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 686.79 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 686.79 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 681.24 m 555.28 681.24 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 669.74 Td
+(Aspect ratio L / B) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 669.74 Td
+() Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 669.74 Td
+(9.375) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 669.74 Td
+(9.375) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 669.74 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 669.74 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 669.74 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 664.19 m 555.28 664.19 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 652.69 Td
+(Taper or step ratio B / A) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 652.69 Td
+() Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 652.69 Td
+(1) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 652.69 Td
+(1) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 652.69 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 652.69 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 652.69 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 647.14 m 555.28 647.14 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 635.64 Td
+(Bore ratio d / B) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 635.64 Td
+() Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 635.64 Td
+(0.4125) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 635.64 Td
+(0.4125) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 635.64 Td
+(0 abs) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 635.64 Td
+(\261 1e-9 abs) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 635.64 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 630.09 m 555.28 630.09 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 618.59 Td
+(Step length ratio Ls / L) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 618.59 Td
+() Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 618.59 Td
+(\227) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 618.59 Td
+(\227) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 618.59 Td
+(match) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 618.59 Td
+(exact) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 618.59 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 613.04 m 555.28 613.04 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 590.04 Td
+(Covered by this calculation) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 573.34 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 573.34 Td
+(Every tapered, straight and stepped limit on WIKA IN 00.15 p. 8, met exactly at both ends) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 561.19 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 561.19 Td
+(Wall, aspect, taper or step, bore and step-length ratios) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 549.04 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 549.04 Td
+(The one-piece rule above 609.6 mm) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 536.89 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 536.89 Td
+(Refusals for blank or impossible geometry) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 514.74 Td
+(Not covered) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 498.04 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 498.04 Td
+(No published worked example of a PTC 19.3 TW scope check was found; the PUBLISHED cases check the transcribed limits) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 485.89 Td
+(at their bounds.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 473.74 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 473.74 Td
+(The PTC 19.3 TW wake frequency, steady and dynamic stress and pressure checks: they need the standard, which the owner) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 461.59 Td
+(has not supplied.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 449.44 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 449.44 Td
+(Support collars, which WIKA IN 00.15 p. 4 places outside the PTC 19.3 TW scope.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 8.5 Tf
+40 433.79 Td
+(This record compares the app with an independent source. It does not establish design approval or code compliance.) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000225 00000 n 
+0000000327 00000 n 
+0000000465 00000 n 
+0000009299 00000 n 
+0000009441 00000 n 
+0000012570 00000 n 
+0000012712 00000 n 
+0000018751 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R /Info 5 0 R >>
+startxref
+18895
+%%EOF
