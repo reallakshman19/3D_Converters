@@ -1,4 +1,4 @@
-# Work report: PR __N__, R3 validation suites for B31.3 wall thickness and bolts
+# Work report: PR 544, R3 validation suites for B31.3 wall thickness and bolts
 
 Assignment: the owner asked on 23 Dec 2026 to start B31.3 and bolts, leaving weight topics out.
 Class ENGINEERING_CRITICAL (test evidence). MERGE_AUTHORITY = OWNER_ONLY. Branch `claude/amazing-lovelace-3faxwa`, base main `bb18fef64`.
