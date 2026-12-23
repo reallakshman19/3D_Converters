@@ -9579,9 +9579,9 @@ export function renderModelConvertersTab(container) {
       setCiiWarningRows(response.logs?.warnings || []);
       setLogs(logLines);
 
-      const reviewOnly = selectedConverter === 'xml_to_uxml' && response.reviewOnly === true;
+      const reviewOnly = response.reviewOnly === true;
       if (reviewOnly) {
-        setStatus(`GEOMETRY REVIEW ONLY — NOT FOR ANALYSIS: ${output.name}`, 'bad');
+        setStatus(`GEOMETRY REVIEW ONLY — NOT FOR ANALYSIS: ${output.name}`, 'warn');
       } else if (response.blocked) {
         setStatus(`BLOCKED: ${output.name}`, 'bad');
       } else if (selectedConverter !== 'pcf_continuity_check') {
