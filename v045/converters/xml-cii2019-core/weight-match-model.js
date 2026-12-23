@@ -568,6 +568,7 @@ function collectWeightRows(xmlTextVal, stagedJsonText, config, mode = 'zero-rigi
       const lengthMm = runEnd?.lengthMm ?? physicalSpan ?? explicitLength ?? forwardLengths[nodeIdx];
       const weight = xmlCiiNumberText(xmlText(node, 'Weight'));
       const overrideWeight = xmlCiiRigidWeightOverrideForNode(branchName, node, config, nodeIdx);
+      if (runEnds?.blinds.has(node) && overrideWeight === null) return;
       const mappedWeight = overrideWeight ?? weight;
       const isMapped = mappedWeight !== null && mappedWeight > 0;
       const reviewEndpoint = runEnd !== null || isXmlCiiWeightReviewEndpoint(node);

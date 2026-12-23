@@ -3,7 +3,8 @@
 cii2019_weight_custody.py places the marked weights (Rigid 2) and has the Owner's 17 Nov flange rules. This file adds
 the Owner's rules of 23 Dec 2026 for what was left out of the CII, or written twice, without a word:
   1. blind flange: the weight a blind (FBLI) has itself goes on the one CII element the blind lies in: alone when the
-     element is just the blind, and added to the flange's weight when the element also holds the flange after it;
+     element is just the blind, and added to the flange's weight when the element also holds the flange after it. It goes
+     before a weight the app itself matched to that element's end (Owner, "Use source weight");
   2. flange weight once: a flange weight given at both flange ends is not also written on the element before the flange;
      when there is no part in that element it is pipe again, and when it is just a blind it has the blind's weight;
   3. olet: its weight is not written, because an olet is a point on the run pipe; the Run log names it;
@@ -24,6 +25,7 @@ from cii2019_weight_custody import (
 
 OLET = "OLET"
 CONNECTION_KEY = "connectionWeightsMatchedByApp"  # on a branch's first node; the source gives it no weight, nobody chose it
+BLIND_KEY = "weightsMatchedByAppBesideBlinds"  # the app's own matches in branches with a weighted blind
 
 
 @dataclass(frozen=True)
@@ -79,15 +81,16 @@ def _key(row: SourceNode) -> tuple[str, str, float]:
     return row.branch.split("|")[0], str(row.number), row.weight
 
 
-def _blind_kg(rows: list[SourceNode], blind: list[SourceNode], place: Place, repeats: bool) -> float | None:
-    """The kg of the element the blind lies in, or None when that element is not just the blind (and its flange)."""
+def _blind_kg(rows: list[SourceNode], blind: list[SourceNode], place: Place, gives_way: bool) -> float | None:
+    """The kg of the element the blind lies in, or None when that element is not just the blind (and its flange).
+    `gives_way`: the element's own weight is the flange's, or the app's match."""
     kg, near, far, end = max(row.weight for row in blind), blind[0], blind[-1], place.end
     if near.endpoint == 1 and place.start and _gap(place.start, near) > BLIND_GAP_MM:
         return None
     if _gap(far, end) <= BLIND_GAP_MM:
         if place.kg is None and place.length > _gap(near, far) + BLIND_GAP_MM:
             return None  # not marked rigid, and longer than the blind
-        return kg if repeats or not place.kg else place.kg
+        return kg if gives_way or not place.kg else place.kg
     starts = [row for row in rows if row.endpoint == 1 and row.reference and row.reference == end.reference]
     if place.kg is None or end.endpoint != 2 or not all(_gap(far, row) <= BLIND_GAP_MM for row in starts):
         return None
@@ -105,7 +108,7 @@ def _rule_line(rule: str, row: SourceNode, kg: float, place: Place, model, then:
             f"CII element {edge.from_node.node_number}-{edge.to_node.node_number} {then}")
 
 
-def _blind_changes(rows, places, repeats, model) -> tuple[dict[int, float], list[SourceNode], list[str]]:
+def _blind_changes(rows, places, repeats, model, matched) -> tuple[dict[int, float], list[SourceNode], list[str]]:
     """({element: its kg}, the weighted blinds without a place, log lines)."""
     changes, left, lines = {}, [], []
     for blind in _blinds(rows):
@@ -114,21 +117,24 @@ def _blind_changes(rows, places, repeats, model) -> tuple[dict[int, float], list
             continue
         weighted = next(row for row in blind if row.weight > 0)
         place = _place_of(blind, places) if len(weights) == 1 else None
-        kg = _blind_kg(rows, blind, place, place.k in repeats) if place and place.k not in changes else None
+        by_app = bool(place and place.kg and _key(place.end) in matched)
+        kg = _blind_kg(rows, blind, place, place.k in repeats or by_app) if place and place.k not in changes else None
         if kg is None:
             left.append(weighted)
             continue
         changes[place.k] = kg
         kept = "" if kg != place.kg or kg == weighted.weight else " (its own weight is kept)"
+        if by_app and kg == weighted.weight != place.kg:
+            kept = f", not the {place.kg:g} kg the app matched"
         lines.append(_rule_line("blind-weight-on-its-element", weighted, weighted.weight, place, model, f"has {kg:g} kg{kept}"))
     return changes, left, lines
 
 
-def _branch_changes(rows, model, owners, added) -> tuple[dict[int, float | None], list[SourceNode], list[str]]:
+def _branch_changes(rows, model, owners, added, matched) -> tuple[dict[int, float | None], list[SourceNode], list[str]]:
     """Rules 1 and 2 for one branch: ({element: its kg, None for pipe}, blinds without a place, log lines)."""
     places = _places(rows, model)
     repeats = {p.k for p in places if _repeats_far_end(rows, p, owners, added)}
-    changes, left, lines = _blind_changes(rows, places, repeats, model)
+    changes, left, lines = _blind_changes(rows, places, repeats, model, matched)
     for place in places:
         if place.k not in repeats or place.k in changes:
             continue
@@ -180,13 +186,13 @@ def _unmarked_left(rows: list[SourceNode], model, owners: dict[int, int]) -> tup
     return left, lines
 
 
-def apply_unmarked_rules(branches: list[list[SourceNode]], model, added: set):
+def apply_unmarked_rules(branches: list[list[SourceNode]], model, added: set, matched: set):
     """(model, the unmarked weights without an element, log lines) after the Owner's rules of 23 Dec."""
     owners, changes, left, lines = _owners(model), {}, [], []
     for rows in branches:
         for all_of, some in zip((left, lines), _unmarked_left(rows, model, owners)):
             all_of.extend(some)
-        here, blinds, said = _branch_changes(rows, model, owners, added)
+        here, blinds, said = _branch_changes(rows, model, owners, added, matched)
         changes.update(here)
         left.extend((row, "missing") for row in blinds)
         lines.extend(said)
@@ -198,6 +204,11 @@ def _connections(left: list[tuple[SourceNode, str]], model, matched: set) -> lis
     starts = {model.edges[k].from_node.source_index for k in model.edge_to_rigid_index if model.edges[k].to_node.weight > 0}
     return [node for node, why in left if why == "missing" and node.kind == "RIGID" and node.endpoint == 1
             and _key(node) in matched and node.index in starts]
+
+
+def _named(support_config: dict, key: str) -> set:
+    """The weights the preparation names under `key`, as _key gives them."""
+    return {(str(row["branch"]), str(row["nodeNumber"]), float(row["weight"])) for row in support_config.get(key) or []}
 
 
 def _listed(rows) -> str:
@@ -389,9 +400,9 @@ def require_weights_on_their_elements(path, model, support_config: dict):
     if missing:
         print(f"CII_WEIGHT_INCOMPLETE: {len(missing)} source nodes with zero, invalid or unassigned weight: "
               + "; ".join(missing))
-    added = {(str(row["branch"]), str(row["nodeNumber"]), float(row["weight"])) for row in support_config.get(APP_KEY) or []}
+    added = _named(support_config, APP_KEY)
     model, left, lines = apply_flange_rules(branches, model)
-    model, unmarked, more = apply_unmarked_rules(branches, model, added)
+    model, unmarked, more = apply_unmarked_rules(branches, model, added, _named(support_config, BLIND_KEY))
     for line in lines + more:
         print(line)
     guesses = [node for node, why in unmarked if why == "missing" and node.endpoint == 1 and _key(node) in added]
@@ -399,8 +410,7 @@ def require_weights_on_their_elements(path, model, support_config: dict):
         print(f"CII_WEIGHT_NOT_IN_CII {len(guesses)} weight(s) the app matched to plain pipe before a part, "
               f"{sum(node.weight for node in guesses):.6g} kg in total, are left out: "
               f"{_listed((node.branch, node.number, node.weight) for node in guesses)}.")
-    matched = {(str(row["branch"]), str(row["nodeNumber"]), float(row["weight"])) for row in support_config.get(CONNECTION_KEY) or []}
-    connections = _connections(left, model, matched)
+    connections = _connections(left, model, _named(support_config, CONNECTION_KEY))
     if connections:
         print(f"CII_WEIGHT_NOT_IN_CII {len(connections)} weight(s) the app matched to a branch's start connection, "
               f"{sum(node.weight for node in connections):.6g} kg in total, are left out; the source gives them no weight, and the "

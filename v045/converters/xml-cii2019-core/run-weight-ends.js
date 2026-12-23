@@ -7,6 +7,7 @@
 const RIGID_TYPES = new Set(['FLAN', 'VALV', 'VLV', 'RIGID', 'INST']);
 const FAR_END_TYPES = new Set(['VALV', 'VLV', 'INST']);
 const SHORT_MM = 6;
+const BLIND_GAP_MM = 6; // as in cii2019_weight_check.py
 
 /** What a row the review did not have before stands for. */
 export const RUN_END_NOTES = Object.freeze({
@@ -25,7 +26,7 @@ function readEnd(node, readText) {
   const read = (name) => String(readText(node, name) || '').trim();
   return { node, type: read('ComponentType').toUpperCase(), ref: read('ComponentRefNo').replace(/^=/, '').toUpperCase(),
     end: read('Endpoint'), number: Number(read('NodeNumber')), rigid: read('Rigid'), connected: read('ConnectionType') !== '',
-    weighed: Number(read('Weight')) > 0, at: pointOf(read('Position')) };
+    weight: read('Weight'), weighed: Number(read('Weight')) > 0, at: pointOf(read('Position')) };
 }
 
 /** The other end of the same part; null when the source names it more than once. */
@@ -50,6 +51,21 @@ function runNodes(ends) {
   return { kept, short };
 }
 
+/**
+ * Whether the element that stops at this end is just a blind flange (FBLI) with a weight in the source. The CII engine then
+ * writes the blind's weight (cii2019_weight_check.py, _blind_kg; the conditions here are the same), so there is nothing
+ * to ask (Owner 23 Dec 2026: "Stop asking there").
+ */
+function isWeighedBlind(ends, before, end) {
+  if (!before || end.weighed || (end.end !== '1' && end.type !== 'RIGID')) return false;
+  const blind = ends.slice(ends.indexOf(before) + 1, ends.indexOf(end)).filter((other) => other.type === 'FBLI');
+  const near = (a, b) => { const mm = distance(a, b); return mm !== null && mm <= BLIND_GAP_MM; };
+  const weights = new Set(blind.filter((other) => other.weighed).map((other) => Number(other.weight)));
+  return weights.size === 1 && new Set(blind.map((other) => other.ref)).size === 1
+    && !blind.some((other) => other.weighed && other.rigid === '2')
+    && (blind[0].end !== '1' || near(before, blind[0])) && near(blind.at(-1), end);
+}
+
 function addedKind({ end, lengthMm }) {
   const rigid = end.rigid === '2' || (end.number < 0 && end.rigid === '' && RIGID_TYPES.has(end.type));
   if (!rigid || end.weighed || !(lengthMm > SHORT_MM)) return '';
@@ -62,18 +78,21 @@ function addedKind({ end, lengthMm }) {
 /**
  * @param {object[]} nodes one branch's nodes, in source order
  * @param {(node: object, name: string) => string} readText
- * @returns {{added: Map<object, {kind: string, lengthMm: number}>, leftOut: Set<object>}} `added`: ends to ask about;
- *   `leftOut`: ends on a piece the CII does not get (mostly 3 mm gaskets), so nothing to ask and no weight to give
+ * @returns {{added: Map<object, {kind: string, lengthMm: number}>, leftOut: Set<object>, blinds: Set<object>}} `added`: ends
+ *   to ask about; `leftOut`: ends on a piece the CII does not get (mostly 3 mm gaskets), so nothing to ask and no weight to
+ *   give; `blinds`: ends whose element is a blind with a source weight, to ask about only if a weight was typed
  */
 export function runWeightEnds(nodes, readText) {
   const ends = [...nodes].map((node) => readEnd(node, readText));
   const { kept, short } = runNodes(ends);
   const added = new Map();
-  for (const runNode of kept) {
+  const blinds = new Set();
+  for (const [i, runNode] of kept.entries()) {
+    if (isWeighedBlind(ends, kept[i - 1]?.end, runNode.end)) blinds.add(runNode.end.node);
     const kind = addedKind(runNode);
     if (!kind) continue;
     const own = kind === 'far' ? distance(mateOf(runNode.end, ends), runNode.end) : null;
     added.set(runNode.end.node, { kind, lengthMm: own > SHORT_MM ? own : runNode.lengthMm });
   }
-  return { added, leftOut: new Set(short.filter((end) => !end.weighed).map((end) => end.node)) };
+  return { added, blinds, leftOut: new Set(short.filter((end) => !end.weighed).map((end) => end.node)) };
 }
