@@ -8,11 +8,17 @@
 // on one ear is row 41 / 2 and the force in one bolt is row 41 / row 20.
 // The bolt itself is the one on clamp drawing STD-00-000000-MP-4337-00001-0022 Rev 02 (BOLTS DIA x Lg column),
 // which matches the drawing's hole G; 0014's own bolt (row 19) is kept for comparison only.
+// Bolt limit (R7.4): where the row 41 force would stress the drawing's bolt above 0014's 225 MPa criterion, the bolt
+// force is capped at 225 MPa x the bolt's minor area, as 0014 itself does for DN300 (note B52). The clamp strip stress
+// that capped force gives is then back-calculated and must be at least 0014's maximum static stress (row 21, 1.5 MPa),
+// the stress 0014's allowable loads are worked from (rows 29 and 34). The torque is 0.2 F d per bolt (Shigley 8-16,
+// the formula 0014 cites in J47).
 import {coarseThreadPitch} from './bolt-strength-reference.mjs';
 
 const SHEET='Torque calc workbook STD-00-000000-CX-1206-00001-0014, sheet Clamped Shoe p1&2';
 const DRAWING='Clamp drawing STD-00-000000-MP-4337-00001-0022 Rev 02, clamp table, BOLTS DIA x Lg';
 const MINOR='ISO 724 minor diameter d3 = d - 1.22687 P, coarse pitch';
+export const STRIP_STRESS_RANGE=Object.freeze({max:1.5,min:0.75,source:`${SHEET}, rows 21 and 22 (J24, J25): clamp strip static stress range, maximum 1.5 MPa, minimum 0.75 MPa`});
 export const BOLT_STRESS_CRITERION=Object.freeze({value:225,source:`${SHEET}, G50 and note B52: bolt stress must be less than 225 MPa (75% of proof stress); a workbook screening criterion, not a code allowable`});
 // [NPS, DN, column, sheet OD, clamp width D, bolt size M, bolts, force on all bolts N, rounded torque Nm]
 const ROWS=[
@@ -60,10 +66,24 @@ function boltStress(perBolt,size,label){
  return {value,area:Number(area.toFixed(2)),source:`${label} M${size}: ${perBolt.toFixed(0)} N / ${area.toFixed(2)} mm² (${MINOR})`};
 }
 
-function boltNotes(r,bolt,holeDiameter,stress){
+/** Bolt force capped at 0014's 225 MPa criterion, the strip stress it gives and the matching torque per bolt. */
+export function boltLimit(r,bolt){
+ const area=boltMinorArea(bolt.size);
+ if(area==null)return null;
+ const allowPerBolt=BOLT_STRESS_CRITERION.value*area,perBolt=Math.min(r.force/r.count,allowPerBolt);
+ const limited=r.force/r.count>allowPerBolt;
+ const strip=Number((perBolt*r.count/(r.od*r.width)).toFixed(3));
+ const status=strip>=STRIP_STRESS_RANGE.max?'PASS':'FAIL';
+ const torque=Number((0.2*perBolt*bolt.size/1000).toFixed(1));
+ return {limited,allowPerBolt:Number(allowPerBolt.toFixed(1)),perBolt:Number(perBolt.toFixed(1)),stripStress:strip,status,
+  capacityFraction:Number(Math.min(1,strip/STRIP_STRESS_RANGE.max).toFixed(3)),aboveMinimum:strip>=STRIP_STRESS_RANGE.min,torque};
+}
+
+function boltNotes(r,bolt,holeDiameter,lim){
  const notes=[];
  if(Number.isFinite(holeDiameter)&&!(holeDiameter>bolt.size))notes.push(['boltFit',`The drawing bolt M${bolt.size} for NPS ${r.nps} does not pass the ${holeDiameter} mm hole; check drawing -0022`]);
- if(stress&&stress.value>BOLT_STRESS_CRITERION.value)notes.push(['boltStress',`Bolt stress ${stress.value} MPa in the drawing M${bolt.size} for NPS ${r.nps} is above the 225 MPa criterion of torque calc 0014 (0014 itself uses M${r.size}); confirm the bolt size or the clamp force with the drawing owner`]);
+ if(lim?.limited)notes.push(['boltLimited',`NPS ${r.nps}: the bolt force is capped at 225 MPa in the drawing M${bolt.size} (${lim.perBolt} N per bolt, torque ${lim.torque} N·m), as torque calc 0014 does for DN300 (note B52)`]);
+ if(lim?.limited&&lim.status==='FAIL')notes.push(['stripStress',`NPS ${r.nps} FAILS: at the 225 MPa bolt limit the clamp strip stress is ${lim.stripStress} MPa, below the 1.5 MPa that torque calc 0014 needs (rows 21 and 34); the clamp carries ${Math.round(lim.capacityFraction*100)} % of 0014's allowable friction load`]);
  return notes;
 }
 
@@ -71,14 +91,21 @@ function boltNotes(r,bolt,holeDiameter,stress){
  * Force on one ear and in one bolt, with cell references, and the drawing bolt's stress against 0014's criterion.
  * holeDiameter is the drawing -0022 hole G in mm. Returns null when 0014 or the drawing has no row for the size.
  */
+function forceSource(r,cell,lim){
+ const base=`${cell(41)} = ${cell(11)} × ${cell(18)} × ${cell(36)} = ${r.od} × ${r.width} × 3 MPa = ${r.force} N, carried by all ${r.count} bolts (${cell(38)} = one bolt's minor area × ${cell(20)}), DN ${r.dn}; each ear holds one side's bolts (${SHEET})`;
+ if(!lim?.limited)return `Force on one ear = ${cell(41)} / 2 = ${r.force/2} N. ${base}`;
+ return `Force on one ear = ${r.count/2} × ${lim.perBolt} N = ${lim.perBolt*r.count/2} N, capped at 225 MPa in each bolt (0014 G50, note B52), below ${cell(41)} / 2 = ${r.force/2} N. ${base}`;
+}
+
 export function earBoltForce(nps,holeDiameter){
  const r=earBoltRow(nps),bolt=drawingBolt(nps);
  if(!r||!bolt)return null;
  const cell=row=>`${r.col}${row}`;
- const ear=r.force/2,perBolt=r.force/r.count;
- const source=`Force on one ear = ${cell(41)} / 2 = ${r.od} × ${r.width} × 3 MPa / 2 = ${ear} N. ${cell(41)} = ${cell(11)} × ${cell(18)} × ${cell(36)} is carried by all ${r.count} bolts (${cell(38)} = one bolt's minor area × ${cell(20)}), DN ${r.dn}, and each ear holds one side's bolts (${SHEET})`;
- const stress=boltStress(perBolt,bolt.size,'Drawing bolt'),sheetStress=boltStress(perBolt,r.size,'0014 bolt');
+ const lim=boltLimit(r,bolt),perBolt=lim?lim.perBolt:r.force/r.count;
+ const ear=Number((perBolt*r.count/2).toFixed(1));
+ const stress=boltStress(perBolt,bolt.size,'Drawing bolt'),sheetStress=boltStress(r.force/r.count,r.size,'0014 bolt');
  const fitsHole=Number.isFinite(holeDiameter)?holeDiameter>bolt.size:null;
- const notes=boltNotes(r,bolt,holeDiameter,stress);
- return {force:{value:ear,source},perBolt:{value:perBolt,source:`${cell(41)} / ${cell(20)} = ${r.force} / ${r.count}`},row:r,bolt,stress,sheetStress,criterion:BOLT_STRESS_CRITERION,fitsHole,notes,warning:notes[0]?.[1]??null};
+ const notes=boltNotes(r,bolt,holeDiameter,lim);
+ return {force:{value:ear,source:forceSource(r,cell,lim)},perBolt:{value:perBolt,source:lim?.limited?`225 MPa × ${lim.allowPerBolt/225} mm²`:`${cell(41)} / ${cell(20)} = ${r.force} / ${r.count}`},
+  row:r,bolt,stress,sheetStress,limit:lim,criterion:BOLT_STRESS_CRITERION,stripRange:STRIP_STRESS_RANGE,fitsHole,notes,warning:notes[0]?.[1]??null};
 }
