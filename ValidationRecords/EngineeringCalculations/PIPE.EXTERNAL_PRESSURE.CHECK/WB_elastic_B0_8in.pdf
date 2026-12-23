@@ -15,7 +15,7 @@ endobj
 << /Title (PIPE.EXTERNAL_PRESSURE.CHECK WB_elastic_B0_8in validation record) /Producer (3D_Converters validation records) >>
 endobj
 6 0 obj
-<< /Length 6694 >>
+<< /Length 6699 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -50,7 +50,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: 298c3f6b9b7d) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -548,7 +548,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 2980 >>
+<< /Length 3044 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -583,7 +583,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: 298c3f6b9b7d) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -744,7 +744,7 @@ Q
 BT
 0.01 0.41 0.63 rg
 /F2 13.36 Tf
-57.18 566.88 Td
+53.36 635.58 Td
 (Do 219.1 mm) Tj
 ET
 BT
@@ -756,8 +756,14 @@ ET
 BT
 0.06 0.09 0.16 rg
 /F2 13.36 Tf
-114.76 566.88 Td
-(t_nom = 7.04 mm | ELASTIC_LEFT_OF_MATERIAL_LINE) Tj
+242.87 576.42 Td
+(t_nom = 7.04 mm) Tj
+ET
+BT
+0.06 0.09 0.16 rg
+/F2 13.36 Tf
+217.54 555.43 Td
+(Factor B = A\267E/2 \(elastic\)) Tj
 ET
 endstream
 endobj
@@ -765,7 +771,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 3016 >>
+<< /Length 3021 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -800,7 +806,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: 298c3f6b9b7d) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -975,7 +981,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 5388 >>
+<< /Length 5393 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -1010,7 +1016,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: 298c3f6b9b7d) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -1457,15 +1463,15 @@ xref
 0000000232 00000 n 
 0000000334 00000 n 
 0000000474 00000 n 
-0000007220 00000 n 
-0000007362 00000 n 
-0000010394 00000 n 
-0000010536 00000 n 
-0000013605 00000 n 
-0000013749 00000 n 
-0000019190 00000 n 
+0000007225 00000 n 
+0000007367 00000 n 
+0000010463 00000 n 
+0000010605 00000 n 
+0000013679 00000 n 
+0000013823 00000 n 
+0000019269 00000 n 
 trailer
 << /Size 14 /Root 1 0 R /Info 5 0 R >>
 startxref
-19334
+19413
 %%EOF

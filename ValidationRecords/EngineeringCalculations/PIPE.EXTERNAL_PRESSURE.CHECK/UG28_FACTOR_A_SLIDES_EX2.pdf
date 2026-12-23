@@ -15,7 +15,7 @@ endobj
 << /Title (PIPE.EXTERNAL_PRESSURE.CHECK UG28_FACTOR_A_SLIDES_EX2 validation record) /Producer (3D_Converters validation records) >>
 endobj
 6 0 obj
-<< /Length 7886 >>
+<< /Length 7947 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -50,7 +50,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: 298c3f6b9b7d) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -605,20 +605,26 @@ Q
 BT
 0.01 0.41 0.63 rg
 /F2 13.36 Tf
-57.18 200.13 Td
+53.36 268.83 Td
 (Do 1000 mm) Tj
 ET
 BT
 0.71 0.33 0.04 rg
 /F2 13.36 Tf
-165.29 307 Td
-(P_ext = 0.001000 MPa \(External Buckling\)) Tj
+176.99 307 Td
+(P_ext = 0.001 MPa \(External Buckling\)) Tj
 ET
 BT
 0.06 0.09 0.16 rg
 /F2 13.36 Tf
-110.86 200.13 Td
-(t_nom = 31.25 mm | ELASTIC_LEFT_OF_MATERIAL_LINE) Tj
+238.97 209.67 Td
+(t_nom = 31.25 mm) Tj
+ET
+BT
+0.06 0.09 0.16 rg
+/F2 13.36 Tf
+217.54 188.68 Td
+(Factor B = A\267E/2 \(elastic\)) Tj
 ET
 endstream
 endobj
@@ -626,7 +632,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 3081 >>
+<< /Length 3086 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -661,7 +667,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: 298c3f6b9b7d) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -842,7 +848,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 3663 >>
+<< /Length 3668 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -877,7 +883,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: 298c3f6b9b7d) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -1150,13 +1156,13 @@ xref
 0000000225 00000 n 
 0000000327 00000 n 
 0000000474 00000 n 
-0000008412 00000 n 
-0000008554 00000 n 
-0000011687 00000 n 
-0000011829 00000 n 
-0000015545 00000 n 
+0000008473 00000 n 
+0000008615 00000 n 
+0000011753 00000 n 
+0000011895 00000 n 
+0000015616 00000 n 
 trailer
 << /Size 12 /Root 1 0 R /Info 5 0 R >>
 startxref
-15689
+15760
 %%EOF
