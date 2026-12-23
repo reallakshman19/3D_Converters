@@ -1,0 +1,77 @@
+// Weights the app matched to a branch's own connection node (type RIGID) are no component's (found 23 Dec 2026: the check
+// of 22 Dec took them for lost weights, so a default Run of Benchmarks/enriched made no CII).
+// AVEVA gives each branch a RIGID node at its start and at its end, with no weight and one reference for both. The weight
+// master match takes them for one part as long as the whole branch. They have no CII element: the short drop removes the
+// end one beside the last part, and no element ends at a branch's first node.
+// Such a weight is only listed in the Run log, when all of this holds; else it is refused as before:
+//   - the source gives that connection no weight;
+//   - nobody typed or picked it in the weight review (overrides.rigidWeight);
+//   - the part beside it has its own weight in the CII (for a first node the CII engine checks this).
+import { xmlCiiRigidWeightOverrideForNode } from '../../converters/xml-cii2019-core/weight-match-model.js';
+import { weightedNodes } from './xml-cii-weight-custody.js';
+
+export const CONNECTION_WEIGHTS_KEY = 'connectionWeightsMatchedByApp';
+
+const localName = (node) => node.nodeName.replace(/^.*:/, '');
+const childrenOf = (el, name) => [...el.childNodes].filter((n) => n.nodeType === 1 && localName(n) === name);
+const first = (text) => String(text ?? '').split('|')[0].trim();
+const read = (el, name) => childrenOf(el, name)[0]?.textContent.trim() ?? '';
+const partKey = (branch, reference) => JSON.stringify([branch, reference]);
+
+/** The parts whose weight a person typed or picked in the review; its keys are on the source XML's nodes. */
+function chosenParts(sourceText, config) {
+  const chosen = new Set();
+  if (!Object.keys(config?.overrides?.rigidWeight || {}).length) return chosen;
+  const doc = new DOMParser().parseFromString(String(sourceText || ''), 'application/xml');
+  for (const branch of [...doc.getElementsByTagName('Branch')]) {
+    const name = read(branch, 'Branchname');
+    childrenOf(branch, 'Node').forEach((node, i) => {
+      if (xmlCiiRigidWeightOverrideForNode(name, node, config, i) !== null) chosen.add(partKey(first(name), first(read(node, 'ComponentRefNo'))));
+    });
+  }
+  return chosen;
+}
+
+/** Whether the node a removed connection went into has a weight of its own that is still in the prepared XML. */
+function besideWeightedPart(node, before, after, dropped) {
+  const at = before.findIndex((n) => ['branch', 'nodeNumber', 'reference', 'endpoint', 'weight'].every((key) => n[key] === node[key]));
+  const drop = dropped.filter((d) => first(d.branchName) === node.branch && String(d.NodeNumber) === node.nodeNumber);
+  const part = at > 0 ? before[at - 1] : null;
+  return drop.length === 1 && Boolean(part) && part.branch === node.branch && part.nodeNumber === String(drop[0].into)
+    && part.reference !== node.reference
+    && after.some((n) => n.rigid && n.branch === part.branch && n.reference === part.reference && n.endpoint === part.endpoint && n.weight === part.weight);
+}
+
+/**
+ * Splits the app's own matches on branch connections from the lost weights.
+ * @param {{lost: object[], added: object[], sourceText: string, beforeDrop: string|null, preparedText: string,
+ *   dropped: object[], config: object}} run `added`: startWeightsAddedByApp's rows; `dropped`: the short drop's record.
+ * @returns {{lost: object[], listed: object[], starts: object[]}} `listed`: end connections to name in the Run log;
+ *   `starts`: first nodes, for the engine, which lists one when the element after it has its own weight.
+ */
+export function splitConnectionWeights({ lost, added, sourceText, beforeDrop, preparedText, dropped = [], config }) {
+  const own = [...lost, ...added].some((n) => n.type === 'RIGID' && n.reference);
+  if (!own || typeof DOMParser === 'undefined') return { lost, listed: [], starts: [] };
+  const taken = chosenParts(sourceText, config);
+  for (const n of weightedNodes(sourceText, true)) taken.add(partKey(n.branch, n.reference));
+  const matched = (n, endpoint) => n.type === 'RIGID' && n.endpoint === endpoint && n.reference && !taken.has(partKey(n.branch, n.reference));
+  const before = weightedNodes(beforeDrop), after = weightedNodes(preparedText);
+  const listed = lost.filter((n) => matched(n, '2') && besideWeightedPart(n, before, after, dropped));
+  return { lost: lost.filter((n) => !listed.includes(n)), listed, starts: added.filter((n) => matched(n, '1')) };
+}
+
+/** The Run log's line for the end connections. */
+export function connectionWeightLog(listed) {
+  if (!listed.length) return [];
+  const total = Number(listed.reduce((sum, n) => sum + n.weight, 0).toFixed(3));
+  return [`Component weights: ${listed.length} weight(s) the app matched to a branch's end connection are not in the CII, ${total} kg in total. `
+    + `The source gives them no weight, and the part beside each has its own: ${listed.map((n) => `${n.branch} node ${n.nodeNumber} (${n.weight} kg)`).join('; ')}.`];
+}
+
+/** The engine's job with the first nodes' matched weights named. */
+export function withConnectionWeights(job, starts) {
+  if (!starts.length) return job;
+  const config = JSON.parse(String(job.supportConfigJson || '') || '{}');
+  const rows = starts.map(({ branch, nodeNumber, weight }) => ({ branch, nodeNumber, weight }));
+  return { ...job, supportConfigJson: JSON.stringify({ ...config, [CONNECTION_WEIGHTS_KEY]: rows }, null, 2) };
+}

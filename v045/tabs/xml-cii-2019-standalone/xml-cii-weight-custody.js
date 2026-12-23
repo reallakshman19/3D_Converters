@@ -78,7 +78,7 @@ export function applyFlangeWeights(doc, settings) {
 }
 
 /** Each weighted node of an XML text (rigid ones only, unless `any`): branch, component, end, mark, node number, weight. */
-function weightedNodes(xmlText, any = false) {
+export function weightedNodes(xmlText, any = false) {
   const doc = new DOMParser().parseFromString(String(xmlText || ''), 'application/xml');
   const read = (el, key) => [...el.childNodes].find((n) => n.nodeType === 1 && n.nodeName.replace(/^.*:/, '') === key)?.textContent?.trim() ?? '';
   return [...doc.getElementsByTagName('Branch')].flatMap((branch) => [...branch.childNodes]

@@ -1,6 +1,6 @@
 # PR 534: the weight review asks about every part the Run weighs, and only those
 
-- PR 534, branch `claude/amazing-lovelace-3faxwa`, base `main` (e8d7338d, with PRs 529 and 530, merged in). Owner asked for it on 23 Dec 2026 ("List the 49 parts").
+- PR 534, branch `claude/amazing-lovelace-3faxwa`, base `main` (42e74026, with PRs 529, 530 and 533, merged in). Owner asked for it on 23 Dec 2026 ("List the 49 parts").
 - Criticality: ENGINEERING_CRITICAL (rigid weights of the live Run page).
 - State: draft. MERGE_AUTHORITY = OWNER_ONLY.
 
@@ -29,6 +29,7 @@ Invariants: without an answer nothing changes; a source weight is never removed;
 | 18 benchmark XMLs, default route, every row typed | PASS | each answer in the CII exactly once; other weights only where the source states them |
 | the same, every row skipped | PASS | no rigid weighted except by the source |
 | the rule against the Run's own XML, same files | PASS | every end the Run weighs has a row, no row without an element |
+| `Benchmarks/enriched` with PR 533 merged in: no answers, typed, skipped | PASS | CII made in all three; the one asked part gets the match, the typed weight, or the blind's own 70 kg from the source |
 | EF-05 on today's route, typed and skipped | PASS | CII made; main refuses it in both cases |
 | no answers: node lists against main (EF-05, WSW-2, test header, both routes) | PASS | identical |
 | PR 527 and PR 529 tests on the merged code | PASS | 7 of 7, and both Python files |
