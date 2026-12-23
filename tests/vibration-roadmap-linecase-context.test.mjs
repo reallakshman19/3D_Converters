@@ -69,7 +69,9 @@ test('panel does not invent a selected case when exact context is absent', () =>
 test('panel fails closed when selected context lacks governed authority envelopes', () => {
   const ungoverned = { ...selectedAssessment(), authority: undefined };
   const html = renderVibrationRoadmapPanel(projection({ selectedAssessment: ungoverned }));
-  assert.doesNotMatch(html, /vibration-roadmap-assessment/);
+  // The panel now shows a fail-closed diagnostic (class vibration-roadmap-assessment-diagnostic) and no case section.
+  assert.doesNotMatch(html, /class="vibration-roadmap-assessment"/);
+  assert.match(html, /data-selected-assessment-diagnostic-code="VIBRATION_ROADMAP_SELECTED_ASSESSMENT_AUTHORITY_INVALID"/);
   assert.doesNotMatch(html, /Case next action/);
 });
 

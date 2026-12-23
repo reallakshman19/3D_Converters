@@ -1,5 +1,5 @@
 {
-  "lastId": 1635,
+  "lastId": 1646,
   "entries": [
     {
       "id": 1,
@@ -11655,6 +11655,83 @@
       "file": "tests/engineering-calculation-validation-reports.test.mjs",
       "context": "B31.3 and bolt validation suites",
       "backupFile": "1635_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1636,
+      "timestamp": "2026-12-23 13:45:19",
+      "file": "tabs/vibration-integrity-tab.js",
+      "context": "Old failures R84: one-line import keeps the tab under the 300-line module limit",
+      "backupFile": "1636_tabs_vibration_integrity_tab_js.bak"
+    },
+    {
+      "id": 1637,
+      "timestamp": "2026-12-23 13:45:19",
+      "file": "docs/tabs/vibration-integrity-tab.js",
+      "context": "Old failures R84: docs mirror of the vibration tab",
+      "backupFile": "1637_docs_tabs_vibration_integrity_tab_js.bak"
+    },
+    {
+      "id": 1638,
+      "timestamp": "2026-12-23 13:45:28",
+      "file": "tests/vibration-ei-mainline-aggregation.test.mjs",
+      "context": "Old failures R84: test brought up to the current vibration behaviour",
+      "backupFile": "1638_tests_vibration_ei_mainline_aggregation_test_mjs.bak"
+    },
+    {
+      "id": 1639,
+      "timestamp": "2026-12-23 13:45:28",
+      "file": "tests/vibration-mechanism-coverage-missing-identification.test.mjs",
+      "context": "Old failures R84: test brought up to the current vibration behaviour",
+      "backupFile": "1639_tests_vibration_mechanism_coverage_missing_identification_test_mjs.bak"
+    },
+    {
+      "id": 1640,
+      "timestamp": "2026-12-23 13:45:28",
+      "file": "tests/vibration-benchmark-registry.test.mjs",
+      "context": "Old failures R84: test brought up to the current vibration behaviour",
+      "backupFile": "1640_tests_vibration_benchmark_registry_test_mjs.bak"
+    },
+    {
+      "id": 1641,
+      "timestamp": "2026-12-23 13:45:28",
+      "file": "tests/vibration-roadmap-controller.test.mjs",
+      "context": "Old failures R84: test brought up to the current vibration behaviour",
+      "backupFile": "1641_tests_vibration_roadmap_controller_test_mjs.bak"
+    },
+    {
+      "id": 1642,
+      "timestamp": "2026-12-23 13:45:28",
+      "file": "tests/vibration-roadmap-projection.test.mjs",
+      "context": "Old failures R84: test brought up to the current vibration behaviour",
+      "backupFile": "1642_tests_vibration_roadmap_projection_test_mjs.bak"
+    },
+    {
+      "id": 1643,
+      "timestamp": "2026-12-23 13:45:28",
+      "file": "tests/vibration-roadmap-source-identity.test.mjs",
+      "context": "Old failures R84: test brought up to the current vibration behaviour",
+      "backupFile": "1643_tests_vibration_roadmap_source_identity_test_mjs.bak"
+    },
+    {
+      "id": 1644,
+      "timestamp": "2026-12-23 13:45:28",
+      "file": "tests/vibration-roadmap-linecase-context.test.mjs",
+      "context": "Old failures R84: test brought up to the current vibration behaviour",
+      "backupFile": "1644_tests_vibration_roadmap_linecase_context_test_mjs.bak"
+    },
+    {
+      "id": 1645,
+      "timestamp": "2026-12-23 13:45:28",
+      "file": "tests/vibration-sbc-full-workspace.test.mjs",
+      "context": "Old failures R84: test brought up to the current vibration behaviour",
+      "backupFile": "1645_tests_vibration_sbc_full_workspace_test_mjs.bak"
+    },
+    {
+      "id": 1646,
+      "timestamp": "2026-12-23 13:45:28",
+      "file": "tests/vibration-sbc-type3-live-integration.test.mjs",
+      "context": "Old failures R84: test brought up to the current vibration behaviour",
+      "backupFile": "1646_tests_vibration_sbc_type3_live_integration_test_mjs.bak"
     }
   ]
 }

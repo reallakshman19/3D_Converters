@@ -36,6 +36,6 @@ test('rendered panel makes source reconciliation and conflicts visible', () => {
   assert.match(html, /data-source-status="RECONCILIATION_REQUIRED"/);
   assert.match(html, /data-source-status="CONFLICTED"/);
   assert.match(html, /Source conflict: T4 ↔ ASME PTC 19.3 TW-2016 repository label/);
-  assert.match(html, /source identity does not grant engineering authority/);
-  assert.match(html, /Guidance only · not an applicability or completion gate/);
+  // #667 reworded the panel header; it now disclaims every kind of authority, source identity included.
+  assert.match(html, /Right-panel workflow guidance · no applicability, completeness, screening or design authority/);
 });
