@@ -11,6 +11,7 @@ import { xmlCiiRigidWeightOverrideForNode } from '../../converters/xml-cii2019-c
 import { weightedNodes } from './xml-cii-weight-custody.js';
 
 export const CONNECTION_WEIGHTS_KEY = 'connectionWeightsMatchedByApp';
+export const BLIND_BRANCH_WEIGHTS_KEY = 'weightsMatchedByAppBesideBlinds';
 
 const localName = (node) => node.nodeName.replace(/^.*:/, '');
 const childrenOf = (el, name) => [...el.childNodes].filter((n) => n.nodeType === 1 && localName(n) === name);
@@ -68,10 +69,28 @@ export function connectionWeightLog(listed) {
     + `The source gives them no weight, and the part beside each has its own: ${listed.map((n) => `${n.branch} node ${n.nodeNumber} (${n.weight} kg)`).join('; ')}.`];
 }
 
-/** The engine's job with the first nodes' matched weights named. */
-export function withConnectionWeights(job, starts) {
-  if (!starts.length) return job;
+/**
+ * The app's own matches in branches where the source gives a blind flange (FBLI) a weight. The blind's weight goes before
+ * such a match on the element the blind lies in (Owner 23 Dec 2026: "Use source weight"); a weight the source gives that
+ * node, or that a person typed or picked, stays. The CII engine finds the element (cii2019_weight_check.py).
+ */
+export function matchedBesideBlinds(sourceText, preparedText, config) {
+  if (typeof DOMParser === 'undefined') return [];
+  const given = weightedNodes(sourceText, true);
+  const branches = new Set(given.filter((n) => n.type === 'FBLI').map((n) => n.branch));
+  if (!branches.size) return [];
+  const chosen = chosenParts(sourceText, config);
+  const fromSource = (n) => given.some((s) => s.branch === n.branch && (!s.reference || s.reference === n.reference)
+    && (s.weight === n.weight || s.endpoint === n.endpoint));
+  return weightedNodes(preparedText, true).filter((n) => branches.has(n.branch) && n.type !== 'FBLI' && n.reference
+    && !chosen.has(partKey(n.branch, n.reference)) && !fromSource(n));
+}
+
+/** The engine's job with the app's own matches named: on first nodes, and in branches with a weighted blind. */
+export function withConnectionWeights(job, starts, besideBlinds = []) {
+  if (!starts.length && !besideBlinds.length) return job;
   const config = JSON.parse(String(job.supportConfigJson || '') || '{}');
-  const rows = starts.map(({ branch, nodeNumber, weight }) => ({ branch, nodeNumber, weight }));
-  return { ...job, supportConfigJson: JSON.stringify({ ...config, [CONNECTION_WEIGHTS_KEY]: rows }, null, 2) };
+  const rows = (some) => some.map(({ branch, nodeNumber, weight }) => ({ branch, nodeNumber, weight }));
+  return { ...job, supportConfigJson: JSON.stringify({ ...config, ...(starts.length ? { [CONNECTION_WEIGHTS_KEY]: rows(starts) } : {}),
+    ...(besideBlinds.length ? { [BLIND_BRANCH_WEIGHTS_KEY]: rows(besideBlinds) } : {}) }, null, 2) };
 }

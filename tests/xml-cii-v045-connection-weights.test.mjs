@@ -1,5 +1,6 @@
 // v0.45: a weight the app matched to a branch's own connection node (RIGID, no weight in the source) is no component's.
-// It is named in the Run log and does not stop the CII; every other lost weight still does.
+// It is named in the Run log and does not stop the CII; every other lost weight still does. And a blind flange's weight
+// from the source goes before the app's match on the element the blind lies in (Owner 23 Dec 2026).
 // The real file is Benchmarks/enriched with the shipped weight master, as on a default Run. Its expected weights are read
 // from the source by scripts/xml229-v045-weight-source.mjs, which uses no app module. The small documents are HAND cases.
 import assert from 'node:assert/strict';
@@ -14,7 +15,7 @@ import { xmlCiiWeightReviewNodeOverrideKey } from '../v045/converters/xml-cii201
 import { enrichStandaloneXmlForUxmlRoute } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-route.js';
 import { runXmlCii2019WorkflowService } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-workflow-service.js';
 import { LOST_WEIGHTS_KEY } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-weight-custody.js';
-import { CONNECTION_WEIGHTS_KEY } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-connection-weights.js';
+import { BLIND_BRANCH_WEIGHTS_KEY, CONNECTION_WEIGHTS_KEY } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-connection-weights.js';
 import { ciiRigidWeights, readSourceNodes } from '../scripts/xml229-v045-weight-source.mjs';
 
 installWeightBasisXmlDom(globalThis);
@@ -45,14 +46,16 @@ async function runTo(sourceText, config, runParityEnricher) {
   return { facts, xmlText: engine.sourceText, logs: (result.logs || []).map((l) => (typeof l === 'string' ? l : l.message || l.text || '')).filter((l) => /weight\(s\) the app matched/.test(l)) };
 }
 
+/** The settings of a default Run with the shipped weight master. */
+const defaultConfig = () => ({ schema: 'xml-cii-2019-standalone-support-config/v1',
+  weight: { masterRows: JSON.parse(fs.readFileSync(path.join(repo, 'docs/Masters/wtValveweights.json'), 'utf8')), boreRegex: '', boreGroup: 1, tokenDelimiter: '-', boreTokenIndex: '3' },
+  linelist: { branchNameRegex: '', lineNoGroup: 1, tokenDelimiter: '-', lineKeyTokenPositions: '', lineKeyJoiner: '' },
+  rating: { pipingClassRegex: '', pipingClassGroup: 1, ratingRegex: '', ratingGroup: 1, tokenDelimiter: '-', pipingClassTokenIndex: 4,
+    ratingSequence: [['200', '20000'], ['150', '15000'], ['100', '10000'], ['25', '2500'], ['15', '1500'], ['5', '5000'], ['1', '150'], ['3', '300'], ['6', '600'], ['9', '900']] } });
+
 test('Benchmarks/enriched, default Run with the shipped weight master: a CII with every source weight, the app\'s 9 matches named', async () => {
   const source = fs.readFileSync(path.join(repo, 'Benchmarks/enriched'), 'utf8');
-  const config = { schema: 'xml-cii-2019-standalone-support-config/v1',
-    weight: { masterRows: JSON.parse(fs.readFileSync(path.join(repo, 'docs/Masters/wtValveweights.json'), 'utf8')), boreRegex: '', boreGroup: 1, tokenDelimiter: '-', boreTokenIndex: '3' },
-    linelist: { branchNameRegex: '', lineNoGroup: 1, tokenDelimiter: '-', lineKeyTokenPositions: '', lineKeyJoiner: '' },
-    rating: { pipingClassRegex: '', pipingClassGroup: 1, ratingRegex: '', ratingGroup: 1, tokenDelimiter: '-', pipingClassTokenIndex: 4,
-      ratingSequence: [['200', '20000'], ['150', '15000'], ['100', '10000'], ['25', '2500'], ['15', '1500'], ['5', '5000'], ['1', '150'], ['3', '300'], ['6', '600'], ['9', '900']] } };
-  const { facts, xmlText, logs } = await runTo(source, config, enrichStandaloneXmlForUxmlRoute);
+  const { facts, xmlText, logs } = await runTo(source, defaultConfig(), enrichStandaloneXmlForUxmlRoute);
   assert.equal(facts[LOST_WEIGHTS_KEY], undefined);
   const { cii, log, refusal } = write(xmlText, facts);
   assert.equal(refusal, null);
@@ -67,12 +70,12 @@ test('Benchmarks/enriched, default Run with the shipped weight master: a CII wit
     assert.ok(connection.length > 0 && connection.every((n) => !(n.kg > 0)), `the source gives connection ${number} no weight`);
   }
 
-  // Each component weight of the source once. The 18 inch blind (348.684) and its flange (259) share an element. On 6 inch
-  // element 259-260 the app's own match for the blind is kept instead of the source's 70 kg, as before this change.
+  // Each component weight of the source once. The 18 inch blind (348.684) and its flange (259) share an element.
   const each = [...new Map(rows.filter((n) => n.kg > 0 && n.type !== 'GASK').map((n) => [`${n.branch} ${n.ref} ${n.kg}`, n.kg])).values()];
   assert.equal(each.length, 67);
-  for (const kg of [348.684, 259, 70]) each.splice(each.indexOf(kg), 1);
-  assert.deepEqual(kgOf(ciiRigidWeights(cii).filter(Boolean).map((v) => v / 10)), kgOf([...each, 607.684, 117.085]));
+  for (const kg of [348.684, 259]) each.splice(each.indexOf(kg), 1);
+  assert.deepEqual(kgOf(ciiRigidWeights(cii).filter(Boolean).map((v) => v / 10)), kgOf([...each, 607.684]));
+  assert.match(log, /node -1 70 kg: CII element 259-260 has 70 kg, not the 117\.085 kg the app matched/);
 });
 
 const node = (n, y, { kg = 0, rigid = '', type = 'PIPE', ref = `R${n}-${y}`, end = 2 } = {}) => `<Node><NodeNumber>${n}</NodeNumber>`
@@ -130,4 +133,37 @@ test('a start connection: separate app matches from unresolved weights and still
   assert.ok(bareResult.cii?.includes('#$ ELEMENTS'));
   assert.equal(bareResult.refusal, null);
   assert.match(bareResult.log, /CII_WEIGHT_NOT_WRITTEN:.*\/B1 node 10 \(133\.747 kg\)/, 'the valve after it has no weight');
+});
+
+test('EF-05-PRO.TEST_enriched-3, default Run: three 4 inch blinds keep the 15.4 kg of the source, not the 14 kg the app matched', async () => {
+  const source = fs.readFileSync(path.join(repo, 'Benchmarks/EF-05-PRO.TEST_enriched-3.xml'), 'utf8');
+  assert.equal(readSourceNodes(source).filter((n) => n.type === 'FBLI' && n.kg === 15.4).length, 3);
+  const { facts, xmlText } = await runTo(source, defaultConfig(), enrichStandaloneXmlForUxmlRoute);
+  const { cii, log } = write(xmlText, facts);
+  assert.equal(ciiRigidWeights(cii).filter((v) => v === 154).length, 3);
+  assert.equal((log.match(/has 15\.4 kg, not the 14 kg the app matched/g) || []).length, 3);
+});
+
+/** A flange, a 70 kg blind of 70.5 mm and the branch's end connection (or, `next`, the start of a flange) at the blind's end. */
+async function blindCase({ given = 0, matched = 117.085, overrides = none, next = false } = {}) {
+  const text = (kg) => xml([node(10, 0), node(20, 100), node(30, 259, { kg: 43, rigid: 2, type: 'FLAN', ref: 'F' }),
+    node(-1, 262.2, { type: 'FBLI', ref: 'BL', end: 1 }), node(-1, 332.7, { kg: 70, type: 'FBLI', ref: 'BL' }),
+    ...(next ? [node(40, 332.7, { kg, rigid: 2, type: 'FLAN', ref: 'F2', end: 1 }), node(50, 418.7, { kg: 43, rigid: 2, type: 'FLAN', ref: 'F2' })]
+      : [connection(40, 332.7, kg, 2)]), node(90, 900)]);
+  const parity = async () => ({ applied: true, error: null, evidence: { ok: true, engineInputDigest: 'x' }, logs: [], stats: {}, xmlText: text(matched) });
+  const { facts, xmlText } = await runTo(text(given), { overrides: overrides(text(given)) }, parity);
+  const { cii, log, refusal } = write(xmlText, facts);
+  assert.equal(refusal, null);
+  return { named: (facts[BLIND_BRANCH_WEIGHTS_KEY] || []).map((n) => n.weight), kg: ciiRigidWeights(cii).map((v) => v / 10), kept: /its own weight is kept/.test(log) };
+}
+
+test('a blind\'s source weight goes before the app\'s match on its element; a typed or source weight there stays', async () => {
+  assert.deepEqual(await blindCase(), { named: [117.085], kg: [43, 70], kept: false });
+  assert.deepEqual(await blindCase({ next: true }), { named: [117.085], kg: [43, 70, 43], kept: false }, 'the element ends at a flange start');
+  assert.deepEqual(await blindCase({ given: 117.085 }), { named: [], kg: [43, 117.085], kept: true }, 'the source gives that node the weight');
+  const typed = (source) => {
+    const at = [...new DOMParser().parseFromString(source, 'application/xml').getElementsByTagName('Node')];
+    return { rigidWeight: { [xmlCiiWeightReviewNodeOverrideKey('/B1', at[5], 5)]: 117.085 } };
+  };
+  assert.deepEqual(await blindCase({ overrides: typed }), { named: [], kg: [43, 117.085], kept: true }, 'typed or picked in the weight review');
 });

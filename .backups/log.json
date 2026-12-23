@@ -1,5 +1,5 @@
 {
-  "lastId": 1599,
+  "lastId": 1603,
   "entries": [
     {
       "id": 1,
@@ -11403,6 +11403,34 @@
       "file": "converters/engineering-calculations/validation/analysis-formatter.js",
       "context": "move thermowell analyzers to their own file (size limit)",
       "backupFile": "1599_converters_engineering_calculations_validation_analysis_formatter_js.bak"
+    },
+    {
+      "id": 1600,
+      "timestamp": "2026-12-23 06:25:02",
+      "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-connection-weights.js",
+      "context": "Blind's source weight before the app's match",
+      "backupFile": "1578_v045_tabs_xml_cii_2019_standalone_xml_cii_connection_weights_js.bak"
+    },
+    {
+      "id": 1601,
+      "timestamp": "2026-12-23 06:25:02",
+      "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-workflow-service.js",
+      "context": "Blind's source weight before the app's match",
+      "backupFile": "1579_v045_tabs_xml_cii_2019_standalone_xml_cii_workflow_service_js.bak"
+    },
+    {
+      "id": 1602,
+      "timestamp": "2026-12-23 06:25:02",
+      "file": "v045/converters/scripts/cii2019_weight_check.py",
+      "context": "Blind's source weight before the app's match",
+      "backupFile": "1580_v045_converters_scripts_cii2019_weight_check_py.bak"
+    },
+    {
+      "id": 1603,
+      "timestamp": "2026-12-23 06:25:02",
+      "file": "tests/xml-cii-v045-connection-weights.test.mjs",
+      "context": "Blind's source weight before the app's match",
+      "backupFile": "1581_tests_xml_cii_v045_connection_weights_test_mjs.bak"
     }
   ]
 }
