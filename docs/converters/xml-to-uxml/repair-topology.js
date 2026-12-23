@@ -2,7 +2,7 @@
 // The converter has already rejected unexplained coincidences inside the consumer weld envelope.
 export const xyz = a => [a.point.x, a.point.y, a.point.z];
 // Separate coincident CII networks, even when a header and a tap share a source reference.
-export const station = a => (a.meta?.ciiStationId ? 'cii:'+a.meta.ciiStationId+'@' : '') + xyz(a).map(n => Math.round(n * 1e6)).join(',');
+export const station = a => (a.meta?.ciiStationId ? 'cii:'+a.meta.ciiStationId+'@' : a.meta?.psiStationId?'psi:'+a.meta.psiStationId+'@':'') + xyz(a).map(n => Math.round(n * 1e6)).join(',');
 export const subtract = (a,b) => a.map((v,i) => v-b[i]);
 export const dot = (a,b) => a.reduce((s,v,i) => s+v*b[i],0);
 export const length = a => Math.hypot(...a);

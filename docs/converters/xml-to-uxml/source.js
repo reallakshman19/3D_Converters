@@ -40,21 +40,29 @@ function row(node, i, j, units, xml) {
     name:value(node,'NodeName'), restraints:children(node,'Restraint')};
 }
 function countNamed(n,name){return (local(n)===name?1:0)+(n.children||[]).reduce((total,c)=>total+countNamed(c,name),0);}
-export function readSource(xml) {
+export function readSource(xml, missingLengthUnit) {
   const root=parsePsi116Structure(xml), prefix=root.name.includes(':')?root.name.split(':')[0]:null;
-  if(local(root)!=='PipeStressExport'||!NS.has(root.attributes[prefix?'xmlns:'+prefix:'xmlns']))
+  const ns=root.attributes[prefix?'xmlns:'+prefix:'xmlns'];
+  const fragment=!prefix && !ns && children(root,'Branch').length>0 && !children(root,'Pipe').length;
+  if(local(root)!=='PipeStressExport'||(!NS.has(ns)&&!(fragment&&missingLengthUnit)))
     throw Error('PSI116_VERIFIED_NAMESPACE_REQUIRED: choose PipeStressExport XML, not InputXML.');
-  const units=readUnits(children(root,'Units')[0]);
-  const branches=children(root,'Pipe').flatMap(p=>children(p,'Branch')).map((node,i)=>({
+  const declarations=children(root,'Units')[0];
+  const factor=Object.hasOwn(factors,missingLengthUnit)?factors[missingLengthUnit]:null;
+  const units=!declarations&&factor?{distance:factor,bore:factor,wall:factor,assumed:missingLengthUnit}:readUnits(declarations);
+  const records=fragment?children(root,'Branch'):children(root,'Pipe').flatMap(p=>children(p,'Branch'));
+  const branches=records.map((node,i)=>({
     index:i, name:value(node,'Branchname'), node, rows:children(node,'Node').map((n,j)=>row(n,i,j,units,xml))
   }));
   if(!branches.length)throw Error('PSI116_NO_BRANCHES');
   if(countNamed(root,'Branch')!==branches.length||countNamed(root,'Node')!==branches.reduce((n,b)=>n+b.rows.length,0))
     throw Error('PSI116_UNSUPPORTED_BRANCH_STRUCTURE: not every source node belongs to a direct Pipe/Branch.');
-  return {root,units,branches};
+  if(fragment&&!branches.every(b=>b.rows.length&&b.rows.every(r=>r.p&&r.type&&r.endpoint!==null)))
+    throw Error('Unrecognized branch fragment');
+  return {root,units,branches,fragment};
 }
 export function processAttrs(branch,row,units) {
   const attrs = {'PSI116-MATERIAL-NUMBER':value(row.node,'MaterialNumber')||value(branch.node,'MaterialNumber'),SOURCE:'xml-to-uxml'};
+  if(units.assumed)return attrs;
   const material=value(row.node,'MaterialName')||value(branch.node,'MaterialName');
   if(material)attrs.MATERIAL=material;
   for(const [field,key,factor] of [['CorrosionAllowance','CORROSION-ALLOWANCE',units.wall],['InsulationThickness','INSULATION-THICKNESS',units.wall],['FluidDensity','FLUID-DENSITY-KG-M3',1],['InsulationDensity','INSULATION-DENSITY-KG-M3',1]]) {

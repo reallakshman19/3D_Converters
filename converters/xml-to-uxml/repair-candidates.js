@@ -12,7 +12,7 @@ function endpoint(node,g,hosted){
   const other=g.nodes.get(e.a===node.key?e.b:e.a);
   const section=c?.rawAttributes?.['PSI116-REVIEW-SOURCE-SECTION']??c?.derived?.engineeringGeometry;
   const protectedEnd=!a||!p||p.connectsTo!=='ENDPOINT'||node.anchors.length!==1||c?.type!=='PIPE'||s.type!=='PIPE_AXIS'||
-    c.segmentIds.length!==1||c.rawAttributes?.['PSI116-ELBOW-OVERLAY']||hosted.has(s.id)||c.rawAttributes?.['UXML-USER-REPAIR'];
+    c.segmentIds.length!==1||c.rawAttributes?.['PSI116-ELBOW-OVERLAY']||hosted.has(s.id)||c.rawAttributes?.['UNRESOLVED-SOURCE-PORT']||c.rawAttributes?.['UXML-USER-REPAIR'];
   return {node,s,c,a,p,other,section,protectedEnd};
 }
 function matchSections(a,b){
@@ -24,7 +24,7 @@ function matchSections(a,b){
 }
 function blockedBySource(doc,a,b){
   const keys=new Set([a.a.sourceRecordKey,b.a.sourceRecordKey]);
-  return doc.diagnostics.some(d=>d.severity==='error'&&/CARRIER_ROUTE_GAP|INCOMPLETE_COMPONENT_PORTS|UNRESOLVED_BRANCH_PORT|CARRIER_BEND_PORTS_UNRESOLVED|CARRIER_SUPPORT/.test(d.code)&&
+  return doc.diagnostics.some(d=>(d.severity==='error'||d.sourceSeverity==='error')&&/CARRIER_ROUTE_GAP|INCOMPLETE_COMPONENT_PORTS|UNRESOLVED_BRANCH_PORT|CARRIER_BEND_PORTS_UNRESOLVED|CARRIER_SUPPORT/.test(d.code)&&
     d.sourceRecords?.some(k=>keys.has(k)));
 }
 const nearGap=(a,b,left,right)=>[0,1,2].every(i=>Math.min(a[i],b[i])<=Math.max(left[i],right[i])+1&&Math.max(a[i],b[i])>=Math.min(left[i],right[i])-1);

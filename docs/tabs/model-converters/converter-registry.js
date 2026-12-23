@@ -524,8 +524,8 @@ const CONVERTER_DEFS = {
     primaryAccept: '.xml,.XML',
     primaryLabel: 'PSI116 XML Input',
     description: 'Convert PSI116 XML directly to UXML with a conversion audit. Missing walls or incomplete explicit carriers may produce a separate geometry-review-only file with warnings; engineering release stays blocked.',
-    defaults: {},
-    fields: [],
+    defaults: {missingLengthUnit:'mm'},
+    fields: [{key:'missingLengthUnit',label:'Length and OD if unit block is absent (review only)',type:'select',options:['mm','cm','m','in','ft']}],
   },
   xml_to_cii: {
     id: 'xml_to_cii',

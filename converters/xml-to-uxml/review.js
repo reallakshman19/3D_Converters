@@ -1,3 +1,4 @@
+import {retainReviewGeometry} from './partial-review.js';
 // Separate a usable source-route review from engineering release. Do not
 // replace a missing wall with a physical section or suppress a release error.
 import {projectReviewBends} from './review-bends.js';
@@ -39,13 +40,16 @@ function withholdSection(c,partial){
   for(const prop of ['branchWallThicknessMm','reducerSmallWallThicknessMm'])
     if(Object.hasOwn(g,prop)&&(partial||missing(g[prop])))g[prop]=0;
 }
-export function geometryReview(result) {
-  const errors=result.diagnostics.filter(d=>d.severity==='error'),kind=reviewKind(result,errors);
+export function geometryReview(result,{recover=false}={}) {
+  const errors=result.diagnostics.filter(d=>d.severity==='error'),kind=reviewKind(result,errors)??(recover&&errors.length&&result.doc?.segments.length&&
+    !errors.some(d=>d.code==='XML_TO_UXML_REJECTED')?'PARTIAL_SOURCE':null);
   if(!kind)return null;
   const doc=structuredClone(result.doc);
-  const partial=kind==='PARTIAL_CARRIER';
+  const recovering=kind==='PARTIAL_SOURCE';
+  if(recovering&&!retainReviewGeometry(doc))return null;
+  const partial=recovering||kind==='PARTIAL_CARRIER';
   const reconstructed=errors.some(d=>d.code==='CONDENSED_GEOMETRY_REVIEW');
-  const message=reconstructed?'GEOMETRY REVIEW ONLY — condensed source fittings reconstructed from witnessed geometry; unresolved terminal and restraint details remain. Working walls withheld (0 mm); source sections retained separately. No stress-analysis release. See audit.':partial?'GEOMETRY REVIEW ONLY — incomplete carrier route, fittings and supports unresolved. Working walls withheld (0 mm); stated source dimensions retained separately. No stress-analysis release. See audit for every omission.':
+  const message=recovering?'GEOMETRY REVIEW ONLY — '+doc.segments.length+' spans retained. Check unresolved connections, sections and fittings. Working walls withheld. '+(doc.header.reviewLengthUnit?'Missing units assumed '+doc.header.reviewLengthUnit+'. ':'')+'No stress-analysis release.':reconstructed?'GEOMETRY REVIEW ONLY — condensed source fittings reconstructed from witnessed geometry; unresolved terminal and restraint details remain. Working walls withheld (0 mm); source sections retained separately. No stress-analysis release. See audit.':partial?'GEOMETRY REVIEW ONLY — incomplete carrier route, fittings and supports unresolved. Working walls withheld (0 mm); stated source dimensions retained separately. No stress-analysis release. See audit for every omission.':
     'GEOMETRY REVIEW ONLY — missing source wall thickness is explicitly 0 mm (unavailable), not a physical section. No stress-analysis release. Review source elbows and resolve all audit errors before analysis.';
   doc.header={...doc.header,purpose:'geometry-review-only',analysisRelease:'BLOCKED',reviewKind:kind,notes:message};
   for(const c of doc.components){
@@ -55,5 +59,6 @@ export function geometryReview(result) {
   if(!partial)projectReviewBends(doc);
   doc.diagnostics.push({severity:'warning',code:'GEOMETRY_REVIEW_ONLY',message,sourceRecords:[]});
   if(validateUxmlDocument(doc).blockers.length||problems(doc).length||doc.segments.some(s=>s.length<=1))return null;
+  doc.diagnostics=doc.diagnostics.map(d=>d.severity==='error'?{...d,severity:'warning',sourceSeverity:'error'}:d);
   return doc;
 }

@@ -12,7 +12,7 @@ const finite=p=>p?.length===3&&p.every(Number.isFinite);
 
 export function supportSource(doc){
   const source=doc.sources.find(s=>s.id==='PSI116'&&typeof s.sourceText==='string');
-  return source?readSource(source.sourceText):null;
+  return source?readSource(source.sourceText,doc.header.reviewLengthUnit):null;
 }
 function indexes(doc){
   const anchors=new Map(doc.anchors.map(a=>[a.id,a])),components=new Map(doc.components.map(c=>[c.id,c]));
@@ -144,7 +144,7 @@ function sourceCandidate(doc,g,source,branch,row,tol){
 }
 export function proposeSupportLocations(doc,value){
   const toleranceMm=repairTolerance(value),source=supportSource(doc),g=indexes(doc);
-  const candidates=source?source.branches.flatMap(b=>b.rows.filter(r=>r.restraints.length).map(r=>sourceCandidate(doc,g,source,b,r,toleranceMm))):[];
+  const candidates=source&&!source.units.assumed?source.branches.flatMap(b=>b.rows.filter(r=>r.restraints.length).map(r=>sourceCandidate(doc,g,source,b,r,toleranceMm))):[];
   const keys=new Set(candidates.map(c=>c.sourceRecordKey));
   const unmatched=doc.supports.filter(s=>!keys.has(g.anchors.get(s.supportAnchorId)?.sourceRecordKey)).map(s=>({
     id:'UNMATCHED:'+s.id,supportId:s.id,eligible:false,status:'blocked',reason:'No matching immutable source support record'}));

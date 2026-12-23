@@ -25,6 +25,10 @@ function updatePair(doc,c){
   const [x,y,z]=c.keepPoint;a.point={x,y,z};a.confidence='DERIVED';
   a.repairOriginalPoint=oldPoint;
   const kept=doc.anchors.find(x=>x.id===c.keepAnchorId);
+  if(kept.meta?.psiStationId && a.meta?.psiStationId){
+    a.meta.originalPsiStationId=a.meta.psiStationId;
+    a.meta.psiStationId=kept.meta.psiStationId;
+  }
   if (kept.meta?.ciiStationId && a.meta?.ciiStationId) {
     a.meta.originalCiiStationId=a.meta.ciiStationId;
     a.meta.ciiStationId=kept.meta.ciiStationId;

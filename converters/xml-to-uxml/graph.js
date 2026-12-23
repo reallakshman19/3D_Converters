@@ -82,10 +82,10 @@ export function inline(ctx,branch,g) {
     if(g.massOwner){c.refNo=g.massOwner.ref;c.confidence='DERIVED';if(g.massOwner.name)c.name=g.massOwner.name;}
     return c;
   };
-  const weights=[...new Set(massRows.map(r=>num(r.node,'Weight')).filter(v=>v!==null&&v!==0))];
+  const weights=ctx.units.assumed?[]:[...new Set(massRows.map(r=>num(r.node,'Weight')).filter(v=>v!==null&&v!==0))];
   if(weights.length>1||weights.some(v=>v<0))ctx.diag('error','WEIGHT_OWNER_CONFLICT','Unclear inline component mass ownership.',g.rows);
   if(weights.length===1)raw.WEIGHT=weights[0];
-  else if(massRows.every(r=>num(r.node,'Weight')===0))raw.WEIGHT=0;
+  else if(!ctx.units.assumed&&massRows.every(r=>num(r.node,'Weight')===0))raw.WEIGHT=0;
   if(g.type==='REDUCER'){
     const end=section(b,ctx.units);
     if(!valid(end))ctx.diag('error','REDUCER_OUTLET_SECTION_MISSING','Reducer needs a physical outlet OD and wall.',g.rows);
@@ -95,7 +95,7 @@ export function inline(ctx,branch,g) {
     geometry.reducerSmallWallThicknessMm=end.wallThicknessMm;
   }
   if(['RIGID','INSTRUMENT','COUPLING'].includes(g.type))raw['PSI116-RIGID-TYPE']=g.type;
-  const c=span(['INSTRUMENT','COUPLING'].includes(g.type)?'RIGID':g.type,a,b,a,{raw,geometry});
+  const c=span(['INSTRUMENT','COUPLING'].includes(g.type)?'RIGID':g.type||'UNKNOWN',a,b,a,{raw,geometry});
   return c;
 }
 export function branchFitting(ctx,branch,g) {
