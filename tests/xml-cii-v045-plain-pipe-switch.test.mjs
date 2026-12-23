@@ -60,6 +60,10 @@ test('the engine is told the app\'s own matches only; with the switch off its jo
   const prepared = xml(node(10, 57.767, 'A', 1), node(20, 12, 'B', 1), node(30, 41, 'C', 1));
   const told = (config) => JSON.parse(withPlainPipe(job, source, prepared, config).supportConfigJson);
   assert.deepEqual(told({ plainPipeAsPipe: true }), { plainPipeAsPipe: true, other: 1,
+    originalRigidSpans: [
+      {branch:'/B1',start:10,end:20,from:[0,10,0],to:[0,20,0],parts:'FLAN A'},
+      {branch:'/B1',start:20,end:30,from:[0,20,0],to:[0,30,0],parts:'FLAN B'},
+    ],
     [PLAIN_PIPE_WEIGHTS_KEY]: [{ branch: '/B1', nodeNumber: '10', weight: 57.767 }, { branch: '/B1', nodeNumber: '30', weight: 41 }] });
   assert.equal(withPlainPipe(job, source, prepared, { plainPipeAsPipe: false }), job);
   assert.equal(withPlainPipe(job, source, prepared, {}), job);

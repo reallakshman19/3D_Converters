@@ -131,13 +131,24 @@ async function applyStandaloneProcessParity(xmlText, config, stagedJsonText, dia
   if (!result.branchRows.length) return result;
 
   const nodeWeights = mappedNodeWeights(result.nodeRows, config);
-  const byBranch = new Map(result.branchRows.map((row) => [text(row.branchName), row]));
+  const byBranch = new Map();
+  for (const row of result.branchRows) {
+    const key = text(row.branchName);
+    if (!byBranch.has(key)) byBranch.set(key, []);
+    byBranch.get(key).push(row);
+  }
+  const occurrences = new Map();
   const document = new DOMParser().parseFromString(xmlText, 'application/xml');
   if (document.getElementsByTagName('parsererror').length) throw new Error('Standalone run parity could not parse the enriched XML.');
 
   for (const branch of [...document.getElementsByTagName('Branch')]) {
     const branchName = childText(branch, 'Branchname');
-    const row = byBranch.get(branchName);
+    // Combined files can reuse a branch name with offset node numbers.
+    const occurrence = occurrences.get(branchName) || 0;
+    occurrences.set(branchName, occurrence + 1);
+    const choices = byBranch.get(branchName);
+    const row = choices?.[occurrence] || choices?.[0];
+    const begin = result.expectedEntries.length;
     if (!row) continue;
     const pressure = ensureChild(document, branch, 'Pressure');
     const temperature = ensureChild(document, branch, 'Temperature');
@@ -199,6 +210,9 @@ async function applyStandaloneProcessParity(xmlText, config, stagedJsonText, dia
           value: mapped, kind: 'number', source: 'weight-match',
         });
       }
+    }
+    if (occurrence) {
+      for (let i = begin; i < result.expectedEntries.length; i++) result.expectedEntries[i].branchOccurrence = occurrence;
     }
   }
 

@@ -25,6 +25,19 @@ export function normalizePsiSpelling(source) {
     el.parentNode.replaceChild(corrected, el);
     changes.add(el.localName + ' → ' + name);
   }
+  // Some PSI exports have Branch directly below PipeStressExport. Only
+  // supply the structural container, without inventing any line properties.
+  const parent = doc.documentElement;
+  if (parent.localName === 'PipeStressExport') {
+    const children = Array.from(parent.childNodes || []).filter(n => n.namespaceURI === parent.namespaceURI);
+    const flat = children.filter(n => n.localName === 'Branch');
+    if (flat.length && !children.some(n => n.localName === 'Pipe')) {
+      const pipe = doc.createElementNS(parent.namespaceURI, parent.prefix ? parent.prefix + ':Pipe' : 'Pipe');
+      parent.insertBefore(pipe, flat[0]);
+      for (const branch of flat) pipe.appendChild(branch);
+      changes.add('Added missing Pipe container for ' + flat.length + ' branches');
+    }
+  }
   const processGaps = sourceProcessGaps(doc);
   if (!changes.size) return { ...unchanged, processGaps };
   return { source: changes.size === 1 && clean !== text ? clean : new XMLSerializer().serializeToString(doc),
