@@ -110,7 +110,7 @@ test('an end connection: listed only when the source gives nothing, nobody chose
   assert.deepEqual(await endCase({ overrides: typed }), refused, 'typed or picked in the weight review');
 });
 
-test('a start connection: the CII is made when the element after it has its own weight, and only for the app\'s own match', async () => {
+test('a start connection: separate app matches from unresolved weights and still write CII', async () => {
   const text = (kg, valve = 33) => xml([connection(10, 0, kg, 1), node(20, 295, { kg: valve, rigid: 2, type: 'VALV', ref: 'V' }), node(30, 800)]);
   const parity = (prepared) => async () => ({ applied: true, error: null, evidence: { ok: true, engineInputDigest: 'x' }, logs: [], stats: {}, xmlText: prepared });
   const matched = await runTo(text(0), {}, parity(text(133.747)));
@@ -121,7 +121,13 @@ test('a start connection: the CII is made when the element after it has its own 
 
   const given = await runTo(text(133.747), {}, parity(text(133.747)));
   assert.equal(given.facts[CONNECTION_WEIGHTS_KEY], undefined);
-  assert.match(write(given.xmlText, given.facts).refusal, /\/B1 node 10 \(133\.747 kg\)/, 'the source gives the weight');
+  const givenResult = write(given.xmlText, given.facts);
+  assert.ok(givenResult.cii?.includes('#$ ELEMENTS'));
+  assert.equal(givenResult.refusal, null);
+  assert.match(givenResult.log, /CII_WEIGHT_NOT_WRITTEN:.*\/B1 node 10 \(133\.747 kg\)/, 'the source gives the weight');
   const bare = await runTo(text(0, 0), {}, parity(text(133.747, 0)));
-  assert.match(write(bare.xmlText, bare.facts).refusal, /\/B1 node 10 \(133\.747 kg\)/, 'the valve after it has no weight');
+  const bareResult = write(bare.xmlText, bare.facts);
+  assert.ok(bareResult.cii?.includes('#$ ELEMENTS'));
+  assert.equal(bareResult.refusal, null);
+  assert.match(bareResult.log, /CII_WEIGHT_NOT_WRITTEN:.*\/B1 node 10 \(133\.747 kg\)/, 'the valve after it has no weight');
 });

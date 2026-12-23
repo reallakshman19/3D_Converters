@@ -8,7 +8,7 @@ import json
 import runpy
 
 at = runpy.run_path(str(Path(__file__).with_name("xml-cii-v045-weight-custody.test.py")))
-node, section, run, elements, refused = (at[name] for name in ("node", "section", "run", "elements", "refused"))
+node, section, run, elements, warned = (at[name] for name in ("node", "section", "run", "elements", "warned"))
 RULE_BLIND, RULE_ONCE = "CII_WEIGHT_RULE blind-weight-on-its-element", "CII_WEIGHT_RULE flange-weight-once"
 
 
@@ -51,12 +51,12 @@ def bare(length):
 
 
 assert elements(run(bare(32))[1]) == [(10, 20, 500.0, None), (20, 30, 32.0, 6.0)]
-refused(run(bare(600))[0], "1 component weight(s), 6 kg", "/B1 node -1 (6 kg)")  # 568 mm of pipe would become rigid
+warned(run(bare(600))[0], "1 component weight(s), 6 kg", "/B1 node -1 (6 kg)")  # 568 mm of pipe would become rigid
 # Two weights for one blind, or a blind after 400 mm of pipe in the same element: which kg or element is not guessed.
-refused(run(node(10, 0) + fbli(100, 5, 1) + fbli(132, 6, 2) + node(30, 132, 0, "2", "RIGID"))[0], "/B1 node -1 (5 kg)")
-refused(run(node(10, 0) + fbli(400, 0, 1) + fbli(432, 6, 2) + node(30, 432, 0, "2", "RIGID"))[0], "/B1 node -1 (6 kg)")
+warned(run(node(10, 0) + fbli(100, 5, 1) + fbli(132, 6, 2) + node(30, 132, 0, "2", "RIGID"))[0], "/B1 node -1 (5 kg)")
+warned(run(node(10, 0) + fbli(400, 0, 1) + fbli(432, 6, 2) + node(30, 432, 0, "2", "RIGID"))[0], "/B1 node -1 (6 kg)")
 # A flange that starts 200 mm after the blind: the element is not just the two.
-refused(run(fbli(0, 0, 1, 10) + fbli(32, 6, 2) + node(-1, 232, 0, "", "RIGID", "FL", 1) + node(20, 318, 13, "2", "RIGID", "FL", 2) + tail)[0], "/B1 node -1 (6 kg)")
+warned(run(fbli(0, 0, 1, 10) + fbli(32, 6, 2) + node(-1, 232, 0, "", "RIGID", "FL", 1) + node(20, 318, 13, "2", "RIGID", "FL", 2) + tail)[0], "/B1 node -1 (6 kg)")
 
 # 5. A 200 mm pipe between two flanges, the second with its weight at both ends: pipe again, the 22 kg once.
 #    With and without the Rigid 2 mark on the start (the writer makes RIGID -> FLAN rigid either way).
@@ -84,21 +84,21 @@ done, cii = run(node(10, 0) + node(20, 100, 350.598, "", "OLET", endpoint=0) + n
 assert elements(cii) == [(10, 20, 100.0, None), (20, 30, 100.0, None)], elements(cii)
 assert "CII_WEIGHT_NOT_IN_CII /B1 node 20 350.598 kg: an olet" in done.stdout, done.stdout
 
-# 7. Any other unmarked weight without its element is refused; one that is written, at one end or both, is not.
-refused(run(node(10, 0) + node(20, 300, 59, "", "VALV", "V", 2) + tail)[0], "1 component weight(s), 59 kg", "/B1 node 20 (59 kg)")
-refused(run(node(10, 0) + node(20, 300, 59, "1", "VALV", "V", 1) + node(30, 500, 0, "2", "VALV", "V", 2) + tail)[0], "/B1 node 20 (59 kg)")
+# 7. Any other unmarked weight without its element is warned; one that is written, at one end or both, is not.
+warned(run(node(10, 0) + node(20, 300, 59, "", "VALV", "V", 2) + tail)[0], "1 component weight(s), 59 kg", "/B1 node 20 (59 kg)")
+warned(run(node(10, 0) + node(20, 300, 59, "1", "VALV", "V", 1) + node(30, 500, 0, "2", "VALV", "V", 2) + tail)[0], "/B1 node 20 (59 kg)")
 unmarked_end = node(10, 0) + node(20, 100, 13, "2", "RIGID", "F1", 2) + node(30, 186, 43, "", "FLAN", "FL", 2) + tail
 assert elements(run(unmarked_end)[1])[1] == (20, 30, 86.0, 43.0)
 assert elements(run(node(10, 0) + node(20, 300, 59, "1", "VALV", "V", 1) + node(30, 500, 59, "2", "VALV", "V", 2) + tail)[1]) == [
     (10, 20, 300.0, None), (20, 30, 200.0, 59.0), (30, 90, 400.0, None)]
-# A weight the app itself matched to the 300 mm of plain pipe before a valve is listed, not refused; the source's own is.
+# A weight the app itself matched to the 300 mm of plain pipe before a valve is listed, not warned; the source's own is.
 guess = node(10, 0) + node(20, 300, 59, "1", "VALV", "V", 1) + node(30, 500, 33, "2", "VALV", "V", 2) + tail
-refused(run(guess)[0], "/B1 node 20 (59 kg)")
+warned(run(guess)[0], "/B1 node 20 (59 kg)")
 done, cii = run(guess, config={"startWeightsAddedByApp": [{"branch": "/B1", "nodeNumber": "20", "weight": 59}]})
 assert elements(cii) == [(10, 20, 300.0, None), (20, 30, 200.0, 33.0), (30, 90, 400.0, None)], elements(cii)
 assert "CII_WEIGHT_NOT_IN_CII 1 weight(s) the app matched to plain pipe before a part, 59 kg in total, are left out: /B1 node 20 (59 kg)." in done.stdout
 # The unmarked start of a flange after a rigid part: the weight would be on the piece before the flange.
-refused(run(spool(mark="1", start_kg=50))[0], "only at the component's start node", "/B1 node 30 (50 kg)")
+warned(run(spool(mark="1", start_kg=50))[0], "only at the component's start node", "/B1 node 30 (50 kg)")
 # A tee, reducer or bend has no weight of its own in the CII (the preparation sets it to 0), as before.
 assert elements(run(node(10, 0) + node(20, 100, 9, "", "REDU") + tail)[1])[0] == (10, 20, 100.0, None)
 

@@ -192,7 +192,9 @@ export async function runModeABatchFastFromUi(stateRef, render, options = {}) {
   const enabled = state.sourceBatch.sources.filter((source) => source.enabled !== false);
   setProgress(progressElement, `Preparing ${enabled.length} independent XML model(s)…`);
   await yieldUi();
-  const review = await consolidatedRigidReview(stateRef, state, enabled, preflight, progressElement);
+  const review = state.options?.reviewWeightsBeforeRun
+    ? await consolidatedRigidReview(stateRef, state, enabled, preflight, progressElement)
+    : { state };
   if (review.cancelled) {
     render?.();
     return null;
@@ -232,7 +234,7 @@ export async function runModeABatchFastFromUi(stateRef, render, options = {}) {
     // Required isolation boundary: never share source-local converter caches.
     clearModeASourceCaches();
     const execution = executionState(sharedState, source);
-    const isolatedRef = { current: execution };
+    const isolatedRef = { current: { ...execution, options: { ...execution.options, reviewWeightsBeforeRun: false } } };
     await runSingleWorkflow(isolatedRef, () => {});
     const sourceState = isolatedRef.current;
     const result = sourceState.result || null;

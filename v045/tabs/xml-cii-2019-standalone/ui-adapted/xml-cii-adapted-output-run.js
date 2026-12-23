@@ -1,3 +1,4 @@
+import { recoverRunInputs } from '../xml-cii-run-recovery.js';
 import { createFinalRigidWeightReviewButton } from './xml-cii-adapted-final-rigid-review.js?v=20261113-x5a-2';
 import { buildStandaloneOutputRunReadiness } from '../xml-cii-output-run-readiness.js';
 import { detectXmlCiiWorkflowSourceKind, maskedFileName } from '../../../../tabs/xml-cii-2019-standalone/xml-cii-workflow-source-detect.js';
@@ -69,6 +70,56 @@ function renderChecklist(parent, report) {
 
 function renderArtifacts(parent, state, report) {
   const panel = section(parent, 'Output Artifacts / Downloads');
+  const warnings = state.result?.diagnostics?.warnings || [];
+  if (state.result?.ciiText && warnings.length) {
+    const note = createElement('div', 'CII generated with warnings. Check loads and process conditions before analysis.');
+    note.setAttribute('role', 'status');
+    note.style.cssText = 'color:#ffda83;background:#302513;padding:12px;overflow-wrap:anywhere';
+    for (const message of warnings) {
+      const details = createElement('details');
+      const [code] = String(message).split(':');
+      const title = {
+        CII_WEIGHT_RECOVERED: 'Weight assignments from staged JSON',
+        CII_WEIGHT_NOT_WRITTEN: 'Omitted component weights',
+        CII_WEIGHT_NOT_IN_CII: 'Weights without a CII element',
+        CII_WEIGHT_UNCLEAR: 'Check weight assignment',
+        CII_WEIGHT_INCOMPLETE: 'Zero or missing weights',
+        CII_PROCESS_INCOMPLETE: 'Incomplete process data',
+        CII_PROCESS_SOURCE_GAPS: 'Check the source line list',
+        CII_XML_NORMALIZED: 'XML formatting corrected',
+        CII_ENRICHMENT_MISMATCH: 'Check values against the master data',
+        CII_STAGED_SKIPPED: 'Staged JSON skipped',
+        CII_CONFIG_SKIPPED: 'Support configuration skipped',
+        CII_RESTRAINT_PARTIAL: 'Incomplete restraint history',
+        CII_RESTRAINT_AUDIT: 'Restraint verification failed',
+      }[code.split(' ')[0]];
+      details.append(createElement('summary', title || code), createElement('div', String(message)));
+      note.appendChild(details);
+    }
+    const assignments = state.result.diagnostics.assignments;
+    if (assignments?.length) {
+      const total = Number(assignments.reduce((sum, row) => sum + row.weight, 0).toFixed(9));
+      const save = button('download-weight-assignments', 'Download weight assignments (JSON)');
+      save.addEventListener('click', () => downloadTextFile('weight-assignments.json',
+        JSON.stringify({ assignedKg: total, rows: assignments }, null, 2), 'application/json'));
+      const confirmed = assignments.filter(row => row.verified).length;
+      note.append(createElement('div', 'Assigned ' + total + ' kg. CII pointers verified — ' + confirmed + '/' + assignments.length + '.'), save);
+    }
+    const omissions = state.result.diagnostics.omissions;
+    if (omissions?.rows?.length) {
+      const points = omissions.rows.filter(row => row.pointReview).length;
+      const count = omissions.rows.filter(row => row.review === 'Exact span for review').length;
+      const guidance = omissions.rows.every(row => row.review === 'No staged JSON')
+        ? ' Load matching staged JSON in JSON Trace to check for recoverable spans.'
+        : points ? ' Review ' + points + ' coincident components for point loads. No mass added for these.'
+        : count ? ' Exact spans for review — ' + count + '.' : '';
+      note.appendChild(createElement('div', `Omitted ${omissions.omittedKg} kg across ${omissions.rows.length} components.${guidance}`));
+      const save = button('download-omitted-weights', 'Download omitted weights (JSON)');
+      save.addEventListener('click', () => downloadTextFile('omitted-weights.json', JSON.stringify(omissions, null, 2), 'application/json'));
+      note.appendChild(save);
+    }
+    panel.appendChild(note);
+  }
   panel.appendChild(table(['Kind', 'Artifact', 'Available', 'Filename', 'Bytes'], rows(report.artifactRows), 'No artifact rows yet.'));
   const buttonsDiv = createElement('div');
   buttonsDiv.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;';
@@ -78,7 +129,39 @@ function renderArtifacts(parent, state, report) {
     btn.dataset.action = row.downloadAction || `download-${row.kind}`;
     buttonsDiv.appendChild(btn);
   }
-  panel.appendChild(buttonsDiv);
+  const bends = createElement('input');
+  bends.type = 'checkbox';
+  bends.checked = true;
+  if (state.result?.isoBendProofs?.length) {
+    const label = createElement('label');
+    label.append(bends, ' Use verified staged elbows in UXML (CII unchanged)');
+    panel.appendChild(label);
+  }
+  const contacts = createElement('input');
+  contacts.type = 'checkbox';
+  contacts.checked = true;
+  if (state.result?.restraintAudit?.records?.some(r=>r.source?.member?.fields?.CMPSUPTYPE?.startsWith?.('SH-'))) {
+    const label = createElement('label');
+    label.append(contacts, ' Use verified rigid first contact in UXML (keep both REST records in CII)');
+    panel.appendChild(label);
+  }
+  const iso = button('download-uxml', 'Download UXML', !state.result?.ciiText);
+  iso.title = 'Open this .uxml file in PipeComponentData → 3D Iso Draw → UXML import';
+  const status = createElement('details');
+  iso.addEventListener('click', async () => {
+    status.replaceChildren();
+    try {
+      const { buildIsoDrawDownload } = await import('../xml-cii-iso-download.js');
+      const file = buildIsoDrawDownload(state.result, { useStagedBends:bends.checked, useRigidContacts:contacts.checked });
+      downloadTextFile(file.name, file.text, 'application/xml;charset=utf-8');
+      status.append(createElement('summary', '3D Iso Draw · ' + file.axes + ' axes · ' + file.warnings.length + ' warnings'));
+      for (const row of file.warnings) status.append(createElement('div', row.message));
+    } catch (error) {
+      status.append(createElement('summary', 'UXML export warning — ' + error.message));
+    }
+  });
+  buttonsDiv.appendChild(iso);
+  panel.append(buttonsDiv, status);
   renderAdaptedCiiPreviewCanvas(panel, state, report);
 }
 
@@ -200,6 +283,10 @@ function renderRunOptions(parent, stateRef, state, render) {
   coordsSelect.addEventListener('change', (e) => { stateRef.current = updateWorkflowOptions(stateRef.current, { coordsMode: e.target.value }); if (typeof render === 'function') render(); });
   coordsLabel.appendChild(coordsSelect);
   optGrid.append(coordsLabel, optionCheckbox('createEnrichedXml', 'Create enriched XML before CII', !!state.options?.createEnrichedXml, stateRef, render), optionCheckbox('kgToNewton', 'kg -> N weight conversion (x10)', state.options?.kgToNewton !== false, stateRef, render));
+  if (actualSourceKind(state) === 'xml') optGrid.append(optionCheckbox('numberInteriorSupports',
+    'Split straight pipe at verified interior ATTA stations (uses configured restraints)', state.options?.numberInteriorSupports === true, stateRef, render));
+  if (actualSourceKind(state) === 'xml') optGrid.append(optionCheckbox('recoverVerifiedWeights',
+    'Recover rigid weights from verified staged spans (restore verified terminal gasket faces and reducer inlets)', state.options?.recoverVerifiedWeights !== false, stateRef, render));
   optCard.appendChild(optGrid);
 
   const topologyCard = createElement('div', '', 'model-converters-workflow-master-card');
@@ -262,7 +349,9 @@ function renderRunControls(parent, stateRef, state, report, render) {
   if (finalizeBtn.style) Object.assign(finalizeBtn.style, { width: '100%', padding: '12px', background: (state.running || report.summary.blockingCount > 0) ? '#334155' : '#1e4ed8', color: '#fff', border: 'none', fontWeight: '700' });
   finalizeBtn.disabled = !!(state.running || report.summary.blockingCount > 0);
   finalizeBtn.dataset.action = 'run';
-  actionDiv.append(runReviewBtn, noteDiv, refreshBtn, finalizeBtn, createFinalRigidWeightReviewButton(state, () => stateRef.current?.result, () => stateRef.current));
+  const review = optionCheckbox('reviewWeightsBeforeRun', 'Review unresolved rigid weights before conversion',
+    state.options?.reviewWeightsBeforeRun === true, stateRef, render);
+  actionDiv.append(runReviewBtn, noteDiv, review, refreshBtn, finalizeBtn, createFinalRigidWeightReviewButton(state, () => stateRef.current?.result, () => stateRef.current));
   ctrlCard.appendChild(actionDiv);
 }
 
@@ -271,7 +360,7 @@ export function renderStandaloneOutputRunPanel(card, stateOrRef, render) {
   const stateRef = isRef ? stateOrRef : { current: stateOrRef };
   const state = stateRef.current;
   const report = reportFromState(state);
-  const config = xmlCiiEnrichedConfigFromState(state);
+  const config = xmlCiiEnrichedConfigFromState(recoverRunInputs(state).input);
   card.innerHTML = '';
   const title = createElement('div', '5 Run', 'model-converters-workflow-detail-title');
   const desc = createElement('div', 'Run the conversion — optionally analyze PSI116 topology, generate a reviewed TopoFix sidecar, and use only a committed fix for CII.', 'model-converters-workflow-detail-text');

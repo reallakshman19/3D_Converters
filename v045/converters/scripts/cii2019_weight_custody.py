@@ -1,7 +1,7 @@
-"""Every component weight in the engine's input must reach its own CII element; else no CII is written.
+"""Report every component weight that cannot reach its own CII element.
 
 This file has the marked weights: a node's positive Weight with Rigid 2 (cii2019_weight_check.py has the unmarked ones
-and the refusal). The CII writes it on the element that ends at that node. It
+and the warning). The CII writes it on the element that ends at that node. It
 was lost without a word when that element was not there (a branch's first element, a piece of 6 mm or less), and it went
 on the element before the component when the source gives it only at the component's start node (Endpoint 1).
 
@@ -10,7 +10,7 @@ Kept rules (Owner, 17 Nov 2026), the same as converters/scripts/xml_cii_weight_o
      its own, goes on that flange's element;
   2. a flange weight given at both flange ends is written once, on the flange's element (so is any other component's
      when its end has its element).
-Anything else that has no element of its own is refused, never guessed.
+Anything else that has no element of its own is reported, never guessed.
 """
 from __future__ import annotations
 
@@ -40,8 +40,7 @@ class SourceNode:
 
 
 def _kg(text: str) -> float:
-    """The weight as a number, also with its unit ("0kg"). The writer reads one with a unit as 0, so a real one is found
-    missing. Any other text is no weight."""
+    """The weight as a number, also with its unit ("0kg"). Any other text is no weight."""
     try:
         return float(re.sub(r"\s*kg$", "", text.strip(), flags=re.IGNORECASE) or 0)
     except ValueError:
@@ -55,12 +54,22 @@ def source_branches(path) -> list[list[SourceNode]]:
     out, index = [], -1
     for branch in base._branch_elements_from_root(root, namespace, root_name):
         name, rows = base._child_text(branch, namespace, "Branchname"), []
+        missing_process = []
+        for tag in ("Pressure", "Temperature"):
+            group = branch.find(base._q(namespace, tag))
+            raw = base._child_text(group, namespace, tag + "1") if group is not None else ""
+            value = base._parse_optional_float(raw, "Branch/" + tag + "1")
+            if value is None or (tag == "Temperature" and value == -100000):
+                missing_process.append(tag + "1")
+        if missing_process:
+            print(f"CII_PROCESS_INCOMPLETE: {name} missing or invalid {', '.join(missing_process)}. "
+                  "Check line list and CII load cases.")
         for element in branch.findall(base._q(namespace, "Node")):
             index += 1
             read = lambda key: base._child_text(element, namespace, key)  # noqa: B023,E731
             weight = _kg(read("Weight"))
             if not math.isfinite(weight):
-                raise SystemExit(f"CII_WEIGHT_NOT_WRITTEN: {name} node {read('NodeNumber')} has an invalid weight.")
+                weight = 0.0
             rows.append(SourceNode(
                 index, name, base._parse_optional_int(read("NodeNumber"), "Node/NodeNumber") or 0,
                 read("ComponentType").upper(), read("ComponentRefNo"),

@@ -342,7 +342,7 @@ export async function enrichStandaloneXmlForRun(job, extraOptions = {}) {
     out.stats.parityComparisons = out.evidence.comparisons;
     out.stats.parityMismatches = out.evidence.mismatchCount;
 
-    if (!out.evidence.ok) {
+    if (!out.evidence.ok && out.evidence.status !== 'WARNING') {
       out.error = `Standalone run parity blocked ${out.evidence.mismatchCount} authority mismatch(es).`;
       out.logs.push(`${out.error} Engine input was not released.`);
       return out;
@@ -351,7 +351,7 @@ export async function enrichStandaloneXmlForRun(job, extraOptions = {}) {
     out.applied = true;
     recordActiveRestraintStage(out.restraintAuditJournal,'process-parity',out.xmlText);
     out.logs.push(
-      `Standalone run parity PASS (${out.evidence.status}): ${out.evidence.comparisons} comparison(s), input ${out.evidence.engineInputDigest}.`,
+      `Standalone run parity (${out.evidence.status}): ${out.evidence.comparisons} comparison(s), input ${out.evidence.engineInputDigest}.`,
     );
     refreshUnmatchedSupportWarnings(out);
     out.logs.push(`Standalone run parity applied: ${out.stats.weightAnnotations || 0} weight annotation(s), ${out.stats.processAnnotations || 0} process annotation(s), ${out.stats.stagedSupportsMapped || 0} staged support(s), ${out.stats.dtxrPosAnnotations || 0} DTXR_POS annotation(s), ${out.stats.dtxrPsAnnotations || 0} DTXR_PS annotation(s), ${out.stats.splitCondensedRigidNodes || 0} renumbered node(s).`);

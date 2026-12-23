@@ -21,6 +21,7 @@ const SCRIPT_FILE_NAMES = Object.freeze([
   'xml229_source_coordinate_policy.py',
   'xml229_source_attachment_policy.py',
   'xml229_support_type_mapper.py',
+  'xml229_restraint_precedence.py',
   'xml_cii_weighted_geometry.py',
   'xml_to_cii2019_master_addon.py',
   'master_customization.py',

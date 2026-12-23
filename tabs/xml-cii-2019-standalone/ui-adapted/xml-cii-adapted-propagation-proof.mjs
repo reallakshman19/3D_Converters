@@ -52,7 +52,7 @@ export function parseCiiEngineeringFields(text) {
   }
   const rigid = (sections.get('RIGID') || []).map((line, index) => {
     const n = fields(line, 2);
-    return { index: index + 1, forceN: Number(n[1]) };
+    return { index: index + 1, forceN: Number(n[0]) };
   });
   // MISCEL_1 stores exact per-element numeric material IDs in groups of six.
   // The native writer may emit padded trailing slots; never search globally.
@@ -63,7 +63,8 @@ export function parseCiiEngineeringFields(text) {
   const elements = [];
   for (let i = 0; i < rows.length; i += 15) {
     const block = rows.slice(i, i + 15);
-    const endpoints = /^\s*([+-]?\d+(?:\.\d+)?)\s+([+-]?\d+(?:\.\d+)?)/.exec(block[0]);
+    // Six-digit Mode B IDs use the writer's integral "100010." form.
+    const endpoints = /^\s*([+-]?\d+(?:\.\d*)?)\s+([+-]?\d+(?:\.\d*)?)(?=\s|$|[+-])/.exec(block[0]);
     if (!endpoints) throw new Error('CII_ELEMENT_ENDPOINTS_INVALID');
     const branch = /^\s*\d+\s+(.+?)\s*$/.exec(block[10]);
     if (!branch) throw new Error('CII_ELEMENT_BRANCH_MISSING');
@@ -79,12 +80,14 @@ export function parseCiiEngineeringFields(text) {
     if (!Number.isSafeInteger(from) || !Number.isSafeInteger(to)) {
       throw new Error('CII_NODE_NUMBER_INVALID');
     }
+    let displacement;
+    try { displacement=fields(block[0]).slice(2,5).map(Number); } catch { /* no station proof */ }
     elements.push({
-      index: i / 15 + 1, branch: branch[1], from: String(from), to: String(to),
+      displacement, index: i / 15 + 1, branch: branch[1], from: String(from), to: String(to),
       wallThickness: Number(r2[0]), corrosion: Number(r2[2]),
       t1: Number(r2[3]), t2: Number(r2[4]), t3: Number(r2[5]),
       p1: Number(r4[0]), density: Number(r6[1]), rigidPointer,
-      restraintPointer: Number(pointers[3]),
+      bendPointer: Number(pointers[0]), restraintPointer: Number(pointers[3]),
       materialCode: misc[i / 15] ?? null,
     });
   }

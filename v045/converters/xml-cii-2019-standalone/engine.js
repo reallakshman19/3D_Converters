@@ -20,8 +20,8 @@ const SCRIPT_FILE_NAMES = Object.freeze([
   'inputxml_to_cii2019_config.json',
   'cii2019_hanger_miscel_control.py',
   'cii2019_reparse_proof.py', // R1 independent CII reparser for R4A bridge
-  'cii2019_weight_custody.py', // every component weight on its own CII element, or no CII
-  'cii2019_weight_check.py', // the same for parts without the Rigid mark, and the refusal
+  'cii2019_weight_custody.py', // component weight reconciliation
+  'cii2019_weight_check.py', // the same for parts without the Rigid mark, and the warning
   'uxml_tree.py', // E3: the engine's input tree built from the UXML document (--input-uxml)
 ]);
 
@@ -129,7 +129,7 @@ async function runPythonScript(pyodide, scriptPath, argv, stdout, stderr) {
   pyodide.globals.set('job_argv', argv);
   const exitCode = await pyodide.runPythonAsync(RUN_SNIPPET);
   if (Number(exitCode) === 0) return;
-  // A refusal that names the weights is the whole message; the lines before it are other notes of the run.
+  // A warning that names the weights is the whole message; the lines before it are other notes of the run.
   const refused = logs(stderr).filter((line) => line.startsWith('CII_WEIGHT_NOT_WRITTEN')).at(-1);
   throw new Error(refused || `Converter exited with code ${exitCode}. ${logs(stderr).slice(-6).join(' | ')}`);
 }
@@ -172,10 +172,10 @@ async function runCiiFromUxml(pyodide, job, paths, jobDir, stdout, stderr) {
     const why = String(error?.message || error).slice(0, 300);
     stderr.splice(before);
     stdout.push(`Engine reads UXML: the engine refused the document (${why}); making the CII from the XML instead.`);
-    // PR 439 review N5: a failing XML run throws as today; the line above then names only the refusal.
+    // PR 439 review N5: a failing XML run throws as today; the line above then names only the warning.
     const cii = await runCii(pyodide, job, paths, jobDir, stdout, stderr);
     stdout.push('Engine reads UXML: the CII was made from the XML.');
-    return { ...cii, engineUxml: { used: false, refusal: why } };
+    return { ...cii, engineUxml: { used: false, warning: why } };
   }
   const changes = JSON.parse(pyodide.FS.readFile(changesPath, { encoding: 'utf8' }));
   const rows = Array.isArray(changes?.rows) ? changes.rows : [];
@@ -228,7 +228,7 @@ export async function runXmlCii2019StandaloneEngine(job) {
     };
     // E4 (Owner 21 Nov 2026): when the engine reads the UXML document, step 10 writes the Enriched XML from the
     // document after the engine (xml-cii-uxml-enriched.js), so this pass over the XML is skipped; it still runs if the
-    // engine did not read the document after all (a refusal, a TopoFix-fixed input).
+    // engine did not read the document after all (a warning, a TopoFix-fixed input).
     const deferEnriched = sourceKind === 'xml' && outputMode === 'both' && normalizedJob.engineUxml && normalizedJob.enrichedFromUxml;
     if (outputMode !== 'cii-only') {
       if (sourceKind === 'xml' && deferEnriched) {
@@ -273,7 +273,7 @@ export async function runXmlCii2019StandaloneEngine(job) {
       }
       postprocess.push({ branch: `${sourceKind}-cii`, outputName: ciiName, argv: cii.argv, inputSource: topology.ciiInputSource || 'original' });
     }
-    const warnings = [];
+    const warnings = logs(stdout).filter(line => /^CII_(WEIGHT_RECOVERED|WEIGHT_INCOMPLETE|WEIGHT_NOT_WRITTEN|WEIGHT_UNCLEAR|WEIGHT_NOT_IN_CII|PROCESS_INCOMPLETE)[: ]/.test(line));
     return {
       ok: true,
       sourceKind,

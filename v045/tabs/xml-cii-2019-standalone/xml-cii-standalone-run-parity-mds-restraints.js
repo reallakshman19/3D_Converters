@@ -59,7 +59,7 @@ function keepTransferredSupports(out, job) {
   out.stats.parityComparisons = out.evidence.comparisons;
   out.stats.parityMismatches = out.evidence.mismatchCount;
   const line = kept.diagnostics.find((d) => d.severity === 'info')?.message || '';
-  if (!out.evidence.ok) {
+  if (!out.evidence.ok && out.evidence.status !== 'WARNING') {
     out.error = `Keeping the supports transferred from CAESAR II blocked ${out.evidence.mismatchCount} parity mismatch(es).`;
     out.applied = false;
     out.logs = [...(out.logs || []), `${out.error} Engine input was not released.`];
@@ -106,7 +106,7 @@ async function enrichWithMdsClosure(job, extraOptions = {}) {
   });
   out.stats.parityComparisons = out.evidence.comparisons;
   out.stats.parityMismatches = out.evidence.mismatchCount;
-  if (!out.evidence.ok) {
+  if (!out.evidence.ok && out.evidence.status !== 'WARNING') {
     out.error = `MDS position-restraint closure blocked ${out.evidence.mismatchCount} parity mismatch(es).`;
     out.applied = false;
     out.logs = [...(out.logs || []), `${out.error} Engine input was not released.`];

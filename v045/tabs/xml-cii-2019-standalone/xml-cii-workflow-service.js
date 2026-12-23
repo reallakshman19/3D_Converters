@@ -1,3 +1,8 @@
+import { elbowWitnesses } from './xml-cii-iso-elbows.js';
+import { parseCiiEngineeringFields } from '../../../tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-propagation-proof.mjs';
+import { checkAssignmentPointers } from './xml-cii-weight-spans.js';
+import { omissionReview } from './xml-cii-omission-review.js';
+import { normalizePsiSpelling } from './xml-cii-input-variants.js';
 import { modeBSourceConfigWarning, withModeBSourceConfigWarning } from '../../../converters/xml-cii2019-core/mode-b-source-config.js?v=20261113-x5a-2';
 import { assertModeBRunRestraints, assertModeBRunResult } from '../../../converters/xml-cii2019-core/xml-node-offset-combine.js?v=20261113-x5a-2';
 import { enrichInputXmlDocument } from './xml-cii-inputxml-enrichment.js';
@@ -11,7 +16,7 @@ import { writeJoinedNames } from './xml-cii-joined-names.js';
 import { noteEngineOnRunRecord, noteEnrichedOnRunRecord, noteSidecarOnRunRecord } from './xml-cii-uxml-run-record.js';
 import { enrichedFromDocument } from './xml-cii-uxml-enriched.js';
 import { buildCiiSidecar, sidecarFileName } from './xml-cii-uxml-sidecar.js';
-import { startWeightsAddedByApp, weightCustodyLog, weightsGone, withWeightFacts } from './xml-cii-weight-custody.js';
+import { weightedNodes, startWeightsAddedByApp, weightCustodyLog, weightsGone, withWeightFacts } from './xml-cii-weight-custody.js';
 import { connectionWeightLog, splitConnectionWeights, withConnectionWeights } from './xml-cii-connection-weights.js';
 import {captureActiveRestraintAudit} from '../../../tabs/xml-cii-2019-standalone/xml-cii-active-restraint-audit.js';
 import { withCiiLineNumberOption } from './ui-adapted/xml-cii-line-number-switch.js';
@@ -123,14 +128,15 @@ async function runWorkflow(job, runtime) {
     if (factedJob.options.outputMode === 'enriched-only') return normalizeWorkflowResult(finalEnrichedResult);
     const engineJob = { ...factedJob, sourceText: sif.text, sourceName: enrichedResult.enrichedName, options: { ...factedJob.options, outputMode: 'cii-only' } };
     const engineResult = await runXmlCii2019StandaloneEngineJob(engineJob, runtime);
-    return mergeInputXmlEngineResult(finalEnrichedResult, engineResult, factedJob.options.outputMode);
+    return { ...mergeInputXmlEngineResult(finalEnrichedResult, engineResult, factedJob.options.outputMode),
+      isoWeightScale: factedJob.options?.kgToNewton === false ? 1 : 10 };
   }
 
   const parityRunner = typeof runtime.runParityEnricher === 'function'
     ? runtime.runParityEnricher
     : enrichStandaloneXmlForRun;
   const parity = await parityRunner(factedJob);
-  if (!parity?.applied || parity?.error || !parity?.evidence || parity.evidence.ok !== true) {
+  if (!parity?.applied || parity?.error || !parity?.evidence || (parity.evidence.ok !== true && parity.evidence.status !== 'WARNING')) {
     const blocked=blockedRunParityResult(factedJob,parity);
     blocked.restraintAudit=await captureActiveRestraintAudit(parity?.restraintAuditJournal,blocked);
     if(blocked.restraintAudit.run)blocked.restraintAudit.status='CONVERSION_HELD';
@@ -138,7 +144,7 @@ async function runWorkflow(job, runtime) {
   }
 
   assertModeBRunRestraints(factedJob, parity.xmlText, 'Run engine input XML', { allowAdditions: true });
-  // Component weights (Owner 22 Dec 2026): what the preparation lost goes to the engine, which then makes no CII.
+  // Component weights (Owner 22 Dec 2026): send the engine any lost weights for the warning report.
   const moved = parity.weightCustody?.moved || [];
   const weights = weightsGone([factedJob.sourceText, parity.weightCustody?.beforeDrop].filter(Boolean), parity.xmlText, moved);
   parity.logs = [...(parity.logs || []), ...weightCustodyLog(moved, weights.gaskets, weights.olets)];
@@ -204,6 +210,11 @@ async function runWorkflow(job, runtime) {
   }
   if (Array.isArray(result?.logs) && parity.logs.length) result.logs = [...parity.logs, ...result.logs];
   const normalized = normalizeXmlEngineResult(result);
+  if (factedJob.stagedJsonText && !factedJob.options?.useTopoFixForCii && normalized.ciiText) {
+    try { normalized.isoBendProofs = elbowWitnesses(factedJob.sourceText, factedJob.stagedJsonText); }
+    catch { normalized.isoBendProofs = []; }
+  }
+  normalized.isoWeightScale = factedJob.options?.kgToNewton === false ? 1 : 10;
   normalized.restraintAudit=await captureActiveRestraintAudit(parity.restraintAuditJournal,normalized);
   // Non-published, run-pinned review evidence: exact XML handed to the engine,
   // effective weight master, staged context and weight unit scale. The final CII
@@ -228,6 +239,35 @@ async function runWorkflow(job, runtime) {
     };
   }
   if (normalized.diagnostics) {
+    if (parity.evidence.status === 'WARNING') {
+      const message = 'CII_ENRICHMENT_MISMATCH: ' + parity.evidence.mismatches.map(row =>
+        [row.branchName, row.nodeNumber, row.field, 'expected', row.expected, 'found', row.actual || '(missing)'].join(' ')).join('; ');
+      normalized.diagnostics.warnings = [...(normalized.diagnostics.warnings || []), message];
+      normalized.logs.push(message);
+    }
+    if (normalized.ciiText && normalized.diagnostics.warnings?.some(w => /^CII_WEIGHT_(RECOVERED|NOT_WRITTEN)/.test(w))) {
+      try {
+        const assignments = normalized.logs.filter(line => String(line).startsWith('CII_RECOVERY ')).map(line => JSON.parse(line.slice(13)));
+        if (assignments.length) {
+          let checked = assignments;
+          try {
+            checked = checkAssignmentPointers(assignments, parseCiiEngineeringFields(normalized.ciiText),
+              factedJob.options?.kgToNewton === false ? 1 : 10);
+          } catch { /* Keep the proposed rows available for review. */ }
+          normalized.diagnostics.assignments = checked;
+          if (checked.some(row => !row.verified)) {
+            normalized.diagnostics.warnings.push('CII_WEIGHT_UNCLEAR: Final rigid pointer or mass verification incomplete. Review the assignment report.');
+          }
+        }
+        const restored = new Set(assignments.filter(row => row.dropped).map(row => row.reference));
+        const lost = weights.lost.filter(row => !restored.has(row.reference));
+        normalized.diagnostics.omissions = omissionReview(normalized.logs, lost, factedJob.stagedJsonText,
+          weightedNodes(factedJob.sourceText, true), normalized.diagnostics.assignments);
+        normalized.logs = normalized.logs.filter(line => !/^CII_(OMISSION|RECOVERY) /.test(line));
+      } catch {
+        normalized.diagnostics.warnings.push('CII_WEIGHT_UNCLEAR: See the original omission warning for details.');
+      }
+    }
     normalized.diagnostics.runParityStats = parity.stats;
     normalized.diagnostics.runParityEvidence = parity.evidence;
     normalized.diagnostics.converterInputReleased = true;
@@ -238,6 +278,32 @@ async function runWorkflow(job, runtime) {
 
 export async function runXmlCii2019WorkflowService(job, runtime = {}) {
   modeBSourceConfigWarning(job.modeBManifest);
-  const result = await runWorkflow(job, runtime);
+  const input = job.sourceKind === 'xml' ? normalizePsiSpelling(job.sourceText) : { changes: [] };
+  const result = await runWorkflow(input.changes.length ? { ...job, sourceText: input.source } : job, runtime);
+  if (result.ciiText && result.diagnostics && result.restraintAudit?.status === 'FAILED') {
+    const message = 'CII_RESTRAINT_AUDIT: Restraint verification failed. Check the restraint enrichment audit before analysis.';
+    result.diagnostics.warnings.push(message);
+    result.logs.push(message);
+  }
+  if (result.ciiText && result.diagnostics && result.restraintAudit?.status === 'PARTIAL') {
+    const gaps = result.restraintAudit.summary?.provenanceGaps;
+    const unresolved = result.restraintAudit.coverage?.summary?.unresolved;
+    const message = 'CII_RESTRAINT_PARTIAL: Review gaps in restraint history even where recorded CII fields agree.'
+      + (gaps ? ' Records with incomplete history — ' + gaps + '.' : '')
+      + (unresolved ? ' Unresolved source support occurrences — ' + unresolved + '.' : '');
+    result.diagnostics.warnings.push(message);
+    result.logs.push(message);
+  }
+  if (input.processGaps?.length && result.diagnostics && result.ciiText) {
+    const message = 'CII_PROCESS_SOURCE_GAPS: Check case 1 against the line list. Missing or invalid source fields: '
+      + input.processGaps.join('; ');
+    result.diagnostics.warnings.push(message);
+    result.logs.push(message);
+  }
+  if (input.changes.length && result.diagnostics) {
+    const message = 'CII_XML_NORMALIZED: ' + input.changes.join(', ');
+    result.diagnostics.warnings.push(message);
+    result.logs.push(message);
+  }
   return withModeBSourceConfigWarning(result, job.modeBManifest);
 }

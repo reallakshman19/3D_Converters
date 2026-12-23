@@ -1,11 +1,12 @@
+import { verifiedSpans } from './xml-cii-weight-spans.js';
 // Component weights through step 10's preparation (Owner 22 Dec 2026): none may go missing before the CII engine.
 // A component weight is a node's positive Weight. The short drop removes nodes on pieces of 6 mm or less, and a weight on
 // such a node went with it. Parts without the Rigid 2 mark count too (Owner 23 Dec 2026); an olet's is only listed. First the Owner's 17 Nov flange rules are applied on the document (a
 // recorded stage), as converters/scripts/xml_cii_weight_output_custody.py has them:
 //   - a blind flange's weight (a weighted RIGID at most 5 mm after the flange, the FBLI between) goes on the flange;
 //   - a flange weight at both flange ends is written once, on the flange's far end, which is then rigid.
-// Then the prepared XML is compared with the source: a weight that is gone is given to the CII engine, which makes no
-// CII and names it together with those it finds itself (cii2019_weight_check.py). Gaskets the setting drops are only
+// Then the prepared XML is compared with the source: a weight that is gone is given to the CII engine, which names it in a warning
+// together with those it finds itself (cii2019_weight_check.py). Gaskets the setting drops are only
 // listed in the Run log. A weight the app adds itself (from its weight master, or typed in the review) is put on the node
 // its element ends at, which can be a component's start; those are named to the engine, so that only a weight the source
 // file gives at a component's start alone counts as misplaced.
@@ -84,7 +85,7 @@ export function weightedNodes(xmlText, any = false) {
   return [...doc.getElementsByTagName('Branch')].flatMap((branch) => [...branch.childNodes]
     .filter((n) => n.nodeType === 1 && n.nodeName.replace(/^.*:/, '') === 'Node' && (any || read(n, 'Rigid') === '2') && kgOf(read(n, 'Weight')) > 0)
     .map((n) => ({ branch: read(branch, 'Branchname').split('|')[0], nodeNumber: read(n, 'NodeNumber'), type: read(n, 'ComponentType').toUpperCase(),
-      rigid: read(n, 'Rigid') === '2', endpoint: read(n, 'Endpoint'), reference: read(n, 'ComponentRefNo').split('|')[0], weight: kgOf(read(n, 'Weight')) })));
+      position: read(n, 'Position').split(/\s+/).map(Number), rigid: read(n, 'Rigid') === '2', endpoint: read(n, 'Endpoint'), reference: read(n, 'ComponentRefNo').split('|')[0], weight: kgOf(read(n, 'Weight')) })));
 }
 
 /**
@@ -136,10 +137,23 @@ export function weightCustodyLog(moved, gaskets, olets = []) {
   ];
 }
 
-/** The engine's job with the weights the preparation lost (it then makes no CII and names them) and the app's own. */
+/** The engine's job with the weights the preparation lost (listed in the warnings) and the app's own. */
 export function withWeightFacts(job, lost, added = []) {
-  if (!lost.length && !added.length) return job;
   const config = JSON.parse(String(job.supportConfigJson || '') || '{}');
+  const stale = 'sourceSpanProofs' in config || LOST_WEIGHTS_KEY in config || APP_WEIGHTS_KEY in config;
+  delete config.sourceSpanProofs;
+  delete config[LOST_WEIGHTS_KEY];
+  delete config[APP_WEIGHTS_KEY];
+  if (config.recoverVerifiedWeights !== false && job.stagedJsonText && !job.options?.useTopoFixForCii) {
+    try {
+      const proofs = verifiedSpans(job.sourceText, job.stagedJsonText);
+      if (proofs.length) {
+        const removed = new Set(lost.map(row => row.reference));
+        config.sourceSpanProofs = proofs.map(proof => ({ ...proof, dropped: removed.has(proof.reference) }));
+      }
+    } catch { /* Preserve the writer's omission warnings if optional data is unreadable. */ }
+  }
+  if (!stale && !config.sourceSpanProofs && !lost.length && !added.length) return job;
   const rows = (some) => some.map(({ branch, nodeNumber, weight }) => ({ branch, nodeNumber, weight }));
   return { ...job, supportConfigJson: JSON.stringify({ ...config, ...(lost.length ? { [LOST_WEIGHTS_KEY]: rows(lost) } : {}),
     ...(added.length ? { [APP_WEIGHTS_KEY]: rows(added) } : {}) }, null, 2) };

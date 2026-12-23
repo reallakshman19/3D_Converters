@@ -55,7 +55,7 @@ export function bindAdaptedWorkflowEvents(container, stateRef, render) {
   finalize.type = 'button';
   finalize.dataset.modeAAction = 'finalize-run-download-zip';
   finalize.textContent = 'Finalize, Run & Download ZIP';
-  finalize.title = 'Run existing preflight and consolidated rigid-weight review, process each enabled XML independently, then download successful CII outputs as one ZIP. Review/readiness gates are not bypassed.';
+  finalize.title = 'Run enabled models independently and download successful CII files as a ZIP. Weight review is optional. Check per-file warnings before analysis.';
   finalize.disabled = !!rawRef.current.batchRunning;
   styleRunButton(finalize, true);
   replacement.insertAdjacentElement('afterend', finalize);

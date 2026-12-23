@@ -144,6 +144,12 @@ export function renderModeABatchResults(parent, state = {}) {
   panel.dataset.modeAPanel = 'batch-results';
   panel.appendChild(createElement('h3', 'Mode A Batch Results — Separate Models'));
   panel.appendChild(createElement('div', `${batchResult.summary?.succeeded || 0} succeeded · ${batchResult.summary?.failed || 0} failed · ${batchResult.summary?.blocked || 0} blocked · ${batchResult.sources.length} inspected`, 'model-converters-workflow-detail-note'));
+  const warned = batchResult.sources.filter(row => row.result?.ciiText && row.result.diagnostics?.warnings?.length);
+  if (warned.length) {
+    const alert = createElement('div', warned.length + ' model(s) generated with warnings. Check per-file results before analysis.');
+    alert.setAttribute('role', 'status');
+    panel.appendChild(alert);
+  }
   const downloadManifest = button('Download Batch Manifest', 'download-batch-manifest');
   panel.appendChild(downloadManifest);
   const table = createElement('table');
@@ -158,6 +164,13 @@ export function renderModeABatchResults(parent, state = {}) {
     const source = createElement('td', row.fileName);
     const selected = createElement('td', String(row.selectedBranchCount || 0));
     const status = createElement('td', row.status + (row.error ? `: ${row.error}` : ''));
+    const warnings = row.result?.diagnostics?.warnings || [];
+    if (warnings.length) {
+      const details = createElement("details");
+      details.appendChild(createElement("summary", warnings.length + " warnings — check before analysis"));
+      for (const message of warnings) details.appendChild(createElement("div", String(message)));
+      status.appendChild(details);
+    }
     const actions = createElement('td');
     actions.append(
       artifactButton(row, 'enriched', 'Enriched XML'), document.createTextNode(' '),

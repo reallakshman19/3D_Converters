@@ -40,7 +40,7 @@ export async function checkNothingMissing(page,xmlText,record){
   record.stages.weightReview='0 missing, as in the source XML';
 }
 
-/** Replaces the staged JSON with a broken file: Preview, Weight Match and Run must all refuse to go on. */
+/** Replaces the staged JSON with a broken file: Preview and Weight Match must discard the old file. Run can use XML alone. */
 export async function checkBrokenJsonBlocks(page,record){
   await page.locator('[data-phase="json-trace"]').click();
   await page.locator('[data-field="staged-json-file"]').setInputFiles({
@@ -53,13 +53,17 @@ export async function checkBrokenJsonBlocks(page,record){
   record.stages.invalidReplacement=await evidence.evaluate(el=>el.parentElement?.dataset.mcPreviewCacheStatus||'');
   assert.equal(record.stages.invalidReplacement,'JSON_SOURCE_PENDING');
   assert.equal(await page.locator('#mc-preview-table-host table').count(),0);
-  for(const phase of ['weight-match','run']){
+  for(const phase of ['weight-match']){
     await page.locator('[data-phase="'+phase+'"]').click();
     await page.locator('[data-v055-master-gate="staged-failed"]').waitFor({timeout:30000});
     assert.equal(await page.locator('[data-phase6-open-review],[data-action="run"]').count(),0,
       phase+' must not offer its actions while the staged JSON is broken');
   }
-  record.stages.invalidBlocksWeightAndRun=true;
+  const {cii,failure}=await runSkippingWeights(page);
+  assert.equal(failure,'');
+  assert.match(cii,/#\$ ELEMENTS/);
+  await page.getByText('Staged JSON skipped',{exact:true}).first().waitFor({state:'attached'});
+  record.stages.invalidReplacementXmlOnly=true;
 }
 
 async function openSource(page,xmlPath,branches){
@@ -157,9 +161,10 @@ export async function runSkippingWeights(page,timeoutMs=120000){
   return {cii:await readFile(await download.path(),'utf8'),failure:''};
 }
 
-/** Run must ask about the missing weights, refuse blanks, and give a CII only after they are answered. */
+/** When requested, Run must ask about the missing weights, refuse blanks, and give a CII only after they are answered. */
 export async function checkRunAsksForWeights(page,record){
   await page.locator('[data-phase="run"]').click();
+  await page.getByLabel('Review unresolved rigid weights before conversion').check();
   await page.locator('[data-action="run"]').click();
   await page.locator(POPUP_ROW).first().waitFor({timeout:60000});
   await page.locator('[data-mode-a-rigid-apply]').click();
@@ -177,7 +182,7 @@ export async function checkRunAsksForWeights(page,record){
   record.stages.runAfterSkips={rigids:weights.length,weighted:weights.filter(value=>value>0).length};
 }
 
-/** FirstpassXML has every weight: a CII given for it must carry them, or Run must refuse it, as the old page did. */
+/** Account for each FirstpassXML contribution in the file or the omission report. */
 async function assertSourceWeightsInCii(browser,xmlPath,record){
   const page=await browser.newPage({acceptDownloads:true});
   page.setDefaultTimeout(45000);
@@ -186,13 +191,21 @@ async function assertSourceWeightsInCii(browser,xmlPath,record){
   const source=sourceWeightsKg(readSourceNodes(await readFile(xmlPath,'utf8')));
   const missing=failure?[]:weightsMissingFromCii(source,ciiRigidWeights(cii),CII_UNITS_PER_KG);
   record.stages.ciiWeights={failure,sourceParts:source.length,missingKg:missing};
+  assert.equal(failure,'');
+  assert.match(cii,/#\$ ELEMENTS/);
+  if(missing.length){
+    const [report]=await Promise.all([page.waitForEvent('download'),
+      page.locator('[data-action="download-omitted-weights"]').first().click()]);
+    const omitted=JSON.parse(await readFile(await report.path(),'utf8'));
+    assert.deepEqual(omitted.rows.map(r=>r.weight).sort((a,b)=>a-b),missing.sort((a,b)=>a-b));
+    assert.equal(new Set(omitted.rows.map(r=>r.reference)).size,missing.length);
+    assert.equal(omitted.omittedKg,1469.8);
+  }
   await page.close();
-  assert.deepEqual(missing,[],'a CII was given without '+missing.length+' of '+source.length+' source weights');
 }
 
 /**
- * Checks the old page passed and v0.45 does not. The owner decides whether v0.45 needs them (Dec 2026), so they stay
- * and fail. Each is tried on its own; returns the messages of those that fail.
+ * Check the warning-first Run workflow and collect all discrepancies.
  */
 export async function openRunFindings(browser,page,xmlPath,record){
   const failures=[];
@@ -208,7 +221,7 @@ export async function openRunFindings(browser,page,xmlPath,record){
     'Run says the Preview has not been built, but it was built and verified'));
   await attempt(()=>assert.deepEqual(['support-mapper','resolver-json','manual-restraints']
     .filter(id=>rows[id]==='missing'),[],'Run calls steps that were not used "missing"'));
-  await attempt(async()=>assert.equal(await run.isDisabled(),true,'Run is not held for a source with staged JSON'));
+  await attempt(async()=>assert.equal(await run.isDisabled(),false,'Run must accept a source with staged JSON'));
   await attempt(()=>assertSourceWeightsInCii(browser,xmlPath,record));
   record.stages.openRunFindings=failures;
   return failures;

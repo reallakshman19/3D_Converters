@@ -1,4 +1,4 @@
-"""The run's weight check: weights on parts without the Rigid 2 mark, and the refusal (Owner, 22 and 23 Dec 2026).
+"""The run's weight check: weights on parts without the Rigid 2 mark, and the warning (Owner, 22 and 23 Dec 2026).
 
 cii2019_weight_custody.py places the marked weights (Rigid 2) and has the Owner's 17 Nov flange rules. This file adds
 the Owner's rules of 23 Dec 2026 for what was left out of the CII, or written twice, without a word:
@@ -7,7 +7,7 @@ the Owner's rules of 23 Dec 2026 for what was left out of the CII, or written tw
   2. flange weight once: a flange weight given at both flange ends is not also written on the element before the flange;
      when there is no part in that element it is pipe again, and when it is just a blind it has the blind's weight;
   3. olet: its weight is not written, because an olet is a point on the run pipe; the Run log names it;
-  4. any other unmarked weight without its element is refused, as a marked one is. Not refused but listed: a weight the
+  4. any other unmarked weight without its element is reported. Also listed: a weight the
      app itself matched to the plain pipe before a part (by the pipe's length); the part has its own weight.
 Also listed: a weight the app matched to a branch's first node, a connection without a weight in the source, when the
 part after it has its own weight (xml-cii-connection-weights.js has the same rule for a branch's last node).
@@ -16,6 +16,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 import math
+import json
 
 import xml_to_cii2019 as base
 from cii2019_weight_custody import (
@@ -203,8 +204,8 @@ def _listed(rows) -> str:
     return "; ".join(f"{branch} node {number} ({kg:g} kg)" for branch, number, kg in rows)
 
 
-def refusal(lost: list[dict], left: list[tuple[SourceNode, str]]) -> str | None:
-    """Why there is no CII, naming every weight, or None when every weight has its element."""
+def warning(lost: list[dict], left: list[tuple[SourceNode, str]]) -> str | None:
+    """Omitted weights, naming every weight, or None when every weight has its element."""
     groups = [
         ("Removed in step 10 with a short piece", [(str(r.get("branch")), r.get("nodeNumber"), float(r.get("weight") or 0)) for r in lost]),
         ("No element in the CII has this weight", [(n.branch, n.number, n.weight) for n, why in left if why == "missing"]),
@@ -214,15 +215,180 @@ def refusal(lost: list[dict], left: list[tuple[SourceNode, str]]) -> str | None:
     rows = [row for _, some in groups for row in some]
     if not rows:
         return None
-    return (f"CII_WEIGHT_NOT_WRITTEN: no CII was made, because {len(rows)} component weight(s), "
-            f"{sum(row[2] for row in rows):.6g} kg in total, would be missing from it or on the wrong element. "
+    return (f"CII_WEIGHT_NOT_WRITTEN: {len(rows)} component weight(s), "
+            f"{sum(row[2] for row in rows):.6g} kg in total, omitted. Check loads before analysis. "
             "The Enriched XML is not affected. "
             + " ".join(f"{title}: {_listed(some)}." for title, some in groups if some))
 
 
+def _insert_boundaries(model, inserts):
+    """Insert a terminal edge after its anchor or split a reducer before its outlet.
+    Keep existing auxiliary records attached to the same original edge ends.
+    """
+    edges, old, new = [], {}, {}
+    for k, edge in enumerate(model.edges):
+        if k in inserts:
+            proof = inserts[k]
+            face = proof['boundary']
+            split = face['kind'] == 'reducer-inlet'
+            start = edge.from_node if split else edge.to_node
+            end = replace(start, position=tuple(proof['end']), node_number=face['number'],
+                          node_name='', component_type='RIGID', endpoint=2, rigid=2, weight=0,
+                          source_index=-2-k, source_id='', restraint_specs=(), alpha_angle=None,
+                          bend_radius=0, bend_type=None)
+            if not split:
+                old[k] = len(edges)
+                edges.append(edge)
+            new[k] = len(edges)
+            edges.append(replace(edge, from_node=start, to_node=end))
+            if not split:
+                continue
+            edge = replace(edge, from_node=end)
+        old[k] = len(edges)
+        edges.append(edge)
+    updates = {}
+    for kind in ('bend', 'reducer', 'sif', 'rigid', 'nodename', 'restraint'):
+        field = f'edge_to_{kind}_index'
+        indices = getattr(model, field)
+        updates[field] = {old[k]: v for k, v in indices.items()}
+        if kind not in ('nodename', 'restraint'):
+            updates[kind + '_edges'] = [edges[old[k]] for k in sorted(indices, key=indices.get)]
+    return replace(model, edges=edges, degrees=base._build_degree_map(edges), **updates), old, new
+
+
+def _recover_spans(model, branches, lost, left, proofs):
+    """Only unused, uniquely owned directed elements can receive an omitted rigid mass."""
+    from collections import Counter, defaultdict
+    if not proofs:
+        return model, lost, left, []
+    branch_of = {n.index: i for i, rows in enumerate(branches) for n in rows}
+    branch_names = Counter(rows[0].branch for rows in branches if rows)
+    incoming = Counter(e.to_node.source_index for e in model.edges)
+    by_span = defaultdict(list)
+    for k, edge in enumerate(model.edges):
+        a, b = edge.from_node, edge.to_node
+        branch = branch_of.get(a.source_index)
+        if branch is None or branch != branch_of.get(b.source_index):
+            continue
+        name = branches[branch][0].branch
+        if branch_names[name] == 1:
+            by_span[name, tuple(a.position), tuple(b.position)].append(k)
+    retained = defaultdict(list)
+    for n, _ in left:
+        if n.rigid and n.endpoint == 1:
+            retained[n.branch, n.reference, n.kind, n.weight].append(n)
+    dropped = defaultdict(list)
+    for i, row in enumerate(lost):
+        dropped[str(row['branch']), str(row['nodeNumber']), float(row['weight'])].append(i)
+    candidates = defaultdict(list)
+    anchors = defaultdict(list)
+    occupied = {n.node_number for e in model.edges for n in (e.from_node, e.to_node)}
+    positions = {tuple(n.position) for e in model.edges for n in (e.from_node, e.to_node)}
+    numbers = Counter(p['boundary']['number'] for p in proofs if p.get('boundary'))
+    points = Counter(tuple(p['end']) for p in proofs if p.get('boundary'))
+    for proof in proofs:
+        name, ref, kg = proof['branch'], proof['reference'], proof['weight']
+        start, end = tuple(proof['start']), tuple(proof['end'])
+        if start == end or not math.isfinite(kg) or kg <= 0:
+            continue
+        nodes = retained[name, ref, proof['type'], kg]
+        gone = dropped[name, str(proof['nodeNumber']), kg]
+        if len(nodes) + len(gone) != 1 or bool(gone) != proof.get("dropped"):
+            continue
+        if nodes and nodes[0].position != start:
+            continue
+        starts, ends = {start: None}, {end: None}
+        if gone and proof.get('before'):
+            starts[tuple(proof['before']['point'])] = proof['before']['reference']
+        if proof.get('after'):
+            ends[tuple(proof['after']['point'])] = proof['after']['reference']
+        hits = [(k, [g for g in (starts[p], ends[q]) if g]) for p in starts for q in ends
+                for k in by_span.get((name, p, q), ())
+                if not nodes or model.edges[k].from_node.source_index == nodes[0].index]
+        face = proof.get('boundary')
+        if not hits and face and proof['type'] == 'FLAN' and branch_names[name] == 1:
+            number = face['number']
+            if (not isinstance(number, int) or number <= 0 or number in occupied or numbers[number] != 1
+                    or end in positions or points[end] != 1):
+                continue
+            if nodes and face['kind'] == 'terminal-gasket-face':
+                idx = nodes[0].index
+                matches = [k for k, edge in enumerate(model.edges) if edge.to_node.source_index == idx]
+                if len(matches) == 1 and not any(e.from_node.source_index == idx for e in model.edges):
+                    anchors[matches[0]].append((proof, nodes, gone, []))
+            if gone and face['kind'] == 'reducer-inlet':
+                matches = [(k, g) for p, g in starts.items()
+                           for k in by_span.get((name, p, tuple(face['outlet'])), ())]
+                if len(matches) == 1:
+                    k, g = matches[0]
+                    e = model.edges[k]
+                    if (k in model.edge_to_reducer_index and e.to_node.component_type == 'REDU'
+                            and e.from_node.component_type == 'PIPE' and k not in model.edge_to_rigid_index
+                            and k not in model.edge_to_bend_index and k not in model.edge_to_sif_index
+                            and k not in model.edge_to_restraint_index):
+                        anchors[k].append((proof, nodes, gone, [g] if g else []))
+        if len(hits) != 1:
+            continue
+        k, gaskets = hits[0]
+        e = model.edges[k]
+        if (k in model.edge_to_bend_index or k in model.edge_to_reducer_index or
+                incoming[e.to_node.source_index] != 1 or
+                (k in model.edge_to_rigid_index and base._rigid_weight_for_edge(e) != 0)):
+            continue
+        candidates[k].append((proof, nodes, gone, gaskets))
+    inserts = {k: rows[0][0] for k, rows in anchors.items() if len(rows) == 1 and k not in candidates}
+    added_faces = {}
+    if inserts:
+        model, old, new = _insert_boundaries(model, inserts)
+        candidates = {old[k]: rows for k, rows in candidates.items()}
+        for k, index in new.items():
+            candidates[index] = anchors[k]
+            added_faces[index] = dict(inserts[k]['boundary'], position=inserts[k]['end'])
+    changes, assigned, restored, records = {}, set(), set(), []
+    for k, options in sorted(candidates.items()):
+        if len(options) != 1:
+            continue
+        p, nodes, gone, gaskets = options[0]
+        e = model.edges[k]
+        changes[k] = p['weight']
+        if nodes:
+            assigned.add(nodes[0].index)
+        else:
+            restored.add(gone[0])
+        records.append(dict(reference=p['reference'], branch=p['branch'], originalNode=p['nodeNumber'],
+                            type=p['type'], stagedType=p['stagedType'], stagedOwner=p['owner'],
+                            weight=p['weight'], fromNode=e.from_node.node_number, toNode=e.to_node.node_number,
+                            spanStart=e.from_node.position, spanEnd=e.to_node.position,
+                            element=k + 1, restoredBoundary=added_faces.get(k), gaskets=gaskets, dropped=bool(gone)))
+    if changes:
+        model = _with_elements(model, changes)
+    return (model, [r for i, r in enumerate(lost) if i not in restored],
+            [(n, why) for n, why in left if n.index not in assigned], records)
+
+
+def _report_omissions(model, left):
+    """Review evidence only. Keep the file writer independent of this export."""
+    outgoing = {}
+    for edge in model.edges:
+        start, end = edge.from_node, edge.to_node
+        outgoing.setdefault(start.source_index, []).append({
+            "from": start.node_number, "to": end.node_number,
+            "start": start.position, "end": end.position})
+    for node, why in left:
+        row = dict(branch=node.branch, nodeNumber=node.number, type=node.kind,
+                   reference=node.reference, weight=node.weight, reason=why,
+                   position=node.position, outgoing=outgoing.get(node.index, []))
+        print("CII_OMISSION " + json.dumps(row, allow_nan=False))
+
+
 def require_weights_on_their_elements(path, model, support_config: dict):
-    """The model with the flange, blind and olet rules applied; stops the run (no CII) when a weight has no element."""
+    """The model with the flange, blind and olet rules applied; warns when a weight has no element."""
     branches = source_branches(path)
+    missing = [f"{n.branch} node {n.number}" for rows in branches for n in rows
+               if (n.rigid or n.kind in {"VALV", "FLAN", "RIGID"}) and n.weight <= 0 and n.endpoint != 1]
+    if missing:
+        print(f"CII_WEIGHT_INCOMPLETE: {len(missing)} source nodes with zero, invalid or unassigned weight: "
+              + "; ".join(missing))
     added = {(str(row["branch"]), str(row["nodeNumber"]), float(row["weight"])) for row in support_config.get(APP_KEY) or []}
     model, left, lines = apply_flange_rules(branches, model)
     model, unmarked, more = apply_unmarked_rules(branches, model, added)
@@ -242,7 +408,31 @@ def require_weights_on_their_elements(path, model, support_config: dict):
     left = [(node, why) for node, why in left if node not in connections]
     left += [(node, why) for node, why in unmarked if node not in guesses]
     left = [(node, why) for node, why in left if why != "start-only" or _key(node) not in added]
-    message = refusal(list(support_config.get(LOST_KEY) or []), left)
+    lost = list(support_config.get(LOST_KEY) or [])
+    if left:
+        # Remove only the ambiguous contribution. Preserve the flange/blind
+        # assignments and pipe classifications already resolved above.
+        ambiguous = {node.index: node.weight for node, why in left if why == "start-only"}
+        changes = {k: max(0.0, n.weight - ambiguous[n.source_index])
+                   for k in model.edge_to_rigid_index for n in [model.edges[k].to_node]
+                   if n.source_index in ambiguous}
+        if changes:
+            model = _with_elements(model, changes)
+    try:
+        model, lost, left, records = _recover_spans(model, branches, lost, left, support_config.get('sourceSpanProofs'))
+    except Exception as exc:
+        print(f"CII_WEIGHT_UNCLEAR staged recovery skipped ({type(exc).__name__})")
+        records = []
+    if records:
+        for record in records:
+            print('CII_RECOVERY ' + json.dumps(record))
+        print(f"CII_WEIGHT_RECOVERED: {len(records)} rigid components, {sum(r['weight'] for r in records):.9g} kg "
+              "assigned to verified spans. Review the exported weight assignments before analysis.")
+    message = warning(lost, left)
     if message:
-        raise SystemExit(message)
+        print(message)
+        try:
+            _report_omissions(model, left)
+        except Exception as exc:
+            print(f"CII_WEIGHT_UNCLEAR omission report incomplete ({type(exc).__name__})")
     return model

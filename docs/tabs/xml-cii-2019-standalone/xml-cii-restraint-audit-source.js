@@ -140,7 +140,7 @@ function connectedTarget(record,context,cache,referenced){
     :{status:numbers.length?'OWNER_AMBIGUOUS':'OWNER_MISSING',candidates:numbers};
 }
 
-export function restraintAuditTarget(record,{nativeXmlText,finalizedGeometry,parsed},cache) {
+export function restraintAuditTarget(record,{nativeXmlText,finalizedGeometry,parsed,psi116},cache) {
   if(!cache.branches)cache.branches=[...parseAuditXml(nativeXmlText).getElementsByTagName('Branch')];
   const target=record.target,branch=cache.branches[target.branchOccurrenceIndex];
   if(!branch||field(branch,'Branchname')!==target.branch)return {status:'BRANCH_UNRESOLVED'};
@@ -160,6 +160,69 @@ export function restraintAuditTarget(record,{nativeXmlText,finalizedGeometry,par
   if(selected&&referenced(field(selected,'NodeNumber')))
     return {status:'BOUND',node:field(selected,'NodeNumber'),method:Array.isArray(ordinals)?'retained-source-ordinal':'original-node'};
   if(record.physicalPlacement)return connectedTarget(record,{finalizedGeometry},cache,referenced);
+  // Match the writer's bend-end rule or a branch start with the pointer
+  // on the incoming branch. Never select an owner by restraint values.
+  if(psi116 && record.after && !ordinals && target.componentType==='ATTA' && Number(target.nodeNumber)<0) {
+    const i=target.sourceNodeOrdinal, at=nodes[i], prev=nodes[i-1], bend=nodes[i-2];
+    const pos=point(target.position);
+    const exact=n=>n&&pos&&point(field(n,'Position'))?.every((x,k)=>x===pos[k]);
+    const id=n=>field(n,'NodeNumber'), kind=n=>field(n,'ComponentType');
+    const next=nodes[i+1];
+    if(exact(at)&&id(at)==='-2'&&kind(at)==='ATTA'&&prev&&next&&
+        target.componentRefNo&&field(at,'ComponentRefNo')===target.componentRefNo) {
+      const station=String(Math.floor((Number(id(prev))+Number(id(next)))/2));
+      const delta=(a,b)=>{
+        const x=point(field(a,'Position')),y=point(field(b,'Position'));
+        return x&&y?[y[0]-x[0],y[2]-x[2],x[1]-y[1]]:null;
+      };
+      const agrees=(e,d)=>d&&d.every((v,i)=>Math.abs(e.displacement?.[i]-v)<1e-6);
+      const edges=parsed.elements.filter(e=>e.branch===target.branch);
+      const incoming=edges.filter(e=>e.from===id(prev)&&e.to===station&&agrees(e,delta(prev,at)));
+      const outgoing=edges.filter(e=>e.from===station&&e.to===id(next)&&agrees(e,delta(at,next)));
+      if(Number(id(prev))>0&&Number(id(prev))<Number(station)&&Number(station)<Number(id(next))&&
+          incoming.length===1&&outgoing.length===1&&referenced(station)&&
+          !cache.branches.some(b=>children(b,'Node').some(n=>id(n)===station)))
+        return {status:'BOUND',node:station,method:'interior-split-vectors',sourceNode:target.nodeNumber};
+    }
+    if(exact(at)&&id(at)===target.nodeNumber&&kind(at)==='ATTA'&&exact(prev)) {
+      if(bend&&kind(prev)==='ELBO'&&field(prev,'Endpoint')==='2'&&Number(id(prev))<0&&
+          kind(bend)==='ELBO'&&Number(id(bend))>0&&
+          !nodes.some(n=>Number(id(n))>0&&coincident(target.position,field(n,'Position')))) {
+        const hits=parsed.elements.filter(e=>e.branch===target.branch&&e.to===id(bend)&&e.bendPointer>0&&
+          parsed.restraints.some(r=>r.node===id(bend)&&r.blockIndex===e.restraintPointer));
+        if(hits.length===1)return {status:'BOUND',node:id(bend),method:'bend-end-pointer',sourceNode:target.nodeNumber};
+      }
+      if(i===1&&kind(prev)==='BRAN'&&Number(id(prev))>0&&
+          parsed.elements.some(e=>e.branch===target.branch&&e.from===id(prev))) {
+        const owners=cache.branches.flatMap(b=>children(b,'Node').filter(n=>id(n)===id(prev))
+          .map(n=>({name:field(b,'Branchname'),node:n})));
+        const other=owners.filter(o=>o.name!==target.branch);
+        const incoming=parsed.elements.filter(e=>e.to===id(prev)&&e.restraintPointer>0&&
+          parsed.restraints.some(r=>r.node===id(prev)&&r.blockIndex===e.restraintPointer));
+        if(owners.length===2&&other.length===1&&kind(other[0].node)==='BRAN'&&exact(other[0].node)&&
+            incoming.length===1&&incoming[0].branch===other[0].name)
+          return {status:'BOUND',node:id(prev),method:'branch-start-incoming-pointer',
+            pointerBranch:other[0].name,sourceNode:target.nodeNumber};
+      }
+    }
+  }
+  // A shared junction may retain its number from a different branch.
+  // Prove exact position, a unique retained number and a pointer on the
+  // original branch at an immediately adjacent source occurrence.
+  if(psi116&&selected&&record.after&&target.componentType==='ATTA'&&point(target.position)) {
+    const position=point(target.position), index=nodes.indexOf(selected);
+    const adjacent=[nodes[index-1],nodes[index+1]].filter(Boolean).map(n=>field(n,'NodeNumber'));
+    const samePoint=n=>point(field(n,'Position'))?.every((v,i)=>v===position[i]);
+    const junctions=new Set();
+    if(samePoint(selected))for(const edge of parsed.elements) {
+      if(edge.branch!==target.branch||!edge.restraintPointer)continue;
+      const other=adjacent.includes(edge.from)?edge.to:adjacent.includes(edge.to)?edge.from:null;
+      if(!other||!parsed.restraints.some(s=>s.node===other&&s.blockIndex===edge.restraintPointer))continue;
+      const owners=cache.branches.flatMap(b=>children(b,'Node')).filter(n=>field(n,'NodeNumber')===other);
+      if(owners.length===1&&samePoint(owners[0]))junctions.add(other);
+    }
+    if(junctions.size===1)return {status:'BOUND',node:[...junctions][0],method:'shared-junction-pointer',sourceNode:target.nodeNumber};
+  }
   // Follow only already retained native XML occurrences in the exact original
   // branch. Never guess a new edge/owner or select a candidate by its value.
   const aliases=nodes.filter(n=>coincident(target.position,field(n,'Position'))&&referenced(field(n,'NodeNumber')));
