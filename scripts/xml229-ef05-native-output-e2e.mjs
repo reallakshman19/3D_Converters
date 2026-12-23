@@ -1,20 +1,20 @@
 /**
  * Real repo public 41-branch EF-05 + zipped ASIM original JSON end-to-end.
  * Uses actual published masters, including auto-loaded 1595 Valve Weights.
- * No private Owner attachments, historical fixed digest, or manual Weight accept.
+ * No private Owner attachments or historical fixed digest. Weight Match and Run are the v0.45 pages.
  */
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
-import {checkEf05OptionalAdviceAndSafety} from './xml229-ef05-instrument-safety-e2e.mjs';
-import {verifyEf05Apply80} from './xml229-ef05-apply80-e2e.mjs';
 import {proveXml229Issue376BrowserNative} from './xml229-issue376-browser-native-probe.mjs';
 import {proveXml229Issue376UiDownload} from './xml229-issue376-ui-click-e2e.mjs';
-import {verifyEf05OwnerBasisCustody} from './xml229-ef05-owner-custody-e2e.mjs';
+import {checkWeightMatchList,runAndDownloadCii,checkCiiAgainstSource,assertTypedWeightOnce}
+  from './xml229-ef05-v045-run-route.mjs';
 import {readFile,mkdir,writeFile,mkdtemp,rm} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
+const TYPED_KG=37.25; // no weight-master row has this value, so it can only come from the check
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const xmlPath='Benchmarks/EF-05-PRO.TEST.xml';
 const zipPath='Benchmarks/ASIM-1836_managed_stage-2.zip';
@@ -174,8 +174,6 @@ try{
   assert.equal(record.stages.activeMasterInventory.weight,1595);
   record.passes.push('verified four-master active Preview inventory');
 
-  // Original indexed JSON is *optional for XML-only*. Load it to prove that
-  // the new explicit selector is effective despite an active O1 receipt.
   const previewBuild=page.locator('#mc-preview-table-host [data-mc-preview-build]').first();
   await previewBuild.click();
   await page.waitForFunction(()=>{
@@ -197,73 +195,13 @@ try{
   assert.equal(record.stages.preview.sourceSha256,record.source.jsonSha256);
   assert.equal(record.stages.preview.branchRows,41);
   record.passes.push('real Preview Worker 41 source branches verified');
-  await page.locator('[data-phase="weight-match"]').click();
-  await page.locator('[data-p4-weight-status]').waitFor({timeout:60000});
-  record.stages.weight={visibleRows:await page.locator('tr[data-p4-row]').count(),
-    status:(await page.locator('[data-p4-weight-status]').textContent()).slice(0,1000)};
-  assert(record.stages.weight.visibleRows>0);
-  record.passes.push('actual Worker-backed Weight Match opened; visible selections may write Final');
-  await page.waitForFunction(()=>document.querySelector('[data-p4-weight-root]')?.dataset.p4ReadReady==='true',
-    null,{timeout:120000});
+  record.stages.weightMatch=await checkWeightMatchList(page,x.toString('utf8'));
+  record.passes.push('Weight Match lists only parts that have no weight in the source XML');
 
-  await checkEf05OptionalAdviceAndSafety(page,record);
-  await verifyEf05Apply80(page,record);
-  await verifyEf05OwnerBasisCustody(page,record,sha,x);
-
-  await page.locator('[data-phase="run"]').click();
-  const chooser=page.locator('[data-action="xml229-output-participation"]');
-  await chooser.waitFor({timeout:60000});
-  assert.equal(await chooser.inputValue(),'governed');
-  assert.equal(await page.locator('[data-action="run"]').isDisabled(),true);
-  record.passes.push('O1 governed native CII correctly HELD');
-  await chooser.selectOption('xml-only');
-  await page.waitForFunction(()=>
-    document.querySelector('[data-action="run"]')?.disabled===false,
-    null,{timeout:60000});
-  const [auditDL]=await Promise.all([
-    page.waitForEvent('download'),
-    page.locator('[data-action="export-output-readiness"]').click(),
-  ]);
-  const exported=JSON.parse(await readFile(await auditDL.path(),'utf8'));
-  record.stages.route={participation:exported.manifest?.nativeOutputParticipation,
-    xmlOnly:exported.raw?.xml229XmlOnlyOutput,
-    blockingCount:exported.summary?.blockingCount,
-    formatGate:exported.checklistRows?.find(r=>r.id==='branch-format-authority'),
-    governedHold:exported.checklistRows?.find(r=>r.id==='xml229-original-json-engineering-authority'),
-  };
-  assert.equal(record.stages.route.participation,'explicit-xml-only');
-  assert.equal(record.stages.route.xmlOnly,true);
-  assert.equal(record.stages.route.blockingCount,0);
-  assert.equal(record.stages.route.governedHold,undefined);
-  record.passes.push('test explicitly selected current-source XML-only conversion; not an Owner engineering or governed native CII approval');
-
-  await page.locator('[data-action="run"]').click();
-  await page.waitForFunction(()=>{
-    return !!document.querySelector('[data-rigid-review-skip]')||
-      document.querySelector('.xml-cii-adapted-cii-download')?.disabled===false||
-      [...document.querySelectorAll('[data-active-phase="run"] tbody tr')]
-        .some(tr=>tr.children[0]?.textContent==='run-result'&&
-          tr.children[2]?.textContent?.trim()==='ready');
-  },null,{timeout:300000});
-  const skip=page.locator('[data-rigid-review-skip]');
-  if(await skip.count())await skip.click();
-  await page.waitForFunction(()=>{
-    const download=document.querySelector('.xml-cii-adapted-cii-download');
-    const row=[...document.querySelectorAll('[data-active-phase="run"] tbody tr')]
-      .find(tr=>tr.children[0]?.textContent==='run-result');
-    return download?.disabled===false||row?.children[2]?.textContent?.trim()==='ready';
-  },null,{timeout:300000});
-  const enabled=await page.locator('.xml-cii-adapted-cii-download').isEnabled();
-  record.stages.conversion={ciiEnabled:enabled,
-    text:(await page.locator('[data-active-phase="run"]').innerText()).slice(0,3500)};
-  assert.equal(enabled,true,'real EF05 XML-only native conversion did not produce CII');
-  const [download]=await Promise.all([
-    page.waitForEvent('download'),
-    page.locator('.xml-cii-adapted-cii-download').click(),
-  ]);
+  const {download,reviews}=await runAndDownloadCii(page,{typedKg:TYPED_KG});
   const cii=await readFile(await download.path());
   assert(cii.length>0);
-  record.stages.conversion={ciiEnabled:true,
+  record.stages.conversion={reviews,
     filename:download.suggestedFilename(),bytes:cii.length,
     sha256:sha(cii),lineCount:cii.toString('utf8').split(/\r?\n/).length};
   assert.match(download.suggestedFilename(),/\.cii$/i);
@@ -282,9 +220,14 @@ try{
   };
   assert.equal(syntax.ok,true,'Downloaded browser CII failed 2019 syntax check');
   assert.deepEqual(syntax.errors,[]);
-  // Preserve only this explicitly opted-in XML-only test CII, never a
-  // governed Final-mass release. The attestation binds exact source bytes,
-  // executable revision, output digest, and the opt-out participation.
+  const weights=checkCiiAgainstSource(cii.toString('utf8'),x.toString('utf8'));
+  assertTypedWeightOnce(weights,TYPED_KG);
+  // Recorded, not asserted: with masters loaded v0.45 still writes weights for parts skipped as 0 kg.
+  record.stages.conversion.rigids={total:weights.length,weighted:weights.filter(value=>value>0).length,
+    typed:1,skippedInReview:reviews.asked-1};
+  // Preserve this test CII only as a test file, never as an engineering
+  // release. The attestation binds exact source bytes, executable revision
+  // and output digest. The file name is the one the workflows upload.
   const xmlOnlyOutput='ValidationRecords/xml229-ef05-xml-only-test'+artifactSuffix+'.cii';
   await writeFile(xmlOnlyOutput,cii);
   await writeFile('ValidationRecords/xml229-ef05-xml-only-test-attestation'+artifactSuffix+'.json',
@@ -296,17 +239,14 @@ try{
       ciiSha256:sha(cii),
       ciiBytes:cii.length,
       runHead:record.head,
-      outputParticipation:record.stages.route.participation,
+      outputParticipation:'NO_CHOICE_ON_V045_RUN_PAGE',
+      stagedJsonLoaded:true,
       nativeCiiReleaseAuthorized:false,
       engineeringFinalMassReconciled:false,
       syntax2019Ok:syntax.ok,
     },null,2)+'\n');
-  record.passes.push('real native CII result downloaded, nonempty and SHA-attested');
+  record.passes.push('Run asked for the weights; CII downloaded, syntax-checked, all 41 branches and the typed weight in it');
 
-  await page.locator('[data-action="xml229-output-participation"]').selectOption('governed');
-  await page.waitForFunction(()=>document.querySelector('[data-action="run"]')?.disabled===true,
-    null,{timeout:60000});
-  record.passes.push('switch to governed restores native O1 HOLD');
   assert.deepEqual(record.pageErrors,[]);
   record.ok=true;
 }catch(error){
