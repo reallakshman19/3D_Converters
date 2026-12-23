@@ -1,0 +1,71 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.THERMOWELL.SCOPE",
+  "caseId": "PUB_TAPERED_LOWER_LIMITS",
+  "label": "Tapered well on the published L min, L/B min, d max and B/A min",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "WIKA data sheet IN 00.15, edition 08/2025, page 8",
+    "detail": "Design specifications per ASME PTC 19.3 TW-2016 Tables 4-1-1 and 4-2-1, with the one-piece note for L above 609.6 mm.",
+    "url": "https://www.wika.com/media/Technical-information/English/ds_in0015_en_co.pdf"
+  },
+  "note": "L 63.5 mm, L/B 2, d 20.9 mm and B/A 0.58 exactly.",
+  "request": {
+    "inputs": {
+      "shankType": "TAPERED",
+      "insertionLengthMm": 63.5,
+      "rootDiameterMm": 54.74137931034483,
+      "tipDiameterMm": 31.75,
+      "boreDiameterMm": 20.9
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Limits outside the scope",
+      "unit": "",
+      "value": 0,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Minimum wall (B - d) / 2",
+      "unit": "mm",
+      "value": 5.425,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Aspect ratio L / B",
+      "unit": "",
+      "value": 2,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Taper or step ratio B / A",
+      "unit": "",
+      "value": 0.58,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Bore ratio d / B",
+      "unit": "",
+      "value": 0.6583,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Step length ratio Ls / L",
+      "unit": "",
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "2101811a",
+  "designAuthority": false
+}

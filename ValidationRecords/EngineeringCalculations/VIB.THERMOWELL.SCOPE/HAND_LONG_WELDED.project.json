@@ -1,0 +1,72 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.THERMOWELL.SCOPE",
+  "caseId": "HAND_LONG_WELDED",
+  "label": "Tapered 700 mm welded well, outside the scope",
+  "basis": "HAND",
+  "source": {
+    "label": "WIKA data sheet IN 00.15, edition 08/2025, page 8",
+    "detail": "Design specifications per ASME PTC 19.3 TW-2016 Tables 4-1-1 and 4-2-1, with the one-piece note for L above 609.6 mm.",
+    "url": "https://www.wika.com/media/Technical-information/English/ds_in0015_en_co.pdf"
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "shankType": "TAPERED",
+      "insertionLengthMm": 700,
+      "rootDiameterMm": 30,
+      "tipDiameterMm": 22,
+      "boreDiameterMm": 6.6,
+      "onePieceDesign": "NO"
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Limits outside the scope",
+      "unit": "",
+      "value": 1,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Minimum wall (B - d) / 2",
+      "unit": "mm",
+      "value": 7.7,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Aspect ratio L / B",
+      "unit": "",
+      "value": 31.8182,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Taper or step ratio B / A",
+      "unit": "",
+      "value": 0.7333,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Bore ratio d / B",
+      "unit": "",
+      "value": 0.3,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Step length ratio Ls / L",
+      "unit": "",
+      "value": null,
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "2101811a",
+  "designAuthority": false
+}
