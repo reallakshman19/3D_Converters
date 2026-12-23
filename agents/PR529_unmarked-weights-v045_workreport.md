@@ -39,13 +39,16 @@ Olets listed: 2 in EF-05 enriched-3 (381.848 kg), 1 in LAUNCHERTOPO (101.189 kg)
 - FAIL in Chromium, on purpose: `four-real-masters`, on PR 524's findings 1, 3 and 4 only, as on main.
 - Suites that touch this code, against main: same passes and same failures 75 files; the 13 that fail on both are x3 T12, x4 R1.5, x5a T6, `xml-cii-runtime-custody` (static and Python), `weighted-geometry`, `bm2-source-transfer-contract`, `native-substage-diagnostic` and 5 `v045/converters/scripts/test_*.py`).
 - PASS in Chromium: `scripts/xml229-ef05-native-output-e2e.mjs` (EF-05 with masters and staged JSON).
+- After merging main (PR 528), run again: PASS for the new tests, PR 528's `xml-cii-skipped-rigid-weights`, stage files and UXML route tests, and in Chromium EF-05 (same CII as the new main), EF-05 enriched-3, LAUNCHERTOPO, `p263`, `bundled-weight` and `xml229-ef05-native-output-e2e` (one run with four other programs at work timed out on a click; alone it passes).
+- PASS: `xmlcii-ps4131-dynamic-step7-native` and `xml229-native-owner-blocker-evidence`, on this branch and on main. Run at the same moment they overwrite each other's file: the writer uses one fixed temp name (`<input>_final_enriched.xml`), as on main. Each needs its own TMPDIR.
+- CI: `compare` (eng-calc-test-set) passes; every red job is also red on PR 527 or PR 528.
 - NOT_RUN: opening a CII in CAESAR II. Mode B in a browser.
 
 Two expectations in the PR 527 tests changed with the rules: "parts without the mark are written as before" moved to the new test file, and the LAUNCHERTOPO list now has the two flange-and-blind sums and is checked for doubles too.
 
 ## Found, not changed (needs the Owner)
 
-- **App-matched weights on plain pipe.** With the weight master, the app matches a weight to pipe before a flange by the pipe's length. In EF-05, 12 pipe pieces of 133 or 200 mm between two flanges are written as rigid with such a weight, 640.6 kg in total. Same on main.
-- **`enriched` with weights matched in the app is refused** (9 weights, 518.7 kg), since PR 527. At least 7 of them are app weights on zero-length closing nodes, next to a valve or flange that has its own weight. Without app-matched weights the file gives its CII.
+- **Plain pipe between two flanges is rigid.** The writer makes the piece rigid when the flange before it is marked rigid. In EF-05, 12 pieces of 133 or 200 mm. The weight review asks for their weight; since PR 528 they are 0 kg when skipped there (before it they had 640.6 kg of weights matched by the pipe's length). Same on main.
+- **`enriched` with weights matched in the app is refused** (9 weights, 518.7 kg), since PR 527; checked again with PR 528. At least 7 of them are app weights on zero-length closing nodes, next to a valve or flange that has its own weight. Without app-matched weights the file gives its CII.
 - With weights matched in the app, a blind's element keeps the app's weight, not the source's (`enriched` element 259-260: 117.085 kg kept, the blind's own is 70 kg). Same as main; the Run log says so.
 - FirstpassXML-type files, InputXML sources, and a branch ending on an unnumbered node: as listed in PR 527.
