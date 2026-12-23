@@ -1,5 +1,5 @@
 {
-  "lastId": 1593,
+  "lastId": 1599,
   "entries": [
     {
       "id": 1,
@@ -11361,6 +11361,48 @@
       "file": "tabs/vibration-aiv-execution.js",
       "context": "PR495 F12 historical AIV screening export",
       "backupFile": "1306_tabs_vibration_aiv_execution_js.bak"
+    },
+    {
+      "id": 1594,
+      "timestamp": "2026-12-23 06:56:25",
+      "file": "converters/engineering-calculations/default-registry.js",
+      "context": "R6.4 thermowell stress checks (PTC 19.3 TW form)",
+      "backupFile": "1583_converters_engineering_calculations_default_registry_js.bak"
+    },
+    {
+      "id": 1595,
+      "timestamp": "2026-12-23 06:56:25",
+      "file": "converters/engineering-calculations/validation/index.js",
+      "context": "R6.4 thermowell stress checks (PTC 19.3 TW form)",
+      "backupFile": "1584_converters_engineering_calculations_validation_index_js.bak"
+    },
+    {
+      "id": 1596,
+      "timestamp": "2026-12-23 06:56:25",
+      "file": "converters/engineering-calculations/validation/analysis-formatter.js",
+      "context": "R6.4 thermowell stress checks (PTC 19.3 TW form)",
+      "backupFile": "1585_converters_engineering_calculations_validation_analysis_formatter_js.bak"
+    },
+    {
+      "id": 1597,
+      "timestamp": "2026-12-23 06:56:25",
+      "file": "tabs/engineering-schematics/index.js",
+      "context": "R6.4 thermowell stress checks (PTC 19.3 TW form)",
+      "backupFile": "1586_tabs_engineering_schematics_index_js.bak"
+    },
+    {
+      "id": 1598,
+      "timestamp": "2026-12-23 06:56:25",
+      "file": "tests/engineering-calculation-validation-reports.test.mjs",
+      "context": "R6.4 thermowell stress checks (PTC 19.3 TW form)",
+      "backupFile": "1587_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1599,
+      "timestamp": "2026-12-23 06:59:00",
+      "file": "converters/engineering-calculations/validation/analysis-formatter.js",
+      "context": "move thermowell analyzers to their own file (size limit)",
+      "backupFile": "1599_converters_engineering_calculations_validation_analysis_formatter_js.bak"
     }
   ]
 }

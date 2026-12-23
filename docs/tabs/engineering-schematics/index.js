@@ -10,6 +10,9 @@ import { renderCavitationSvg } from './cavitation-schematic.js';
 import { renderMechanicalSvg } from './mechanical-schematic.js';
 import { renderDeadlegSvg } from './deadleg-schematic.js';
 import { renderThermowellSvg } from './thermowell-schematic.js';
+
+// The stress calc enters the same well as A, B, d and L; draw it with the scope figure (straight when A = B).
+const thermowellStressGeometry = (v = {}) => ({ shankType: Number(v.rootDiameterMm) === Number(v.tipDiameterMm) ? 'STRAIGHT' : 'TAPERED', insertionLengthMm: v.unsupportedLengthMm, rootDiameterMm: v.rootDiameterMm, tipDiameterMm: v.tipDiameterMm, boreDiameterMm: v.boreDiameterMm });
 import { PIPE_BOLT_WEIGHT_RENDERERS } from './pipe-bolt-weight-renderers.js';
 
 const RENDERERS = Object.freeze({
@@ -32,6 +35,7 @@ const RENDERERS = Object.freeze({
   'VIB.MECHANICAL.EXCITATION': (v, u, r) => renderMechanicalSvg(v, u, r),
   'VIB.DEADLEG.PULSATION': (v, u, r) => renderDeadlegSvg(v, u, r),
   'PIPE.THERMOWELL.SCOPE': (v, u, r) => renderThermowellSvg(v, u, r),
+  'PIPE.THERMOWELL.STRESS': (v, u, r) => renderThermowellSvg(thermowellStressGeometry(v), { insertionLengthMm: u?.unsupportedLengthMm, rootDiameterMm: u?.rootDiameterMm, tipDiameterMm: u?.tipDiameterMm, boreDiameterMm: u?.boreDiameterMm }, r),
   ...PIPE_BOLT_WEIGHT_RENDERERS,
 });
 
