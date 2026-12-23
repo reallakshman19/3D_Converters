@@ -102,6 +102,9 @@ class XmlNode:
     restraint_specs: tuple[RestraintSpec, ...]
     # The UXML node id the node was read from ('' on the XML route). Not compared: the CII is not affected.
     source_id: str = field(default="", compare=False, repr=False)
+    # The node's place in the input (0, 1, 2 ... over all branches), kept through renumbering and joins, so the weight
+    # check (cii2019_weight_custody.py) finds the element each source weight went to. Not compared, not in the CII.
+    source_index: int = field(default=-1, compare=False, repr=False)
 
 
 @dataclass(frozen=True)
@@ -528,6 +531,75 @@ def _branch_elements_from_root(root: ET.Element, namespace: str, root_name: str)
     raise ValueError("Input XML does not contain any Pipe elements.")
 
 
+def _node_from_element(node_element: ET.Element, namespace: str, node_number: int, source_index: int) -> XmlNode:
+    endpoint = _parse_optional_int(_child_text(node_element, namespace, "Endpoint"), "Node/Endpoint")
+    rigid = _parse_optional_int(_child_text(node_element, namespace, "Rigid"), "Node/Rigid")
+    alpha_angle = _parse_optional_float(
+        _child_text(node_element, namespace, "AlphaAngle"), "Node/AlphaAngle"
+    )
+    wall_thickness_value = _parse_optional_float(
+        _child_text(node_element, namespace, "WallThickness"),
+        "Node/WallThickness",
+    )
+    if wall_thickness_value is None:
+        wall_thickness_value = 0.0
+    corrosion_allowance_value = _parse_optional_float(
+        _child_text(node_element, namespace, "CorrosionAllowance"),
+        "Node/CorrosionAllowance",
+    )
+    if corrosion_allowance_value is None:
+        corrosion_allowance_value = 0.0
+    insulation_thickness_value = _parse_optional_float(
+        _child_text(node_element, namespace, "InsulationThickness"),
+        "Node/InsulationThickness",
+    )
+    if insulation_thickness_value is None:
+        insulation_thickness_value = 0.0
+    bend_radius_value = _parse_optional_float(
+        _child_text(node_element, namespace, "BendRadius"),
+        "Node/BendRadius",
+    )
+    if bend_radius_value is None:
+        bend_radius_value = 0.0
+    bend_type_value = _parse_optional_int(
+        _child_text(node_element, namespace, "BendType"),
+        "Node/BendType",
+    )
+    outside_diameter_value = _parse_optional_float(
+        _child_text(node_element, namespace, "OutsideDiameter"),
+        "Node/OutsideDiameter",
+    )
+    if outside_diameter_value is None:
+        outside_diameter_value = 0.0
+    weight_value = _parse_optional_float(
+        _child_text(node_element, namespace, "Weight"),
+        "Node/Weight",
+    )
+    if weight_value is None:
+        weight_value = 0.0
+
+    return XmlNode(
+        node_number=node_number,
+        node_name=_child_text(node_element, namespace, "NodeName"),
+        endpoint=endpoint,
+        component_type=_child_text(node_element, namespace, "ComponentType").upper(),
+        rigid=rigid,
+        weight=weight_value,
+        material_code=_parse_node_material_code(node_element, namespace),
+        outside_diameter=outside_diameter_value,
+        alpha_angle=alpha_angle,
+        wall_thickness=wall_thickness_value,
+        corrosion_allowance=corrosion_allowance_value,
+        insulation_thickness=insulation_thickness_value,
+        bend_radius=bend_radius_value,
+        bend_type=bend_type_value,
+        position=_parse_position(_child_text(node_element, namespace, "Position")),
+        source_id=_source_id(node_element),
+        source_index=source_index,
+        restraint_specs=_parse_restraints(node_element, namespace),
+    )
+
+
 def _parse_xml_document(path: Path) -> XmlDocument:
     root = _xml_tree(path).getroot()
     root_name = _local_name(root.tag)
@@ -540,6 +612,9 @@ def _parse_xml_document(path: Path) -> XmlDocument:
     metadata = _metadata_from_root(root, namespace, root_name)
     UNNUMBERED_RESTRAINTS_PLACED.clear()
     UNNUMBERED_RESTRAINTS_NOT_WRITTEN.clear()
+    BRANCH_START_NODES.clear()
+    next_start_number = _highest_node_number(root, namespace, root_name) + 10
+    source_index = -1
 
     branches: list[XmlBranch] = []
     for branch_element in _branch_elements_from_root(root, namespace, root_name):
@@ -555,7 +630,9 @@ def _parse_xml_document(path: Path) -> XmlDocument:
         parsed_nodes: list[XmlNode] = []
         unnumbered_restraints: list[tuple[XmlNode, int, bool]] = []
         previous_unnumbered_bend_end: tuple[float, float, float] | None = None
+        start: tuple[ET.Element, int] | None = None
         for node_element in branch_element.findall(_q(namespace, "Node")):
+            source_index += 1
             node_number = _parse_optional_int(
                 _child_text(node_element, namespace, "NodeNumber"), "Node/NodeNumber"
             )
@@ -568,6 +645,8 @@ def _parse_xml_document(path: Path) -> XmlDocument:
                 if not position_text:
                     continue
                 position = _parse_position(position_text)
+                if start is None and not parsed_nodes:
+                    start = (node_element, source_index)
                 if (
                     _child_text(node_element, namespace, "ComponentType").upper() == "ELBO"
                     and _parse_optional_int(_child_text(node_element, namespace, "Endpoint"), "Node/Endpoint") == 2
@@ -587,74 +666,13 @@ def _parse_xml_document(path: Path) -> XmlDocument:
             if not position_text:
                 raise ValueError(f"Node {node_number} is missing Position.")
 
-            endpoint = _parse_optional_int(_child_text(node_element, namespace, "Endpoint"), "Node/Endpoint")
-            rigid = _parse_optional_int(_child_text(node_element, namespace, "Rigid"), "Node/Rigid")
-            alpha_angle = _parse_optional_float(
-                _child_text(node_element, namespace, "AlphaAngle"), "Node/AlphaAngle"
-            )
-            wall_thickness_value = _parse_optional_float(
-                _child_text(node_element, namespace, "WallThickness"),
-                "Node/WallThickness",
-            )
-            if wall_thickness_value is None:
-                wall_thickness_value = 0.0
-            corrosion_allowance_value = _parse_optional_float(
-                _child_text(node_element, namespace, "CorrosionAllowance"),
-                "Node/CorrosionAllowance",
-            )
-            if corrosion_allowance_value is None:
-                corrosion_allowance_value = 0.0
-            insulation_thickness_value = _parse_optional_float(
-                _child_text(node_element, namespace, "InsulationThickness"),
-                "Node/InsulationThickness",
-            )
-            if insulation_thickness_value is None:
-                insulation_thickness_value = 0.0
-            bend_radius_value = _parse_optional_float(
-                _child_text(node_element, namespace, "BendRadius"),
-                "Node/BendRadius",
-            )
-            if bend_radius_value is None:
-                bend_radius_value = 0.0
-            bend_type_value = _parse_optional_int(
-                _child_text(node_element, namespace, "BendType"),
-                "Node/BendType",
-            )
-            outside_diameter_value = _parse_optional_float(
-                _child_text(node_element, namespace, "OutsideDiameter"),
-                "Node/OutsideDiameter",
-            )
-            if outside_diameter_value is None:
-                outside_diameter_value = 0.0
-            weight_value = _parse_optional_float(
-                _child_text(node_element, namespace, "Weight"),
-                "Node/Weight",
-            )
-            if weight_value is None:
-                weight_value = 0.0
+            parsed_nodes.append(_node_from_element(node_element, namespace, node_number, source_index))
 
-            parsed_nodes.append(
-                XmlNode(
-                    node_number=node_number,
-                    node_name=_child_text(node_element, namespace, "NodeName"),
-                    endpoint=endpoint,
-                    component_type=_child_text(node_element, namespace, "ComponentType").upper(),
-                    rigid=rigid,
-                    weight=weight_value,
-                    material_code=_parse_node_material_code(node_element, namespace),
-                    outside_diameter=outside_diameter_value,
-                    alpha_angle=alpha_angle,
-                    wall_thickness=wall_thickness_value,
-                    corrosion_allowance=corrosion_allowance_value,
-                    insulation_thickness=insulation_thickness_value,
-                    bend_radius=bend_radius_value,
-                    bend_type=bend_type_value,
-                    position=_parse_position(position_text),
-                    source_id=_source_id(node_element),
-                    restraint_specs=_parse_restraints(node_element, namespace),
-                )
-            )
-
+        if start and _add_branch_start(branch_name, parsed_nodes, start, namespace, next_start_number):
+            next_start_number += 10
+            # The start now holds its own supports (the first entry, if it has any); the others' places moved up by one.
+            others = unnumbered_restraints[1:] if parsed_nodes[0].restraint_specs else unnumbered_restraints
+            unnumbered_restraints = [(holder, before_index + 1, at_end) for holder, before_index, at_end in others]
         parsed_nodes = _place_unnumbered_restraints(branch_name, parsed_nodes, unnumbered_restraints)
         if parsed_nodes:
             branches.append(
@@ -683,9 +701,101 @@ def _parse_xml_document(path: Path) -> XmlDocument:
     # of sync with each other (e.g. restraints keyed by a node number that
     # a not-yet-cleaned edge list had already dropped).
     branches = _drop_short_element_nodes(branches)
+    branches = _join_branch_starts(branches)
     branches = _merge_coincident_orphan_nodes(branches)
 
     return XmlDocument(metadata=metadata, branches=branches)
+
+
+# Branches whose first node has no number (NodeNumber -1, BRAN) but lies away from the first numbered node: one entry
+# per node made for them, {"branch", "number", "sourceId", "sourceIndex", "firstNumbered", "lengthMm", "joinedTo"}.
+BRANCH_START_NODES: list[dict[str, Any]] = []
+BRANCH_START_JOIN_CLEAR_MM: Final[float] = 1.0
+
+
+def _highest_node_number(root: ET.Element, namespace: str, root_name: str) -> int:
+    numbers = (
+        _parse_optional_int(_child_text(node, namespace, "NodeNumber"), "Node/NodeNumber")
+        for branch in _branch_elements_from_root(root, namespace, root_name)
+        for node in branch.findall(_q(namespace, "Node"))
+    )
+    return max((number for number in numbers if number is not None), default=0)
+
+
+def _add_branch_start(
+    branch_name: str, nodes: list[XmlNode], start: tuple[ET.Element, int], namespace: str, number: int
+) -> bool:
+    """Give an unnumbered branch start its own node, so the branch's first element is written.
+
+    A node without a number is skipped, so a branch that starts on one had no element up to its first numbered node: that
+    length and the weight of the component on it (owned by its far end) were missing from the CII, without a word. The
+    start gets a new number when it lies more than the short-element length from the first numbered node; a start on that
+    node (most of them) needs nothing, and the CII stays as it was.
+    """
+    if not nodes:
+        return False
+    element, index = start
+    length = math.dist(_parse_position(_child_text(element, namespace, "Position")), nodes[0].position)
+    if length <= SHORT_ELEMENT_LENGTH_DROP_THRESHOLD_MM:
+        return False
+    first = nodes[0].node_number
+    nodes.insert(0, _node_from_element(element, namespace, number, index))
+    BRANCH_START_NODES.append({"branch": branch_name, "number": number, "sourceId": nodes[0].source_id, "sourceIndex": index,
+                               "firstNumbered": first, "lengthMm": length, "joinedTo": None})
+    return True
+
+
+def _join_branch_starts(branches: list[XmlBranch]) -> list[XmlBranch]:
+    """A branch start made above takes the number and place of the numbered node it starts on, when there is one.
+
+    As a numbered start does in the end join: the nearest node of another place within the short-element length (straight
+    line), with no other node number within 1 mm of being as near. Mode B: only a node of the same source. Without one the
+    start is a free end of its own.
+    """
+    for entry in BRANCH_START_NODES:
+        home = next(branch for branch in branches if branch.nodes[0].source_index == entry["sourceIndex"])
+        start = home.nodes[0]
+        near: dict[int, tuple[float, XmlNode]] = {}
+        for branch in branches:
+            if branch.mode_b_source != home.mode_b_source or home.mode_b_source == MODE_B_UNRESOLVED_SOURCE:
+                continue
+            for node in branch.nodes:
+                gap = math.dist(node.position, start.position)
+                if node.node_number != start.node_number and gap <= COINCIDENT_ORPHAN_NODE_TOLERANCE_MM:
+                    if node.node_number not in near or gap < near[node.node_number][0]:
+                        near[node.node_number] = (gap, node)
+        hits = sorted(near.values(), key=lambda hit: hit[0])
+        if not hits or (len(hits) > 1 and hits[1][0] - hits[0][0] < BRANCH_START_JOIN_CLEAR_MM):
+            continue
+        target = hits[0][1]
+        if (target.node_number == home.nodes[1].node_number
+                or math.dist(target.position, home.nodes[1].position) <= SHORT_ELEMENT_LENGTH_DROP_THRESHOLD_MM):
+            continue
+        for joined in BRANCH_START_NODES:
+            if joined is entry or joined["joinedTo"] == start.node_number:
+                joined["joinedTo"] = target.node_number
+        branches = _renumber_node(branches, start.node_number, target.node_number, target.position)
+    return branches
+
+
+def _renumber_node(
+    branches: list[XmlBranch], old: int, new: int, target_position: tuple[float, float, float]
+) -> list[XmlBranch]:
+    """Node `old` becomes node `new`, at its place; every copy of `new` gets the supports of both."""
+    merged_specs: tuple[RestraintSpec, ...] = ()
+    for branch in branches:
+        for node in branch.nodes:
+            if node.node_number in (new, old):
+                merged_specs = _merge_restraint_specs(merged_specs, node.restraint_specs)
+    return [
+        replace(branch, nodes=[
+            replace(node, node_number=new, restraint_specs=merged_specs,
+                    position=target_position if node.node_number == old else node.position)
+            if node.node_number in (old, new) else node
+            for node in branch.nodes
+        ]) if any(node.node_number in (old, new) for node in branch.nodes) else branch
+        for branch in branches
+    ]
 
 
 UNNUMBERED_RESTRAINT_TOLERANCE_MM: Final[float] = 1.0
@@ -923,25 +1033,11 @@ def _merge_coincident_orphan_nodes(
         if rename is None:
             return branches
         old, new, gap = rename
-        merged_specs: tuple[RestraintSpec, ...] = ()
-        for branch in branches:
-            for node in branch.nodes:
-                if node.node_number in (new, old):
-                    merged_specs = _merge_restraint_specs(merged_specs, node.restraint_specs)
         # Owner 18 Nov 2026: the joined node takes the target's position, so the island's first
         # element is measured from the node it now starts at (a dropped 3 mm gasket at a branch
         # tail goes into the next branch's first element, as inside a branch). Keeping the old
         # position left that element short by the gap (EF-05: 4 pipes 3 mm short, COORDS drift).
-        target_position = positions[new]
-        branches = [
-            replace(branch, nodes=[
-                replace(node, node_number=new, restraint_specs=merged_specs,
-                        position=target_position if node.node_number == old else node.position)
-                if node.node_number in (old, new) else node
-                for node in branch.nodes
-            ]) if any(node.node_number in (old, new) for node in branch.nodes) else branch
-            for branch in branches
-        ]
+        branches = _renumber_node(branches, old, new, positions[new])
         MERGED_COINCIDENT_ORPHAN_NODES.append(
             f"NodeNumber {old} renamed to {new}: unconnected island node within "
             f"{gap:.3f}mm (tolerance +-{tolerance_mm}mm)"
