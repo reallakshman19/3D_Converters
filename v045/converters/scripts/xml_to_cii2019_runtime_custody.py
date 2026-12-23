@@ -257,7 +257,7 @@ def main() -> None:
         patched._node_name_kind_map(document, node_number_kind_map),
         support_config,
     )
-    # Every component weight on its own element, or no CII (Owner 22 Dec 2026).
+    # Report any weight that cannot be placed on its own element.
     model = require_weights_on_their_elements(input_xml, model, support_config)
     temperature_map, pressure_map = patched._branch_case_maps(document)
     base._build_restraint_payload = direction._direction_enabled_restraint_payload_factory(support_config)

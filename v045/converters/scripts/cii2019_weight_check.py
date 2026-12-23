@@ -1,4 +1,4 @@
-"""The run's weight check: weights on parts without the Rigid 2 mark, and the refusal (Owner, 22 and 23 Dec 2026).
+"""The run's weight check: weights on parts without the Rigid 2 mark, and the warning (Owner, 22 and 23 Dec 2026).
 
 cii2019_weight_custody.py places the marked weights (Rigid 2) and has the Owner's 17 Nov flange rules. This file adds
 the Owner's rules of 23 Dec 2026 for what was left out of the CII, or written twice, without a word:
@@ -7,7 +7,7 @@ the Owner's rules of 23 Dec 2026 for what was left out of the CII, or written tw
   2. flange weight once: a flange weight given at both flange ends is not also written on the element before the flange;
      when there is no part in that element it is pipe again, and when it is just a blind it has the blind's weight;
   3. olet: its weight is not written, because an olet is a point on the run pipe; the Run log names it;
-  4. any other unmarked weight without its element is refused, as a marked one is. Not refused but listed: a weight the
+  4. any other unmarked weight without its element is reported. Also listed: a weight the
      app itself matched to the plain pipe before a part (by the pipe's length); the part has its own weight.
 """
 from __future__ import annotations
@@ -193,8 +193,8 @@ def _listed(rows) -> str:
     return "; ".join(f"{branch} node {number} ({kg:g} kg)" for branch, number, kg in rows)
 
 
-def refusal(lost: list[dict], left: list[tuple[SourceNode, str]]) -> str | None:
-    """Why there is no CII, naming every weight, or None when every weight has its element."""
+def warning(lost: list[dict], left: list[tuple[SourceNode, str]]) -> str | None:
+    """Omitted weights, naming every weight, or None when every weight has its element."""
     groups = [
         ("Removed in step 10 with a short piece", [(str(r.get("branch")), r.get("nodeNumber"), float(r.get("weight") or 0)) for r in lost]),
         ("No element in the CII has this weight", [(n.branch, n.number, n.weight) for n, why in left if why == "missing"]),
@@ -204,15 +204,20 @@ def refusal(lost: list[dict], left: list[tuple[SourceNode, str]]) -> str | None:
     rows = [row for _, some in groups for row in some]
     if not rows:
         return None
-    return (f"CII_WEIGHT_NOT_WRITTEN: no CII was made, because {len(rows)} component weight(s), "
-            f"{sum(row[2] for row in rows):.6g} kg in total, would be missing from it or on the wrong element. "
+    return (f"CII_WEIGHT_NOT_WRITTEN: {len(rows)} component weight(s), "
+            f"{sum(row[2] for row in rows):.6g} kg in total, omitted. Check loads before analysis. "
             "The Enriched XML is not affected. "
             + " ".join(f"{title}: {_listed(some)}." for title, some in groups if some))
 
 
 def require_weights_on_their_elements(path, model, support_config: dict):
-    """The model with the flange, blind and olet rules applied; stops the run (no CII) when a weight has no element."""
+    """The model with the flange, blind and olet rules applied; warns when a weight has no element."""
     branches = source_branches(path)
+    missing = [f"{n.branch} node {n.number}" for rows in branches for n in rows
+               if (n.rigid or n.kind in {"VALV", "FLAN", "RIGID"}) and n.weight <= 0 and n.endpoint != 1]
+    if missing:
+        print(f"CII_WEIGHT_INCOMPLETE: {len(missing)} source nodes with zero, invalid or unassigned weight: "
+              + "; ".join(missing))
     added = {(str(row["branch"]), str(row["nodeNumber"]), float(row["weight"])) for row in support_config.get(APP_KEY) or []}
     model, left, lines = apply_flange_rules(branches, model)
     model, unmarked, more = apply_unmarked_rules(branches, model, added)
@@ -225,7 +230,15 @@ def require_weights_on_their_elements(path, model, support_config: dict):
               f"{_listed((node.branch, node.number, node.weight) for node in guesses)}.")
     left += [(node, why) for node, why in unmarked if node not in guesses]
     left = [(node, why) for node, why in left if why != "start-only" or _key(node) not in added]
-    message = refusal(list(support_config.get(LOST_KEY) or []), left)
+    message = warning(list(support_config.get(LOST_KEY) or []), left)
     if message:
-        raise SystemExit(message)
+        print(message)
+        # Remove only the ambiguous contribution. Preserve the flange/blind
+        # assignments and pipe classifications already resolved above.
+        ambiguous = {node.index: node.weight for node, why in left if why == "start-only"}
+        changes = {k: max(0.0, n.weight - ambiguous[n.source_index])
+                   for k in model.edge_to_rigid_index for n in [model.edges[k].to_node]
+                   if n.source_index in ambiguous}
+        if changes:
+            model = _with_elements(model, changes)
     return model

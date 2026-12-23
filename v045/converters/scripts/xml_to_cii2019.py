@@ -250,7 +250,13 @@ def _parse_optional_float(value: str, field_name: str) -> float | None:
     if not text:
         return None
     try:
-        return float(text)
+        if field_name == "Node/Weight":
+            text = re.sub(r"(?<=\d)\s*kg$", "", text, flags=re.IGNORECASE)
+        parsed = float(text)
+        if (field_name == "Node/Weight" or field_name.startswith(("Branch/Pressure", "Branch/Temperature"))) and not math.isfinite(parsed):
+            _record_parse_warning(field_name, text, None)
+            return None
+        return parsed
     except ValueError:
         _record_parse_warning(field_name, text, None)
         return None

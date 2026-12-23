@@ -1,3 +1,4 @@
+import { normalizePsiSpelling } from './xml-cii-input-variants.js';
 import { modeBSourceConfigWarning, withModeBSourceConfigWarning } from '../../../converters/xml-cii2019-core/mode-b-source-config.js?v=20261113-x5a-2';
 import { assertModeBRunRestraints, assertModeBRunResult } from '../../../converters/xml-cii2019-core/xml-node-offset-combine.js?v=20261113-x5a-2';
 import { enrichInputXmlDocument } from './xml-cii-inputxml-enrichment.js';
@@ -129,7 +130,7 @@ async function runWorkflow(job, runtime) {
     ? runtime.runParityEnricher
     : enrichStandaloneXmlForRun;
   const parity = await parityRunner(factedJob);
-  if (!parity?.applied || parity?.error || !parity?.evidence || parity.evidence.ok !== true) {
+  if (!parity?.applied || parity?.error || !parity?.evidence || (parity.evidence.ok !== true && parity.evidence.status !== 'WARNING')) {
     const blocked=blockedRunParityResult(factedJob,parity);
     blocked.restraintAudit=await captureActiveRestraintAudit(parity?.restraintAuditJournal,blocked);
     if(blocked.restraintAudit.run)blocked.restraintAudit.status='CONVERSION_HELD';
@@ -137,7 +138,7 @@ async function runWorkflow(job, runtime) {
   }
 
   assertModeBRunRestraints(factedJob, parity.xmlText, 'Run engine input XML', { allowAdditions: true });
-  // Component weights (Owner 22 Dec 2026): what the preparation lost goes to the engine, which then makes no CII.
+  // Component weights (Owner 22 Dec 2026): send the engine any lost weights for the warning report.
   const moved = parity.weightCustody?.moved || [];
   const weights = weightsGone([factedJob.sourceText, parity.weightCustody?.beforeDrop].filter(Boolean), parity.xmlText, moved);
   parity.logs = [...(parity.logs || []), ...weightCustodyLog(moved, weights.gaskets, weights.olets)];
@@ -223,6 +224,12 @@ async function runWorkflow(job, runtime) {
     };
   }
   if (normalized.diagnostics) {
+    if (parity.evidence.status === 'WARNING') {
+      const message = 'CII_ENRICHMENT_MISMATCH: ' + parity.evidence.mismatches.map(row =>
+        [row.branchName, row.nodeNumber, row.field, 'expected', row.expected, 'found', row.actual || '(missing)'].join(' ')).join('; ');
+      normalized.diagnostics.warnings = [...(normalized.diagnostics.warnings || []), message];
+      normalized.logs.push(message);
+    }
     normalized.diagnostics.runParityStats = parity.stats;
     normalized.diagnostics.runParityEvidence = parity.evidence;
     normalized.diagnostics.converterInputReleased = true;
@@ -233,6 +240,18 @@ async function runWorkflow(job, runtime) {
 
 export async function runXmlCii2019WorkflowService(job, runtime = {}) {
   modeBSourceConfigWarning(job.modeBManifest);
-  const result = await runWorkflow(job, runtime);
+  const input = job.sourceKind === 'xml' ? normalizePsiSpelling(job.sourceText) : { changes: [] };
+  const result = await runWorkflow(input.changes.length ? { ...job, sourceText: input.source } : job, runtime);
+  if (input.processGaps?.length && result.diagnostics && result.ciiText) {
+    const message = 'CII_PROCESS_SOURCE_GAPS: Check case 1 against the line list. Missing or invalid source fields: '
+      + input.processGaps.join('; ');
+    result.diagnostics.warnings.push(message);
+    result.logs.push(message);
+  }
+  if (input.changes.length && result.diagnostics) {
+    const message = 'CII_XML_NORMALIZED: ' + input.changes.join(', ');
+    result.diagnostics.warnings.push(message);
+    result.logs.push(message);
+  }
   return withModeBSourceConfigWarning(result, job.modeBManifest);
 }

@@ -69,6 +69,18 @@ function renderChecklist(parent, report) {
 
 function renderArtifacts(parent, state, report) {
   const panel = section(parent, 'Output Artifacts / Downloads');
+  const warnings = state.result?.diagnostics?.warnings || [];
+  if (state.result?.ciiText && warnings.length) {
+    const note = createElement('div', 'CII generated with warnings. Check loads and process conditions before analysis.');
+    note.setAttribute('role', 'status');
+    note.style.cssText = 'color:#ffda83;background:#302513;padding:12px;overflow-wrap:anywhere';
+    for (const message of warnings) {
+      const details = createElement('details');
+      details.append(createElement('summary', String(message).split(':')[0]), createElement('div', String(message)));
+      note.appendChild(details);
+    }
+    panel.appendChild(note);
+  }
   panel.appendChild(table(['Kind', 'Artifact', 'Available', 'Filename', 'Bytes'], rows(report.artifactRows), 'No artifact rows yet.'));
   const buttonsDiv = createElement('div');
   buttonsDiv.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;';
@@ -262,7 +274,9 @@ function renderRunControls(parent, stateRef, state, report, render) {
   if (finalizeBtn.style) Object.assign(finalizeBtn.style, { width: '100%', padding: '12px', background: (state.running || report.summary.blockingCount > 0) ? '#334155' : '#1e4ed8', color: '#fff', border: 'none', fontWeight: '700' });
   finalizeBtn.disabled = !!(state.running || report.summary.blockingCount > 0);
   finalizeBtn.dataset.action = 'run';
-  actionDiv.append(runReviewBtn, noteDiv, refreshBtn, finalizeBtn, createFinalRigidWeightReviewButton(state, () => stateRef.current?.result, () => stateRef.current));
+  const review = optionCheckbox('reviewWeightsBeforeRun', 'Review unresolved rigid weights before conversion',
+    state.options?.reviewWeightsBeforeRun === true, stateRef, render);
+  actionDiv.append(runReviewBtn, noteDiv, review, refreshBtn, finalizeBtn, createFinalRigidWeightReviewButton(state, () => stateRef.current?.result, () => stateRef.current));
   ctrlCard.appendChild(actionDiv);
 }
 

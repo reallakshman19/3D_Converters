@@ -500,7 +500,7 @@ export async function enrichStandaloneXmlForUxmlRoute(job, extraOptions = {}) {
   out.xmlText = stageXml;
   out.uxmlRoute = { vendor: UXML_ROUTE_VENDOR, ms: stage.ms, parityOk: evidence.ok };
   out.diagnostics.push({ type: 'uxml-route', ...out.uxmlRoute,
-    message: `UXML route: today's route did not run; parity on the stage's XML ${evidence.ok ? 'PASS' : 'FAILED'} (${evidence.comparisons} comparison(s)).` });
+    message: `UXML route: today's route did not run; parity on the stage's XML ${evidence.ok ? 'PASS' : evidence.status} (${evidence.comparisons} comparison(s)).` });
   out.stats = { ...stage.result?.stats, parityComparisons: evidence.comparisons, parityMismatches: evidence.mismatchCount };
   // Review of PR 454 N5: the supports stage's counts are from before the drop and join; these say what they did.
   if (stage.changes?.topology?.made) Object.assign(out.stats, { shortDropRemoved: stage.changes.topology.dropped.length, endJoinJoined: stage.changes.topology.joined.length });
@@ -508,7 +508,7 @@ export async function enrichStandaloneXmlForUxmlRoute(job, extraOptions = {}) {
   // E5b: compare is null, since today's route did not run.
   rememberUxmlRunRecord(await buildUxmlRunRecord({ job, stageInputXml: stage.stageInputXml, stage: stage.result, evidence, compare: null,
     vendor: UXML_ROUTE_VENDOR, ms: stage.ms, document: stage.document, changes: stage.changes }));
-  if (!evidence.ok) {
+  if (!evidence.ok && evidence.status !== 'WARNING') {
     out.error = `UXML route blocked ${evidence.mismatchCount} parity mismatch(es) on the UXML stage's XML.`;
     out.logs = [...out.logs, `${out.error} Engine input was not released. Turn the UXML route off in step 10 to run today's route.`];
     return out;
@@ -545,12 +545,12 @@ export async function enrichStandaloneXmlForUxmlRoute(job, extraOptions = {}) {
   const keptSkips = (stage.result?.diagnostics || []).filter((d) => d?.type === 'rigid-weight-skip-kept');
   out.diagnostics.push(...keptSkips);
   out.logs = [...out.logs,
-    `Step 10 parity on the UXML stage's XML PASS (${evidence.status}): ${evidence.comparisons} comparison(s); today's route did not run.`,
+    `Step 10 parity on the UXML stage's XML (${evidence.status}): ${evidence.comparisons} comparison(s); today's route did not run.`,
     ...supportWarnings.logs,
     ...[...keptSupports, ...keptSkips].map((d) => `UXML route: ${d.message}`),
     stage.document.refusal ? `UXML route: no UXML document (${stage.document.refusal}); today's gasket drop ran on the XML text.`
       : `UXML route: the source was read into a UXML document; the gasket drop removed ${stage.document.removed.length} node(s) (recorded in the Run record).`,
-    `UXML route ON: CII input from the UXML supports stage (${UXML_ROUTE_VENDOR}, ${stage.ms} ms); parity PASS, input ${evidence.engineInputDigest}.`,
+    `UXML route ON: CII input from the UXML supports stage (${UXML_ROUTE_VENDOR}, ${stage.ms} ms); parity ${evidence.status}, input ${evidence.engineInputDigest}.`,
     ...changesLog(stage.changes),
     ...topologyLog(stage.changes?.topology),
     ...(engineReadsUxmlOn() ? [engineFromUxml ? 'Engine reads UXML ON: the CII engine gets the UXML document, not the XML; the Enriched XML is written from the document.'

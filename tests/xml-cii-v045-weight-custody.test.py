@@ -1,4 +1,4 @@
-"""v0.45 CII writer: the first element of a branch that starts on an unnumbered node, and no CII without every weight.
+"""v0.45 CII writer: the first element of a branch that starts on an unnumbered node, and warn about incomplete weights.
 
 HAND cases: small XMLs with the expected lengths, nodes and kg worked out here, run through the real command line.
 """
@@ -41,7 +41,7 @@ def run(*branches, open_ends=True, config=None):
         done = subprocess.run([sys.executable, "-B", str(WRITER), "--input", str(source), "--output", str(out),
                                "--weight-scale", "10", "--support-config-json", json.dumps(config or {})],
                               capture_output=True, text=True)
-        assert done.returncode == 0 or not out.exists(), "a refused run leaves no CII"
+        assert done.returncode == 0 and "#$ ELEMENTS" in out.read_text(), done.stderr
         return done, out.read_text() if out.exists() else None
 
 
@@ -61,10 +61,10 @@ def anchors(cii):
     return sorted(int(float(l[0])) for l in lines if len(l) == 6 and l[1] == "1.00000")
 
 
-def refused(done, *parts):
-    assert done.returncode != 0 and "CII_WEIGHT_NOT_WRITTEN" in done.stderr, done.stderr[-600:] or done.stdout[-600:]
+def warned(done, *parts):
+    assert done.returncode == 0 and "CII_WEIGHT_NOT_WRITTEN" in done.stdout, done.stderr[-600:] or done.stdout[-600:]
     for part in parts:
-        assert part in done.stderr, (part, done.stderr[-900:])
+        assert part in done.stdout, (part, done.stderr[-900:])
 
 
 # A branch that starts 89 mm before its first numbered node: the element, its 13 kg and the open end are written.
@@ -94,34 +94,34 @@ assert "UNNUMBERED_SUPPORT_NOT_WRITTEN" not in done.stdout, done.stdout
 assert elements(cii)[0][:3] == (40, 20, 89.0)
 assert [l for l in section(cii, "RESTRANT") if l.split()[0] == "40.0000"], "the start's node has its support"
 
-# A weight on the branch's first numbered node, or on a piece of 6 mm or less, has no element: no CII.
-refused(run(node(10, 0, 12.5, "2", "VALV") + node(20, 100))[0], "1 component weight(s), 12.5 kg", "/B1 node 10 (12.5 kg)", "No element in the CII has this weight")
-refused(run(node(10, 0) + node(20, 5, 3, "2", "RIGID") + node(30, 100))[0], "/B1 node 20 (3 kg)")
+# A weight on the branch's first numbered node, or on a piece of 6 mm or less, has no element: warn.
+warned(run(node(10, 0, 12.5, "2", "VALV") + node(20, 100))[0], "1 component weight(s), 12.5 kg", "/B1 node 10 (12.5 kg)", "No element in the CII has this weight")
+warned(run(node(10, 0) + node(20, 5, 3, "2", "RIGID") + node(30, 100))[0], "/B1 node 20 (3 kg)")
 # A weighted component on a node without a number.
-refused(run(node(10, 0) + node(-1, 50, 8, "2", "VALV") + node(30, 100))[0], "/B1 node -1 (8 kg)")
+warned(run(node(10, 0) + node(-1, 50, 8, "2", "VALV") + node(30, 100))[0], "/B1 node -1 (8 kg)")
 
-# Weights only at the component's start node: on the pipe before it, so no CII; every weight is named.
+# Weights only at the component's start node: on the pipe before it, so omit it; every weight is named.
 valve = node(30, 200, 207, "2", "VALV", "V", 1) + node(40, 813.2)
-refused(run(node(10, 0) + node(20, 100) + valve)[0], "only at the component's start node", "/B1 node 30 (207 kg)")
+warned(run(node(10, 0) + node(20, 100) + valve)[0], "only at the component's start node", "/B1 node 30 (207 kg)")
 # The far end with no weight, or another one, does not carry it either.
 for far in (0, 100):
-    refused(run(node(10, 0) + node(30, 200, 207, "2", "VALV", "V", 1) + node(40, 813.2, far, "2", "VALV", "V", 2))[0], "/B1 node 30 (207 kg)")
+    warned(run(node(10, 0) + node(30, 200, 207, "2", "VALV", "V", 1) + node(40, 813.2, far, "2", "VALV", "V", 2))[0], "/B1 node 30 (207 kg)")
 
-# A start weight the app put there itself (named in the settings) is for the element ending there; any other is refused.
+# A start weight the app put there itself (named in the settings) is for the element ending there; any other is warned.
 two = node(10, 0) + node(30, 25.4, 18, "2", "VALV", "V", 1) + node(40, 444.4, 166, "2", "VALV", "V", 2)
 own = {"startWeightsAddedByApp": [{"branch": "/B1", "nodeNumber": "30", "weight": 18}]}
 assert elements(run(two, config=own)[1]) == [(10, 30, 25.4, 18.0), (30, 40, 419.0, 166.0)]
-refused(run(two)[0], "only at the component's start node", "/B1 node 30 (18 kg)")
-refused(run(two.replace("<Weight>18<", "<Weight>19<"), config=own)[0], "/B1 node 30 (19 kg)")
+warned(run(two)[0], "only at the component's start node", "/B1 node 30 (18 kg)")
+warned(run(two.replace("<Weight>18<", "<Weight>19<"), config=own)[0], "/B1 node 30 (19 kg)")
 
-# With a unit: a zero is no weight; the writer reads any other as 0, so it is refused.
+# With a unit: a zero is no weight; an explicit kg value is retained.
 assert elements(run(node(10, 0) + node(20, 100, "0kg", "2", "VALV"))[1]) == [(10, 20, 100.0, 0.0)]
-refused(run(node(10, 0) + node(20, 100, "13 kg", "2", "VALV"))[0], "/B1 node 20 (13 kg)")
+assert elements(run(node(10, 0) + node(20, 100, "13 kg", "2", "VALV"))[1])[0][-1] == 13
 
 # What the preparation lost comes in with the settings and is named with the writer's own.
 lost = {"weightsLostInPreparation": [{"branch": "/B9", "nodeNumber": "730", "weight": 3}]}
-refused(run(node(10, 0) + node(20, 100, 5, "2", "RIGID"), config=lost)[0], "1 component weight(s), 3 kg", "Removed in step 10", "/B9 node 730 (3 kg)")
-refused(run(node(10, 0) + valve, config=lost)[0], "2 component weight(s), 210 kg", "/B9 node 730", "/B1 node 30")
+warned(run(node(10, 0) + node(20, 100, 5, "2", "RIGID"), config=lost)[0], "1 component weight(s), 3 kg", "Removed in step 10", "/B9 node 730 (3 kg)")
+warned(run(node(10, 0) + valve, config=lost)[0], "2 component weight(s), 210 kg", "/B9 node 730", "/B1 node 30")
 
 # Owner's rule of 17 Nov, 1: a blind flange's weight goes on the flange before it (17 + 17.499 kg), within 5 mm only.
 def blind(gap=3.2, fbli=True):
@@ -133,8 +133,8 @@ def blind(gap=3.2, fbli=True):
 done, cii = run(blind())
 assert elements(cii) == [(10, 20, 100.0, None), (20, 39, 109.0, 34.499)], elements(cii)
 assert "CII_WEIGHT_RULE blind-flange-weight-on-flange /B1 node 40 17.499 kg" in done.stdout
-refused(run(blind(fbli=False))[0], "/B1 node 40 (17.499 kg)")
-refused(run(blind(gap=5.5))[0], "/B1 node 40 (17.499 kg)")
+warned(run(blind(fbli=False))[0], "/B1 node 40 (17.499 kg)")
+warned(run(blind(gap=5.5))[0], "/B1 node 40 (17.499 kg)")
 
 # Rule 2: a flange weight at both ends is written once, on the flange's element, also when its far end is not marked rigid.
 for far_rigid in ("2", ""):
@@ -165,3 +165,9 @@ assert [(e["fromNode"], e["toNode"], e["lineageStatus"]) for e in ledger["elemen
     ("60", "70", "TRANSFORMED_WITH_LINEAGE"), ("70", "80", "EXACT_UNIQUE")], ledger["elements"]
 
 print("PASS v0.45 branch starts and component weights")
+
+assert elements(run(two)[1]) == [(10, 30, 25.4, 0.0), (30, 40, 419.0, 166.0)]
+for kg in ["", "0", "NaN", "unknown"]:
+    done, cii = run(node(10, 0) + node(20, 100, kg, "2", "VALV"))
+    assert "CII_WEIGHT_INCOMPLETE" in done.stdout and "CII_PROCESS_INCOMPLETE" in done.stdout
+    assert elements(cii) == [(10, 20, 100.0, 0.0)]

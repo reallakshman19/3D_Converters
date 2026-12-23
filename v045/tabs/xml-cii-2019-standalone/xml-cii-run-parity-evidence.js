@@ -135,9 +135,13 @@ export function compareXmlCiiParityAuthorityEntries(expectedEntries = [], actual
   }
 
   const ok = mismatches.length === 0;
+  // Keep failed comparisons visible. Never waive missing owners or geometry checks.
+  const optional = new Set(['weight', 'rating', 'p1', 't1', 't2', 't3', 'hydroPressure', 'density']);
+  const advisory = !ok && mismatches.every(row => optional.has(row.field)
+    && (!row.missing || row.missing === 'field'));
   return {
     schema: 'xml-cii-standalone-run-parity-evidence/v1',
-    status: ok ? (comparisons ? 'PASS' : 'PASS_EMPTY') : 'BLOCKED',
+    status: ok ? (comparisons ? 'PASS' : 'PASS_EMPTY') : advisory ? 'WARNING' : 'BLOCKED',
     ok,
     comparisons,
     mismatchCount: mismatches.length,

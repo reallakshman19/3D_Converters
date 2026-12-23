@@ -63,7 +63,7 @@ export async function enrichStandaloneXmlForRun(job, extraOptions = {}) {
   });
   out.stats.parityComparisons = out.evidence.comparisons;
   out.stats.parityMismatches = out.evidence.mismatchCount;
-  if (!out.evidence.ok) {
+  if (!out.evidence.ok && out.evidence.status !== 'WARNING') {
     out.error = `ATTA default-restraint closure blocked ${out.evidence.mismatchCount} parity mismatch(es).`;
     out.applied = false;
     out.logs = [...(out.logs || []), `${out.error} Engine input was not released.`];

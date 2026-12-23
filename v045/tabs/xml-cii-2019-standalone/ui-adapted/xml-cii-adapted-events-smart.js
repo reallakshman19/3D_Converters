@@ -23,7 +23,7 @@ function replaceRunHandler(container, stateRef, render) {
     const state = stateRef.current;
     const kind = state.sourceKind === 'auto'
       ? detectXmlCiiWorkflowSourceKind(state.sourceText, 'xml') : state.sourceKind;
-    if (kind === 'inputxml') {
+    if (kind === 'inputxml' || !state.options?.reviewWeightsBeforeRun) {
       await runWorkflowFromUi(stateRef, render);
       return;
     }

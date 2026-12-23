@@ -136,7 +136,7 @@ export function weightCustodyLog(moved, gaskets, olets = []) {
   ];
 }
 
-/** The engine's job with the weights the preparation lost (it then makes no CII and names them) and the app's own. */
+/** The engine's job with the weights the preparation lost (listed in the warnings) and the app's own. */
 export function withWeightFacts(job, lost, added = []) {
   if (!lost.length && !added.length) return job;
   const config = JSON.parse(String(job.supportConfigJson || '') || '{}');

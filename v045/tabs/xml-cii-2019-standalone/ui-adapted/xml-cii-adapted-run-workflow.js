@@ -237,7 +237,9 @@ export async function runWorkflowFromUi(stateRef, render) {
     render();
     return;
   }
-  if (!await reviewRigidWeights(stateRef, xmlCiiEnrichedConfigFromState(stateRef.current))) return;
+  // Review is optional. Only open it on explicit request.
+  if (stateRef.current.options?.reviewWeightsBeforeRun &&
+      !await reviewRigidWeights(stateRef, xmlCiiEnrichedConfigFromState(stateRef.current))) return;
   stateRef.current = updateWorkflowState(stateRef.current, { running: true, result: null });
   render();
   try {

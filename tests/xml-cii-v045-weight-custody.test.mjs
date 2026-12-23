@@ -1,6 +1,7 @@
 // v0.45 step 10: no component weight goes missing between the source XML and the CII (Owner 22 Dec 2026).
 // Expected weights are read from the source files by scripts/xml229-v045-weight-source.mjs, which uses no app module;
 // the small documents are HAND cases with the kg worked out here.
+import { createStandaloneRunParityEvidence } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-run-parity-evidence.js';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -27,7 +28,7 @@ const node = (n, y, { kg = 0, rigid = '', type = 'PIPE', ref = `R${n}-${y}`, end
 const xml = (nodes) => '<?xml version="1.0"?><PipeStressExport xmlns="http://aveva.com/pipeStress116.xsd"><Pipe><Branch>'
   + `<Branchname>/B1</Branchname>${nodes.join('')}</Branch></Pipe></PipeStressExport>`;
 
-/** Step 10's preparation and then the writer, on the XML and on the UXML document: {cii, uxmlCii, refusal, moved, lost}. */
+/** Step 10's preparation and then the writer, on the XML and on the UXML document: {cii, uxmlCii, warning, moved, lost}. */
 async function run(sourceText) {
   const stage = await runUxmlSupportsStage(jobFor(sourceText));
   const moved = stage.changes?.topology?.flangeWeights || [];
@@ -40,13 +41,13 @@ async function run(sourceText) {
     const done = spawnSync(process.env.PYTHON || 'python', ['-B', WRITER, '--input', input, '--output', out, '--weight-scale', '10',
       '--support-config-json', config, '--split-condensed-valve-flange', ...(more ? ['--input-uxml', '--uxml-changes-out', changes] : [])], { encoding: 'utf8' });
     assert.equal(done.status === 0, fs.existsSync(out), done.stderr.slice(-600));
-    return { cii: done.status === 0 ? fs.readFileSync(out, 'utf8') : null, log: done.stdout, refusal: done.stderr.match(/CII_WEIGHT_NOT_WRITTEN.*/)?.[0] || null,
+    return { cii: done.status === 0 ? fs.readFileSync(out, 'utf8') : null, log: done.stdout, warning: done.stdout.match(/CII_WEIGHT_NOT_WRITTEN.*/)?.[0] || null,
       nodeMap: more && done.status === 0 ? JSON.parse(fs.readFileSync(changes, 'utf8')).nodeMap : null };
   };
   try {
     const fromXml = write('in.xml', stage.xmlText, false), fromUxml = write('in.uxml.json', JSON.stringify(stage.engineUxml), true);
     assert.equal(fromUxml.cii, fromXml.cii, 'the document and the XML give the same CII');
-    assert.equal(fromUxml.refusal, fromXml.refusal);
+    assert.equal(fromUxml.warning, fromXml.warning);
     return { ...fromXml, nodeMap: fromUxml.nodeMap, moved, lost, stage };
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }
@@ -72,23 +73,23 @@ test('source files: each component weight is in the CII exactly once, olets apar
       for (const kg of [flange, blind]) expected.splice(expected.indexOf(kg), 1);
       expected.push(Number((flange + blind).toFixed(3)));
     }
-    const { cii, refusal, log } = await run(benchmark(name));
-    assert.equal(refusal, null);
+    const { cii, warning, log } = await run(benchmark(name));
+    assert.equal(warning, null);
     assert.deepEqual(sorted(ciiRigidWeights(cii).filter(Boolean).map((v) => Number((v / 10).toFixed(3)))), sorted([...expected, ...twice]), name);
     assert.deepEqual([...log.matchAll(/CII_WEIGHT_NOT_IN_CII \S+ node \d+ ([\d.]+) kg: an olet/g)].map((m) => Number(m[1])), olets, name);
     assert.equal((log.match(/CII_WEIGHT_UNCLEAR/g) || []).length, twice.length, name);
   }
 });
 
-test('FirstpassXML gives its weights only at start nodes: no CII, and all 31 weights are named', async () => {
+test('FirstpassXML gives its weights only at start nodes: CII written, and all 31 weights are named', async () => {
   const source = benchmark('1885Sjson/FirstpassXML'), nodes = readSourceNodes(source).filter((n) => n.rigid && n.kg > 0 && n.type !== 'GASK');
   assert.equal(nodes.length, 31);
-  const { cii, refusal, lost } = await run(source);
-  assert.equal(cii, null);
+  const { cii, warning, lost } = await run(source);
+  assert.match(cii, /#\$ ELEMENTS/);
   assert.equal(lost.length, 8);
-  assert.match(refusal, /because 31 component weight\(s\)/);
+  assert.match(warning, /31 component weight\(s\)/);
   // By weight: a loose end the end join renumbered is named by the number it has in the Enriched XML.
-  const named = [...refusal.matchAll(/node -?\d+ \(([\d.]+) kg\)/g)].map((m) => Number(m[1]));
+  const named = [...warning.matchAll(/node -?\d+ \(([\d.]+) kg\)/g)].map((m) => Number(m[1]));
   assert.deepEqual(named.sort((a, b) => a - b), nodes.map((n) => n.kg).sort((a, b) => a - b));
 });
 
@@ -110,7 +111,7 @@ test('the 17 Nov flange rules run before the short drop, recorded on the documen
   assert.match(weightCustodyLog(on.moved, [])[0], /17\.499 kg of node 40 is on the flange at node 39/);
   assert.equal(on.stage.fullChain.deltas.at(-1).result, on.stage.engineUxml.revision.id, 'the recorded steps lead to the engine document');
   const far = await run(xml([node(10, 0), node(20, 100), flange(17), ...blind(5.5)]));
-  assert.match(far.refusal, /Removed in step 10.*\/B1 node 40 \(17\.499 kg\)/);
+  assert.match(far.warning, /Removed in step 10.*\/B1 node 40 \(17\.499 kg\)/);
 
   // The same weight at both ends, the start dropped, the far end not marked rigid: once, on the flange (it was lost).
   const both = await run(xml([node(10, 0), node(20, 100), node(30, 100, { kg: 29, rigid: 2, type: 'FLAN', ref: 'FL', end: 1 }), flange(29, ''), node(50, 400)]));
@@ -148,7 +149,7 @@ test('the Run hands the lost weights to the engine, and an unaffected Run is not
   assert.deepEqual(JSON.parse(engineJobs[1].supportConfigJson)[LOST_WEIGHTS_KEY], [{ branch: '/B1', nodeNumber: '20', weight: 5 }]);
 });
 
-test('a start weight the app adds is written on the element ending there; one the source gives there is refused', async () => {
+test('a start weight the app adds is written on the element ending there; one the source gives there is flagged', async () => {
   // Far end 166 kg from the source; the app's own 18 kg is for the 25.4 mm element ending at the valve's start.
   const valve = (kg, ref = 'V') => xml([node(10, 0), node(20, 25.4, { kg, rigid: 2, type: 'VALV', ref, end: 1 }), node(30, 444.4, { kg: 166, rigid: 2, type: 'VALV', ref })]);
   const engineJobs = [];
@@ -160,4 +161,19 @@ test('a start weight the app adds is written on the element ending there; one th
   assert.deepEqual(startWeightsAddedByApp(unmarked(valve(0)), unmarked(valve(18))).map((n) => n.weight), [18], 'also without the Rigid mark');
   assert.deepEqual(startWeightsAddedByApp(valve(18), valve(18)), []);
   assert.deepEqual(startWeightsAddedByApp(valve(18, ''), valve(18)), [], 'in doubt it is the source\'s');
+});
+
+test('optional enrichment discrepancies warn but missing owners and geometry still fail parity', () => {
+  const source = benchmark('1885Sjson/FirstpassXML');
+  const branchName = new DOMParser().parseFromString(source, 'application/xml').getElementsByTagName('Branchname')[0].textContent.trim();
+  const check = (field, path, branch = branchName) => createStandaloneRunParityEvidence({
+    xmlText: source, expectedEntries: [{ scope: 'branch', branchName: branch, field, path, expected: '42' }],
+  });
+  const pressure = check('p1', ['Pressure', 'Pressure1']);
+  assert.equal(pressure.status, 'WARNING');
+  assert.equal(pressure.ok, false);
+  assert.equal(pressure.mismatches.length, 1);
+  assert.equal(check('t1', ['Temperature', 'Temperature1']).status, 'WARNING');
+  assert.equal(check('p1', ['Pressure', 'Pressure1'], branchName + '-absent').status, 'BLOCKED');
+  assert.equal(check('wallThickness', ['WallThickness']).status, 'BLOCKED');
 });

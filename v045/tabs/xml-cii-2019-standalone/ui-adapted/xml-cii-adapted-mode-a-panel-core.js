@@ -158,6 +158,13 @@ export function renderModeABatchResults(parent, state = {}) {
     const source = createElement('td', row.fileName);
     const selected = createElement('td', String(row.selectedBranchCount || 0));
     const status = createElement('td', row.status + (row.error ? `: ${row.error}` : ''));
+    const warnings = row.result?.diagnostics?.warnings || [];
+    if (warnings.length) {
+      const details = createElement("details");
+      details.appendChild(createElement("summary", warnings.length + " warnings — check before analysis"));
+      for (const message of warnings) details.appendChild(createElement("div", String(message)));
+      status.appendChild(details);
+    }
     const actions = createElement('td');
     actions.append(
       artifactButton(row, 'enriched', 'Enriched XML'), document.createTextNode(' '),
