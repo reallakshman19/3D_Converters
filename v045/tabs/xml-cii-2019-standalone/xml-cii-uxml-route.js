@@ -524,7 +524,8 @@ export async function enrichStandaloneXmlForUxmlRoute(job, extraOptions = {}) {
   const supportWarnings = stageSupportWarnings(stage);
   out.diagnostics.push(...supportWarnings.warnings);
   // Component weights: the XML before the drop and join (the supports step can add weights), for the weight check.
-  out.weightCustody = { beforeDrop: stage.preTopology?.xmlText || null, moved: stage.changes?.topology?.flangeWeights || [] };
+  out.weightCustody = { beforeDrop: stage.preTopology?.xmlText || null, moved: stage.changes?.topology?.flangeWeights || [],
+    dropped: stage.changes?.topology?.dropped || [] };
   // Support locks in step 10 (Owner 18 Nov): the stage's own line for nodes that keep their transferred supports.
   const keptSupports = stage.changes?.made ? keptSupportsDiagnostics(stage.changes)
     : (stage.result?.diagnostics || []).filter((d) => d?.type === 'transfer-supports');

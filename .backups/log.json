@@ -1,5 +1,5 @@
 {
-  "lastId": 1568,
+  "lastId": 1574,
   "entries": [
     {
       "id": 1,
@@ -8916,21 +8916,21 @@
       "id": 1274,
       "timestamp": "2026-10-08 07:00:00",
       "file": "agents/PR981_workreport.md",
-      "context": "P0 live Single mode actual entrypoint Smart\u2192ATTA\u2192MDS patch qualification evidence",
+      "context": "P0 live Single mode actual entrypoint Smart→ATTA→MDS patch qualification evidence",
       "backupFile": "13360_issue980_entrypoint_report.bak"
     },
     {
       "id": 1275,
       "timestamp": "2026-10-08 07:00:00",
       "file": "agents/status/PR981.yaml",
-      "context": "P0 live Single mode actual entrypoint Smart\u2192ATTA\u2192MDS patch qualification evidence",
+      "context": "P0 live Single mode actual entrypoint Smart→ATTA→MDS patch qualification evidence",
       "backupFile": "13361_issue980_entrypoint_report.bak"
     },
     {
       "id": 1276,
       "timestamp": "2026-10-08 07:00:00",
       "file": "agents/claims/PR981.yaml",
-      "context": "P0 live Single mode actual entrypoint Smart\u2192ATTA\u2192MDS patch qualification evidence",
+      "context": "P0 live Single mode actual entrypoint Smart→ATTA→MDS patch qualification evidence",
       "backupFile": "13362_issue980_entrypoint_report.bak"
     },
     {
@@ -11102,6 +11102,48 @@
       "file": "tests/cl-a1-fea-master.test.mjs",
       "context": "R7.2 mirror list",
       "backupFile": "1562_tests_cl_a1_fea_master_test_mjs.bak"
+    },
+    {
+      "id": 1569,
+      "timestamp": "2026-12-23 05:28:20",
+      "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-weight-custody.js",
+      "context": "App-matched weights on branch connections",
+      "backupFile": "1569_v045_tabs_xml_cii_2019_standalone_xml_cii_weight_custody_js.bak"
+    },
+    {
+      "id": 1570,
+      "timestamp": "2026-12-23 05:28:20",
+      "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-workflow-service.js",
+      "context": "App-matched weights on branch connections",
+      "backupFile": "1570_v045_tabs_xml_cii_2019_standalone_xml_cii_workflow_service_js.bak"
+    },
+    {
+      "id": 1571,
+      "timestamp": "2026-12-23 05:28:21",
+      "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-route.js",
+      "context": "App-matched weights on branch connections",
+      "backupFile": "1571_v045_tabs_xml_cii_2019_standalone_xml_cii_uxml_route_js.bak"
+    },
+    {
+      "id": 1572,
+      "timestamp": "2026-12-23 05:28:21",
+      "file": "v045/converters/scripts/cii2019_weight_check.py",
+      "context": "App-matched weights on branch connections",
+      "backupFile": "1572_v045_converters_scripts_cii2019_weight_check_py.bak"
+    },
+    {
+      "id": 1573,
+      "timestamp": "2026-12-23 05:28:21",
+      "file": "tests/xml-cii-v045-weight-custody.test.mjs",
+      "context": "App-matched weights on branch connections",
+      "backupFile": "1573_tests_xml_cii_v045_weight_custody_test_mjs.bak"
+    },
+    {
+      "id": 1574,
+      "timestamp": "2026-12-23 05:28:21",
+      "file": "tests/xml-cii-v045-weight-custody.test.py",
+      "context": "App-matched weights on branch connections",
+      "backupFile": "1574_tests_xml_cii_v045_weight_custody_test_py.bak"
     }
   ]
 }
