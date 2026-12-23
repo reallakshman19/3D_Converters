@@ -30,11 +30,14 @@ test('ear fill (owner choice 22 Dec): NPS 8 takes B, A, C, D and G from drawing 
  assert.match(r.message,/ear sizes from drawing -0022/);
 });
 
-test('ear fill leaves the bolt force per ear blank and lists it as the gap',()=>{
+test('ear fill takes the strip force from 0014 and leaves the planar perforated-ear loads blank',()=>{
  const r=r50Master(r50Design(8),{strip:'ear'});
- for(const k of ['localFx','localFy','localM','jointFx','jointFy','jointM','bearingPressure'])assert.ok(!(k in r.values),k);
- assert.deepEqual(r.gaps.map(g=>g[0]),['earForce']);
- assert.equal(checkStatus('local',r.values).ready,false);
+ assert.equal(r.values.localFy,32865);assert.equal(r.values.localFx,0);assert.equal(r.values.localM,0);
+ for(const k of ['jointFx','jointFy','jointM','bearingPressure'])assert.ok(!(k in r.values),k);
+ assert.deepEqual(r.gaps.map(g=>g[0]),['earPlane','boltFit']);
+ assert.equal(checkStatus('local',r.values).ready,true);
+ const local=solveLocal(F.caseFromMaster('local',r.values));
+ assert.ok(local&&typeof local==='object'&&!local.error,JSON.stringify(local?.error));
 });
 
 test('with an entered bolt force the filled ear strip and perforated ear solve with the unchanged solvers',()=>{

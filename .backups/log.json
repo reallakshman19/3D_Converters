@@ -1,5 +1,5 @@
 {
-  "lastId": 1563,
+  "lastId": 1568,
   "entries": [
     {
       "id": 1,
@@ -8916,21 +8916,21 @@
       "id": 1274,
       "timestamp": "2026-10-08 07:00:00",
       "file": "agents/PR981_workreport.md",
-      "context": "P0 live Single mode actual entrypoint Smart→ATTA→MDS patch qualification evidence",
+      "context": "P0 live Single mode actual entrypoint Smart\u2192ATTA\u2192MDS patch qualification evidence",
       "backupFile": "13360_issue980_entrypoint_report.bak"
     },
     {
       "id": 1275,
       "timestamp": "2026-10-08 07:00:00",
       "file": "agents/status/PR981.yaml",
-      "context": "P0 live Single mode actual entrypoint Smart→ATTA→MDS patch qualification evidence",
+      "context": "P0 live Single mode actual entrypoint Smart\u2192ATTA\u2192MDS patch qualification evidence",
       "backupFile": "13361_issue980_entrypoint_report.bak"
     },
     {
       "id": 1276,
       "timestamp": "2026-10-08 07:00:00",
       "file": "agents/claims/PR981.yaml",
-      "context": "P0 live Single mode actual entrypoint Smart→ATTA→MDS patch qualification evidence",
+      "context": "P0 live Single mode actual entrypoint Smart\u2192ATTA\u2192MDS patch qualification evidence",
       "backupFile": "13362_issue980_entrypoint_report.bak"
     },
     {
@@ -11067,6 +11067,41 @@
       "file": "v045/roundtrip_foundation/lineage.py",
       "context": "Unmarked weights: evidence follows a blind's own weight",
       "backupFile": "1561_v045_roundtrip_foundation_lineage_py.bak"
+    },
+    {
+      "id": 1564,
+      "timestamp": "2026-12-23 05:01:20",
+      "file": "converters/engineering-calculations/supports/cl-a1/fea-master-r50.mjs",
+      "context": "R7.2 CL-A1 ear bolt force from 0014",
+      "backupFile": "1558_converters_engineering_calculations_supports_cl_a1_fea_master_r50_mjs.bak"
+    },
+    {
+      "id": 1565,
+      "timestamp": "2026-12-23 05:01:20",
+      "file": "converters/engineering-calculations/supports/cl-a1/fea-master-ear.mjs",
+      "context": "R7.2 CL-A1 ear bolt force from 0014",
+      "backupFile": "1559_converters_engineering_calculations_supports_cl_a1_fea_master_ear_mjs.bak"
+    },
+    {
+      "id": 1566,
+      "timestamp": "2026-12-23 05:01:20",
+      "file": "converters/engineering-calculations/supports/cl-a1/INPUT_BASIS.md",
+      "context": "R7.2 CL-A1 ear bolt force from 0014",
+      "backupFile": "1560_converters_engineering_calculations_supports_cl_a1_INPUT_BASIS_md.bak"
+    },
+    {
+      "id": 1567,
+      "timestamp": "2026-12-23 05:01:20",
+      "file": "tests/cl-a1-fea-ear-fill.test.mjs",
+      "context": "R7.2 ear force now filled",
+      "backupFile": "1561_tests_cl_a1_fea_ear_fill_test_mjs.bak"
+    },
+    {
+      "id": 1568,
+      "timestamp": "2026-12-23 05:01:20",
+      "file": "tests/cl-a1-fea-master.test.mjs",
+      "context": "R7.2 mirror list",
+      "backupFile": "1562_tests_cl_a1_fea_master_test_mjs.bak"
     }
   ]
 }
