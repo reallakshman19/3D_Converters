@@ -122,11 +122,50 @@ async function runCiiToUxml(context, primary, text, sourceVersion) {
   const stem = baseNameWithoutExtension(primary.name);
   const traceFile = context?.inputFiles?.find((file) => file.role === 'secondary' && file.bytes);
   const labels = traceFile ? parseStage1Trace(decodeTextUtf8(traceFile.bytes)) : null;
-  const result = convertCiiTextToUxml(text, { sourceName: primary.name, sourceVersion, labels: labels || [], unreadableTrace: traceFile && !labels ? traceFile.name : '' });
+  const options = { sourceName: primary.name, sourceVersion, labels: labels || [], unreadableTrace: traceFile && !labels ? traceFile.name : '' };
+  const strict = convertCiiTextToUxml(text, options);
+  let result = strict;
+  // Reuse Standalone's axis-preserving conversion for uncertain junctions.
+  // Keep strict diagnostics for audit. Never release a review for analysis.
+  if (strict.releaseBlocked) {
+    const review = convertCiiTextToUxml(text, {...options, isoDrawReview:true});
+    const {doc}=review;
+    const points=new Map(doc.anchors.map(a=>[a.id,a.point]));
+    // CII tees use a coincident point marker, not a drawable segment.
+    const markers=new Set(doc.segments.filter(s=>{
+      const a=points.get(s.startAnchorId),b=points.get(s.endAnchorId);
+      return s.type==='TEE_MAIN_RUN' && a && b && ['x','y','z'].every(k=>Number.isFinite(a[k])&&a[k]===b[k]);
+    }).map(s=>s.id));
+    if(markers.size){
+      doc.segments=doc.segments.filter(s=>!markers.has(s.id));
+      for(const c of doc.components)c.segmentIds=c.segmentIds.filter(id=>!markers.has(id));
+      review.diagnostics.push({severity:'warning',code:'CII_POINT_TEE_REVIEW',
+        message:markers.size+' coincident tee markers retained without zero-length axes.'});
+    }
+    const usable=doc.segments.filter(s=>s.type!=='SUPPORT_ASSOCIATION').every(s=>{
+      const a=points.get(s.startAnchorId),b=points.get(s.endAnchorId);
+      const length=a&&b&&Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
+      return Number.isFinite(length)&&length>0.001;
+    });
+    // These two diagnostics are emitted after the axes have been built.
+    const pending=review.diagnostics.filter(d=>d.severity==='error');
+    if (usable && doc.segments.some(s=>s.type!=='SUPPORT_ASSOCIATION') &&
+        pending.every(d=>['CII_UXML_BEND_DOES_NOT_FIT','CII_UXML_BEND_NODE_IS_ELEMENT_NODE'].includes(d.code))) {
+      const diagnostics=review.diagnostics.map(d=>d.severity==='error'?{...d,severity:'warning',sourceSeverity:'error'}:d);
+      result={...review,releaseBlocked:false,diagnostics,
+        summary:{...review.summary,errors:0,warnings:diagnostics.filter(d=>d.severity==='warning').length}};
+      doc.header.purpose='geometry-review-only';
+      doc.header.analysisRelease='BLOCKED';
+      doc.header.notes='Geometry review only. Verify CII sections, junctions and bend exits before analysis.';
+      doc.diagnostics.push(...diagnostics);
+    }
+  }
+  const reviewOnly = result!==strict;
   const audit = {
     schema: 'cii-to-uxml-audit/v1',
     converter: context.converterId || 'uxml_cii',
     direction: 'CII -> UXML',
+    ...(reviewOnly ? {reviewOnly, strictDiagnostics:strict.diagnostics, analysisRelease:'BLOCKED'} : {}),
     inputName: primary.name,
     traceName: traceFile?.name || '',
     summary: result.summary,
@@ -143,7 +182,7 @@ async function runCiiToUxml(context, primary, text, sourceVersion) {
     context.setStatus?.(`CII -> UXML blocked: ${s.errors} error(s). See the audit; no UXML was written.`, 'warn');
     return { ok: false, blocked: true, blockedMessage: 'UXML <-> CII blocked; no UXML was written (see the audit).', outputs: [auditOutput, traceOutput], logs: { stdout: [summaryLine, 'No UXML written: the CII has errors listed below.'], stderr: diagLines } };
   }
-  const outputs = [{ name: stem+'.uxml', text: toUxmlXml(result.doc), mime: 'application/xml;charset=utf-8' }, traceOutput, auditOutput];
+  const outputs = [{ name: stem+(reviewOnly?'.geometry-review.uxml':'.uxml'), text: toUxmlXml(result.doc), mime: 'application/xml;charset=utf-8' }, traceOutput, auditOutput];
   if (typeof document !== 'undefined' && document.body && ['uxml_cii','uxml_cii_v14'].includes(context.converterId)) {
     try {
       const {openUxmlRepairPopup} = await import('./uxml-repair-popup.js');
@@ -158,10 +197,12 @@ async function runCiiToUxml(context, primary, text, sourceVersion) {
       auditOutput.text=JSON.stringify(audit,null,2);
     } catch (e) { diagLines.push('UXML repair warning: '+e.message); }
   }
-  context.setStatus?.(`CII -> UXML done: ${stem}.uxml (${s.warnings} warning(s) in the audit).`, 'ok');
+  const reviewMessage=result.doc.header.notes;
+  context.setStatus?.(reviewOnly?reviewMessage:`CII -> UXML done: ${stem}.uxml (${s.warnings} warning(s) in the audit).`, reviewOnly?'warn':'ok');
   return {
     ok: true,
     blocked: false,
+    ...(reviewOnly?{reviewOnly,reviewMessage}:{}),
     outputs,
     logs: { stdout: [summaryLine], stderr: diagLines },
   };

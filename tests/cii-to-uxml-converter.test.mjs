@@ -730,7 +730,7 @@ test('round trip A: WT01_C2 UXML -> CII -> UXML, with and without the stage 1 tr
   }
 });
 
-test('registry: a .cii input runs CII -> UXML in the browser; blocked files give the audit only', async () => {
+test('registry: a .cii input runs CII -> UXML in the browser; recoverable sections give review geometry and unreadable files give audit only', async () => {
   const { getConverterById } = await imp('tabs/model-converters/converter-registry.js');
   const c = getConverterById('uxml_cii');
   assert.equal(c.inputs.find((i) => i.role === 'secondary')?.required, false);
@@ -742,9 +742,19 @@ test('registry: a .cii input runs CII -> UXML in the browser; blocked files give
   const traced = await c.run({ inputFiles: [{ role: 'primary', name: 'hand.cii', bytes: enc(cii(hand1())) }, { role: 'secondary', name: 't.csv', bytes: enc('uxmlId,uxmlType,position\n"V1","VALVE","1000 0 1000 -> 1500 0 1000"') }], options: {} });
   assert.ok(fromUxmlXml(traced.outputs[0].text).components.some((x) => x.id === 'V1' && x.type === 'VALVE'));
   const bad = await c.run({ inputFiles: [{ role: 'primary', name: 'bad.cii', bytes: enc(cii(hand1((x) => { x.elements[0].od = 0; }))) }], options: {} });
-  assert.deepEqual([bad.ok, bad.blocked, bad.outputs.map((o) => o.name)], [false, true, ['bad_cii_uxml.audit.json', 'bad_cii_uxml.trace.csv']]);
-  assert.equal(JSON.parse(bad.outputs[0].text).direction, 'CII -> UXML');
-  assert.match(bad.blockedMessage, /no UXML was written/);
+  assert.deepEqual([bad.ok,bad.blocked,bad.reviewOnly],[true,false,true]);
+  assert.deepEqual(bad.outputs.map(o=>o.name),['bad.geometry-review.uxml','bad_cii_uxml.trace.csv','bad_cii_uxml.audit.json']);
+  const review=fromUxmlXml(bad.outputs[0].text);
+  assert.equal(review.header.purpose,'geometry-review-only');
+  assert.equal(review.header.analysisRelease,'BLOCKED');
+  assert.ok(review.diagnostics.some(d=>d.code==='CII_UXML_SECTION_MISSING' && d.severity==='warning'));
+  assert.ok(review.diagnostics.every(d=>d.severity!=='error'));
+  const receipt=JSON.parse(bad.outputs[2].text);
+  assert.ok(receipt.strictDiagnostics.some(d=>d.code==='CII_UXML_SECTION_MISSING' && d.severity==='error'));
+  assert.equal(receipt.summary.errors,0);
+  const empty=await c.run({inputFiles:[{role:'primary',name:'empty.cii',bytes:enc('')}],options:{}});
+  assert.equal(empty.blocked,true);
+  assert.deepEqual(empty.outputs.map(o=>o.name),['empty_cii_uxml.audit.json','empty_cii_uxml.trace.csv']);
   // An unreadable trace is named, and counted in the summary.
   const junk = await c.run({ inputFiles: [{ role: 'primary', name: 'hand.cii', bytes: enc(cii(hand1())) }, { role: 'secondary', name: 't.csv', bytes: enc('a,b\n1,2') }], options: {} });
   const audit = JSON.parse(junk.outputs[2].text);
