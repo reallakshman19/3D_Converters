@@ -1,5 +1,5 @@
 {
-  "lastId": 1555,
+  "lastId": 1561,
   "entries": [
     {
       "id": 1,
@@ -10962,6 +10962,48 @@
       "file": "v045/roundtrip_foundation/lineage.py",
       "context": "CII weight fix: lineage follows the branch-start node",
       "backupFile": "1555_v045_roundtrip_foundation_lineage_py.bak"
+    },
+    {
+      "id": 1556,
+      "timestamp": "2026-12-23 01:57:33",
+      "file": "v045/converters/scripts/cii2019_weight_custody.py",
+      "context": "Unmarked weights: before blind/flange-once/olet rules",
+      "backupFile": "1556_v045_converters_scripts_cii2019_weight_custody_py.bak"
+    },
+    {
+      "id": 1557,
+      "timestamp": "2026-12-23 01:57:33",
+      "file": "v045/converters/scripts/xml_to_cii2019_runtime_custody.py",
+      "context": "Unmarked weights: before blind/flange-once/olet rules",
+      "backupFile": "1557_v045_converters_scripts_xml_to_cii2019_runtime_custody_py.bak"
+    },
+    {
+      "id": 1558,
+      "timestamp": "2026-12-23 01:57:33",
+      "file": "v045/converters/xml-cii-2019-standalone/engine.js",
+      "context": "Unmarked weights: before blind/flange-once/olet rules",
+      "backupFile": "1558_v045_converters_xml_cii_2019_standalone_engine_js.bak"
+    },
+    {
+      "id": 1559,
+      "timestamp": "2026-12-23 01:57:33",
+      "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-weight-custody.js",
+      "context": "Unmarked weights: before blind/flange-once/olet rules",
+      "backupFile": "1559_v045_tabs_xml_cii_2019_standalone_xml_cii_weight_custody_js.bak"
+    },
+    {
+      "id": 1560,
+      "timestamp": "2026-12-23 01:58:15",
+      "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-workflow-service.js",
+      "context": "Unmarked weights: olet line in the Run log",
+      "backupFile": "1560_v045_tabs_xml_cii_2019_standalone_xml_cii_workflow_service_js.bak"
+    },
+    {
+      "id": 1561,
+      "timestamp": "2026-12-23 02:03:28",
+      "file": "v045/roundtrip_foundation/lineage.py",
+      "context": "Unmarked weights: evidence follows a blind's own weight",
+      "backupFile": "1561_v045_roundtrip_foundation_lineage_py.bak"
     }
   ]
 }
