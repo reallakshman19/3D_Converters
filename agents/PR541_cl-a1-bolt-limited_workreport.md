@@ -1,4 +1,4 @@
-# Work report: R7.4 CL-A1 ear bolt force capped at 0014's bolt limit, strip stress check
+# Work report: PR 541, R7.4 CL-A1 ear bolt force capped at 0014's bolt limit, strip stress check
 
 Assignment: the owner asked on 23 Dec 2026 to settle the CL-A1 ear bolt stress at NPS 10 to 14 instead of leaving it
 for the drawing owner.
