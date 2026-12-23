@@ -1,3 +1,4 @@
+import { verifiedSpans } from './xml-cii-weight-spans.js';
 // Component weights through step 10's preparation (Owner 22 Dec 2026): none may go missing before the CII engine.
 // A component weight is a node's positive Weight. The short drop removes nodes on pieces of 6 mm or less, and a weight on
 // such a node went with it. Parts without the Rigid 2 mark count too (Owner 23 Dec 2026); an olet's is only listed. First the Owner's 17 Nov flange rules are applied on the document (a
@@ -138,8 +139,21 @@ export function weightCustodyLog(moved, gaskets, olets = []) {
 
 /** The engine's job with the weights the preparation lost (listed in the warnings) and the app's own. */
 export function withWeightFacts(job, lost, added = []) {
-  if (!lost.length && !added.length) return job;
   const config = JSON.parse(String(job.supportConfigJson || '') || '{}');
+  const stale = 'sourceSpanProofs' in config || LOST_WEIGHTS_KEY in config || APP_WEIGHTS_KEY in config;
+  delete config.sourceSpanProofs;
+  delete config[LOST_WEIGHTS_KEY];
+  delete config[APP_WEIGHTS_KEY];
+  if (config.recoverVerifiedWeights !== false && job.stagedJsonText && !job.options?.useTopoFixForCii) {
+    try {
+      const proofs = verifiedSpans(job.sourceText, job.stagedJsonText);
+      if (proofs.length) {
+        const removed = new Set(lost.map(row => row.reference));
+        config.sourceSpanProofs = proofs.map(proof => ({ ...proof, dropped: removed.has(proof.reference) }));
+      }
+    } catch { /* Preserve the writer's omission warnings if optional data is unreadable. */ }
+  }
+  if (!stale && !config.sourceSpanProofs && !lost.length && !added.length) return job;
   const rows = (some) => some.map(({ branch, nodeNumber, weight }) => ({ branch, nodeNumber, weight }));
   return { ...job, supportConfigJson: JSON.stringify({ ...config, ...(lost.length ? { [LOST_WEIGHTS_KEY]: rows(lost) } : {}),
     ...(added.length ? { [APP_WEIGHTS_KEY]: rows(added) } : {}) }, null, 2) };

@@ -79,6 +79,7 @@ function renderArtifacts(parent, state, report) {
       const details = createElement('details');
       const [code] = String(message).split(':');
       const title = {
+        CII_WEIGHT_RECOVERED: 'Weight assignments from staged JSON',
         CII_WEIGHT_NOT_WRITTEN: 'Omitted component weights',
         CII_WEIGHT_NOT_IN_CII: 'Weights without a CII element',
         CII_WEIGHT_UNCLEAR: 'Check weight assignment',
@@ -95,10 +96,22 @@ function renderArtifacts(parent, state, report) {
       details.append(createElement('summary', title || code), createElement('div', String(message)));
       note.appendChild(details);
     }
+    const assignments = state.result.diagnostics.assignments;
+    if (assignments?.length) {
+      const total = Number(assignments.reduce((sum, row) => sum + row.weight, 0).toFixed(9));
+      const save = button('download-weight-assignments', 'Download weight assignments (JSON)');
+      save.addEventListener('click', () => downloadTextFile('weight-assignments.json',
+        JSON.stringify({ assignedKg: total, rows: assignments }, null, 2), 'application/json'));
+      const confirmed = assignments.filter(row => row.verified).length;
+      note.append(createElement('div', 'Assigned ' + total + ' kg. CII pointers verified — ' + confirmed + '/' + assignments.length + '.'), save);
+    }
     const omissions = state.result.diagnostics.omissions;
     if (omissions?.rows?.length) {
       const count = omissions.rows.filter(row => row.review === 'Exact span for review').length;
-      note.appendChild(createElement('div', `Omitted ${omissions.omittedKg} kg across ${omissions.rows.length} components. Exact staged spans for review — ${count}.`));
+      const guidance = omissions.rows.every(row => row.review === 'No staged JSON')
+        ? ' Load matching staged JSON in JSON Trace to check for recoverable spans.'
+        : count ? ' Exact spans for review — ' + count + '.' : '';
+      note.appendChild(createElement('div', `Omitted ${omissions.omittedKg} kg across ${omissions.rows.length} components.${guidance}`));
       const save = button('download-omitted-weights', 'Download omitted weights (JSON)');
       save.addEventListener('click', () => downloadTextFile('omitted-weights.json', JSON.stringify(omissions, null, 2), 'application/json'));
       note.appendChild(save);
@@ -236,6 +249,8 @@ function renderRunOptions(parent, stateRef, state, render) {
   coordsSelect.addEventListener('change', (e) => { stateRef.current = updateWorkflowOptions(stateRef.current, { coordsMode: e.target.value }); if (typeof render === 'function') render(); });
   coordsLabel.appendChild(coordsSelect);
   optGrid.append(coordsLabel, optionCheckbox('createEnrichedXml', 'Create enriched XML before CII', !!state.options?.createEnrichedXml, stateRef, render), optionCheckbox('kgToNewton', 'kg -> N weight conversion (x10)', state.options?.kgToNewton !== false, stateRef, render));
+  if (actualSourceKind(state) === 'xml') optGrid.append(optionCheckbox('recoverVerifiedWeights',
+    'Recover rigid weights from verified staged spans (including adjacent gaskets)', state.options?.recoverVerifiedWeights !== false, stateRef, render));
   optCard.appendChild(optGrid);
 
   const topologyCard = createElement('div', '', 'model-converters-workflow-master-card');

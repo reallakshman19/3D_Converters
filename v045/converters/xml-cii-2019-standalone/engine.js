@@ -273,7 +273,7 @@ export async function runXmlCii2019StandaloneEngine(job) {
       }
       postprocess.push({ branch: `${sourceKind}-cii`, outputName: ciiName, argv: cii.argv, inputSource: topology.ciiInputSource || 'original' });
     }
-    const warnings = logs(stdout).filter(line => /^CII_(WEIGHT_INCOMPLETE|WEIGHT_NOT_WRITTEN|WEIGHT_UNCLEAR|WEIGHT_NOT_IN_CII|PROCESS_INCOMPLETE)[: ]/.test(line));
+    const warnings = logs(stdout).filter(line => /^CII_(WEIGHT_RECOVERED|WEIGHT_INCOMPLETE|WEIGHT_NOT_WRITTEN|WEIGHT_UNCLEAR|WEIGHT_NOT_IN_CII|PROCESS_INCOMPLETE)[: ]/.test(line));
     return {
       ok: true,
       sourceKind,

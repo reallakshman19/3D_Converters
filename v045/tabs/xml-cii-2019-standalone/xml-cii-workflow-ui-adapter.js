@@ -57,6 +57,7 @@ function enrichSupportConfigJson(state, branchScope = null) {
     config.weight.masterRows = weightMasterRows;
   }
   if (branchScope?.manifest) config.branchSelection = branchScope.manifest;
+  config.recoverVerifiedWeights = state.options?.recoverVerifiedWeights !== false;
   return JSON.stringify(config, null, 2);
 }
 

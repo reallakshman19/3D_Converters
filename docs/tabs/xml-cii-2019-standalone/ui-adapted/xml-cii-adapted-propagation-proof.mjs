@@ -52,7 +52,7 @@ export function parseCiiEngineeringFields(text) {
   }
   const rigid = (sections.get('RIGID') || []).map((line, index) => {
     const n = fields(line, 2);
-    return { index: index + 1, forceN: Number(n[1]) };
+    return { index: index + 1, forceN: Number(n[0]) };
   });
   // MISCEL_1 stores exact per-element numeric material IDs in groups of six.
   // The native writer may emit padded trailing slots; never search globally.

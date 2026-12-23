@@ -33,11 +33,11 @@ const xml = (nodes) => '<?xml version="1.0"?><PipeStressExport xmlns="http://ave
   + `<Branchname>/B1</Branchname>${nodes.join('')}</Branch></Pipe></PipeStressExport>`;
 
 /** Step 10's preparation and then the writer, on the XML and on the UXML document: {cii, uxmlCii, warning, moved, lost}. */
-async function run(sourceText) {
+async function run(sourceText, stagedJsonText = "", configInput = {}) {
   const stage = await runUxmlSupportsStage(jobFor(sourceText));
   const moved = stage.changes?.topology?.flangeWeights || [];
   const { lost } = weightsGone([sourceText, stage.preTopology?.xmlText].filter(Boolean), stage.xmlText, moved);
-  const config = withWeightFacts({ supportConfigJson: '{}' }, lost).supportConfigJson;
+  const config = withWeightFacts({ sourceText, stagedJsonText, supportConfigJson: JSON.stringify(configInput) }, lost).supportConfigJson;
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'v045-weights-'));
   const write = (name, text, more) => {
     const input = path.join(dir, name), out = path.join(dir, `${name}.cii`), changes = path.join(dir, 'changes.json');
@@ -95,7 +95,8 @@ test('FirstpassXML gives its weights only at start nodes: CII written, and all 3
   assert.equal(report.omittedKg, 1469.8);
   assert.equal(report.rows.length, 31);
   assert.deepEqual(report.rows.filter(r => r.review === 'Exact span for review').map(r => r.nodeNumber), [180, 590, 1700, 2010]);
-  assert.equal(report.rows.filter(r => r.review === 'Component type or branch mismatch').length, 7);
+  assert.equal(report.rows.filter(r => r.review === 'Component type or branch mismatch').length, 3);
+  assert.equal(report.rows.filter(r => r.review === 'Coincident component ends').length, 4);
   assert.equal(report.rows.filter(r => r.review === 'Element endpoints differ').length, 10);
   assert.equal(report.rows.filter(r => r.review.startsWith('No outgoing')).length, 10);
   assert.ok(omissionReview(logs, lost, staged.slice(0, 10)).rows.every(r => r.review === 'Unreadable staged JSON'));
@@ -236,4 +237,63 @@ test('Run discards failed JSON and old facts only in the recovered job, keeping 
   assert.equal(rows.filter(row => row.blocking).length, 0);
   assert.ok(rows.filter(row => row.status === 'ignored').every(row => row.severity === 'warning'));
   assert.ok(buildOutputRunChecklist({...original,sourceText:''}).some(row => row.blocking && row.id==='source-loaded'));
+});
+
+import { verifiedSpans } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-weight-spans.js';
+import { parseCiiEngineeringFields } from '../tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-propagation-proof.mjs';
+
+test('FirstpassXML plus its staged companion binds 23 source masses to their actual CII rigid pointers', async () => {
+  const xml = benchmark('1885Sjson/FirstpassXML'), staged = benchmark('1885Sjson/Sjson.json');
+  const source = new Map(readSourceNodes(xml).map(row=>[row.number,row]));
+  const output = await run(xml, staged);
+  const parsed = parseCiiEngineeringFields(output.cii);
+  const assignments = output.log.split(/\r?\n/).filter(s=>s.startsWith('CII_RECOVERY ')).map(s=>JSON.parse(s.slice(13)));
+  const expected = [
+    [140,130,160],[160,160,180],[180,180,190],[310,310,330],[350,350,360],[380,360,390],
+    [420,420,440],[530,530,550],[570,570,590],[590,590,600],[650,640,670],[670,670,690],
+    [710,690,720],[1700,1700,1710],[1870,1870,1890],[1920,1900,1930],[1970,1970,1990],
+    [1990,1990,2010],[2010,2010,2020],[2080,2070,2100],[2100,2100,2120],[2160,2160,2180],[2180,2180,2200],
+  ];
+  assert.deepEqual(assignments.map(r=>[Number(r.originalNode),r.fromNode,r.toNode]),expected);
+  const pointers = new Set();
+  for (const row of assignments) {
+    const edge = parsed.elements[row.element-1];
+    const part = source.get(Number(row.originalNode));
+    assert.deepEqual([Number(edge.from), Number(edge.to), edge.branch],[row.fromNode,row.toNode,row.branch]);
+    assert.equal(part.ref, row.reference);
+    assert.ok(edge.rigidPointer > 0 && !pointers.has(edge.rigidPointer));
+    pointers.add(edge.rigidPointer);
+    assert.equal(parsed.rigid[edge.rigidPointer-1].forceN, part.kg*10);
+  }
+  assert.equal(parsed.rigid.reduce((sum,row)=>sum+row.forceN,0),12392);
+  assert.equal(parsed.rigid.filter(row=>row.forceN>0).length,23);
+  assert.match(output.warning,/8 component weight.*230\.6 kg/);
+  const disabled = await run(xml, staged, {recoverVerifiedWeights:false});
+  assert.match(disabled.warning,/31 component weight/);
+  assert.ok(ciiRigidWeights(disabled.cii).every(n=>n===0));
+  assert.deepEqual(parseCiiEngineeringFields(disabled.cii).restraints.map(({line,...r})=>r),
+    parsed.restraints.map(({line,...r})=>r));
+});
+
+test('staged recovery rejects duplicate, wrong-owner, mismatched and incomplete evidence', () => {
+  const xml = benchmark('1885Sjson/FirstpassXML'), staged = benchmark('1885Sjson/Sjson.json');
+  const data = JSON.parse(staged);
+  const find = (key, value) => {
+    if (!value || typeof value !== 'object') return;
+    if (value.attributes?.REF?.endsWith('/'+key)) return value.attributes;
+    for(const v of Object.values(value)) { const hit=find(key,v); if(hit)return hit; }
+  };
+  const spans = () => verifiedSpans(xml, JSON.stringify(data));
+  assert.equal(verifiedSpans(xml, '[' + staged + ',' + staged + ']').length, 0);
+  assert.equal(verifiedSpans(xml, '').length, 0);
+  find('51238',data).OWNER = '/other';
+  find('51234',data).APOS.x += 0.001;
+  find('51237',data).APOS.x -= 0.001;
+  find('51250',data).NAME += '-replaced';
+  find('51248',data).TYPE = 'PIPE';
+  const candidates = spans();
+  for(const n of [180,140,350,310,1930,2120,2200,2210])assert.ok(!candidates.some(r=>Number(r.nodeNumber)===n));
+  assert.equal(candidates.find(r=>r.nodeNumber==='160').after, null);
+  const options = withWeightFacts({sourceText:xml, stagedJsonText:'{',supportConfigJson:JSON.stringify({sourceSpanProofs:candidates})},[]);
+  assert.ok(!JSON.parse(options.supportConfigJson).sourceSpanProofs);
 });

@@ -1,3 +1,5 @@
+import { parseCiiEngineeringFields } from '../../../tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-propagation-proof.mjs';
+import { checkAssignmentPointers } from './xml-cii-weight-spans.js';
 import { omissionReview } from './xml-cii-omission-review.js';
 import { normalizePsiSpelling } from './xml-cii-input-variants.js';
 import { modeBSourceConfigWarning, withModeBSourceConfigWarning } from '../../../converters/xml-cii2019-core/mode-b-source-config.js?v=20261113-x5a-2';
@@ -231,11 +233,25 @@ async function runWorkflow(job, runtime) {
       normalized.diagnostics.warnings = [...(normalized.diagnostics.warnings || []), message];
       normalized.logs.push(message);
     }
-    if (normalized.ciiText && normalized.diagnostics.warnings?.some(w => String(w).startsWith('CII_WEIGHT_NOT_WRITTEN'))) {
+    if (normalized.ciiText && normalized.diagnostics.warnings?.some(w => /^CII_WEIGHT_(RECOVERED|NOT_WRITTEN)/.test(w))) {
       try {
-        normalized.diagnostics.omissions = omissionReview(normalized.logs, weights.lost, factedJob.stagedJsonText,
+        const assignments = normalized.logs.filter(line => String(line).startsWith('CII_RECOVERY ')).map(line => JSON.parse(line.slice(13)));
+        if (assignments.length) {
+          let checked = assignments;
+          try {
+            checked = checkAssignmentPointers(assignments, parseCiiEngineeringFields(normalized.ciiText),
+              factedJob.options?.kgToNewton === false ? 1 : 10);
+          } catch { /* Keep the proposed rows available for review. */ }
+          normalized.diagnostics.assignments = checked;
+          if (checked.some(row => !row.verified)) {
+            normalized.diagnostics.warnings.push('CII_WEIGHT_UNCLEAR: Final rigid pointer or mass verification incomplete. Review the assignment report.');
+          }
+        }
+        const restored = new Set(assignments.filter(row => row.dropped).map(row => row.reference));
+        const lost = weights.lost.filter(row => !restored.has(row.reference));
+        normalized.diagnostics.omissions = omissionReview(normalized.logs, lost, factedJob.stagedJsonText,
           weightedNodes(factedJob.sourceText, true));
-        normalized.logs = normalized.logs.filter(line => !String(line).startsWith('CII_OMISSION '));
+        normalized.logs = normalized.logs.filter(line => !/^CII_(OMISSION|RECOVERY) /.test(line));
       } catch {
         normalized.diagnostics.warnings.push('CII_WEIGHT_UNCLEAR: See the original omission warning for details.');
       }
@@ -258,7 +274,11 @@ export async function runXmlCii2019WorkflowService(job, runtime = {}) {
     result.logs.push(message);
   }
   if (result.ciiText && result.diagnostics && result.restraintAudit?.status === 'PARTIAL') {
-    const message = 'CII_RESTRAINT_PARTIAL: Review gaps in restraint history even where recorded CII fields agree.';
+    const gaps = result.restraintAudit.summary?.provenanceGaps;
+    const unresolved = result.restraintAudit.coverage?.summary?.unresolved;
+    const message = 'CII_RESTRAINT_PARTIAL: Review gaps in restraint history even where recorded CII fields agree.'
+      + (gaps ? ' Records with incomplete history — ' + gaps + '.' : '')
+      + (unresolved ? ' Unresolved source support occurrences — ' + unresolved + '.' : '');
     result.diagnostics.warnings.push(message);
     result.logs.push(message);
   }

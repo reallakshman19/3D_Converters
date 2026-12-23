@@ -140,7 +140,7 @@ function connectedTarget(record,context,cache,referenced){
     :{status:numbers.length?'OWNER_AMBIGUOUS':'OWNER_MISSING',candidates:numbers};
 }
 
-export function restraintAuditTarget(record,{nativeXmlText,finalizedGeometry,parsed},cache) {
+export function restraintAuditTarget(record,{nativeXmlText,finalizedGeometry,parsed,psi116},cache) {
   if(!cache.branches)cache.branches=[...parseAuditXml(nativeXmlText).getElementsByTagName('Branch')];
   const target=record.target,branch=cache.branches[target.branchOccurrenceIndex];
   if(!branch||field(branch,'Branchname')!==target.branch)return {status:'BRANCH_UNRESOLVED'};
@@ -160,6 +160,23 @@ export function restraintAuditTarget(record,{nativeXmlText,finalizedGeometry,par
   if(selected&&referenced(field(selected,'NodeNumber')))
     return {status:'BOUND',node:field(selected,'NodeNumber'),method:Array.isArray(ordinals)?'retained-source-ordinal':'original-node'};
   if(record.physicalPlacement)return connectedTarget(record,{finalizedGeometry},cache,referenced);
+  // A shared junction may retain its number from a different branch.
+  // Prove exact position, a unique retained number and a pointer on the
+  // original branch at an immediately adjacent source occurrence.
+  if(psi116&&selected&&record.after&&target.componentType==='ATTA'&&point(target.position)) {
+    const position=point(target.position), index=nodes.indexOf(selected);
+    const adjacent=[nodes[index-1],nodes[index+1]].filter(Boolean).map(n=>field(n,'NodeNumber'));
+    const samePoint=n=>point(field(n,'Position'))?.every((v,i)=>v===position[i]);
+    const junctions=new Set();
+    if(samePoint(selected))for(const edge of parsed.elements) {
+      if(edge.branch!==target.branch||!edge.restraintPointer)continue;
+      const other=adjacent.includes(edge.from)?edge.to:adjacent.includes(edge.to)?edge.from:null;
+      if(!other||!parsed.restraints.some(s=>s.node===other&&s.blockIndex===edge.restraintPointer))continue;
+      const owners=cache.branches.flatMap(b=>children(b,'Node')).filter(n=>field(n,'NodeNumber')===other);
+      if(owners.length===1&&samePoint(owners[0]))junctions.add(other);
+    }
+    if(junctions.size===1)return {status:'BOUND',node:[...junctions][0],method:'shared-junction-pointer',sourceNode:target.nodeNumber};
+  }
   // Follow only already retained native XML occurrences in the exact original
   // branch. Never guess a new edge/owner or select a candidate by its value.
   const aliases=nodes.filter(n=>coincident(target.position,field(n,'Position'))&&referenced(field(n,'NodeNumber')));

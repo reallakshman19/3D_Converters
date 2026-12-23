@@ -11,13 +11,13 @@ with sync_playwright() as p:
  page.on('pageerror',lambda e:print('ERROR',e))
  page.goto('http://127.0.0.1:8060/',wait_until='domcontentloaded')
  page.set_default_timeout(12000)
- for case in sys.argv[1:] or ['first','case','missing','zero','process','space','config','staging','bad']:
+ for case in sys.argv[1:] or ['first','verified','disabled','case','missing','zero','process','space','config','staging','bad']:
   page.evaluate(r"""async name=>{
    const dir='/v045/tabs/xml-cii-2019-standalone/ui-adapted/';
    const state=(await import(dir+'xml-cii-adapted-state.js')).createXmlCiiAdaptedWorkflowState();
    const panel=await import(dir+'xml-cii-adapted-output-run.js');
    const events=await import(dir+'xml-cii-adapted-events-smart.js');
-   let sourceText=await (await fetch('/Benchmarks/'+(name==='first'?'1885Sjson/FirstpassXML':'XML-CII-2019/SYS-6-S8810010-01.xml'))).text();
+   let sourceText=await (await fetch('/Benchmarks/'+(['first','verified','disabled'].includes(name)?'1885Sjson/FirstpassXML':'XML-CII-2019/SYS-6-S8810010-01.xml'))).text();
    if(name==='case')sourceText=sourceText.replaceAll('NodeNumber>', 'NODENUMBER>').replaceAll('Branchname>', 'BranchName>');
    if(name==='missing')sourceText=sourceText.replace(/<Weight>.*?<\/Weight>/g,'');
    if(name==='zero')sourceText=sourceText.replace(/<Weight>.*?<\/Weight>/g,'<Weight>0</Weight>');
@@ -27,11 +27,14 @@ with sync_playwright() as p:
    state.sourceText=sourceText;state.sourceKind='xml';state.options.outputMode='both';state.activePhaseId='output-run';
    if(name==='config')state.supportConfigJson='{invalid';
    if(name==='staging'){state.xml229StagedSourceReceipt={phase:'FAILED'};state.stagedJsonText='broken';}
+   if(['verified','disabled'].includes(name))state.stagedJsonText=await (await fetch('/Benchmarks/1885Sjson/Sjson.json')).text();
    window.ref={current:state};
    const card=document.createElement('div');document.body.replaceChildren(card);
    const render=()=>{panel.renderStandaloneOutputRunPanel(card,ref,render);events.bindAdaptedWorkflowEvents(card,ref,render)};
    render();
   }""",case)
+  if case=='disabled':
+   page.get_by_label('Recover rigid weights',exact=False).uncheck()
   page.locator('[data-action=run]').click()
   page.wait_for_function('ref.current.result !== null && !ref.current.running',timeout=90000)
   info=page.evaluate("""()=>{const r=ref.current.result;return [r.ok,r.error?.slice(-200),r.ciiText?.length,[...new Set(r.diagnostics?.warnings?.map(x=>x.split(':')[0]))],document.body.innerText.includes('CII generated with warnings')]}""")
@@ -41,12 +44,29 @@ with sync_playwright() as p:
    assert not info[0] and buttons.first.is_disabled()
    continue
   assert info[0] and info[2] and info[4] and buttons.count()==2
-  code={'config':'CII_CONFIG_SKIPPED','staging':'CII_STAGED_SKIPPED','first':'CII_WEIGHT_NOT_WRITTEN','process':'CII_PROCESS_SOURCE_GAPS',
+  code={'verified':'CII_WEIGHT_RECOVERED','disabled':'CII_WEIGHT_NOT_WRITTEN','config':'CII_CONFIG_SKIPPED','staging':'CII_STAGED_SKIPPED','first':'CII_WEIGHT_NOT_WRITTEN','process':'CII_PROCESS_SOURCE_GAPS',
         'case':'CII_XML_NORMALIZED','space':'CII_XML_NORMALIZED'}.get(case,'CII_WEIGHT_INCOMPLETE')
   assert code in info[3]
   expected=page.evaluate('ref.current.result.ciiText').encode()
   assert b'#$ ELEMENTS' in expected
 
+  if case=='verified':
+   with page.expect_download() as dl:
+    page.locator('[data-action=download-weight-assignments]').click()
+   evidence=json.loads(dl.value.path().read_bytes())
+   assert evidence['assignedKg']==1239.2 and len(evidence['rows'])==23
+   assert all(row['verified'] for row in evidence['rows'])
+   with page.expect_download() as dl:
+    page.locator('[data-action=download-omitted-weights]').click()
+   omitted=json.loads(dl.value.path().read_bytes())
+   assert omitted['omittedKg']==230.6 and len(omitted['rows'])==8
+   assert len({r['reference'] for r in evidence['rows']+omitted['rows']})==31
+   assert page.evaluate('ref.current.result.restraintAudit.coverage.summary.failed')==0
+   assert page.evaluate('ref.current.result.restraintAudit.summary.failed')==0
+  if case=='disabled':
+   assert 'CII_WEIGHT_RECOVERED' not in info[3]
+   assert page.locator('[data-action=download-weight-assignments]').count()==0
+   assert page.evaluate('ref.current.result.diagnostics.omissions.omittedKg')==1469.8
   if case == 'first':
    with page.expect_download() as report:
     page.locator('[data-action=download-omitted-weights]').click()

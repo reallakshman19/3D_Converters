@@ -98,6 +98,38 @@ function reconcileAxisChanges(records,parsed) {
   });
 }
 
+// Repeated types may be separate supports. Require distinct staged references
+// from one owner and a unique one-to-one match of every field in the block.
+function reconcileDistinctSlots(records,parsed) {
+  const groups=new Map();
+  for(const row of records) {
+    if(row.status!=='DUPLICATE_SLOT'||row.physicalPlacement)continue;
+    const key=JSON.stringify([row.target.branchOccurrenceIndex,row.target.sourceNodeOrdinal,row.mapping.node,row.expected.typeCode]);
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(row);
+  }
+  const resolved=new Map();
+  for(const group of groups.values()) {
+    const fields=group.map(row=>row.source?.member?.fields);
+    const owner=fields[0]?.OWNER, first=group[0];
+    if(!owner||!first.target.branch||!owner.startsWith(first.target.branch+'/')||
+       fields.some(f=>!f?.REF||f.OWNER!==owner)||new Set(fields.map(f=>f.REF)).size!==group.length||
+       !fields.some(f=>f.REF===first.target.componentRefNo))continue;
+    const elements=parsed.elements.filter(e=>e.branch===first.target.branch&&[e.from,e.to].includes(first.mapping.node));
+    const slots=first.candidates.filter(slot=>elements.some(e=>e.restraintPointer===slot.blockIndex));
+    if(slots.length!==group.length||new Set(slots.map(s=>s.blockIndex)).size!==1)continue;
+    const matches=group.map(row=>slots.filter(s=>!compare(row.expected,s).length));
+    if(matches.some(list=>list.length!==1)||new Set(matches.map(list=>list[0].recordIndex)).size!==group.length)continue;
+    group.forEach((row,i)=>{
+      const address=matches[i][0];
+      const observed={...address,elements:elements.filter(e=>e.restraintPointer===address.blockIndex)
+        .map(e=>({index:e.index,from:e.from,to:e.to,branch:e.branch}))};
+      resolved.set(row,{...row,observed,mismatches:[],status:'VERIFIED',slotMatch:'unique-fields-same-staged-owner'});
+    });
+  }
+  return records.map(row=>resolved.get(row)||row);
+}
+
 function unexplainedSlots(records,parsed) {
   const nodes=new Set(records.filter(r=>r.mapping?.status==='BOUND').map(r=>r.mapping.node));
   const matched=new Set(records.filter(r=>r.observed).map(r=>r.observed.recordIndex));
@@ -112,7 +144,8 @@ export function verifyRecordedRestraintFields(records,{ciiText,nativeXmlText,con
   if(parsed.elements.some(e=>!Number.isSafeInteger(e.restraintPointer)||e.restraintPointer<0||e.restraintPointer>parsed.restraintBlockCount))
     throw new Error('RESTRAINT_AUDIT_POINTER_INVALID');
   const context={parsed,config,nativeXmlText,finalizedGeometry,psi116:true},cache={};
-  const checked=reconcileAxisChanges(records.map(row=>inspectRecord(row,context,cache)),parsed);
+  const scoped=records.map(row=>inspectRecord(row,context,cache));
+  const checked=reconcileAxisChanges(reconcileDistinctSlots(scoped,parsed),parsed);
   const extra=unexplainedSlots(checked,parsed);
   return {records:checked,errors:extra.length?[{code:'RESTRAINT_AUDIT_UNEXPLAINED_SLOT',slots:extra}]:[]};
 }

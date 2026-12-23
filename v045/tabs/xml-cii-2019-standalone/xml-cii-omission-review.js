@@ -1,5 +1,5 @@
 // Read-only. A geometric match alone cannot authorize changing loads or rigidity.
-function indexReferences(text, wanted) {
+export function indexReferences(text, wanted) {
   const refs = new Map();
   const pending = [JSON.parse(text)];
   while (pending.length) {
@@ -12,9 +12,9 @@ function indexReferences(text, wanted) {
   return refs;
 }
 
-const xyz = p => [p?.x, p?.y, p?.z];
-const valid = p => Array.isArray(p) && p.length === 3 && p.every(Number.isFinite);
-const same = (p, q) => valid(p) && valid(q) && p.every((v, i) => v === q[i]);
+export const xyz = p => [p?.x, p?.y, p?.z];
+export const valid = p => Array.isArray(p) && p.length === 3 && p.every(Number.isFinite);
+export const same = (p, q) => valid(p) && valid(q) && p.every((v, i) => v === q[i]);
 
 function review(row, refs, unavailable) {
   const { branch, reference, type, position, outgoing = [] } = row;
@@ -23,13 +23,14 @@ function review(row, refs, unavailable) {
   const attrs = refs.get(reference);
   if (!attrs) return { ...row, review: 'Duplicate staged reference' };
   row = { ...row, stagedType: attrs.TYPE, stagedOwner: attrs.OWNER };
+  const start = xyz(attrs.APOS), end = xyz(attrs.LPOS);
+  if (same(start, position) && same(start, end))
+    return { ...row, stagedEnd: end, review: 'Coincident component ends', typeMismatch: attrs.TYPE !== type };
   if (!branch || attrs.TYPE !== type || !(attrs.OWNER === branch || attrs.OWNER?.startsWith?.(branch + '/')))
     return { ...row, review: 'Component type or branch mismatch' };
-  const start = xyz(attrs.APOS), end = xyz(attrs.LPOS);
   if (!same(start, position) || !valid(end)) return { ...row, review: 'Check staged coordinates' };
   const matches = outgoing.filter(edge => same(start, edge.start) && same(end, edge.end));
-  const status = same(start, end) ? 'Coincident component ends'
-    : !outgoing.length ? 'No outgoing element at source occurrence'
+  const status = !outgoing.length ? 'No outgoing element at source occurrence'
     : !matches.length ? 'Element endpoints differ'
     : matches.length > 1 ? 'Multiple matching elements' : 'Exact span for review';
   return { ...row, stagedEnd: end, review: status };

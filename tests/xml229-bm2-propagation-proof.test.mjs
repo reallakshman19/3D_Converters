@@ -31,7 +31,7 @@ const sample = [
   '#$ VERSION', '5', '#$ CONTROL', '2 0 0 0 0 0', '#$ ELEMENTS',
   ...element(10, 20, branch, 50, 145, 900, 1),
   ...element(30, 40, other, 0, 0, 0, 0),
-  '#$ RIGID', row(368, 125),
+  '#$ RIGID', row(125, 0),
 ].join('\n');
 
 test('absence and temp sentinel never convert to engineering zero', () => {

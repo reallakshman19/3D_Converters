@@ -3,7 +3,7 @@
 [Draft PR](https://github.com/reallakshman19/3D_Converters/pull/531) · codex/cii-warning-download · base e8d7338 after #529 and #530 · ENGINEERING_CRITICAL
 Owner requested GitHub publication and an unmerged draft. No rollout. The existing PR531_workreport.md belongs to a different Chapter IX project and is preserved.
 
-## Status
+## Initial status
 Implemented for the active v0.45 Run workflow. The primary change is in the engine and enrichment checks because a disabled button cannot restore missing CII bytes. Weight review is opt-in. The user can cancel a requested review. Omitted mass, zero or missing weights, process gaps, optional enrichment discrepancies, tag normalization and failed restraint audits are reported beside downloads. Detailed diagnostics remain available. The original upload is unchanged. Known PSI116 casing and declaration whitespace are recoverable. Unparseable XML, missing structural owners and invalid geometry remain errors. No solver, restraint design, topology or TopoFix defaults changed.
 
 ## Initial reproduction and evidence
@@ -37,6 +37,40 @@ Then replay python tests/xml-cii-v045-unmarked-weights.test.py and CHROMIUM_PATH
 
 **Four-master Chromium replay** — passed with no open Run findings using the original line list XLSX, piping-class JSON, material TXT and embedded weight master. Checked invalid JSON replacement and EF-05 weight save, undo and retention. The local harness used the installed Chromium executable and network proxy for SheetJS. Four additional static tests for lifecycle and historical CII dropdown versions failed with identical version assertions on clean main and the draft.
 
-## Next work
+## Status | staged mass recovery and restraint trace | 23 December 2026
 
-Prioritize source ownership over proximity assignment because component aliases and shared endpoints can double count mass. First verify four exact spans against rigid and gasket ownership (30 min), classify ten endpoint offsets (20 min), trace ten absent spans and seven type conflicts (20 min), resolve three FirstpassXML restraint locations (15 min), then run three native imports if available and reconcile outstanding CI (15 min).
+Draft PR 531 remains unmerged. Development validation only. No deployment or change to solver units. This update supersedes the earlier 31-omission result **when the matching staged JSON is loaded**. Under Run Options, recovery is enabled for verified rigid spans and can be switched off. The original XML and staged JSON are unchanged.
+
+### Reproduction
+
+Load Benchmarks/1885Sjson/FirstpassXML in Source and Benchmarks/1885Sjson/Sjson.json in JSON Trace, wait for the import to commit, then Run. Inspect Download weight assignments (JSON) and Download omitted weights (JSON). Either Download CII button produces the same 376,189 bytes. With XML alone or recovery switched off, all 31 masses remain unassigned and the XML-only export still works. Recovery skips the committed TopoFix input path.
+
+| Task | Evidence | Result |
+| --- | --- | --- |
+| Exact spans | Unique reference, branch, rigid start and two coordinates | 4 of 4, 155.8 kg |
+| Gasket offsets | Match the adjacent gasket's owner and two ends in the same direction | 10 of 10, 363.1 kg |
+| Missing spans and type aliases | 6 removed starts retained via unique directed edges plus 3 inline INST aliases confirmed by tag and description | 9 of 17, 720.3 kg |
+| Restraints | Shared junction 1350 to 10 owns block 25. Distinct staged members with 0 and 10 mm gaps map one-to-one at nodes 2240 and 2350 | 3 locations resolved |
+| CI and interoperability | Isolated Python dependency failure reproduced on clean main and corrected in both worker inventories. Eight tests pass. Reparsed 3 reference exports, native CAESAR II unavailable | Partial |
+
+The staged CII contains 141 elements and 34 rigid records, including 23 positive weights. All 23 assignments were checked against the actual CII element, branch, node pair, unique rigid pointer and scaled first field. The reader previously inspected the reserved second field. At the selected factor of 10, the written sum is 12,392. The total assigned mass of 1,239.2 kg plus 230.6 kg omitted reconciles to 1,469.8 kg. This balance covers the 31 non-gasket source contributions only. It excludes gasket mass under the existing gasket removal policy.
+
+The unresolved flanges at 470, 1010, 1120 and 1670 lack an isolated outgoing span (179 kg). The other four at 1930, 2120, 2200 and 2210 have coincident staged endpoints (51.6 kg). No location or mass is guessed. Converting a verified source rigid component to an explicit CII rigid element can change the analysis. Inspect these assignments before engineering use.
+
+The PS-12244 source profile at 90 was transferred to 80. The journal now traces the recorded transfer instead of separately reporting deletion and addition. This explains the change from 57 to 56 staged records. Staged field agreement is 56/56 and XML-only agreement is 49/49. Staged coverage remains partial with 108 of 139 source occurrences accounted for, 31 without a qualified type and six provenance gaps. This is independent of the 31 mass entries. LAUNCHERTOPO and EF-05 retain one and two negative-node ownership warnings respectively. All three reference files retain the preceding byte hashes and no invalid auxiliary pointers.
+
+### Validation and recovery
+
+- 104 focused Node tests using --experimental-vm-modules, both weight writer suites, 8 Python substage tests, the four-master browser flow and 20 Run-panel downloads. Truncated XML still produced no output. The input with a failed staged replacement matched XML-only output.
+- Tested duplicate references, wrong owners, altered staged coordinates, conflicting tags, ambiguous restraint slots, scale and pointer errors, disabled recovery and absent companion data. Changing direction, branch, pointer presence, uniqueness or written mass was detected for all 23 assignments. Slot mutations challenged both repeated Y restraints.
+- GitHub had no workflow runs available for ee1927e at the time of the follow-up. The older CI register is historical. No workflow gates were removed. No external Master Index edit. No independent review or native import sign-off.
+
+### Next five tasks
+
+1. Trace the four absent isolated spans against original branch topology (30 min).
+2. Determine verified point-load or blind-flange ownership for the four coincident components (25 min).
+3. Classify 31 unresolved support sources and six history gaps (20 min).
+4. Trace three negative-node restraint warnings on two reference models (15 min).
+5. Reconcile current CI and perform three native imports when CAESAR II is available (10 min).
+
+Trace the four missing spans first. They account for 179 kg and need explicit topology evidence to prevent placement on an adjacent pipe or reducer.

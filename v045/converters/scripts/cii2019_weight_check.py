@@ -211,6 +211,80 @@ def warning(lost: list[dict], left: list[tuple[SourceNode, str]]) -> str | None:
             + " ".join(f"{title}: {_listed(some)}." for title, some in groups if some))
 
 
+def _recover_spans(model, branches, lost, left, proofs):
+    """Only unused, uniquely owned directed elements can receive an omitted rigid mass."""
+    from collections import Counter, defaultdict
+    if not proofs:
+        return model, lost, left, []
+    branch_of = {n.index: i for i, rows in enumerate(branches) for n in rows}
+    branch_names = Counter(rows[0].branch for rows in branches if rows)
+    incoming = Counter(e.to_node.source_index for e in model.edges)
+    by_span = defaultdict(list)
+    for k, edge in enumerate(model.edges):
+        a, b = edge.from_node, edge.to_node
+        branch = branch_of.get(a.source_index)
+        if branch is None or branch != branch_of.get(b.source_index):
+            continue
+        name = branches[branch][0].branch
+        if branch_names[name] == 1:
+            by_span[name, tuple(a.position), tuple(b.position)].append(k)
+    retained = defaultdict(list)
+    for n, _ in left:
+        if n.rigid and n.endpoint == 1:
+            retained[n.branch, n.reference, n.kind, n.weight].append(n)
+    dropped = defaultdict(list)
+    for i, row in enumerate(lost):
+        dropped[str(row['branch']), str(row['nodeNumber']), float(row['weight'])].append(i)
+    candidates = defaultdict(list)
+    for proof in proofs:
+        name, ref, kg = proof['branch'], proof['reference'], proof['weight']
+        start, end = tuple(proof['start']), tuple(proof['end'])
+        if start == end or not math.isfinite(kg) or kg <= 0:
+            continue
+        nodes = retained[name, ref, proof['type'], kg]
+        gone = dropped[name, str(proof['nodeNumber']), kg]
+        if len(nodes) + len(gone) != 1 or bool(gone) != proof.get("dropped"):
+            continue
+        if nodes and nodes[0].position != start:
+            continue
+        starts, ends = {start: None}, {end: None}
+        if gone and proof.get('before'):
+            starts[tuple(proof['before']['point'])] = proof['before']['reference']
+        if proof.get('after'):
+            ends[tuple(proof['after']['point'])] = proof['after']['reference']
+        hits = [(k, [g for g in (starts[p], ends[q]) if g]) for p in starts for q in ends
+                for k in by_span.get((name, p, q), ())
+                if not nodes or model.edges[k].from_node.source_index == nodes[0].index]
+        if len(hits) != 1:
+            continue
+        k, gaskets = hits[0]
+        e = model.edges[k]
+        if (k in model.edge_to_bend_index or k in model.edge_to_reducer_index or
+                incoming[e.to_node.source_index] != 1 or
+                (k in model.edge_to_rigid_index and base._rigid_weight_for_edge(e) != 0)):
+            continue
+        candidates[k].append((proof, nodes, gone, gaskets))
+    changes, assigned, restored, records = {}, set(), set(), []
+    for k, options in candidates.items():
+        if len(options) != 1:
+            continue
+        p, nodes, gone, gaskets = options[0]
+        e = model.edges[k]
+        changes[k] = p['weight']
+        if nodes:
+            assigned.add(nodes[0].index)
+        else:
+            restored.add(gone[0])
+        records.append(dict(reference=p['reference'], branch=p['branch'], originalNode=p['nodeNumber'],
+                            type=p['type'], stagedType=p['stagedType'], stagedOwner=p['owner'],
+                            weight=p['weight'], fromNode=e.from_node.node_number, toNode=e.to_node.node_number,
+                            element=k + 1, gaskets=gaskets, dropped=bool(gone)))
+    if changes:
+        model = _with_elements(model, changes)
+    return (model, [r for i, r in enumerate(lost) if i not in restored],
+            [(n, why) for n, why in left if n.index not in assigned], records)
+
+
 def _report_omissions(model, left):
     """Review evidence only. Keep the file writer independent of this export."""
     outgoing = {}
@@ -246,13 +320,8 @@ def require_weights_on_their_elements(path, model, support_config: dict):
               f"{_listed((node.branch, node.number, node.weight) for node in guesses)}.")
     left += [(node, why) for node, why in unmarked if node not in guesses]
     left = [(node, why) for node, why in left if why != "start-only" or _key(node) not in added]
-    message = warning(list(support_config.get(LOST_KEY) or []), left)
-    if message:
-        print(message)
-        try:
-            _report_omissions(model, left)
-        except Exception as exc:
-            print(f"CII_WEIGHT_UNCLEAR omission report incomplete ({type(exc).__name__})")
+    lost = list(support_config.get(LOST_KEY) or [])
+    if left:
         # Remove only the ambiguous contribution. Preserve the flange/blind
         # assignments and pipe classifications already resolved above.
         ambiguous = {node.index: node.weight for node, why in left if why == "start-only"}
@@ -261,4 +330,21 @@ def require_weights_on_their_elements(path, model, support_config: dict):
                    if n.source_index in ambiguous}
         if changes:
             model = _with_elements(model, changes)
+    try:
+        model, lost, left, records = _recover_spans(model, branches, lost, left, support_config.get('sourceSpanProofs'))
+    except Exception as exc:
+        print(f"CII_WEIGHT_UNCLEAR staged recovery skipped ({type(exc).__name__})")
+        records = []
+    if records:
+        for record in records:
+            print('CII_RECOVERY ' + json.dumps(record))
+        print(f"CII_WEIGHT_RECOVERED: {len(records)} rigid components, {sum(r['weight'] for r in records):.9g} kg "
+              "assigned to verified spans. Review the exported weight assignments before analysis.")
+    message = warning(lost, left)
+    if message:
+        print(message)
+        try:
+            _report_omissions(model, left)
+        except Exception as exc:
+            print(f"CII_WEIGHT_UNCLEAR omission report incomplete ({type(exc).__name__})")
     return model

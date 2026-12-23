@@ -163,7 +163,26 @@ export function activeRestraintRecords(journal) {
     row.restraints.forEach((after,ordinal)=>{
       const own=original?.restraints.some((r,i)=>!used.has(i)&&equal(r,after));
       const extra=!own&&extras.find(o=>o.restraints.some((r,i)=>!usedOf.get(o).has(i)&&equal(r,after)&&reached(o,r)));
-      if(!extra)return records.push(record(journal,row,original,after,ordinal,used));
+      if(!extra) {
+        const direct=record(journal,row,original,after,ordinal,used);
+        // A source profile may have been enriched before its support was moved.
+        // Only follow an actual dropped-row transfer with a unique producer event.
+        if(!own&&direct.disposition==='ADDED'&&direct.source.kind==='pipeline-stage') {
+          const sources=extras.filter(o=>info.get(o).gone&&reached(o,after)&&
+            o.restraints.some(r=>r.Type===after.Type)&&o.target.branchOccurrenceIndex===row.target.branchOccurrenceIndex);
+          if(sources.length===1) {
+            const from=sources[0], prior=info.get(from).reached;
+            const index=prior.findIndex(r=>equal(r,after));
+            if(prior.filter(r=>equal(r,after)).length===1&&origin(journal,from,after,index)?.event) {
+              const moved=record(journal,from,from,after,index,usedOf.get(from));
+              if(!carried.has(from))carried.set(from,new Set());
+              for(const i of usedOf.get(from))carried.get(from).add(i);
+              return records.push({...moved,id:direct.id,target:row.target,restraintOrdinal:ordinal,carriedFrom:from.target});
+            }
+          }
+        }
+        return records.push(direct);
+      }
       const made=record(journal,row,extra,after,ordinal,usedOf.get(extra));
       if(!carried.has(extra))carried.set(extra,new Set());
       carried.get(extra).add(made.source.restraintOrdinal);
