@@ -6,6 +6,7 @@ import { convertPsi116ToUxml } from '../converters/xml-to-uxml/convert.js';
 import { toUxmlXml } from '../converters/uxml-cii/uxml-writer.js';
 import { fromUxmlXml } from '../vendor/from-uxml-xml.js';
 import { convertUxmlToPsiXml } from '../converters/uxml-cii/uxml-to-psi-xml.js';
+import { geometryReview } from '../converters/xml-to-uxml/review.js';
 import { run } from '../tabs/model-converters/converters/xml-to-uxml.js';
 
 const file=rel=>readFileSync(new URL('../'+rel,import.meta.url),'utf8');
@@ -95,10 +96,70 @@ test('selection order, runner wiring and root/docs mirror preserve existing CII 
   const registry=file('tabs/model-converters/converter-registry.js'),legacy=file('tabs/model-converters/legacy-adapter.js');
   for(const s of [registry,legacy])assert.match(s,/'xml_to_uxml',\s+'xml_to_cii',\s+'uxml_cii',\s+'uxml_cii_v14',\s+'cii_syntax_check_2019',/);
   assert.match(registry,/xml_to_uxml: xmlToUxmlRun/);
-  for(const p of ['tabs/model-converters/converter-registry.js','tabs/model-converters/legacy-adapter.js','tabs/model-converters/converters/xml-to-uxml.js',...['convert','connections','graph','geometry-checks','occurrences','source','supports'].map(s=>'converters/xml-to-uxml/'+s+'.js')])assert.equal(file(p),file('docs/'+p),p);
+  for(const p of ['tabs/model-converters/converter-registry.js','tabs/model-converters/legacy-adapter.js','tabs/model-converters/converters/xml-to-uxml.js',...['convert','connections','graph','geometry-checks','occurrences','source','supports','carriers','review','review-bends'].map(s=>'converters/xml-to-uxml/'+s+'.js')])assert.equal(file(p),file('docs/'+p),p);
 });
 test('existing incomplete plant inputs report blockers rather than fabricating piping',()=>{
   for(const [path,code] of [['Benchmarks/WSW-2-RE-AFC.xml','SECTION_NOT_STATED'],['Benchmarks/1885Sjson/FirstpassXML','INCOMPLETE_COMPONENT_PORTS']]){
     blocked(convert(file(path)),code);
   }
+});
+
+test('paired carriers with a post-exit interior attachment split once in station order, not backwards',()=>{
+  const carrier='PIPE AUTO /LINE/B1 1';
+  const support='<Restraint><Type>+Z</Type><Gap>0</Gap><Stiffness>0</Stiffness><Friction>0</Friction></Restraint>';
+  const r=convert(xml([branch([row(10,'PIPE',1,[0,0,0],carrier),row(20,'PIPE',2,[1000,0,0],carrier),row(30,'ATTA',1,[400,0,0],'support',{ConnectionType:'SUPPORT'}).replace('</Node>',support+'</Node>')])]));
+  passed(r);assert.deepEqual(r.doc.segments.map(x=>x.length),[400,600]);assert.equal(r.doc.supports.length,1);
+  assert.equal(r.doc.supports[0].hostCandidates[0].distanceMm,0);
+});
+test('carrier elbow from two same-branch source axes and radius, not from a diagonal chord',()=>{
+  const input=xml([branch([row(10,'PIPE',1,[0,0,0],'PIPE AUTO /LINE/B1 1'),row(20,'PIPE',2,[900,0,0],'PIPE AUTO /LINE/B1 1'),
+    row(30,'ELBO',0,[900,0,0],'elbow',{BendRadius:100}),row(40,'PIPE',1,[1000,100,0],'PIPE AUTO /LINE/B1 2'),row(50,'PIPE',2,[1000,1000,0],'PIPE AUTO /LINE/B1 2')])]);
+  const r=convert(input);passed(r);const c=r.doc.components.find(x=>x.type==='ELBOW');
+  assert.deepEqual(anchor(r.doc,c,'CP'),{x:1000,y:0,z:0});
+  assert.deepEqual(anchor(r.doc,c,'EP1'),{x:900,y:0,z:0});
+  assert.deepEqual(anchor(r.doc,c,'EP2'),{x:1000,y:100,z:0});
+  assert.equal(r.doc.anchors.find(a=>a.componentId===c.id&&a.role==='CP').confidence,'DERIVED');
+  assert.deepEqual(r.doc.segments.map(x=>x.length),[900,100,100,900]);
+  const wrong=convert(input.replace('<BendRadius>100','<BendRadius>120'));
+  blocked(wrong,'CARRIER_BEND_PORTS_UNRESOLVED');
+  assert.equal(wrong.summary.elbows,0);
+});
+test('WSW missing walls and rounded diagonal bends are separate review-only output, original input unchanged',async()=>{
+  const input=file('Benchmarks/WSW-2-RE-AFC.xml'),r=convert(input),original=structuredClone(r.doc);
+  blocked(r,'SECTION_NOT_STATED');
+  assert.ok(!r.diagnostics.some(d=>['INCOMPLETE_COMPONENT_PORTS','UNWITNESSED_NEAR_NODES','SPAN_UNDER_CONSUMER_TOLERANCE'].includes(d.code)));
+  const review=geometryReview(r);assert.ok(review);assert.equal(review.header.analysisRelease,'BLOCKED');
+  assert.deepEqual(r.doc,original);assert.equal(review.components.filter(c=>c.type==='ELBOW').length,5);
+  const rounded=review.diagnostics.filter(d=>d.code==='REVIEW_BEND_ROUNDING');
+  assert.equal(rounded.length,2);
+  assert.ok(rounded.flatMap(d=>d.changes).every(c=>c.deltaMm>0&&c.deltaMm<=0.01));
+  assert.ok(review.components.filter(c=>c.type!=='SUPPORT'&&c.type!=='UNKNOWN').every(c=>c.derived.engineeringGeometry.wallThicknessMm===0&&c.rawAttributes['WALL-SPEC-UNAVAILABLE']));
+  const result=await run({inputFiles:[{role:'primary',name:'WSW.xml',bytes:new TextEncoder().encode(input)}]});
+  assert.equal(result.reviewOnly,true);assert.match(result.reviewMessage,/No stress-analysis release/);assert.match(file('tabs/model-converters/legacy-adapter.js'),/GEOMETRY REVIEW ONLY — NOT FOR ANALYSIS/);assert.deepEqual(result.outputs.map(o=>o.name),['WSW.geometry-review.uxml','WSW.xml-to-uxml.audit.json']);
+  const audit=JSON.parse(result.outputs[1].text);assert.equal(audit.analysisReleaseBlocked,true);assert.equal(audit.reviewDiagnostics.filter(d=>d.code==='REVIEW_BEND_ROUNDING').length,2);
+});
+test('1885 carrier review recovers 11 witnessed elbows, withholds working sections, and retains all source bytes including entities',()=>{
+  const input=file('Benchmarks/1885Sjson/FirstpassXML'),r=convert(input);assert.equal(r.releaseBlocked,true);
+  assert.equal(r.summary.elbows,11);assert.equal(r.summary.segments,95);
+  assert.equal(r.diagnostics.filter(d=>d.code==='CARRIER_BEND_PORTS_UNRESOLVED').length,3);
+  assert.equal(r.diagnostics.filter(d=>d.code==='FINITE_SPAN_OVERLAP').length,0);
+  const review=geometryReview(r);assert.ok(review);assert.equal(review.header.reviewKind,'PARTIAL_CARRIER');
+  const c=review.components.find(c=>c.type==='PIPE');
+  assert.equal(c.derived.engineeringGeometry.wallThicknessMm,0);
+  assert.ok(c.rawAttributes['PSI116-REVIEW-SOURCE-SECTION'].wallThicknessMm>0);
+  const reread=fromUxmlXml(toUxmlXml(review));assert.equal(reread.sources[0].sourceText,input);
+  assert.equal(reread.sources[0].hash,hash(input));
+  assert.equal(reread.components.length,106);
+});
+test('review never bypasses conflicting source identity, overlap or invalid sections',()=>{
+  const a=xml([branch([start(10,[0,0,0]),end(20,[1000,0,0])]),branch([start(10,[0,5,0]),end(30,[0,100,0])],'B')]).replaceAll('<WallThickness>6.02','<WallThickness>0');
+  assert.equal(geometryReview(convert(a)),null);
+  assert.equal(geometryReview(convert(straight().replaceAll('<WallThickness>6.02','<WallThickness>-2'))),null);
+});
+test('UXML writer preserves literal XML entity text in JSON throughout old double-decoding readers',()=>{
+  const r=convert(straight());r.doc.header.notes='&quot; &amp; &lt; &gt; &apos;';
+  r.doc.sources[0].sourceText+=' &quot; &amp; &lt; &gt; &apos;';
+  const decoded=fromUxmlXml(toUxmlXml(r.doc));
+  assert.equal(decoded.header.notes,r.doc.header.notes);assert.equal(decoded.sources[0].sourceText,r.doc.sources[0].sourceText);
+  assert.equal(file('converters/uxml-cii/uxml-writer.js'),file('docs/converters/uxml-cii/uxml-writer.js'));
 });

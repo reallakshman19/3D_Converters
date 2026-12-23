@@ -29,6 +29,15 @@ export function resolveBranchStarts(plans,ctx) {
     }
     for(const row of [g.entry,g.exit])if(row.connection&&row.nodeNumber>0&&!ends.includes(row))ends.push(row);
   }
+  // Explicit BRAN ends on different branches with the same positive node
+  // number and position witness a continuation, unlike proximity welding.
+  const boundaries=plans.flatMap(({groups})=>[groups[0],groups.at(-1)].filter(g=>g?.type==='BRAN'&&g.entry.connection==='BRAN').map(g=>g.entry));
+  for(const a of new Set(boundaries)){
+    if(a.endpoint!==2||!(a.nodeNumber>0))continue;
+    const matches=boundaries.filter(b=>b!==a&&b.branch!==a.branch&&b.endpoint===1&&b.nodeNumber===a.nodeNumber&&same(a.p,b.p));
+    if(matches.length===1&&boundaries.filter(b=>b.endpoint===2&&b.nodeNumber===a.nodeNumber&&same(a.p,b.p)).length===1)ctx.join(a,matches[0]);
+    else if(matches.length)ctx.diag('error','BRANCH_CONTINUATION_AMBIGUOUS','Numbered BRAN continuation has multiple possible endpoints.',[a,...matches]);
+  }
   for(const {groups} of plans){
     for(const g of groups){
       const r=g.entry;

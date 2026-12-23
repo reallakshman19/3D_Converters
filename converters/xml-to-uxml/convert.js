@@ -3,29 +3,44 @@ import { problems } from '../../vendor/uxml-axes/uxml-axes.mjs';
 import { sourceBendProjection } from '../uxml-cii/source-bends.js';
 import { readSource, distance, num, same, point } from './source.js';
 import { occurrences, bendGeometry, routeEnds, isMarker } from './occurrences.js';
-import { graphFor, addComponent, addAnchor, pipeBetween, inline, branchFitting } from './graph.js';
+import { graphFor, addComponent, addAnchor, addSpan, pipeBetween, inline, branchFitting } from './graph.js';
 import { identities, checkNumberedRows, resolveBranchStarts, linkPorts, guardCoincidence } from './connections.js';
 import { addSupports } from './supports.js';
 import { checkFiniteGeometry } from './geometry-checks.js';
+import { hasCarriers, prepareCarriers, emitCarrier, resolveCarrierBends } from './carriers.js';
 
 export const XML_TO_UXML_SCHEMA='psi116-xml-to-uxml/v1';
 function bend(ctx,branch,g) {
   const b=bendGeometry(g,ctx.units,ctx.diag);
   if(!b)return;
   const raw={'BEND-RADIUS-MM':b.radius,ANGLE:b.angle,'PSI116-SIF':num(g.center.node,'SIF')};
-  const c=addComponent(ctx,'ELBOW',branch,g.rows,g.center,{raw});
+  const c=addComponent(ctx,'ELBOW',branch,g.rows,g.center,{raw:{...raw,...(g.carrierBend?{'PSI116-CORNER-BASIS':'CARRIER_AXES_RADIUS_INTERSECTION'}:{})}});
+  if(g.carrierBend){
+    for(const [a,z] of [[g.entry,g.center],[g.center,g.exit]])addSpan(ctx,'PIPE',branch,g.rows,a,z,g.entry,{raw:{'PSI116-ELBOW-OVERLAY':c.id}});
+  }
   for(const [role,row] of [['EP1',g.entry],['CP',g.center],['EP2',g.exit]])addAnchor(ctx,c,role,row);
   ctx.bends.push({g,c,b});
 }
-function emitBranch(ctx,{branch,groups}) {
+function emitBranch(ctx,plan) {
+  const {branch,groups}=plan, carrierLayout=hasCarriers(branch);
+  if(carrierLayout)prepareCarriers(ctx,plan);
   let prev=null;
   for(const g of groups){
+    if(carrierLayout&&g.type==='ATTA')continue;
+    if(g.type==='UNRESOLVED_CARRIER_ELBOW'){prev=null;continue;}
     if(g.type==='OLET'&&(!same(g.entry.p,g.center.p)||!same(g.exit.p,g.center.p))){
       ctx.diag('error','OLET_HEADER_PORTS_UNSUPPORTED','Olet requires explicit coincident header-centre roles.',g.rows);continue;
     }
     const [entry,exit]=routeEnds(g);
-    if(prev)pipeBetween(ctx,branch,prev,entry);
-    if(g.type==='ELBOW')bend(ctx,branch,g);
+    if(prev){
+      if(!carrierLayout||same(prev.p,entry.p))pipeBetween(ctx,branch,prev,entry);
+      else ctx.diag('error','CARRIER_ROUTE_GAP','No finite explicit carrier or fully witnessed fitting spans this source gap.',[prev,entry]);
+    }
+    if(g.type==='CARRIER')emitCarrier(ctx,branch,g);
+    else if(g.type==='GASKET_EVIDENCE'){
+      const c=addComponent(ctx,'UNKNOWN',branch,g.rows,g.entry,{raw:{'PSI116-ZERO-LENGTH-TYPE':'GASKET'}});
+      addAnchor(ctx,c,'POS',g.entry);ctx.join(g.entry,g.exit);
+    }else if(g.type==='ELBOW')bend(ctx,branch,g);
     else if(g.type==='TEE'||g.type==='OLET'){
       branchFitting(ctx,branch,g);
       if(g.type==='OLET'){ctx.join(entry,g.center);ctx.join(exit,g.center);}
@@ -81,7 +96,7 @@ export function convertPsi116ToUxml(xml,{sourceName='model.xml',sha256}={}) {
     doc=graphFor(source,xml,sourceName,sha256);
     const ids=identities(),ctx={doc,units:source.units,diag,...ids,edges:[],portRows:[],bends:[]};
     checkNumberedRows(source.branches,diag);
-    const plans=source.branches.map(branch=>({branch,groups:occurrences(branch,diag)}));
+    const plans=source.branches.map(branch=>({branch,groups:resolveCarrierBends(ctx,occurrences(branch,diag))}));
     resolveBranchStarts(plans,ctx);
     for(const plan of plans)emitBranch(ctx,plan);
     addSupports(ctx,plans);

@@ -523,7 +523,7 @@ const CONVERTER_DEFS = {
     label: 'XML->UXML',
     primaryAccept: '.xml,.XML',
     primaryLabel: 'PSI116 XML Input',
-    description: 'Convert PSI116 XML directly to physical UXML with a conversion audit. Ambiguous geometry or unsupported source data blocks release.',
+    description: 'Convert PSI116 XML directly to UXML with a conversion audit. Missing walls or incomplete explicit carriers may produce a separate geometry-review-only file with warnings; engineering release stays blocked.',
     defaults: {},
     fields: [],
   },

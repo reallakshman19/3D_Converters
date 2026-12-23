@@ -9579,13 +9579,16 @@ export function renderModelConvertersTab(container) {
       setCiiWarningRows(response.logs?.warnings || []);
       setLogs(logLines);
 
-      if (response.blocked) {
+      const reviewOnly = selectedConverter === 'xml_to_uxml' && response.reviewOnly === true;
+      if (reviewOnly) {
+        setStatus(`GEOMETRY REVIEW ONLY — NOT FOR ANALYSIS: ${output.name}`, 'bad');
+      } else if (response.blocked) {
         setStatus(`BLOCKED: ${output.name}`, 'bad');
       } else if (selectedConverter !== 'pcf_continuity_check') {
         setStatus(`Completed: ${output.name}`, 'ok');
       }
-      notify({ level: response.blocked ? 'warning' : 'success', title: 'Converter', message: response.blocked ? (response.blockedMessage || `${converter.label} blocked; no CII was emitted.`) : `${converter.label} completed.` });
-      emit(response.blocked ? RuntimeEvents.MODEL_CONVERTER_ERROR : RuntimeEvents.MODEL_CONVERTER_SUCCESS, { converterId: selectedConverter, output: output.name });
+      notify({ level: response.blocked || reviewOnly ? 'warning' : 'success', title: 'Converter', message: reviewOnly ? response.reviewMessage : response.blocked ? (response.blockedMessage || `${converter.label} blocked; no CII was emitted.`) : `${converter.label} completed.` });
+      emit(response.blocked || reviewOnly ? RuntimeEvents.MODEL_CONVERTER_ERROR : RuntimeEvents.MODEL_CONVERTER_SUCCESS, { converterId: selectedConverter, output: output.name });
 
       const stpOut = outputs.find((o) => {
         const n = _toText(o?.name).toLowerCase();

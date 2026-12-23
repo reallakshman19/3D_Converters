@@ -31,8 +31,8 @@ export function addComponent(ctx,type,branch,rows,representative,extra={}) {
 }
 export function addAnchor(ctx,c,role,r) {
   const id=c.id+':'+role;
-  ctx.doc.anchors.push({id,componentId:c.id,role,point:point(r.p),sourceField:'Position',
-    nodeNumber:r.nodeNumber===null?'':String(r.nodeNumber),sourceRefs:['PSI116'],sourceRecordKey:r.key,confidence:'EXACT_SOURCE'});
+  ctx.doc.anchors.push({id,componentId:c.id,role,point:point(r.p),sourceField:r.derivedPosition?'Carrier axes and source radius intersection':'Position',
+    nodeNumber:r.nodeNumber===null?'':String(r.nodeNumber),sourceRefs:['PSI116'],sourceRecordKey:r.key,confidence:r.derivedPosition?'DERIVED':'EXACT_SOURCE'});
   c.anchorIds.push(id);
   return id;
 }
