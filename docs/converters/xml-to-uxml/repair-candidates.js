@@ -17,8 +17,10 @@ function endpoint(node,g,hosted){
 }
 function matchSections(a,b){
   const x=a.section,y=b.section;
+  const mat = c => c.rawAttributes?.['CII-MATERIAL-NUMBER'] ?? c.rawAttributes?.['PSI116-MATERIAL-NUMBER'];
+  if (a.a.meta?.ciiStationId && (!(x?.wallThicknessMm>0) || mat(a.c)==null)) return false;
   return x?.odMm>0&&y?.odMm>0&&Math.abs(x.odMm-y.odMm)<=1e-6&&
-    x.wallThicknessMm===y.wallThicknessMm&&a.c.rawAttributes?.['PSI116-MATERIAL-NUMBER']===b.c.rawAttributes?.['PSI116-MATERIAL-NUMBER'];
+    x.wallThicknessMm===y.wallThicknessMm&&mat(a.c)===mat(b.c);
 }
 function blockedBySource(doc,a,b){
   const keys=new Set([a.a.sourceRecordKey,b.a.sourceRecordKey]);
@@ -76,7 +78,7 @@ export function proposeRepairs(doc,value){
       keepPortId:a.p?.id,movePortId:b.p?.id,segmentId:b.s.id,keepGroup:a.node.group,moveGroup:b.node.group,
       keepNode:a.a?.nodeNumber||a.node.anchors[0]?.nodeNumber||a.node.key,moveNode:b.a?.nodeNumber||b.node.anchors[0]?.nodeNumber||b.node.key,
       keepPoint:a.node.point,movePoint:b.node.point,distanceMm:gap(a.node.point,b.node.point),
-      oldLengthMm:b.s.length,newLengthMm:gap(a.node.point,b.other.point),keepLine:a.c?.lineKey??'',moveLine:b.c?.lineKey??''};
+      oldLengthMm:b.s.length??gap(b.node.point,b.other.point),newLengthMm:gap(a.node.point,b.other.point),keepLine:a.c?.lineKey??'',moveLine:b.c?.lineKey??''};
   });
   candidates.sort((a,b)=>Number(b.eligible)-Number(a.eligible)||a.distanceMm-b.distanceMm||a.id.localeCompare(b.id));
   return {toleranceMm,before,candidates};

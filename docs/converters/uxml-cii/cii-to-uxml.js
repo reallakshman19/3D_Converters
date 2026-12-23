@@ -35,6 +35,8 @@ export function convertCiiTextToUxml(text, options = {}) {
   return convertCiiToUxml(readCii(text), options);
 }
 
+import { assignCiiStations } from './cii-stations.js';
+
 export function convertCiiToUxml(model, options = {}) {
   const inputElements = model.elements?.length ?? 0;
   const legacy = model.version === 4.5 ? projectPsi2014CoincidentLinks(model) : null;
@@ -475,7 +477,7 @@ export function convertCiiToUxml(model, options = {}) {
       addAnchor(c, 'EP1', j.tap); addAnchor(c, 'EP2', j.tap); addAnchor(c, 'CP', pos.get(n)); addAnchor(c, 'BP', j.tap);
       addPort(c, 'OLET_HEADER_TAP', 'EP1', boreOf(br.od));
       addPort(c, 'OLET_BRANCH_OUT', 'EP2', boreOf(br.od));
-      addSegment(c, 'OLET_BRANCH', review ? 'CP' : 'EP1', 'EP2');
+      addSegment(c, 'OLET_BRANCH', 'CP', 'EP2');
       link(key(j.run[0]), key(j.run[1])); link(key(j.branch), `${c.id}:OLET_BRANCH_OUT`);
       trace.push({ ciiElement: '', ciiNodes: `${n}`, uxmlId: c.id, uxmlType: 'OLET', position: posText(j.tap), note: `on the header surface; branch ${br.od} on header ${run.od}` });
     }
@@ -577,6 +579,8 @@ export function convertCiiToUxml(model, options = {}) {
   // ---- trace rows that named nothing ----
   const unusedRows = componentRows.filter((l) => l.type !== 'PIPE' && !usedIds.has(l.id));
   if (unusedRows.length) diag('warning', 'CII_UXML_TRACE_ROWS_NOT_USED', `${unusedRows.length} trace row(s) lie on the model but name no component of that kind in the CII: ${some(unusedRows.map((l) => `${l.type} ${l.id}`), 8)}.`);
+
+  assignCiiStations(doc, els, endPort, startShift);
 
   // ---- named losses ----
   const restrained = new Set(els.flatMap((e) => (e.ptr.restraint > 0 ? model.restraints[e.ptr.restraint - 1].slots.map((s) => s.node) : [])));

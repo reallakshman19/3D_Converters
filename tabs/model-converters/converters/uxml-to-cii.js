@@ -118,7 +118,7 @@ function ciiTraceToCsv(rows) {
 }
 
 /** Stage 2: CII -> UXML, in the browser (no Python). */
-function runCiiToUxml(context, primary, text, sourceVersion) {
+async function runCiiToUxml(context, primary, text, sourceVersion) {
   const stem = baseNameWithoutExtension(primary.name);
   const traceFile = context?.inputFiles?.find((file) => file.role === 'secondary' && file.bytes);
   const labels = traceFile ? parseStage1Trace(decodeTextUtf8(traceFile.bytes)) : null;
@@ -143,11 +143,26 @@ function runCiiToUxml(context, primary, text, sourceVersion) {
     context.setStatus?.(`CII -> UXML blocked: ${s.errors} error(s). See the audit; no UXML was written.`, 'warn');
     return { ok: false, blocked: true, blockedMessage: 'UXML <-> CII blocked; no UXML was written (see the audit).', outputs: [auditOutput, traceOutput], logs: { stdout: [summaryLine, 'No UXML written: the CII has errors listed below.'], stderr: diagLines } };
   }
+  const outputs = [{ name: stem+'.uxml', text: toUxmlXml(result.doc), mime: 'application/xml;charset=utf-8' }, traceOutput, auditOutput];
+  if (typeof document !== 'undefined' && document.body && ['uxml_cii','uxml_cii_v14'].includes(context.converterId)) {
+    try {
+      const {openUxmlRepairPopup} = await import('./uxml-repair-popup.js');
+      const choice = await openUxmlRepairPopup(result.doc, {sourceName:primary.name});
+      if (choice.action === 'cancel') return {ok:false, blocked:false, outputs:[], logs:{stdout:['Cancelled'],stderr:[]}};
+      audit.repairScan=choice.scan;
+      if (choice.action === 'apply') {
+        const review=choice.result.doc;
+        audit.repair=review.header.repairSummary;
+        outputs.push({name:stem+'.repaired.geometry-review.uxml',text:toUxmlXml(review),mime:'application/xml;charset=utf-8'});
+      }
+      auditOutput.text=JSON.stringify(audit,null,2);
+    } catch (e) { diagLines.push('UXML repair warning: '+e.message); }
+  }
   context.setStatus?.(`CII -> UXML done: ${stem}.uxml (${s.warnings} warning(s) in the audit).`, 'ok');
   return {
     ok: true,
     blocked: false,
-    outputs: [{ name: `${stem}.uxml`, text: toUxmlXml(result.doc), mime: 'application/xml;charset=utf-8' }, traceOutput, auditOutput],
+    outputs,
     logs: { stdout: [summaryLine], stderr: diagLines },
   };
 }

@@ -1,7 +1,8 @@
 // Coordinate-station projection for the physical exchange (not raw evidence anchors).
 // The converter has already rejected unexplained coincidences inside the consumer weld envelope.
 export const xyz = a => [a.point.x, a.point.y, a.point.z];
-export const station = a => xyz(a).map(n => Math.round(n * 1e6)).join(',');
+// Separate coincident CII networks, even when a header and a tap share a source reference.
+export const station = a => (a.meta?.ciiStationId ? 'cii:'+a.meta.ciiStationId+'@' : '') + xyz(a).map(n => Math.round(n * 1e6)).join(',');
 export const subtract = (a,b) => a.map((v,i) => v-b[i]);
 export const dot = (a,b) => a.reduce((s,v,i) => s+v*b[i],0);
 export const length = a => Math.hypot(...a);
@@ -19,8 +20,12 @@ export function routeGraph(doc) {
     n.edges.push(s);return n;
   };
   for(const s of doc.segments){
+    if(s.type==='SUPPORT_ASSOCIATION')continue;
     const a=anchors.get(s.startAnchorId),b=anchors.get(s.endAnchorId);
     if(!a||!b){missing.push(s.id);continue;}
+    // A CII point tee marks the junction of three incident spans, not a fourth span.
+    if(s.type==='TEE_MAIN_RUN' && components.get(s.componentId)?.rawAttributes?.SOURCE==='cii-to-uxml'
+      && station(a)===station(b))continue;
     const center=s.type==='TEE_MAIN_RUN'&&components.get(s.componentId)?.anchorIds.map(id=>anchors.get(id)).find(x=>x?.role==='CP');
     const legs=center?[[a,center],[center,b]]:[[a,b]];
     for(const [left,right] of legs){
@@ -44,8 +49,8 @@ export function auditRepairTopology(doc,g=routeGraph(doc)){
   const incident=new Set(doc.segments.map(s=>s.componentId));
   const hosts=new Set(doc.segments.map(s=>s.id));
   const supportComponents=new Set(doc.supports.filter(s=>s.hostCandidates?.some(h=>hosts.has(h.segmentId))).map(s=>s.componentId));
-  const overlay=c=>['ELBOW','BEND'].includes(c.type)&&c.anchorIds.some(id=>{
-    const a=g.anchors.get(id);return a?.role==='CP'&&g.nodes.has(station(a));
+  const overlay=c=>(['ELBOW','BEND'].includes(c.type)||c.type==='TEE'&&c.rawAttributes?.SOURCE==='cii-to-uxml')&&c.anchorIds.some(id=>{
+    const a=g.anchors.get(id);return a?.role==='CP'&&(g.nodes.get(station(a))?.edges.length??0)>=(c.type==='TEE'?3:1);
   });
   const evidence=c=>c.type==='UNKNOWN'&&c.rawAttributes?.['PSI116-ZERO-LENGTH-TYPE']==='GASKET'&&c.anchorIds.some(id=>{
     const a=g.anchors.get(id);return a&&g.nodes.has(station(a));

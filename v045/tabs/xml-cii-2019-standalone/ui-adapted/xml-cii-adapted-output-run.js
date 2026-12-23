@@ -163,7 +163,21 @@ function renderArtifacts(parent, state, report) {
       status.append(createElement('summary', 'UXML export warning — ' + error.message));
     }
   });
-  buttonsDiv.appendChild(iso);
+  const repair = button('repair-uxml', 'UXML Repair', !state.result?.ciiText);
+  repair.addEventListener('click', async () => {
+    status.replaceChildren();
+    try {
+      const {buildIsoDrawDownload} = await import('../xml-cii-iso-download.js');
+      const {openUxmlRepairPopup} = await import('../../../../tabs/model-converters/converters/uxml-repair-popup.js');
+      const {toUxmlXml} = await import('../../../../converters/uxml-cii/uxml-writer.js');
+      const file = buildIsoDrawDownload(state.result, {useStagedBends:bends.checked, useRigidContacts:contacts.checked});
+      const choice = await openUxmlRepairPopup(file.doc, {sourceName:file.name});
+      if (choice.action === 'original') downloadTextFile(file.name,file.text,'application/xml;charset=utf-8');
+      if (choice.action === 'apply') downloadTextFile(file.name.replace(/\.uxml$/i,'.repaired.geometry-review.uxml'),
+        toUxmlXml(choice.result.doc),'application/xml;charset=utf-8');
+    } catch (e) { status.append(createElement('summary','Repair warning — '+e.message+' Original download available.')); }
+  });
+  buttonsDiv.append(iso, repair);
   panel.append(buttonsDiv, status);
   renderAdaptedCiiPreviewCanvas(panel, state, report);
 }
