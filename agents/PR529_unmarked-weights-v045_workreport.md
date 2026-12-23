@@ -1,10 +1,10 @@
-# PR (draft): v0.45 CII, weights on parts without the Rigid mark
+# PR 529: v0.45 CII, weights on parts without the Rigid mark
 
-- WIP `unmarked-weights`, branch `claude/eager-dijkstra-c8bpbt`, base `main` 27dffc4. Plan approved by the Owner on 23 Dec 2026 ("Build all four parts"; one draft PR).
+- PR 529 (was WIP `unmarked-weights`), branch `claude/eager-dijkstra-c8bpbt`, base `main` 27dffc4, main 3490b28 (PR 528) merged in. Plan approved by the Owner on 23 Dec 2026 ("Build all four parts"; one draft PR).
 - Criticality: ENGINEERING_CRITICAL (CII rigid weights and which elements are rigid, live Run page).
 - Merge: Owner only, not given.
 - Exact next action: the Owner decides on the merge.
-- Other open work: PR 528 (skipped weights stay 0 kg) shares only `.backups/log.json` with this PR.
+- PR 528 (skipped weights stay 0 kg) was merged to main during this work; its tests pass with this change.
 
 ## Why
 
