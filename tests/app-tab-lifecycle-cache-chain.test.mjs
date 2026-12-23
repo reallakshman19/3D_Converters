@@ -4,14 +4,16 @@ import { readFile } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
+// Keys are the current release on each edge (all later than the 28 Sep tab-lifecycle release), so the
+// lifecycle code below is fetched fresh. Bump an entry here when a release re-versions that edge.
 const cachePaths = new Map([
-  ['index.html', 'main-rhbg-fitguard.js?v=20260928-issue776-authority-2-regex1-tabperf1'],
-  ['main-rhbg-fitguard.js', 'core/app.js?v=20260928-issue776-authority-2-regex1-tabperf1'],
-  ['core/app.js', 'app-standalone-runtime.js?v=20260928-issue776-authority-2-regex1-tabperf1'],
-  ['core/app-standalone-runtime.js', 'model-converters-tab.js?v=20260928-rvm-full-scope-core-1-tabperf1'],
-  ['tabs/model-converters-tab.js', 'model-converters/index.js?v=20260928-rvm-full-scope-core-1-tabperf1'],
-  ['tabs/model-converters/index.js', 'ModelConvertersTab-fbx2-managed-reference.js?v=20260928-rvm-full-scope-core-1-tabperf1'],
-  ['tabs/model-converters/ModelConvertersTab-fbx2-managed-reference.js', 'ModelConvertersTab.js?v=20260928-rvm-full-scope-core-1-tabperf1'],
+  ['index.html', 'main-rhbg-fitguard.js?v=20261214-pua1-r10-1'],
+  ['main-rhbg-fitguard.js', 'core/app.js?v=20261214-pua1-r10-1'],
+  ['core/app.js', 'app-standalone-runtime.js?v=20261216-fea-handoff-1'],
+  ['core/app-standalone-runtime.js', 'model-converters-tab.js?v=20261001-single-weight-owners-1'],
+  ['tabs/model-converters-tab.js', 'model-converters/index.js?v=20261008-txt-tree-ux-r5-1'],
+  ['tabs/model-converters/index.js', 'ModelConvertersTab-fbx2-managed-reference.js?v=20261008-txt-tree-ux-r5-1'],
+  ['tabs/model-converters/ModelConvertersTab-fbx2-managed-reference.js', 'ModelConvertersTab.js?v=20261008-txt-tree-ux-r5-1'],
   ['tabs/model-converters/ModelConvertersTab.js', 'inputxml-property-transfer-popup-ui-v4.js?v=20260615-inputxml-property-transfer-popup-host-hide-1-tabperf1'],
   ['tabs/model-converters/inputxml-property-transfer-popup-ui-v4.js', 'inputxml-property-transfer-popup-ui-v3.js?v=20260615-inputxml-property-transfer-popup-guarded-mock-1-tabperf1'],
 ]);
@@ -26,7 +28,7 @@ test('tab lifecycle code is reachable through fresh deployment URLs and mirrors'
     read('core/app.js'), read('core/app-standalone-runtime.js'),
     read('tabs/model-converters/legacy-adapter.js'), read('tabs/model-converters/ModelConvertersTab.js'),
   ]);
-  assert.match(app, /engineering-tabs-extension\.js\?v=[^'\n]+-tabperf1/u);
+  assert.match(app, /engineering-tabs-extension\.js\?v=20261216-fea-handoff-1/u);
   assert.match(runtime, /const maybeDestroy = await renderer\(content,/u);
   assert.match(runtime, /generation !== renderGeneration/u);
   assert.match(base, /return \(\) => \{\s*stopInstallers\(\)/u);

@@ -6,14 +6,24 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const SBC_WORKSPACE_KEY = '20260819-sbc-connection-authoring-1';
 const SBC_TYPE3_KEY = '20260815-sbc-pf05-cache-1';
-const AIV_KEY = '20260816-aiv-canvas-release-1';
+const AIV_KEY = '20260820-aiv-facility-scenario-1';
+// The runtime scenario guard (#682/#684) changed these modules and re-versioned their edges.
+const SCENARIO_GUARD_KEY = '20260820-runtime-scenario-guard-1';
+const AIV_INTEGRITY_KEY = '20260818-aiv-integrity-1';
+const M14_KEY = '20260821-m14-verification-authoring-1';
 
 function source(path) {
   return readFileSync(`${root}/${path}`, 'utf8');
 }
 
+// PR 489 moved the shell's SBC handlers into vibration-integrity-user-data-sbc-actions.js; read them together.
+function moduleSource(path) {
+  if (path !== 'tabs/vibration-integrity-user-data-shell.js') return source(path);
+  return `${source(path)}\n${source('tabs/vibration-integrity-user-data-sbc-actions.js')}`;
+}
+
 const WORKSPACE_EDGES = Object.freeze([
-  ['tabs/engineering-calculations-tab.js', `./vibration-integrity-tab.js?v=${SBC_WORKSPACE_KEY}`],
+  ['tabs/engineering-calculations-tab.js', `./vibration-integrity-tab.js?v=${M14_KEY}`],
   ['tabs/vibration-integrity-tab.js', `./vibration-integrity-user-data-shell.js?v=${SBC_WORKSPACE_KEY}`],
   ['tabs/vibration-integrity-user-data-shell.js', `./vibration-integrity-sbc-connection-model.js?v=${SBC_WORKSPACE_KEY}`],
   ['tabs/vibration-integrity-user-data-shell.js', `./vibration-integrity-sbc-workspace-model.js?v=${SBC_WORKSPACE_KEY}`],
@@ -31,7 +41,6 @@ const TYPE3_EDGES = Object.freeze([
   ['tabs/vibration-integrity-sbc-type3-controller.js', `../converters/vibration/sbc/type3-master-assisted-candidate.js?v=${SBC_TYPE3_KEY}`],
   ['tabs/vibration-integrity-sbc-type3-controller.js', `../converters/vibration/sbc/type3-master-assisted-derivation.js?v=${SBC_TYPE3_KEY}`],
   ['tabs/vibration-integrity-sbc-type3-controller.js', `./vibration-integrity-sbc-candidate-currentness.js?v=${SBC_TYPE3_KEY}`],
-  ['tabs/vibration-integrity-sbc-type3-controller.js', `./vibration-integrity-sbc-type3-state.js?v=${SBC_TYPE3_KEY}`],
 
   ['tabs/vibration-integrity-sbc-type3-state.js', `../converters/vibration/sbc/type3-user-data.js?v=${SBC_TYPE3_KEY}`],
   ['tabs/vibration-integrity-sbc-type3-state.js', `./vibration-integrity-sbc-candidate-currentness.js?v=${SBC_TYPE3_KEY}`],
@@ -46,20 +55,30 @@ const TYPE3_EDGES = Object.freeze([
 
   ['tabs/vibration-integrity-view.js', `./vibration-integrity-mechanisms.js?v=${SBC_TYPE3_KEY}`],
   ['tabs/vibration-integrity-mechanisms.js', `../converters/vibration/sbc/facility.js?v=${SBC_TYPE3_KEY}`],
-  ['tabs/vibration-integrity-mechanisms.js', `../converters/vibration/mechanisms/index.js?v=${SBC_TYPE3_KEY}`],
   ['converters/vibration/mechanisms/index.js', `./sbc.js?v=${SBC_TYPE3_KEY}`],
-  ['converters/vibration/mechanisms/sbc.js', `../sbc/facility.js?v=${SBC_TYPE3_KEY}`],
   ['converters/vibration/sbc/facility.js', `./type3-user-data.js?v=${SBC_TYPE3_KEY}`],
+]);
+
+const SCENARIO_GUARD_EDGES = Object.freeze([
+  ['tabs/vibration-integrity-sbc-type3-controller.js', `./vibration-integrity-sbc-type3-state.js?v=${SCENARIO_GUARD_KEY}`],
+  ['tabs/vibration-integrity-mechanisms.js', `../converters/vibration/mechanisms/index.js?v=${AIV_INTEGRITY_KEY}`],
+  ['converters/vibration/mechanisms/sbc.js', `../sbc/facility.js?v=${SCENARIO_GUARD_KEY}`],
 ]);
 
 test('SBC connection authoring uses the current UI release identity', () => {
   for (const [path, expected] of WORKSPACE_EDGES) {
-    assert.ok(source(path).includes(expected), `${path} must contain ${expected}`);
+    assert.ok(moduleSource(path).includes(expected), `${path} must contain ${expected}`);
   }
 });
 
 test('unchanged Type-3 runtime descendants retain the frozen PF-005 identity', () => {
   for (const [path, expected] of TYPE3_EDGES) {
+    assert.ok(moduleSource(path).includes(expected), `${path} must contain ${expected}`);
+  }
+});
+
+test('Type-3 modules changed by the runtime scenario guard carry its release identity', () => {
+  for (const [path, expected] of SCENARIO_GUARD_EDGES) {
     assert.ok(source(path).includes(expected), `${path} must contain ${expected}`);
   }
 });
