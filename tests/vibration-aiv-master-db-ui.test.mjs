@@ -9,6 +9,7 @@ test('AIV UI auto-loads the bundled pinned master snapshot and exposes visible p
   const view = source('tabs/vibration-aiv-master-db-view.js');
   const input = source('tabs/vibration-aiv-input-view.js');
   const tab = source('tabs/vibration-aiv-qualification-tab.js');
+  const tableActions = source('tabs/vibration-aiv-table-actions.js');
   const controller = source('tabs/vibration-aiv-master-db-controller.js');
   assert.doesNotMatch(view, /data-aiv-master-files/u);
   assert.match(view, /bundled with the product/u);
@@ -20,7 +21,7 @@ test('AIV UI auto-loads the bundled pinned master snapshot and exposes visible p
   assert.match(controller, /loadBundledAivMasterDatabase/u);
   assert.match(tab, /masterDbController\.loadBundled\(\)/u);
   assert.match(tab, /onDatasetLoaded:\s*\(\) => masterDbController\.apply\(\{ silent: true \}\)/u);
-  assert.match(tab, /masterDbController\.prepareUserEdit/u);
+  assert.match(tableActions, /masterDbController\.prepareUserEdit/u);
 });
 
 test('AIV master resolver has no process-case or physical-distance population path', () => {

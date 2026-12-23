@@ -61,11 +61,12 @@ test('unified renderer owns one SVG while the visible editor and label controls 
 });
 
 test('visible editor exposes graph, table and engineering label controls on the one-canvas surface', async () => {
-  const [authorView, editorView, controller, qualification, view] = await Promise.all([
+  const [authorView, editorView, controller, qualification, tableActions, view] = await Promise.all([
     read('tabs/vibration-aiv-unified-canvas-author-view.js'),
     read('tabs/vibration-aiv-unified-canvas-editor-view.js'),
     read('tabs/vibration-aiv-unified-canvas-controller.js'),
     read('tabs/vibration-aiv-qualification-tab.js'),
+    read('tabs/vibration-aiv-table-actions.js'),
     read('tabs/vibration-aiv-unified-canvas-view.js'),
   ]);
   assert.equal(authorView.includes('data-aiv-canvas-editor-tool="PLACE_NODE"'), true);
@@ -78,7 +79,7 @@ test('visible editor exposes graph, table and engineering label controls on the 
   assert.equal(editorView.includes('data-aiv-table-cell'), true);
   assert.equal(controller.includes('createAivUnifiedCanvasEditorController'), true);
   assert.equal(controller.includes('setLabelModePresentation'), true);
-  assert.equal(qualification.includes('addAivUnifiedCanvasTableRow'), true);
+  assert.equal(`${qualification}\n${tableActions}`.includes('addAivUnifiedCanvasTableRow'), true);
   assert.equal((view.match(/data-aiv-canvas-label-mode=/gu) ?? []).length > 0, true);
   for (const mode of ['NORMAL', 'PROCESS', 'GEOMETRY', 'RESULTS', 'COMPLETENESS']) assert.equal(view.includes(mode), true);
 });
@@ -128,16 +129,20 @@ test('canvas toolbar and label modes are visually icon-only with accessible name
 
 test('unified controller keeps graph drag and label switching presentation-only', async () => {
   const controller = await read('tabs/vibration-aiv-unified-canvas-controller.js');
-  assert.equal(controller.includes('moveAivFlareNetworkNodePresentation'), true);
+  const gestures = await read('tabs/vibration-aiv-unified-canvas-gestures.js');
+  const combined = `${controller}\n${gestures}`;
+  assert.equal(combined.includes('moveAivFlareNetworkNodePresentation'), true);
   assert.equal(controller.includes('applyAivUnifiedNetworkAuthorAction'), true);
   assert.equal(controller.includes('applyAivUnifiedNetworkAuthorChange'), true);
   assert.equal(controller.includes('revealAivCanvasSelection'), true);
   assert.equal(controller.includes('activateAivCanvasDetailTab'), true);
   assert.equal(controller.includes('moveAivCanvasDetailTab'), true);
-  assert.equal(controller.includes('focusAivCanvasField'), true);
+  const fieldController = await read('tabs/vibration-aiv-canvas-field-controller.js');
+  assert.equal(controller.includes('createAivCanvasFieldController'), true);
+  assert.equal(fieldController.includes('focusAivCanvasField'), true);
   assert.equal(controller.includes('relationship.mode !== AIV_CANVAS_MODE.RELATIONSHIPS || isNetworkDriven(container)'), true);
   assert.equal(controller.includes('labelMode = setLabelModePresentation'), true);
-  assert.equal(controller.includes('markAivEngineeringInputChanged'), false);
+  assert.equal(combined.includes('markAivEngineeringInputChanged'), false);
   assert.equal(controller.includes('createAivCanvasInteractionController'), false);
   assert.equal(controller.includes('createAivFlareNetworkAuthoringController'), false);
 });

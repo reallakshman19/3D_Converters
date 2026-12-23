@@ -147,10 +147,15 @@ test('state bridge preserves the full screening evidence custody and unified pre
   assert.equal(payload.canvasPresentation.projection.authority.designAuthority, false);
 });
 
-test('canvas export fails closed when the screening lineage is stale', () => {
+test('canvas export of a stale screening run is a labelled historical package (audit F12)', () => {
   const stale = state();
   stale.inputRevision = 4;
-  assert.equal(buildAivCanvasExportPayload(stale), null);
+  const payload = buildAivCanvasExportPayload(stale);
+  assert.ok(payload, 'a stale run must still export');
+  const pkg = JSON.stringify(payload);
+  assert.match(pkg, /"resultCurrency":"STALE_RESULT"/u);
+  assert.match(pkg, /"historicalExport":true/u);
+  assert.equal(buildAivCanvasExportPayload({ ...state(), screeningResult: null }), null);
 });
 
 test('canvas export path contains no calculation implementation, geometry-to-distance path or SVG parser', () => {

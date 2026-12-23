@@ -11,13 +11,14 @@ const canvasEvidenceKey = '20260818-aiv-canvas-evidence-1';   // unified-canvas-
 const spatialKey = '20260816-aiv-canvas-spatial-1';
 const fieldsKey = '20260816-aiv-canvas-fields-1';
 const supersededCanvasUiKey = '20260816-aiv-canvas-ui-1';
-// Top-level entrypoint chain key (sbc-connection-authoring release)
-const connectionKey = '20260819-sbc-connection-authoring-1';
+// Top-level entrypoint chain key (current runtime release)
+const connectionKey = '20261214-pua1-r10-1';
+const feaHandoffKey = '20261216-fea-handoff-1';
 // Product-surface module keys (updated when product surfaces were released)
 const fitKey = '20260821-m14-verification-authoring-1';
 const aivFacilityKey = '20260820-aiv-facility-scenario-1';
-// index.html entrypoint (most recently bumped by vib-pages-crypto release)
-const rootBundleKey = '20260902-vib-pages-crypto-1';
+// index.html entrypoint
+const rootBundleKey = '20261214-pua1-r10-1';
 const read = (path) => readFile(new URL(path, root), 'utf8');
 
 const paths = [
@@ -63,7 +64,7 @@ function forbids(path, fragment) {
 test('fresh AIV canvas release identity reaches the merged unified renderer', () => {
   requires('index.html', `main-rhbg-fitguard.js?v=${rootBundleKey}`);
   requires('main-rhbg-fitguard.js', `core/app.js?v=${connectionKey}`);
-  requires('core/app.js', `engineering-tabs-extension.js?v=${connectionKey}`);
+  requires('core/app.js', `engineering-tabs-extension.js?v=${feaHandoffKey}`);
   requires('core/engineering-tabs-extension.js', `engineering-workspace-tab.js?v=${connectionKey}`);
   requires('tabs/engineering-workspace-tab.js', `engineering-calculations-tab.js?v=${connectionKey}`);
   requires('tabs/engineering-calculations-tab.js', `vibration-aiv-qualification-tab.js?v=${aivFacilityKey}`);

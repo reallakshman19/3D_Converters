@@ -7,13 +7,6 @@ function executionError(code, message) {
   return error;
 }
 
-function blockedLinkError(status, errorCode) {
-  return executionError(
-    errorCode || 'AIV_FACILITY_SCENARIO_HANDOFF_NOT_CURRENT',
-    `Linked facility AIV execution requires a CURRENT governed facility scenario handoff; received ${status ?? 'UNKNOWN'}.`,
-  );
-}
-
 export function executeAivWithFacilityScenarioCustody({
   facilityLinkIntent = false,
   facilityScenarioHandoff = null,
@@ -26,16 +19,22 @@ export function executeAivWithFacilityScenarioCustody({
   if (typeof calculate !== 'function') {
     throw executionError('AIV_FACILITY_CALCULATOR_REQUIRED', 'calculate must be a function.');
   }
-  let scenarioExecutionPlan = null;
-  if (facilityLinkIntent) {
-    if (facilityScenarioHandoffStatus !== 'CURRENT' || !facilityScenarioHandoff) {
-      throw blockedLinkError(facilityScenarioHandoffStatus, facilityScenarioHandoffErrorCode);
-    }
-    scenarioExecutionPlan = buildAivFacilityScenarioExecutionPlan({
-      handoff: facilityScenarioHandoff,
-      readinessEnvelope,
-    });
-  }
+  // Audit F12: a non-current facility handoff no longer blocks the calculation.
+  // The run proceeds as a standalone snapshot and is not attributed to facility
+  // coverage (no scenario execution plan) until a CURRENT handoff is linked.
+  const linkedCurrent = facilityLinkIntent
+    && facilityScenarioHandoffStatus === 'CURRENT' && Boolean(facilityScenarioHandoff);
+  const scenarioExecutionPlan = linkedCurrent
+    ? buildAivFacilityScenarioExecutionPlan({ handoff: facilityScenarioHandoff, readinessEnvelope })
+    : null;
   const result = calculate(request);
-  return Object.freeze({ result, scenarioExecutionPlan });
+  const facilityAttribution = linkedCurrent ? 'FACILITY_LINKED_CURRENT'
+    : facilityLinkIntent ? 'NOT_ATTRIBUTED_HANDOFF_NOT_CURRENT' : 'STANDALONE';
+  return Object.freeze({
+    result,
+    scenarioExecutionPlan,
+    facilityAttribution,
+    facilityAttributionReason: linkedCurrent || !facilityLinkIntent ? null
+      : (facilityScenarioHandoffErrorCode || `HANDOFF_${facilityScenarioHandoffStatus ?? 'UNKNOWN'}`),
+  });
 }

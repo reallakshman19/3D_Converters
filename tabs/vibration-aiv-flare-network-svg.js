@@ -59,9 +59,6 @@ export function renderAivFlareNetworkSvg(networkInput, { width = 900, height = 5
   const segments = value.segments.map((segment) => segmentHtml(segment, positions)).join('');
   const nodes = value.nodes.map(nodeHtml).join('');
   return `<svg class="aiv-flare-network-svg" data-aiv-flare-network-svg="true" data-aiv-network-id="${esc(value.networkId)}" data-aiv-network-revision="${esc(value.revision)}" viewBox="0 0 ${Number(width)} ${Number(height)}" role="img" aria-label="AIV flare network ${esc(value.networkId)}">
-    <style>
-      .aiv-flare-network-svg{width:100%;min-height:360px;background:#08111f}.aiv-network-segment line{stroke:#64748b;stroke-width:4}.aiv-network-segment text{fill:#cbd5e1;font-size:10px}.aiv-network-segment.is-unresolved line{stroke:#f59e0b;stroke-dasharray:8 6}.aiv-network-node{cursor:move}.aiv-network-node .aiv-canvas-node-shape{fill:#0f172a;stroke:#7dd3fc;stroke-width:2}.aiv-network-node.is-assessment .aiv-canvas-node-shape{stroke:#c4b5fd}.aiv-network-node .aiv-canvas-node-detail{fill:none;stroke:#e2e8f0;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.aiv-network-node .aiv-canvas-node-glyph-text{fill:#e2e8f0;font-size:14px}.aiv-network-node-title{fill:#e5e7eb;font-size:11px;font-weight:700;stroke:none}.aiv-network-node-subtitle{fill:#94a3b8;font-size:9px;stroke:none}.aiv-network-node:focus,.aiv-network-segment:focus{outline:none;filter:drop-shadow(0 0 4px #38bdf8)}
-    </style>
     <g class="aiv-network-segments">${segments}</g><g class="aiv-network-nodes">${nodes}</g>
   </svg>`;
 }

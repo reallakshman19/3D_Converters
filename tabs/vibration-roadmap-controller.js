@@ -320,7 +320,7 @@ export function createVibrationRoadmapController(container, { initialState = {},
           return;
         }
         clearNavigationDiagnostic();
-        workspaceTab(container, route.workspaceId)?.click();
+        target.click();
         return;
       }
       failNavigation(

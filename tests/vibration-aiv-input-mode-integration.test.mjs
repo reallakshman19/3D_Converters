@@ -6,13 +6,15 @@ const root = new URL('../', import.meta.url);
 const read = (path) => readFile(new URL(path, root), 'utf8');
 
 test('NETWORK_DRIVEN generated-table edits are guarded and require explicit detach', async () => {
-  const [qualification, view] = await Promise.all([
+  const [qualification, tableActions, view] = await Promise.all([
     read('tabs/vibration-aiv-qualification-tab.js'),
+    read('tabs/vibration-aiv-table-actions.js'),
     read('tabs/vibration-aiv-input-view.js'),
   ]);
-  assert.equal(qualification.includes('assertAivTableMutationAllowed(state);'), true);
+  const combined = `${qualification}\n${tableActions}`;
+  assert.equal(combined.includes('assertAivTableMutationAllowed(state);'), true);
   assert.equal(
-    qualification.includes('if (state.flareNetworkActive) deactivateFlareNetworkGeneration();'),
+    combined.includes('if (state.flareNetworkActive) deactivateFlareNetworkGeneration();'),
     false,
   );
   assert.equal(qualification.includes("action === 'detach-generated-tables'"), true);
@@ -44,7 +46,7 @@ test('graph engineering commits are stamped once while controlled fixture load p
   ]);
   assert.equal(dataset.includes('prepareAivFlareNetworkEngineeringCommit(state, network, options)'), true);
   assert.equal(qualification.includes('function applyFlareNetwork(network, options = {})'), true);
-  assert.equal(qualification.includes('datasetLoader.applyFlareNetwork(network, options);'), true);
+  assert.equal(qualification.includes('datasetLoader.applyFlareNetwork(network, commitOptions);'), true);
   assert.equal(loaders.includes("{ preserveRevision: true }"), true);
 });
 

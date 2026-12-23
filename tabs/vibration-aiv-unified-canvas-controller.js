@@ -1,8 +1,7 @@
 import {
   createAivCanvasLayout,
-  moveAivCanvasLayoutNode,
 } from '../converters/vibration/aiv/aiv-canvas-layout-contract.js';
-import { moveAivFlareNetworkNodePresentation } from '../converters/vibration/aiv/aiv-flare-network.js';
+import { createAivUnifiedCanvasGestureHandlers } from './vibration-aiv-unified-canvas-gestures.js';
 import { activateAivCanvasDetailTab, moveAivCanvasDetailTab } from './vibration-aiv-canvas-detail.js';
 import { createAivCanvasFieldController } from './vibration-aiv-canvas-field-controller.js?v=20260816-aiv-canvas-fields-1';
 import { createAivCanvasFilterController } from './vibration-aiv-canvas-filter.js';
@@ -33,11 +32,9 @@ import {
   aivCanvasPathLabelAnchor,
 } from './vibration-aiv-canvas-presentation.js?v=20260816-aiv-canvas-spatial-1';
 import {
-  aivCanvasClampLayoutPoint,
   aivCanvasEventScenePoint,
   aivCanvasFitForSvg,
   aivCanvasTidyForDom,
-  aivCanvasWorkspace,
   applyAivCanvasSpatialPresentation,
 } from './vibration-aiv-canvas-spatial-dom.js?v=20260816-aiv-canvas-spatial-1';
 import { AIV_INPUT_MODE } from './vibration-aiv-engineering-revision.js';
@@ -68,10 +65,19 @@ function domNodes(container) {
     x: number(element.dataset.aivCanvasX), y: number(element.dataset.aivCanvasY), displayOrder,
   }));
 }
+function placeWithoutCollision(node, placed) {
+  let y = node.y;
+  while (placed.some((other) => Math.abs(other.x - node.x) < 140 && Math.abs(other.y - y) < 80)) y += 140;
+  const positioned = { ...node, y };
+  placed.push(positioned);
+  return positioned;
+}
 function reconcileLayout(container, previous) {
   const incoming = domNodes(container); const existing = new Map((previous?.nodes ?? []).map((node) => [node.nodeKey, node]));
+  if (isNetworkDriven(container) || !existing.size) return createAivCanvasLayout({ viewport: previous?.viewport, nodes: incoming });
+  const placed = incoming.filter((node) => existing.has(node.nodeKey)).map((node) => ({ ...node, ...existing.get(node.nodeKey) }));
   return createAivCanvasLayout({ viewport: previous?.viewport,
-    nodes: incoming.map((node) => isNetworkDriven(container) ? node : ({ ...node, ...(existing.get(node.nodeKey) ?? {}) })) });
+    nodes: incoming.map((node) => existing.has(node.nodeKey) ? { ...node, ...existing.get(node.nodeKey) } : placeWithoutCollision(node, placed)) });
 }
 function positions(layout) { return new Map(layout.nodes.map((node) => [node.nodeKey, node])); }
 function canonicalPositions(container, layout) {
@@ -117,10 +123,6 @@ function redraw(container, layout) {
   }
   scene(container)?.setAttribute('transform', `translate(${layout.viewport.x} ${layout.viewport.y}) scale(${layout.viewport.zoom})`);
 }
-function svgPoint(svgElement, event) {
-  const rect = svgElement.getBoundingClientRect(); const box = svgElement.viewBox.baseVal;
-  return { x: (event.clientX - rect.left) * box.width / rect.width, y: (event.clientY - rect.top) * box.height / rect.height };
-}
 function setModePresentation(container, mode) {
   const value = card(container); if (value) value.dataset.aivCanvasActiveMode = mode;
   for (const button of container.querySelectorAll('[data-aiv-canvas-mode]')) {
@@ -160,11 +162,19 @@ export function remapAivUnifiedCanvasSourceSelection(selection, network, target)
   return Object.freeze({ ...selection, selectionKey: `SOURCE:${nodeId}:${node.sourceInput?.caseId ?? ''}` });
 }
 export function createAivUnifiedCanvasController(container, callbacks = {}) {
-  let layout = null; let selection = null; let gesture = null; let suppressClick = false;
+  let layout = null; let selection = null; let suppressClick = false;
   let relationship = createAivCanvasRelationshipState({ mode: AIV_CANVAS_MODE.NAVIGATE }); let labelMode = AIV_CANVAS_LABEL_MODE.NORMAL;
   const getNetwork = callbacks.getNetwork ?? (() => null); const filter = createAivCanvasFilterController(container, { onSelectionFiltered: () => select(null) });
   let editorController = null; let fieldController = null;
   function paint() { if (!layout) return; redraw(container, layout); labelMode = setLabelModePresentation(container, labelMode); applyAivCanvasSpatialPresentation(container, layout, selection); }
+  function updateViewport(next) { layout = createAivCanvasLayout({ nodes: layout.nodes, viewport: next }); paint(); }
+  const gestures = createAivUnifiedCanvasGestureHandlers({
+    container, getSvg: () => svg(container), getLayout: () => layout, setLayout: (next) => { layout = next; },
+    updateViewport, paint, positions, isNetworkDriven: () => isNetworkDriven(container),
+    isDirectEditActive: () => editorController?.isDirectEditActive() ?? false, getNetwork,
+    onPresentationChange: callbacks.onPresentationChange, onError: callbacks.onError,
+    onGestureMoved: (moved) => { suppressClick = moved; },
+  });
   function select(next, origin = 'canvas') {
     selection = next;
     if (layout && svg(container)) { const revealed = revealAivCanvasSelection(container, svg(container), layout, selection, origin); layout = revealed.layout; if (origin === 'table') redraw(container, layout); }
@@ -186,7 +196,6 @@ export function createAivUnifiedCanvasController(container, callbacks = {}) {
     setModePresentation(container, relationship.mode); labelMode = setLabelModePresentation(container, labelMode); applyAivCanvasSpatialPresentation(container, layout, selection);
     updateDeleteControl(container, selection); editorController.sync(); fieldController.sync();
   }
-  function updateViewport(next) { layout = createAivCanvasLayout({ nodes: layout.nodes, viewport: next }); paint(); }
   function fitNetwork() { const canvas = svg(container); if (layout && canvas) updateViewport(aivCanvasFitForSvg(layout, canvas)); }
   function tidyNetwork() {
     const canvas = svg(container); if (!layout || !canvas) return;
@@ -249,38 +258,6 @@ export function createAivUnifiedCanvasController(container, callbacks = {}) {
       callbacks.onNetworkChange?.(result.network, { selection: nextSelection });
     } catch (error) { callbacks.onError?.(error); }
   }
-  function pointerDown(event) {
-    const canvas = svg(container); if (!canvas || !layout || editorController.isDirectEditActive() || event.button !== 0 || !event.target.closest('[data-aiv-unified-canvas-svg]')) return;
-    const node = event.target.closest('[data-aiv-canvas-node]'); const start = svgPoint(canvas, event);
-    if (node) {
-      const key = text(node.dataset.aivCanvasNode); const current = positions(layout).get(key); if (!current) return;
-      gesture = { kind: 'NODE', pointerId: event.pointerId, key, start, x: current.x, y: current.y, canonicalId: text(node.dataset.aivNetworkCanonicalId) || null, workspace: aivCanvasWorkspace(layout), moved: false };
-    } else gesture = { kind: 'PAN', pointerId: event.pointerId, start, x: layout.viewport.x, y: layout.viewport.y, moved: false };
-    canvas.setPointerCapture?.(event.pointerId); event.preventDefault?.();
-  }
-  function pointerMove(event) {
-    const canvas = svg(container); if (!gesture || !canvas || gesture.pointerId !== event.pointerId) return;
-    const point = svgPoint(canvas, event); const dx = point.x - gesture.start.x; const dy = point.y - gesture.start.y; gesture.moved ||= Math.abs(dx) + Math.abs(dy) > 2;
-    if (gesture.kind === 'PAN') updateViewport({ ...layout.viewport, x: gesture.x + dx, y: gesture.y + dy });
-    else {
-      const target = aivCanvasClampLayoutPoint(layout, { x: gesture.x + dx / layout.viewport.zoom, y: gesture.y + dy / layout.viewport.zoom }, gesture.workspace);
-      layout = moveAivCanvasLayoutNode(layout, gesture.key, target.x, target.y); paint();
-    }
-    event.preventDefault?.();
-  }
-  function pointerUp(event) {
-    if (!gesture || gesture.pointerId !== event.pointerId) return;
-    const finished = gesture; gesture = null; suppressClick = finished.moved; svg(container)?.releasePointerCapture?.(event.pointerId);
-    if (finished.kind === 'NODE' && finished.moved && finished.canonicalId && isNetworkDriven(container)) {
-      const point = positions(layout).get(finished.key);
-      try { callbacks.onPresentationChange?.(moveAivFlareNetworkNodePresentation(getNetwork(), finished.canonicalId, point.x, point.y)); }
-      catch (error) { callbacks.onError?.(error); }
-    }
-  }
-  function wheel(event) {
-    if (!event.target.closest('[data-aiv-unified-canvas-svg]') || !layout) return;
-    const factor = event.deltaY < 0 ? 1.2 : 1 / 1.2; updateViewport({ ...layout.viewport, zoom: Math.max(0.35, Math.min(3, layout.viewport.zoom * factor)) }); event.preventDefault();
-  }
   function keyDown(event) {
     if (fieldController.handleKeyDown(event)) { event.preventDefault(); return; }
     if (editorController.handleKeyDown(event)) { event.preventDefault(); return; }
@@ -297,9 +274,14 @@ export function createAivUnifiedCanvasController(container, callbacks = {}) {
     }
     event.preventDefault();
   }
-  const handlers = { click, change, pointerdown: pointerDown, pointermove: pointerMove, pointerup: pointerUp, pointercancel: pointerUp, wheel, keydown: keyDown };
+  const handlers = {
+    click, change,
+    pointerdown: gestures.pointerDown, pointermove: gestures.pointerMove,
+    pointerup: gestures.pointerUp, pointercancel: gestures.pointerUp,
+    wheel: gestures.wheel, keydown: keyDown,
+  };
   for (const [type, handler] of Object.entries(handlers)) container.addEventListener(type, handler, type === 'wheel' ? { passive: false } : undefined);
   return Object.freeze({ sync, getLayout: () => layout,
-    destroy() { filter.destroy(); editorController.destroy(); fieldController.destroy(); for (const [type, handler] of Object.entries(handlers)) container.removeEventListener(type, handler); layout = null; gesture = null; selection = null; },
+    destroy() { filter.destroy(); editorController.destroy(); fieldController.destroy(); gestures.reset(); for (const [type, handler] of Object.entries(handlers)) container.removeEventListener(type, handler); layout = null; selection = null; },
   });
 }

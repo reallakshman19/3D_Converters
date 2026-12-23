@@ -32,7 +32,7 @@ function element(dataset = {}) {
 function selectionContainer(canvasElements, tableRows) {
   return {
     querySelectorAll(selector) {
-      if (selector === '[data-aiv-canvas-node],[data-aiv-canvas-relationship]') return canvasElements;
+      if (selector.includes('[data-aiv-canvas-node]') && selector.includes('[data-aiv-canvas-relationship]')) return canvasElements;
       if (selector === '[data-aiv-table-row-kind]') return tableRows;
       return [];
     },

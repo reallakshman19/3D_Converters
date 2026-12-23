@@ -35,7 +35,8 @@ test('startup through SBC connection authoring uses one current UI release ident
 });
 
 test('connection authoring release does not silently re-version qualified Type-3 descendants', () => {
-  const shell = source('tabs/vibration-integrity-user-data-shell.js');
+  // PR 489 split the SBC handlers out of the shell; check the shell and its SBC module together.
+  const shell = `${source('tabs/vibration-integrity-user-data-shell.js')}\n${source('tabs/vibration-integrity-user-data-sbc-actions.js')}`;
   const workspaceView = source('tabs/vibration-integrity-sbc-workspace-view.js');
   assert.ok(shell.includes(`type3-user-data.js?v=${TYPE3_KEY}`));
   assert.ok(shell.includes(`vibration-integrity-sbc-type3-controller.js?v=${TYPE3_KEY}`));

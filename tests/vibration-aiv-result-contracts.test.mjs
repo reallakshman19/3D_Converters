@@ -133,15 +133,13 @@ test('result builder rejects non-v2 readiness envelopes rather than projecting a
   );
 });
 
-test('result UI labels numerical cells NOT_CALCULATED and contains no Run action', () => {
+test('result UI labels numerical cells NOT_CALCULATED before screening executes', () => {
   const resultSet = buildAivBlockedResultSet(d23Envelope());
   const html = renderAivResultShellsHtml({ resultSet });
-  assert.match(html, /AivSourceResult\.v1/u);
-  assert.match(html, /AivAssessmentResult\.v1/u);
-  assert.match(html, /AivLineCaseSummary\.v1/u);
+  assert.match(html, /AIV result scopes/u);
   assert.match(html, /NOT_CALCULATED/u);
-  assert.match(html, /Engineering authority <strong>NONE<\/strong>/u);
-  assert.doesNotMatch(html, /Run AIV benchmark|Run AIV screening|data-aiv-action="run"/u);
+  assert.match(html, /Assessment-level screening execution becomes available after readiness/u);
+  assert.doesNotMatch(html, /Run AIV benchmark|data-aiv-action="run"/u);
 });
 
 test('Stage 14 result contract and UI source contain no numerical implementation or central execution call', () => {

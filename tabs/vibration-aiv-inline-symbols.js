@@ -1,6 +1,6 @@
 const SOURCE_REVISION = '6463b39866f68eb6476bfa41764538eb19f8b9f9';
 
-/**
+/*
  * Read-only AIV table glyph subset adapted from the engineering symbol language in:
  * reallaksh19/Advanced_Analysis @ 6463b39866f68eb6476bfa41764538eb19f8b9f9
  * src/workspace/sequential-sketcher/svg-symbol-factory.js

@@ -74,6 +74,8 @@ const SIZE_GUARDED_MODULES = Object.freeze([
   'tabs/vibration-aiv-promotion-view.js',
   'tabs/vibration-aiv-qualification-view.js',
   'tabs/vibration-aiv-qualification-tab.js',
+  'tabs/vibration-aiv-table-actions.js',
+  'tabs/vibration-aiv-unified-canvas-gestures.js',
   'tabs/vibration-aiv-execution.js',
   'tabs/vibration-aiv-state.js',
   'tabs/vibration-aiv-flare-network-controller.js',
@@ -205,11 +207,13 @@ test('AIV evidence readiness topology and flare-network input modules do not exe
 
 test('AIV screening execution is isolated to the registered Engineering Calculation API bridge', () => {
   const execution = source('tabs/vibration-aiv-execution.js');
+  const request = source('tabs/vibration-aiv-screening-request.js');
   const tab = source('tabs/vibration-aiv-qualification-tab.js');
-  assert.match(execution, /await import\(['"]\.\.\/converters\/engineering-calculations\/index\.js\?v=aiv-screening-1['"]\)/u);
-  assert.match(execution, /calculateEngineering\s*\(\s*\{/u);
-  assert.match(execution, /calculationId:\s*['"]VIB\.AIV\.ACOUSTIC['"]/u);
-  assert.match(execution, /qualificationMode:\s*['"]screening['"]/u);
+  assert.match(execution, /await import\(['"]\.\.\/converters\/engineering-calculations\/index\.js\?v=aiv-screening-2['"]\)/u);
+  assert.match(execution, /executeAivWithFacilityScenarioCustody/u);
+  assert.match(execution, /calculate:\s*calculateEngineering/u);
+  assert.match(request, /calculationId:\s*['"]VIB\.AIV\.ACOUSTIC['"]/u);
+  assert.match(request, /qualificationMode:\s*['"]screening['"]/u);
   assert.doesNotMatch(tab, /calculateEngineering(?:Batch)?\s*\(|calculateAiv\s*\(/u);
   assert.doesNotMatch(execution, /Math\.(?:log10|log|tanh|pow)|\*\*/u);
 });

@@ -1,3 +1,4 @@
+import { parseStrictFiniteNumber } from '../validation/strict-number.js';
 export const AIV_EIT_SCHEMA = 'EnergyInstituteEit.v5';
 export const AIV_EIT_VERSION = 5;
 
@@ -18,9 +19,9 @@ export const AIV_EIT_AUTHORITY_POLICY = Object.freeze({
   designAuthority: false,
 });
 
+// Audit F04: strict parser; blank, booleans and arrays are not numbers.
 function finite(value) {
-  const n = Number(value);
-  return Number.isFinite(n) ? n : null;
+  return parseStrictFiniteNumber(value);
 }
 
 export function assertAivEitV5Document(value) {

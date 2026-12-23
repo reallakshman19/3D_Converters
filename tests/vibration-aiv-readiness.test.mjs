@@ -162,22 +162,27 @@ test('one source can map to multiple assessments and multiple sources can share 
   assert(multipleSources.rows.every((row) => row.simultaneousSourceGroup === 'SIM-A'));
 });
 
-test('applicable relationships fail closed without physical distance provenance or joins', () => {
+test('applicable relationships fail closed without physical distance or joins', () => {
   const missingDistance = readiness({ relationships: parseRelationships([relationshipRow({ distance: '', distanceUnit: '' })]) }).rows[0];
   assert.equal(missingDistance.status, 'NOT_READY');
   assert(missingDistance.missing.some((entry) => entry.code === 'AIV_PHYSICAL_DISTANCE_REQUIRED'));
+  // Audit F08: a missing distance source is provenance, reported as a warning.
   const missingDistanceSource = readiness({ relationships: parseRelationships([relationshipRow({ distanceSource: '' })]) }).rows[0];
-  assert(missingDistanceSource.missing.some((entry) => entry.code === 'AIV_DISTANCE_SOURCE_REQUIRED'));
+  assert.equal(missingDistanceSource.status, 'READY_FOR_QUALIFICATION');
+  assert(missingDistanceSource.warnings.some((entry) => entry.code === 'AIV_DISTANCE_SOURCE_NOT_RECORDED'));
   assert(readiness({ sources: [] }).rows[0].missing.some((entry) => entry.code === 'AIV_SOURCE_JOIN_REQUIRED'));
   assert(readiness({ assessments: [] }).rows[0].missing.some((entry) => entry.code === 'AIV_ASSESSMENT_JOIN_REQUIRED'));
 });
 
-test('gauge pressure requires explicit reference quantity and provenance', () => {
+test('gauge pressure requires an explicit reference quantity; its provenance only warns', () => {
   const item = readiness({ sources: parseSources([sourceRow({ pref: '', prefUnit: '', prefSource: '', prefRevision: '' })]) }).rows[0];
   assert.equal(item.status, 'NOT_READY');
   assert(item.missing.some((entry) => entry.code === 'AIV_REFERENCE_PRESSURE_REQUIRED'));
-  assert(item.missing.some((entry) => entry.code === 'AIV_REFERENCE_PRESSURE_SOURCE_REQUIRED'));
-  assert(item.missing.some((entry) => entry.code === 'AIV_REFERENCE_PRESSURE_SOURCE_REVISION_REQUIRED'));
+  // Audit F08: the reference-pressure value is physics; its source and revision are provenance warnings.
+  assert(item.warnings.some((entry) => entry.code === 'AIV_REFERENCE_PRESSURE_SOURCE_NOT_RECORDED'));
+  assert(item.warnings.some((entry) => entry.code === 'AIV_REFERENCE_PRESSURE_SOURCE_REVISION_NOT_RECORDED'));
+  const valueOnly = readiness({ sources: parseSources([sourceRow({ prefSource: '', prefRevision: '' })]) }).rows[0];
+  assert.equal(valueOnly.status, 'READY_FOR_QUALIFICATION');
 });
 
 test('explicit SONIC is machine-qualified while unresolved sonic state remains fail-closed', () => {
@@ -211,9 +216,12 @@ test('workspace exposes readiness and qualified screening while keeping equation
   assert.match(html, /Run AIV screening/u);
   assert.match(html, /designAuthority=false/u);
   const controller = sourceText('tabs/vibration-aiv-qualification-tab.js');
+  const execution = sourceText('tabs/vibration-aiv-execution.js');
+  const request = sourceText('tabs/vibration-aiv-screening-request.js');
   const readinessSource = sourceText('converters/vibration/aiv/aiv-readiness.js');
-  assert.match(controller, /calculateEngineering/u);
-  assert.match(controller, /qualificationMode:\s*'screening'/u);
-  assert.doesNotMatch(controller, /Math\.log10|Math\.tanh|470711\.5155|126\.1/u);
+  assert.match(controller, /createAivExecutionActions/u);
+  assert.match(execution, /calculateEngineering/u);
+  assert.match(request, /qualificationMode:\s*'screening'/u);
+  assert.doesNotMatch(`${controller}\n${execution}`, /Math\.log10|Math\.tanh|470711\.5155|126\.1/u);
   assert.doesNotMatch(readinessSource, /Math\.log10|Math\.tanh|470711\.5155|126\.1/u);
 });

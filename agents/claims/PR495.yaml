@@ -1,0 +1,40 @@
+id: PR495
+pr_number: 495
+branch: fix/vib-aiv-audit-r2
+predecessor_wip: WIP-VIB-AIV-20261220
+criticality: ENGINEERING_CRITICAL
+claim_state: HANDOVER_READY
+predecessor: PR490
+paths:
+  - converters/vibration/topology/graph.js
+  - converters/vibration/topology/graph-bipartite.js
+  - converters/vibration/topology/graph-consistency.js
+  - converters/vibration/aiv/aiv-screening-export.js
+  - tabs/vibration-aiv-screening-package-state.js
+  - tabs/vibration-aiv-canvas-export-controller.js
+  - tabs/vibration-aiv-execution.js
+  - converters/vibration/aiv/aiv-post-discontinuity-evidence-gate.js
+  - converters/vibration/aiv/aiv-eit-document.js
+  - tabs/vibration-aiv-canvas-field.js
+  - tabs/vibration-aiv-canvas-presentation.js
+  - tabs/vibration-aiv-canvas-view.js
+  - tabs/vibration-aiv-flare-network-svg.js
+  - tabs/vibration-aiv-inline-symbols.js
+  - tabs/vibration-aiv-input-view.js
+  - tabs/vibration-aiv-qualification-tab.js
+  - tabs/vibration-aiv-table-actions.js
+  - tabs/vibration-aiv-unified-canvas-controller.js
+  - tabs/vibration-aiv-unified-canvas-gestures.js
+  - tabs/vibration-aiv-unified-canvas-view.js
+  - tabs/vibration-aiv-workbench.css
+  - tabs/vibration-integrity-actions.js
+  - tabs/vibration-integrity-tab.js
+  - tabs/vibration-integrity-view.js
+  - scripts/validate-vibration-aiv-ui-icons-browser.mjs
+  - tests/vibration-aiv-*.test.mjs
+  - tests/vibration-module-boundaries.test.mjs
+exclusions:
+  - .github/workflows/*
+  - AIV numerical screening kernel equations and EI D.2.3/T2.7 published constants
+  - AIV worked-example PARTIAL line-level authority status in ei-aviff-multimechanism-worked-examples-v1.json (#446)
+  - B31.3 / EMPIRICAL non-VIB tests in engineering-calculation-core.test.mjs
