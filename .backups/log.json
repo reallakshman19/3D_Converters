@@ -1,5 +1,5 @@
 {
-  "lastId": 1638,
+  "lastId": 1641,
   "entries": [
     {
       "id": 1,
@@ -11676,6 +11676,27 @@
       "file": "tests/engineering-pua1-workspace.test.mjs",
       "context": "Old failures R82: R10 hash and versioned import chain",
       "backupFile": "1637_tests_engineering_pua1_workspace_test_mjs.bak"
+    },
+    {
+      "id": 1639,
+      "timestamp": "2026-12-23 13:44:03",
+      "file": "tests/app-tab-lifecycle-cache-chain.test.mjs",
+      "context": "Old failures R83: cache keys updated to the current release on each edge",
+      "backupFile": "1636_tests_app_tab_lifecycle_cache_chain_test_mjs.bak"
+    },
+    {
+      "id": 1640,
+      "timestamp": "2026-12-23 13:44:03",
+      "file": "tests/vibration-sbc-full-workspace-cache-chain.test.mjs",
+      "context": "Old failures R83: cache keys updated to the current release on each edge",
+      "backupFile": "1637_tests_vibration_sbc_full_workspace_cache_chain_test_mjs.bak"
+    },
+    {
+      "id": 1641,
+      "timestamp": "2026-12-23 13:44:03",
+      "file": "tests/vibration-sbc-type3-runtime-cache-chain.test.mjs",
+      "context": "Old failures R83: cache keys updated to the current release on each edge",
+      "backupFile": "1638_tests_vibration_sbc_type3_runtime_cache_chain_test_mjs.bak"
     }
   ]
 }
