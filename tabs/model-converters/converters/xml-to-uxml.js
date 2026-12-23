@@ -1,4 +1,5 @@
 import { convertPsi116ToUxml } from '../../../converters/xml-to-uxml/convert.js';
+import { proposeSupportLocations } from '../../../converters/xml-to-uxml/repair-support-locations.js';
 import { auditRepairTopology } from '../../../converters/xml-to-uxml/repair-topology.js';
 import { openUxmlRepairPopup } from './uxml-repair-popup.js';
 import { geometryReview } from '../../../converters/xml-to-uxml/review.js';
@@ -18,10 +19,12 @@ export async function run(context) {
   const stem=baseNameWithoutExtension(input.name);
   if(original){
     audit.topology=auditRepairTopology(original);
+    audit.supportLocationScan=proposeSupportLocations(original,5);
     // UI invocation only. Direct programmatic conversions still return the original.
     if(context.converterId==='xml_to_uxml'&&typeof document!=='undefined'&&document.body){
       const choice=await openUxmlRepairPopup(original,{sourceName:input.name});
       audit.repairScan=choice.scan;
+      audit.supportLocationScan=choice.supportScan??audit.supportLocationScan;
       if(choice.action==='cancel')return {ok:false,blocked:true,blockedMessage:'UXML repair cancelled; no UXML exported.',
         outputs:[{name:stem+'.xml-to-uxml.audit.json',text:JSON.stringify({...audit,repairCancelled:true},null,2),mime:'application/json;charset=utf-8'}]};
       if(choice.action==='apply'){

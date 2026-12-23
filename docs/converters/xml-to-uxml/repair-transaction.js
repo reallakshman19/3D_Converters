@@ -1,9 +1,10 @@
 import {proposeRepairs} from './repair-candidates.js';
+import {repairSupportSelections} from './repair-support-transaction.js';
 import {auditRepairTopology} from './repair-topology.js';
 import {validateUxmlDocument} from '../../vendor/UxmlValidationGate.js';
 import {problems} from '../../vendor/uxml-axes/uxml-axes.mjs';
 
-export const REPAIR_WARNING='GEOMETRY REVIEW ONLY — user-approved pipe-end repairs require engineering verification. No stress-analysis release. Original source and all unresolved conversion warnings retained.';
+export const REPAIR_WARNING='GEOMETRY REVIEW ONLY — user-approved pipe-end or support-location repairs require engineering verification. No stress-analysis release. Original source and all unresolved conversion warnings retained.';
 
 function selection(plan,ids){
   if(!ids.length||new Set(ids).size!==ids.length)throw Error('Select one or more eligible connections.');
@@ -29,8 +30,9 @@ function updatePair(doc,c){
   doc.diagnostics.push({severity:'warning',code:'USER_APPROVED_PIPE_END_REPAIR',message:'Explicitly selected straight-pipe gap repair; original position retained.',sourceRecords:[a.sourceRecordKey],
     repair:comp.rawAttributes['UXML-USER-REPAIR']});
 }
-export function previewRepairs(doc,toleranceMm,ids){
-  const plan=proposeRepairs(doc,toleranceMm),chosen=selection(plan,ids),next=structuredClone(doc);
+export function previewRepairs(doc,toleranceMm,ids,{ids:supportIds=[],toleranceMm:supportToleranceMm=5}={}){
+  if(!ids.length&&!supportIds.length)throw Error('Select one or more eligible repairs.');
+  const plan=proposeRepairs(doc,toleranceMm),chosen=ids.length?selection(plan,ids):[],next=structuredClone(doc);
   for(let i=0;i<chosen.length;i++)for(let j=0;j<i;j++){
     const a=chosen[i],b=chosen[j];
     if([0,1,2].every(k=>Math.min(a.keepPoint[k],a.movePoint[k])<=Math.max(b.keepPoint[k],b.movePoint[k])+1&&
@@ -38,19 +40,20 @@ export function previewRepairs(doc,toleranceMm,ids){
       throw Error('Selected gap repairs may intersect. Preview one at a time.');
   }
   for(const c of chosen)updatePair(next,c);
+  const supportRepair=supportIds.length?repairSupportSelections(doc,next,supportToleranceMm,supportIds):null;
   const after=auditRepairTopology(next);
   if(after.networkCount!==plan.before.networkCount-chosen.length||after.freeEnds!==plan.before.freeEnds-2*chosen.length||
     after.missingEndpoints.length||after.selfLoops.length||after.orphanComponents.length>plan.before.orphanComponents.length||
     validateUxmlDocument(next).blockers.length||problems(next).length||next.segments.some(s=>s.length<=1))
     throw Error('Repair did not pass the topology and exchange validation gates. No changes applied.');
-  return {before:plan.before,after,chosen,doc:next,toleranceMm:plan.toleranceMm};
+  return {before:plan.before,after,chosen,doc:next,toleranceMm:plan.toleranceMm,supportRepair};
 }
-export function applyRepairs(doc,toleranceMm,ids){
+export function applyRepairs(doc,toleranceMm,ids,supportOptions){
   // Recompute rather than trusting cached preview data or a caller-modified candidate.
-  const preview=previewRepairs(doc,toleranceMm,ids),next=preview.doc;
+  const preview=previewRepairs(doc,toleranceMm,ids,supportOptions),next=preview.doc;
   const warning=[next.header.notes,REPAIR_WARNING].filter(Boolean).join(' ');
   next.header={...next.header,purpose:'geometry-review-only',analysisRelease:'BLOCKED',reviewKind:'USER_REPAIR',notes:warning};
-  next.header.repairSummary={toleranceMm:preview.toleranceMm,before:preview.before,after:preview.after,repairs:preview.chosen};
+  next.header.repairSummary={toleranceMm:preview.toleranceMm,before:preview.before,after:preview.after,repairs:preview.chosen,...(preview.supportRepair?{supportRepair:preview.supportRepair}:{})};
   // Retain stated physical dimensions separately. Working sections are withheld
   // as in the existing partial-carrier review, so legacy consumers cannot solve it as ready.
   for(const c of next.components){

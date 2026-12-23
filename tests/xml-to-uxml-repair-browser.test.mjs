@@ -67,7 +67,22 @@ test('browser: scan, explicit selection, preview invalidation, apply, original a
       assert.match(await page.locator('.repair-summary').innerText(),/22\s*Connected networks/);
       assert.match(await page.locator('.repair-body').innerText(),/0 eligible · 39 ineligible/);
       assert.equal(await page.getByRole('button',{name:'Select eligible',exact:true}).isDisabled(),true);
-      assert.equal(await apply.isDisabled(),true);await page.getByRole('button',{name:'Cancel',exact:true}).click();
+      assert.equal(await apply.isDisabled(),true);
+      assert.match(await page.locator('.repair-body').innerText(),/36 location-only eligible/);
+      await page.getByRole('button',{name:'Select eligible supports',exact:true}).click();
+      await preview.click();assert.equal(await apply.isEnabled(),true);
+      assert.match(await page.locator('.repair-preview').innerText(),/36 retained location-only records/);
+      await page.getByLabel('Support location tolerance (mm)').fill('4');
+      assert.equal(await apply.isDisabled(),true);
+      await page.getByLabel('Support location tolerance (mm)').fill('5');
+      await page.getByRole('button',{name:'Scan support locations',exact:true}).click();
+      await page.getByRole('button',{name:'Select eligible supports',exact:true}).click();
+      await preview.click();await apply.click();
+      const supportResult=await page.evaluate(()=>window.outputPromise);
+      assert.equal(supportResult.reviewOnly,true);
+      const supportAudit=JSON.parse(supportResult.outputs[1].text).repair.supportRepair;
+      assert.equal(supportAudit.after.retainedLocationOnly,36);
+      assert.equal(supportAudit.after.activeSupports,0);
       assert.deepEqual(errors,[]);
     }finally{await browser?.close();await new Promise(r=>server.close(r));}
   });

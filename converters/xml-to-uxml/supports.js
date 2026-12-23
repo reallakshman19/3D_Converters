@@ -15,6 +15,7 @@ function restraint(ctx,row,record) {
   return {...r,gap:gap*ctx.units.distance,stiffness:stiffness===0||stiffness>=1e12?null:stiffness/10,
     frictionCoefficient:friction<0?null:friction,sourcePsi116:{type,stiffness,gap,friction,cosines:cos,recordKey:row.key}};
 }
+export function sourceRestraintRows(units,row){return row.restraints.map(record=>restraint({units},row,record));}
 function incident(ctx,r) {
   return ctx.edges.filter(e=>e.c.type==='PIPE'&&[e.ra,e.rb].some(a=>ctx.key(a)===ctx.key(r)));
 }
@@ -26,7 +27,7 @@ export function addSupports(ctx,plans) {
   for(const {branch,groups} of plans)for(const g of groups)for(const row of g.rows){
     if(!row.restraints.length)continue;
     try {
-      const rows=row.restraints.map(r=>restraint(ctx,row,r)),hosts=incident(ctx,row);
+      const rows=sourceRestraintRows(ctx.units,row),hosts=incident(ctx,row);
       if(!hosts.length)throw Error('No source-attested pipe endpoint for support.');
       if(rows.some(r=>r.frame==='PIPE')&&hosts.some(h=>!axial(hosts[0],h)))throw Error('Pipe-relative support has divergent host directions.');
       if(rows.some(r=>r.stiffness!==null||r.frictionCoefficient>0||r.gap>0||r.kind==='RESTRAINT'))ctx.diag('warning','DOWNSTREAM_RESTRAINT_REVIEW','Source restraint values preserved; downstream support mapping may require review before analysis.',[row]);
