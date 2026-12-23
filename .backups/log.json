@@ -1,5 +1,5 @@
 {
-  "lastId": 1619,
+  "lastId": 1633,
   "entries": [
     {
       "id": 1,
@@ -11469,76 +11469,174 @@
     },
     {
       "id": 1609,
+      "timestamp": "2026-12-23 08:49:07",
+      "file": "index.html",
+      "context": "Load retry: files that fail to load are asked for again",
+      "backupFile": "1609_index_html.bak"
+    },
+    {
+      "id": 1610,
+      "timestamp": "2026-12-23 08:49:07",
+      "file": "main-rhbg-fitguard.js",
+      "context": "Load retry: files that fail to load are asked for again",
+      "backupFile": "1610_main_rhbg_fitguard_js.bak"
+    },
+    {
+      "id": 1611,
+      "timestamp": "2026-12-23 08:49:07",
+      "file": "core/app.js",
+      "context": "Load retry: files that fail to load are asked for again",
+      "backupFile": "1611_core_app_js.bak"
+    },
+    {
+      "id": 1612,
+      "timestamp": "2026-12-23 08:49:07",
+      "file": "core/engineering-tabs-extension.js",
+      "context": "Load retry: files that fail to load are asked for again",
+      "backupFile": "1612_core_engineering_tabs_extension_js.bak"
+    },
+    {
+      "id": 1613,
+      "timestamp": "2026-12-23 08:49:07",
+      "file": "tabs/model-converters-tab.js",
+      "context": "Load retry: files that fail to load are asked for again",
+      "backupFile": "1613_tabs_model_converters_tab_js.bak"
+    },
+    {
+      "id": 1614,
+      "timestamp": "2026-12-23 08:49:07",
+      "file": "docs/index.html",
+      "context": "Load retry: files that fail to load are asked for again",
+      "backupFile": "1614_docs_index_html.bak"
+    },
+    {
+      "id": 1615,
+      "timestamp": "2026-12-23 08:49:07",
+      "file": "docs/main-rhbg-fitguard.js",
+      "context": "Load retry: files that fail to load are asked for again",
+      "backupFile": "1615_docs_main_rhbg_fitguard_js.bak"
+    },
+    {
+      "id": 1616,
+      "timestamp": "2026-12-23 08:49:07",
+      "file": "docs/core/app.js",
+      "context": "Load retry: files that fail to load are asked for again",
+      "backupFile": "1616_docs_core_app_js.bak"
+    },
+    {
+      "id": 1617,
+      "timestamp": "2026-12-23 08:49:07",
+      "file": "docs/core/engineering-tabs-extension.js",
+      "context": "Load retry: files that fail to load are asked for again",
+      "backupFile": "1617_docs_core_engineering_tabs_extension_js.bak"
+    },
+    {
+      "id": 1618,
+      "timestamp": "2026-12-23 08:49:07",
+      "file": "docs/tabs/model-converters-tab.js",
+      "context": "Load retry: files that fail to load are asked for again",
+      "backupFile": "1618_docs_tabs_model_converters_tab_js.bak"
+    },
+    {
+      "id": 1619,
+      "timestamp": "2026-12-23 09:47:35",
+      "file": "converters/engineering-calculations/supports/cl-a1/fea-master-ear-bolt.mjs",
+      "context": "R7.4 bolt-limited ear force and strip stress check (0014 note B52 method)",
+      "backupFile": "1619_converters_engineering_calculations_supports_cl_a1_fea_master_ear_bolt_mjs.bak"
+    },
+    {
+      "id": 1620,
+      "timestamp": "2026-12-23 09:47:36",
+      "file": "converters/engineering-calculations/supports/cl-a1/fea-master-r50.mjs",
+      "context": "R7.4 bolt-limited ear force and strip stress check (0014 note B52 method)",
+      "backupFile": "1620_converters_engineering_calculations_supports_cl_a1_fea_master_r50_mjs.bak"
+    },
+    {
+      "id": 1621,
+      "timestamp": "2026-12-23 09:47:36",
+      "file": "converters/engineering-calculations/supports/cl-a1/INPUT_BASIS.md",
+      "context": "R7.4 bolt-limited ear force and strip stress check (0014 note B52 method)",
+      "backupFile": "1621_converters_engineering_calculations_supports_cl_a1_INPUT_BASIS_md.bak"
+    },
+    {
+      "id": 1622,
+      "timestamp": "2026-12-23 09:47:36",
+      "file": "tests/cl-a1-fea-ear-bolt.test.mjs",
+      "context": "R7.4 bolt-limited ear force and strip stress check (0014 note B52 method)",
+      "backupFile": "1622_tests_cl_a1_fea_ear_bolt_test_mjs.bak"
+    },
+    {
+      "id": 1623,
       "timestamp": "2026-12-23 09:43:31",
       "file": "v045/converters/scripts/xml_to_cii2019_runtime_custody.py",
       "context": "Plain pipe is pipe in the CII, with a switch on the Run page",
       "backupFile": "1609_v045_converters_scripts_xml_to_cii2019_runtime_custody_py.bak"
     },
     {
-      "id": 1610,
+      "id": 1624,
       "timestamp": "2026-12-23 09:43:31",
       "file": "v045/converters/xml-cii-2019-standalone/engine.js",
       "context": "Plain pipe is pipe in the CII, with a switch on the Run page",
       "backupFile": "1610_v045_converters_xml_cii_2019_standalone_engine_js.bak"
     },
     {
-      "id": 1611,
+      "id": 1625,
       "timestamp": "2026-12-23 09:43:31",
       "file": "v045/converters/xml-cii2019-core/run-weight-ends.js",
       "context": "Plain pipe is pipe in the CII, with a switch on the Run page",
       "backupFile": "1611_v045_converters_xml_cii2019_core_run_weight_ends_js.bak"
     },
     {
-      "id": 1612,
+      "id": 1626,
       "timestamp": "2026-12-23 09:43:31",
       "file": "v045/converters/xml-cii2019-core/weight-match-model.js",
       "context": "Plain pipe is pipe in the CII, with a switch on the Run page",
       "backupFile": "1612_v045_converters_xml_cii2019_core_weight_match_model_js.bak"
     },
     {
-      "id": 1613,
+      "id": 1627,
       "timestamp": "2026-12-23 09:43:31",
       "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-connection-weights.js",
       "context": "Plain pipe is pipe in the CII, with a switch on the Run page",
       "backupFile": "1613_v045_tabs_xml_cii_2019_standalone_xml_cii_connection_weights_js.bak"
     },
     {
-      "id": 1614,
+      "id": 1628,
       "timestamp": "2026-12-23 09:43:31",
       "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-workflow-service.js",
       "context": "Plain pipe is pipe in the CII, with a switch on the Run page",
       "backupFile": "1614_v045_tabs_xml_cii_2019_standalone_xml_cii_workflow_service_js.bak"
     },
     {
-      "id": 1615,
+      "id": 1629,
       "timestamp": "2026-12-23 09:43:31",
       "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-workflow-ui-adapter.js",
       "context": "Plain pipe is pipe in the CII, with a switch on the Run page",
       "backupFile": "1615_v045_tabs_xml_cii_2019_standalone_xml_cii_workflow_ui_adapter_js.bak"
     },
     {
-      "id": 1616,
+      "id": 1630,
       "timestamp": "2026-12-23 09:43:32",
       "file": "v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-state.js",
       "context": "Plain pipe is pipe in the CII, with a switch on the Run page",
       "backupFile": "1616_v045_tabs_xml_cii_2019_standalone_ui_adapted_xml_cii_adapted_state_js.bak"
     },
     {
-      "id": 1617,
+      "id": 1631,
       "timestamp": "2026-12-23 09:43:32",
       "file": "v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-output-run.js",
       "context": "Plain pipe is pipe in the CII, with a switch on the Run page",
       "backupFile": "1617_v045_tabs_xml_cii_2019_standalone_ui_adapted_xml_cii_adapted_output_run_js.bak"
     },
     {
-      "id": 1618,
+      "id": 1632,
       "timestamp": "2026-12-23 09:43:32",
       "file": "scripts/xml229-v045-weight-source.mjs",
       "context": "Plain pipe is pipe in the CII, with a switch on the Run page",
       "backupFile": "1618_scripts_xml229_v045_weight_source_mjs.bak"
     },
     {
-      "id": 1619,
+      "id": 1633,
       "timestamp": "2026-12-23 09:43:32",
       "file": "tests/xml-cii-run-weight-rows.test.mjs",
       "context": "Plain pipe is pipe in the CII, with a switch on the Run page",

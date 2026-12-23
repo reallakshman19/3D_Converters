@@ -1,3 +1,5 @@
+import { importWithRetry } from '../core/load-retry.js?v=load-retry-1';
+
 const MODEL_CONVERTERS_SHIM_VERSION = '20260928-rvm-full-scope-core-1';
 const CANONICAL_MODULE = './model-converters/index.js?v=20261008-txt-tree-ux-r5-1';
 const LEGACY_MODULE = './model-converters/legacy-adapter.js?v=20261008-txt-tree-ux-r5-1';
@@ -19,7 +21,7 @@ function callRenderer(renderer, container, ctx) {
   return renderer(container, ctx);
 }
 async function installRenderedCiiV11V14Dropdown(container) {
-  const module = await import(CII_V11_V14_DROPDOWN_INTEGRATION);
+  const module = await importWithRetry(() => import(CII_V11_V14_DROPDOWN_INTEGRATION));
   if (typeof module?.installCiiV11V14DropdownIntegration !== 'function') {
     throw new Error('CAESAR v11/v14 rendered dropdown integration export is missing.');
   }
@@ -42,7 +44,7 @@ function renderLegacyFallback(container, ctx, cause) {
     });
 }
 async function installCiiV11V14Addon() {
-  const module = await import(CII_V11_V14_ADDON);
+  const module = await importWithRetry(() => import(CII_V11_V14_ADDON));
   if (typeof module?.installCiiV11V14Addon !== 'function') {
     throw new Error('CAESAR v11/v14 dropdown addon installer export is missing.');
   }
@@ -53,7 +55,7 @@ async function installCiiV11V14Addon() {
 export function renderModelConvertersTab(container, ctx) {
   if (container?.dataset) container.dataset.modelConvertersShim = MODEL_CONVERTERS_SHIM_VERSION;
   return installCiiV11V14Addon()
-    .then(() => import(CANONICAL_MODULE)
+    .then(() => importWithRetry(() => import(CANONICAL_MODULE))
       .then((module) => callRenderer(module.renderModelConvertersTab, container, ctx))
       .catch((error) => {
         console.error('[ModelConvertersTab] canonical renderer failed; trying legacy fallback', error);

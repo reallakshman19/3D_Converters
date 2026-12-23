@@ -37,6 +37,14 @@
   </div>
 </div>
 <div id="app-toast" hidden></div>
-<script type="module" src="./main-rhbg-fitguard.js?v=20261214-pua1-r10-1"></script>
+<script>
+// The start file did not arrive: load the page once more, and if that fails too, say so.
+function startFileMissing() {
+  if (performance.getEntriesByType('navigation')[0]?.type === 'navigate') return void setTimeout(() => location.reload(), 1000);
+  document.getElementById('app-loading-overlay').classList.remove('is-visible');
+  document.getElementById('app-layout').innerHTML = '<div class="tab-error"><h2>The app could not start</h2><pre>A file of this page did not arrive. Reload the page to try again.</pre></div>';
+}
+</script>
+<script type="module" src="./main-rhbg-fitguard.js?v=20261214-pua1-r10-1" onerror="startFileMissing()"></script>
 </body>
 </html>
