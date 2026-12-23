@@ -1,3 +1,4 @@
+import { showSourceReceipt } from './xml-cii-source-receipt.js';
 import { clearElement, createElement } from './xml-cii-adapted-dom.js?v=20260813-mode-a-consolidated-1';
 import { renderHeader, renderPhaseRail } from './xml-cii-adapted-workflow-shell-mode-a-core.js?v=20261113-x5a-2';
 import { createXmlCiiAdaptedWorkflowState } from './xml-cii-adapted-state.js?v=20261001-weight-output-2';
@@ -101,6 +102,7 @@ function renderWorkflow(container, stateRef, render) {
   }
   // E2c step 4: UXML stage downloads on steps 1, 3, 4, 6; the job is built as step 10's Run builds it.
   installUxmlStageDownloads(main, stateRef, effectiveRef);
+  showSourceReceipt(main,stateRef.current);
   workspace.appendChild(main);
   root.appendChild(workspace);
   container.appendChild(root);

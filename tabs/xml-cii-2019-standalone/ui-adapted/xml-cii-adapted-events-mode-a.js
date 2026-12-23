@@ -1,3 +1,4 @@
+import { prepareSourceFile, sourceRows } from '../xml-cii-source-intake.js';
 import { bindAdaptedWorkflowEvents as bindSmartWorkflowEvents } from './xml-cii-adapted-events-smart.js?v=20261113-x5a-2';
 import { downloadTextFile } from './xml-cii-adapted-dom.js?v=20260813-mode-a-full-propagation-2';
 import { activateModeASource, normalizeModeABatchState } from '../xml-cii-mode-a-batch.js?v=20260813-mode-a-full-propagation-2';
@@ -11,7 +12,6 @@ import {
 import { modeABatchArtifactValue } from './xml-cii-adapted-mode-a-panel.js?v=20261001-weight-output-2';
 import { runModeABatchFromUi } from './xml-cii-adapted-run-workflow-mode-a.js?v=20261113-x5a-2';
 import { runWorkflowFromUi as runSingleWorkflow } from './xml-cii-adapted-run-workflow-atta-default.js?v=20261113-x5a-2';
-import { detectXmlCiiWorkflowSourceKind } from '../xml-cii-workflow-source-detect.js?v=20260813-mode-a-full-propagation-2';
 import { xmlCiiProcessingMode, loadXmlCiiSingleSource } from './xml-cii-adapted-processing-mode.js?v=20261113-x5a-2';
 import {
   buildModeADiagnosticsAggregate,
@@ -23,35 +23,7 @@ import {
   runModeAResolverBatch,
 } from './xml-cii-adapted-mode-a-propagation.js?v=20261001-weight-output-2';
 
-async function sourceRows(files, state) {
-  const rows = [];
-  const rejected = [];
-  const sharedSupportConfigJson = state.sourceBatch?.sharedSupportConfigJson || state.supportConfigJson;
-  for (const file of files) {
-    try {
-      const sourceText = await file.text();
-      if (!String(sourceText || '').trim()) {
-        rejected.push(`${file.name} is empty; no XML text was read (${Number(file.size || 0)} bytes reported by browser).`);
-        continue;
-      }
-      const kind = detectXmlCiiWorkflowSourceKind(sourceText, 'xml');
-      if (kind !== 'xml') {
-        rejected.push(`${file.name} is ${kind}; Mode A multi-file import accepts PSI116 XML only.`);
-        continue;
-      }
-      rows.push({
-        sourceFile: file,
-        fileName: file.name,
-        sourceText,
-        supportConfigJson: sharedSupportConfigJson,
-      });
-    } catch (error) {
-      rejected.push(`${file.name}: ${error?.message || error}`);
-    }
-  }
-  return { rows, rejected };
-}
-
+const pendingSources = new WeakMap();
 function installMultipleSourceCapture(container, stateRef, render) {
   container.querySelectorAll('[data-field="source-file"]').forEach((input) => {
     if (input.__xmlCiiModeABound) return;
@@ -60,11 +32,23 @@ function installMultipleSourceCapture(container, stateRef, render) {
       event.stopImmediatePropagation();
       const files = [...(event.target.files || [])];
       if (!files.length) return;
+      pendingSources.set(container,files);
       if (xmlCiiProcessingMode(stateRef.current) === 'single') {
-        loadXmlCiiSingleSource(stateRef, files[0], await files[0].text(), render);
+        try {
+          const {file,text}=await prepareSourceFile(files[0]);
+          if(pendingSources.get(container)===files)loadXmlCiiSingleSource(stateRef,file,text,render);
+        } catch(error) {
+          if(pendingSources.get(container)!==files)return;
+          loadXmlCiiSingleSource(stateRef,null,'',render);
+          const note=document.createElement('div');
+          note.setAttribute('role','alert');
+          note.textContent=files[0].name+' — '+error.message;
+          container.querySelector('[data-field="source-file"]')?.parentElement?.after(note);
+        }
         return;
       }
       const { rows, rejected } = await sourceRows(files, stateRef.current);
+      if(pendingSources.get(container)!==files)return;
       const imported = importModeASources(stateRef.current, rows);
       const batch = imported.state.sourceBatch || {};
       clearModeASourceCaches();
