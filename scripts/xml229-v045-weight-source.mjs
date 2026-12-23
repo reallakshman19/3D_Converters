@@ -36,10 +36,20 @@ export function weightlessParts(nodes){
  * From the source alone: an element runs from one node to the next. Gaskets are dropped, and so are ends without a
  * number, unless the app numbers them (rigid types, or the first of a branch), and elements of 6 mm or less.
  * An element that is only a blind flange with a source weight gets that weight (Owner 23 Dec 2026), so it is no such part.
+ * Nor is an element that stops where a part starts and holds only pipe, fittings and supports: it is pipe in the CII
+ * (Owner 23 Dec 2026), unless the Run page's switch is off (plainPipe false).
  */
-export function partsWithoutWeight(nodes){
+export function partsWithoutWeight(nodes,{plainPipe=true}={}){
   const types=['RIGID','FLAN','VALV','INST'],found=[];
-  let from=null,blind=[];
+  const fittings=['PIPE','ATTA','BRAN','ELBO','BEND','REDU','TEE','OLET'];
+  let from=null,blind=[],inside=[];
+  // A RIGID end is a fitting's when the part's other nodes, wherever they are, are all fittings.
+  const isPipe=node=>{
+    const same=node.type==='RIGID'?nodes.filter(item=>node.ref&&item.branch===node.branch&&item.ref===node.ref&&item.type!=='RIGID'):[node];
+    return same.length>0&&same.every(item=>fittings.includes(item.type));
+  };
+  const onlyPipe=node=>plainPipe&&from!==null&&node.endpoint==='1'&&(from.endpoint!=='1'||isPipe(from))&&
+    [from,...inside].every(item=>!node.ref||item.ref!==node.ref)&&inside.every(isPipe);
   const apart=(a,b)=>Math.hypot(...a.position.map((value,axis)=>value-b.position[axis]));
   // One blind, from one end of the element to the other, with one weight that stands on a node without the Rigid flag.
   const isBlind=node=>{
@@ -49,15 +59,16 @@ export function partsWithoutWeight(nodes){
   };
   nodes.forEach((node,index)=>{
     const first=nodes[index-1]?.branch!==node.branch,typed=types.includes(node.type);
-    if(first){from=null;blind=[];}
+    if(first){from=null;blind=[];inside=[];}
     if(node.type==='FBLI'&&!(node.number>0))blind.push(node);
-    if(node.type==='GASK'||!(node.number>0||typed||first))return;
+    if(node.type==='GASK')return;
     const mm=from?apart(node,from):0;
-    if(from&&mm<=6)return;
+    if(!(node.number>0||typed||first)||from&&mm<=6){inside.push(node);return;}
     const blindOnly=from!==null&&(node.endpoint==='1'||node.type==='RIGID')&&isBlind(node);
-    from=node;blind=[];
+    const pipe=onlyPipe(node);
+    from=node;blind=[];inside=[];
     const rigid=node.rigid||typed&&(node.endpoint==='2'||node.number<0);
-    if(mm>0&&rigid&&!(node.kg>0)&&!blindOnly)found.push(node.ref+'_'+node.endpoint);
+    if(mm>0&&rigid&&!(node.kg>0)&&!blindOnly&&!pipe)found.push(node.ref+'_'+node.endpoint);
   });
   return found;
 }

@@ -1,3 +1,4 @@
+import { plainPipeSwitchOn } from '../../converters/xml-cii2019-core/plain-pipe-option.js';
 import {
   buildSelectedBranchScope,
   normalizeXmlCiiBranchSelection,
@@ -59,6 +60,7 @@ function enrichSupportConfigJson(state, branchScope = null) {
   if (branchScope?.manifest) config.branchSelection = branchScope.manifest;
   config.numberInteriorSupports = state.options?.numberInteriorSupports === true && !state.options?.useTopoFixForCii;
   config.recoverVerifiedWeights = state.options?.recoverVerifiedWeights !== false;
+  config.plainPipeAsPipe = plainPipeSwitchOn(state.options);
   return JSON.stringify(config, null, 2);
 }
 

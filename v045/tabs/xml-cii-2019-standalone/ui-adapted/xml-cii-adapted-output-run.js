@@ -6,6 +6,7 @@ import { createElement, createOption, downloadTextFile } from '../../../../tabs/
 import { updateWorkflowOptions, applyStandaloneOutputRunReadiness, updateWorkflowState, xmlCiiEnrichedConfigFromState } from './xml-cii-adapted-state.js';
 import { deriveLineKeyFromBranchName } from '../../../converters/xml-cii2019-core/regex-line-key.js';
 import { renderAdaptedCiiPreviewCanvas } from './xml-cii-adapted-cii-preview-canvas.js';
+import { createPlainPipeSwitch } from './xml-cii-adapted-plain-pipe-switch.js';
 
 function rows(value) { return Array.isArray(value) ? value : []; }
 function text(value) { return String(value ?? ''); }
@@ -351,7 +352,12 @@ function renderRunControls(parent, stateRef, state, report, render) {
   finalizeBtn.dataset.action = 'run';
   const review = optionCheckbox('reviewWeightsBeforeRun', 'Review unresolved rigid weights before conversion',
     state.options?.reviewWeightsBeforeRun === true, stateRef, render);
-  actionDiv.append(runReviewBtn, noteDiv, review, refreshBtn, finalizeBtn, createFinalRigidWeightReviewButton(state, () => stateRef.current?.result, () => stateRef.current));
+  const setPlainPipe = (on) => {
+    stateRef.current = updateWorkflowOptions(stateRef.current, { plainPipeAsPipe: on });
+    if (typeof render === 'function') render();
+  };
+  const plainPipe = actualSourceKind(state) === 'xml' ? [createPlainPipeSwitch(state.options, setPlainPipe, { disabled: !!state.running })] : [];
+  actionDiv.append(runReviewBtn, noteDiv, review, ...plainPipe, refreshBtn, finalizeBtn, createFinalRigidWeightReviewButton(state, () => stateRef.current?.result, () => stateRef.current));
   ctrlCard.appendChild(actionDiv);
 }
 

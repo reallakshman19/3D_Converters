@@ -17,6 +17,7 @@ import { collectModeARigidWeightReviewIssues } from '../v045/tabs/xml-cii-2019-s
 import { enrichStandaloneXmlForRun } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-standalone-run-parity-mds-restraints.js';
 import { enrichStandaloneXmlForUxmlRoute } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-route.js';
 import { startWeightsAddedByApp, weightsGone, withWeightFacts } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-weight-custody.js';
+import { withPlainPipe } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-plain-pipe.js';
 
 installWeightBasisXmlDom(globalThis);
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -41,20 +42,23 @@ const picked = new Set([
 ]);
 const EF05_PART = EF05.slice(0, EF05.indexOf('<Branch>')) + [...picked].join('\n') + EF05.slice(EF05.lastIndexOf('</Branch>') + 9);
 
-const configFor = (xml, overrides = {}) => ({ weight: { masterRows },
+// `on`: the Run page's "Plain pipe as pipe" switch; without it the rows and the CII are as before that switch.
+const configFor = (xml, overrides = {}, on = false) => ({ ...(on ? { plainPipeAsPipe: true } : {}), weight: { masterRows },
   overrides: { rating: Object.fromEntries(branchesOf(xml).map((b) => [textOf(b, 'Branchname').replace(/&quot;/g, '"'), '300'])), ...overrides } });
-const rowsOf = (xml, overrides, options) => collectModeARigidWeightReviewIssues({ sourceText: xml, stagedJsonText: '' }, configFor(xml, overrides), options);
+const rowsOf = (xml, overrides, options, on) => collectModeARigidWeightReviewIssues({ sourceText: xml, stagedJsonText: '' }, configFor(xml, overrides, on), options);
 
-const jobFor = (xml, overrides) => ({ sourceKind: 'xml', sourceName: 'model.xml', sourceText: xml, stagedJsonText: '',
-  supportConfigJson: JSON.stringify(configFor(xml, overrides)), options: { outputMode: 'both' } });
+const jobFor = (xml, overrides, on) => ({ sourceKind: 'xml', sourceName: 'model.xml', sourceText: xml, stagedJsonText: '',
+  supportConfigJson: JSON.stringify(configFor(xml, overrides, on)), options: { outputMode: 'both' } });
 
 /** The weights (kg) of the rigids in the CII itself, made as step 10 does; a refused run fails with the engine's words. */
-async function ciiWeights(xml, overrides) {
-  const job = jobFor(xml, overrides);
+async function ciiWeights(xml, overrides, on) {
+  const job = jobFor(xml, overrides, on);
   const out = await enrichStandaloneXmlForUxmlRoute(job);
   assert.equal(out.applied, true, out.error);
   const { lost } = weightsGone([xml, out.weightCustody.beforeDrop].filter(Boolean), out.xmlText, out.weightCustody.moved);
-  const facts = JSON.parse(withWeightFacts({ ...job, supportConfigJson: '{}' }, lost, startWeightsAddedByApp(xml, out.xmlText)).supportConfigJson);
+  const bare = { ...job, supportConfigJson: JSON.stringify(on ? { plainPipeAsPipe: true } : {}) };
+  const weighed = withWeightFacts(bare, lost, startWeightsAddedByApp(xml, out.xmlText));
+  const facts = JSON.parse(withPlainPipe(weighed, xml, out.xmlText, JSON.parse(job.supportConfigJson)).supportConfigJson);
   const dir = mkdtempSync(join(tmpdir(), 'weight-rows-'));
   try {
     const [input, cii] = [join(dir, 'in.xml'), join(dir, 'out.cii')];
@@ -88,13 +92,26 @@ for (const [model, xml] of [['EF-05 branches', EF05_PART], ['test header', HEADE
     assert.equal(new Set(rows.map((r) => r.key)).size, rows.length);
   });
 
-  test(`${model}: with every row answered, the CII has each answer once and no other weight`, async () => {
-    const rows = await rowsOf(xml);
-    const typed = Object.fromEntries(rows.map((r, i) => [r.key, 1000 + i]));
-    const inCii = await ciiWeights(xml, { rigidWeight: typed });
-    assert.deepEqual(inCii.sort((a, b) => a - b), Object.values(typed));
-    const skipped = Object.fromEntries(rows.map((r) => [r.key, SKIP]));
-    assert.deepEqual(await ciiWeights(xml, { rigidWeightSkipped: skipped }), []);
+  for (const on of [false, true]) {
+    test(`${model}, plain pipe ${on ? 'as pipe' : 'rigid'}: with every row answered, the CII has each answer once and no other weight`, async () => {
+      const rows = await rowsOf(xml, undefined, undefined, on);
+      const typed = Object.fromEntries(rows.map((r, i) => [r.key, 1000 + i]));
+      const inCii = await ciiWeights(xml, { rigidWeight: typed }, on);
+      assert.deepEqual(inCii.sort((a, b) => a - b), Object.values(typed));
+      const skipped = Object.fromEntries(rows.map((r) => [r.key, SKIP]));
+      assert.deepEqual(await ciiWeights(xml, { rigidWeightSkipped: skipped }, on), []);
+    });
+  }
+
+  test(`${model}: a weight typed for plain pipe stays in the CII, and its row stays listed`, async () => {
+    const asked = new Set((await rowsOf(xml, undefined, undefined, true)).map((r) => r.key));
+    const plain = (await rowsOf(xml)).filter((r) => !asked.has(r.key));
+    assert.ok(plain.length > 0 && plain.every((r) => r.runEndNote === 'Piece in front of this part'), `control: ${plain.map((r) => r.runEndNote)}`);
+    const typed = Object.fromEntries(plain.map((r, i) => [r.key, 1000 + i]));
+    const listed = new Set((await rowsOf(xml, { rigidWeight: typed }, { includeMapped: true }, true)).map((r) => r.key));
+    assert.deepEqual(Object.keys(typed).filter((key) => !listed.has(key)), []);
+    const inCii = new Set(await ciiWeights(xml, { rigidWeight: typed }, true));
+    assert.deepEqual(Object.values(typed).filter((kg) => !inCii.has(kg)), []);
   });
 }
 
@@ -115,9 +132,11 @@ test('the list is exactly what the browser checks work out from the source file,
   const files = ['EF-05-PRO.TEST.xml', 'Launcher_XML.xml', 'LAUNCHERTOPO.XML', 'WSW-2-RE-AFC.xml', 'XML to CII 2014/TEST HEADER/GH-TESTHEADER-TY-04.xml'];
   for (const file of files) {
     const xml = read(`../Benchmarks/${file}`);
-    const listed = (await rowsOf(xml)).map((row) => `${row.componentRefNo}_${row.endpoint}`);
-    assert.ok(listed.length > 0, file);
-    assert.deepEqual(listed.sort(), partsWithoutWeight(readSourceNodes(xml)).sort(), file);
+    for (const plainPipe of [false, true]) {
+      const listed = (await rowsOf(xml, undefined, undefined, plainPipe)).map((row) => `${row.componentRefNo}_${row.endpoint}`);
+      assert.ok(listed.length > 0, file);
+      assert.deepEqual(listed.sort(), partsWithoutWeight(readSourceNodes(xml), { plainPipe }).sort(), `${file}, plain pipe ${plainPipe ? 'as pipe' : 'rigid'}`);
+    }
   }
 });
 
@@ -133,7 +152,7 @@ test('an element that is only a blind with a source weight is not asked about; a
     const rows = await rowsOf(xml);
     assert.deepEqual(rows.filter((r) => blinds[r.componentRefNo]), [], file);
     const listed = rows.map((r) => `${r.componentRefNo}_${r.endpoint}`);
-    assert.deepEqual(listed.sort(), partsWithoutWeight(nodes).sort(), file);
+    assert.deepEqual(listed.sort(), partsWithoutWeight(nodes, { plainPipe: false }).sort(), file);
   }
   const xml = read('../Benchmarks/enriched');
   const key = '/BMOL-1000-PL-6"-O1610002(R-161001)-01/B1::260';

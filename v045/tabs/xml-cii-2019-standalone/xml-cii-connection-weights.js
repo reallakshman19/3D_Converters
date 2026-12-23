@@ -76,13 +76,18 @@ export function connectionWeightLog(listed) {
  */
 export function matchedBesideBlinds(sourceText, preparedText, config) {
   if (typeof DOMParser === 'undefined') return [];
+  const branches = new Set(weightedNodes(sourceText, true).filter((n) => n.type === 'FBLI').map((n) => n.branch));
+  return branches.size ? matchedByApp(sourceText, preparedText, config).filter((n) => branches.has(n.branch)) : [];
+}
+
+/** The weights the app itself matched: not in the source, and nobody typed or picked them in the weight review. */
+export function matchedByApp(sourceText, preparedText, config) {
+  if (typeof DOMParser === 'undefined') return [];
   const given = weightedNodes(sourceText, true);
-  const branches = new Set(given.filter((n) => n.type === 'FBLI').map((n) => n.branch));
-  if (!branches.size) return [];
   const chosen = chosenParts(sourceText, config);
   const fromSource = (n) => given.some((s) => s.branch === n.branch && (!s.reference || s.reference === n.reference)
     && (s.weight === n.weight || s.endpoint === n.endpoint));
-  return weightedNodes(preparedText, true).filter((n) => branches.has(n.branch) && n.type !== 'FBLI' && n.reference
+  return weightedNodes(preparedText, true).filter((n) => n.type !== 'FBLI' && n.reference
     && !chosen.has(partKey(n.branch, n.reference)) && !fromSource(n));
 }
 

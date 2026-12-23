@@ -8,6 +8,7 @@ import { createDefaultManualElementSideloadConfig } from '../../../../tabs/xml-c
 import { createDefaultTraceTableConfig } from '../../../../tabs/xml-cii-2019-standalone/xml-cii-table-trace-config.js';
 import { DEFAULT_WEIGHT_MASTER_ROWS } from '../../../../converters/xml-cii2019-core/default-weight-master-rows.js';
 import { normalizeAdaptedWorkflowPhaseId } from './xml-cii-adapted-phase-registry.js';
+import { plainPipeSwitchOn } from '../../../converters/xml-cii2019-core/plain-pipe-option.js';
 
 const SUPPORT_MAPPER_DEFAULTS = Object.freeze([
   { kind: 'REST', aliases: ['Shoe', 'Pipe Rest', 'Wear Pad', 'Rest'], ciiKind: 'REST_STYLE_CII_SUPPORT' },
@@ -450,5 +451,6 @@ export function xmlCiiEnrichedConfigFromState(state) {
     if (!config.weight) config.weight = {};
     config.weight.masterRows = weightMasterRows;
   }
+  config.plainPipeAsPipe = plainPipeSwitchOn(state.options);
   return config;
 }
