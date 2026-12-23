@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   ENGINEERING_CALCULATION_CONTRACT_VERSION,
@@ -14,17 +15,27 @@ import {
   validateEngineeringCalculationInput,
 } from '../converters/engineering-calculations/index.js';
 import { convertEngineeringUnit } from '../converters/engineering-calculations/units.js';
+import { estimateEmpiricalWeight } from '../converters/empirical-weight/index.js';
 
+// Inputs and expected values come from the repo's published B31.3 benchmark (A106 Gr B, SEAMLESS, 0 °C),
+// so the dispatch test checks the same hand calculation as Benchmarks/B313MaterialFactors.
+const B313_BENCHMARK = JSON.parse(readFileSync(
+  new URL('../Benchmarks/B313MaterialFactors/a106-grb-full-pipeline-benchmark.json', import.meta.url), 'utf8',
+));
 const B313_BENCHMARK_INPUT = Object.freeze({
-  designPressure: 51.1,
-  outsideDiameter: 273,
-  allowableStress: 116.79184583043917,
-  qualityFactorE: 1,
-  weldStrengthReductionW: 1,
-  coefficientY: 0.4,
-  corrosionAllowance: 6,
-  negativeMillTolerance: Object.freeze({ basis: 'percent', value: 12.5 }),
-  providedNominalThickness: 12.7,
+  designPressure: B313_BENCHMARK.input.designPressure,
+  outsideDiameter: B313_BENCHMARK.input.outsideDiameter,
+  allowableStress: B313_BENCHMARK.expected.S_MPa,
+  qualityFactorE: B313_BENCHMARK.expected.E,
+  weldStrengthReductionW: B313_BENCHMARK.expected.W,
+  coefficientY: B313_BENCHMARK.expected.Y,
+  corrosionAllowance: B313_BENCHMARK.input.corrosionAllowance,
+  // Required since 21 Dec 2026 (owner decision); the benchmark has none of these, so each is typed as 0.
+  mechanicalAllowance: 0,
+  erosionAllowance: 0,
+  otherAllowance: 0,
+  negativeMillTolerance: Object.freeze({ ...B313_BENCHMARK.input.negativeMillTolerance }),
+  providedNominalThickness: B313_BENCHMARK.expected.selectedWallMm,
 });
 
 const empiricalInput = Object.freeze({
@@ -183,7 +194,7 @@ test('B31.3 benchmark direct-factor path survives centralized API dispatch', () 
     },
   });
   assert.equal(result.ok, true, JSON.stringify(result));
-  assert.equal(result.outputs.requiredNominalThicknessMm, 12.27709479782594);
+  assert(Math.abs(result.outputs.requiredNominalThicknessMm - B313_BENCHMARK.expected.requiredNominalThicknessMm) < 1e-9);
   assert.equal(result.checks.length, 1);
   assert.equal(result.checks[0].status, 'PASS');
   assert.equal(result.assessment.pass, true);
@@ -192,12 +203,15 @@ test('B31.3 benchmark direct-factor path survives centralized API dispatch', () 
 });
 
 test('empirical documented sample remains available through the centralized API', () => {
+  // NPS 10 Class 900 flanged gate valve: the weight master holds this cell (BW KG 765), so FINAL returns it exactly.
+  const direct = estimateEmpiricalWeight(empiricalInput);
   const result = calculateEngineering({ calculationId: 'ESTIMATION.WEIGHT.EMPIRICAL', inputs: empiricalInput });
   assert.equal(result.ok, true, JSON.stringify(result));
-  assert.equal(result.outputs.weightKg, 3175);
-  assert.equal(result.outputs.approach, 'FINAL');
-  assert.equal(result.outputs.confidence, 1);
-  assert.equal(result.outputs.modelId, null);
+  assert.equal(result.outputs.weightKg, direct.weightKg);
+  assert.equal(result.outputs.weightKg, 765);
+  assert.equal(result.outputs.approach, 'EXACT');
+  assert.equal(result.outputs.confidence, 'EXACT');
+  assert.equal(result.outputs.modelId, 'MASTER_CELL');
   assert.equal(result.qualification.effective, 'BENCHMARK_ONLY');
   assert.equal(result.qualification.designAuthority, false);
 });
@@ -236,7 +250,8 @@ test('validation and resolution remain independently callable and fail closed', 
     { inputUnits: { designPressure: 'psig', outsideDiameter: 'in', allowableStress: 'ksi' } },
   );
   assert.equal(resolved.ok, true, JSON.stringify(resolved));
-  assert(Math.abs(resolved.canonicalInput.designPressure - 0.0689475728) < 1e-12);
+  // 1 psi = 6894.757293168361 Pa exactly (lbf/in2), so 10 psig = 0.06894757293168361 MPa.
+  assert(Math.abs(resolved.canonicalInput.designPressure - 0.06894757293168361) < 1e-12);
 });
 
 test('AIV array input survives central resolution without scalar coercion', () => {
