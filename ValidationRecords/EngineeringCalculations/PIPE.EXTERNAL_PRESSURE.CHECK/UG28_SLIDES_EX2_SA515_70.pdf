@@ -15,7 +15,7 @@ endobj
 << /Title (PIPE.EXTERNAL_PRESSURE.CHECK UG28_SLIDES_EX2_SA515_70 validation record) /Producer (3D_Converters validation records) >>
 endobj
 6 0 obj
-<< /Length 5836 >>
+<< /Length 5841 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -50,7 +50,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: 298c3f6b9b7d) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -482,7 +482,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 2991 >>
+<< /Length 3066 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -517,7 +517,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: 298c3f6b9b7d) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -678,20 +678,26 @@ Q
 BT
 0.01 0.41 0.63 rg
 /F2 13.36 Tf
-57.18 566.88 Td
+53.36 635.58 Td
 (Do 1016 mm) Tj
 ET
 BT
 0.71 0.33 0.04 rg
 /F2 13.36 Tf
-184.79 673.75 Td
-(P_ext = 0.1 MPa \(External Buckling\)) Tj
+173.09 673.75 Td
+(P_ext = 0.1014 MPa \(External Buckling\)) Tj
 ET
 BT
 0.06 0.09 0.16 rg
 /F2 13.36 Tf
-132.71 566.88 Td
-(t_nom = 31.75 mm | ENTERED_MATERIAL_CHART) Tj
+238.97 576.42 Td
+(t_nom = 31.75 mm) Tj
+ET
+BT
+0.06 0.09 0.16 rg
+/F2 13.36 Tf
+199.03 555.43 Td
+(Factor B from the material chart) Tj
 ET
 endstream
 endobj
@@ -699,7 +705,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 3033 >>
+<< /Length 3038 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -734,7 +740,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: 298c3f6b9b7d) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -909,7 +915,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 3626 >>
+<< /Length 3631 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -944,7 +950,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: 298c3f6b9b7d) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -1211,15 +1217,15 @@ xref
 0000000232 00000 n 
 0000000334 00000 n 
 0000000481 00000 n 
-0000006369 00000 n 
-0000006511 00000 n 
-0000009554 00000 n 
-0000009696 00000 n 
-0000012782 00000 n 
-0000012926 00000 n 
-0000016605 00000 n 
+0000006374 00000 n 
+0000006516 00000 n 
+0000009634 00000 n 
+0000009776 00000 n 
+0000012867 00000 n 
+0000013011 00000 n 
+0000016695 00000 n 
 trailer
 << /Size 14 /Root 1 0 R /Info 5 0 R >>
 startxref
-16749
+16839
 %%EOF
