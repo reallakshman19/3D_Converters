@@ -31,4 +31,5 @@ export function earGeometry(nps){
   holeX:{value:lever,source:`Bolt line at the lever from the root (${src})`}
  };
 }
-export const EAR_FORCE_NOTE='Bolt force per ear: no supplied file gives it, so enter it';
+export const EAR_FORCE_NOTE='Bolt force per ear: torque calc 0014 has no column for this size, so enter it';
+export const EAR_PLANE_NOTE='Perforated-ear loads and hole bearing: the bolt clamp force acts through the ear thickness, out of this planar model, and no supplied file gives loads in the ear plane, so enter them';
