@@ -1,6 +1,7 @@
 import { RuntimeEvents } from '../contracts/runtime-events.js';
 import { emit, on } from './event-bus.js';
 import { setActiveTab } from './state.js';
+import { importWithRetry } from './load-retry.js?v=load-retry-1';
 
 const ACTIVE_TAB_STORAGE_KEY = 'format-converters.activeTabId';
 const ENGINEERING_TABS = Object.freeze([
@@ -73,7 +74,7 @@ export function installEngineeringTabs(root,{draftId=null}={}) {
     content.dataset.activeTab = tab.id;
     content.innerHTML = '<div class="tab-loading">Loading...</div>';
     try {
-      const renderer = await tab.load();
+      const renderer = await importWithRetry(tab.load);
       if (token !== renderToken || activeId !== tab.id) return true;
       content.innerHTML = '';
       const maybeDestroy = await renderer(content, {

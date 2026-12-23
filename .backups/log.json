@@ -1,5 +1,5 @@
 {
-  "lastId": 1608,
+  "lastId": 1618,
   "entries": [
     {
       "id": 1,
@@ -11466,6 +11466,76 @@
       "file": "tests/xml-cii-v045-connection-weights.test.mjs",
       "context": "Weight review: no row where the blind's source weight is used",
       "backupFile": "1591_tests_xml_cii_v045_connection_weights_test_mjs.bak"
+    },
+    {
+      "id": 1609,
+      "timestamp": "2026-12-23 08:49:07",
+      "file": "index.html",
+      "context": "Load retry: files that fail to load are asked for again",
+      "backupFile": "1609_index_html.bak"
+    },
+    {
+      "id": 1610,
+      "timestamp": "2026-12-23 08:49:07",
+      "file": "main-rhbg-fitguard.js",
+      "context": "Load retry: files that fail to load are asked for again",
+      "backupFile": "1610_main_rhbg_fitguard_js.bak"
+    },
+    {
+      "id": 1611,
+      "timestamp": "2026-12-23 08:49:07",
+      "file": "core/app.js",
+      "context": "Load retry: files that fail to load are asked for again",
+      "backupFile": "1611_core_app_js.bak"
+    },
+    {
+      "id": 1612,
+      "timestamp": "2026-12-23 08:49:07",
+      "file": "core/engineering-tabs-extension.js",
+      "context": "Load retry: files that fail to load are asked for again",
+      "backupFile": "1612_core_engineering_tabs_extension_js.bak"
+    },
+    {
+      "id": 1613,
+      "timestamp": "2026-12-23 08:49:07",
+      "file": "tabs/model-converters-tab.js",
+      "context": "Load retry: files that fail to load are asked for again",
+      "backupFile": "1613_tabs_model_converters_tab_js.bak"
+    },
+    {
+      "id": 1614,
+      "timestamp": "2026-12-23 08:49:07",
+      "file": "docs/index.html",
+      "context": "Load retry: files that fail to load are asked for again",
+      "backupFile": "1614_docs_index_html.bak"
+    },
+    {
+      "id": 1615,
+      "timestamp": "2026-12-23 08:49:07",
+      "file": "docs/main-rhbg-fitguard.js",
+      "context": "Load retry: files that fail to load are asked for again",
+      "backupFile": "1615_docs_main_rhbg_fitguard_js.bak"
+    },
+    {
+      "id": 1616,
+      "timestamp": "2026-12-23 08:49:07",
+      "file": "docs/core/app.js",
+      "context": "Load retry: files that fail to load are asked for again",
+      "backupFile": "1616_docs_core_app_js.bak"
+    },
+    {
+      "id": 1617,
+      "timestamp": "2026-12-23 08:49:07",
+      "file": "docs/core/engineering-tabs-extension.js",
+      "context": "Load retry: files that fail to load are asked for again",
+      "backupFile": "1617_docs_core_engineering_tabs_extension_js.bak"
+    },
+    {
+      "id": 1618,
+      "timestamp": "2026-12-23 08:49:07",
+      "file": "docs/tabs/model-converters-tab.js",
+      "context": "Load retry: files that fail to load are asked for again",
+      "backupFile": "1618_docs_tabs_model_converters_tab_js.bak"
     }
   ]
 }

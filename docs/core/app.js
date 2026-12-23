@@ -3,6 +3,7 @@ import {handoffId} from '../converters/engineering-calculations/fea-benchmarks/c
 import { installAppTabClickStateBridge } from './app-tab-click-state-bridge.js?v=standalone-3';
 import { installEngineeringTabs, isEngineeringTabId } from './engineering-tabs-extension.js?v=20261216-fea-handoff-1';
 import * as runtime from './app-standalone-runtime.js?v=20261216-fea-handoff-1';
+import { importWithRetry } from './load-retry.js?v=load-retry-1';
 
 const MODEL_CONVERTERS_MODULE = '../tabs/model-converters-tab.js?v=20261001-single-weight-owners-1';
 const XML_CII_STANDALONE_MODULE = '../tabs/xml-cii-2019-standalone-tab.js?v=20261113-x5a-2';
@@ -35,8 +36,16 @@ function installLiveTabLoaders() {
   xmlCii.load = loadLiveXmlCiiStandalone;
 }
 
+function retryTabLoads() {
+  for (const tab of runtime.STANDALONE_TABS) {
+    const load = tab.load;
+    tab.load = () => importWithRetry(load);
+  }
+}
+
 installAppTabClickStateBridge();
 installLiveTabLoaders();
+retryTabLoads();
 
 export async function init(root) {
   const draftId=handoffId(window.location.href);
