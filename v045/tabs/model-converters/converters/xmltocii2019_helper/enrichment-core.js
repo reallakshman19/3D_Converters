@@ -27,6 +27,7 @@ import {
   stagedComponentForXmlNode,
   qualifiedXmlCiiNominalBoreFromOd
 } from '../../../../converters/xml-cii2019-core/weight-match-model.js';
+import { skippedRigidWeightParts } from '../../../../converters/xml-cii2019-core/rigid-weight-skip.js';
 import {
   buildStagedSupportIndex,
   calibrateStagedSupportIndexCoordinates,
@@ -507,6 +508,7 @@ export async function enrichXmlForCii2019(xmlTextVal, stagedJsonText, options = 
     throw new Error('XML enrichment requires browser DOMParser/XMLSerializer support.');
   }
   const config = parseXmlCiiEnrichmentConfig(options.supportConfigJson);
+  const weightSkips = skippedRigidWeightParts(xmlTextVal, config);
   const parser = new DOMParser();
   const document = parser.parseFromString(toText(xmlTextVal), 'application/xml');
   const parseErrors = document.getElementsByTagName('parsererror');
@@ -763,7 +765,7 @@ export async function enrichXmlForCii2019(xmlTextVal, stagedJsonText, options = 
         xmlSetText(document, node, 'Rating', rating);
         stats.ratingAnnotations += 1;
       }
-      if (weight && manualRigidWeight === null) {
+      if (weight && manualRigidWeight === null && !weightSkips.has(xmlCiiAncestorBranchName(node), node)) {
         xmlSetText(document, node, 'Weight', weight);
         stats.weightAnnotations += 1;
       }
