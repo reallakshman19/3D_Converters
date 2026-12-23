@@ -24,6 +24,15 @@ function updatePair(doc,c){
   const oldPoint=structuredClone(a.point);
   const [x,y,z]=c.keepPoint;a.point={x,y,z};a.confidence='DERIVED';
   a.repairOriginalPoint=oldPoint;
+  const kept=doc.anchors.find(x=>x.id===c.keepAnchorId);
+  if(kept.meta?.psiStationId && a.meta?.psiStationId){
+    a.meta.originalPsiStationId=a.meta.psiStationId;
+    a.meta.psiStationId=kept.meta.psiStationId;
+  }
+  if (kept.meta?.ciiStationId && a.meta?.ciiStationId) {
+    a.meta.originalCiiStationId=a.meta.ciiStationId;
+    a.meta.ciiStationId=kept.meta.ciiStationId;
+  }
   keep.connectsTo=move.id;move.connectsTo=keep.id;seg.length=c.newLengthMm;
   comp.rawAttributes['UXML-USER-REPAIR']={movedAnchorId:a.id,oldPoint,newPoint:a.point,keptAnchorId:c.keepAnchorId,
     oldLengthMm:c.oldLengthMm,newLengthMm:c.newLengthMm,distanceMm:c.distanceMm};
@@ -44,7 +53,7 @@ export function previewRepairs(doc,toleranceMm,ids,{ids:supportIds=[],toleranceM
   const after=auditRepairTopology(next);
   if(after.networkCount!==plan.before.networkCount-chosen.length||after.freeEnds!==plan.before.freeEnds-2*chosen.length||
     after.missingEndpoints.length||after.selfLoops.length||after.orphanComponents.length>plan.before.orphanComponents.length||
-    validateUxmlDocument(next).blockers.length||problems(next).length||next.segments.some(s=>s.length<=1))
+    validateUxmlDocument(next).blockers.length||problems(next).length||next.segments.some(s=>s.type!=='SUPPORT_ASSOCIATION' && s.length!=null && s.length<=1))
     throw Error('Repair did not pass the topology and exchange validation gates. No changes applied.');
   return {before:plan.before,after,chosen,doc:next,toleranceMm:plan.toleranceMm,supportRepair};
 }

@@ -18,6 +18,7 @@ function collectFitting(rows,i,diag) {
   const next=rows[i+1];
   const mixed=start.type==='RIGID'&&start.endpoint===1&&start.ref&&next?.ref===start.ref&&['TEE','OLET'].includes(next.type);
   const type=mixed?next.type:fittingType(start), roles=rolesFor(type);
+  if(!type)diag('error','UNKNOWN_INLINE_KIND',label(start)+' retained as unidentified geometry.',[start]);
   let list=rows.slice(i,i+roles.length);
   // Zero-size olet header CP is explicitly witnessed by coincident 1/2
   // roles plus a finite branch port; no inferred centre coordinate.

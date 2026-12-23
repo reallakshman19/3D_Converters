@@ -71,7 +71,16 @@ export function pipeBetween(ctx,branch,a,b) {
   if(marker(a)===marker(b)&&valid(s)&&valid(t)&&(Math.abs(s.odMm-t.odMm)>1e-6||Math.abs(s.wallThicknessMm-t.wallThicknessMm)>1e-6)){
     ctx.diag('error','IMPLICIT_SECTION_CONFLICT','Implicit pipe ends specify different sections without a reducer.',[a,b]);
   }
-  addSpan(ctx,'PIPE',branch,[a,b],a,b,owner);
+  const span=addSpan(ctx,'PIPE',branch,[a,b],a,b,owner);
+  // A zero instrument outlet is not a usable OD. Save the two bracketing
+  // observations for review only. Never change the strict conversion.
+  const entry=branch.rows[a.index-1];
+  if(owner===a && a.type==='INST' && a.endpoint===2 && a.ref && entry?.type==='INST'
+    && entry.endpoint===1 && entry.ref===a.ref && branch.rows[a.index+1]===b
+    && s.odMm===0 && t.odMm>0 && section(entry,ctx.units).odMm===t.odMm
+    && b.type==='RIGID' && entry.p && !same(entry.p,a.p)){
+    span.rawAttributes['PSI116-BRACKETING-OD']={odMm:t.odMm,sourceRecords:[entry.key,b.key]};
+  }
 }
 export function inline(ctx,branch,g) {
   const {entry:a,exit:b}=g, geometry={}, raw={};
@@ -82,10 +91,10 @@ export function inline(ctx,branch,g) {
     if(g.massOwner){c.refNo=g.massOwner.ref;c.confidence='DERIVED';if(g.massOwner.name)c.name=g.massOwner.name;}
     return c;
   };
-  const weights=[...new Set(massRows.map(r=>num(r.node,'Weight')).filter(v=>v!==null&&v!==0))];
+  const weights=ctx.units.assumed?[]:[...new Set(massRows.map(r=>num(r.node,'Weight')).filter(v=>v!==null&&v!==0))];
   if(weights.length>1||weights.some(v=>v<0))ctx.diag('error','WEIGHT_OWNER_CONFLICT','Unclear inline component mass ownership.',g.rows);
   if(weights.length===1)raw.WEIGHT=weights[0];
-  else if(massRows.every(r=>num(r.node,'Weight')===0))raw.WEIGHT=0;
+  else if(!ctx.units.assumed&&massRows.every(r=>num(r.node,'Weight')===0))raw.WEIGHT=0;
   if(g.type==='REDUCER'){
     const end=section(b,ctx.units);
     if(!valid(end))ctx.diag('error','REDUCER_OUTLET_SECTION_MISSING','Reducer needs a physical outlet OD and wall.',g.rows);
@@ -95,7 +104,7 @@ export function inline(ctx,branch,g) {
     geometry.reducerSmallWallThicknessMm=end.wallThicknessMm;
   }
   if(['RIGID','INSTRUMENT','COUPLING'].includes(g.type))raw['PSI116-RIGID-TYPE']=g.type;
-  const c=span(['INSTRUMENT','COUPLING'].includes(g.type)?'RIGID':g.type,a,b,a,{raw,geometry});
+  const c=span(['INSTRUMENT','COUPLING'].includes(g.type)?'RIGID':g.type||'UNKNOWN',a,b,a,{raw,geometry});
   return c;
 }
 export function branchFitting(ctx,branch,g) {

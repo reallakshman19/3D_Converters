@@ -26,6 +26,7 @@ function bend(ctx,branch,g) {
 function emitBranch(ctx,plan) {
   const {branch,groups}=plan, carrierLayout=hasCarriers(branch);
   if(carrierLayout)prepareCarriers(ctx,plan);
+  const groupsSeen=new Set(groups.flatMap(g=>g.rows.map(r=>r.key)));
   let prev=null;
   for(const g of groups){
     if(carrierLayout&&g.type==='ATTA')continue;
@@ -34,6 +35,11 @@ function emitBranch(ctx,plan) {
       ctx.diag('error','OLET_HEADER_PORTS_UNSUPPORTED','Olet requires explicit coincident header-centre roles.',g.rows);continue;
     }
     const [entry,exit]=routeEnds(g);
+    if(prev&&!plan.condensed&&!carrierLayout&&entry.index>prev.index+1 &&
+       branch.rows.slice(prev.index+1,entry.index).some(r=>!r.p||!groupsSeen.has(r.key))){
+      ctx.diag('error','UNRESOLVED_STREAM_BREAK','Skipped incomplete component between endpoints. No connecting pipe inferred.',[prev,entry]);
+      prev=null;
+    }
     if(prev&&!plan.condensed){
       if(!carrierLayout||same(prev.p,entry.p))pipeBetween(ctx,branch,prev,entry);
       else ctx.diag('error','CARRIER_ROUTE_GAP','No finite explicit carrier or fully witnessed fitting spans this source gap.',[prev,entry]);
@@ -89,20 +95,27 @@ function validate(ctx) {
   for(const d of gate.blockers)ctx.diag('error',d.code,d.message,[]);
   for(const message of problems(ctx.doc))ctx.diag('error','UXML_AXES_CONTRACT',message,[]);
 }
-export function convertPsi116ToUxml(xml,{sourceName='model.xml',sha256}={}) {
+export function convertPsi116ToUxml(xml,{sourceName='model.xml',sha256,missingLengthUnit='mm'}={}) {
   const diagnostics=[],diag=(severity,code,message,rows)=>diagnostics.push({severity,code,message,sourceRecords:rows.map(r=>r.key)});
   let doc=null;
   try{
     if(!/^[a-f0-9]{64}$/i.test(sha256||''))throw Error('Measured input SHA-256 required.');
-    const source=readSource(xml);
+    const source=readSource(xml,missingLengthUnit);
     doc=graphFor(source,xml,sourceName,sha256);
+    if(source.units.assumed||source.fragment){
+      doc.header.reviewLengthUnit=source.units.assumed;
+      diag('error','FRAGMENT_GEOMETRY','Incomplete PSI116 envelope. '+(source.units.assumed?'Length and OD interpreted as '+source.units.assumed+'. Process, mass and support values retained in source only.':'Unqualified namespace.'),[]);
+    }
     const ids=identities(),ctx={doc,units:source.units,diag,...ids,edges:[],portRows:[],bends:[]};
     checkNumberedRows(source.branches,diag);
     const condensed=isCondensed(source);
     const plans=condensed?condensedPlans(source,ctx):source.branches.map(branch=>({branch,groups:resolveCarrierBends(ctx,occurrences(branch,diag))}));
     if(!condensed)resolveBranchStarts(plans,ctx);
     for(const plan of plans)emitBranch(ctx,plan);
-    addSupports(ctx,plans);
+    if(!source.units.assumed)addSupports(ctx,plans);
+    // These identities come from witnessed stream links, not coordinate proximity.
+    if(!condensed&&diagnostics.some(d=>d.severity==='error'))for(const a of doc.anchors)if(a.sourceRecordKey)
+      a.meta={...a.meta,psiStationId:ctx.key({key:a.sourceRecordKey})};
     linkPorts(ctx);guardCoincidence(ctx);checkFiniteGeometry(ctx);checkBends(ctx);
     validate(ctx);
     // Raw source is carried in the source snapshot, including unprojected SIF,

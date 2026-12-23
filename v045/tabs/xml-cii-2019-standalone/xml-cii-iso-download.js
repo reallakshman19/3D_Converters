@@ -89,7 +89,7 @@ export function buildIsoDrawDownload(result, { useStagedBends = true, useRigidCo
   doc.diagnostics.push(...warnings);
   const axes = doc.segments.filter(s=>s.type!=='SUPPORT_ASSOCIATION').length;
   if (!axes) throw Error(warnings[0]?.message || 'No usable element axes in this run.');
-  return { name:sourceName.replace(/\.cii$/i,'')+'.uxml', text:toUxmlXml(doc), axes, warnings };
+  return { name:sourceName.replace(/\.cii$/i,'')+'.uxml', text:toUxmlXml(doc), doc, axes, warnings };
 }
 
 function verifyProjection(doc,bends) {

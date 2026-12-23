@@ -91,11 +91,12 @@ export function openUxmlRepairPopup(doc,{sourceName='UXML'}={}){
     heading.append(title,el('p',sourceName,'repair-muted'));head.append(heading);
     const body=el('div',null,'repair-body'),foot=el('footer'),summary=el('div'),table=el('div'),counts=el('p',null,'repair-muted');
     const tools=el('div',null,'repair-tools'),label=el('label','Connection tolerance (mm)'),tol=el('input');
-    tol.type='number';tol.min='0';tol.max='500';tol.step='any';tol.value='5';tol.id='uxml-repair-tolerance';label.htmlFor=tol.id;
+    tol.type='number';tol.min='0';tol.max='500';tol.step='any';tol.value='7';tol.id='uxml-repair-tolerance';label.htmlFor=tol.id;
     const notice=el('div','Check the intended pipe boundaries. Only unique, facing, compatible free pipe ends qualify. Fittings and unresolved source gaps are not automatically reconstructed.','repair-note');
     const supportSection=el('section'),supportTools=el('div',null,'repair-tools'),supportLabel=el('label','Support location tolerance (mm)'),supportTol=el('input');
     supportTol.type='number';supportTol.min='0';supportTol.max='500';supportTol.step='any';supportTol.value='5';supportTol.id='uxml-support-tolerance';supportLabel.htmlFor=supportTol.id;
     const supportCounts=el('p',null,'repair-muted'),supportTable=el('div');
+    supportSection.hidden=doc.header?.createdBy==='cii-to-uxml';
     supportSection.append(el('h3','Support locations'),el('p','Supports already on a matching host are unchanged. Location-only records retain coordinates and host evidence in UXML and audit JSON, not active restraints or visible support symbols in legacy importers.','repair-muted'),supportTools,supportCounts,supportTable);
     const status=el('p','','repair-error');status.setAttribute('role','status');
     const previewBox=el('div',null,'repair-preview');previewBox.hidden=true;
@@ -136,7 +137,7 @@ export function openUxmlRepairPopup(doc,{sourceName='UXML'}={}){
       try{supportPlan=proposeSupportLocations(doc,supportTol.value);}catch(e){status.textContent=e.message;}
       refreshSupports();
     }
-    const supportOptions=()=>({ids:[...supportChosen],toleranceMm:supportPlan.toleranceMm});
+    const supportOptions=()=>({ids:[...supportChosen],toleranceMm:supportPlan?.toleranceMm});
     function doPreview(){
       invalidate();
       try{preview=previewRepairs(doc,plan.toleranceMm,[...chosen],supportOptions());showPreview(previewBox,preview);previewBox.hidden=false;apply.disabled=false;previewBox.scrollIntoView({block:'nearest'});}
