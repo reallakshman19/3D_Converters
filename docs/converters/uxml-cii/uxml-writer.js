@@ -16,7 +16,10 @@ const SECTIONS = Object.freeze([
 ]);
 
 function attr(value) {
-  return JSON.stringify(value ?? {}).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  // Legacy UXML readers decode data attributes twice. JSON Unicode escaping
+  // protects literal entity text such as &quot; in embedded source snapshots
+  // without changing any JSON value after parsing.
+  return JSON.stringify(value ?? {}).replace(/&/g, '\\u0026').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 function name(value) {
   return String(value ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
