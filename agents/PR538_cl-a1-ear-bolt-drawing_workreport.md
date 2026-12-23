@@ -1,4 +1,4 @@
-# Work report: R7.3 CL-A1 ear bolt from drawing -0022, force per ear from 0014
+# Work report: PR 538, R7.3 CL-A1 ear bolt from drawing -0022, force per ear from 0014
 
 Assignment: the owner asked on 23 Dec 2026 to research and fix the open M16-bolt-in-14-mm-hole item (NPS 4 to 12).
 
