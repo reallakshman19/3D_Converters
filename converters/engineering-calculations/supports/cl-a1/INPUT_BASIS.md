@@ -53,20 +53,30 @@ CL-A1 enters kₙ in N/mm³ (contact pressure per mm of closure). 1 MPa/µm = 1,
   thickness B (the ear bends through its thickness), strip width = ear root width A; perforated plate length =
   lever + D, plate width = A, plate thickness = B, hole radius = G/2 at the lever from the root, centred on the
   width as drawn in detail 1. Code: `fea-master-ear.mjs`.
-- Bolt force per ear (owner's choice, 23 Dec 2026): the ear fill also puts the force in bolt from torque calc
-  workbook STD-00-000000-CX-1206-00001-0014, sheet `Clamped Shoe p1&2`, row 41, on the ear root strip as the end
-  transverse force Fy, with Fx = 0 and Mz = 0 (the bolt line is the strip end). Row 41 = row 11 pipe OD × row 18
-  clamp width × row 36 clamp strip stress 3 MPa, per DN column P to AC and AF to AI (for example DN150, column U:
-  U41 = 159 × 50 × 3 = 23,850 N). The sheet divides row 41 by one bolt's minor area (row 42) even where row 20
-  lists 2 or 4 bolts, so the force is read as the force in each bolt, and the ear's bolt carries the full listed
-  value. That is the conservative reading. The value stays editable and its cell reference shows next to it.
+- Bolt force per ear (owner's choice of source, 23 Dec 2026; reading corrected 23 Dec 2026, R7.3): the ear fill
+  puts the force on one ear from torque calc workbook STD-00-000000-CX-1206-00001-0014, sheet `Clamped Shoe p1&2`,
+  on the ear root strip as the end transverse force Fy, with Fx = 0 and Mz = 0 (the bolt line is the strip end).
+  Row 41 = row 11 pipe OD × row 18 clamp width × row 36 clamp strip stress 3 MPa, per DN column P to AC and AF to AI.
+  Row 38 is one bolt's minor area × row 20 (the number of bolts), for example U38 = 2 × 144.12 = 288.24 mm² for
+  2 × M16, and row 42 = row 41 / row 38. So row 41 is the force carried by all the clamp's bolts together and
+  row 42 is the stress in each bolt. The clamp is split on two sides and each ear holds one side's bolts, so the
+  force on one ear = row 41 / 2 (DN150: 23,850 / 2 = 11,925 N) and the force in one bolt = row 41 / row 20.
+  (PR 530 read row 38 as one bolt's area and put the whole of row 41 on one ear, twice the force; that reading
+  is replaced here.) The value stays editable and its cell reference shows next to it.
   Code: `fea-master-ear-bolt.mjs`.
+  - Bolt size: taken from drawing -0022 Rev 02, clamp table, column BOLTS DIA x Lg (M12 x 45 for NPS 1/2 to 12,
+    M20 x 120 for 14 to 20, M24 x 145 for 24 to 36, M30 x 145 for 42 and 48). Each passes the drawing's hole G
+    (14, 22, 26, 33 mm, about 2 to 3 mm clearance). 0014's own bolt (row 19: M16 for NPS 4 to 12, M24 for 42 and
+    48, M8 and M10 for NPS 1 and 1-1/2) does not match the drawing and is kept for comparison only.
+  - Bolt stress: force in one bolt / one bolt's minor area (ISO 724 d3 = d - 1.22687 P, coarse pitch), against
+    0014's own criterion of 225 MPa (cell G50 and note B52: 75 % of proof stress; a screening criterion, not a
+    code allowable). With the drawing bolts, NPS 10 (M12, 420 MPa), NPS 12 (M12, 510 MPa) and NPS 14 (M20,
+    245 MPa) are above 225 MPa; the fill lists them as a gap to confirm with the drawing owner. With 0014's own
+    bolts the sheet is above 225 MPa at DN300 (276 MPa) and DN1050 and DN1200 as well.
   - NPS map: 1, 1-1/2, 2, 3, 4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 28, 32, 42 and 48 to DN 25 to 1200. Sizes with no
-    column (for example NPS 1/2, 3/4, 5, 30 and 36) get no force and show a message instead.
+    column, or with no drawing row (for example NPS 1/2, 3/4, 5, 28, 30, 32 and 36), get no force and show a message instead.
   - The sheet's ODs are its own (DN150 = 159 mm, DN250 = 267 mm), not the B36.10M ODs CL-A1 uses elsewhere, so
     the listed force is used as written.
-  - The 0014 bolt (row 19) is larger than the drawing -0022 hole G for NPS 4 to 12 (M16 in a 14 mm hole); the
-    fill flags those sizes so the bolt size can be confirmed.
   - The superseded bolted-shoe calc 3427571 A (friction 0.5, strip stress 2.2 MPa) is not used.
 - The perforated-ear joint is a planar model in the ear plane. The bolt clamp force acts through the ear
   thickness, out of that plane, so the joint loads and the hole bearing pressure stay blank and are listed as

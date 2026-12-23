@@ -31,7 +31,10 @@ test('unified view exposes one SVG plus fit, tidy and workspace presentation con
 });
 
 test('controller routes spatial actions through presentation-only helpers', async () => {
-  const value = await source('tabs/vibration-aiv-unified-canvas-controller.js');
+  const value = [
+    await source('tabs/vibration-aiv-unified-canvas-controller.js'),
+    await source('tabs/vibration-aiv-unified-canvas-gestures.js'),
+  ].join('\n');
   assert.match(value, /vibration-aiv-canvas-spatial-dom\.js\?v=20260816-aiv-canvas-spatial-1/);
   assert.match(value, /aivCanvasClampLayoutPoint/);
   assert.match(value, /aivCanvasEventScenePoint/);

@@ -2,6 +2,7 @@ import { AIV_SOURCE_CSV_HEADER } from './source-csv.js';
 import { AIV_ASSESSMENT_CSV_HEADER } from './assessment-csv.js';
 import { AIV_SOURCE_ASSESSMENT_CSV_HEADER } from './source-assessment-csv.js';
 import { resolveAivEitControlledSonicState } from './aiv-eit-controlled-sonic-state.js';
+import { parseStrictFiniteNumber } from '../validation/strict-number.js';
 
 const DEVICE_FROM_VT = Object.freeze({
   relief: 'RELIEF_VALVE',
@@ -12,10 +13,9 @@ const DEVICE_FROM_VT = Object.freeze({
   'pressure reducing': 'PRESSURE_REDUCING_BRANCH_CONNECTION',
 });
 
+// Audit F04: strict parser; blank, booleans and arrays are not numbers.
 function finite(value) {
-  if (value === null || value === undefined || String(value).trim() === '') return null;
-  const number = Number(value);
-  return Number.isFinite(number) ? number : null;
+  return parseStrictFiniteNumber(value);
 }
 
 function clean(value) {

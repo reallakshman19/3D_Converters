@@ -46,7 +46,12 @@ function linkedCanvasText(container, key) {
 
 export function clearAivCanvasFieldHighlight(container) {
   for (const element of container.querySelectorAll('[data-aiv-field-highlight]')) {
-    element.removeAttribute('data-aiv-field-highlight'); element.style.fontWeight = ''; element.style.textDecoration = '';
+    if (element?.dataset) delete element.dataset.aivFieldHighlight;
+    element?.removeAttribute?.('data-aiv-field-highlight');
+    if (element?.style) {
+      element.style.fontWeight = '';
+      element.style.textDecoration = '';
+    }
   }
 }
 

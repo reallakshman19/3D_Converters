@@ -179,20 +179,20 @@ test('missing source scenario blocks linked AIV before calculation callback', ()
   assert.equal(calls, 0);
 });
 
-test('non-current facility link blocks AIV before calculation callback', () => {
+test('non-current facility link runs standalone and is never attributed to the facility (audit F12)', () => {
   let calls = 0;
-  assert.throws(
-    () => executeAivWithFacilityScenarioCustody({
-      facilityLinkIntent: true,
-      facilityScenarioHandoff: null,
-      facilityScenarioHandoffStatus: 'FACILITY_RESULT_NOT_CURRENT',
-      readinessEnvelope: readiness(),
-      request: { calculationId: 'VIB.AIV.ACOUSTIC' },
-      calculate: () => { calls += 1; return screeningResult(); },
-    }),
-    (error) => error.code === 'AIV_FACILITY_SCENARIO_HANDOFF_NOT_CURRENT',
-  );
-  assert.equal(calls, 0);
+  const executed = executeAivWithFacilityScenarioCustody({
+    facilityLinkIntent: true,
+    facilityScenarioHandoff: null,
+    facilityScenarioHandoffStatus: 'FACILITY_RESULT_NOT_CURRENT',
+    readinessEnvelope: readiness(),
+    request: { calculationId: 'VIB.AIV.ACOUSTIC' },
+    calculate: () => { calls += 1; return screeningResult(); },
+  });
+  assert.equal(calls, 1);
+  assert.equal(executed.scenarioExecutionPlan, null);
+  assert.equal(executed.facilityAttribution, 'NOT_ATTRIBUTED_HANDOFF_NOT_CURRENT');
+  assert.equal(executed.facilityAttributionReason, 'HANDOFF_FACILITY_RESULT_NOT_CURRENT');
 });
 
 test('exact linked facility custody reaches AIV callback once and returns the plan', () => {

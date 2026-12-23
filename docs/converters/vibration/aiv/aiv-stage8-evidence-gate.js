@@ -3,6 +3,7 @@ import {
   AIV_DEFAULT_ASSUMPTION_PROFILE,
   validateAivAssumptionProfile,
 } from './aiv-assumption-profile.js';
+import { parseStrictFiniteNumber } from '../validation/strict-number.js';
 
 export const AIV_STAGE8_EVIDENCE_GATE_SCHEMA = 'AivDiscontinuityStage8EvidenceGate.v2';
 export const AIV_STAGE8_GATE_STATUS = Object.freeze({
@@ -16,9 +17,9 @@ function deepFreeze(value) {
   return Object.freeze(value);
 }
 
+// Audit F04: strict parser; blank, booleans and arrays are not numbers.
 function numeric(value) {
-  const number = Number(value);
-  return Number.isFinite(number) ? number : null;
+  return parseStrictFiniteNumber(value);
 }
 
 export function buildAivDiscontinuityStage8EvidenceGate({

@@ -47,7 +47,8 @@ function resultText(node) {
   if (!summary) return '';
   if (summary.caseCount) return `${summary.caseCount} case results`;
   if (node.nodeKind === 'SOURCE') return summary.effectiveSourcePwlDb == null ? '' : `${summary.effectiveSourcePwlDb} dB effective`;
-  return summary.lof == null ? '' : `LOF ${summary.lof} · ${summary.caseId}`;
+  const lofValue = summary?.lof;
+  return (lofValue === null || lofValue === undefined) ? '' : `LOF ${lofValue} · ${summary.caseId}`;
 }
 
 function statusText(item) {

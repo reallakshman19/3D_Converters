@@ -42,15 +42,19 @@ export function buildAivScreeningExportPackage({
   eitImportEvidence = null,
   inventoryCompletenessAttestations = [],
   engineeringInputRevision = null,
+  resultCurrency = 'CURRENT_RESULT',
 } = {}) {
   if (result?.schema !== 'AivCalculatorResult.v1' || result.qualificationMode !== 'screening') {
     throw new TypeError('AIV screening export requires an AivCalculatorResult.v1 screening result.');
   }
   const inventoryVerified = result.lineCaseAssessmentInventoryCompleteness === 'VERIFIED_COMPLETE';
+  const currency = resultCurrency === 'STALE_RESULT' ? 'STALE_RESULT' : 'CURRENT_RESULT';
   return deepFreeze({
     schema: AIV_SCREENING_EXPORT_SCHEMA,
     methodId: 'VIB.AIV.ACOUSTIC',
     resultScope: 'ASSESSMENT_SCREENING',
+    resultCurrency: currency,
+    historicalExport: currency === 'STALE_RESULT',
     result,
     inputs: {
       sources: sources ?? [],

@@ -1,15 +1,22 @@
 import { isAivLineageCurrent } from './vibration-aiv-engineering-revision.js';
 
+// A screening package exists once a screening run succeeded on a readiness envelope.
+// It stays exportable after later edits, labelled STALE_RESULT (audit F12: stale results never block export).
+export function hasAivScreeningPackageState(state = {}) {
+  return Boolean(state?.screeningResult?.ok && state.readinessEnvelope);
+}
+
 export function isAivCurrentScreeningPackageState(state = {}) {
-  return Boolean(
-    state?.screeningResult?.ok
-    && state.readinessEnvelope
-    && isAivLineageCurrent(state, 'screening')
-  );
+  return hasAivScreeningPackageState(state) && isAivLineageCurrent(state, 'screening');
+}
+
+export function aivScreeningPackageCurrency(state = {}) {
+  if (!hasAivScreeningPackageState(state)) return null;
+  return isAivCurrentScreeningPackageState(state) ? 'CURRENT_RESULT' : 'STALE_RESULT';
 }
 
 export function buildAivScreeningPackageInputFromState(state = {}) {
-  if (!isAivCurrentScreeningPackageState(state)) return null;
+  if (!hasAivScreeningPackageState(state)) return null;
   const envelope = state.readinessEnvelope;
   return Object.freeze({
     result: state.screeningResult.evidence.domainResult,
@@ -24,5 +31,6 @@ export function buildAivScreeningPackageInputFromState(state = {}) {
     eitImportEvidence: state.eitImport?.evidence ?? null,
     inventoryCompletenessAttestations: state.inventoryCompletenessAttestations ?? [],
     engineeringInputRevision: state.inputRevision,
+    resultCurrency: aivScreeningPackageCurrency(state),
   });
 }

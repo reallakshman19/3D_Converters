@@ -84,7 +84,51 @@ function uniqueSorted(values) {
   return [...new Set(values)].sort((left, right) => left.localeCompare(right));
 }
 
-function lineCaseSummary(results, qualificationMode, context) {
+// Audit F10: one assessment identity has one value per line/case. Byte-identical
+// repeats are de-duplicated; divergent repeats are a reported conflict and the
+// line/case gets no controlling LOF.
+function partitionByAssessment(results) {
+  const byId = new Map();
+  for (const result of results) {
+    const id = result.assessmentCanonicalId.trim();
+    if (!byId.has(id)) byId.set(id, []);
+    byId.get(id).push(result);
+  }
+  const unique = [];
+  const conflicts = [];
+  for (const [assessmentCanonicalId, rows] of byId) {
+    const values = uniqueSorted(rows.map((row) => String(row.lof)));
+    if (values.length === 1) unique.push(rows[0]);
+    else conflicts.push({ assessmentCanonicalId, lofValues: values.map(Number), resultCount: rows.length });
+  }
+  return { unique, conflicts: conflicts.sort((a, b) => a.assessmentCanonicalId.localeCompare(b.assessmentCanonicalId)) };
+}
+
+function conflictSummary(results, conflicts, qualificationMode) {
+  const first = results[0];
+  return deepFreeze({
+    schema: AIV_LINE_CASE_SUMMARY_SCHEMA,
+    resultScope: 'LINE_CASE_SUMMARY',
+    calculationId: 'VIB.AIV.ACOUSTIC',
+    status: 'ASSESSMENT_IDENTITY_CONFLICT',
+    line: first.line.trim(),
+    caseId: first.caseId.trim(),
+    lof: null,
+    maxAssessmentLof: null,
+    assessmentCount: results.length,
+    assessmentCanonicalIds: uniqueSorted(results.map((item) => item.assessmentCanonicalId)),
+    controllingAssessmentCanonicalId: null,
+    conflicts,
+    qualificationMode,
+    authoritativeForScreening: false,
+    screeningAuthorityBlocker: 'AIV_DUPLICATE_ASSESSMENT_RESULTS_DISAGREE',
+    authority: { engineeringAuthority: 'NONE', screeningAuthority: 'NOT_AUTHORIZED', designAuthority: false },
+  });
+}
+
+function lineCaseSummary(allResults, qualificationMode, context) {
+  const { unique: results, conflicts } = partitionByAssessment(allResults);
+  if (conflicts.length) return conflictSummary(allResults, conflicts, qualificationMode);
   const controlling = controllingAssessment(results);
   const assessmentIds = uniqueSorted(results.map((item) => item.assessmentCanonicalId));
   const sourceIds = uniqueSorted(results.flatMap((item) => item.contributingSourceCanonicalIds ?? []));

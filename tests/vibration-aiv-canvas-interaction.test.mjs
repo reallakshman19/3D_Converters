@@ -93,7 +93,7 @@ test('interaction runtime is an explicit presentation boundary with no engineeri
 
 test('qualification controller owns only the minimal canvas interaction lifecycle hook', () => {
   const source = readFileSync(new URL('../tabs/vibration-aiv-qualification-tab.js', import.meta.url), 'utf8');
-  assert.match(source, /createAivCanvasInteractionController/u);
+  assert.match(source, /createAivUnifiedCanvasController/u);
   assert.match(source, /canvasController\.sync\(\)/u);
   assert.match(source, /canvasController\.destroy\(\)/u);
   assert.doesNotMatch(source, /canvasLayout\s*:/u);

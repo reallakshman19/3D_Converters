@@ -1,5 +1,5 @@
 {
-  "lastId": 1587,
+  "lastId": 1598,
   "entries": [
     {
       "id": 1,
@@ -11287,34 +11287,111 @@
     },
     {
       "id": 1583,
+      "timestamp": "2026-12-23 06:41:00",
+      "file": "converters/engineering-calculations/supports/cl-a1/fea-master-ear-bolt.mjs",
+      "context": "R7.3 ear bolt from drawing -0022, force per ear from 0014 row 41 / 2",
+      "backupFile": "1583_converters_engineering_calculations_supports_cl_a1_fea_master_ear_bolt_mjs.bak"
+    },
+    {
+      "id": 1584,
+      "timestamp": "2026-12-23 06:41:00",
+      "file": "converters/engineering-calculations/supports/cl-a1/fea-master-r50.mjs",
+      "context": "R7.3 ear bolt from drawing -0022, force per ear from 0014 row 41 / 2",
+      "backupFile": "1584_converters_engineering_calculations_supports_cl_a1_fea_master_r50_mjs.bak"
+    },
+    {
+      "id": 1585,
+      "timestamp": "2026-12-23 06:41:00",
+      "file": "converters/engineering-calculations/supports/cl-a1/INPUT_BASIS.md",
+      "context": "R7.3 ear bolt from drawing -0022, force per ear from 0014 row 41 / 2",
+      "backupFile": "1585_converters_engineering_calculations_supports_cl_a1_INPUT_BASIS_md.bak"
+    },
+    {
+      "id": 1586,
+      "timestamp": "2026-12-23 06:41:00",
+      "file": "tests/cl-a1-fea-ear-bolt.test.mjs",
+      "context": "R7.3 ear bolt from drawing -0022, force per ear from 0014 row 41 / 2",
+      "backupFile": "1586_tests_cl_a1_fea_ear_bolt_test_mjs.bak"
+    },
+    {
+      "id": 1587,
+      "timestamp": "2026-12-23 06:41:00",
+      "file": "tests/cl-a1-fea-ear-fill.test.mjs",
+      "context": "R7.3 ear bolt from drawing -0022, force per ear from 0014 row 41 / 2",
+      "backupFile": "1587_tests_cl_a1_fea_ear_fill_test_mjs.bak"
+    },
+    {
+      "id": 1588,
+      "timestamp": "2026-12-21 07:23:27",
+      "file": "converters/vibration/topology/graph.js",
+      "context": "PR495 split bipartite route helpers",
+      "backupFile": "1301_converters_vibration_topology_graph_js.bak"
+    },
+    {
+      "id": 1589,
+      "timestamp": "2026-12-21 07:24:28",
+      "file": "tabs/vibration-aiv-screening-package-state.js",
+      "context": "PR495 F12 historical AIV canvas export",
+      "backupFile": "1302_tabs_vibration_aiv_screening_package_state_js.bak"
+    },
+    {
+      "id": 1590,
+      "timestamp": "2026-12-21 07:24:28",
+      "file": "tabs/vibration-aiv-canvas-export-controller.js",
+      "context": "PR495 F12 historical AIV canvas export",
+      "backupFile": "1303_tabs_vibration_aiv_canvas_export_controller_js.bak"
+    },
+    {
+      "id": 1591,
+      "timestamp": "2026-12-21 07:24:28",
+      "file": "tabs/vibration-aiv-unified-canvas-view.js",
+      "context": "PR495 F12 historical AIV canvas export",
+      "backupFile": "1304_tabs_vibration_aiv_unified_canvas_view_js.bak"
+    },
+    {
+      "id": 1592,
+      "timestamp": "2026-12-21 07:24:28",
+      "file": "converters/vibration/aiv/aiv-screening-export.js",
+      "context": "PR495 F12 historical AIV canvas export",
+      "backupFile": "1305_converters_vibration_aiv_aiv_screening_export_js.bak"
+    },
+    {
+      "id": 1593,
+      "timestamp": "2026-12-21 07:24:40",
+      "file": "tabs/vibration-aiv-execution.js",
+      "context": "PR495 F12 historical AIV screening export",
+      "backupFile": "1306_tabs_vibration_aiv_execution_js.bak"
+    },
+    {
+      "id": 1594,
       "timestamp": "2026-12-23 06:56:25",
       "file": "converters/engineering-calculations/default-registry.js",
       "context": "R6.4 thermowell stress checks (PTC 19.3 TW form)",
       "backupFile": "1583_converters_engineering_calculations_default_registry_js.bak"
     },
     {
-      "id": 1584,
+      "id": 1595,
       "timestamp": "2026-12-23 06:56:25",
       "file": "converters/engineering-calculations/validation/index.js",
       "context": "R6.4 thermowell stress checks (PTC 19.3 TW form)",
       "backupFile": "1584_converters_engineering_calculations_validation_index_js.bak"
     },
     {
-      "id": 1585,
+      "id": 1596,
       "timestamp": "2026-12-23 06:56:25",
       "file": "converters/engineering-calculations/validation/analysis-formatter.js",
       "context": "R6.4 thermowell stress checks (PTC 19.3 TW form)",
       "backupFile": "1585_converters_engineering_calculations_validation_analysis_formatter_js.bak"
     },
     {
-      "id": 1586,
+      "id": 1597,
       "timestamp": "2026-12-23 06:56:25",
       "file": "tabs/engineering-schematics/index.js",
       "context": "R6.4 thermowell stress checks (PTC 19.3 TW form)",
       "backupFile": "1586_tabs_engineering_schematics_index_js.bak"
     },
     {
-      "id": 1587,
+      "id": 1598,
       "timestamp": "2026-12-23 06:56:25",
       "file": "tests/engineering-calculation-validation-reports.test.mjs",
       "context": "R6.4 thermowell stress checks (PTC 19.3 TW form)",
