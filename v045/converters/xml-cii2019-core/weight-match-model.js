@@ -4,6 +4,7 @@ import { buildPipingClassIndex } from './piping-class-resolver.js';
 import { resolveBranchProcessData } from './branch-process-resolver.js';
 import { buildDtxrContext, resolveDtxrForXmlNode } from './dtxr-resolver.js';
 import { rankXmlCiiWeightCandidates } from './weight-valve-hints.js';
+import { RUN_END_NOTES, runWeightEnds } from './run-weight-ends.js';
 
 function toText(value) {
   return value === undefined || value === null ? '' : String(value);
@@ -538,7 +539,7 @@ function ratingForRigidWeightIssue(node, branchContext, config) {
   return overrideText(config, 'rating', [branchContext.lineKey, branchContext.branchName, nodeNumber]) || nodeRating;
 }
 
-function collectWeightRows(xmlTextVal, stagedJsonText, config, mode = 'zero-rigid') {
+function collectWeightRows(xmlTextVal, stagedJsonText, config, mode = 'zero-rigid', asRun = false) {
   if (typeof DOMParser === 'undefined') return [];
   const document = new DOMParser().parseFromString(toText(xmlTextVal), 'application/xml');
   if (document.getElementsByTagName('parsererror').length) return [];
@@ -550,23 +551,26 @@ function collectWeightRows(xmlTextVal, stagedJsonText, config, mode = 'zero-rigi
     const branchName = branchContext.branchName;
     const branchNodeList = xmlChildrenByName(branch, 'Node');
     const forwardLengths = xmlCiiForwardElementLengths(branchNodeList);
+    const runEnds = asRun ? runWeightEnds(branchNodeList, xmlText) : null;
     branchNodeList.forEach((node, nodeIdx) => {
+      if (runEnds?.leftOut.has(node)) return;
+      const runEnd = runEnds?.added.get(node) || null;
       const nodeNumber = xmlText(node, 'NodeNumber');
       const dtxrResult = resolveWeightDtxr(node, dtxrContext, config);
       const dtxrText = dtxrResult?.suppressed ? '' : toText(dtxrResult?.canonicalText);
       const dtxrSourcePath = dtxrResult?._sourcePath || '';
       const componentType = xmlText(node, 'ComponentType');
       const connectionType = xmlText(node, 'ConnectionType');
-      if (connectionType) return;
+      if (connectionType && !runEnd) return;
       const reviewNode = isXmlCiiWeightReviewNode(node, dtxrText);
       const explicitLength = xmlText(node, 'ElementLengthMm') ? xmlCiiNumberText(xmlText(node, 'ElementLengthMm')) : null;
       const physicalSpan = xmlCiiPhysicalComponentSpanLengthMm(branchNodeList, nodeIdx);
-      const lengthMm = physicalSpan ?? explicitLength ?? forwardLengths[nodeIdx];
+      const lengthMm = runEnd?.lengthMm ?? physicalSpan ?? explicitLength ?? forwardLengths[nodeIdx];
       const weight = xmlCiiNumberText(xmlText(node, 'Weight'));
       const overrideWeight = xmlCiiRigidWeightOverrideForNode(branchName, node, config, nodeIdx);
       const mappedWeight = overrideWeight ?? weight;
       const isMapped = mappedWeight !== null && mappedWeight > 0;
-      const reviewEndpoint = isXmlCiiWeightReviewEndpoint(node);
+      const reviewEndpoint = runEnd !== null || isXmlCiiWeightReviewEndpoint(node);
       if (mode === 'all-review-nodes') {
         if (!reviewNode || !reviewEndpoint || lengthMm === null || lengthMm <= 6) return;
       } else if (!reviewNode || !reviewEndpoint || lengthMm === null || (weight !== null && Math.abs(weight) > 1e-12)) return;
@@ -595,7 +599,7 @@ function collectWeightRows(xmlTextVal, stagedJsonText, config, mode = 'zero-rigi
         : (xmlCiiNearestNumberedNodeDisplay(branchNodeList, nodeIdx)
           || xmlCiiWeightReviewNodeFallbackId(node, nodeIdx)
           || nodeNumber);
-      rows.push({ key: xmlCiiWeightReviewNodeOverrideKey(branchName, node, nodeIdx), branchName, lineKey: branchContext.lineKey, nodeNumber, nodeNumberDisplay, nodeName: xmlText(node, 'NodeName'), endpoint: xmlText(node, 'Endpoint'), componentType, componentRefNo: xmlText(node, 'ComponentRefNo'), boreMm, rating, requestedPipingClass: branchContext.requestedPipingClass, resolvedPipingClass: branchContext.resolvedPipingClass, pipingClassMatchMethod: branchContext.pipingClassMatchMethod, pipingClassNeedsReview: branchContext.pipingClassNeedsReview, pipingClassCandidates: branchContext.pipingClassCandidates, lengthMm, elementLengthSource: physicalSpan !== null ? 'component-ref-endpoint-span' : (explicitLength !== null ? 'ElementLengthMm' : 'computed-forward'), weight: mappedWeight, originalWeight: weight, overrideWeight, weightSource: overrideWeight !== null ? 'override' : (weight !== null && weight > 0 ? 'xml-weight' : 'unresolved'), mapped: isMapped, status: isMapped ? 'mapped' : 'unresolved', dtxr: dtxrText, dtxrSource: dtxrResult?.source || '', dtxrMatchedBy: dtxrResult?.matchedBy || '', dtxrMatchedKey: dtxrResult?.matchedKey || '', dtxrSourcePath, dtxrStagedType: dtxrResult?.stagedType || '', dtxrSuppressed: Boolean(dtxrResult?.suppressed), dtxrSuppressionReason: dtxrResult?.suppressionReason || '', ranking, nodeHint: ranking.nodeHint, candidates: ranking.candidates.slice(0, 5), rejectedCandidates: ranking.rejectedCandidates.slice(0, 3) });
+      rows.push({ key: xmlCiiWeightReviewNodeOverrideKey(branchName, node, nodeIdx), branchName, lineKey: branchContext.lineKey, nodeNumber, nodeNumberDisplay, nodeName: xmlText(node, 'NodeName'), endpoint: xmlText(node, 'Endpoint'), componentType, componentRefNo: xmlText(node, 'ComponentRefNo'), boreMm, rating, requestedPipingClass: branchContext.requestedPipingClass, resolvedPipingClass: branchContext.resolvedPipingClass, pipingClassMatchMethod: branchContext.pipingClassMatchMethod, pipingClassNeedsReview: branchContext.pipingClassNeedsReview, pipingClassCandidates: branchContext.pipingClassCandidates, lengthMm, runEndNote: RUN_END_NOTES[runEnd?.kind] || '', elementLengthSource: runEnd ? (runEnd.kind === 'far' ? 'component-ref-endpoint-span' : 'run-element') : physicalSpan !== null ? 'component-ref-endpoint-span' : (explicitLength !== null ? 'ElementLengthMm' : 'computed-forward'), weight: mappedWeight, originalWeight: weight, overrideWeight, weightSource: overrideWeight !== null ? 'override' : (weight !== null && weight > 0 ? 'xml-weight' : 'unresolved'), mapped: isMapped, status: isMapped ? 'mapped' : 'unresolved', dtxr: dtxrText, dtxrSource: dtxrResult?.source || '', dtxrMatchedBy: dtxrResult?.matchedBy || '', dtxrMatchedKey: dtxrResult?.matchedKey || '', dtxrSourcePath, dtxrStagedType: dtxrResult?.stagedType || '', dtxrSuppressed: Boolean(dtxrResult?.suppressed), dtxrSuppressionReason: dtxrResult?.suppressionReason || '', ranking, nodeHint: ranking.nodeHint, candidates: ranking.candidates.slice(0, 5), rejectedCandidates: ranking.rejectedCandidates.slice(0, 3) });
     });
   }
   return rows;
@@ -661,6 +665,15 @@ export function collectXmlCiiWeightMatchRows(xmlTextVal, stagedJsonText, config)
 
 export function collectXmlCiiZeroRigidWeightIssues(xmlTextVal, stagedJsonText, config) {
   return collectWeightRows(xmlTextVal, stagedJsonText, config, 'zero-rigid').filter((row) => !row.mapped);
+}
+
+/**
+ * The rows of the weight review: every part the Run weighs has one (run-weight-ends.js), also a part the source gives no
+ * number. `includeMapped` also gives the parts that already have a weight.
+ */
+export function collectXmlCiiRunWeightRows(xmlTextVal, stagedJsonText, config, { includeMapped = false } = {}) {
+  if (includeMapped) return collectWeightRows(xmlTextVal, stagedJsonText, config, 'all-review-nodes', true);
+  return collectWeightRows(xmlTextVal, stagedJsonText, config, 'zero-rigid', true).filter((row) => !row.mapped);
 }
 
 export function applyXmlCiiRigidWeightOverrides(xmlTextVal, weightsByKey) {
