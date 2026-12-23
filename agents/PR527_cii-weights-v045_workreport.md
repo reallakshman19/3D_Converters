@@ -1,6 +1,6 @@
-# WIP: v0.45 CII writes every component weight, or no CII
+# PR 527: v0.45 CII writes every component weight, or no CII
 
-- WIP `cii-weights-v045`, branch `claude/eager-dijkstra-c8bpbt`, base `main` aee0519. Plan approved by the Owner on 22 Dec 2026 ("Merge 524, then build"; both parts in one PR).
+- PR 527 (was WIP `cii-weights-v045`), branch `claude/eager-dijkstra-c8bpbt`, base `main` aee0519. Plan approved by the Owner on 22 Dec 2026 ("Merge 524, then build"; both parts in one PR).
 - Criticality: ENGINEERING_CRITICAL (CII geometry, restraints and rigid weights of the live Run page).
 - Merge: Owner only, not given.
 - Exact next action: the Owner decides on the merge.
