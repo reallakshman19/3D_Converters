@@ -1,15 +1,18 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 const dir='../converters/engineering-calculations/supports/cl-a1/';
-const {earBoltForce,earBoltRow}=await import(dir+'fea-master-ear-bolt.mjs');
+const {earBoltForce,earBoltRow,drawingBolt,boltMinorArea}=await import(dir+'fea-master-ear-bolt.mjs');
 const {earGeometry}=await import(dir+'fea-master-ear.mjs');
 
-// Values read from workbook STD-00-000000-CX-1206-00001-0014, sheet Clamped Shoe p1&2, on 23 Dec 2026.
-test('DN150 matches the sheet: column U, OD 159 × width 50 × 3 MPa = 23,850 N, M16, 2 bolts, 80 Nm',()=>{
+// Values read from workbook STD-00-000000-CX-1206-00001-0014, sheet Clamped Shoe p1&2, on 23 Dec 2026,
+// and from clamp drawing STD-00-000000-MP-4337-00001-0022 Rev 02, clamp table, BOLTS DIA x Lg.
+test('DN150: U41 = 159 × 50 × 3 = 23,850 N on both bolts, 11,925 N on one ear, drawing bolt M12 x 45',()=>{
  const b=earBoltForce(6,14);
- assert.equal(b.force.value,23850);assert.equal(b.row.col,'U');assert.equal(b.row.size,16);assert.equal(b.row.count,2);assert.equal(b.row.torque,80);
- assert.match(b.force.source,/U41 = U11 × U18 × U36 = 159 × 50 × 3 MPa/);
- assert.match(b.force.source,/force in each bolt, owner's choice 23 Dec 2026/);
+ assert.equal(b.row.force,23850);assert.equal(b.force.value,11925);assert.equal(b.perBolt.value,11925);
+ assert.equal(b.row.col,'U');assert.equal(b.row.size,16);assert.equal(b.row.count,2);assert.equal(b.row.torque,80);
+ assert.equal(b.bolt.size,12);assert.equal(b.bolt.length,45);assert.match(b.bolt.source,/-0022 Rev 02, clamp table, BOLTS DIA x Lg row 8/);
+ assert.match(b.force.source,/U41 \/ 2 = 159 × 50 × 3 MPa \/ 2 = 11925 N/);
+ assert.match(b.force.source,/U38 = one bolt's minor area × U20/);
 });
 
 test('every listed force equals OD × clamp width × 3 MPa, as row 41 computes it',()=>{
@@ -19,15 +22,34 @@ test('every listed force equals OD × clamp width × 3 MPa, as row 41 computes i
  }
 });
 
-test('sizes with no workbook column return null instead of a guess',()=>{
- for(const nps of [0.5,0.75,5,22,30,36])assert.equal(earBoltForce(nps,14),null,'NPS '+nps);
+test('row 38 is one bolt minor area times the bolt count: 0014 row 42 stress is reproduced per bolt',()=>{
+ // Sheet row 42 values (MPa) for DN25, DN100, DN150, DN200 and DN350, which use the ISO 724 minor areas.
+ const sheet={1:54.81,4:44.96,6:82.74,8:114.02,14:245.15};
+ for(const [nps,v] of Object.entries(sheet)){
+  const b=earBoltForce(Number(nps),99);
+  assert.ok(Math.abs(b.sheetStress.value-v)<0.1,`NPS ${nps}: ${b.sheetStress.value} vs ${v}`);
+ }
+ assert.ok(Math.abs(boltMinorArea(16)*2-288.24)<0.01);assert.ok(Math.abs(boltMinorArea(8)*2-65.68)<0.01);
 });
 
-test('the 0014 bolt is larger than the drawing -0022 hole for NPS 4 to 12, and fits elsewhere',()=>{
- const misfit=[];
+test('the drawing bolt passes its own hole G at every size the drawing lists',()=>{
+ for(const nps of [0.5,0.75,1,1.5,2,3,4,6,8,10,12,14,16,18,20,24,30,36,42,48]){
+  const e=earGeometry(nps),d=drawingBolt(nps);
+  assert.ok(2*e.holeRadius.value>d.size,'NPS '+nps);
+ }
+});
+
+test('drawing M12 at NPS 10 and 12, and M20 at NPS 14, are above the 0014 225 MPa criterion; other sizes are not',()=>{
+ const over=[];
  for(const nps of [1,1.5,2,3,4,6,8,10,12,14,16,18,20,24,42,48]){
   const e=earGeometry(nps),b=earBoltForce(nps,2*e.holeRadius.value);
-  if(b.fitsHole===false){misfit.push(nps);assert.match(b.warning,/larger than the 14 mm hole/);}
+  assert.equal(b.fitsHole,true,'NPS '+nps);
+  if(b.stress.value>225){over.push(nps);assert.match(b.warning,/above the 225 MPa criterion of torque calc 0014/);}
  }
- assert.deepEqual(misfit,[4,6,8,10,12]);
+ assert.deepEqual(over,[10,12,14]);
+ assert.equal(earBoltForce(12,14).stress.value,509.8);assert.equal(earBoltForce(10,14).stress.value,420.2);
+});
+
+test('sizes missing from 0014 or from the drawing return null instead of a guess',()=>{
+ for(const nps of [0.5,0.75,5,22,28,30,32,36])assert.equal(earBoltForce(nps,14),null,'NPS '+nps);
 });
