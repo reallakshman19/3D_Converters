@@ -1,0 +1,46 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.B313.THICKNESS",
+  "caseId": "HAND_TOLERANCE_ABSOLUTE",
+  "label": "Same pipe with a 1.2 mm mill tolerance",
+  "basis": "HAND",
+  "source": {
+    "label": "Hand calculation",
+    "detail": "t = P D / (2 (S E W + P Y)); tm = t + allowances; nominal = tm / (1 - tolerance) or tm + tolerance.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "designPressure": 5,
+      "outsideDiameter": 273,
+      "allowableStress": 130,
+      "qualityFactorE": 0.85,
+      "weldStrengthReductionW": 0.95,
+      "coefficientY": 0.4,
+      "corrosionAllowance": 3,
+      "mechanicalAllowance": 0.5,
+      "erosionAllowance": 0.25,
+      "otherAllowance": 0.25,
+      "negativeMillTolerance": {
+        "basis": "absolute",
+        "value": 1.2,
+        "unit": "mm"
+      }
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Required nominal wall tm + 1.2",
+      "unit": "mm",
+      "value": 11.579995326010751,
+      "tolerance": 1e-9,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "825da2ed3e933956b7d557c57643734826cd5571",
+  "designAuthority": false
+}

@@ -1,0 +1,1263 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title (PIPE.B313.MATERIAL_DESIGN HAND_OVERRIDE validation record) /Producer (3D_Converters validation records) >>
+endobj
+6 0 obj
+<< /Length 8182 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+363.37 817.89 Td
+(PIPE.B313.MATERIAL_DESIGN | HAND_OVERRIDE) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(01 Inputs \227 Factors typed in: S = 170 MPa, E = 1, W = 1, Y = 0.4) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 825da2ed3e93) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 1) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 732.84 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 738.39 Td
+(Item) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+134 738.39 Td
+(Record) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 732.84 m 555.28 732.84 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 721.34 Td
+(Calculation) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 721.34 Td
+(ASME B31.3 material factors and wall selection \(PIPE.B313.MATERIAL_DESIGN\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 715.79 m 555.28 715.79 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 704.29 Td
+(Case) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 704.29 Td
+(HAND_OVERRIDE \227 Factors typed in: S = 170 MPa, E = 1, W = 1, Y = 0.4) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 698.74 m 555.28 698.74 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 687.24 Td
+(Basis) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 687.24 Td
+(Hand calculation) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 681.69 m 555.28 681.69 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 670.19 Td
+(Source) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 670.19 Td
+(Hand calculation \227 The table row at the exact temperature, then t = P D / \(2 \(S E W + P Y\)\). NPS 10 walls from) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 659.14 Td
+(ASME B36.10M.) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 653.59 m 555.28 653.59 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 642.09 Td
+(Status) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 642.09 Td
+(PASS \267 2 of 2 checks match) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 636.54 m 555.28 636.54 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 8.5 Tf
+40 620.04 Td
+(Note: There is no table row at 50 C, so the typed factors are the only source.) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 598.06 Td
+(Inputs as entered and as the engine uses them) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 573.32 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 578.87 Td
+(Field) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+234 578.87 Td
+(As entered) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+394 578.87 Td
+(Canonical \(SI\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 573.32 m 555.28 573.32 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 561.82 Td
+(Material ID \(materialId\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 561.82 Td
+(DSS-A790-S31803) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 561.82 Td
+(DSS-A790-S31803) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 556.27 m 555.28 556.27 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 544.77 Td
+(Design temperature \(designTemperature\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 544.77 Td
+(50 C) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 544.77 Td
+(50 C) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 539.21 m 555.28 539.21 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 527.71 Td
+(Manufacturing route \(manufacturingRoute\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 527.71 Td
+(SEAMLESS) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 527.71 Td
+(SEAMLESS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 522.17 m 555.28 522.17 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 510.67 Td
+(Design pressure \(designPressure\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 510.67 Td
+(5 MPa) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 510.67 Td
+(5 MPa) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 505.11 m 555.28 505.11 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 493.61 Td
+(Outside diameter \(outsideDiameter\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 493.61 Td
+(168.3 mm) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 493.61 Td
+(168.3 mm) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 488.06 m 555.28 488.06 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 476.56 Td
+(Corrosion allowance \(corrosionAllowance\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 476.56 Td
+(0 mm) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 476.56 Td
+(0 mm) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 471.01 m 555.28 471.01 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 459.51 Td
+(Mechanical allowance \(mechanicalAllowance\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 459.51 Td
+(0 mm) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 459.51 Td
+(0 mm) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 453.96 m 555.28 453.96 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 442.46 Td
+(Erosion allowance \(erosionAllowance\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 442.46 Td
+(0 mm) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 442.46 Td
+(0 mm) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 436.91 m 555.28 436.91 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 425.41 Td
+(Other allowance \(otherAllowance\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 425.41 Td
+(0 mm) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 425.41 Td
+(0 mm) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 419.86 m 555.28 419.86 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 408.36 Td
+(Negative mill tolerance \(negativeMillTolerance\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 408.36 Td
+({"basis":"percent","value":0}) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 408.36 Td
+({"basis":"percent","value":0}) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 402.81 m 555.28 402.81 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 391.31 Td
+(Factor overrides \(factorOverrides\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 391.31 Td
+({"S":170,"E":1,"W":1,"Y":0.4}) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 391.31 Td
+({"S":170,"E":1,"W":1,"Y":0.4}) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 385.76 m 555.28 385.76 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 362.76 Td
+(Illustration \(drawn from these inputs\)) Tj
+ET
+q
+1 1 1 rg
+0.58 0.64 0.72 RG
+1.43 w
+41.91 61.16 511.46 291.99 re B
+Q
+q
+0.89 0.91 0.94 rg
+0.01 0.41 0.63 RG
+1.91 w
+102.98 271.09 156.49 15.27 re B
+Q
+q
+0.89 0.91 0.94 rg
+0.01 0.41 0.63 RG
+1.91 w
+102.98 175.67 156.49 15.27 re B
+Q
+q
+0.12 0.16 0.23 RG
+0.95 w
+95.34 231.02 m 267.1 231.02 l S
+Q
+q
+0.71 0.33 0.04 RG
+1.91 w
+125.88 242.47 m 125.88 267.28 l S
+Q
+q
+0.71 0.33 0.04 rg
+0.75 w
+125.88 267.28 m 128.79 261.26 l 122.97 261.26 l f
+Q
+q
+0.71 0.33 0.04 RG
+1.91 w
+236.57 242.47 m 236.57 267.28 l S
+Q
+q
+0.71 0.33 0.04 rg
+0.75 w
+236.57 267.28 m 239.48 261.26 l 233.66 261.26 l f
+Q
+q
+0.71 0.33 0.04 RG
+1.91 w
+125.88 219.57 m 125.88 194.76 l S
+Q
+q
+0.71 0.33 0.04 rg
+0.75 w
+125.88 194.76 m 122.97 200.77 l 128.79 200.77 l f
+Q
+q
+0.71 0.33 0.04 RG
+1.91 w
+236.57 219.57 m 236.57 194.76 l S
+Q
+q
+0.71 0.33 0.04 rg
+0.75 w
+236.57 194.76 m 233.66 200.77 l 239.48 200.77 l f
+Q
+BT
+0.71 0.33 0.04 rg
+/F2 13.36 Tf
+148.28 238.65 Td
+(P = 5 MPa) Tj
+ET
+q
+0.28 0.33 0.41 RG
+1.43 w
+83.89 286.36 m 83.89 175.67 l S
+Q
+q
+0.28 0.33 0.41 rg
+0.75 w
+83.89 175.67 m 80.99 181.69 l 86.8 181.69 l f
+Q
+q
+0.28 0.33 0.41 rg
+0.75 w
+83.89 286.36 m 86.8 280.35 l 80.99 280.35 l f
+Q
+BT
+0.12 0.16 0.23 rg
+/F2 13.36 Tf
+83.89 238.65 Td
+() Tj
+ET
+BT
+0.01 0.41 0.63 rg
+/F2 13.36 Tf
+59.08 295.9 Td
+(D = 168.3 mm) Tj
+ET
+BT
+0.12 0.16 0.23 rg
+/F2 13.36 Tf
+59.08 147.04 Td
+(Material DSS-A790-S31803) Tj
+ET
+BT
+0.12 0.16 0.23 rg
+/F2 13.36 Tf
+59.08 127.96 Td
+(T = 50 C) Tj
+ET
+BT
+0.12 0.16 0.23 rg
+/F2 13.36 Tf
+59.08 108.88 Td
+(S, E, W, Y read from the master) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F2 13.36 Tf
+59.08 85.97 Td
+(t = P D / 2\(S E W + P Y\)) Tj
+ET
+q
+0.28 0.33 0.41 RG
+1.43 w
+364.44 105.06 m 530.47 105.06 l S
+Q
+q
+0.01 0.41 0.63 rg
+0.01 0.41 0.63 RG
+1.43 w
+375.89 105.06 51.53 74.43 re B
+Q
+q
+0.71 0.33 0.04 rg
+0.71 0.33 0.04 RG
+1.43 w
+375.89 179.49 51.53 43.89 re B
+Q
+q
+0.75 0.09 0.36 rg
+0.75 0.09 0.36 RG
+1.43 w
+375.89 223.38 51.53 24.81 re B
+Q
+BT
+0.01 0.41 0.63 rg
+/F2 13.36 Tf
+296.55 137.5 Td
+(t \(pressure\)) Tj
+ET
+BT
+0.71 0.33 0.04 rg
+/F2 13.36 Tf
+310.18 196.66 Td
+(c = 0 mm) Tj
+ET
+BT
+0.75 0.09 0.36 rg
+/F2 13.36 Tf
+319.16 231.02 Td
+(mill 0 %) Tj
+ET
+BT
+0.12 0.16 0.23 rg
+/F2 13.36 Tf
+375.92 85.97 Td
+(required) Tj
+ET
+BT
+0.12 0.16 0.23 rg
+/F2 13.36 Tf
+370.16 322.62 Td
+(Wall build-up \(not to scale\)) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 3268 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+363.37 817.89 Td
+(PIPE.B313.MATERIAL_DESIGN | HAND_OVERRIDE) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(02 Calculation \227 Factors typed in: S = 170 MPa, E = 1, W = 1, Y = 0.4) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 825da2ed3e93) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 2) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9.5 Tf
+40 740.39 Td
+(One published tube calculation run from the material table, hand cases for the factor rows, overrides and schedule choice,) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9.5 Tf
+40 727.57 Td
+(and refusals for missing data.) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 705.24 Td
+(Calculation steps and intermediate values from the app) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 680.49 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 686.04 Td
+(Step or quantity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+214 686.04 Td
+(Formula) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+424 686.04 Td
+(App value) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 680.49 m 555.28 680.49 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 668.99 Td
+(Allowable stress S) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 668.99 Td
+(Material master at the design temperature) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 668.99 Td
+(170 MPa) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 663.44 m 555.28 663.44 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 651.94 Td
+(Factors E / W / Y) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 651.94 Td
+(Material master for the route and temperature) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 651.94 Td
+(1 / 1 / 0.4) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 646.39 m 555.28 646.39 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 634.89 Td
+(Pressure design thickness t) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 634.89 Td
+(t = P\267D / \(2\267\(S\267E\267W + P\267Y\)\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 634.89 Td
+(2.446221 mm) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 629.34 m 555.28 629.34 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 617.84 Td
+(Allowances added c) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 617.84 Td
+(c = corrosion + mechanical + erosion + other) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 617.84 Td
+(0 mm) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 612.29 m 555.28 612.29 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 600.79 Td
+(Required minimum wall tm) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 600.79 Td
+(tm = t + c) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 600.79 Td
+(2.446221 mm) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 595.24 m 555.28 595.24 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 583.74 Td
+(Required nominal wall T) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 583.74 Td
+(T = tm / \(1 - 0 / 100\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 583.74 Td
+(2.446221 mm) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 578.19 m 555.28 578.19 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 555.19 Td
+(Tolerances) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+40 538.49 Td
+(Published thickness: half of its last printed digit \(0.0005 mm\). Hand cases: 1e-9.) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 3997 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+363.37 817.89 Td
+(PIPE.B313.MATERIAL_DESIGN | HAND_OVERRIDE) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(03 Results \227 Factors typed in: S = 170 MPa, E = 1, W = 1, Y = 0.4) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 825da2ed3e93) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 3) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F2 10 Tf
+40 739.89 Td
+(2 of 2 checks match the independent source. Case status: PASS.) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 715.34 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 720.89 Td
+(Quantity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+194 720.89 Td
+(Unit) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+234 720.89 Td
+(Source value) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+304 720.89 Td
+(App value) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+374 720.89 Td
+(Difference) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+432 720.89 Td
+(Tolerance) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+482 720.89 Td
+(Status) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 715.34 m 555.28 715.34 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 703.84 Td
+(Pressure design thickness t) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 703.84 Td
+(mm) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 703.84 Td
+(2.446221) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 703.84 Td
+(2.446221) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 703.84 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 703.84 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 703.84 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 698.29 m 555.28 698.29 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 686.79 Td
+(S is marked as typed in) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 686.79 Td
+() Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 686.79 Td
+(CALLER_OVER) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 675.74 Td
+(RIDE) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 686.79 Td
+(CALLER_OVER) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 675.74 Td
+(RIDE) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 686.79 Td
+(match) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 686.79 Td
+(exact) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 686.79 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 670.19 m 555.28 670.19 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 647.19 Td
+(Covered by this calculation) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 630.49 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 630.49 Td
+(Material and route lookup at an exact temperature) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 618.34 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 618.34 Td
+(Wall thickness from the looked-up factors) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 606.19 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 606.19 Td
+(Typed-in factors) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 594.04 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 594.04 Td
+(Standard wall and schedule selection) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 571.89 Td
+(Not covered) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 555.19 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 555.19 Td
+(The material table: S, E, W and Y are the owner's screening values. Only S for TP304 at room temperature is confirmed here) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 543.04 Td
+(by a published source.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 530.89 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 530.89 Td
+(Temperatures between table rows \(refused, not interpolated\) and materials outside the six held.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 518.74 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 518.74 Td
+(Strict mode, which has no accepted table rows yet and refuses.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 8.5 Tf
+40 503.09 Td
+(This record compares the app with an independent source. It does not establish design approval or code compliance.) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000225 00000 n 
+0000000327 00000 n 
+0000000460 00000 n 
+0000008694 00000 n 
+0000008836 00000 n 
+0000012156 00000 n 
+0000012298 00000 n 
+0000016348 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R /Info 5 0 R >>
+startxref
+16492
+%%EOF

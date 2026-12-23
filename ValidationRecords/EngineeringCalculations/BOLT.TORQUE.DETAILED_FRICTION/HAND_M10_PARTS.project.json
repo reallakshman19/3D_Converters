@@ -1,0 +1,67 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "BOLT.TORQUE.DETAILED_FRICTION",
+  "caseId": "HAND_M10_PARTS",
+  "label": "M10 x 1.5 at 10 kN: each part of the torque",
+  "basis": "HAND",
+  "source": {
+    "label": "Hand calculation",
+    "detail": "T = F d2/2 (tan a + u/cos b) / (1 - tan a u/cos b) + F un rn.",
+    "url": null
+  },
+  "note": "tan(helix) = 0.0015 / (pi x 0.009026) = 0.052899; thread friction on the flank = 0.15 / cos 30 = 0.173205.",
+  "request": {
+    "inputs": {
+      "preload": 10000,
+      "nominalDiameter": 0.01,
+      "pitchDiameter": 0.009026,
+      "lead": 0.0015,
+      "threadHalfAngleDeg": 30,
+      "threadFrictionCoefficient": 0.15,
+      "bearingFrictionCoefficient": 0.12,
+      "bearingFrictionRadius": 0.007
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Torque that stretches the bolt F x lead / 2 pi",
+      "unit": "N·m",
+      "value": 2.3873241463784303,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Thread torque",
+      "unit": "N·m",
+      "value": 10.29842719335916,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Friction under the nut 10,000 x 0.12 x 0.007",
+      "unit": "N·m",
+      "value": 8.4,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Total torque",
+      "unit": "N·m",
+      "value": 18.69842719335916,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Same as a nut factor K",
+      "unit": "",
+      "value": 0.18698427193359157,
+      "tolerance": 1e-9,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "825da2ed3e933956b7d557c57643734826cd5571",
+  "designAuthority": false
+}

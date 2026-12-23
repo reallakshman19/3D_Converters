@@ -1,0 +1,986 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title (BOLT.TORQUE.DETAILED_FRICTION REFUSE_NO_BEARING_FRICTION validation record) /Producer (3D_Converters validation records) >>
+endobj
+6 0 obj
+<< /Length 6711 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+276.26 817.89 Td
+(BOLT.TORQUE.DETAILED_FRICTION | REFUSE_NO_BEARING_FRICTION) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(01 Inputs \227 Refusal: nut-face friction left blank \(no default\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 825da2ed3e93) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 1) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 732.84 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 738.39 Td
+(Item) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+134 738.39 Td
+(Record) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 732.84 m 555.28 732.84 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 721.34 Td
+(Calculation) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 721.34 Td
+(Bolt torque from thread and nut-face friction \(BOLT.TORQUE.DETAILED_FRICTION\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 715.79 m 555.28 715.79 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 704.29 Td
+(Case) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 704.29 Td
+(REFUSE_NO_BEARING_FRICTION \227 Refusal: nut-face friction left blank \(no default\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 698.74 m 555.28 698.74 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 687.24 Td
+(Basis) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 687.24 Td
+(Out-of-scope refusal) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 681.69 m 555.28 681.69 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 670.19 Td
+(Source) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 670.19 Td
+(Hand calculation \227 T = F d2/2 \(tan a + u/cos b\) / \(1 - tan a u/cos b\) + F un rn.) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 664.64 m 555.28 664.64 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 653.14 Td
+(Status) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 653.14 Td
+(PASS \267 1 of 1 checks match) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 647.59 m 555.28 647.59 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 624.59 Td
+(Inputs as entered and as the engine uses them) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 599.84 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 605.39 Td
+(Field) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+234 605.39 Td
+(As entered) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+394 605.39 Td
+(Canonical \(SI\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 599.84 m 555.28 599.84 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 588.34 Td
+(Bolt preload \(preload\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 588.34 Td
+(10000 N) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 588.34 Td
+(10000 N) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 582.79 m 555.28 582.79 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 571.29 Td
+(Nominal bolt diameter \(nominalDiameter\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 571.29 Td
+(0.01 m) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 571.29 Td
+(0.01 m) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 565.74 m 555.28 565.74 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 554.24 Td
+(Thread pitch diameter \(pitchDiameter\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 554.24 Td
+(0.009026 m) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 554.24 Td
+(0.009026 m) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 548.69 m 555.28 548.69 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 537.19 Td
+(Thread lead \(lead\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 537.19 Td
+(0.0015 m) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 537.19 Td
+(0.0015 m) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 531.64 m 555.28 531.64 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 520.14 Td
+(Thread half-angle \(threadHalfAngleDeg\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 520.14 Td
+(30) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 520.14 Td
+(30) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 514.59 m 555.28 514.59 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 503.09 Td
+(Thread friction coefficient) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 492.04 Td
+(\(threadFrictionCoefficient\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 503.09 Td
+(0.15) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 503.09 Td
+(0.15) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 486.49 m 555.28 486.49 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 474.99 Td
+(Bearing friction radius \(bearingFrictionRadius\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 474.99 Td
+(0.007 m) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 474.99 Td
+(0.007 m) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 469.44 m 555.28 469.44 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 446.44 Td
+(Illustration \(drawn from these inputs\)) Tj
+ET
+q
+1 1 1 rg
+0.58 0.64 0.72 RG
+1.43 w
+41.91 144.84 511.46 291.99 re B
+Q
+q
+0.89 0.91 0.94 rg
+0.28 0.33 0.41 RG
+1.43 w
+91.53 305.15 183.21 45.8 re B
+Q
+q
+0.89 0.91 0.94 rg
+0.28 0.33 0.41 RG
+1.43 w
+91.53 259.35 183.21 45.8 re B
+Q
+q
+1 1 1 rg
+0.01 0.41 0.63 RG
+1.91 w
+166.91 188.73 32.44 190.84 re B
+Q
+q
+0.01 0.41 0.63 RG
+1.24 w
+166.91 226.9 m 199.36 231.67 l S
+Q
+q
+0.01 0.41 0.63 RG
+1.24 w
+166.91 219.27 m 199.36 224.04 l S
+Q
+q
+0.01 0.41 0.63 RG
+1.24 w
+166.91 211.64 m 199.36 216.41 l S
+Q
+q
+0.01 0.41 0.63 RG
+1.24 w
+166.91 204 m 199.36 208.77 l S
+Q
+q
+0.01 0.41 0.63 RG
+1.24 w
+166.91 196.37 m 199.36 201.14 l S
+Q
+q
+0.58 0.64 0.72 rg
+0.01 0.41 0.63 RG
+1.91 w
+143.06 350.95 80.15 28.63 re B
+Q
+q
+0.58 0.64 0.72 rg
+0.01 0.41 0.63 RG
+1.91 w
+143.06 230.72 80.15 28.63 re B
+Q
+q
+0.71 0.33 0.04 RG
+2.86 w
+183.13 314.69 m 183.13 345.23 l S
+Q
+q
+0.71 0.33 0.04 rg
+0.75 w
+183.13 345.23 m 186.04 339.21 l 180.23 339.21 l f
+Q
+q
+0.71 0.33 0.04 RG
+2.86 w
+183.13 295.61 m 183.13 265.07 l S
+Q
+q
+0.71 0.33 0.04 rg
+0.75 w
+183.13 265.07 m 180.23 271.09 l 186.04 271.09 l f
+Q
+BT
+0.71 0.33 0.04 rg
+/F2 13.36 Tf
+153.12 392.94 Td
+(Preload ?) Tj
+ET
+q
+0.75 0.09 0.36 RG
+2.48 w
+133.51 223.09 m 139.24 209.73 l 156.42 200.18 l 183.13 197.32 l 209.85 200.18 l 227.03 209.73 l 232.75 221.18 l S
+Q
+q
+0.75 0.09 0.36 rg
+0.75 w
+232.75 221.18 m 232.66 214.5 l 227.46 217.1 l f
+Q
+BT
+0.75 0.09 0.36 rg
+/F2 15.27 Tf
+244.2 204 Td
+(T) Tj
+ET
+q
+0.75 0.09 0.36 RG
+4.77 w
+143.06 259.35 m 223.21 259.35 l S
+Q
+q
+0.01 0.41 0.63 RG
+4.77 w
+166.91 257.44 m 166.91 231.67 l S
+Q
+q
+0.01 0.41 0.63 RG
+4.77 w
+199.36 257.44 m 199.36 231.67 l S
+Q
+BT
+0.12 0.16 0.23 rg
+/F2 13.36 Tf
+312.91 396.75 Td
+(d = ?) Tj
+ET
+BT
+0.12 0.16 0.23 rg
+/F2 13.36 Tf
+312.91 377.67 Td
+(Pitch dia = ?) Tj
+ET
+BT
+0.12 0.16 0.23 rg
+/F2 13.36 Tf
+312.91 358.59 Td
+(Lead = ?, half-angle ? deg) Tj
+ET
+BT
+0.01 0.41 0.63 rg
+/F2 13.36 Tf
+312.91 339.5 Td
+(Thread friction = ?) Tj
+ET
+BT
+0.75 0.09 0.36 rg
+/F2 13.36 Tf
+312.91 320.42 Td
+(Under-nut friction = ?) Tj
+ET
+BT
+0.75 0.09 0.36 rg
+/F2 13.36 Tf
+312.91 301.33 Td
+(acting at radius ?) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F2 15.27 Tf
+312.91 257.44 Td
+(T = thread + under-nut) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 1854 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+276.26 817.89 Td
+(BOLT.TORQUE.DETAILED_FRICTION | REFUSE_NO_BEARING_FRICTION) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(02 Calculation \227 Refusal: nut-face friction left blank \(no default\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 825da2ed3e93) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 2) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9.5 Tf
+40 740.39 Td
+(All seven friction cases of NUREG/CR-3853 Table 5 and its frictionless value, a hand case that checks each part of the) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9.5 Tf
+40 727.57 Td
+(torque, and refusals for blank friction values.) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 705.24 Td
+(Calculation steps and intermediate values from the app) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 680.49 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 686.04 Td
+(Step or quantity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+214 686.04 Td
+(Formula) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+424 686.04 Td
+(App value) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 680.49 m 555.28 680.49 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 668.99 Td
+(Expected refusal) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 668.99 Td
+(Fail-closed guard) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 668.99 Td
+(INPUT_REQUIRED error code) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 663.44 m 555.28 663.44 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 640.44 Td
+(Tolerances) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+40 623.74 Td
+(Table 5: half of the last printed digit \(0.05\), which is 3.6 % for case 1 and 0.1 % for case 7. Hand case: 1e-9.) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 3754 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+276.26 817.89 Td
+(BOLT.TORQUE.DETAILED_FRICTION | REFUSE_NO_BEARING_FRICTION) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(03 Results \227 Refusal: nut-face friction left blank \(no default\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 825da2ed3e93) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 3) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F2 10 Tf
+40 739.89 Td
+(1 of 1 checks match the independent source. Case status: PASS.) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 715.34 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 720.89 Td
+(Quantity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+194 720.89 Td
+(Unit) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+234 720.89 Td
+(Source value) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+304 720.89 Td
+(App value) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+374 720.89 Td
+(Difference) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+432 720.89 Td
+(Tolerance) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+482 720.89 Td
+(Status) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 715.34 m 555.28 715.34 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 703.84 Td
+(Calculation refuses the input) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 703.84 Td
+() Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 703.84 Td
+(INPUT_REQUI) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 692.79 Td
+(RED) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 703.84 Td
+(INPUT_REQUI) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 692.79 Td
+(RED) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 703.84 Td
+(match) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 703.84 Td
+(exact) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 703.84 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 687.24 m 555.28 687.24 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 664.24 Td
+(Covered by this calculation) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 647.54 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 647.54 Td
+(Thread torque with helix and flank angle) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 635.39 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 635.39 Td
+(Friction under the nut) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 623.24 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 623.24 Td
+(Equal and unequal friction values from 0 to 0.78) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 611.09 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 611.09 Td
+(Equivalent nut factor K) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 588.94 Td
+(Not covered) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 572.24 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 572.24 Td
+(The report does not print the radii behind Table 5. Used here: half of the 0.6850 in pitch diameter, and 0.46875 in at the nut) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 560.09 Td
+(face \(1-1/8 in hex nut, 3/4 in bolt\).) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 547.94 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 547.94 Td
+(The report's equation leaves out the small term 1 - tan a u/cos b that the app keeps. The term changes the total by up to 2 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 535.79 Td
+(here \(case 1\). With these radii the report's own equation gives 6.87 for case 3, printed 6.8; the app gives 6.84.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 523.64 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 523.64 Td
+(Friction values: they are typed in. Preload scatter, relaxation and lock-nut torque are not modelled.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 8.5 Tf
+40 507.99 Td
+(This record compares the app with an independent source. It does not establish design approval or code compliance.) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000225 00000 n 
+0000000327 00000 n 
+0000000477 00000 n 
+0000007240 00000 n 
+0000007382 00000 n 
+0000009288 00000 n 
+0000009430 00000 n 
+0000013237 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R /Info 5 0 R >>
+startxref
+13381
+%%EOF

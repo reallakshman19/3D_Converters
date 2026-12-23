@@ -1,0 +1,67 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.B313.THICKNESS",
+  "caseId": "HAND_PROVIDED_PASS",
+  "label": "Same pipe, 12.70 mm wall provided",
+  "basis": "HAND",
+  "source": {
+    "label": "Hand calculation",
+    "detail": "t = P D / (2 (S E W + P Y)); tm = t + allowances; nominal = tm / (1 - tolerance) or tm + tolerance.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "designPressure": 5,
+      "outsideDiameter": 273,
+      "allowableStress": 130,
+      "qualityFactorE": 0.85,
+      "weldStrengthReductionW": 0.95,
+      "coefficientY": 0.4,
+      "corrosionAllowance": 3,
+      "mechanicalAllowance": 0.5,
+      "erosionAllowance": 0.25,
+      "otherAllowance": 0.25,
+      "negativeMillTolerance": {
+        "basis": "percent",
+        "value": 12.5
+      },
+      "providedNominalThickness": 12.7
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Thinnest as made 12.7 x 0.875",
+      "unit": "mm",
+      "value": 11.1125,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Margin",
+      "unit": "mm",
+      "value": 0.732504673989249,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Utilization",
+      "unit": "",
+      "value": 0.934082818988594,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Provided wall check",
+      "unit": "",
+      "value": "PASS",
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "825da2ed3e933956b7d557c57643734826cd5571",
+  "designAuthority": false
+}

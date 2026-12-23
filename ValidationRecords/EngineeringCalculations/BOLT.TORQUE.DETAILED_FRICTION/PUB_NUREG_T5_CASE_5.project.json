@@ -1,0 +1,39 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "BOLT.TORQUE.DETAILED_FRICTION",
+  "caseId": "PUB_NUREG_T5_CASE_5",
+  "label": "NUREG/CR-3853 Table 5 case 5: 3/4-10 UNC, static, lard oil on threads, castor oil on nut",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "Yahr, Preloading of Bolted Connections in Nuclear Reactor Component Supports, NUREG/CR-3853, ORNL-6093 (1984), Table 5 and pages 31-33",
+    "detail": "https://www.osti.gov/servlets/purl/6278683. Equation (24), after Bickford and Motosh.",
+    "url": null
+  },
+  "note": "The report does not print its two radii; see the scope notes for the ones used here.",
+  "request": {
+    "inputs": {
+      "preload": 44482.216152605,
+      "nominalDiameter": 0.019049999999999997,
+      "pitchDiameter": 0.017399,
+      "lead": 0.00254,
+      "threadHalfAngleDeg": 30,
+      "bearingFrictionRadius": 0.01190625,
+      "threadFrictionCoefficient": 0.11,
+      "bearingFrictionCoefficient": 0.15
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Preload / torque",
+      "unit": "1/in",
+      "value": 7.7,
+      "tolerance": 0.006493506493506494,
+      "note": "Printed to 0.1."
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "825da2ed3e933956b7d557c57643734826cd5571",
+  "designAuthority": false
+}

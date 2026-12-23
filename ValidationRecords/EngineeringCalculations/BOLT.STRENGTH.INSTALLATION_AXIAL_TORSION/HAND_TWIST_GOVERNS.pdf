@@ -1,0 +1,977 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title (BOLT.STRENGTH.INSTALLATION_AXIAL_TORSION HAND_TWIST_GOVERNS validation record) /Producer (3D_Converters validation records) >>
+endobj
+6 0 obj
+<< /Length 6115 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+258.02 817.89 Td
+(BOLT.STRENGTH.INSTALLATION_AXIAL_TORSION | HAND_TWIST_GOVERNS) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(01 Inputs \227 Same bolt against 45,000 psi: tension alone passes, with twist it fails) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 825da2ed3e93) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 1) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 732.84 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 738.39 Td
+(Item) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+134 738.39 Td
+(Record) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 732.84 m 555.28 732.84 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 721.34 Td
+(Calculation) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 721.34 Td
+(Bolt tension and twist while tightening \(BOLT.STRENGTH.INSTALLATION_AXIAL_TORSION\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 715.79 m 555.28 715.79 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 704.29 Td
+(Case) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 704.29 Td
+(HAND_TWIST_GOVERNS \227 Same bolt against 45,000 psi: tension alone passes, with twist it fails) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 698.74 m 555.28 698.74 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 687.24 Td
+(Basis) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 687.24 Td
+(Hand calculation) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 681.69 m 555.28 681.69 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 670.19 Td
+(Source) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 670.19 Td
+(Rodabaugh and Moore, Evaluation of the Bolting and Flanges of ANSI B16.5 Flanged Joints,) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 659.14 Td
+(ORNL/Sub/2913-3 \(1976\), pages 32-35 \227 https://www.osti.gov/servlets/purl/7246900. Equations \(19\) and \(20\).) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 653.59 m 555.28 653.59 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 642.09 Td
+(Status) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 642.09 Td
+(PASS \267 1 of 1 checks match) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 636.54 m 555.28 636.54 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 613.54 Td
+(Inputs as entered and as the engine uses them) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 588.79 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 594.34 Td
+(Field) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+234 594.34 Td
+(As entered) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+394 594.34 Td
+(Canonical \(SI\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 588.79 m 555.28 588.79 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 577.29 Td
+(Installation preload \(preload\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 577.29 Td
+(264205 N) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 577.29 Td
+(264205 N) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 571.74 m 555.28 571.74 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 560.24 Td
+(Tensile stress area \(tensileStressArea\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 560.24 Td
+(0.000957994 m2) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 560.24 Td
+(0.000957994 m2) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 554.69 m 555.28 554.69 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 543.19 Td
+(Thread torque \(threadTorque\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 543.19 Td
+(922.73735 N*m) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 543.19 Td
+(922.73735 N*m) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 537.64 m 555.28 537.64 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 526.14 Td
+(Stress-section diameter) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 515.09 Td
+(\(stressSectionDiameter\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 526.14 Td
+(0.034925 m) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 526.14 Td
+(0.034925 m) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 509.54 m 555.28 509.54 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 498.04 Td
+(Reference stress \(referenceStress\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 498.04 Td
+(310264000 Pa) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 498.04 Td
+(310264000 Pa) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 492.49 m 555.28 492.49 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 469.49 Td
+(Illustration \(drawn from these inputs\)) Tj
+ET
+q
+1 1 1 rg
+0.58 0.64 0.72 RG
+1.43 w
+41.91 167.89 511.46 291.99 re B
+Q
+q
+0.89 0.91 0.94 rg
+0.28 0.33 0.41 RG
+1.43 w
+91.53 328.2 183.21 45.8 re B
+Q
+q
+0.89 0.91 0.94 rg
+0.28 0.33 0.41 RG
+1.43 w
+91.53 282.4 183.21 45.8 re B
+Q
+q
+1 1 1 rg
+0.01 0.41 0.63 RG
+1.91 w
+166.91 211.78 32.44 190.84 re B
+Q
+q
+0.01 0.41 0.63 RG
+1.24 w
+166.91 249.95 m 199.36 254.72 l S
+Q
+q
+0.01 0.41 0.63 RG
+1.24 w
+166.91 242.32 m 199.36 247.09 l S
+Q
+q
+0.01 0.41 0.63 RG
+1.24 w
+166.91 234.69 m 199.36 239.46 l S
+Q
+q
+0.01 0.41 0.63 RG
+1.24 w
+166.91 227.05 m 199.36 231.82 l S
+Q
+q
+0.01 0.41 0.63 RG
+1.24 w
+166.91 219.42 m 199.36 224.19 l S
+Q
+q
+0.58 0.64 0.72 rg
+0.01 0.41 0.63 RG
+1.91 w
+143.06 374 80.15 28.63 re B
+Q
+q
+0.58 0.64 0.72 rg
+0.01 0.41 0.63 RG
+1.91 w
+143.06 253.77 80.15 28.63 re B
+Q
+q
+0.71 0.33 0.04 RG
+2.86 w
+183.13 337.74 m 183.13 368.28 l S
+Q
+q
+0.71 0.33 0.04 rg
+0.75 w
+183.13 368.28 m 186.04 362.26 l 180.23 362.26 l f
+Q
+q
+0.71 0.33 0.04 RG
+2.86 w
+183.13 318.66 m 183.13 288.12 l S
+Q
+q
+0.71 0.33 0.04 rg
+0.75 w
+183.13 288.12 m 180.23 294.14 l 186.04 294.14 l f
+Q
+BT
+0.71 0.33 0.04 rg
+/F2 13.36 Tf
+120.56 415.99 Td
+(Preload 2.642e+5 N) Tj
+ET
+q
+0.75 0.09 0.36 RG
+2.48 w
+133.51 246.14 m 139.24 232.78 l 156.42 223.23 l 183.13 220.37 l 209.85 223.23 l 227.03 232.78 l 232.75 244.23 l S
+Q
+q
+0.75 0.09 0.36 rg
+0.75 w
+232.75 244.23 m 232.66 237.55 l 227.46 240.15 l f
+Q
+BT
+0.75 0.09 0.36 rg
+/F2 15.27 Tf
+244.2 227.05 Td
+(T) Tj
+ET
+BT
+0.75 0.09 0.36 rg
+/F2 13.36 Tf
+312.91 415.99 Td
+(Thread torque = 922.74 N*m) Tj
+ET
+BT
+0.12 0.16 0.23 rg
+/F2 13.36 Tf
+312.91 395.95 Td
+(Stress area = 0.0009580 m2) Tj
+ET
+BT
+0.12 0.16 0.23 rg
+/F2 13.36 Tf
+312.91 375.91 Td
+(Section dia = 0.03 m) Tj
+ET
+BT
+0.12 0.16 0.23 rg
+/F2 13.36 Tf
+312.91 355.87 Td
+(Reference stress = 3.103e+8 Pa) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F2 13.36 Tf
+312.91 309.11 Td
+(sqrt\(tension^2 + 3 shear^2\)) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 2828 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+258.02 817.89 Td
+(BOLT.STRENGTH.INSTALLATION_AXIAL_TORSION | HAND_TWIST_GOVERNS) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(02 Calculation \227 Same bolt against 45,000 psi: tension alone passes, with twist it fails) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 825da2ed3e93) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 2) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9.5 Tf
+40 740.39 Td
+(A published round-bar example of axial load with torque, hand cases for a 1-3/8 in flange bolt using an ORNL shear) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9.5 Tf
+40 727.57 Td
+(formula, and refusals for blank inputs.) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 705.24 Td
+(Calculation steps and intermediate values from the app) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 680.49 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 686.04 Td
+(Step or quantity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+214 686.04 Td
+(Formula) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+424 686.04 Td
+(App value) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 680.49 m 555.28 680.49 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 668.99 Td
+(Tension from the preload) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 668.99 Td
+(sigma = F / As) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 668.99 Td
+(275.790292 MPa) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 663.44 m 555.28 663.44 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 651.94 Td
+(Twist shear from the thread torque) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 651.94 Td
+(tau = 16\267T / \(pi\267d\263\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 651.94 Td
+(110.316117 MPa) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 646.39 m 555.28 646.39 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 634.89 Td
+(Combined stress) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 634.89 Td
+(sigmavm = sqrt\(sigma\262 + 3\267tau\262\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 634.89 Td
+(335.513371 MPa) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 629.34 m 555.28 629.34 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 617.84 Td
+(Share of the reference stress) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 617.84 Td
+(sigmavm / reference stress) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 617.84 Td
+(1.08138) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 612.29 m 555.28 612.29 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 589.29 Td
+(Tolerances) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+40 572.59 Td
+(Printed stresses: half of the last printed digit \(0.05 psi\). Combined stress from the rounded circle values: 0.1 psi. Hand cases:) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+40 560.44 Td
+(1e-9.) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 3364 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+258.02 817.89 Td
+(BOLT.STRENGTH.INSTALLATION_AXIAL_TORSION | HAND_TWIST_GOVERNS) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(03 Results \227 Same bolt against 45,000 psi: tension alone passes, with twist it fails) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 825da2ed3e93) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 3) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F2 10 Tf
+40 739.89 Td
+(1 of 1 checks match the independent source. Case status: PASS.) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 715.34 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 720.89 Td
+(Quantity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+194 720.89 Td
+(Unit) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+234 720.89 Td
+(Source value) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+304 720.89 Td
+(App value) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+374 720.89 Td
+(Difference) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+432 720.89 Td
+(Tolerance) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+482 720.89 Td
+(Status) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 715.34 m 555.28 715.34 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 703.84 Td
+(Check against 45,000 psi) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 703.84 Td
+() Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 703.84 Td
+(FAIL) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 703.84 Td
+(FAIL) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 703.84 Td
+(match) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 703.84 Td
+(exact) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 703.84 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 698.29 m 555.28 698.29 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 675.29 Td
+(Covered by this calculation) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 658.59 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 658.59 Td
+(Axial stress) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 646.44 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 646.44 Td
+(Twist shear on a solid round section) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 634.29 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 634.29 Td
+(Von Mises combination) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 622.14 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 622.14 Td
+(Check against the entered reference stress, pass and fail) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 599.99 Td
+(Not covered) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 583.29 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 583.29 Td
+(No published bolt example with a printed combined stress was found: the published case is a plain bar, and the bolt cases are) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 571.14 Td
+(hand checked.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 558.99 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 558.99 Td
+(Which stress area, section diameter and reference stress to use: they are typed in.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 546.84 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 546.84 Td
+(Bending, thread-root stress peaks, and twist left after tightening.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 8.5 Tf
+40 531.19 Td
+(This record compares the app with an independent source. It does not establish design approval or code compliance.) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000225 00000 n 
+0000000327 00000 n 
+0000000480 00000 n 
+0000006647 00000 n 
+0000006789 00000 n 
+0000009669 00000 n 
+0000009811 00000 n 
+0000013228 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R /Info 5 0 R >>
+startxref
+13372
+%%EOF

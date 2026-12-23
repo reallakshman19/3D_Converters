@@ -1,0 +1,53 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.B313.THICKNESS",
+  "caseId": "HAND_PROVIDED_FAIL",
+  "label": "Same pipe, 11.13 mm wall provided",
+  "basis": "HAND",
+  "source": {
+    "label": "Hand calculation",
+    "detail": "t = P D / (2 (S E W + P Y)); tm = t + allowances; nominal = tm / (1 - tolerance) or tm + tolerance.",
+    "url": null
+  },
+  "note": "11.13 mm is above tm but below the required nominal wall, so only the mill tolerance makes it fail.",
+  "request": {
+    "inputs": {
+      "designPressure": 5,
+      "outsideDiameter": 273,
+      "allowableStress": 130,
+      "qualityFactorE": 0.85,
+      "weldStrengthReductionW": 0.95,
+      "coefficientY": 0.4,
+      "corrosionAllowance": 3,
+      "mechanicalAllowance": 0.5,
+      "erosionAllowance": 0.25,
+      "otherAllowance": 0.25,
+      "negativeMillTolerance": {
+        "basis": "percent",
+        "value": 12.5
+      },
+      "providedNominalThickness": 11.13
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Margin",
+      "unit": "mm",
+      "value": -0.641245326010751,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Provided wall check",
+      "unit": "",
+      "value": "FAIL",
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "825da2ed3e933956b7d557c57643734826cd5571",
+  "designAuthority": false
+}

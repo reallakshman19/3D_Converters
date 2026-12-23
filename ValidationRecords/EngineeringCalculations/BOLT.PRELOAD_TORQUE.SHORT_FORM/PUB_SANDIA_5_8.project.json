@@ -1,0 +1,45 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "BOLT.PRELOAD_TORQUE.SHORT_FORM",
+  "caseId": "PUB_SANDIA_5_8",
+  "label": "Sandia guideline example: 5/8-11 cap screw, 14,400 lbf preload",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "Brown et al., Guideline for Bolted Joint Design and Analysis: Version 1.0, SAND2008-0371 (2008), Table 4 and Appendix C",
+    "detail": "https://www.osti.gov/servlets/purl/929124. T = K d P, equation (1).",
+    "url": null
+  },
+  "note": "The preload share is the printed 14,400 lbf over 0.226 in2 x 100,000 psi.",
+  "request": {
+    "inputs": {
+      "tensileStressArea": 0.00014580616,
+      "referenceStress": 689475729.3168361,
+      "preloadFraction": 0.6371681415929203,
+      "nominalDiameter": 0.015875,
+      "nutFactorMin": 0.2,
+      "nutFactor": 0.2,
+      "nutFactorMax": 0.2
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Torque for the preload",
+      "unit": "in-lbf",
+      "value": 1800,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Preload",
+      "unit": "lbf",
+      "value": 14400,
+      "tolerance": 1e-9,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "825da2ed3e933956b7d557c57643734826cd5571",
+  "designAuthority": false
+}

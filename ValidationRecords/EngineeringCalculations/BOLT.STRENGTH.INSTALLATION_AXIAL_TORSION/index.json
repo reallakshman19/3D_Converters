@@ -1,0 +1,118 @@
+{
+  "schema": "EngineeringValidationRecordManifest.v1",
+  "calculationId": "BOLT.STRENGTH.INSTALLATION_AXIAL_TORSION",
+  "title": "Bolt tension and twist while tightening",
+  "testedRevision": "825da2ed3e933956b7d557c57643734826cd5571",
+  "status": "PASS",
+  "summary": {
+    "cases": 6,
+    "passedCases": 6,
+    "failedCases": 0,
+    "checks": 12,
+    "passedChecks": 12,
+    "byBasis": {
+      "PUBLISHED": {
+        "cases": 1,
+        "passed": 1,
+        "largestRelativeDeviation": 0.000016332413548627145
+      },
+      "HAND": {
+        "cases": 3,
+        "passed": 3,
+        "largestRelativeDeviation": 2.9904001586211475e-16
+      },
+      "REFUSAL": {
+        "cases": 2,
+        "passed": 2,
+        "largestRelativeDeviation": 0
+      }
+    },
+    "largestRelativeDeviation": {
+      "caseId": "PUB_ROUND_BAR",
+      "label": "Twist shear stress",
+      "deviation": 0.000016332413548627145
+    }
+  },
+  "sources": [
+    {
+      "id": "suncam",
+      "label": "Doane, Combined Stress and Mohr's Circle, SunCam course 307 (2018), section 4.1, pages 33-36",
+      "detail": "https://s3.amazonaws.com/suncam/docs/307.pdf"
+    },
+    {
+      "id": "ornl",
+      "label": "Rodabaugh and Moore, Evaluation of the Bolting and Flanges of ANSI B16.5 Flanged Joints, ORNL/Sub/2913-3 (1976), pages 32-35",
+      "detail": "https://www.osti.gov/servlets/purl/7246900. Equations (19) and (20)."
+    }
+  ],
+  "scope": {
+    "covered": [
+      "Axial stress",
+      "Twist shear on a solid round section",
+      "Von Mises combination",
+      "Check against the entered reference stress, pass and fail"
+    ],
+    "outOfScope": [
+      "No published bolt example with a printed combined stress was found: the published case is a plain bar, and the bolt cases are hand checked.",
+      "Which stress area, section diameter and reference stress to use: they are typed in.",
+      "Bending, thread-root stress peaks, and twist left after tightening."
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "PUB_ROUND_BAR",
+      "label": "Course example: 3 in round bar, 35,000 lbf and 1,000 ft-lbf",
+      "basis": "PUBLISHED",
+      "sourceId": "suncam",
+      "status": "PASS",
+      "record": "PUB_ROUND_BAR.pdf",
+      "project": "PUB_ROUND_BAR.project.json"
+    },
+    {
+      "caseId": "HAND_B165_BOLT",
+      "label": "1-3/8 in bolt at 40,000 psi, torque from K = 0.2",
+      "basis": "HAND",
+      "sourceId": "ornl",
+      "status": "PASS",
+      "record": "HAND_B165_BOLT.pdf",
+      "project": "HAND_B165_BOLT.project.json"
+    },
+    {
+      "caseId": "HAND_TWIST_GOVERNS",
+      "label": "Same bolt against 45,000 psi: tension alone passes, with twist it fails",
+      "basis": "HAND",
+      "sourceId": "ornl",
+      "status": "PASS",
+      "record": "HAND_TWIST_GOVERNS.pdf",
+      "project": "HAND_TWIST_GOVERNS.project.json"
+    },
+    {
+      "caseId": "HAND_NO_TWIST",
+      "label": "Same bolt pulled by a tensioner: no thread torque",
+      "basis": "HAND",
+      "sourceId": "ornl",
+      "status": "PASS",
+      "record": "HAND_NO_TWIST.pdf",
+      "project": "HAND_NO_TWIST.project.json"
+    },
+    {
+      "caseId": "REFUSE_NO_TORQUE",
+      "label": "Refusal: thread torque left blank (no silent zero)",
+      "basis": "REFUSAL",
+      "sourceId": "ornl",
+      "status": "PASS",
+      "record": "REFUSE_NO_TORQUE.pdf",
+      "project": "REFUSE_NO_TORQUE.project.json"
+    },
+    {
+      "caseId": "REFUSE_NO_REFERENCE",
+      "label": "Refusal: reference stress left blank (no default)",
+      "basis": "REFUSAL",
+      "sourceId": "ornl",
+      "status": "PASS",
+      "record": "REFUSE_NO_REFERENCE.pdf",
+      "project": "REFUSE_NO_REFERENCE.project.json"
+    }
+  ],
+  "designAuthority": false
+}

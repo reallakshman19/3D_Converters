@@ -1,0 +1,50 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "BOLT.STRENGTH.INSTALLATION_AXIAL_TORSION",
+  "caseId": "PUB_ROUND_BAR",
+  "label": "Course example: 3 in round bar, 35,000 lbf and 1,000 ft-lbf",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "Doane, Combined Stress and Mohr's Circle, SunCam course 307 (2018), section 4.1, pages 33-36",
+    "detail": "https://s3.amazonaws.com/suncam/docs/307.pdf",
+    "url": null
+  },
+  "note": "A plain bar, not a bolt: it checks the two stresses and how they combine.",
+  "request": {
+    "inputs": {
+      "preload": 155687.75653411748,
+      "tensileStressArea": 0.00456036731187748,
+      "threadTorque": 1355.8179483314002,
+      "stressSectionDiameter": 0.07619999999999999,
+      "referenceStress": 248211262.554061
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Axial stress",
+      "unit": "psi",
+      "value": 4951.5,
+      "tolerance": 0.000010097950116126427,
+      "note": "Printed to 0.1 psi."
+    },
+    {
+      "quantity": "Twist shear stress",
+      "unit": "psi",
+      "value": 2263.5,
+      "tolerance": 0.00002208968411751712,
+      "note": "Printed to 0.1 psi."
+    },
+    {
+      "quantity": "Combined stress",
+      "unit": "psi",
+      "value": 6315.66,
+      "tolerance": 0.000015833657923320763,
+      "note": "Not printed: worked from the printed Mohr's circle, sqrt(C2 + 3 R2) with C = 2475.75 and R = 3354.51 psi."
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "825da2ed3e933956b7d557c57643734826cd5571",
+  "designAuthority": false
+}

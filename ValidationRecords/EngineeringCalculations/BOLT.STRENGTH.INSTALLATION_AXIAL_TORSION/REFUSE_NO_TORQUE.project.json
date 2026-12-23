@@ -1,0 +1,30 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "BOLT.STRENGTH.INSTALLATION_AXIAL_TORSION",
+  "caseId": "REFUSE_NO_TORQUE",
+  "label": "Refusal: thread torque left blank (no silent zero)",
+  "basis": "REFUSAL",
+  "source": {
+    "label": "Rodabaugh and Moore, Evaluation of the Bolting and Flanges of ANSI B16.5 Flanged Joints, ORNL/Sub/2913-3 (1976), pages 32-35",
+    "detail": "https://www.osti.gov/servlets/purl/7246900. Equations (19) and (20).",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {},
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Calculation refuses the input",
+      "unit": "",
+      "value": "INPUT_REQUIRED",
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": false,
+  "recordStatus": "PASS",
+  "testedRevision": "825da2ed3e933956b7d557c57643734826cd5571",
+  "designAuthority": false
+}
