@@ -1,4 +1,4 @@
-# Work report: R6.4 thermowell frequency and stress checks (PIPE.THERMOWELL.STRESS)
+# Work report: PR 539, R6.4 thermowell frequency and stress checks (PIPE.THERMOWELL.STRESS)
 
 Assignment: the owner asked on 23 Dec 2026 to research and fix the thermowell stress checks. The coordinator relayed
 the choice to build them with the standard's factors as required inputs, benchmarked on ASME's published example.
