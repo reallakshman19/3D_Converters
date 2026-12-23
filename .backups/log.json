@@ -1,5 +1,5 @@
 {
-  "lastId": 1635,
+  "lastId": 1640,
   "entries": [
     {
       "id": 1,
@@ -11655,6 +11655,41 @@
       "file": "tests/engineering-calculation-validation-reports.test.mjs",
       "context": "B31.3 and bolt validation suites",
       "backupFile": "1635_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1636,
+      "timestamp": "2026-12-23 13:49:49",
+      "file": "tabs/engineering-calculation-console-model.js",
+      "context": "Old failures R85: canonical assessment outcome in the console label",
+      "backupFile": "1636_tabs_engineering_calculation_console_model_js.bak"
+    },
+    {
+      "id": 1637,
+      "timestamp": "2026-12-23 13:49:49",
+      "file": "tabs/engineering-calculation-console-sections.js",
+      "context": "Old failures R85: assessment outcome banner and cards in results",
+      "backupFile": "1637_tabs_engineering_calculation_console_sections_js.bak"
+    },
+    {
+      "id": 1638,
+      "timestamp": "2026-12-23 13:50:20",
+      "file": "tests/engineering-calculation-console-assessment-presentation.test.mjs",
+      "context": "Old failures R85: renderResults argument order is (result, validation, definition) since R9.5",
+      "backupFile": "1638_tests_engineering_calculation_console_assessment_presentation_test_mjs.bak"
+    },
+    {
+      "id": 1639,
+      "timestamp": "2026-12-23 13:50:33",
+      "file": "docs/tabs/engineering-calculation-console-model.js",
+      "context": "Old failures R85: docs mirror",
+      "backupFile": "1639_docs_tabs_engineering_calculation_console_model_js.bak"
+    },
+    {
+      "id": 1640,
+      "timestamp": "2026-12-23 13:50:33",
+      "file": "docs/tabs/engineering-calculation-console-sections.js",
+      "context": "Old failures R85: docs mirror",
+      "backupFile": "1640_docs_tabs_engineering_calculation_console_sections_js.bak"
     }
   ]
 }
