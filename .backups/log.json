@@ -10899,6 +10899,20 @@
       "file": "scripts/xml-cii-229-four-real-masters-existing-workflow-browser.mjs",
       "context": "Before moving Weight Match checks to the v0.45 page",
       "backupFile": "1533_scripts_xml_cii_229_four_real_masters_existing_workflow_browser_mjs.bak"
+    },
+    {
+      "id": 1546,
+      "timestamp": "2026-12-22 23:36:42",
+      "file": "scripts/xml229-ef05-native-output-e2e.mjs",
+      "context": "Site check: follow the v0.45 Weight Match and Run pages",
+      "backupFile": "1546_scripts_xml229_ef05_native_output_e2e_mjs.bak"
+    },
+    {
+      "id": 1547,
+      "timestamp": "2026-12-22 23:36:42",
+      "file": "scripts/xml229-issue376-ui-click-e2e.mjs",
+      "context": "Site check: follow the v0.45 Run page",
+      "backupFile": "1547_scripts_xml229_issue376_ui_click_e2e_mjs.bak"
     }
   ]
 }
