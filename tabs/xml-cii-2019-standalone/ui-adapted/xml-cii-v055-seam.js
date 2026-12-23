@@ -130,6 +130,7 @@ function stagedInputGate(stateRef,render) {
   if(!receipt&&!state.xml229StagedSourceStatus)return null;
   if(receipt?.phase==='INDEX_COMMITTED'&&receipt.sha256)return null;
   const phase=String(receipt?.phase||state.xml229StagedSourceStatus||'UNKNOWN');
+  if (phase === 'FAILED' && state.activePhaseId === 'run') return null;
   const card=createElement('section','','xml-cii-standalone-card');
   card.setAttribute?.('data-v055-master-gate','staged-'+phase.toLowerCase());
   card.append(createElement('h2','Staged JSON not ready'),

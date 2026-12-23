@@ -4,8 +4,8 @@
 // recorded stage), as converters/scripts/xml_cii_weight_output_custody.py has them:
 //   - a blind flange's weight (a weighted RIGID at most 5 mm after the flange, the FBLI between) goes on the flange;
 //   - a flange weight at both flange ends is written once, on the flange's far end, which is then rigid.
-// Then the prepared XML is compared with the source: a weight that is gone is given to the CII engine, which makes no
-// CII and names it together with those it finds itself (cii2019_weight_check.py). Gaskets the setting drops are only
+// Then the prepared XML is compared with the source: a weight that is gone is given to the CII engine, which names it in a warning
+// together with those it finds itself (cii2019_weight_check.py). Gaskets the setting drops are only
 // listed in the Run log. A weight the app adds itself (from its weight master, or typed in the review) is put on the node
 // its element ends at, which can be a component's start; those are named to the engine, so that only a weight the source
 // file gives at a component's start alone counts as misplaced.
@@ -78,13 +78,13 @@ export function applyFlangeWeights(doc, settings) {
 }
 
 /** Each weighted node of an XML text (rigid ones only, unless `any`): branch, component, end, mark, node number, weight. */
-function weightedNodes(xmlText, any = false) {
+export function weightedNodes(xmlText, any = false) {
   const doc = new DOMParser().parseFromString(String(xmlText || ''), 'application/xml');
   const read = (el, key) => [...el.childNodes].find((n) => n.nodeType === 1 && n.nodeName.replace(/^.*:/, '') === key)?.textContent?.trim() ?? '';
   return [...doc.getElementsByTagName('Branch')].flatMap((branch) => [...branch.childNodes]
     .filter((n) => n.nodeType === 1 && n.nodeName.replace(/^.*:/, '') === 'Node' && (any || read(n, 'Rigid') === '2') && kgOf(read(n, 'Weight')) > 0)
     .map((n) => ({ branch: read(branch, 'Branchname').split('|')[0], nodeNumber: read(n, 'NodeNumber'), type: read(n, 'ComponentType').toUpperCase(),
-      rigid: read(n, 'Rigid') === '2', endpoint: read(n, 'Endpoint'), reference: read(n, 'ComponentRefNo').split('|')[0], weight: kgOf(read(n, 'Weight')) })));
+      position: read(n, 'Position').split(/\s+/).map(Number), rigid: read(n, 'Rigid') === '2', endpoint: read(n, 'Endpoint'), reference: read(n, 'ComponentRefNo').split('|')[0], weight: kgOf(read(n, 'Weight')) })));
 }
 
 /**

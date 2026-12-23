@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 import math
+import json
 
 import xml_to_cii2019 as base
 from cii2019_weight_custody import (
@@ -210,6 +211,21 @@ def warning(lost: list[dict], left: list[tuple[SourceNode, str]]) -> str | None:
             + " ".join(f"{title}: {_listed(some)}." for title, some in groups if some))
 
 
+def _report_omissions(model, left):
+    """Review evidence only. Keep the file writer independent of this export."""
+    outgoing = {}
+    for edge in model.edges:
+        start, end = edge.from_node, edge.to_node
+        outgoing.setdefault(start.source_index, []).append({
+            "from": start.node_number, "to": end.node_number,
+            "start": start.position, "end": end.position})
+    for node, why in left:
+        row = dict(branch=node.branch, nodeNumber=node.number, type=node.kind,
+                   reference=node.reference, weight=node.weight, reason=why,
+                   position=node.position, outgoing=outgoing.get(node.index, []))
+        print("CII_OMISSION " + json.dumps(row, allow_nan=False))
+
+
 def require_weights_on_their_elements(path, model, support_config: dict):
     """The model with the flange, blind and olet rules applied; warns when a weight has no element."""
     branches = source_branches(path)
@@ -233,6 +249,10 @@ def require_weights_on_their_elements(path, model, support_config: dict):
     message = warning(list(support_config.get(LOST_KEY) or []), left)
     if message:
         print(message)
+        try:
+            _report_omissions(model, left)
+        except Exception as exc:
+            print(f"CII_WEIGHT_UNCLEAR omission report incomplete ({type(exc).__name__})")
         # Remove only the ambiguous contribution. Preserve the flange/blind
         # assignments and pipe classifications already resolved above.
         ambiguous = {node.index: node.weight for node, why in left if why == "start-only"}

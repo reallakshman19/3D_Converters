@@ -1,3 +1,4 @@
+import { omissionReview } from './xml-cii-omission-review.js';
 import { normalizePsiSpelling } from './xml-cii-input-variants.js';
 import { modeBSourceConfigWarning, withModeBSourceConfigWarning } from '../../../converters/xml-cii2019-core/mode-b-source-config.js?v=20261113-x5a-2';
 import { assertModeBRunRestraints, assertModeBRunResult } from '../../../converters/xml-cii2019-core/xml-node-offset-combine.js?v=20261113-x5a-2';
@@ -12,7 +13,7 @@ import { writeJoinedNames } from './xml-cii-joined-names.js';
 import { noteEngineOnRunRecord, noteEnrichedOnRunRecord, noteSidecarOnRunRecord } from './xml-cii-uxml-run-record.js';
 import { enrichedFromDocument } from './xml-cii-uxml-enriched.js';
 import { buildCiiSidecar, sidecarFileName } from './xml-cii-uxml-sidecar.js';
-import { startWeightsAddedByApp, weightCustodyLog, weightsGone, withWeightFacts } from './xml-cii-weight-custody.js';
+import { weightedNodes, startWeightsAddedByApp, weightCustodyLog, weightsGone, withWeightFacts } from './xml-cii-weight-custody.js';
 import {captureActiveRestraintAudit} from '../../../tabs/xml-cii-2019-standalone/xml-cii-active-restraint-audit.js';
 import { withCiiLineNumberOption } from './ui-adapted/xml-cii-line-number-switch.js';
 // E6 (PR 450 review round 1): the sidecar records the fingerprint of the CII file it goes beside (the downloaded one).
@@ -230,6 +231,15 @@ async function runWorkflow(job, runtime) {
       normalized.diagnostics.warnings = [...(normalized.diagnostics.warnings || []), message];
       normalized.logs.push(message);
     }
+    if (normalized.ciiText && normalized.diagnostics.warnings?.some(w => String(w).startsWith('CII_WEIGHT_NOT_WRITTEN'))) {
+      try {
+        normalized.diagnostics.omissions = omissionReview(normalized.logs, weights.lost, factedJob.stagedJsonText,
+          weightedNodes(factedJob.sourceText, true));
+        normalized.logs = normalized.logs.filter(line => !String(line).startsWith('CII_OMISSION '));
+      } catch {
+        normalized.diagnostics.warnings.push('CII_WEIGHT_UNCLEAR: See the original omission warning for details.');
+      }
+    }
     normalized.diagnostics.runParityStats = parity.stats;
     normalized.diagnostics.runParityEvidence = parity.evidence;
     normalized.diagnostics.converterInputReleased = true;
@@ -244,6 +254,11 @@ export async function runXmlCii2019WorkflowService(job, runtime = {}) {
   const result = await runWorkflow(input.changes.length ? { ...job, sourceText: input.source } : job, runtime);
   if (result.ciiText && result.diagnostics && result.restraintAudit?.status === 'FAILED') {
     const message = 'CII_RESTRAINT_AUDIT: Restraint verification failed. Check the restraint enrichment audit before analysis.';
+    result.diagnostics.warnings.push(message);
+    result.logs.push(message);
+  }
+  if (result.ciiText && result.diagnostics && result.restraintAudit?.status === 'PARTIAL') {
+    const message = 'CII_RESTRAINT_PARTIAL: Review gaps in restraint history even where recorded CII fields agree.';
     result.diagnostics.warnings.push(message);
     result.logs.push(message);
   }

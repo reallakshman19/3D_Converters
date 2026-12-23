@@ -1,4 +1,5 @@
-import { runXmlCii2019Workflow, validateSupportConfigJson } from '../xml-cii-workflow-api-atta-default.js?v=20261113-x5a-2';
+import { recoverRunInputs } from '../xml-cii-run-recovery.js';
+import { runXmlCii2019Workflow } from '../xml-cii-workflow-api-atta-default.js?v=20261113-x5a-2';
 import { buildStandaloneOutputRunReadiness } from '../xml-cii-output-run-readiness.js';
 import { buildXmlCiiWorkflowJobFromUiState } from '../xml-cii-workflow-ui-adapter.js?v=20261113-x4-1';
 import { applyStandaloneOutputRunReadiness, updateWorkflowState, xmlCiiEnrichedConfigFromState, saveMasterContextToLocalStorage } from './xml-cii-adapted-state.js';
@@ -7,7 +8,7 @@ import {
   standaloneWeightReviewRatingInfo,
 } from '../../../../tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-weight-rating-authority.js';
 
-const esc = (value) => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;');
+const esc = (value) => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const attr = (value) => esc(value).replace(/'/g, '&#39;');
 
 export function standaloneRunReviewRatingFromConfig(row, config) {
@@ -125,7 +126,7 @@ function bindRigidReviewPopup(overlay, rows, resolve, stateRef, config) {
       config.overrides.rating = { ...(config.overrides.rating || {}), ...newRatings };
       if (stateRef?.current) {
         stateRef.current.supportConfigJson = JSON.stringify(config, null, 2);
-        if (stateRef.current.masterContext) {
+        if (!stateRef.transient && stateRef.current.masterContext) {
           stateRef.current.masterContext.config = config;
           saveMasterContextToLocalStorage(stateRef.current.masterContext);
         }
@@ -217,7 +218,7 @@ async function reviewRigidWeights(stateRef, config) {
     if (result.weightsByKey && Object.keys(result.weightsByKey).length > 0) {
       config.overrides = { ...(config.overrides || {}), rigidWeight: { ...(config.overrides?.rigidWeight || {}), ...result.weightsByKey } };
       stateRef.current.supportConfigJson = JSON.stringify(config, null, 2);
-      if (stateRef.current.masterContext) {
+      if (!stateRef.transient && stateRef.current.masterContext) {
         stateRef.current.masterContext.config = config;
         saveMasterContextToLocalStorage(stateRef.current.masterContext);
       }
@@ -230,7 +231,7 @@ async function reviewRigidWeights(stateRef, config) {
 }
 
 export async function runWorkflowFromUi(stateRef, render) {
-  if (stateRef.current.running || !validateSupportConfigJson(stateRef.current.supportConfigJson).ok) return;
+  if (stateRef.current.running) return;
   const readiness = buildStandaloneOutputRunReadiness(stateRef.current);
   if (readiness.summary.blockingCount > 0) {
     stateRef.current = applyStandaloneOutputRunReadiness(stateRef.current, readiness);
@@ -238,12 +239,18 @@ export async function runWorkflowFromUi(stateRef, render) {
     return;
   }
   // Review is optional. Only open it on explicit request.
-  if (stateRef.current.options?.reviewWeightsBeforeRun &&
-      !await reviewRigidWeights(stateRef, xmlCiiEnrichedConfigFromState(stateRef.current))) return;
+  const { input, warnings } = recoverRunInputs(stateRef.current);
+  const reviewRef = warnings.length ? { current: input, transient: true } : stateRef;
+  if (input.options?.reviewWeightsBeforeRun &&
+      !await reviewRigidWeights(reviewRef, xmlCiiEnrichedConfigFromState(input))) return;
   stateRef.current = updateWorkflowState(stateRef.current, { running: true, result: null });
   render();
   try {
-    const result = await runXmlCii2019Workflow(await buildXmlCiiWorkflowJobFromUiState(stateRef.current));
+    const result = await runXmlCii2019Workflow(await buildXmlCiiWorkflowJobFromUiState(reviewRef.current));
+    if (warnings.length) {
+      result.logs = [...(result.logs || []), ...warnings];
+      result.diagnostics = { ...result.diagnostics, warnings: [...(result.diagnostics?.warnings || []), ...warnings] };
+    }
     stateRef.current = updateWorkflowState(stateRef.current, { result });
   } finally {
     stateRef.current = applyStandaloneOutputRunReadiness(

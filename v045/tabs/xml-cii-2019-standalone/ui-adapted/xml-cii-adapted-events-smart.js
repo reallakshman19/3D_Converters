@@ -1,3 +1,4 @@
+import { recoverRunInputs } from '../xml-cii-run-recovery.js';
 import { detectXmlCiiWorkflowSourceKind } from '../../../../tabs/xml-cii-2019-standalone/xml-cii-workflow-source-detect.js';
 import { openStandaloneAllRigidWeightInventory } from './xml-cii-adapted-all-rigid-weight-inventory.js';
 import { xmlCiiEnrichedConfigFromState } from './xml-cii-adapted-state.js';
@@ -20,7 +21,7 @@ function replaceRunHandler(container, stateRef, render) {
       await runWorkflowFromUi(stateRef, render);
       return;
     }
-    const state = stateRef.current;
+    const { input: state } = recoverRunInputs(stateRef.current);
     const kind = state.sourceKind === 'auto'
       ? detectXmlCiiWorkflowSourceKind(state.sourceText, 'xml') : state.sourceKind;
     if (kind === 'inputxml' || !state.options?.reviewWeightsBeforeRun) {

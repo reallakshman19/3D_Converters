@@ -1,3 +1,5 @@
+import { failedStaging, stagedWarning, configWarning } from './xml-cii-run-recovery.js';
+import { validateSupportConfigJson } from './xml-cii-workflow-types.js';
 import { detectXmlCiiWorkflowSourceKind } from '../../../tabs/xml-cii-2019-standalone/xml-cii-workflow-source-detect.js';
 
 function text(value) { return String(value ?? '').trim(); }
@@ -27,7 +29,10 @@ function topologyActionIds(input) {
 function optionRows(input, kind) {
   const rows = [row('source-loaded', 'Source loaded', !!sourceText(input) || !!input.sourceFile, 'Source text or file is available.', { blocking: true, severity: 'error' })];
   rows.push(row('source-kind', 'Source kind resolved', ['xml', 'inputxml'].includes(kind), `Resolved source kind: ${kind}.`, { blocking: true, severity: 'error' }));
-  rows.push(row('support-config-valid', 'Support config valid', parseConfig(input.supportConfigJson).ok, 'Support/config JSON is parseable.', { blocking: true, severity: 'error' }));
+  const valid = validateSupportConfigJson(input.supportConfigJson).ok;
+  rows.push(row('support-config-valid', 'Support config valid', valid,
+    valid ? 'Support/config JSON is parseable.' : configWarning, { status: 'ignored' }));
+  if (failedStaging(input)) rows.push(row('staged-json', 'Staged JSON', false, stagedWarning, { status: 'ignored' }));
   rows.push(row('output-mode', 'Output mode selected', !!input.options?.outputMode, `Output mode: ${input.options?.outputMode || 'not selected'}.`, { blocking: true, severity: 'error' }));
   return rows;
 }
@@ -51,9 +56,9 @@ function xmlRows(input) {
   const resolver = !!input.resolverJsonTraceResult;
   const manual = !!input.manualElementSideloadResult;
   return [
-    row('regex', 'Regex status for XML mode', regex, regex ? 'Regex tester result is available.' : 'Regex tester has not been run yet.'),
-    row('resolver-json', 'Resolver / JSON Trace status for XML mode', resolver, resolver ? 'Resolver / JSON Trace result is available.' : 'Resolver / JSON Trace has not been built yet.'),
-    row('manual-restraints', 'Manual restraints status for XML mode', manual, manual ? 'Manual restraint review result is available.' : 'Manual restraint review has not been run yet.'),
+    row('regex', 'Regex status for XML mode', regex, regex ? 'Regex tester result is available.' : 'Regex tester has not been run yet.', { status: 'optional' }),
+    row('resolver-json', 'Resolver / JSON Trace status for XML mode', resolver, resolver ? 'Resolver / JSON Trace result is available.' : 'Resolver / JSON Trace has not been built yet.', { status: 'optional' }),
+    row('manual-restraints', 'Manual restraints status for XML mode', manual, manual ? 'Manual restraint review result is available.' : 'Manual restraint review has not been run yet.', { status: 'optional' }),
   ];
 }
 
@@ -93,14 +98,14 @@ function supportMapperDone(input) {
 }
 
 function commonRows(input) {
-  const preview = previewDone(input);
+  const preview = !failedStaging(input) && previewDone(input);
   const weight = weightMatchDone(input);
   const mapper = supportMapperDone(input);
   return [
-    row('import-masters', 'Import Masters status', !!input.masterContext, 'Master context is available.'),
-    row('preview-audit', 'Preview / Diagnostics / Matched Audit status', preview, preview ? 'Preview / dry-run data is available.' : 'Preview has not been built yet.'),
-    row('weight-match', 'Weight Match status', weight, weight ? (input.weightMatchStatus || 'Weight Match data is available.') : 'Weight Match result is not available.'),
-    row('support-mapper', 'Support Type Mapper status', mapper, mapper ? (input.supportTypeMapperStatus || 'Support mapper rules are available.') : 'Support mapper result is not available.'),
+    row('import-masters', 'Import Masters status', !!input.masterContext, input.masterContext ? 'Master context is available.' : 'No master context supplied.', { status: 'optional' }),
+    row('preview-audit', 'Preview / Diagnostics / Matched Audit status', preview, preview ? 'Preview / dry-run data is available.' : 'No preview attached to this run.', { status: 'optional' }),
+    row('weight-match', 'Weight Match status', weight, weight ? (input.weightMatchStatus || 'Weight Match data is available.') : 'Weight Match result is not available.', { status: 'optional' }),
+    row('support-mapper', 'Support Type Mapper status', mapper, mapper ? (input.supportTypeMapperStatus || 'Support mapper rules are available.') : 'Support mapper result is not available.', { status: 'optional' }),
     row('run-result', 'Run result available after run', hasResult(input), hasResult(input) ? 'Run result is available.' : 'No run result yet.', { status: 'pending' }),
   ];
 }
@@ -162,7 +167,8 @@ function runLogLevel(message) {
 }
 
 function logRows(input, checklistRows) {
-  const fromResult = array(input.result?.logs).map((message) => ({ level: runLogLevel(text(message)), source: 'run', message: text(message) }));
+  const warnings = new Set(array(input.result?.diagnostics?.warnings));
+  const fromResult = array(input.result?.logs).map((message) => ({ level: warnings.has(message) ? 'warning' : runLogLevel(text(message)), source: 'run', message: text(message) }));
   if (input.result?.error) fromResult.push({ level: 'error', source: 'run', message: text(input.result.error) });
   const fromChecklist = checklistRows.filter((item) => item.status !== 'ready').map((item) => ({ level: item.severity, source: 'readiness', message: `${item.label}: ${item.message}` }));
   return [...fromChecklist, ...fromResult];

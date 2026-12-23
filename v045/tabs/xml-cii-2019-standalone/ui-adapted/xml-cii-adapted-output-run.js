@@ -1,3 +1,4 @@
+import { recoverRunInputs } from '../xml-cii-run-recovery.js';
 import { createFinalRigidWeightReviewButton } from './xml-cii-adapted-final-rigid-review.js?v=20261113-x5a-2';
 import { buildStandaloneOutputRunReadiness } from '../xml-cii-output-run-readiness.js';
 import { detectXmlCiiWorkflowSourceKind, maskedFileName } from '../../../../tabs/xml-cii-2019-standalone/xml-cii-workflow-source-detect.js';
@@ -86,10 +87,21 @@ function renderArtifacts(parent, state, report) {
         CII_PROCESS_SOURCE_GAPS: 'Check the source line list',
         CII_XML_NORMALIZED: 'XML formatting corrected',
         CII_ENRICHMENT_MISMATCH: 'Check values against the master data',
+        CII_STAGED_SKIPPED: 'Staged JSON skipped',
+        CII_CONFIG_SKIPPED: 'Support configuration skipped',
+        CII_RESTRAINT_PARTIAL: 'Incomplete restraint history',
         CII_RESTRAINT_AUDIT: 'Restraint verification failed',
       }[code.split(' ')[0]];
       details.append(createElement('summary', title || code), createElement('div', String(message)));
       note.appendChild(details);
+    }
+    const omissions = state.result.diagnostics.omissions;
+    if (omissions?.rows?.length) {
+      const count = omissions.rows.filter(row => row.review === 'Exact span for review').length;
+      note.appendChild(createElement('div', `Omitted ${omissions.omittedKg} kg across ${omissions.rows.length} components. Exact staged spans for review — ${count}.`));
+      const save = button('download-omitted-weights', 'Download omitted weights (JSON)');
+      save.addEventListener('click', () => downloadTextFile('omitted-weights.json', JSON.stringify(omissions, null, 2), 'application/json'));
+      note.appendChild(save);
     }
     panel.appendChild(note);
   }
@@ -297,7 +309,7 @@ export function renderStandaloneOutputRunPanel(card, stateOrRef, render) {
   const stateRef = isRef ? stateOrRef : { current: stateOrRef };
   const state = stateRef.current;
   const report = reportFromState(state);
-  const config = xmlCiiEnrichedConfigFromState(state);
+  const config = xmlCiiEnrichedConfigFromState(recoverRunInputs(state).input);
   card.innerHTML = '';
   const title = createElement('div', '5 Run', 'model-converters-workflow-detail-title');
   const desc = createElement('div', 'Run the conversion — optionally analyze PSI116 topology, generate a reviewed TopoFix sidecar, and use only a committed fix for CII.', 'model-converters-workflow-detail-text');

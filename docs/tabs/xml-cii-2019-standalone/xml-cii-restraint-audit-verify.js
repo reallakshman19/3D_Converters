@@ -1,6 +1,6 @@
 /** Inspect actual CII pointers/slots; never use a whole-file value search. */
 import {digestUtf8,digestCanonical} from '../../contracts/gc-pw-v1/contract.mjs';
-import {restraintTypeToCaesarCode} from '../../converters/xml-cii2019-core/restraint-type-codes.js';
+import {psi116ProfileTypeToCaesarCode,restraintTypeToCaesarCode} from '../../converters/xml-cii2019-core/restraint-type-codes.js';
 import {parseCiiEngineeringFields} from './ui-adapted/xml-cii-adapted-propagation-proof.mjs';
 import {validateRestraintAuditSource,restraintAuditTarget} from './xml-cii-restraint-audit-source.js';
 
@@ -16,19 +16,30 @@ function tolerance(expected,field) {
 }
 const matches=(expected,actual,field)=>Number.isFinite(actual)&&Math.abs(expected-actual)<=tolerance(expected,field);
 
-function expectedValues(row) {
-  const r=row.after,code=restraintTypeToCaesarCode(r.Type);
+// PSI116 supplies enriched directions in CII axes. Bare source letters
+// without a cardinal direction follow the AVEVA coordinate transform.
+export function psi116AuditCode(type, direction) {
+  const letter=String(type??'').trim().toUpperCase();
+  if(!/^[XYZ]$/.test(letter))return psi116ProfileTypeToCaesarCode(letter);
+  const norm=direction.every(finite)?Math.hypot(...direction.map(Number)):0;
+  const axis=norm>1e-9?direction.findIndex(v=>Math.abs(Math.abs(Number(v)/norm)-1)<1e-6):-1;
+  return psi116ProfileTypeToCaesarCode(axis>=0?'XYZ'[axis]:({X:'X',Y:'Z',Z:'Y'})[letter]);
+}
+
+function expectedValues(row,psi116) {
+  const r=row.after;
+  const direction=['X','Y','Z'].map(k=>r['DirectionCosine'+k]);
+  const code=psi116?psi116AuditCode(r.Type,direction):restraintTypeToCaesarCode(r.Type);
   if(code===null)throw new Error('RESTRAINT_AUDIT_TYPE_UNSUPPORTED');
   const stiffness=finite(r.Stiffness)?Number(r.Stiffness):0;
   const gap=finite(r.Gap)?Number(r.Gap):0;
   const rawFriction=finite(r.Friction)?Number(r.Friction):0;
   const friction=Math.abs(rawFriction-(-1.0101))<1e-6?0:rawFriction;
-  const direction=['X','Y','Z'].map(k=>r['DirectionCosine'+k]);
   const explicit=direction.every(finite)&&Math.hypot(...direction.map(Number))>1e-9;
   let vector;
   if(explicit) {
     const size=Math.hypot(...direction.map(Number));vector=direction.map(v=>Number(v)/size);
-  } else vector=({13:[1,0,0],14:[0,1,0],15:[0,0,1],16:[-1,0,0],17:[0,-1,0],18:[0,0,-1]})[code]||[0,0,1];
+  } else vector=({...(psi116?{2:[1,0,0],3:[0,1,0],4:[0,0,1]}:{}),13:[1,0,0],14:[0,1,0],15:[0,0,1],16:[-1,0,0],17:[0,-1,0],18:[0,0,-1]})[code]||[0,0,1];
   return {typeCode:code,stiffness,gap,friction,direction:vector,
     normalization:{numericFormat:'native .6E scientific / #.6G ordinary stiffness; fixed 6 decimals gap/friction; direction Z 5 decimals when nonzero',
       frictionSentinelToZero:rawFriction===-1.0101&&friction===0,
@@ -46,12 +57,12 @@ function inspectRecord(record,context,cache) {
   const mapping=restraintAuditTarget(record,context,cache);
   if(mapping.status!=='BOUND')return {...record,status:mapping.status,mapping,observed:null};
   if(!record.after) {
-    const expected=expectedValues({...record,after:record.before});
+    const expected=expectedValues({...record,after:record.before},context.psi116);
     const present=context.parsed.restraints.some(r=>r.node===mapping.node&&r.typeCode===expected.typeCode&&
       compare(expected,r).length===0&&context.parsed.elements.some(e=>e.branch===record.target.branch&&e.restraintPointer===r.blockIndex));
     return {...record,mapping,expected:null,observed:null,status:present?'REMOVED_SLOT_PRESENT':'VERIFIED'};
   }
-  const expected=expectedValues(record);
+  const expected=expectedValues(record,context.psi116);
   const slots=context.parsed.restraints.filter(r=>r.node===mapping.node&&r.typeCode===expected.typeCode);
   const owned=slots.filter(r=>context.parsed.elements.some(e=>e.branch===record.target.branch&&
     [e.from,e.to].includes(r.node)&&e.restraintPointer===r.blockIndex));
@@ -64,6 +75,27 @@ function inspectRecord(record,context,cache) {
     e.branch===record.target.branch&&[e.from,e.to].includes(address.node)).map(e=>({index:e.index,from:e.from,to:e.to,branch:e.branch}))};
   const mismatches=compare(expected,address);
   return {...base,status:mismatches.length?'VALUE_MISMATCH':'VERIFIED',mismatches,observed};
+}
+
+// The journal records a frame conversion as removal plus addition. A
+// retained slot belongs to the addition only if its fields and owner match.
+// Coincident source duplicates are traced to that same physical slot.
+function reconcileAxisChanges(records,parsed) {
+  const verified=records.filter(r=>r.status==='VERIFIED'&&r.disposition==='ADDED'&&r.observed);
+  return records.map(row=>{
+    if(row.status!=='REMOVED_SLOT_PRESENT'||!['X','Y','Z'].includes(row.before?.Type))return row;
+    const expected=expectedValues({...row,after:row.before},true);
+    const same=slot=>slot.node===row.mapping.node&&slot.typeCode===expected.typeCode&&
+      compare(expected,slot).length===0;
+    const matches=verified.filter(r=>r.target.branch===row.target.branch&&
+      r.target.branchOccurrenceIndex===row.target.branchOccurrenceIndex&&r.target.position&&
+      r.target.position===row.target.position&&same(r.observed));
+    if(matches.length!==1||parsed.restraints.filter(same).length!==1)return row;
+    const owner=matches[0];
+    return {...row,status:'VERIFIED',equivalentReplacement:{id:owner.id,
+      method:row.mapping.method,recordIndex:owner.observed.recordIndex,sourceType:row.before.Type,
+      writtenType:owner.after.Type}};
+  });
 }
 
 function unexplainedSlots(records,parsed) {
@@ -79,8 +111,8 @@ export function verifyRecordedRestraintFields(records,{ciiText,nativeXmlText,con
   if(!Number.isSafeInteger(parsed.restraintBlockCount))throw new Error('RESTRAINT_AUDIT_AUX_BLOCK_INVALID');
   if(parsed.elements.some(e=>!Number.isSafeInteger(e.restraintPointer)||e.restraintPointer<0||e.restraintPointer>parsed.restraintBlockCount))
     throw new Error('RESTRAINT_AUDIT_POINTER_INVALID');
-  const context={parsed,config,nativeXmlText,finalizedGeometry},cache={};
-  const checked=records.map(row=>inspectRecord(row,context,cache));
+  const context={parsed,config,nativeXmlText,finalizedGeometry,psi116:true},cache={};
+  const checked=reconcileAxisChanges(records.map(row=>inspectRecord(row,context,cache)),parsed);
   const extra=unexplainedSlots(checked,parsed);
   return {records:checked,errors:extra.length?[{code:'RESTRAINT_AUDIT_UNEXPLAINED_SLOT',slots:extra}]:[]};
 }

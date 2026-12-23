@@ -1,5 +1,5 @@
 """Run from repository root with Python Playwright and CHROMIUM_PATH set."""
-import os
+import os, json
 import http.server,threading
 server=http.server.ThreadingHTTPServer(("127.0.0.1",8060),http.server.SimpleHTTPRequestHandler)
 threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -11,7 +11,7 @@ with sync_playwright() as p:
  page.on('pageerror',lambda e:print('ERROR',e))
  page.goto('http://127.0.0.1:8060/',wait_until='domcontentloaded')
  page.set_default_timeout(12000)
- for case in sys.argv[1:] or ['first','case','missing','zero','process','space','bad']:
+ for case in sys.argv[1:] or ['first','case','missing','zero','process','space','config','staging','bad']:
   page.evaluate(r"""async name=>{
    const dir='/v045/tabs/xml-cii-2019-standalone/ui-adapted/';
    const state=(await import(dir+'xml-cii-adapted-state.js')).createXmlCiiAdaptedWorkflowState();
@@ -25,6 +25,8 @@ with sync_playwright() as p:
    if(name==='space')sourceText='   '+sourceText.replace(/^\uFEFF/,'');
    if(name==='bad')sourceText=sourceText.slice(0,300);
    state.sourceText=sourceText;state.sourceKind='xml';state.options.outputMode='both';state.activePhaseId='output-run';
+   if(name==='config')state.supportConfigJson='{invalid';
+   if(name==='staging'){state.xml229StagedSourceReceipt={phase:'FAILED'};state.stagedJsonText='broken';}
    window.ref={current:state};
    const card=document.createElement('div');document.body.replaceChildren(card);
    const render=()=>{panel.renderStandaloneOutputRunPanel(card,ref,render);events.bindAdaptedWorkflowEvents(card,ref,render)};
@@ -39,12 +41,20 @@ with sync_playwright() as p:
    assert not info[0] and buttons.first.is_disabled()
    continue
   assert info[0] and info[2] and info[4] and buttons.count()==2
-  code={'first':'CII_WEIGHT_NOT_WRITTEN','process':'CII_PROCESS_SOURCE_GAPS',
+  code={'config':'CII_CONFIG_SKIPPED','staging':'CII_STAGED_SKIPPED','first':'CII_WEIGHT_NOT_WRITTEN','process':'CII_PROCESS_SOURCE_GAPS',
         'case':'CII_XML_NORMALIZED','space':'CII_XML_NORMALIZED'}.get(case,'CII_WEIGHT_INCOMPLETE')
   assert code in info[3]
   expected=page.evaluate('ref.current.result.ciiText').encode()
   assert b'#$ ELEMENTS' in expected
 
+  if case == 'first':
+   with page.expect_download() as report:
+    page.locator('[data-action=download-omitted-weights]').click()
+   review=json.loads(report.value.path().read_bytes())
+   assert len(review['rows']) == 31 and review['omittedKg'] == 1469.8
+   assert all(r['originalNode'] and r['reference'] for r in review['rows'])
+   assert len({r['reference'] for r in review['rows']}) == 31
+   assert all(r['review']=='No staged JSON' for r in review['rows'])
   for btn in buttons.all():
    with page.expect_download() as dl:btn.click()
    assert dl.value.path().read_bytes()==expected

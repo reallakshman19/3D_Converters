@@ -9,7 +9,7 @@ function escapeHtml(value) {
 }
 function errorText(error) { return String(error?.stack || error?.message || error || 'Unknown error'); }
 function renderDiagnostic(container, title, primaryError, fallbackError) {
-  if (!container) return;
+  if (!container || container.dataset?.activeTab !== 'model-converters') return;
   const fallbackBlock = fallbackError ? `<h3>Legacy fallback error</h3><pre>${escapeHtml(errorText(fallbackError))}</pre>` : '';
   container.innerHTML = `<section class="model-converters-tab model-converters-tab--error" data-model-converters-shim="${escapeHtml(MODEL_CONVERTERS_SHIM_VERSION)}"><h2>${escapeHtml(title)}</h2><p>The Model Converters tab could not load its full workflow module. The app shell stayed alive and caught the module issue.</p><h3>Canonical module error</h3><pre>${escapeHtml(errorText(primaryError))}</pre>${fallbackBlock}</section>`;
 }
@@ -30,6 +30,7 @@ async function installRenderedCiiV11V14Dropdown(container) {
 function renderLegacyFallback(container, ctx, cause) {
   return import(LEGACY_MODULE)
     .then(async (module) => {
+      if (container?.dataset.activeTab !== 'model-converters') return null;
       const result = callRenderer(module.renderLegacyModelConvertersTab, container, ctx);
       await installRenderedCiiV11V14Dropdown(container);
       return result;

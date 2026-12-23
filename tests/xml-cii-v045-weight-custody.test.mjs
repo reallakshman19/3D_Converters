@@ -16,6 +16,10 @@ import { normalizeWorkflowJob } from '../v045/tabs/xml-cii-2019-standalone/xml-c
 import { APP_WEIGHTS_KEY, LOST_WEIGHTS_KEY, startWeightsAddedByApp, weightCustodyLog, weightsGone, withWeightFacts } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-weight-custody.js';
 import { ciiRigidWeights, readSourceNodes } from '../scripts/xml229-v045-weight-source.mjs';
 
+import { omissionReview } from '../v045/tabs/xml-cii-2019-standalone/xml-cii-omission-review.js';
+import { psi116AuditCode } from '../tabs/xml-cii-2019-standalone/xml-cii-restraint-audit-verify.js';
+import { restraintTypeToCaesarCode } from '../converters/xml-cii2019-core/restraint-type-codes.js';
+
 installWeightBasisXmlDom(globalThis);
 const repo = fileURLToPath(new URL('../', import.meta.url));
 const WRITER = path.join(repo, 'v045/converters/scripts/xml_to_cii2019_runtime_custody.py');
@@ -84,7 +88,18 @@ test('source files: each component weight is in the CII exactly once, olets apar
 test('FirstpassXML gives its weights only at start nodes: CII written, and all 31 weights are named', async () => {
   const source = benchmark('1885Sjson/FirstpassXML'), nodes = readSourceNodes(source).filter((n) => n.rigid && n.kg > 0 && n.type !== 'GASK');
   assert.equal(nodes.length, 31);
-  const { cii, warning, lost } = await run(source);
+  const { cii, warning, lost, log } = await run(source);
+  const logs = log.split(/\r?\n/);
+  const staged = benchmark('1885Sjson/Sjson.json');
+  const report = omissionReview(logs, lost, staged);
+  assert.equal(report.omittedKg, 1469.8);
+  assert.equal(report.rows.length, 31);
+  assert.deepEqual(report.rows.filter(r => r.review === 'Exact span for review').map(r => r.nodeNumber), [180, 590, 1700, 2010]);
+  assert.equal(report.rows.filter(r => r.review === 'Component type or branch mismatch').length, 7);
+  assert.equal(report.rows.filter(r => r.review === 'Element endpoints differ').length, 10);
+  assert.equal(report.rows.filter(r => r.review.startsWith('No outgoing')).length, 10);
+  assert.ok(omissionReview(logs, lost, staged.slice(0, 10)).rows.every(r => r.review === 'Unreadable staged JSON'));
+  assert.ok(omissionReview(logs, lost, '[' + staged + ',' + staged + ']').rows.every(r => r.review === 'Duplicate staged reference'));
   assert.match(cii, /#\$ ELEMENTS/);
   assert.equal(lost.length, 8);
   assert.match(warning, /31 component weight\(s\)/);
@@ -188,4 +203,37 @@ test('Mode B writer endpoint spelling parses without losing either node ID', asy
   const { elements } = parseCiiEngineeringFields(cii);
   assert.deepEqual([elements[0].from, elements[0].to], ['100010', '100020']);
   assert.throws(() => parseCiiEngineeringFields(cii.replace(/100010\.(?=\s+100020\.)/, '100010.5')), /CII_NODE_NUMBER_INVALID/);
+});
+
+test('PSI116 cardinal directions, source axes, signs, unknowns and legacy input remain distinct', () => {
+  assert.equal(psi116AuditCode('Y', [0, 1, 0]), 3);
+  assert.equal(psi116AuditCode('Y', [0, -2, 0]), 3);
+  assert.equal(psi116AuditCode('Z', [0, 0, 0]), 3);
+  assert.equal(psi116AuditCode('Y', ['', '', '']), 4);
+  assert.equal(psi116AuditCode('X', [1, 0, 0]), 2);
+  assert.equal(psi116AuditCode('+Y', [0, 1, 0]), 14);
+  assert.equal(psi116AuditCode('-Y', [0, -1, 0]), 17);
+  assert.equal(psi116AuditCode('UNKNOWN', [1, 0, 0]), null);
+  assert.equal(restraintTypeToCaesarCode('Y'), 19);
+});
+
+test('Run discards failed JSON and old facts only in the recovered job, keeping editor and geometry', async () => {
+  const { recoverRunInputs } = await import('../v045/tabs/xml-cii-2019-standalone/xml-cii-run-recovery.js');
+  const { buildOutputRunChecklist } = await import('../v045/tabs/xml-cii-2019-standalone/xml-cii-output-run-readiness.js');
+  const original = {sourceText: benchmark('1885Sjson/FirstpassXML'), sourceKind: 'xml', options: {outputMode:'both'},
+    stagedJsonText: benchmark('1885Sjson/Sjson.json'), xml229StagedSourceReceipt:{phase:'FAILED'},
+    supportConfigJson: '{invalid', branchScope:{filteredStagedJsonText:'stale'}, resolverJsonTraceResult:{matchedFacts:[]}};
+  const {input, warnings} = recoverRunInputs(original);
+  assert.equal(warnings.length, 2);
+  assert.equal(input.stagedJsonText, '');
+  assert.equal(input.branchScope.filteredStagedJsonText, '');
+  assert.equal(input.resolverJsonTraceResult, null);
+  assert.equal(input.supportConfigJson, '{}');
+  assert.equal(input.sourceText, original.sourceText);
+  assert.equal(original.supportConfigJson, '{invalid');
+  assert.ok(original.stagedJsonText.length);
+  const rows = buildOutputRunChecklist(original);
+  assert.equal(rows.filter(row => row.blocking).length, 0);
+  assert.ok(rows.filter(row => row.status === 'ignored').every(row => row.severity === 'warning'));
+  assert.ok(buildOutputRunChecklist({...original,sourceText:''}).some(row => row.blocking && row.id==='source-loaded'));
 });
