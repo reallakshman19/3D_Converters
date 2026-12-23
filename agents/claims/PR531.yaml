@@ -11,6 +11,7 @@ files:
     - docs/converters/xml-cii-2019-standalone/engine.js
     - docs/tabs/model-converters-tab.js
     - docs/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-propagation-proof.mjs
+    - docs/tabs/xml-cii-2019-standalone/xml-cii-active-restraint-coverage.js
     - docs/tabs/xml-cii-2019-standalone/xml-cii-restraint-audit-source.js
     - docs/tabs/xml-cii-2019-standalone/xml-cii-restraint-audit-verify.js
     - scripts/xml229-ef05-v045-run-route.mjs
@@ -18,6 +19,7 @@ files:
     - tabs/model-converters-tab.js
     - tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-propagation-proof.mjs
     - tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-v055-seam.js
+    - tabs/xml-cii-2019-standalone/xml-cii-active-restraint-coverage.js
     - tabs/xml-cii-2019-standalone/xml-cii-active-restraint-journal.js
     - tabs/xml-cii-2019-standalone/xml-cii-restraint-audit-source.js
     - tabs/xml-cii-2019-standalone/xml-cii-restraint-audit-verify.js

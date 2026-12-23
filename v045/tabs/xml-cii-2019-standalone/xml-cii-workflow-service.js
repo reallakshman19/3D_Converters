@@ -250,7 +250,7 @@ async function runWorkflow(job, runtime) {
         const restored = new Set(assignments.filter(row => row.dropped).map(row => row.reference));
         const lost = weights.lost.filter(row => !restored.has(row.reference));
         normalized.diagnostics.omissions = omissionReview(normalized.logs, lost, factedJob.stagedJsonText,
-          weightedNodes(factedJob.sourceText, true));
+          weightedNodes(factedJob.sourceText, true), normalized.diagnostics.assignments);
         normalized.logs = normalized.logs.filter(line => !/^CII_(OMISSION|RECOVERY) /.test(line));
       } catch {
         normalized.diagnostics.warnings.push('CII_WEIGHT_UNCLEAR: See the original omission warning for details.');

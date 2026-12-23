@@ -74,3 +74,31 @@ The PS-12244 source profile at 90 was transferred to 80. The journal now traces 
 5. Reconcile current CI and perform three native imports when CAESAR II is available (10 min).
 
 Trace the four missing spans first. They account for 179 kg and need explicit topology evidence to prevent placement on an adjacent pipe or reducer.
+
+## Status • 23 December 2026 • verified flange boundaries
+
+Owner scope remains development validation, unmerged draft, no independent review or rollout. Recover verified contributions from the remaining 230.6 kg. Preserve download access and warn about unresolved loads.
+
+1. **Flanges complete for this benchmark.** FirstpassXML plus its original staged Sjson.json recovered another 179 kg. The Run option now explicitly describes restoring flange faces. Unique source and staged references, owner, coordinates and contact are required. Three terminal faces use the removed gasket start positions and numbers. For the reducer inlet, 480 is a free ID between 470 and 490. Its position comes from the staged flange exit and independently matching reducer inlet. The 450–480 edge spans 147 mm plus the adjacent 3.2 mm gasket. Reducer pointer 2 remains on 480–490 with displacement (140, −39.7, 0) mm in CII axes. The other edges are 970–1020, 1080–1130 and 1640–1680. Contributions are 38, 38, 38 and 65 kg. No gasket mass added. The change is confined to the writer model. The original, Enriched XML and TopoFix inputs remain unchanged. Disable recovery to retain the previous unaugmented geometry.
+2. **Coincident components classified, loads unresolved.** The downloaded omission report identifies three same-owner endpoints at 1930 (32 kg), 2120 and 2200 (3.8 kg each). Gauge 2210 (12 kg) coincides with a different owner. No finite span or qualified point-load representation was established. Adding these to adjacent rigid spans would alter mass distribution. All four remain explicit warnings.
+3. **Source history classified.** 108/139 support occurrences accounted for. Of the 31 lacking a qualified type, 25 coincide with groups and six have unique reference, owner and coordinate corroboration for pipeline locations. Location does not determine the governing rule. All six provenance gaps remain visible. Field agreement is 56/56.
+4. **Negative nodes traced.** EF-05 enriched-3 now verifies 232/232 by following bend-end pointer 23 at 800 and incoming branch pointer 181 at shared node 4650. LAUNCHERTOPO remains 54/55. The unnumbered point lies 1000 mm after 1490 and 2600 mm before 1500. No adjacent support was substituted. Enriched remains 71/71. All three CII files and XML-only FirstpassXML are byte-identical to the prior draft.
+5. **Development replay passed, native import pending.** Both staged CII buttons produced identical 384,268-byte files, 145 elements, 38 rigid records and 27/27 verified assignments. 1,418.2 of 1,469.8 non-gasket kg (96.49%) assigned. XML alone still warns about 31 masses. Structural reread preserved all 141 original displacement vectors (summed across the split) and non-rigid auxiliary pointers. No out-of-range pointers. CI exposed no runs for 16770c9. Native CAESAR II unavailable, 0/3 imports. Three.js CDN unavailable locally. No viewer or stress-analysis approval. Private Master Index was not updated.
+
+### Challenge evidence
+
+- 104 focused Node tests plus the new seven-change boundary test, both Python weight suites, eight Python substage tests, real four-master Chromium replay and 20 downloads across 10 recoverable cases. Truncated XML produced no model. Failed staged replacement retained XML-only bytes.
+- Boundary tests perturbed contact, outlet, owner, type, gasket position, direction and missing endpoint. Reversed direction, incorrect branch, missing or duplicate pointer, altered mass and scale were caught on all 27 assignments. Both buttons agreed.
+- Point review challenged verification, owner, coordinates, duplicate candidates, branch, absent endpoint and empty assignments. Pipeline evidence challenged owner, reference, position, duplicates, branch, missing position and blank reference. Both negative-node bindings rejected shifted location, wrong branch, missing pointer, changed node, duplicate edge, wrong ordinal and missing type.
+
+### Next five
+
+| Priority | Scope | Objective | Effort |
+|---|---|---|---|
+| 1 | Point loads | Check 4 components and 51.6 kg against source-qualified attachment and CII load records | 30% / 30 min |
+| 2 | Interior restraint | Trace 1 point and both surrounding spans for a source-authorized split | 25% / 25 min |
+| 3 | Support evidence | Trace 6 producing rules and 25 coincident members | 20% / 20 min |
+| 4 | Recovery interoperability | Compare 4 restored faces in XML, UXML and CII diagnostics | 15% / 15 min |
+| 5 | CI and import | Check 1 new head and attempt 3 native imports when available | 10% / 10 min |
+
+Prioritize point-load evidence because these are the only remaining non-gasket masses. Spreading them over adjoining elements would change their load locations.

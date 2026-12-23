@@ -211,6 +211,41 @@ def warning(lost: list[dict], left: list[tuple[SourceNode, str]]) -> str | None:
             + " ".join(f"{title}: {_listed(some)}." for title, some in groups if some))
 
 
+def _insert_boundaries(model, inserts):
+    """Insert a terminal edge after its anchor or split a reducer before its outlet.
+    Keep existing auxiliary records attached to the same original edge ends.
+    """
+    edges, old, new = [], {}, {}
+    for k, edge in enumerate(model.edges):
+        if k in inserts:
+            proof = inserts[k]
+            face = proof['boundary']
+            split = face['kind'] == 'reducer-inlet'
+            start = edge.from_node if split else edge.to_node
+            end = replace(start, position=tuple(proof['end']), node_number=face['number'],
+                          node_name='', component_type='RIGID', endpoint=2, rigid=2, weight=0,
+                          source_index=-2-k, source_id='', restraint_specs=(), alpha_angle=None,
+                          bend_radius=0, bend_type=None)
+            if not split:
+                old[k] = len(edges)
+                edges.append(edge)
+            new[k] = len(edges)
+            edges.append(replace(edge, from_node=start, to_node=end))
+            if not split:
+                continue
+            edge = replace(edge, from_node=end)
+        old[k] = len(edges)
+        edges.append(edge)
+    updates = {}
+    for kind in ('bend', 'reducer', 'sif', 'rigid', 'nodename', 'restraint'):
+        field = f'edge_to_{kind}_index'
+        indices = getattr(model, field)
+        updates[field] = {old[k]: v for k, v in indices.items()}
+        if kind not in ('nodename', 'restraint'):
+            updates[kind + '_edges'] = [edges[old[k]] for k in sorted(indices, key=indices.get)]
+    return replace(model, edges=edges, degrees=base._build_degree_map(edges), **updates), old, new
+
+
 def _recover_spans(model, branches, lost, left, proofs):
     """Only unused, uniquely owned directed elements can receive an omitted rigid mass."""
     from collections import Counter, defaultdict
@@ -236,6 +271,11 @@ def _recover_spans(model, branches, lost, left, proofs):
     for i, row in enumerate(lost):
         dropped[str(row['branch']), str(row['nodeNumber']), float(row['weight'])].append(i)
     candidates = defaultdict(list)
+    anchors = defaultdict(list)
+    occupied = {n.node_number for e in model.edges for n in (e.from_node, e.to_node)}
+    positions = {tuple(n.position) for e in model.edges for n in (e.from_node, e.to_node)}
+    numbers = Counter(p['boundary']['number'] for p in proofs if p.get('boundary'))
+    points = Counter(tuple(p['end']) for p in proofs if p.get('boundary'))
     for proof in proofs:
         name, ref, kg = proof['branch'], proof['reference'], proof['weight']
         start, end = tuple(proof['start']), tuple(proof['end'])
@@ -255,6 +295,28 @@ def _recover_spans(model, branches, lost, left, proofs):
         hits = [(k, [g for g in (starts[p], ends[q]) if g]) for p in starts for q in ends
                 for k in by_span.get((name, p, q), ())
                 if not nodes or model.edges[k].from_node.source_index == nodes[0].index]
+        face = proof.get('boundary')
+        if not hits and face and proof['type'] == 'FLAN' and branch_names[name] == 1:
+            number = face['number']
+            if (not isinstance(number, int) or number <= 0 or number in occupied or numbers[number] != 1
+                    or end in positions or points[end] != 1):
+                continue
+            if nodes and face['kind'] == 'terminal-gasket-face':
+                idx = nodes[0].index
+                matches = [k for k, edge in enumerate(model.edges) if edge.to_node.source_index == idx]
+                if len(matches) == 1 and not any(e.from_node.source_index == idx for e in model.edges):
+                    anchors[matches[0]].append((proof, nodes, gone, []))
+            if gone and face['kind'] == 'reducer-inlet':
+                matches = [(k, g) for p, g in starts.items()
+                           for k in by_span.get((name, p, tuple(face['outlet'])), ())]
+                if len(matches) == 1:
+                    k, g = matches[0]
+                    e = model.edges[k]
+                    if (k in model.edge_to_reducer_index and e.to_node.component_type == 'REDU'
+                            and e.from_node.component_type == 'PIPE' and k not in model.edge_to_rigid_index
+                            and k not in model.edge_to_bend_index and k not in model.edge_to_sif_index
+                            and k not in model.edge_to_restraint_index):
+                        anchors[k].append((proof, nodes, gone, [g] if g else []))
         if len(hits) != 1:
             continue
         k, gaskets = hits[0]
@@ -264,8 +326,16 @@ def _recover_spans(model, branches, lost, left, proofs):
                 (k in model.edge_to_rigid_index and base._rigid_weight_for_edge(e) != 0)):
             continue
         candidates[k].append((proof, nodes, gone, gaskets))
+    inserts = {k: rows[0][0] for k, rows in anchors.items() if len(rows) == 1 and k not in candidates}
+    added_faces = {}
+    if inserts:
+        model, old, new = _insert_boundaries(model, inserts)
+        candidates = {old[k]: rows for k, rows in candidates.items()}
+        for k, index in new.items():
+            candidates[index] = anchors[k]
+            added_faces[index] = dict(inserts[k]['boundary'], position=inserts[k]['end'])
     changes, assigned, restored, records = {}, set(), set(), []
-    for k, options in candidates.items():
+    for k, options in sorted(candidates.items()):
         if len(options) != 1:
             continue
         p, nodes, gone, gaskets = options[0]
@@ -278,7 +348,8 @@ def _recover_spans(model, branches, lost, left, proofs):
         records.append(dict(reference=p['reference'], branch=p['branch'], originalNode=p['nodeNumber'],
                             type=p['type'], stagedType=p['stagedType'], stagedOwner=p['owner'],
                             weight=p['weight'], fromNode=e.from_node.node_number, toNode=e.to_node.node_number,
-                            element=k + 1, gaskets=gaskets, dropped=bool(gone)))
+                            spanStart=e.from_node.position, spanEnd=e.to_node.position,
+                            element=k + 1, restoredBoundary=added_faces.get(k), gaskets=gaskets, dropped=bool(gone)))
     if changes:
         model = _with_elements(model, changes)
     return (model, [r for i, r in enumerate(lost) if i not in restored],

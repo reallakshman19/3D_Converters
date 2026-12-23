@@ -7,6 +7,6 @@ criticality: ENGINEERING_CRITICAL
 main_head_last_checked: e8d7338da39a52b5329cece7578d38fa9d943c65
 current_stage: DRAFT
 report_path: agents/PR531_xml-cii_workreport.md
-highest_risk: Staged FirstpassXML omits 230.6 kg. XML alone omits 1469.8 kg. Native import untested.
+highest_risk: Staged FirstpassXML omits 51.6 kg at four coincident components. XML alone omits 1469.8 kg. Native import untested.
 exact_next_action: node --test tests/xml-cii-v045-weight-custody.test.mjs
 native_pr_state_authority: https://github.com/reallakshman19/3D_Converters/pull/531

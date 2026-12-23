@@ -53,9 +53,21 @@ export function verifiedSpans(xml, text) {
     if (a.TYPE !== type && !instrument) continue;
     const start = xyz(a.APOS), end = xyz(a.LPOS);
     if (!same(start, row.position) || !valid(end) || same(start, end)) continue;
+    const next = rows[i+1], neighbor = refs.get(next?.reference);
+    const after = gasket(next, a.OWNER, refs, start, end, false);
+    let boundary;
+    if (type === 'FLAN' && after && i+2 === rows.length) {
+      boundary = { kind: 'terminal-gasket-face', reference: next.reference, number: Number(next.nodeNumber) };
+    } else if (type === 'FLAN' && next?.type === 'REDU' && next.endpoint === '2' &&
+        neighbor?.TYPE === 'REDU' && neighbor.OWNER === a.OWNER && same(end, xyz(neighbor.APOS)) &&
+        same(next.position, xyz(neighbor.LPOS)) && !same(end, next.position) && next.nodeNumber && Number(next.nodeNumber)>Number(nodeNumber)) {
+      // Allocate only a free integral ID in the gap. Coordinates come exclusively from the two parts.
+      boundary = { kind: 'reducer-inlet', reference: next.reference, outlet: next.position,
+        number: (Number(nodeNumber) + Number(next.nodeNumber))/2 };
+    }
     spans.push({ branch, reference, type, weight, nodeNumber, start, end, stagedType: a.TYPE, owner: a.OWNER,
       before: gasket(rows[i-1], a.OWNER, refs, start, end, true),
-      after: gasket(rows[i+1], a.OWNER, refs, start, end, false) });
+      after, boundary });
   }
   return spans;
 }

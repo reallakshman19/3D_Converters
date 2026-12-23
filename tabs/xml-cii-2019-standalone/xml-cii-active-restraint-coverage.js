@@ -63,10 +63,35 @@ function reconcileSource(source,plan,records,journal) {
     'Source-policy expectation checked against recorded XML; this does not establish engineering design acceptance.'};
 }
 
+// Geometric corroboration is review evidence only. It cannot establish
+// the restraint kind or turn a pipeline default into a staged instruction.
+function classifyUnqualified(sources,records) {
+  const xyz=p=>[p?.x,p?.y,p?.z];
+  const same=(p,q)=>p.length===3&&p.every((v,i)=>Number.isFinite(v)&&v===q[i]);
+  for(const row of sources) {
+    if(row.status!=='NO_QUALIFIED_KIND')continue;
+    const {REF,POS,OWNER}=row.fields, p=xyz(POS);
+    const valid=OWNER&&OWNER===row.branch&&p.every(Number.isFinite);
+    const peers=valid?sources.filter(s=>s.branch===OWNER&&s.fields.OWNER===OWNER&&
+      s.recordIds?.length&&s.status!=='NO_QUALIFIED_KIND'&&same(p,xyz(s.fields.POS))):[];
+    const unique=REF&&sources.filter(s=>s.fields.REF===REF).length===1;
+    const matches=valid&&unique?records.filter(r=>{
+      const t=r.originalTarget;
+      return r.source?.kind==='pipeline-stage'&&t?.componentRefNo===REF&&t.branch&&
+        (OWNER===t.branch||OWNER.startsWith(t.branch+'/'))&&
+        same(p,text(t.position).split(/\s+/).map(Number));
+    }):[];
+    row.review={classification:matches.length===1?'pipeline-location':peers.length?'coincident-group':'unresolved',
+      peerPaths:peers.map(s=>s.path),pipelineRecordIds:matches.map(r=>r.id),
+      reason:'No qualified support type. Location alone cannot authorize a restraint.'};
+  }
+}
+
 export function activeSourceCoverage(journal,records) {
   const census=journal.sourceCensus||inventoryActiveSourceSupports(journal.stagedJsonText);
   const plans=new Map((journal.sourceExpectations?.sources||[]).map(row=>[row.path,row]));
   const sources=census.sources.map(source=>reconcileSource(source,plans.get(source.path),records,journal));
+  classifyUnqualified(sources,records);
   const count=status=>sources.filter(row=>row.status===status).length;
   const accounted=new Set(['RECORDED_SOURCE','PRESENT_IN_ORIGINAL_XML','PRESENT_IN_RESOLVED_GROUP','EXCLUDED_BRANCH']);
   const failed=count('MISSING_RESTRAINT')+count('SOURCE_GAP_MISMATCH');

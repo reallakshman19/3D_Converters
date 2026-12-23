@@ -107,9 +107,11 @@ function renderArtifacts(parent, state, report) {
     }
     const omissions = state.result.diagnostics.omissions;
     if (omissions?.rows?.length) {
+      const points = omissions.rows.filter(row => row.pointReview).length;
       const count = omissions.rows.filter(row => row.review === 'Exact span for review').length;
       const guidance = omissions.rows.every(row => row.review === 'No staged JSON')
         ? ' Load matching staged JSON in JSON Trace to check for recoverable spans.'
+        : points ? ' Review ' + points + ' coincident components for point loads. No mass added for these.'
         : count ? ' Exact spans for review — ' + count + '.' : '';
       note.appendChild(createElement('div', `Omitted ${omissions.omittedKg} kg across ${omissions.rows.length} components.${guidance}`));
       const save = button('download-omitted-weights', 'Download omitted weights (JSON)');
@@ -250,7 +252,7 @@ function renderRunOptions(parent, stateRef, state, render) {
   coordsLabel.appendChild(coordsSelect);
   optGrid.append(coordsLabel, optionCheckbox('createEnrichedXml', 'Create enriched XML before CII', !!state.options?.createEnrichedXml, stateRef, render), optionCheckbox('kgToNewton', 'kg -> N weight conversion (x10)', state.options?.kgToNewton !== false, stateRef, render));
   if (actualSourceKind(state) === 'xml') optGrid.append(optionCheckbox('recoverVerifiedWeights',
-    'Recover rigid weights from verified staged spans (including adjacent gaskets)', state.options?.recoverVerifiedWeights !== false, stateRef, render));
+    'Recover rigid weights from verified staged spans (restore verified terminal gasket faces and reducer inlets)', state.options?.recoverVerifiedWeights !== false, stateRef, render));
   optCard.appendChild(optGrid);
 
   const topologyCard = createElement('div', '', 'model-converters-workflow-master-card');

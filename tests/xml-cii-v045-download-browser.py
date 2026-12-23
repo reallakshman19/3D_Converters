@@ -54,13 +54,22 @@ with sync_playwright() as p:
    with page.expect_download() as dl:
     page.locator('[data-action=download-weight-assignments]').click()
    evidence=json.loads(dl.value.path().read_bytes())
-   assert evidence['assignedKg']==1239.2 and len(evidence['rows'])==23
+   assert evidence['assignedKg']==1418.2 and len(evidence['rows'])==27
    assert all(row['verified'] for row in evidence['rows'])
    with page.expect_download() as dl:
     page.locator('[data-action=download-omitted-weights]').click()
    omitted=json.loads(dl.value.path().read_bytes())
-   assert omitted['omittedKg']==230.6 and len(omitted['rows'])==8
+   assert omitted['omittedKg']==51.6 and len(omitted['rows'])==4
    assert len({r['reference'] for r in evidence['rows']+omitted['rows']})==31
+   assert [(r['originalNode'],r['pointReview']['node']) for r in omitted['rows']]==[
+    ('2210',None),('1930',1930),('2120',2120),('2200',2200)]
+   assert all(not r['pointReview']['written'] for r in omitted['rows'])
+   assert omitted['rows'][0]['pointReview']['status']=='different-owner'
+   assert sum(r['weight'] for r in evidence['rows'] if r['restoredBoundary'])==179
+   reviews=page.evaluate('ref.current.result.restraintAudit.coverage.sources.filter(s=>s.review).map(s=>s.review)')
+   assert sum(r['classification']=='coincident-group' for r in reviews)==25
+   assert sum(r['classification']=='pipeline-location' for r in reviews)==6
+   assert page.evaluate('ref.current.result.restraintAudit.summary.provenanceGaps')==6
    assert page.evaluate('ref.current.result.restraintAudit.coverage.summary.failed')==0
    assert page.evaluate('ref.current.result.restraintAudit.summary.failed')==0
   if case=='disabled':

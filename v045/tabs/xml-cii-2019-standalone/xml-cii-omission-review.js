@@ -36,7 +36,7 @@ function review(row, refs, unavailable) {
   return { ...row, stagedEnd: end, review: status };
 }
 
-export function omissionReview(logs, lost, stagedText, sourceRows = []) {
+export function omissionReview(logs, lost, stagedText, sourceRows = [], assignments = []) {
   const rows = lost.map(row => ({ ...row, reason: 'removed-in-preparation' }));
   for (const line of logs) {
     if (typeof line === 'string' && line.startsWith('CII_OMISSION ')) rows.push(JSON.parse(line.slice(13)));
@@ -54,10 +54,22 @@ export function omissionReview(logs, lost, stagedText, sourceRows = []) {
     try { refs = indexReferences(stagedText, new Set(rows.map(row => row.reference))); }
     catch { unavailable = 'Unreadable staged JSON'; }
   }
+  const reviewed = rows.map(row => review(row, refs, unavailable));
+  for (const row of reviewed) {
+    if (row.review !== 'Coincident component ends') continue;
+    const nearby = assignments.filter(a => a.verified && a.branch === row.branch && same(a.spanEnd, row.position));
+    const owned = nearby.filter(a => a.stagedOwner && a.stagedOwner === row.stagedOwner);
+    const candidate = owned.length === 1 ? owned[0] : null;
+    row.pointReview = {
+      status: candidate ? 'same-owner-endpoint' : nearby.length && !owned.length ? 'different-owner' : 'unresolved',
+      node: candidate?.toNode ?? null, incomingElement: candidate?.element ?? null,
+      written: false, reason: 'No finite span. Confirm point load and attachment before analysis.'
+    };
+  }
   return {
     schema: 'cii-omissions/v1',
     notice: 'All listed masses are omitted. Check component ownership before assigning any load.',
     omittedKg: Number(rows.reduce((sum, row) => sum + row.weight, 0).toFixed(9)),
-    rows: rows.map(row => review(row, refs, unavailable)),
+    rows: reviewed,
   };
 }

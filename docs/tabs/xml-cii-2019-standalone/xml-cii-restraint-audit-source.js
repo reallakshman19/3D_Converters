@@ -160,6 +160,35 @@ export function restraintAuditTarget(record,{nativeXmlText,finalizedGeometry,par
   if(selected&&referenced(field(selected,'NodeNumber')))
     return {status:'BOUND',node:field(selected,'NodeNumber'),method:Array.isArray(ordinals)?'retained-source-ordinal':'original-node'};
   if(record.physicalPlacement)return connectedTarget(record,{finalizedGeometry},cache,referenced);
+  // Match the writer's bend-end rule or a branch start with the pointer
+  // on the incoming branch. Never select an owner by restraint values.
+  if(psi116 && record.after && !ordinals && target.componentType==='ATTA' && Number(target.nodeNumber)<0) {
+    const i=target.sourceNodeOrdinal, at=nodes[i], prev=nodes[i-1], bend=nodes[i-2];
+    const pos=point(target.position);
+    const exact=n=>n&&pos&&point(field(n,'Position'))?.every((x,k)=>x===pos[k]);
+    const id=n=>field(n,'NodeNumber'), kind=n=>field(n,'ComponentType');
+    if(exact(at)&&id(at)===target.nodeNumber&&kind(at)==='ATTA'&&exact(prev)) {
+      if(bend&&kind(prev)==='ELBO'&&field(prev,'Endpoint')==='2'&&Number(id(prev))<0&&
+          kind(bend)==='ELBO'&&Number(id(bend))>0&&
+          !nodes.some(n=>Number(id(n))>0&&coincident(target.position,field(n,'Position')))) {
+        const hits=parsed.elements.filter(e=>e.branch===target.branch&&e.to===id(bend)&&e.bendPointer>0&&
+          parsed.restraints.some(r=>r.node===id(bend)&&r.blockIndex===e.restraintPointer));
+        if(hits.length===1)return {status:'BOUND',node:id(bend),method:'bend-end-pointer',sourceNode:target.nodeNumber};
+      }
+      if(i===1&&kind(prev)==='BRAN'&&Number(id(prev))>0&&
+          parsed.elements.some(e=>e.branch===target.branch&&e.from===id(prev))) {
+        const owners=cache.branches.flatMap(b=>children(b,'Node').filter(n=>id(n)===id(prev))
+          .map(n=>({name:field(b,'Branchname'),node:n})));
+        const other=owners.filter(o=>o.name!==target.branch);
+        const incoming=parsed.elements.filter(e=>e.to===id(prev)&&e.restraintPointer>0&&
+          parsed.restraints.some(r=>r.node===id(prev)&&r.blockIndex===e.restraintPointer));
+        if(owners.length===2&&other.length===1&&kind(other[0].node)==='BRAN'&&exact(other[0].node)&&
+            incoming.length===1&&incoming[0].branch===other[0].name)
+          return {status:'BOUND',node:id(prev),method:'branch-start-incoming-pointer',
+            pointerBranch:other[0].name,sourceNode:target.nodeNumber};
+      }
+    }
+  }
   // A shared junction may retain its number from a different branch.
   // Prove exact position, a unique retained number and a pointer on the
   // original branch at an immediately adjacent source occurrence.

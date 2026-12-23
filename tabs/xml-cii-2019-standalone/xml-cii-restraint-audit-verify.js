@@ -64,7 +64,8 @@ function inspectRecord(record,context,cache) {
   }
   const expected=expectedValues(record,context.psi116);
   const slots=context.parsed.restraints.filter(r=>r.node===mapping.node&&r.typeCode===expected.typeCode);
-  const owned=slots.filter(r=>context.parsed.elements.some(e=>e.branch===record.target.branch&&
+  const ownerBranch=mapping.pointerBranch||record.target.branch;
+  const owned=slots.filter(r=>context.parsed.elements.some(e=>e.branch===ownerBranch&&
     [e.from,e.to].includes(r.node)&&e.restraintPointer===r.blockIndex));
   const qualified=record.physicalPlacement?owned.filter(r=>r.slotIndex===record.physicalPlacement.slotOrdinal):owned;
   const address=qualified.length===1?qualified[0]:null;
@@ -72,7 +73,7 @@ function inspectRecord(record,context,cache) {
   if(!address)return {...base,status:qualified.length?'DUPLICATE_SLOT':slots.length?'UNREFERENCED_SLOT':'MISSING_SLOT',
     observed:null,candidates:slots};
   const observed={...address,elements:context.parsed.elements.filter(e=>e.restraintPointer===address.blockIndex&&
-    e.branch===record.target.branch&&[e.from,e.to].includes(address.node)).map(e=>({index:e.index,from:e.from,to:e.to,branch:e.branch}))};
+    e.branch===ownerBranch&&[e.from,e.to].includes(address.node)).map(e=>({index:e.index,from:e.from,to:e.to,branch:e.branch}))};
   const mismatches=compare(expected,address);
   return {...base,status:mismatches.length?'VALUE_MISMATCH':'VERIFIED',mismatches,observed};
 }

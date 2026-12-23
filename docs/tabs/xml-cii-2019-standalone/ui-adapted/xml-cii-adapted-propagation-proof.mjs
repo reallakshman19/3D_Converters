@@ -85,7 +85,7 @@ export function parseCiiEngineeringFields(text) {
       wallThickness: Number(r2[0]), corrosion: Number(r2[2]),
       t1: Number(r2[3]), t2: Number(r2[4]), t3: Number(r2[5]),
       p1: Number(r4[0]), density: Number(r6[1]), rigidPointer,
-      restraintPointer: Number(pointers[3]),
+      bendPointer: Number(pointers[0]), restraintPointer: Number(pointers[3]),
       materialCode: misc[i / 15] ?? null,
     });
   }
