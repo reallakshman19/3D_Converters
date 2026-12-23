@@ -31,6 +31,27 @@ export function weightlessParts(nodes){
   });
 }
 
+/**
+ * The part ends the Run gives a weight to and the source does not, in source order; the review must list exactly these.
+ * From the source alone: an element runs from one node to the next. Gaskets are dropped, and so are ends without a
+ * number, unless the app numbers them (rigid types, or the first of a branch), and elements of 6 mm or less.
+ */
+export function partsWithoutWeight(nodes){
+  const types=['RIGID','FLAN','VALV','INST'],found=[];
+  let from=null;
+  nodes.forEach((node,index)=>{
+    const first=nodes[index-1]?.branch!==node.branch,typed=types.includes(node.type);
+    if(first)from=null;
+    if(node.type==='GASK'||!(node.number>0||typed||first))return;
+    const mm=from?Math.hypot(...node.position.map((value,axis)=>value-from.position[axis])):0;
+    if(from&&mm<=6)return;
+    from=node;
+    const rigid=node.rigid||typed&&(node.endpoint==='2'||node.number<0);
+    if(mm>0&&rigid&&!(node.kg>0))found.push(node.ref+'_'+node.endpoint);
+  });
+  return found;
+}
+
 /** Source weights that must reach the CII. GASK nodes are left out: the app drops them by a setting, on by default. */
 export function sourceWeightsKg(nodes){
   return nodes.filter(node=>node.rigid&&node.kg>0&&node.type!=='GASK').map(node=>node.kg);

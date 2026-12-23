@@ -21,7 +21,7 @@ test('AIV missing-data assumptions render through a dedicated responsive present
   assert.match(viewJs, /<th>Table<\/th><th>Row<\/th><th>Column<\/th><th>Assumed value<\/th><th>Profile field<\/th>/u);
 
   assert.match(qualificationCss, /vibration-aiv-assumptions\.css\?v=1/u);
-  assert.match(browserJs, /vibration-aiv-qualification\.css\?v=aiv-qualification-14/u);
+  assert.match(browserJs, /vibration-aiv-qualification\.css\?v=aiv-qualification-15/u);
 
   assert.match(css, /\.aivq-assumption-card\s*\{/u);
   assert.match(css, /\.aivq-assumption-grid\s*\{[\s\S]*?display:\s*grid;/u);

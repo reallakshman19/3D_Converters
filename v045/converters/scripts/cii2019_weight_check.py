@@ -9,6 +9,8 @@ the Owner's rules of 23 Dec 2026 for what was left out of the CII, or written tw
   3. olet: its weight is not written, because an olet is a point on the run pipe; the Run log names it;
   4. any other unmarked weight without its element is reported. Also listed: a weight the
      app itself matched to the plain pipe before a part (by the pipe's length); the part has its own weight.
+Also listed: a weight the app matched to a branch's first node, a connection without a weight in the source, when the
+part after it has its own weight (xml-cii-connection-weights.js has the same rule for a branch's last node).
 """
 from __future__ import annotations
 
@@ -21,6 +23,7 @@ from cii2019_weight_custody import (
     APP_KEY, BLIND_GAP_MM, LOST_KEY, SourceNode, _far_ends, _owners, apply_flange_rules, source_branches)
 
 OLET = "OLET"
+CONNECTION_KEY = "connectionWeightsMatchedByApp"  # on a branch's first node; the source gives it no weight, nobody chose it
 
 
 @dataclass(frozen=True)
@@ -188,6 +191,13 @@ def apply_unmarked_rules(branches: list[list[SourceNode]], model, added: set):
         left.extend((row, "missing") for row in blinds)
         lines.extend(said)
     return (_with_elements(model, changes) if changes else model), left, lines
+
+
+def _connections(left: list[tuple[SourceNode, str]], model, matched: set) -> list[SourceNode]:
+    """The app's own matches on a branch's first node, a connection (RIGID), where the element after it has its own kg."""
+    starts = {model.edges[k].from_node.source_index for k in model.edge_to_rigid_index if model.edges[k].to_node.weight > 0}
+    return [node for node, why in left if why == "missing" and node.kind == "RIGID" and node.endpoint == 1
+            and _key(node) in matched and node.index in starts]
 
 
 def _listed(rows) -> str:
@@ -389,6 +399,13 @@ def require_weights_on_their_elements(path, model, support_config: dict):
         print(f"CII_WEIGHT_NOT_IN_CII {len(guesses)} weight(s) the app matched to plain pipe before a part, "
               f"{sum(node.weight for node in guesses):.6g} kg in total, are left out: "
               f"{_listed((node.branch, node.number, node.weight) for node in guesses)}.")
+    matched = {(str(row["branch"]), str(row["nodeNumber"]), float(row["weight"])) for row in support_config.get(CONNECTION_KEY) or []}
+    connections = _connections(left, model, matched)
+    if connections:
+        print(f"CII_WEIGHT_NOT_IN_CII {len(connections)} weight(s) the app matched to a branch's start connection, "
+              f"{sum(node.weight for node in connections):.6g} kg in total, are left out; the source gives them no weight, and the "
+              f"part after each has its own: {_listed((node.branch, node.number, node.weight) for node in connections)}.")
+    left = [(node, why) for node, why in left if node not in connections]
     left += [(node, why) for node, why in unmarked if node not in guesses]
     left = [(node, why) for node, why in left if why != "start-only" or _key(node) not in added]
     lost = list(support_config.get(LOST_KEY) or [])

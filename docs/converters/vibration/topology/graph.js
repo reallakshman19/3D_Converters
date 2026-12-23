@@ -1,3 +1,5 @@
+import { alternateBipartiteRouteExists } from './graph-bipartite.js';
+import { GRAPH_INCONSISTENT_DETAILS, vibrationTopologyGraphIsConsistent as graphIsConsistent } from './graph-consistency.js';
 export const VIBRATION_TOPOLOGY_GRAPH_SCHEMA = 'VibrationTopologyGraph.v1';
 export const VIBRATION_TOPOLOGY_PATH_SCHEMA = 'VibrationTopologyPath.v1';
 
@@ -138,6 +140,7 @@ function reachableWithoutEdge(graph, sourceCanonicalId, assessmentCanonicalId, b
 
 function alternateRouteExists(graph, orderedCanonicalIds) {
   if (orderedCanonicalIds.length < 2) return false;
+  if (Array.isArray(graph.nodeBindings)) return alternateBipartiteRouteExists(graph, orderedCanonicalIds);
   const sourceCanonicalId = orderedCanonicalIds[0];
   const assessmentCanonicalId = orderedCanonicalIds.at(-1);
   for (let index = 0; index < orderedCanonicalIds.length - 1; index += 1) {
@@ -157,6 +160,9 @@ export function resolveVibrationTopologyPath(graphInput, input = {}) {
     return unresolved(graph, sourceCanonicalId, assessmentCanonicalId, 'IDENTITY_NOT_FOUND', {
       missingCanonicalIds: [sourceCanonicalId, assessmentCanonicalId].filter((id) => !elementById.has(id)),
     });
+  }
+  if (!graphIsConsistent(graph)) {
+    return unresolved(graph, sourceCanonicalId, assessmentCanonicalId, 'GRAPH_INCONSISTENT', GRAPH_INCONSISTENT_DETAILS);
   }
   if (sourceCanonicalId === assessmentCanonicalId) {
     return deepFreeze({

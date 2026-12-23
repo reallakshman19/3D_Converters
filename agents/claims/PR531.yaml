@@ -31,6 +31,7 @@ files:
     - tests/xml-cii-iso-draw-readback.mjs
     - tests/xml-cii-iso-elbows.test.mjs
     - tests/xml-cii-v045-download-browser.py
+    - tests/xml-cii-v045-connection-weights.test.mjs
     - tests/xml-cii-v045-unmarked-weights.test.py
     - tests/xml-cii-v045-weight-custody.test.mjs
     - tests/xml-cii-v045-weight-custody.test.py

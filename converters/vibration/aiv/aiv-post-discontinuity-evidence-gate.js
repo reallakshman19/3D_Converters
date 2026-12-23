@@ -7,6 +7,7 @@ import {
   AIV_LINE_AGGREGATION_RULE,
   AIV_LINE_AGGREGATION_RULE_ID,
 } from './aiv-line-aggregation.js';
+import { parseStrictFiniteNumber } from '../validation/strict-number.js';
 
 export const AIV_POST_DISCONTINUITY_EVIDENCE_GATE_SCHEMA = 'AivPostDiscontinuityEvidenceGate.v2';
 export const AIV_POST_DISCONTINUITY_GATE_STATUS = Object.freeze({
@@ -20,9 +21,9 @@ function deepFreeze(value) {
   return Object.freeze(value);
 }
 
+// Audit F04: strict parser; blank, booleans and arrays are not numbers.
 function numeric(value) {
-  const number = Number(value);
-  return Number.isFinite(number) ? number : null;
+  return parseStrictFiniteNumber(value);
 }
 
 export function buildAivPostDiscontinuityEvidenceGate({

@@ -67,7 +67,7 @@ test('complete named human-engineer reconciliation closes the source-review gate
   assert.equal(result.reconciliationComplete, true);
   assert.equal(result.reviewedTraceCount, 9);
   assert.equal(result.productionEquationAuthorized, false);
-  assert(result.remainingPromotionGates.includes('DIRECT_EXTRACT_PINNED_EI_EXAMPLES_PDF'));
+  assert(result.remainingPromotionGates.includes('RECONCILE_WORKED_EXAMPLES_DERIVED_REPORT_RESULT_SCOPE'));
   assert(result.remainingPromotionGates.includes('RECONCILE_D2_3_PUBLISHED_FLM1_ARITHMETIC'));
   assert(result.remainingPromotionGates.includes('INDEPENDENT_SONIC_SFF6_BENCHMARK'));
   assert(result.remainingPromotionGates.includes('INDEPENDENT_VIBRATION_ENGINEER_PROMOTION_REVIEW'));

@@ -677,7 +677,7 @@ export async function enrichXmlForCii2019(xmlTextVal, stagedJsonText, options = 
         stats.classMasterAnnotations = (stats.classMasterAnnotations || 0) + 1;
       }
       const manualRigidWeight = xmlCiiRigidWeightOverrideForNode(branchName, node, config, nodeIdx);
-      if (manualRigidWeight !== null) {
+      if (manualRigidWeight !== null && !weightSkips.has(branchName, node)) {
         xmlSetText(document, node, 'Weight', String(manualRigidWeight));
         stats.weightAnnotations += 1;
         diagnostics.push({ type: 'rigid-weight-manual-override', nodeNumber: xmlText(node, 'NodeNumber'), branchName, boreMm: branchBore, rating: branchRating, lengthMm, weight: manualRigidWeight });

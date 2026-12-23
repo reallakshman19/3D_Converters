@@ -198,3 +198,9 @@ Reproduce with node tests/xml-cii-iso-contact-readback.mjs followed by the PipeC
 | 5 | Native validation | Run 3 CAESAR II imports when available | 15% / 15 min |
 
 Check receiver section use first because a preserved wall field alone cannot establish the stiffness used in analysis.
+
+## Status • 23 December 2026 • Owner approved merge and validation
+
+The owner superseded the draft hold and set a 95% stopping point. Integrated current main c5807c00 while preserving both connection-weight and staged-weight logic. The new main test for source-given or unresolved start weights now checks for CII plus the precise node and weight warning. All three connection tests passed. Both CII buttons and UXML worked with verified staging and invalid optional configuration.
+
+The established recovery measure is assigned mass divided by eligible source mass. The staged baseline gives 1,418.2 / 1,469.8 kg (96.49%). The configured gasket removal excludes 22 gaskets (39.5 kg). Against all positive XML weights coverage is 93.96%. Four unassigned items remain warnings. Do not extrapolate mass recovery to solver accuracy or native import acceptance. Verify on the merged tree and stop optimization if the eligible metric holds.

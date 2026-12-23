@@ -1,7 +1,7 @@
+import { parseStrictFiniteNumber } from '../validation/strict-number.js';
+// Audit F04: strict parser; blank, booleans and arrays are not numbers.
 function finite(value) {
-  if (value === null || value === undefined || String(value).trim() === '') return null;
-  const number = Number(value);
-  return Number.isFinite(number) ? number : null;
+  return parseStrictFiniteNumber(value);
 }
 
 function clean(value) {

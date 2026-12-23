@@ -1,4 +1,5 @@
 import { aivEitMassFlowKgH, aivEitPressureBarAbsolute, aivEitTemperatureC, aivEitTrimReductionDb } from './aiv-eit-units.js';
+import { parseStrictFiniteNumber } from '../validation/strict-number.js';
 
 const DEVICE_LABEL = Object.freeze({
   RELIEF_VALVE: 'Relief',
@@ -8,8 +9,8 @@ const DEVICE_LABEL = Object.freeze({
 });
 
 function numberText(value) {
-  const n = Number(value);
-  if (!Number.isFinite(n)) throw new TypeError('AIV .eit export requires finite numerical result.');
+  const n = parseStrictFiniteNumber(value);
+  if (n === null) throw new TypeError('AIV .eit export requires finite numerical result.');
   return String(n);
 }
 

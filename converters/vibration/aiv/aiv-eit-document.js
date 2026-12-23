@@ -35,7 +35,8 @@ function lineRecord(assessmentResult, index, refs) {
     });
   });
   const trace = (refs.result.lineCaseSummaries ?? []).find((x) => x.caseId === assessmentResult.caseId && x.assessmentCanonicalIds?.includes(assessmentResult.assessmentCanonicalId));
-  const importedEvidence = [...refs.importedDetails.values()].find((item) => item.assessmentCanonicalId === assessmentResult.assessmentCanonicalId);
+  // Audit F11: imported evidence joins on assessment AND operating case.
+  const importedEvidence = evidenceByAssessmentCase(refs).get(akey(assessmentResult.assessmentCanonicalId, assessmentResult.caseId));
   const importedLine = importedEvidence ? refs.importedOriginal?.lines?.[importedEvidence.lineIndex] : null;
   const pwls = sourceIds.map((id) => refs.sourceResults.get(skey(id, assessmentResult.caseId))?.effectiveSourcePwlDb).filter(Number.isFinite);
   const lof = Number(assessmentResult.lof);
@@ -52,6 +53,8 @@ function lineRecord(assessmentResult, index, refs) {
     aivLineCaseCandidateAggregationBasis: trace?.aggregationBasis ?? null,
     aivLineCaseCandidateInventoryCompleteness: trace?.assessmentInventoryCompleteness ?? null,
     aivLineCaseCandidateAuthoritative: trace?.authoritativeForScreening === true,
+    aivConfiguredLineCaseTraceLof: importedLine?.aivConfiguredLineCaseTraceLof ?? null,
+    aivConfiguredLineCaseTraceAuthoritative: false,
     aivLegacyConfiguredLineCaseTraceLof: importedLine?.aivConfiguredLineCaseTraceLof ?? null,
     aivLegacyConfiguredLineCaseTraceAuthoritative: false,
   };
@@ -95,6 +98,19 @@ function evidenceByAssessment(refs) {
   const map = new Map();
   for (const item of refs.importedDetails.values()) {
     if (!map.has(item.assessmentCanonicalId)) map.set(item.assessmentCanonicalId, item);
+  }
+  return map;
+}
+
+function akey(assessmentCanonicalId, caseId) {
+  return JSON.stringify([assessmentCanonicalId, caseId]);
+}
+
+function evidenceByAssessmentCase(refs) {
+  const map = new Map();
+  for (const item of refs.importedDetails.values()) {
+    const key = akey(item.assessmentCanonicalId, item.caseId);
+    if (!map.has(key)) map.set(key, item);
   }
   return map;
 }
@@ -143,9 +159,9 @@ function mergeStreams(original, freshStreams, refs) {
 }
 
 function mergeLines(original, freshLines, refs) {
-  const byAssessment = evidenceByAssessment(refs);
+  const byAssessmentCase = evidenceByAssessmentCase(refs);
   for (const current of freshLines) {
-    const trace = byAssessment.get(current.aivAssessmentCanonicalId);
+    const trace = byAssessmentCase.get(akey(current.aivAssessmentCanonicalId, current.pnid));
     const prior = trace == null ? null : original[trace.lineIndex];
     if (!prior) throw new Error(`AIV_EIT_ROUND_TRIP_IDENTITY_CHANGED: no imported line maps to ${current.aivAssessmentCanonicalId}.`);
     const priorModules = moduleSet(prior);

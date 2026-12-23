@@ -2,6 +2,7 @@ import { listPipeSizes, listB313Materials, lookupPipeDimensions, resolveB313UiPr
 import { B313_PREFILL_CALC_IDS, listB313PrefillSelectors, resolveB313Prefill } from './b313-prefill.js';
 import {
   API_526_ORIFICES,
+  API_526_ORIFICE_SOURCE,
   GRE_FLANGE_PRESETS,
   NC3658_JOINT_PRESETS,
   listUg44Options,
@@ -182,7 +183,7 @@ function resolveReliefPrefill(id, { orificeLetter, nps, schedule }) {
     const areaKey = id === 'RELIEF.GAS.REACTION_FORCE' ? 'closedSystemFlowArea' : 'selectedOrificeArea';
     values[areaKey] = orf.areaIn2;
     inputUnits[areaKey] = 'in2';
-    fieldSources[areaKey] = `API 526 effective orifice area, letter ${orf.letter}`;
+    fieldSources[areaKey] = `API 526 effective orifice area, letter ${orf.letter} (${API_526_ORIFICE_SOURCE.document}; ${API_526_ORIFICE_SOURCE.url})`;
     notes.push(`API 526 Orifice ${orf.letter} (${orf.areaIn2} in²)`);
   }
   if (nps && schedule && id === 'RELIEF.GAS.REACTION_FORCE') {

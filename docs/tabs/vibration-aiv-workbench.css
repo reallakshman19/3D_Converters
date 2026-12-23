@@ -168,7 +168,7 @@
 .aiv-canvas-svg:active{cursor:grabbing}
 .aiv-canvas-detail-host{min-width:0;position:sticky;top:8px}
 .aiv-canvas-detail-placeholder{padding:18px;border:1px dashed #334155;border-radius:8px;color:#94a3b8}
-.aiv-canvas-node{cursor:move;outline:none}
+.aiv-canvas-node{cursor:move;outline:none;pointer-events:bounding-box}
 .aiv-canvas-node-shape{fill:#0f172a;stroke:#7dd3fc;stroke-width:2}
 .aiv-canvas-node.is-assessment .aiv-canvas-node-shape{stroke:#c4b5fd}
 .aiv-canvas-node.is-path .aiv-canvas-node-shape,.aiv-canvas-node.is-boundary .aiv-canvas-node-shape{stroke:#94a3b8}
@@ -184,7 +184,7 @@
 .aiv-canvas-status-glyph.is-assumption circle{stroke:#fbbf24}
 .aiv-canvas-relationship{cursor:pointer;outline:none}
 .aiv-canvas-relationship line{stroke:#38bdf8;stroke-width:2}
-.aiv-canvas-relationship>text{fill:#cbd5e1;font-size:9px}
+.aiv-canvas-relationship text,.aiv-canvas-relationship-label,.aiv-canvas-segment-label,.aiv-network-segment text{fill:#cbd5e1;font-size:9px}
 .aiv-canvas-relationship.is-inactive line{stroke:#64748b;stroke-dasharray:6 5}
 .aiv-canvas-node.is-selected .aiv-canvas-node-shape,.aiv-canvas-node:focus .aiv-canvas-node-shape{stroke-width:4}
 .aiv-canvas-relationship.is-selected line,.aiv-canvas-relationship:focus line{stroke-width:4}
@@ -279,3 +279,15 @@
   .aivq-authority{min-width:0}
   .aiv-canvas-badges{justify-content:flex-start}
 }
+.aiv-flare-network-svg{width:100%;min-height:360px;background:#08111f}
+.aiv-flare-network-svg .aiv-network-segment line{stroke:#64748b;stroke-width:4}
+.aiv-flare-network-svg .aiv-network-segment text{fill:#cbd5e1;font-size:10px}
+.aiv-flare-network-svg .aiv-network-segment.is-unresolved line{stroke:#f59e0b;stroke-dasharray:8 6}
+.aiv-flare-network-svg .aiv-network-node{cursor:move}
+.aiv-flare-network-svg .aiv-network-node .aiv-canvas-node-shape{fill:#0f172a;stroke:#7dd3fc;stroke-width:2}
+.aiv-flare-network-svg .aiv-network-node.is-assessment .aiv-canvas-node-shape{stroke:#c4b5fd}
+.aiv-flare-network-svg .aiv-network-node .aiv-canvas-node-detail{fill:none;stroke:#e2e8f0;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.aiv-flare-network-svg .aiv-network-node .aiv-canvas-node-glyph-text{fill:#e2e8f0;font-size:14px}
+.aiv-flare-network-svg .aiv-network-node-title{fill:#e5e7eb;font-size:11px;font-weight:700;stroke:none}
+.aiv-flare-network-svg .aiv-network-node-subtitle{fill:#94a3b8;font-size:9px;stroke:none}
+.aiv-flare-network-svg .aiv-network-node:focus,.aiv-flare-network-svg .aiv-network-segment:focus{outline:none;filter:drop-shadow(0 0 4px #38bdf8)}

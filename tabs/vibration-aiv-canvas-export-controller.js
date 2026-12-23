@@ -2,6 +2,7 @@ import { buildAivCanvasScreeningExportPackage } from '../converters/vibration/ai
 import { buildAivScreeningExportPackage } from '../converters/vibration/aiv/aiv-screening-export.js';
 import { renderAivCanvasControlIcon } from './vibration-aiv-canvas-presentation.js?v=20260816-aiv-canvas-spatial-1';
 import {
+  aivScreeningPackageCurrency,
   buildAivScreeningPackageInputFromState,
   isAivCurrentScreeningPackageState,
 } from './vibration-aiv-screening-package-state.js';
@@ -46,19 +47,19 @@ export function buildAivCanvasExportPayload(state, presentation = {}) {
     svgSnapshot: presentation.svgSnapshot,
   });
 }
-function downloadJson(payload) {
+function downloadJson(payload, stale) {
   const blob = new Blob([`${JSON.stringify(payload, null, 2)}\n`], { type: 'application/json;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
   anchor.href = url;
-  anchor.download = 'aiv-canvas-screening-package.json';
+  anchor.download = stale ? 'aiv-canvas-screening-package-STALE.json' : 'aiv-canvas-screening-package.json';
   anchor.hidden = true;
   document.body.appendChild(anchor);
   anchor.click();
   anchor.remove();
   URL.revokeObjectURL(url);
 }
-function syncControl(container, enabled) {
+function syncControl(container, currency) {
   let button = container.querySelector('[data-aiv-canvas-export="screening"]');
   if (!button) {
     const actions = container.querySelector('.aiv-canvas-head-actions');
@@ -70,18 +71,20 @@ function syncControl(container, enabled) {
     actions.appendChild(button);
   }
   button.dataset.aivCanvasIconOnly = 'true';
-  button.setAttribute('aria-label', 'Export canvas package');
-  button.title = 'Export canvas package';
+  const label = currency === 'STALE_RESULT' ? 'Export canvas package (stale result, historical)' : 'Export canvas package';
+  button.setAttribute('aria-label', label);
+  button.title = label;
+  button.dataset.aivCanvasExportCurrency = currency ?? 'NONE';
   button.style.cssText = 'width:32px;height:32px;padding:6px;display:inline-flex;align-items:center;justify-content:center';
   button.innerHTML = renderAivCanvasControlIcon('export');
-  button.disabled = !enabled;
+  button.disabled = !currency;
 }
 export function createAivCanvasExportController(container, {
   getState,
   getLayout,
 } = {}) {
   function sync() {
-    syncControl(container, isAivCurrentScreeningPackageState(getState?.()));
+    syncControl(container, aivScreeningPackageCurrency(getState?.()));
   }
   function click(event) {
     if (event.target?.closest?.('[data-aiv-canvas-export="screening"]') === null) return;
@@ -90,7 +93,7 @@ export function createAivCanvasExportController(container, {
       state,
       readAivCanvasPresentationSnapshot(container, getLayout?.()),
     );
-    if (payload) downloadJson(payload);
+    if (payload) downloadJson(payload, !isAivCurrentScreeningPackageState(state));
   }
   container.addEventListener('click', click);
   return Object.freeze({

@@ -4,7 +4,7 @@
  */
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {readSourceNodes,weightlessParts,sourceWeightsKg,ciiRigidWeights,weightsMissingFromCii}
+import {readSourceNodes,weightlessParts,partsWithoutWeight,sourceWeightsKg,ciiRigidWeights,weightsMissingFromCii}
   from './xml229-v045-weight-source.mjs';
 
 const EF05_XML='Benchmarks/EF-05-PRO.TEST.xml';
@@ -94,10 +94,10 @@ async function saveWeight(page,key,kg){
   await page.waitForFunction(()=>document.querySelector('[data-phase6-undo]')?.disabled===false,null,{timeout:30000});
 }
 
-function assertRowsMatchSource(rows,parts){
-  const listed=rows.map(row=>row.cells[2]),known=new Set(parts.map(part=>part.key));
+function assertRowsMatchSource(rows,parts,expected){
+  const listed=rows.map(row=>row.cells[2]);
   assert.equal(new Set(listed).size,listed.length,'a part is listed twice');
-  assert.deepEqual(listed.filter(key=>!known.has(key)),[],'listed parts that are not weightless in the source');
+  assert.deepEqual([...listed].sort(),[...expected].sort(),'the list is not exactly the parts without a weight in the source');
   const needed=parts.filter(part=>['FLAN','VALV'].includes(part.otherType)&&part.spanMm>6);
   assert.ok(needed.length>0);
   assert.deepEqual(needed.filter(part=>!listed.includes(part.key)&&!listed.includes(part.elementKey))
@@ -109,14 +109,14 @@ export async function checkMissingWeightReview(browser,record){
   const page=await browser.newPage({acceptDownloads:true}),errors=[];
   page.setDefaultTimeout(45000);
   page.on('pageerror',error=>errors.push(String(error)));
-  const parts=weightlessParts(readSourceNodes(await readFile(EF05_XML,'utf8')));
+  const nodes=readSourceNodes(await readFile(EF05_XML,'utf8')),parts=weightlessParts(nodes);
   const valve=parts.find(part=>part.otherType==='VALV'&&part.key===part.elementKey).key;
   const saved=review=>review.rows.filter(row=>row.status==='saved').map(row=>[row.cells[2],row.cells[9]]);
   await openSource(page,EF05_XML,41);
   const first=await recheckMissingWeights(page);
   assert.deepEqual(await page.locator('[data-phase6-ledger] th').allTextContents()
     .then(heads=>heads.map(head=>head.trim())),LEDGER_COLUMNS);
-  assertRowsMatchSource(first.rows,parts);
+  assertRowsMatchSource(first.rows,parts,partsWithoutWeight(nodes));
   assert.deepEqual(saved(first),[]);
   await typeWeight(page,valve,String(SAVED_KG));
   await page.locator('[data-mode-a-rigid-cancel]').first().click();

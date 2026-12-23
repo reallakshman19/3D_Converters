@@ -4,9 +4,9 @@ pr_or_wip: PR531
 branch: codex/cii-warning-download
 mission: Standalone CII and 3D Iso Draw UXML downloads with recoverable warnings
 criticality: ENGINEERING_CRITICAL
-main_head_last_checked: e8d7338da39a52b5329cece7578d38fa9d943c65
-current_stage: DRAFT
+main_head_last_checked: c5807c005d52bda67d1b751cd36c9f9492f3c410
+current_stage: MERGE_APPROVED
 report_path: agents/PR531_xml-cii_workreport.md
 highest_risk: 51.6 kg omitted, rigid contact approximation and solver use of elbow walls. Native CAESAR II untested.
-exact_next_action: Verify receiver stiffness treatment at four elbow section transitions.
+exact_next_action: Verify merged tree and stop at 95 percent of eligible non-gasket mass.
 native_pr_state_authority: https://github.com/reallakshman19/3D_Converters/pull/531
