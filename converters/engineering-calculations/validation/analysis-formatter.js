@@ -241,6 +241,18 @@ function thermowellAnalysis(o = {}, i = {}) {
   ];
 }
 
+function thermowellStressAnalysis(o = {}, i = {}) {
+  return [
+    step('Approximate natural frequency', 'fa = (1.875^2 / 2 pi) sqrt(E I / (m L^4)), Da = (A + B) / 2', o.naturalFrequencyApproxHz, 'Hz'),
+    step('Mounted natural frequency', 'fc = Hc x Hf x Ha,f x Ha,s x fa (factors entered)', o.naturalFrequencyMountedHz, 'Hz'),
+    step('Shedding frequency', 'fs = Ns V / B', o.sheddingFrequencyHz, 'Hz'),
+    step('Frequency ratio', 'fs / fc, below 0.4 to pass', o.frequencyRatio, ''),
+    step('Steady stress', 'Von Mises of pressure stresses and SD = GSP C_D q, against 1.5 S', `${fmtVal(o.vonMisesStressMPa)} / ${fmtVal(o.steadyStressLimitMPa)}`, 'MPa'),
+    step('Peak oscillating stress', 'Kt sqrt(S\'d^2 + Sl^2), against FT FE Sf', `${fmtVal(o.peakOscillatingStressMPa)} / ${fmtVal(o.fatigueStressLimitMPa)}`, 'MPa'),
+    step('Verdict', 'Frequency, steady, dynamic and pressure checks', i.verdict ?? '', ''),
+  ];
+}
+
 const ANALYZERS = Object.freeze({
   'PIPE.BRANCH.REINFORCEMENT': (o, i) => branchAnalysis(o, i),
   'PIPE.EXTERNAL_PRESSURE.CHECK': (o, i) => externalPressureAnalysis(o, i),
@@ -261,6 +273,7 @@ const ANALYZERS = Object.freeze({
   'VIB.MECHANICAL.EXCITATION': (o, i) => mechanicalAnalysis(o, i),
   'VIB.DEADLEG.PULSATION': (o, i) => deadlegAnalysis(o, i),
   'PIPE.THERMOWELL.SCOPE': (o, i) => thermowellAnalysis(o, i),
+  'PIPE.THERMOWELL.STRESS': (o, i) => thermowellStressAnalysis(o, i),
   ...pipeBoltWeightAnalyzers({ step, fmtVal }),
 });
 
