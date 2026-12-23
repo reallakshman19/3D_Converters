@@ -38,25 +38,22 @@ test('root and docs integration sources match', async () => {
   assert.match(renderPuA1Workspace(),/pu-a1-r10.html/);
 });
 
-// Each file in the app's start-up chain imports the next one with a ?v= cache key, and the docs mirror is
-// byte-identical. Later releases bump keys on individual edges, so the test checks every edge is versioned
-// rather than pinning one key across all six files.
+// Each file in the app's start-up chain imports the next one with the key of the release that last changed
+// that edge, and the docs mirror is byte-identical. Bump an entry here when a release re-versions its edge.
 const ENGINEERING_IMPORT_CHAIN = Object.freeze([
-  ['index.html', 'main-rhbg-fitguard.js'],
-  ['main-rhbg-fitguard.js', 'core/app.js'],
-  ['core/app.js', 'engineering-tabs-extension.js'],
-  ['core/engineering-tabs-extension.js', 'engineering-workspace-tab.js'],
-  ['tabs/engineering-workspace-tab.js', 'engineering-calculations-tab.js'],
+  ['index.html', 'main-rhbg-fitguard.js?v=20261214-pua1-r10-1'],
+  ['main-rhbg-fitguard.js', 'core/app.js?v=20261214-pua1-r10-1'],
+  ['core/app.js', 'engineering-tabs-extension.js?v=20261216-fea-handoff-1'],
+  ['core/engineering-tabs-extension.js', 'engineering-workspace-tab.js?v=20261214-pua1-r10-1'],
+  ['tabs/engineering-workspace-tab.js', 'engineering-calculations-tab.js?v=20261214-pua1-r10-1'],
 ]);
 test('versioned engineering import chain and docs mirror', async () => {
-  for (const [path, next] of ENGINEERING_IMPORT_CHAIN) {
+  for (const [path, required] of ENGINEERING_IMPORT_CHAIN) {
     const root = await readFile(new URL('../'+path,import.meta.url),'utf8');
     const docs = await readFile(new URL('../docs/'+path,import.meta.url),'utf8');
     assert.equal(root,docs,`${path} docs mirror differs`);
-    const escaped = next.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
-    assert.match(root,new RegExp(`${escaped}\\?v=[A-Za-z0-9._-]+`),`${path} must import ${next} with a cache key`);
+    assert.ok(root.includes(required),`${path} lacks ${required}`);
   }
   const leaf = 'tabs/engineering-calculations-tab.js';
   assert.equal(await readFile(new URL('../'+leaf,import.meta.url),'utf8'),await readFile(new URL('../docs/'+leaf,import.meta.url),'utf8'));
-  assert.match(await readFile(new URL('../index.html',import.meta.url),'utf8'),/main-rhbg-fitguard\.js\?v=20261214-pua1-r10-1/);
 });

@@ -8,7 +8,7 @@ Assignment: owner, 23 Dec 2026, "You take the failures". One cause: the PU-A1 de
 
 ## Fix
 - docs/converters/engineering-calculations/supports/pu-a1-r10.html copied byte for byte from the root file; hash pin updated to the root file's SHA-256 (dd3922e0…).
-- The chain test now checks every start-up edge imports the next file with a ?v= key, every file is byte-identical in docs/, and index.html still loads the 20261214-pua1-r10-1 release. scripts/build-github-pages-docs.mjs was not run.
+- The chain test now pins the key each start-up edge carries today (two edges were bumped on 14 and 16 Dec) and checks every file is byte-identical in docs/. scripts/build-github-pages-docs.mjs was not run.
 
 ## Results
 - node --test tests/engineering-pua1-workspace.test.mjs: PASS 5 of 5 (was 3 of 5). Both test files that touch PU-A1: PASS 13 of 13.
