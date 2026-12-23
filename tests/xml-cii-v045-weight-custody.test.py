@@ -142,9 +142,10 @@ for far_rigid in ("2", ""):
                     + node(39, 221, 29, far_rigid, "FLAN", "FL", 2) + node(50, 400))
     assert elements(cii) == [(10, 20, 100.0, None), (20, 39, 121.0, 29.0), (39, 50, 179.0, None)], elements(cii)
 
-# Zero weights and parts without the Rigid mark are not this check's business: written as before.
-done, cii = run(node(10, 0, 0, "2", "FLAN") + node(20, 100, 4, "", "OLET", endpoint=0) + node(30, 200, 0, "2", "RIGID"))
+# Zero weights are not this check's business: written as before.
+done, cii = run(node(10, 0, 0, "2", "FLAN") + node(20, 100) + node(30, 200, 0, "2", "RIGID"))
 assert elements(cii) == [(10, 20, 100.0, None), (20, 30, 100.0, 0.0)], elements(cii)
+# (tests/xml-cii-v045-unmarked-weights.test.py has the weights on parts without the Rigid mark.)
 
 # The source-lineage evidence follows the branch start: a new node (/B1) and one joined to another branch (/B3 on /B2's 60).
 sys.path[:0] = [str(ROOT / "v045"), str(ROOT / "v045/converters/scripts")]

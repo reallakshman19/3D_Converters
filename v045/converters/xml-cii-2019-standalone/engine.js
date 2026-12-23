@@ -21,6 +21,7 @@ const SCRIPT_FILE_NAMES = Object.freeze([
   'cii2019_hanger_miscel_control.py',
   'cii2019_reparse_proof.py', // R1 independent CII reparser for R4A bridge
   'cii2019_weight_custody.py', // every component weight on its own CII element, or no CII
+  'cii2019_weight_check.py', // the same for parts without the Rigid mark, and the refusal
   'uxml_tree.py', // E3: the engine's input tree built from the UXML document (--input-uxml)
 ]);
 

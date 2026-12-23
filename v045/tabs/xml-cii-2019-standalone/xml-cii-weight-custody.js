@@ -1,11 +1,11 @@
 // Component weights through step 10's preparation (Owner 22 Dec 2026): none may go missing before the CII engine.
-// A component weight is a node's positive Weight with Rigid 2. The short drop removes nodes on pieces of 6 mm or less,
-// and a weight on such a node went with it. First the Owner's 17 Nov flange rules are applied on the document (a
+// A component weight is a node's positive Weight. The short drop removes nodes on pieces of 6 mm or less, and a weight on
+// such a node went with it. Parts without the Rigid 2 mark count too (Owner 23 Dec 2026); an olet's is only listed. First the Owner's 17 Nov flange rules are applied on the document (a
 // recorded stage), as converters/scripts/xml_cii_weight_output_custody.py has them:
 //   - a blind flange's weight (a weighted RIGID at most 5 mm after the flange, the FBLI between) goes on the flange;
 //   - a flange weight at both flange ends is written once, on the flange's far end, which is then rigid.
 // Then the prepared XML is compared with the source: a weight that is gone is given to the CII engine, which makes no
-// CII and names it together with those it finds itself (cii2019_weight_custody.py). Gaskets the setting drops are only
+// CII and names it together with those it finds itself (cii2019_weight_check.py). Gaskets the setting drops are only
 // listed in the Run log. A weight the app adds itself (from its weight master, or typed in the review) is put on the node
 // its element ends at, which can be a component's start; those are named to the engine, so that only a weight the source
 // file gives at a component's start alone counts as misplaced.
@@ -16,6 +16,8 @@ export const LOST_WEIGHTS_KEY = 'weightsLostInPreparation';
 export const APP_WEIGHTS_KEY = 'startWeightsAddedByApp';
 const BLIND_GAP_MM = 5;
 const RULE = 'flange-weight';
+/** Types whose weight the engine sets to 0 anyway (NO_AUTO_WEIGHT_COMPONENT_TYPES in xml_to_cii2019_patched.py). */
+const NO_WEIGHT_TYPES = new Set(['TEE', 'REDU', 'REE', 'BEND', 'ELBO']);
 
 const value = (comp, key) => String(comp?.values?.[key]?.v ?? '').trim();
 const kgOf = (text) => Number(String(text).trim().replace(/\s*kg$/i, '')) || 0; // also with its unit ("0kg")
@@ -75,36 +77,40 @@ export function applyFlangeWeights(doc, settings) {
   return { uxml: step.uxml, delta: step.delta, moved };
 }
 
-/** Each weighted node of an XML text (rigid ones only, unless `any`): branch, component, end, node number and weight. */
+/** Each weighted node of an XML text (rigid ones only, unless `any`): branch, component, end, mark, node number, weight. */
 function weightedNodes(xmlText, any = false) {
   const doc = new DOMParser().parseFromString(String(xmlText || ''), 'application/xml');
   const read = (el, key) => [...el.childNodes].find((n) => n.nodeType === 1 && n.nodeName.replace(/^.*:/, '') === key)?.textContent?.trim() ?? '';
   return [...doc.getElementsByTagName('Branch')].flatMap((branch) => [...branch.childNodes]
     .filter((n) => n.nodeType === 1 && n.nodeName.replace(/^.*:/, '') === 'Node' && (any || read(n, 'Rigid') === '2') && kgOf(read(n, 'Weight')) > 0)
     .map((n) => ({ branch: read(branch, 'Branchname').split('|')[0], nodeNumber: read(n, 'NodeNumber'), type: read(n, 'ComponentType').toUpperCase(),
-      endpoint: read(n, 'Endpoint'), reference: read(n, 'ComponentRefNo').split('|')[0], weight: kgOf(read(n, 'Weight')) })));
+      rigid: read(n, 'Rigid') === '2', endpoint: read(n, 'Endpoint'), reference: read(n, 'ComponentRefNo').split('|')[0], weight: kgOf(read(n, 'Weight')) })));
 }
 
 /**
- * The weights in the XML texts before the preparation's steps that the prepared XML no longer has: {lost, gaskets}. A
+ * The weights in the XML texts before the preparation's steps (the source's first) that the prepared XML no longer has: {lost, gaskets, olets}. A
  * weight stays when its own node still has one, or when the component's other end has the same (the source gives it at
- * both ends). `moved`: the weights the flange rules put on their flange.
+ * both ends): for a marked weight a marked one, for an unmarked weight any. `moved`: the weights the flange rules put on
+ * their flange.
  */
 export function weightsGone(beforeTexts, afterText, moved = []) {
-  if (typeof DOMParser === 'undefined') return { lost: [], gaskets: [] };
+  if (typeof DOMParser === 'undefined') return { lost: [], gaskets: [], olets: [] };
   const component = (n) => JSON.stringify([n.branch, n.reference || n.nodeNumber]);
   const after = new Map();
-  for (const n of weightedNodes(afterText)) after.set(component(n), [...(after.get(component(n)) || []), n]);
+  for (const n of weightedNodes(afterText, true)) after.set(component(n), [...(after.get(component(n)) || []), n]);
   const placed = new Set(moved.map((m) => `${m.reference} ${m.weight}`));
   const gone = new Map();
-  for (const node of beforeTexts.flatMap((text) => weightedNodes(text))) {
-    const left = after.get(component(node)) || [];
+  // An unmarked weight counts only when the source file gives it: the app also matches weights to plain pipe before a part.
+  const weighted = beforeTexts.flatMap((text, i) => weightedNodes(text, true).filter((n) => n.rigid || (i === 0 && !NO_WEIGHT_TYPES.has(n.type))));
+  for (const node of weighted) {
+    const left = (after.get(component(node)) || []).filter((n) => n.rigid || !node.rigid);
     if (left.some((n) => n.endpoint === node.endpoint || n.weight === node.weight)) continue;
     if (placed.has(`${node.reference} ${node.weight}`)) continue;
     gone.set(JSON.stringify([component(node), node.endpoint]), node);
   }
   const rows = [...gone.values()];
-  return { lost: rows.filter((n) => n.type !== 'GASK'), gaskets: rows.filter((n) => n.type === 'GASK') };
+  const isOlet = (n) => n.type === 'OLET' && !n.rigid;
+  return { lost: rows.filter((n) => n.type !== 'GASK' && !isOlet(n)), gaskets: rows.filter((n) => n.type === 'GASK'), olets: rows.filter(isOlet) };
 }
 
 /**
@@ -113,19 +119,20 @@ export function weightsGone(beforeTexts, afterText, moved = []) {
  */
 export function startWeightsAddedByApp(sourceText, preparedText) {
   if (typeof DOMParser === 'undefined') return [];
-  const starts = (text, any) => weightedNodes(text, any).filter((n) => n.endpoint === '1');
-  const given = starts(sourceText, true);
+  const starts = (text) => weightedNodes(text, true).filter((n) => n.endpoint === '1');
+  const given = starts(sourceText);
   const same = (a, b) => a.branch === b.branch && a.weight === b.weight && (a.reference === b.reference || !a.reference || !b.reference);
   return starts(preparedText).filter((n) => !given.some((source) => same(source, n)));
 }
 
 const listed = (rows) => rows.map((n) => `${n.branch} node ${n.nodeNumber} (${n.weight} kg)`).join('; ');
 
-/** The Run log's lines: the flange rules that ran and the gasket weights the setting leaves out. */
-export function weightCustodyLog(moved, gaskets) {
+/** The Run log's lines: the flange rules that ran, and the gasket and olet weights that went with a short piece. */
+export function weightCustodyLog(moved, gaskets, olets = []) {
   return [
     ...moved.map((m) => `Component weights: ${m.rule} (Owner's rule of 17 Nov): ${m.weight} kg of node ${m.nodeNumber} is on the flange at node ${m.into}.`),
     ...(gaskets.length ? [`Component weights: ${gaskets.length} gasket weight(s) are not in the CII, because step 10 drops gaskets by its setting: ${listed(gaskets)}.`] : []),
+    ...(olets.length ? [`Component weights: ${olets.length} olet weight(s) are not in the CII, because an olet is a point on the run pipe: ${listed(olets)}.`] : []),
   ];
 }
 
