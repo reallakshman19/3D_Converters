@@ -40,8 +40,9 @@ function wellDrawing(v, units, stepped) {
   return `<rect x="${X0 - 18}" y="${CY - MAX_H}" width="18" height="${2 * MAX_H}" fill="#1e293b" stroke="${BORE}" stroke-width="1.5"/>
     <polygon points="${g.pts}" fill="#0f2a3d" stroke="${WELL}" stroke-width="2.4"/>
     <rect x="${X0}" y="${(CY - g.d).toFixed(1)}" width="${X1 - X0 - 6}" height="${(2 * g.d).toFixed(1)}" fill="#0b1220" stroke="${BORE}" stroke-width="1.2"/>
-    ${[0, 1, 2].map((i) => `<line x1="${X0 + 40 + i * 90}" y1="${CY + MAX_H + 12}" x2="${X0 + 90 + i * 90}" y2="${CY + MAX_H + 12}" stroke="${WELL}" stroke-width="2" marker-end="url(#arr-cyan)"/>`).join('')}
-    ${svgDimLine(X0, CY + MAX_H + 34, X1, CY + MAX_H + 34, `L = ${unit('insertionLengthMm')}`, { ly: CY + MAX_H + 54 })}
+    ${[0, 1, 2].map((i) => `<line x1="${X0 + 60 + i * 70}" y1="${CY + MAX_H + 4}" x2="${X0 + 60 + i * 70}" y2="${CY + MAX_H + 24}" stroke="${WELL}" stroke-width="2" marker-end="url(#arr-cyan)"/>`).join('')}
+    ${svgText(X0 + 222, CY + MAX_H + 22, 'flow across the well', { fill: WELL })}
+    ${svgDimLine(X0, CY + MAX_H + 40, X1, CY + MAX_H + 40, `L = ${unit('insertionLengthMm')}`, { ly: CY + MAX_H + 60 })}
     ${svgText(X0 - 22, CY - MAX_H - 8, `A = ${unit('rootDiameterMm')}`, { anchor: 'start' })}
     ${svgText(X1 - 10, CY - g.b - 10, `B = ${unit('tipDiameterMm')}`, { anchor: 'end' })}
     ${svgText(X0 + 60, CY + 5, `d = ${unit('boreDiameterMm')}`, { fill: BORE })}
