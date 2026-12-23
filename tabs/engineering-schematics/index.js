@@ -31,7 +31,7 @@ const RENDERERS = Object.freeze({
   'VIB.CAVITATION.FLASHING': (v, u, r) => renderCavitationSvg(v, u, r),
   'VIB.MECHANICAL.EXCITATION': (v, u, r) => renderMechanicalSvg(v, u, r),
   'VIB.DEADLEG.PULSATION': (v, u, r) => renderDeadlegSvg(v, u, r),
-  'VIB.THERMOWELL.SCOPE': (v, u, r) => renderThermowellSvg(v, u, r),
+  'PIPE.THERMOWELL.SCOPE': (v, u, r) => renderThermowellSvg(v, u, r),
   ...PIPE_BOLT_WEIGHT_RENDERERS,
 });
 

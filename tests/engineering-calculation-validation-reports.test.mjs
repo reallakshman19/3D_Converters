@@ -40,7 +40,7 @@ const EXPECTED_CASES = Object.freeze({
   'VIB.CAVITATION.FLASHING': 22,
   'VIB.MECHANICAL.EXCITATION': 18,
   'VIB.DEADLEG.PULSATION': 21,
-  'VIB.THERMOWELL.SCOPE': 15,
+  'PIPE.THERMOWELL.SCOPE': 15,
 });
 
 test('each finished calc listed has exactly one registered, runnable validation suite', () => {

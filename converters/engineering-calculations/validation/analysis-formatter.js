@@ -260,7 +260,7 @@ const ANALYZERS = Object.freeze({
   'VIB.CAVITATION.FLASHING': (o, i) => cavitationAnalysis(o, i),
   'VIB.MECHANICAL.EXCITATION': (o, i) => mechanicalAnalysis(o, i),
   'VIB.DEADLEG.PULSATION': (o, i) => deadlegAnalysis(o, i),
-  'VIB.THERMOWELL.SCOPE': (o, i) => thermowellAnalysis(o, i),
+  'PIPE.THERMOWELL.SCOPE': (o, i) => thermowellAnalysis(o, i),
   ...pipeBoltWeightAnalyzers({ step, fmtVal }),
 });
 

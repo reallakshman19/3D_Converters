@@ -1,4 +1,4 @@
-// Validation suite: thermowell geometry scope (VIB.THERMOWELL.SCOPE), ASME PTC 19.3 TW-2016 Tables 4-1-1 and 4-2-1
+// Validation suite: thermowell geometry scope (PIPE.THERMOWELL.SCOPE), ASME PTC 19.3 TW-2016 Tables 4-1-1 and 4-2-1
 // as published in WIKA IN 00.15 (08/2025) p. 8. No published worked example of a scope check was found, so the
 // PUBLISHED cases put a thermowell exactly on the published limits; HAND cases are worked from the same table.
 
@@ -58,8 +58,8 @@ function refusalCases() {
   ];
 }
 
-export const VIBRATION_THERMOWELL_VALIDATION_SUITE = Object.freeze({
-  calculationId: 'VIB.THERMOWELL.SCOPE',
+export const PIPE_THERMOWELL_VALIDATION_SUITE = Object.freeze({
+  calculationId: 'PIPE.THERMOWELL.SCOPE',
   title: 'Thermowell geometry scope (ASME PTC 19.3 TW-2016)',
   summary: 'Thermowells placed exactly on the published scope limits, hand cases inside and outside the scope, and refusals. The PTC 19.3 TW frequency, stress and pressure checks are not part of this calc.',
   fixtures: Object.freeze({}),

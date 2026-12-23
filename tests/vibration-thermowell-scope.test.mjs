@@ -40,13 +40,13 @@ test('above 609.6 mm the length passes only for a one-piece design, and is open 
 });
 
 test('the engine runs the scope only: the PTC 19.3 TW checks stay not evaluated', () => {
-  const r = calculateEngineering({ calculationId: 'VIB.THERMOWELL.SCOPE', inputs: base, inputUnits: {}, options: { qualificationMode: 'screening' } });
+  const r = calculateEngineering({ calculationId: 'PIPE.THERMOWELL.SCOPE', inputs: base, inputUnits: {}, options: { qualificationMode: 'screening' } });
   assert.equal(r.ok, true);
   const ptc = r.checks.filter((c) => c.id.startsWith('PTC_'));
   assert.equal(ptc.length, 4);
   assert.ok(ptc.every((c) => c.status === 'NOT_EVALUATED'));
   assert.equal(r.assessment.designAuthority, false);
-  const blank = calculateEngineering({ calculationId: 'VIB.THERMOWELL.SCOPE', inputs: { shankType: 'TAPERED' }, inputUnits: {}, options: { qualificationMode: 'screening' } });
+  const blank = calculateEngineering({ calculationId: 'PIPE.THERMOWELL.SCOPE', inputs: { shankType: 'TAPERED' }, inputUnits: {}, options: { qualificationMode: 'screening' } });
   assert.equal(blank.ok, false);
   assert.ok(blank.errors.every((e) => e.code === 'INPUT_REQUIRED'));
 });

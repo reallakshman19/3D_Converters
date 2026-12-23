@@ -10,7 +10,7 @@ import {
   evaluateThermowellScope,
 } from '../../vibration/thermowell/scope-ptc193.js';
 
-const ID = 'VIB.THERMOWELL.SCOPE';
+const ID = 'PIPE.THERMOWELL.SCOPE';
 const METHOD_REVISION = 'ptc193tw-2016-scope-v1';
 const REASONS = Object.freeze(['PTC_19_3_TW_SCOPE_FROM_PUBLIC_WIKA_IN_00_15', 'PTC_19_3_TW_CHECKS_NOT_RUN', 'NO_INPUT_DEFAULTS', 'DESIGN_AUTHORITY_FALSE']);
 const PTC_CHECKS = Object.freeze([
@@ -96,10 +96,10 @@ const inputs = Object.freeze([
 ]);
 
 const out = (key, label, quantity, canonicalUnit) => Object.freeze({ key, label, type: 'number', quantity, canonicalUnit });
-export const VIBRATION_THERMOWELL_ENGINEERING_CALCULATION_DEFINITION = Object.freeze({
+export const PIPE_THERMOWELL_ENGINEERING_CALCULATION_DEFINITION = Object.freeze({
   contractVersion: ENGINEERING_CALCULATION_CONTRACT_VERSION,
   id: ID,
-  family: 'VIB',
+  family: 'PIPE',
   name: 'Thermowell Geometry Scope (PTC 19.3 TW)',
   shortName: 'Thermowell Scope',
   methodRevision: METHOD_REVISION,
