@@ -39,7 +39,7 @@ jobs:
 
   real-browser-worker:
     name: R10 served real Chromium Worker original source parity
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4

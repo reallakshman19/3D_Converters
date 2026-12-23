@@ -1,0 +1,143 @@
+{
+  "schema": "EngineeringValidationRecordManifest.v1",
+  "calculationId": "VIB.SURGE.MOMENTUM",
+  "title": "Surge and momentum changes (EI AVIFF T2.8)",
+  "testedRevision": "9b2e2a93",
+  "status": "PASS",
+  "summary": {
+    "cases": 8,
+    "passedCases": 8,
+    "failedCases": 0,
+    "checks": 19,
+    "passedChecks": 19,
+    "byBasis": {
+      "PUBLISHED": {
+        "cases": 3,
+        "passed": 3,
+        "largestRelativeDeviation": 0.0021461993905521155
+      },
+      "ORACLE": {
+        "cases": 3,
+        "passed": 3,
+        "largestRelativeDeviation": 0
+      },
+      "HAND": {
+        "cases": 2,
+        "passed": 2,
+        "largestRelativeDeviation": 0
+      }
+    },
+    "largestRelativeDeviation": {
+      "caseId": "EI_D25_RELIEF_UPSTREAM",
+      "label": "Limit force Flim",
+      "deviation": -0.0021461993905521155
+    }
+  },
+  "sources": [
+    {
+      "id": "ei-examples",
+      "label": "EI AVIFF Guidelines 2nd edition, Appendix D.2.5 and D.4.2",
+      "detail": "Owner-supplied worked examples PDF, reallakshman19/Common at 1b31aeb9.",
+      "url": "https://github.com/reallakshman19/Common/tree/1b31aeb9c63bd075465ad696bb8c19cba471cfb6"
+    },
+    {
+      "id": "veridian-eit",
+      "label": "Energy-Institute-AVIFF---Worked-Examples.eit (Veridian)",
+      "detail": "Line results at full precision, git blob aaf3afe2.",
+      "url": "https://github.com/reallakshman19/Common/tree/1b31aeb9c63bd075465ad696bb8c19cba471cfb6"
+    },
+    {
+      "id": "hand-closed-form",
+      "label": "Closed-form hand cases",
+      "detail": "EI T2-8 liquid opening and T2.8.1 gas closure, computed in the suite file."
+    }
+  ],
+  "scope": {
+    "covered": [
+      "Dry gas rapid opening (T2-6)",
+      "Liquid closure (T2-7): wave speed, Joukowsky pressure, valve factor, Omega, Flim, closure-time LOF",
+      "Liquid opening (T2-8)",
+      "Dry gas closure (LOF 0)"
+    ],
+    "outOfScope": [
+      "EI D.4.2 prints Psurge 54084 Pa, Fmax 2.75 kN and LOF 0.70. That Psurge equals P1 x sqrt(|Omega|), not the T2-7 expression, which gives 4500 Pa, 0.23 kN and LOF 0.06 (as Veridian). Those three rows are not compared.",
+      "KS-PR-CAL-0090 cases from PR 494 wait until their values are read back from the workbook itself.",
+      "Detailed surge analysis (Lup over 100 m or Ptotal over design pressure returns LOF 1 and is out of this screening)."
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "EI_D25_RELIEF_UPSTREAM",
+      "label": "EI D.2.5: relief valve, 4\" sch 120 upstream of PSV",
+      "basis": "PUBLISHED",
+      "sourceId": "ei-examples",
+      "status": "PASS",
+      "record": "EI_D25_RELIEF_UPSTREAM.pdf",
+      "project": "EI_D25_RELIEF_UPSTREAM.project.json"
+    },
+    {
+      "caseId": "EI_D25_RELIEF_DOWNSTREAM",
+      "label": "EI D.2.5: relief valve, 6\" STD downstream of PSV",
+      "basis": "PUBLISHED",
+      "sourceId": "ei-examples",
+      "status": "PASS",
+      "record": "EI_D25_RELIEF_DOWNSTREAM.pdf",
+      "project": "EI_D25_RELIEF_DOWNSTREAM.project.json"
+    },
+    {
+      "caseId": "EI_D42_FCV1002_CLOSURE",
+      "label": "EI D.4.2: FCV1002 globe valve closure on the produced water line",
+      "basis": "PUBLISHED",
+      "sourceId": "ei-examples",
+      "status": "PASS",
+      "record": "EI_D42_FCV1002_CLOSURE.pdf",
+      "project": "EI_D42_FCV1002_CLOSURE.project.json"
+    },
+    {
+      "caseId": "VERIDIAN_LINE_7",
+      "label": "Veridian line 7: relief line upstream of PSV (dry gas opening)",
+      "basis": "ORACLE",
+      "sourceId": "veridian-eit",
+      "status": "PASS",
+      "record": "VERIDIAN_LINE_7.pdf",
+      "project": "VERIDIAN_LINE_7.project.json"
+    },
+    {
+      "caseId": "VERIDIAN_LINE_8",
+      "label": "Veridian line 8: relief line downstream of PSV (dry gas opening)",
+      "basis": "ORACLE",
+      "sourceId": "veridian-eit",
+      "status": "PASS",
+      "record": "VERIDIAN_LINE_8.pdf",
+      "project": "VERIDIAN_LINE_8.project.json"
+    },
+    {
+      "caseId": "VERIDIAN_LINE_12",
+      "label": "Veridian line 12: FCV1002 closure, produced water (liquid closure)",
+      "basis": "ORACLE",
+      "sourceId": "veridian-eit",
+      "status": "PASS",
+      "record": "VERIDIAN_LINE_12.pdf",
+      "project": "VERIDIAN_LINE_12.project.json"
+    },
+    {
+      "caseId": "HAND_LIQUID_OPENING",
+      "label": "Hand case: liquid valve opening, 10 kg/s across 4 bar",
+      "basis": "HAND",
+      "sourceId": "hand-closed-form",
+      "status": "PASS",
+      "record": "HAND_LIQUID_OPENING.pdf",
+      "project": "HAND_LIQUID_OPENING.project.json"
+    },
+    {
+      "caseId": "HAND_DRY_GAS_CLOSURE",
+      "label": "Hand case: dry gas valve closure (EI T2.8.1: LOF 0)",
+      "basis": "HAND",
+      "sourceId": "hand-closed-form",
+      "status": "PASS",
+      "record": "HAND_DRY_GAS_CLOSURE.pdf",
+      "project": "HAND_DRY_GAS_CLOSURE.project.json"
+    }
+  ],
+  "designAuthority": false
+}

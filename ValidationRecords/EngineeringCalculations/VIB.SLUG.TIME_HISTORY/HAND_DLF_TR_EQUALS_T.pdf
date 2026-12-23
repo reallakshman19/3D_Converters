@@ -1,0 +1,1108 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title (VIB.SLUG.TIME_HISTORY HAND_DLF_TR_EQUALS_T validation record) /Producer (3D_Converters validation records) >>
+endobj
+6 0 obj
+<< /Length 5457 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+346.93 817.89 Td
+(VIB.SLUG.TIME_HISTORY | HAND_DLF_TR_EQUALS_T) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(01 Inputs \227 Hand case: ramped step, tr = 1 T \(Biggs closed form\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 8153c232) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 1) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 732.84 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 738.39 Td
+(Item) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+134 738.39 Td
+(Record) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 732.84 m 555.28 732.84 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 721.34 Td
+(Calculation) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 721.34 Td
+(Slug loads at bends \(VIB.SLUG.TIME_HISTORY\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 715.79 m 555.28 715.79 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 704.29 Td
+(Case) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 704.29 Td
+(HAND_DLF_TR_EQUALS_T \227 Hand case: ramped step, tr = 1 T \(Biggs closed form\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 698.74 m 555.28 698.74 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 687.24 Td
+(Basis) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 687.24 Td
+(Hand calculation) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 681.69 m 555.28 681.69 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 670.19 Td
+(Source) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 670.19 Td
+(Closed-form hand cases \227 Biggs \(1964\) ramped-step DLF, momentum on a 180 deg bend, and refusals,) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 659.14 Td
+(computed in the suite file.) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 653.59 m 555.28 653.59 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 642.09 Td
+(Status) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 642.09 Td
+(PASS \267 1 of 1 checks match) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 636.54 m 555.28 636.54 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 613.54 Td
+(Inputs as entered and as the engine uses them) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 588.79 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 594.34 Td
+(Field) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+234 594.34 Td
+(As entered) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+394 594.34 Td
+(Canonical \(SI\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 588.79 m 555.28 588.79 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 577.29 Td
+(Method \(mode\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 577.29 Td
+(TRAVELING_WAVE_THA) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 577.29 Td
+(TRAVELING_WAVE_THA) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 571.74 m 555.28 571.74 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 560.24 Td
+(Slug velocity at the base size V) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 549.19 Td
+(\(initialSlugVelocityMS\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 560.24 Td
+(86.9 m/s) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 560.24 Td
+(86.9 m/s) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 543.64 m 555.28 543.64 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 532.14 Td
+(Base pipe outside diameter) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 521.09 Td
+(\(baseOutsideDiameterMm\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 532.14 Td
+(219.1 mm) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 532.14 Td
+(219.1 mm) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 515.54 m 555.28 515.54 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 504.04 Td
+(Base pipe wall thickness) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 492.99 Td
+(\(baseWallThicknessMm\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 504.04 Td
+(8.18 mm) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 504.04 Td
+(8.18 mm) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 487.44 m 555.28 487.44 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 475.94 Td
+(Slug density \(slugDensityKgM3\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 475.94 Td
+(33.3 kg/m3) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 475.94 Td
+(33.3 kg/m3) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 470.39 m 555.28 470.39 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 458.89 Td
+(Slug length at the base size L \(slugLengthM\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 458.89 Td
+(100 m) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 458.89 Td
+(100 m) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 453.34 m 555.28 453.34 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 441.84 Td
+(Bends in flow order \(bends\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 441.84 Td
+(1 items: bend ? \(90 deg\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 441.84 Td
+(1 items: bend ? \(90 deg\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 436.29 m 555.28 436.29 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 424.79 Td
+(Natural frequency of the span at the bend) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 413.74 Td
+(\(optional\) \(naturalFrequencyHz\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 424.79 Td
+(181.384453 Hz) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 424.79 Td
+(181.384453 Hz) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 408.19 m 555.28 408.19 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 396.69 Td
+(Damping ratio \(needed with a natural frequency\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 385.64 Td
+(\(dampingRatio\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 396.69 Td
+(0) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 396.69 Td
+(0) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 380.09 m 555.28 380.09 l S
+Q
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 1349 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+346.93 817.89 Td
+(VIB.SLUG.TIME_HISTORY | HAND_DLF_TR_EQUALS_T) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(01 Inputs \227 Hand case: ramped step, tr = 1 T \(Biggs closed form\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 8153c232) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 2) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 734.89 Td
+(Illustration \(drawn from these inputs\)) Tj
+ET
+q
+1 1 1 rg
+0.58 0.64 0.72 RG
+1.43 w
+41.91 433.29 511.46 291.99 re B
+Q
+q
+0.28 0.33 0.41 RG
+1.43 w
+106.8 498.18 m 517.11 498.18 l S
+Q
+q
+0.28 0.33 0.41 RG
+1.43 w
+106.8 498.18 m 106.8 669.94 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F2 13.36 Tf
+490.61 477.18 Td
+(time) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F2 13.36 Tf
+99.16 675.66 Td
+(force) Tj
+ET
+q
+0.71 0.33 0.04 RG
+1.91 w
+116.34 498.18 m 118.25 660.39 l 505.66 660.39 l 507.57 498.18 l S
+Q
+BT
+0.71 0.33 0.04 rg
+/F2 13.36 Tf
+357.27 668.03 Td
+(1 bends, largest 11.48 kN) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F2 13.36 Tf
+116.34 477.18 Td
+(0 ms) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F2 13.36 Tf
+386.57 477.18 Td
+(1156.26 ms) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 3164 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+346.93 817.89 Td
+(VIB.SLUG.TIME_HISTORY | HAND_DLF_TR_EQUALS_T) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(02 Calculation \227 Hand case: ramped step, tr = 1 T \(Biggs closed form\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 8153c232) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 3) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9.5 Tf
+40 740.39 Td
+(Bend forces and load timing for a travelling slug against the Slugflow Rev A workbook, a single elbow against the ITHACA) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9.5 Tf
+40 727.57 Td
+(workbook, and the dynamic load factor against the closed-form ramp response.) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 705.24 Td
+(Calculation steps and intermediate values from the app) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 680.49 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 686.04 Td
+(Step or quantity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+214 686.04 Td
+(Formula) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+424 686.04 Td
+(App value) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 680.49 m 555.28 680.49 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 668.99 Td
+(Bend force W \(bend 1\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 668.99 Td
+(W = 2 rho A v^2 sin\(theta/2\); v and L follow continuity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 657.94 Td
+(at each size) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 668.99 Td
+(11480.678357 N) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 652.39 m 555.28 652.39 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 640.89 Td
+(Ramp / full-load time \(bend 1\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 640.89 Td
+(ramp = arc / v; full = L / v - ramp \(0 if negative\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 640.89 Td
+(5.513152 / 1145.234835 ms) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 635.34 m 555.28 635.34 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 623.84 Td
+(Largest bend force / load train length) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 623.84 Td
+(1 bends; next bend starts after the straight between) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 612.79 Td
+(tangents / v) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 623.84 Td
+(11.480678 kN / 1156.261138 ms) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 607.24 m 555.28 607.24 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 595.74 Td
+(Dynamic load factor) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 595.74 Td
+(SDOF response to the trapezoid, governing bend 1) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 595.74 Td
+(1 \(td/Tn 209.727794\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 590.19 m 555.28 590.19 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 567.19 Td
+(Tolerances) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+40 550.49 Td
+(Workbook: half a unit where it shows whole numbers, 1e-9 for the 6-decimal components, 0.02 kN for ITHACA \(pi 3.142 and 2) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+40 538.34 Td
+(decimals\). DLF: 1e-4 \(sampled response\). Hand forces: 1e-12.) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 3748 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+346.93 817.89 Td
+(VIB.SLUG.TIME_HISTORY | HAND_DLF_TR_EQUALS_T) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(03 Results \227 Hand case: ramped step, tr = 1 T \(Biggs closed form\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 8153c232) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 4) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F2 10 Tf
+40 739.89 Td
+(1 of 1 checks match the independent source. Case status: PASS.) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 715.34 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 720.89 Td
+(Quantity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+194 720.89 Td
+(Unit) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+234 720.89 Td
+(Source value) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+304 720.89 Td
+(App value) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+374 720.89 Td
+(Difference) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+432 720.89 Td
+(Tolerance) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+482 720.89 Td
+(Status) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 715.34 m 555.28 715.34 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 703.84 Td
+(DLF = 1 + |sin\(pi tr/T\)| / \(pi tr/T\) \(The) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 692.79 Td
+(response is sampled; 1e-4 covers the) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 681.74 Td
+(sampling.\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 703.84 Td
+() Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 703.84 Td
+(1) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 703.84 Td
+(1) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 703.84 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 703.84 Td
+(\261 0.01 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 703.84 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 676.19 m 555.28 676.19 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 653.19 Td
+(Covered by this calculation) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 636.49 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 636.49 Td
+(Bend force 2 rho A v^2 sin\(theta/2\) and its two components) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 624.34 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 624.34 Td
+(Ramp, plateau and start/end times along 7 bends) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 612.19 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 612.19 Td
+(Short slug \(plateau shorter than the ramp\)) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 600.04 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 600.04 Td
+(Single elbow Fx, Fy) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 587.89 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 587.89 Td
+(Dynamic load factor for a ramped load) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 575.74 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 575.74 Td
+(Refusals for missing engineering inputs) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 553.59 Td
+(Not covered) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 536.89 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 536.89 Td
+(Slug length, density and velocity: these come from a multiphase flow study, not from this calc.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 524.74 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 524.74 Td
+(Stresses: the force table goes into the piping time-history model.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 512.59 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 512.59 Td
+(The workbook files themselves: values were transcribed in PR 494 and checked by hand here.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 8.5 Tf
+40 496.94 Td
+(This record compares the app with an independent source. It does not establish design approval or code compliance.) Tj
+ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000135 00000 n 
+0000000232 00000 n 
+0000000334 00000 n 
+0000000470 00000 n 
+0000005979 00000 n 
+0000006121 00000 n 
+0000007522 00000 n 
+0000007664 00000 n 
+0000010881 00000 n 
+0000011025 00000 n 
+0000014826 00000 n 
+trailer
+<< /Size 14 /Root 1 0 R /Info 5 0 R >>
+startxref
+14970
+%%EOF

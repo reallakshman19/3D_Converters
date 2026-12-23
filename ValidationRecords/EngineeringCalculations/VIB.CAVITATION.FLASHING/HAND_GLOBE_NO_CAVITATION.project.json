@@ -1,0 +1,62 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.CAVITATION.FLASHING",
+  "caseId": "HAND_GLOBE_NO_CAVITATION",
+  "label": "Hand: globe valve, 10 to 6 bara, Pv 0.5 bara",
+  "basis": "HAND",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd Ed. (2008), Flowchart T2-9 and the typical FL table, printed p. 69",
+    "detail": "Method source. Expected values are worked by hand from it; EI prints no T2.9 example.",
+    "url": null
+  },
+  "note": "delta = 0.9^2 (10 - 0.96 x 0.5) bar = 7.7112 bar; ratio = 4 / 7.7112 = 0.5187 < 1: LOF 0",
+  "request": {
+    "inputs": {
+      "discontinuityType": "VALVE",
+      "vapourPressureBasis": "ENTERED",
+      "vapourPressurePa": 0.5,
+      "upstreamPressurePa": 10,
+      "downstreamPressurePa": 6,
+      "valveType": "GLOBE"
+    },
+    "inputUnits": {
+      "vapourPressurePa": "bara",
+      "upstreamPressurePa": "bara",
+      "downstreamPressurePa": "bara"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "FL used",
+      "unit": "",
+      "value": 0.9,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Critical pressure drop delta",
+      "unit": "Pa",
+      "value": 771120,
+      "tolerance": 1e-11,
+      "note": ""
+    },
+    {
+      "quantity": "Drop ratio (P1 - P2) / delta",
+      "unit": "",
+      "value": 0.518726008922,
+      "tolerance": 1e-11,
+      "note": ""
+    },
+    {
+      "quantity": "Main line LOF",
+      "unit": "",
+      "value": 0,
+      "tolerance": 1e-12,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "be34515a",
+  "designAuthority": false
+}

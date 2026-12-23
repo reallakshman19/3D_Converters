@@ -1,0 +1,1495 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title (PIPE.EXTERNAL_PRESSURE.CHECK WB_NPS24_AR validation record) /Producer (3D_Converters validation records) >>
+endobj
+6 0 obj
+<< /Length 6948 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+349.14 817.89 Td
+(PIPE.EXTERNAL_PRESSURE.CHECK | WB_NPS24_AR) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(01 Inputs \227 Workbook column: NPS 24 \(9.53 mm wall\), Do/t 73.2) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 1) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 732.84 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 738.39 Td
+(Item) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+134 738.39 Td
+(Record) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 732.84 m 555.28 732.84 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 721.34 Td
+(Calculation) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 721.34 Td
+(External pressure \(ASME VIII Div 1 UG-28\) \(PIPE.EXTERNAL_PRESSURE.CHECK\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 715.79 m 555.28 715.79 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 704.29 Td
+(Case) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 704.29 Td
+(WB_NPS24_AR \227 Workbook column: NPS 24 \(9.53 mm wall\), Do/t 73.2) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 698.74 m 555.28 698.74 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 687.24 Td
+(Basis) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 687.24 Td
+(Independent workbook) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 681.69 m 555.28 681.69 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 670.19 Td
+(Source) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 670.19 Td
+(CRF-4-1 External Pressure Calculation to ASME VIII Div1 \(13 columns\) \227 Extended calc2/External Pressure) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 659.14 Td
+(Calculation to ASME VIII Div1.xls, A333 Gr 6 at 180 \260C, A and B read by hand in the workbook.) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 653.59 m 555.28 653.59 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 642.09 Td
+(Status) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 642.09 Td
+(PASS \267 5 of 5 checks match) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 636.54 m 555.28 636.54 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 8.5 Tf
+40 620.04 Td
+(Note: Workbook A and B entered as read in the workbook.) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 598.06 Td
+(Inputs as entered and as the engine uses them) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 573.32 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 578.87 Td
+(Field) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+234 578.87 Td
+(As entered) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+394 578.87 Td
+(Canonical \(SI\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 573.32 m 555.28 573.32 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 561.82 Td
+(Outside diameter \(Do\) \(outsideDiameter\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 561.82 Td
+(610 mm) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 561.82 Td
+(610 mm) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 556.27 m 555.28 556.27 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 544.77 Td
+(Nominal wall thickness \(nominalThickness\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 544.77 Td
+(9.53 mm) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 544.77 Td
+(9.53 mm) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 539.21 m 555.28 539.21 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 527.71 Td
+(Mill under-tolerance \(percent\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 516.67 Td
+(\(millTolerancePercent\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 527.71 Td
+(12.5) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 527.71 Td
+(12.5) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 511.11 m 555.28 511.11 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 499.61 Td
+(Corrosion allowance \(c\) \(corrosionAllowance\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 499.61 Td
+(0 mm) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 499.61 Td
+(0 mm) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 494.06 m 555.28 494.06 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 482.56 Td
+(Design length between lines of support \(L,) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 471.51 Td
+(UG-28\(b\)\) \(unsupportedLength\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 482.56 Td
+(30500 mm) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 482.56 Td
+(30500 mm) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 465.96 m 555.28 465.96 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 454.46 Td
+(Young's modulus at design temperature \(E\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 443.41 Td
+(\(elasticModulus\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 454.46 Td
+(192805 MPa) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 454.46 Td
+(192805 MPa) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 437.86 m 555.28 437.86 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 426.36 Td
+(Allowable stress at design temperature) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 415.31 Td
+(\(allowableStress\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 426.36 Td
+(137.93 MPa) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 426.36 Td
+(137.93 MPa) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 409.76 m 555.28 409.76 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 398.26 Td
+(Yield stress at design temperature \(yieldStress\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 398.26 Td
+(209.49 MPa) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 398.26 Td
+(209.49 MPa) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 392.71 m 555.28 392.71 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 381.21 Td
+(Factor A source \(Fig. G\) \(factorAMethod\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 381.21 Td
+(ENTERED_FIG_G) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 381.21 Td
+(ENTERED_FIG_G) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 375.66 m 555.28 375.66 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 364.16 Td
+(Factor A \(from Fig. G\) \(factorA\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 364.16 Td
+(0.000135) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 364.16 Td
+(0.000135) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 358.61 m 555.28 358.61 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 347.11 Td
+(Factor B source \(material chart\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 336.06 Td
+(\(factorBMethod\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 347.11 Td
+(ENTERED_MATERIAL_CHART) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 347.11 Td
+(ENTERED_MATERIAL_CHART) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 330.51 m 555.28 330.51 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 319.01 Td
+(Design external pressure \(outside minus inside\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 307.96 Td
+(\(designExternalPressure\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 319.01 Td
+(0.1 MPa) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 319.01 Td
+(0.1 MPa) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 302.41 m 555.28 302.41 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 290.91 Td
+(Factor B \(from the material chart\) \(factorB\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 290.91 Td
+(14.482785 MPa) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 290.91 Td
+(14.482785 MPa) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 285.36 m 555.28 285.36 l S
+Q
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 2961 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+349.14 817.89 Td
+(PIPE.EXTERNAL_PRESSURE.CHECK | WB_NPS24_AR) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(01 Inputs \227 Workbook column: NPS 24 \(9.53 mm wall\), Do/t 73.2) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 2) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 734.89 Td
+(Illustration \(drawn from these inputs\)) Tj
+ET
+q
+1 1 1 rg
+0.58 0.64 0.72 RG
+1.43 w
+41.91 433.29 511.46 291.99 re B
+Q
+q
+0.89 0.91 0.94 rg
+0.01 0.41 0.63 RG
+2.1 w
+149.74 524.89 295.81 93.51 re B
+Q
+q
+1 1 1 rg
+0.01 0.41 0.63 RG
+1.24 w
+149.74 537.3 295.81 68.7 re B
+Q
+q
+0.28 0.33 0.41 RG
+1.91 w
+149.74 631.77 m 149.74 511.54 l S
+Q
+q
+0.28 0.33 0.41 RG
+1.91 w
+445.54 631.77 m 445.54 511.54 l S
+Q
+q
+0.71 0.33 0.04 RG
+1.91 w
+178.36 662.3 m 178.36 620.32 l S
+Q
+q
+0.71 0.33 0.04 rg
+0.75 w
+178.36 620.32 m 175.46 626.33 l 181.27 626.33 l f
+Q
+q
+0.71 0.33 0.04 RG
+1.91 w
+178.36 481 m 178.36 522.99 l S
+Q
+q
+0.71 0.33 0.04 rg
+0.75 w
+178.36 522.99 m 181.27 516.97 l 175.46 516.97 l f
+Q
+q
+0.71 0.33 0.04 RG
+1.91 w
+249.93 662.3 m 249.93 620.32 l S
+Q
+q
+0.71 0.33 0.04 rg
+0.75 w
+249.93 620.32 m 247.02 626.33 l 252.83 626.33 l f
+Q
+q
+0.71 0.33 0.04 RG
+1.91 w
+249.93 481 m 249.93 522.99 l S
+Q
+q
+0.71 0.33 0.04 rg
+0.75 w
+249.93 522.99 m 252.83 516.97 l 247.02 516.97 l f
+Q
+q
+0.71 0.33 0.04 RG
+1.91 w
+321.5 662.3 m 321.5 620.32 l S
+Q
+q
+0.71 0.33 0.04 rg
+0.75 w
+321.5 620.32 m 318.59 626.33 l 324.4 626.33 l f
+Q
+q
+0.71 0.33 0.04 RG
+1.91 w
+321.5 481 m 321.5 522.99 l S
+Q
+q
+0.71 0.33 0.04 rg
+0.75 w
+321.5 522.99 m 324.4 516.97 l 318.59 516.97 l f
+Q
+q
+0.71 0.33 0.04 RG
+1.91 w
+393.06 662.3 m 393.06 620.32 l S
+Q
+q
+0.71 0.33 0.04 rg
+0.75 w
+393.06 620.32 m 390.16 626.33 l 395.97 626.33 l f
+Q
+q
+0.71 0.33 0.04 RG
+1.91 w
+393.06 481 m 393.06 522.99 l S
+Q
+q
+0.71 0.33 0.04 rg
+0.75 w
+393.06 522.99 m 395.97 516.97 l 390.16 516.97 l f
+Q
+q
+0.28 0.33 0.41 RG
+1.43 w
+149.74 463.82 m 445.54 463.82 l S
+Q
+q
+0.28 0.33 0.41 rg
+0.75 w
+445.54 463.82 m 439.53 460.92 l 439.53 466.73 l f
+Q
+q
+0.28 0.33 0.41 rg
+0.75 w
+149.74 463.82 m 155.75 466.73 l 155.75 460.92 l f
+Q
+BT
+0.12 0.16 0.23 rg
+/F2 13.36 Tf
+182.24 443.79 Td
+(Unsupported Span L = 3.050e+4 mm) Tj
+ET
+q
+0.28 0.33 0.41 RG
+1.43 w
+118.25 618.41 m 118.25 524.89 l S
+Q
+q
+0.28 0.33 0.41 rg
+0.75 w
+118.25 524.89 m 115.34 530.91 l 121.15 530.91 l f
+Q
+q
+0.28 0.33 0.41 rg
+0.75 w
+118.25 618.41 m 121.15 612.39 l 115.34 612.39 l f
+Q
+BT
+0.01 0.41 0.63 rg
+/F2 13.36 Tf
+57.18 566.88 Td
+(Do 610 mm) Tj
+ET
+BT
+0.71 0.33 0.04 rg
+/F2 13.36 Tf
+184.79 673.75 Td
+(P_ext = 0.1 MPa \(External Buckling\)) Tj
+ET
+BT
+0.06 0.09 0.16 rg
+/F2 13.36 Tf
+136.61 566.88 Td
+(t_nom = 9.53 mm | ENTERED_MATERIAL_CHART) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 3009 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+349.14 817.89 Td
+(PIPE.EXTERNAL_PRESSURE.CHECK | WB_NPS24_AR) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(02 Calculation \227 Workbook column: NPS 24 \(9.53 mm wall\), Do/t 73.2) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 3) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9.5 Tf
+40 740.39 Td
+(Allowable external pressure Pa of a cylinder for Do/t >= 10 and < 10, the Factor A buckling equation against public Table) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9.5 Tf
+40 727.57 Td
+(G values, and the chart-free Factor B estimate against public chart points.) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 705.24 Td
+(Calculation steps and intermediate values from the app) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 680.49 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 686.04 Td
+(Step or quantity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+214 686.04 Td
+(Formula) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+424 686.04 Td
+(App value) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 680.49 m 555.28 680.49 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 668.99 Td
+(Slenderness ratios Do/t & L/Do) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 668.99 Td
+(t = min wall less c; Do/t, L/Do capped at [0.05, 50]) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 668.99 Td
+(73.152451 / 50 \227) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 663.44 m 555.28 663.44 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 651.94 Td
+(Factor A / Factor B) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 651.94 Td
+(Windenburg-Trilling A & Annex 3-D / chart B) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 651.94 Td
+(0.000135 / 14.482785 \227 / MPa) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 646.39 m 555.28 646.39 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 634.89 Td
+(Allowable external pressure Pa) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 634.89 Td
+(Do/t>=10: 4B/\(3 Do/t\); <10: min\(Pa1, Pa2\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 634.89 Td
+(0.263974 \(util 0.378825\) MPa) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 629.34 m 555.28 629.34 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 617.84 Td
+(Pa1 / Pa2 intermediates) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 617.84 Td
+(UG-28\(c\) thick-wall branches \(Do/t < 10\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 617.84 Td
+(N/A \(DO_T_AT_LEAST_10\) MPa) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 612.29 m 555.28 612.29 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 589.29 Td
+(Tolerances) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+40 572.59 Td
+(Workbook Pa 1e-5 \(workbook psi/bar 14.5 matched\), geometry 1e-12; COMPRESS Pa 2e-4; class slides 2 %; Factor A \26110 %;) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+40 560.44 Td
+(Factor B within 20 % below and at most 2 % above each chart point.) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 5389 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+349.14 817.89 Td
+(PIPE.EXTERNAL_PRESSURE.CHECK | WB_NPS24_AR) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(03 Results \227 Workbook column: NPS 24 \(9.53 mm wall\), Do/t 73.2) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 4) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F2 10 Tf
+40 739.89 Td
+(5 of 5 checks match the independent source. Case status: PASS.) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 715.34 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 720.89 Td
+(Quantity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+194 720.89 Td
+(Unit) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+234 720.89 Td
+(Source value) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+304 720.89 Td
+(App value) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+374 720.89 Td
+(Difference) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+432 720.89 Td
+(Tolerance) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+482 720.89 Td
+(Status) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 715.34 m 555.28 715.34 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 703.84 Td
+(Allowable external pressure Pa) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 703.84 Td
+(bar) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 703.84 Td
+(2.63974) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 703.84 Td
+(2.639745) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 703.84 Td
+(+1.8e-4 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 703.84 Td
+(\261 0.001 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 703.84 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 698.29 m 555.28 698.29 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 686.79 Td
+(Do/t) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 686.79 Td
+() Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 686.79 Td
+(73.15245) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 686.79 Td
+(73.15245) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 686.79 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 686.79 Td
+(\261 1e-10 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 686.79 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 681.24 m 555.28 681.24 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 669.74 Td
+(L/Do used) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 669.74 Td
+() Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 669.74 Td
+(50) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 669.74 Td
+(50) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 669.74 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 669.74 Td
+(\261 1e-10 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 669.74 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 664.19 m 555.28 664.19 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 652.69 Td
+(Wall t used) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 652.69 Td
+(mm) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 652.69 Td
+(8.33875) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 652.69 Td
+(8.33875) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 652.69 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 652.69 Td
+(\261 1e-10 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 652.69 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 647.14 m 555.28 647.14 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 635.64 Td
+(Adequate at 1 bar \(test value\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 635.64 Td
+() Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 635.64 Td
+(true) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 635.64 Td
+(true) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 635.64 Td
+(match) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 635.64 Td
+(exact) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 635.64 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 630.09 m 555.28 630.09 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 607.09 Td
+(Covered by this calculation) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 590.39 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 590.39 Td
+(Pa for Do/t >= 10 and Do/t < 10 \(Pa1, Pa2\)) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 578.24 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 578.24 Td
+(Wall less mill tolerance and corrosion; L/Do limits) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 566.09 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 566.09 Td
+(Factor A by equation \(Table G comparison\)) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 553.94 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 553.94 Td
+(Factor B by Annex 3-D tangent modulus \(chart comparison\)) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 541.79 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 541.79 Td
+(Do/t above 1000 refused) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 519.64 Td
+(Not covered) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 502.94 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 502.94 Td
+(Stiffening rings \(UG-29\)) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 490.79 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 490.79 Td
+(Cones and heads \(UG-33\)) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 478.64 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 478.64 Td
+(Required-thickness search) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 466.49 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 466.49 Td
+(Section II-D chart data \(not copied\)) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 8.5 Tf
+40 450.84 Td
+(This record compares the app with an independent source. It does not establish design approval or code compliance.) Tj
+ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000135 00000 n 
+0000000232 00000 n 
+0000000334 00000 n 
+0000000468 00000 n 
+0000007468 00000 n 
+0000007610 00000 n 
+0000010623 00000 n 
+0000010765 00000 n 
+0000013827 00000 n 
+0000013971 00000 n 
+0000019413 00000 n 
+trailer
+<< /Size 14 /Root 1 0 R /Info 5 0 R >>
+startxref
+19557
+%%EOF

@@ -1,0 +1,47 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.SLUG.TIME_HISTORY",
+  "caseId": "HAND_DLF_TR_EQUALS_T",
+  "label": "Hand case: ramped step, tr = 1 T (Biggs closed form)",
+  "basis": "HAND",
+  "source": {
+    "label": "Closed-form hand cases",
+    "detail": "Biggs (1964) ramped-step DLF, momentum on a 180 deg bend, and refusals, computed in the suite file.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "mode": "TRAVELING_WAVE_THA",
+      "initialSlugVelocityMS": 86.9,
+      "baseOutsideDiameterMm": 219.1,
+      "baseWallThicknessMm": 8.18,
+      "slugDensityKgM3": 33.3,
+      "slugLengthM": 100,
+      "bends": [
+        {
+          "outsideDiameterMm": 219.1,
+          "wallThicknessMm": 8.18,
+          "bendRadiusMm": 305,
+          "bendAngleDeg": 90
+        }
+      ],
+      "naturalFrequencyHz": 181.384453176206,
+      "dampingRatio": 0
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "DLF = 1 + |sin(pi tr/T)| / (pi tr/T)",
+      "unit": "",
+      "value": 1,
+      "tolerance": 0.0001,
+      "note": "The response is sampled; 1e-4 covers the sampling."
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "8153c232",
+  "designAuthority": false
+}

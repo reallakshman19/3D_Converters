@@ -1,0 +1,1190 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title (VIB.MECHANICAL.EXCITATION VERIDIAN_LINES_3_4_5_7 validation record) /Producer (3D_Converters validation records) >>
+endobj
+6 0 obj
+<< /Length 5661 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+330.02 817.89 Td
+(VIB.MECHANICAL.EXCITATION | VERIDIAN_LINES_3_4_5_7) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(01 Inputs \227 Veridian lines 3, 4, 5 and 7: large motor and centrifugal compressor) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 510a7b92ec2e) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 1) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 732.84 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 738.39 Td
+(Item) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+134 738.39 Td
+(Record) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 732.84 m 555.28 732.84 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 721.34 Td
+(Calculation) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 721.34 Td
+(Mechanical excitation \(EI AVIFF T2.3\) \(VIB.MECHANICAL.EXCITATION\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 715.79 m 555.28 715.79 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 704.29 Td
+(Case) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 704.29 Td
+(VERIDIAN_LINES_3_4_5_7 \227 Veridian lines 3, 4, 5 and 7: large motor and centrifugal compressor) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 698.74 m 555.28 698.74 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 687.24 Td
+(Basis) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 687.24 Td
+(Reference code \(parity\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 681.69 m 555.28 681.69 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 670.19 Td
+(Source) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 670.19 Td
+(Energy-Institute-AVIFF---Worked-Examples.eit \(Veridian\) \227 mex and mex_data of lines 3, 4, 5 and 7, git blob) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 659.14 Td
+(aaf3afe2. Separate software, but the same EI example plant as D.2.4.) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 653.59 m 555.28 653.59 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 642.09 Td
+(Source link) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 642.09 Td
+(https://github.com/reallakshman19/Common/tree/1b31aeb9c63bd075465ad696bb8c19cba471cfb6) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 636.54 m 555.28 636.54 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 625.04 Td
+(Status) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+134 625.04 Td
+(PASS \267 4 of 4 checks match) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 619.49 m 555.28 619.49 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 8.5 Tf
+40 602.99 Td
+(Note: All four lines store mex 0.40 from "large motor/alternator" 0.4 and "centrifugal compressor" 0.2, so they are one case here.) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 581.02 Td
+(Inputs as entered and as the engine uses them) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 556.26 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 561.81 Td
+(Field) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+234 561.81 Td
+(As entered) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+394 561.81 Td
+(Canonical \(SI\)) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 556.26 m 555.28 556.26 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 544.76 Td
+(Where the pipe is \(EI T2.3.1\) \(pipeLocation\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 544.76 Td
+(ATTACHED_TO_MACHINE) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 544.76 Td
+(ATTACHED_TO_MACHINE) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 539.21 m 555.28 539.21 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 527.71 Td
+(Machine 1 \(EI Table T2-3\) \(machine1\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 527.71 Td
+(ELECTRIC_MOTOR_ALTERNATOR_1) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 516.67 Td
+(5KW_OR_MORE) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 527.71 Td
+(ELECTRIC_MOTOR_ALTERNATOR_15) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 516.67 Td
+(KW_OR_MORE) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 511.11 m 555.28 511.11 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 499.61 Td
+(Machine 2 \(EI Table T2-3\) \(machine2\)) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 499.61 Td
+(CENTRIFUGAL_COMPRESSOR) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+394 499.61 Td
+(CENTRIFUGAL_COMPRESSOR) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 494.06 m 555.28 494.06 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 471.06 Td
+(Illustration \(drawn from these inputs\)) Tj
+ET
+q
+1 1 1 rg
+0.58 0.64 0.72 RG
+1.43 w
+41.91 169.46 511.46 291.99 re B
+Q
+q
+0.28 0.33 0.41 RG
+1.91 w
+78.17 333.59 m 517.11 333.59 l S
+Q
+q
+0.01 0.41 0.63 RG
+6.68 w
+186.95 375.58 m 186.95 404.2 l 507.57 404.2 l S
+Q
+q
+0.71 0.33 0.04 RG
+1.91 w
+141.15 359.35 m 186.95 359.35 l S
+Q
+q
+0.89 0.91 0.94 rg
+0.71 0.33 0.04 RG
+1.91 w
+123.97 343.13 34.35 32.44 re B
+Q
+BT
+0.71 0.33 0.04 rg
+/F2 13.36 Tf
+137.25 354.58 Td
+(1) Tj
+ET
+q
+0.89 0.91 0.94 rg
+0.71 0.33 0.04 RG
+1.91 w
+167.87 343.13 34.35 32.44 re B
+Q
+BT
+0.71 0.33 0.04 rg
+/F2 13.36 Tf
+181.14 354.58 Td
+(2) Tj
+ET
+q
+0.28 0.33 0.41 rg
+0.95 w
+116.34 335.5 93.51 7.63 re f
+Q
+q
+0.28 0.33 0.41 RG
+2.86 w
+450.32 400.39 m 450.32 333.59 l S
+Q
+BT
+0.01 0.41 0.63 rg
+/F2 13.36 Tf
+321.72 417.56 Td
+(pipe attached to the machine) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F2 13.36 Tf
+78.17 304.96 Td
+(LOF by source) Tj
+ET
+BT
+0.06 0.09 0.16 rg
+/F2 13.36 Tf
+78.17 282.06 Td
+(1  motor 15 kW or more) Tj
+ET
+q
+0.75 0.09 0.36 rg
+0.95 w
+261.38 280.15 87.79 13.36 re f
+Q
+BT
+0.75 0.09 0.36 rg
+/F2 13.36 Tf
+497.61 282.06 Td
+(0.4) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F2 13.36 Tf
+78.17 261.07 Td
+(2  centrifugal compressor) Tj
+ET
+q
+0.28 0.33 0.41 rg
+0.95 w
+261.38 259.16 43.89 13.36 re f
+Q
+BT
+0.28 0.33 0.41 rg
+/F2 13.36 Tf
+497.61 261.07 Td
+(0.2) Tj
+ET
+q
+0.06 0.09 0.16 RG
+1.15 w
+327.22 299.24 m 327.22 251.53 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F2 13.36 Tf
+263.68 304.96 Td
+(0.3: check the SBCs) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 3091 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+330.02 817.89 Td
+(VIB.MECHANICAL.EXCITATION | VERIDIAN_LINES_3_4_5_7) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(02 Calculation \227 Veridian lines 3, 4, 5 and 7: large motor and centrifugal compressor) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 510a7b92ec2e) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 2) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9.5 Tf
+40 740.39 Td
+(The one published EI example \(D.2.4\), the Veridian results for the same compressor, and hand readings of every other) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9.5 Tf
+40 727.57 Td
+(row and rule of Table T2-3.) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 705.24 Td
+(Calculation steps and intermediate values from the app) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 680.49 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 686.04 Td
+(Step or quantity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+214 686.04 Td
+(Formula) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+424 686.04 Td
+(App value) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 680.49 m 555.28 680.49 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 668.99 Td
+(Extent of excitation) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 668.99 Td
+(EI T2.3.1 \(i\): pipework directly attached to the) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 657.94 Td
+(machine, such as its suction and discharge lines.) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 668.99 Td
+(\227) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 652.39 m 555.28 652.39 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 640.89 Td
+(Source 1:) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 629.84 Td
+(ELECTRIC_MOTOR_ALTERNATOR_15K) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 618.79 Td
+(W_OR_MORE) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 640.89 Td
+(Table T2-3) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 640.89 Td
+(0.4 LOF) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 613.24 m 555.28 613.24 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 601.74 Td
+(Source 2:) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 590.69 Td
+(CENTRIFUGAL_COMPRESSOR) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 601.74 Td
+(Table T2-3) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 601.74 Td
+(0.2 LOF) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 585.14 m 555.28 585.14 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 573.64 Td
+(Mechanical excitation LOF) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 573.64 Td
+(Highest of the sources:) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 562.59 Td
+(ELECTRIC_MOTOR_ALTERNATOR_15KW_OR_M) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 551.54 Td
+(ORE) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+424 573.64 Td
+(0.4 LOF) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 545.99 m 555.28 545.99 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 522.99 Td
+(Tolerances) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+40 506.29 Td
+(Exact: every value is a table value or a copied input, so no rounding is involved.) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 5917 >>
+stream
+q
+0.08 0.24 0.34 rg
+0.75 w
+0 781.89 595.28 60 re f
+Q
+BT
+0.8 0.84 0.88 rg
+/F2 8 Tf
+40 817.89 Td
+(3D_CONVERTERS / ENGINEERING VALIDATION RECORD) Tj
+ET
+BT
+0.8 0.84 0.88 rg
+/F1 8 Tf
+330.02 817.89 Td
+(VIB.MECHANICAL.EXCITATION | VERIDIAN_LINES_3_4_5_7) Tj
+ET
+BT
+1 1 1 rg
+/F2 12 Tf
+40 795.89 Td
+(03 Results \227 Veridian lines 3, 4, 5 and 7: large motor and centrifugal compressor) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 37.89 m 555.28 37.89 l S
+Q
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+40 23.89 Td
+(Benchmark comparison only; no design authority or code compliance. Tested: 510a7b92ec2e) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 7.5 Tf
+532.35 23.89 Td
+(page 3) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F2 10 Tf
+40 739.89 Td
+(4 of 4 checks match the independent source. Case status: PASS.) Tj
+ET
+q
+0.93 0.95 0.97 rg
+0.75 w
+40 715.34 515.28 17.05 re f
+Q
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+44 720.89 Td
+(Quantity) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+194 720.89 Td
+(Unit) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+234 720.89 Td
+(Source value) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+304 720.89 Td
+(App value) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+374 720.89 Td
+(Difference) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+432 720.89 Td
+(Tolerance) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F2 8.5 Tf
+482 720.89 Td
+(Status) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 715.34 m 555.28 715.34 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 703.84 Td
+(Machine 1 LOF) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 703.84 Td
+() Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 703.84 Td
+(0.4) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 703.84 Td
+(0.4) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 703.84 Td
+(0 abs) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 703.84 Td
+(\261 1e-12) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 692.79 Td
+(abs) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 703.84 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 687.24 m 555.28 687.24 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 675.74 Td
+(Machine 2 LOF) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 675.74 Td
+() Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 675.74 Td
+(0.2) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 675.74 Td
+(0.2) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 675.74 Td
+(0 abs) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 675.74 Td
+(\261 1e-12) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 664.69 Td
+(abs) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 675.74 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 659.14 m 555.28 659.14 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 647.64 Td
+(Mechanical excitation LOF) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 647.64 Td
+() Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 647.64 Td
+(0.4) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 647.64 Td
+(0.4) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 647.64 Td
+(0 abs) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 647.64 Td
+(\261 1e-12) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 636.59 Td
+(abs) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 647.64 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 631.04 m 555.28 631.04 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 619.54 Td
+(Governing source) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 619.54 Td
+() Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 619.54 Td
+(ELECTRIC_MO) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 608.49 Td
+(TOR_ALTERNA) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 597.44 Td
+(TOR_15KW_O) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 586.39 Td
+(R_MORE) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 619.54 Td
+(ELECTRIC_MO) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 608.49 Td
+(TOR_ALTERNA) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 597.44 Td
+(TOR_15KW_O) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 586.39 Td
+(R_MORE) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 619.54 Td
+(match) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 619.54 Td
+(exact) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 619.54 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 580.84 m 555.28 580.84 l S
+Q
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 557.84 Td
+(Covered by this calculation) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 541.14 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 541.14 Td
+(All nine machine rows of Table T2-3, with the highest LOF governing) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 528.99 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 528.99 Td
+(The reduction to 0.4 after a dynamic analysis, for the machines T2.3.2 names) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 516.84 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 516.84 Td
+(The LOF passed over from a line on shared supports, with the 0.5 limit met exactly) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 504.69 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 504.69 Td
+(All four pipe locations, with the skid-length radius met exactly) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 492.54 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 492.54 Td
+(Refusals for blank inputs and for cases outside the table) Tj
+ET
+BT
+0.08 0.24 0.34 rg
+/F2 11 Tf
+40 470.39 Td
+(Not covered) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 453.69 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 453.69 Td
+(Only the motor and centrifugal compressor rows have a published example. The other rows are HAND: they show the table is) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 441.54 Td
+(coded as printed.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 429.39 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 429.39 Td
+(Pulsation from reciprocating and PD machines \(EI T2.4\), which is a separate mechanism.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 417.24 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 417.24 Td
+(The dynamic analysis itself \(EI TM-09\): the reduction rests on the user statement.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 9 Tf
+42 405.09 Td
+(\225) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 405.09 Td
+(Measured vibration, resonance and support stiffness: EI T2.3 does not use them.) Tj
+ET
+BT
+0.28 0.33 0.41 rg
+/F1 8.5 Tf
+40 389.44 Td
+(This record compares the app with an independent source. It does not establish design approval or code compliance.) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000225 00000 n 
+0000000327 00000 n 
+0000000469 00000 n 
+0000006182 00000 n 
+0000006324 00000 n 
+0000009467 00000 n 
+0000009609 00000 n 
+0000015579 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R /Info 5 0 R >>
+startxref
+15723
+%%EOF

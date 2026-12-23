@@ -1,0 +1,43 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "FLANGE.RATED_LOAD.UG44B",
+  "caseId": "UG44_CL900_R21",
+  "label": "Class 900 NPS 32 (sheet #900, row 21)",
+  "basis": "WORKBOOK",
+  "source": {
+    "label": "Flange Rating Vs Nozzle loads -Rev.3.xlsx",
+    "detail": "In this repo under docs/flange. Sheets #150, #300, #600, #900; 84 rows; workbook uses π = 3.14.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "ratedPressure": 13980,
+      "designPressure": 9323.29079375,
+      "gasketReactionDiameter": 0.8763,
+      "momentFactor": 0.1,
+      "bendingMoment": 234.33518728522185,
+      "openingAxialForce": 64.7
+    },
+    "inputUnits": {
+      "ratedPressure": "kPa",
+      "designPressure": "kPa",
+      "gasketReactionDiameter": "m",
+      "bendingMoment": "kN*m",
+      "openingAxialForce": "kN"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "Verdict (workbook LHS ≤ RHS gives OK)",
+      "unit": "",
+      "value": "OK",
+      "tolerance": null,
+      "note": "Workbook LHS 3976.149 kN·m, RHS 12793.264 kN·m (π = 3.14)"
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

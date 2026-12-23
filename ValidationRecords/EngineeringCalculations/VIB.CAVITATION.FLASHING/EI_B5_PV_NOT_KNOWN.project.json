@@ -1,0 +1,33 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.CAVITATION.FLASHING",
+  "caseId": "EI_B5_PV_NOT_KNOWN",
+  "label": "EI Appendix B.5: oil, glycol or condensate with no known Pv",
+  "basis": "HAND",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd Ed. (2008), Appendix B.5, printed p. 157",
+    "detail": "The rule that an oil, glycol or condensate line with no known Pv gets LOF 1. A rule, not a worked example.",
+    "url": null
+  },
+  "note": "Appendix B.5, printed p. 157: \"if the vapour pressures are not known then a Likelihood of Failure (LOF) of 1 should automatically be assigned to the line\"",
+  "request": {
+    "inputs": {
+      "discontinuityType": "VALVE",
+      "vapourPressureBasis": "NOT_KNOWN_EI_B5"
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Main line LOF",
+      "unit": "",
+      "value": 1,
+      "tolerance": 1e-12,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "be34515a",
+  "designAuthority": false
+}

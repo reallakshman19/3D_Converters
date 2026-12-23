@@ -18,6 +18,7 @@ import sys
 import xml_to_cii2019 as base
 import xml_to_cii2019_patched as patched
 import xml_to_cii2019_direction as direction
+from cii2019_weight_check import require_weights_on_their_elements
 from xml_to_cii2019_bend_radius_policy import apply_bend_radius_policy, publish_one_point_five_d
 
 
@@ -256,6 +257,8 @@ def main() -> None:
         patched._node_name_kind_map(document, node_number_kind_map),
         support_config,
     )
+    # Every component weight on its own element, or no CII (Owner 22 Dec 2026).
+    model = require_weights_on_their_elements(input_xml, model, support_config)
     temperature_map, pressure_map = patched._branch_case_maps(document)
     base._build_restraint_payload = direction._direction_enabled_restraint_payload_factory(support_config)
     base._build_elements_payload = patched._patched_elements_payload_factory(
@@ -279,7 +282,7 @@ def main() -> None:
         cii_numbers = {edge.from_node.node_number for edge in model.edges} | {edge.to_node.node_number for edge in model.edges}
         # A node map failure only means no sidecar: the CII is written and stays the document's (E4b review N3).
         try:
-            nodes, map_error = uxml_tree.node_map(input_xml, cii_numbers, list(base.MERGED_COINCIDENT_ORPHAN_NODES)), None
+            nodes, map_error = uxml_tree.node_map(input_xml, cii_numbers, list(base.MERGED_COINCIDENT_ORPHAN_NODES), base.BRANCH_START_NODES), None
         except Exception as exc:  # noqa: BLE001
             nodes, map_error = None, f"{type(exc).__name__}: {exc}"
         if nodes is not None:
@@ -298,6 +301,10 @@ def main() -> None:
         f"use_restraint_type_based_on_json={args.use_restraint_type_based_on_json}; "
         f"split_condensed_valve_flange={support_config.get('splitCondensedValveFlange')}"
     )
+    for entry in base.BRANCH_START_NODES:
+        print(f"BRANCH_START_ELEMENT_WRITTEN {entry['branch']}: the branch starts {entry['lengthMm']:.1f} mm before its first "
+              f"numbered node {entry['firstNumbered']} on a node without a number; "
+              + (f"it starts at NodeNumber {entry['joinedTo']} there" if entry["joinedTo"] else f"it got NodeNumber {entry['number']}"))
     for entry in base.UNNUMBERED_RESTRAINTS_PLACED:
         print(f"UNNUMBERED_SUPPORT_PLACED {entry}")
     for entry in base.UNNUMBERED_RESTRAINTS_NOT_WRITTEN:

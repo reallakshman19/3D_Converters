@@ -6,9 +6,9 @@
 //   S0 (step 1) the source read; S1 (step 1) after the gasket drop;
 //   S2 (step 3) without your Preview edits and weight choices; S3 (step 4) without your weight choices;
 //   S4 (step 6) everything: the document step 10 sends the CII engine.
-// Preview edits are what 4 Preview saves in the config (PR 438 review B3): `overrides` other than `rigidWeight`, the
+// Preview edits are what 4 Preview saves in the config (PR 438 review B3): `overrides` other than the weight choices, the
 // branch-to-line map `linelist.branchLineKeyMap`, and the "use JSON Trace staged source" switches. Weight choices are
-// `overrides.rigidWeight` and the job's weightOverrides (the popup). The support mapper and config (steps 7, 8) are used
+// `overrides.rigidWeight`, `overrides.rigidWeightSkipped` (parts skipped as 0 kg) and the job's weightOverrides (the popup). The support mapper and config (steps 7, 8) are used
 // as saved in every stage. Each file says whether step 10's UXML route is on in this browser (PR 438 review B4): when
 // it is off, the Run sends today's route XML to the CII engine, not S4.
 import { normalizeWorkflowJob } from './xml-cii-workflow-types.js?v=20261113-x4-1';
@@ -34,14 +34,19 @@ function parseConfig(raw) {
 export const PREVIEW_SWITCH_KEYS = Object.freeze(['useJsonTraceStagedSource', 'useParsedCustomInputSource', 'useParsedCustomInputSourceForPreview']);
 const isObject = (v) => v && typeof v === 'object' && !Array.isArray(v);
 
+/** The weight review's own overrides; a typed weight is read last, so it wins over a skip of the same part. */
+const WEIGHT_CHOICES = Object.freeze(['rigidWeightSkipped', 'rigidWeight']);
+
 /** The config with the Preview edits and/or weight choices taken out; returns {config, previewEdits, weightChoices}. */
 function split(config, { preview, weights }) {
   const out = { ...config }, previewEdits = {}, weightChoices = {};
   const overrides = isObject(config.overrides) ? { ...config.overrides } : {};
-  if (isObject(overrides.rigidWeight)) Object.assign(weightChoices, overrides.rigidWeight);
-  if (weights) delete overrides.rigidWeight;
+  for (const name of WEIGHT_CHOICES) {
+    if (isObject(overrides[name])) Object.assign(weightChoices, overrides[name]);
+    if (weights) delete overrides[name];
+  }
   for (const key of Object.keys(overrides)) {
-    if (key === 'rigidWeight') continue;
+    if (WEIGHT_CHOICES.includes(key)) continue;
     previewEdits[key] = overrides[key];
     if (preview) delete overrides[key];
   }

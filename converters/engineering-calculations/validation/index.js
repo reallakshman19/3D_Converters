@@ -13,6 +13,15 @@ import { FLANGE_UG44_VALIDATION_SUITE } from './suites/flange-ug44.js';
 import { NEMA_SM23_VALIDATION_SUITE } from './suites/nema-sm23.js';
 import { RELIEF_GAS_VALIDATION_SUITE } from './suites/relief-gas.js';
 import { RELIEF_LIQUID_VALIDATION_SUITE } from './suites/relief-liquid.js';
+import { VIBRATION_FIT_VALIDATION_SUITE } from './suites/vibration-fit.js';
+import { VIBRATION_SURGE_VALIDATION_SUITE } from './suites/vibration-surge.js';
+import { VIBRATION_SBC_VALIDATION_SUITE } from './suites/vibration-sbc.js';
+import { VIBRATION_SLUG_VALIDATION_SUITE } from './suites/vibration-slug.js';
+import { HAZARD_BLAST_VALIDATION_SUITE } from './suites/hazard-blast.js';
+import { VIBRATION_CAVITATION_VALIDATION_SUITE } from './suites/vibration-cavitation.js';
+import { VIBRATION_MECHANICAL_VALIDATION_SUITE } from './suites/vibration-mechanical.js';
+import { VIBRATION_DEADLEG_VALIDATION_SUITE } from './suites/vibration-deadleg.js';
+import { PIPE_THERMOWELL_VALIDATION_SUITE } from './suites/pipe-thermowell.js';
 
 export { VALIDATION_BASIS_LABELS, VALIDATION_REPORT_VERSION, runValidationSuite } from './runner.js';
 
@@ -27,6 +36,15 @@ export const VALIDATION_SUITES = Object.freeze([
   BRANCH_REINFORCEMENT_VALIDATION_SUITE,
   EXTERNAL_PRESSURE_VALIDATION_SUITE,
   FLANGE_LEAKAGE_NC3658_VALIDATION_SUITE,
+  VIBRATION_FIT_VALIDATION_SUITE,
+  VIBRATION_SURGE_VALIDATION_SUITE,
+  VIBRATION_SBC_VALIDATION_SUITE,
+  VIBRATION_SLUG_VALIDATION_SUITE,
+  HAZARD_BLAST_VALIDATION_SUITE,
+  VIBRATION_CAVITATION_VALIDATION_SUITE,
+  VIBRATION_MECHANICAL_VALIDATION_SUITE,
+  VIBRATION_DEADLEG_VALIDATION_SUITE,
+  PIPE_THERMOWELL_VALIDATION_SUITE,
 ]);
 
 // Benchmark fixtures live with the calculation tests; this resolves them from the served app root.
@@ -56,6 +74,23 @@ export async function loadValidationFixtures(suite, loadFixture) {
   const entries = await Promise.all(Object.entries(suite.fixtures ?? {})
     .map(async ([key, fileName]) => [key, await loadFixture(fileName)]));
   return Object.fromEntries(entries);
+}
+
+export function buildValidationReportSummary(report) {
+  return report?.summary ?? null;
+}
+
+export function getValidationReportCasePreset(report, caseId) {
+  const c = report?.cases?.find((item) => item.id === caseId);
+  if (!c || !c.loadable || !c.request?.inputs) return null;
+  return {
+    ok: true,
+    calculationId: report.calculationId,
+    caseId: c.id,
+    label: c.label,
+    inputs: structuredClone(c.request.inputs),
+    inputUnits: { ...(c.request.inputUnits ?? {}) },
+  };
 }
 
 // loadFixture(fileName) -> parsed JSON; calculate(request) -> engine result. Both are passed in explicitly.

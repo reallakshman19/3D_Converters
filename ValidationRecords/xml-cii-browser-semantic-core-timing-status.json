@@ -1,7 +1,7 @@
 {
   "schema": "XMLCII_BROWSER_TIMING_RUN_STATUS_V1",
-  "sourceSha": "c72393a67192fb933421f6b9e2dc4d2eb6f09e9a",
-  "installOutcome": "failure",
+  "sourceSha": "67304bbb74cc3a3e365700c8f1f690295a32b20f",
+  "installOutcome": "success",
   "serverOutcome": "success",
-  "timingOutcome": "failure"
+  "timingOutcome": "success"
 }

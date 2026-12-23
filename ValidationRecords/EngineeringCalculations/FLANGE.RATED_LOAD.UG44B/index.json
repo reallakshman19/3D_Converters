@@ -1,0 +1,832 @@
+{
+  "schema": "EngineeringValidationRecordManifest.v1",
+  "calculationId": "FLANGE.RATED_LOAD.UG44B",
+  "title": "UG-44(b) rated flange with external loads",
+  "testedRevision": "92ec149",
+  "status": "PASS",
+  "summary": {
+    "cases": 86,
+    "passedCases": 86,
+    "failedCases": 0,
+    "checks": 91,
+    "passedChecks": 91,
+    "byBasis": {
+      "WORKBOOK": {
+        "cases": 84,
+        "passed": 84,
+        "largestRelativeDeviation": 0
+      },
+      "HAND": {
+        "cases": 2,
+        "passed": 2,
+        "largestRelativeDeviation": 0
+      }
+    },
+    "largestRelativeDeviation": {
+      "caseId": "UG44_HAND_PASS",
+      "label": "Bending-equivalent pressure",
+      "deviation": 0
+    }
+  },
+  "sources": [
+    {
+      "id": "ug44-workbook",
+      "label": "Flange Rating Vs Nozzle loads -Rev.3.xlsx",
+      "detail": "In this repo under docs/flange. Sheets #150, #300, #600, #900; 84 rows; workbook uses π = 3.14."
+    },
+    {
+      "id": "hand-closed-form",
+      "label": "Closed-form hand cases",
+      "detail": "Moment sized to a known bending-equivalent pressure on G = 100 mm."
+    }
+  ],
+  "scope": {
+    "covered": [
+      "Acceptance verdict for each rated class and size in the workbook",
+      "Bending and axial equivalent pressure",
+      "Unit conversion kPa, kN, kN·m"
+    ],
+    "outOfScope": [
+      "LHS and RHS values are checked at kernel level (tests/flange-ug44-workbook-benchmark.test.mjs), not repeated here",
+      "Governed lookup of rating and gasket diameter (user-entered)",
+      "Flange stress (Appendix 2) and leakage"
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "UG44_CL150_R5",
+      "label": "Class 150 NPS 2 (sheet #150, row 5)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL150_R5.pdf",
+      "project": "UG44_CL150_R5.project.json"
+    },
+    {
+      "caseId": "UG44_CL150_R6",
+      "label": "Class 150 NPS 3 (sheet #150, row 6)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL150_R6.pdf",
+      "project": "UG44_CL150_R6.project.json"
+    },
+    {
+      "caseId": "UG44_CL150_R7",
+      "label": "Class 150 NPS 4 (sheet #150, row 7)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL150_R7.pdf",
+      "project": "UG44_CL150_R7.project.json"
+    },
+    {
+      "caseId": "UG44_CL150_R8",
+      "label": "Class 150 NPS 6 (sheet #150, row 8)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL150_R8.pdf",
+      "project": "UG44_CL150_R8.project.json"
+    },
+    {
+      "caseId": "UG44_CL150_R9",
+      "label": "Class 150 NPS 8 (sheet #150, row 9)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL150_R9.pdf",
+      "project": "UG44_CL150_R9.project.json"
+    },
+    {
+      "caseId": "UG44_CL150_R10",
+      "label": "Class 150 NPS 10 (sheet #150, row 10)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL150_R10.pdf",
+      "project": "UG44_CL150_R10.project.json"
+    },
+    {
+      "caseId": "UG44_CL150_R11",
+      "label": "Class 150 NPS 12 (sheet #150, row 11)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL150_R11.pdf",
+      "project": "UG44_CL150_R11.project.json"
+    },
+    {
+      "caseId": "UG44_CL150_R12",
+      "label": "Class 150 NPS 14 (sheet #150, row 12)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL150_R12.pdf",
+      "project": "UG44_CL150_R12.project.json"
+    },
+    {
+      "caseId": "UG44_CL150_R13",
+      "label": "Class 150 NPS 16 (sheet #150, row 13)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL150_R13.pdf",
+      "project": "UG44_CL150_R13.project.json"
+    },
+    {
+      "caseId": "UG44_CL150_R14",
+      "label": "Class 150 NPS 18 (sheet #150, row 14)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL150_R14.pdf",
+      "project": "UG44_CL150_R14.project.json"
+    },
+    {
+      "caseId": "UG44_CL150_R15",
+      "label": "Class 150 NPS 20 (sheet #150, row 15)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL150_R15.pdf",
+      "project": "UG44_CL150_R15.project.json"
+    },
+    {
+      "caseId": "UG44_CL150_R16",
+      "label": "Class 150 NPS 36 (sheet #150, row 16)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL150_R16.pdf",
+      "project": "UG44_CL150_R16.project.json"
+    },
+    {
+      "caseId": "UG44_CL150_R18",
+      "label": "Class 150 NPS 26 (sheet #150, row 18)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL150_R18.pdf",
+      "project": "UG44_CL150_R18.project.json"
+    },
+    {
+      "caseId": "UG44_CL150_R19",
+      "label": "Class 150 NPS 28 (sheet #150, row 19)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL150_R19.pdf",
+      "project": "UG44_CL150_R19.project.json"
+    },
+    {
+      "caseId": "UG44_CL150_R20",
+      "label": "Class 150 NPS 30 (sheet #150, row 20)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL150_R20.pdf",
+      "project": "UG44_CL150_R20.project.json"
+    },
+    {
+      "caseId": "UG44_CL150_R21",
+      "label": "Class 150 NPS 32 (sheet #150, row 21)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL150_R21.pdf",
+      "project": "UG44_CL150_R21.project.json"
+    },
+    {
+      "caseId": "UG44_CL150_R22",
+      "label": "Class 150 NPS 34 (sheet #150, row 22)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL150_R22.pdf",
+      "project": "UG44_CL150_R22.project.json"
+    },
+    {
+      "caseId": "UG44_CL150_R23",
+      "label": "Class 150 NPS 36 (sheet #150, row 23)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL150_R23.pdf",
+      "project": "UG44_CL150_R23.project.json"
+    },
+    {
+      "caseId": "UG44_CL150_R24",
+      "label": "Class 150 NPS 38 (sheet #150, row 24)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL150_R24.pdf",
+      "project": "UG44_CL150_R24.project.json"
+    },
+    {
+      "caseId": "UG44_CL150_R25",
+      "label": "Class 150 NPS 40 (sheet #150, row 25)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL150_R25.pdf",
+      "project": "UG44_CL150_R25.project.json"
+    },
+    {
+      "caseId": "UG44_CL150_R26",
+      "label": "Class 150 NPS 48 (sheet #150, row 26)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL150_R26.pdf",
+      "project": "UG44_CL150_R26.project.json"
+    },
+    {
+      "caseId": "UG44_CL300_R5",
+      "label": "Class 300 NPS 2 (sheet #300, row 5)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL300_R5.pdf",
+      "project": "UG44_CL300_R5.project.json"
+    },
+    {
+      "caseId": "UG44_CL300_R6",
+      "label": "Class 300 NPS 3 (sheet #300, row 6)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL300_R6.pdf",
+      "project": "UG44_CL300_R6.project.json"
+    },
+    {
+      "caseId": "UG44_CL300_R7",
+      "label": "Class 300 NPS 4 (sheet #300, row 7)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL300_R7.pdf",
+      "project": "UG44_CL300_R7.project.json"
+    },
+    {
+      "caseId": "UG44_CL300_R8",
+      "label": "Class 300 NPS 6 (sheet #300, row 8)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL300_R8.pdf",
+      "project": "UG44_CL300_R8.project.json"
+    },
+    {
+      "caseId": "UG44_CL300_R9",
+      "label": "Class 300 NPS 8 (sheet #300, row 9)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL300_R9.pdf",
+      "project": "UG44_CL300_R9.project.json"
+    },
+    {
+      "caseId": "UG44_CL300_R10",
+      "label": "Class 300 NPS 10 (sheet #300, row 10)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL300_R10.pdf",
+      "project": "UG44_CL300_R10.project.json"
+    },
+    {
+      "caseId": "UG44_CL300_R11",
+      "label": "Class 300 NPS 12 (sheet #300, row 11)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL300_R11.pdf",
+      "project": "UG44_CL300_R11.project.json"
+    },
+    {
+      "caseId": "UG44_CL300_R12",
+      "label": "Class 300 NPS 14 (sheet #300, row 12)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL300_R12.pdf",
+      "project": "UG44_CL300_R12.project.json"
+    },
+    {
+      "caseId": "UG44_CL300_R13",
+      "label": "Class 300 NPS 16 (sheet #300, row 13)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL300_R13.pdf",
+      "project": "UG44_CL300_R13.project.json"
+    },
+    {
+      "caseId": "UG44_CL300_R14",
+      "label": "Class 300 NPS 18 (sheet #300, row 14)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL300_R14.pdf",
+      "project": "UG44_CL300_R14.project.json"
+    },
+    {
+      "caseId": "UG44_CL300_R15",
+      "label": "Class 300 NPS 20 (sheet #300, row 15)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL300_R15.pdf",
+      "project": "UG44_CL300_R15.project.json"
+    },
+    {
+      "caseId": "UG44_CL300_R16",
+      "label": "Class 300 NPS 24 (sheet #300, row 16)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL300_R16.pdf",
+      "project": "UG44_CL300_R16.project.json"
+    },
+    {
+      "caseId": "UG44_CL300_R18",
+      "label": "Class 300 NPS 26 (sheet #300, row 18)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL300_R18.pdf",
+      "project": "UG44_CL300_R18.project.json"
+    },
+    {
+      "caseId": "UG44_CL300_R19",
+      "label": "Class 300 NPS 28 (sheet #300, row 19)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL300_R19.pdf",
+      "project": "UG44_CL300_R19.project.json"
+    },
+    {
+      "caseId": "UG44_CL300_R20",
+      "label": "Class 300 NPS 30 (sheet #300, row 20)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL300_R20.pdf",
+      "project": "UG44_CL300_R20.project.json"
+    },
+    {
+      "caseId": "UG44_CL300_R21",
+      "label": "Class 300 NPS 32 (sheet #300, row 21)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL300_R21.pdf",
+      "project": "UG44_CL300_R21.project.json"
+    },
+    {
+      "caseId": "UG44_CL300_R22",
+      "label": "Class 300 NPS 34 (sheet #300, row 22)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL300_R22.pdf",
+      "project": "UG44_CL300_R22.project.json"
+    },
+    {
+      "caseId": "UG44_CL300_R23",
+      "label": "Class 300 NPS 36 (sheet #300, row 23)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL300_R23.pdf",
+      "project": "UG44_CL300_R23.project.json"
+    },
+    {
+      "caseId": "UG44_CL300_R24",
+      "label": "Class 300 NPS 38 (sheet #300, row 24)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL300_R24.pdf",
+      "project": "UG44_CL300_R24.project.json"
+    },
+    {
+      "caseId": "UG44_CL300_R25",
+      "label": "Class 300 NPS 40 (sheet #300, row 25)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL300_R25.pdf",
+      "project": "UG44_CL300_R25.project.json"
+    },
+    {
+      "caseId": "UG44_CL300_R26",
+      "label": "Class 300 NPS 48 (sheet #300, row 26)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL300_R26.pdf",
+      "project": "UG44_CL300_R26.project.json"
+    },
+    {
+      "caseId": "UG44_CL600_R5",
+      "label": "Class 600 NPS 2 (sheet #600, row 5)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL600_R5.pdf",
+      "project": "UG44_CL600_R5.project.json"
+    },
+    {
+      "caseId": "UG44_CL600_R6",
+      "label": "Class 600 NPS 3 (sheet #600, row 6)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL600_R6.pdf",
+      "project": "UG44_CL600_R6.project.json"
+    },
+    {
+      "caseId": "UG44_CL600_R7",
+      "label": "Class 600 NPS 4 (sheet #600, row 7)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL600_R7.pdf",
+      "project": "UG44_CL600_R7.project.json"
+    },
+    {
+      "caseId": "UG44_CL600_R8",
+      "label": "Class 600 NPS 6 (sheet #600, row 8)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL600_R8.pdf",
+      "project": "UG44_CL600_R8.project.json"
+    },
+    {
+      "caseId": "UG44_CL600_R9",
+      "label": "Class 600 NPS 8 (sheet #600, row 9)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL600_R9.pdf",
+      "project": "UG44_CL600_R9.project.json"
+    },
+    {
+      "caseId": "UG44_CL600_R10",
+      "label": "Class 600 NPS 10 (sheet #600, row 10)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL600_R10.pdf",
+      "project": "UG44_CL600_R10.project.json"
+    },
+    {
+      "caseId": "UG44_CL600_R11",
+      "label": "Class 600 NPS 12 (sheet #600, row 11)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL600_R11.pdf",
+      "project": "UG44_CL600_R11.project.json"
+    },
+    {
+      "caseId": "UG44_CL600_R12",
+      "label": "Class 600 NPS 14 (sheet #600, row 12)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL600_R12.pdf",
+      "project": "UG44_CL600_R12.project.json"
+    },
+    {
+      "caseId": "UG44_CL600_R13",
+      "label": "Class 600 NPS 16 (sheet #600, row 13)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL600_R13.pdf",
+      "project": "UG44_CL600_R13.project.json"
+    },
+    {
+      "caseId": "UG44_CL600_R14",
+      "label": "Class 600 NPS 18 (sheet #600, row 14)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL600_R14.pdf",
+      "project": "UG44_CL600_R14.project.json"
+    },
+    {
+      "caseId": "UG44_CL600_R15",
+      "label": "Class 600 NPS 20 (sheet #600, row 15)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL600_R15.pdf",
+      "project": "UG44_CL600_R15.project.json"
+    },
+    {
+      "caseId": "UG44_CL600_R16",
+      "label": "Class 600 NPS 24 (sheet #600, row 16)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL600_R16.pdf",
+      "project": "UG44_CL600_R16.project.json"
+    },
+    {
+      "caseId": "UG44_CL600_R18",
+      "label": "Class 600 NPS 26 (sheet #600, row 18)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL600_R18.pdf",
+      "project": "UG44_CL600_R18.project.json"
+    },
+    {
+      "caseId": "UG44_CL600_R19",
+      "label": "Class 600 NPS 28 (sheet #600, row 19)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL600_R19.pdf",
+      "project": "UG44_CL600_R19.project.json"
+    },
+    {
+      "caseId": "UG44_CL600_R20",
+      "label": "Class 600 NPS 30 (sheet #600, row 20)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL600_R20.pdf",
+      "project": "UG44_CL600_R20.project.json"
+    },
+    {
+      "caseId": "UG44_CL600_R21",
+      "label": "Class 600 NPS 32 (sheet #600, row 21)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL600_R21.pdf",
+      "project": "UG44_CL600_R21.project.json"
+    },
+    {
+      "caseId": "UG44_CL600_R22",
+      "label": "Class 600 NPS 34 (sheet #600, row 22)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL600_R22.pdf",
+      "project": "UG44_CL600_R22.project.json"
+    },
+    {
+      "caseId": "UG44_CL600_R23",
+      "label": "Class 600 NPS 36 (sheet #600, row 23)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL600_R23.pdf",
+      "project": "UG44_CL600_R23.project.json"
+    },
+    {
+      "caseId": "UG44_CL600_R24",
+      "label": "Class 600 NPS 38 (sheet #600, row 24)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL600_R24.pdf",
+      "project": "UG44_CL600_R24.project.json"
+    },
+    {
+      "caseId": "UG44_CL600_R25",
+      "label": "Class 600 NPS 40 (sheet #600, row 25)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL600_R25.pdf",
+      "project": "UG44_CL600_R25.project.json"
+    },
+    {
+      "caseId": "UG44_CL600_R26",
+      "label": "Class 600 NPS 48 (sheet #600, row 26)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL600_R26.pdf",
+      "project": "UG44_CL600_R26.project.json"
+    },
+    {
+      "caseId": "UG44_CL900_R5",
+      "label": "Class 900 NPS 2 (sheet #900, row 5)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL900_R5.pdf",
+      "project": "UG44_CL900_R5.project.json"
+    },
+    {
+      "caseId": "UG44_CL900_R6",
+      "label": "Class 900 NPS 3 (sheet #900, row 6)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL900_R6.pdf",
+      "project": "UG44_CL900_R6.project.json"
+    },
+    {
+      "caseId": "UG44_CL900_R7",
+      "label": "Class 900 NPS 4 (sheet #900, row 7)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL900_R7.pdf",
+      "project": "UG44_CL900_R7.project.json"
+    },
+    {
+      "caseId": "UG44_CL900_R8",
+      "label": "Class 900 NPS 6 (sheet #900, row 8)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL900_R8.pdf",
+      "project": "UG44_CL900_R8.project.json"
+    },
+    {
+      "caseId": "UG44_CL900_R9",
+      "label": "Class 900 NPS 8 (sheet #900, row 9)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL900_R9.pdf",
+      "project": "UG44_CL900_R9.project.json"
+    },
+    {
+      "caseId": "UG44_CL900_R10",
+      "label": "Class 900 NPS 10 (sheet #900, row 10)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL900_R10.pdf",
+      "project": "UG44_CL900_R10.project.json"
+    },
+    {
+      "caseId": "UG44_CL900_R11",
+      "label": "Class 900 NPS 12 (sheet #900, row 11)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL900_R11.pdf",
+      "project": "UG44_CL900_R11.project.json"
+    },
+    {
+      "caseId": "UG44_CL900_R12",
+      "label": "Class 900 NPS 14 (sheet #900, row 12)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL900_R12.pdf",
+      "project": "UG44_CL900_R12.project.json"
+    },
+    {
+      "caseId": "UG44_CL900_R13",
+      "label": "Class 900 NPS 16 (sheet #900, row 13)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL900_R13.pdf",
+      "project": "UG44_CL900_R13.project.json"
+    },
+    {
+      "caseId": "UG44_CL900_R14",
+      "label": "Class 900 NPS 18 (sheet #900, row 14)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL900_R14.pdf",
+      "project": "UG44_CL900_R14.project.json"
+    },
+    {
+      "caseId": "UG44_CL900_R15",
+      "label": "Class 900 NPS 20 (sheet #900, row 15)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL900_R15.pdf",
+      "project": "UG44_CL900_R15.project.json"
+    },
+    {
+      "caseId": "UG44_CL900_R16",
+      "label": "Class 900 NPS 24 (sheet #900, row 16)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL900_R16.pdf",
+      "project": "UG44_CL900_R16.project.json"
+    },
+    {
+      "caseId": "UG44_CL900_R18",
+      "label": "Class 900 NPS 26 (sheet #900, row 18)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL900_R18.pdf",
+      "project": "UG44_CL900_R18.project.json"
+    },
+    {
+      "caseId": "UG44_CL900_R19",
+      "label": "Class 900 NPS 28 (sheet #900, row 19)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL900_R19.pdf",
+      "project": "UG44_CL900_R19.project.json"
+    },
+    {
+      "caseId": "UG44_CL900_R20",
+      "label": "Class 900 NPS 30 (sheet #900, row 20)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL900_R20.pdf",
+      "project": "UG44_CL900_R20.project.json"
+    },
+    {
+      "caseId": "UG44_CL900_R21",
+      "label": "Class 900 NPS 32 (sheet #900, row 21)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL900_R21.pdf",
+      "project": "UG44_CL900_R21.project.json"
+    },
+    {
+      "caseId": "UG44_CL900_R22",
+      "label": "Class 900 NPS 34 (sheet #900, row 22)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL900_R22.pdf",
+      "project": "UG44_CL900_R22.project.json"
+    },
+    {
+      "caseId": "UG44_CL900_R23",
+      "label": "Class 900 NPS 36 (sheet #900, row 23)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL900_R23.pdf",
+      "project": "UG44_CL900_R23.project.json"
+    },
+    {
+      "caseId": "UG44_CL900_R24",
+      "label": "Class 900 NPS 38 (sheet #900, row 24)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL900_R24.pdf",
+      "project": "UG44_CL900_R24.project.json"
+    },
+    {
+      "caseId": "UG44_CL900_R25",
+      "label": "Class 900 NPS 40 (sheet #900, row 25)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL900_R25.pdf",
+      "project": "UG44_CL900_R25.project.json"
+    },
+    {
+      "caseId": "UG44_CL900_R26",
+      "label": "Class 900 NPS 48 (sheet #900, row 26)",
+      "basis": "WORKBOOK",
+      "sourceId": "ug44-workbook",
+      "status": "PASS",
+      "record": "UG44_CL900_R26.pdf",
+      "project": "UG44_CL900_R26.project.json"
+    },
+    {
+      "caseId": "UG44_HAND_PASS",
+      "label": "Hand case: 3 MPa bending-equivalent pressure on G 100 mm, passes",
+      "basis": "HAND",
+      "sourceId": "hand-closed-form",
+      "status": "PASS",
+      "record": "UG44_HAND_PASS.pdf",
+      "project": "UG44_HAND_PASS.project.json"
+    },
+    {
+      "caseId": "UG44_HAND_FAIL",
+      "label": "Hand case: design pressure above rating, fails",
+      "basis": "HAND",
+      "sourceId": "hand-closed-form",
+      "status": "PASS",
+      "record": "UG44_HAND_FAIL.pdf",
+      "project": "UG44_HAND_FAIL.project.json"
+    }
+  ],
+  "designAuthority": false
+}

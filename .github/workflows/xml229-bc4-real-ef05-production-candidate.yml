@@ -36,7 +36,7 @@ jobs:
         run: |
           node --test tests/xml229-weight-semantic-eligibility.test.mjs tests/xml229-accepted-match1-family-audit.test.mjs tests/xml229-two-click-match1-draft-confirmation.test.mjs
   full-real-browser-bc4:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 35
     needs: fixture-and-source-custody
     steps:

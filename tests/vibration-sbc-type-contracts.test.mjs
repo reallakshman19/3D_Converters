@@ -125,13 +125,13 @@ test('FIT-only main-line substitution and missing Type fields fail structural va
   assert.equal(missingResult.missingFields.includes('supportTopology.firstSpanSupport'), true);
 });
 
-test('manifest links contracts while lifecycle and controlled artifacts remain unqualified', () => {
-  assert.equal(SBC_VERTICAL_LIFECYCLE.state, 'RESERVED');
-  assert.equal(SBC_CONTROLLED_ARTIFACTS.TYPE_INPUT_CONTRACTS.status, 'NOT_FROZEN');
+test('manifest links contracts while lifecycle reflects bounded screening qualification', () => {
+  assert.equal(SBC_VERTICAL_LIFECYCLE.state, 'ACTIVE');
+  assert.equal(SBC_CONTROLLED_ARTIFACTS.TYPE_INPUT_CONTRACTS.status, 'ACTIVE_WITH_EXPLICIT_TYPE_GUARD');
   assert.equal(SBC_CONTROLLED_ARTIFACTS.TYPE_INPUT_CONTRACTS.structuralContractStatus, SBC_TYPE_INPUT_CONTRACT_STATUS);
-  assert.equal(SBC_CONTROLLED_ARTIFACTS.APPLICABILITY_TYPE_CLASSIFICATION.status, 'NOT_FROZEN');
+  assert.equal(SBC_CONTROLLED_ARTIFACTS.APPLICABILITY_TYPE_CLASSIFICATION.status, 'ACTIVE_EXPLICIT_CONFIRMATION_ONLY');
   assert.equal(SBC_CONTROLLED_ARTIFACTS.APPLICABILITY_TYPE_CLASSIFICATION.automaticClassificationAllowed, false);
-  assert.equal(SBC_CONTROLLED_ARTIFACTS.SOURCE_TRACE_REGISTER.populationStatus, 'REFERENCE_ROWS_POPULATED_NOT_ENGINEERING_QUALIFIED');
+  assert.equal(SBC_CONTROLLED_ARTIFACTS.SOURCE_TRACE_REGISTER.populationStatus, 'CONTROLLED_PDF_AND_VERIDIAN_EIT_QUALIFIED');
 });
 
 test('source register states reference-only population and Type-3 quarantine', async () => {

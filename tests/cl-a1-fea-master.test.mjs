@@ -78,7 +78,7 @@ test('the R50-filled cases solve with the unchanged solvers',()=>{
  const ann=solvers.annulus(F.caseFromMaster('annulus',m));assert.ok(ann.peakVM>0&&ann.residual<1e-8);
 });
 test('All inputs and its modules ship identically in both workspace copies',async()=>{
- for(const f of ['fea-master-fields.mjs','fea-master-r50.mjs','fea-master-sourced.mjs','fea-master-view.mjs','benchmark-template-links.mjs','continuum-fea-view.mjs','split-continuum-view.mjs','contact-continuum-view.mjs']){
+ for(const f of ['fea-master-fields.mjs','fea-master-r50.mjs','fea-master-sourced.mjs','fea-master-ear.mjs','fea-master-ear-bolt.mjs','fea-master-view.mjs','benchmark-template-links.mjs','continuum-fea-view.mjs','split-continuum-view.mjs','contact-continuum-view.mjs']){
   const path='converters/engineering-calculations/supports/cl-a1/'+f;
   assert.deepEqual(await readFile(new URL('../'+path,import.meta.url)),await readFile(new URL('../docs/'+path,import.meta.url)),f);
  }

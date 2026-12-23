@@ -1,0 +1,64 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.SBC.SMALL_BORE",
+  "caseId": "EI_D6_TYPE2",
+  "label": "EI D.6: Type 2 bypass, 2\" on Sch 40 after a bend",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd edition, T3 and Appendix D.5 to D.8",
+    "detail": "Owner-supplied guidelines PDF, git blob 9d3eccc5, reallakshman19/Common at 1b31aeb9.",
+    "url": "https://github.com/reallakshman19/Common/tree/1b31aeb9c63bd075465ad696bb8c19cba471cfb6"
+  },
+  "note": "Appendix D.6, Steps 1 to 4 (printed pages 210 to 212). Legs 900 mm and 1300 mm. Main line LOF 0.49 assumed by EI. EI prints 0.49 x 1.42 = 0.696.",
+  "request": {
+    "inputs": {
+      "fittingKey": "WELDOLET",
+      "valvePressureClass": "600",
+      "valveConfiguration": "ONE_VALVE_OR_INTEGRAL_DBB",
+      "sbcType": "TYPE_2",
+      "legALengthMm": 900,
+      "legBLengthMm": 1300,
+      "parentSchedule": "40",
+      "sbcMinDiameterIn": "2",
+      "mainLineStatus": "QUALIFIED_ASSESSED",
+      "mainLineLof": 0.49,
+      "mainLineSourceRef": "EI Example D.6 (assumed)",
+      "locationKey": "BEND"
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Geometry LOFGEOM",
+      "unit": "",
+      "value": 0.7,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Location LOFLOC (Flowchart T3-9)",
+      "unit": "",
+      "value": 0.8,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "SBC modifier = min(LOFGEOM, LOFLOC)",
+      "unit": "",
+      "value": 0.7,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "SBC LOF = min(1.42 x main line LOF, modifier)",
+      "unit": "",
+      "value": 0.696,
+      "tolerance": 0.0005,
+      "note": "EI prints 0.696 for 0.49 x 1.42 = 0.6958."
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "8cfabe05",
+  "designAuthority": false
+}

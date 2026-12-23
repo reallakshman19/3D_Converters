@@ -1,0 +1,30 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "HAZARD.BLAST.SCREENING",
+  "caseId": "REFUSE_ABOVE_TABLE",
+  "label": "Refusal: 4.5 bar is above the end of Table 3-1",
+  "basis": "REFUSAL",
+  "source": {
+    "label": "Closed-form hand cases",
+    "detail": "Table 3-1 interpolation, small-pipe branch and refusals, computed in the suite file.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {},
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Calculation refuses the input",
+      "unit": "",
+      "value": "INPUT_INVALID",
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": false,
+  "recordStatus": "PASS",
+  "testedRevision": "e31f5978",
+  "designAuthority": false
+}

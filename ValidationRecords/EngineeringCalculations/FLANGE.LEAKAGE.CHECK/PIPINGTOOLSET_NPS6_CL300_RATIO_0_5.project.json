@@ -1,0 +1,58 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "FLANGE.LEAKAGE.CHECK",
+  "caseId": "PIPINGTOOLSET_NPS6_CL300_RATIO_0_5",
+  "label": "Published worked example: Same joint, Sy/36,000 = 0.5",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "pipingtoolset.com, Bolted Flange External Loads guide (NC-3658.3 worked example)",
+    "detail": "https://pipingtoolset.com/guides/bolted-flange-external-loads/ — NPS 6 Class 300, C 10.62 in, 12 × 0.302 in².",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "constantsBasis": "US_CUSTOMARY",
+      "momentCategory": "SUSTAINED_MFS",
+      "boltCircleDiameter": 10.62,
+      "boltCount": 12,
+      "boltRootArea": 0.302,
+      "boltingAllowableAt38C": 25000,
+      "ratedPressure": 635,
+      "designPressure": 450,
+      "bendingMoment": 24000,
+      "torsionalMoment": 0,
+      "flangeYieldStrength": 18000
+    },
+    "inputUnits": {
+      "boltCircleDiameter": "in",
+      "boltRootArea": "in2",
+      "flangeYieldStrength": "psi",
+      "boltingAllowableAt38C": "psi",
+      "ratedPressure": "psig",
+      "designPressure": "psig",
+      "bendingMoment": "lbf*in",
+      "torsionalMoment": "lbf*in"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "Allowable moment Mfs",
+      "unit": "in-lb",
+      "value": 60136,
+      "tolerance": 0.00001,
+      "note": "Published value rounded to 1 in-lb."
+    },
+    {
+      "quantity": "Pass (24,000 in-lb, 450 of 635 psig)",
+      "unit": "",
+      "value": true,
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

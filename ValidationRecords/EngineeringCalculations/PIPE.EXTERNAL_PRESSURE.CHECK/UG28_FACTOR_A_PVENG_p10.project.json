@@ -1,0 +1,40 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.EXTERNAL_PRESSURE.CHECK",
+  "caseId": "UG28_FACTOR_A_PVENG_p10",
+  "label": "Factor A equation vs table g log interpolated: Do/t 284.024, L/Do 1.242",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "Pressure Vessel Engineering calculation set (2010)",
+    "detail": "https://www.slideshare.net/IOANNISTZOURALAS1/externalpressurecalculationspdf",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "designExternalPressure": 0.001,
+      "outsideDiameter": 1000,
+      "nominalThickness": 3.5208292256992366,
+      "millTolerancePercent": 0,
+      "corrosionAllowance": 0,
+      "unsupportedLength": 1242,
+      "factorAMethod": "WINDENBURG_TRILLING_EQUATION",
+      "factorBMethod": "ELASTIC_LEFT_OF_MATERIAL_LINE",
+      "elasticModulus": 200000
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Factor A (equation)",
+      "unit": "",
+      "value": 0.0002332,
+      "tolerance": 0.1,
+      "note": "Band ±10 %: chart reading and interpolation precision."
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

@@ -27,6 +27,7 @@ import {
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '..');
+const readTab = (name) => fs.readFileSync(path.join(repo, 'tabs', name), 'utf8');
 const workbenchSource = fs.readFileSync(path.join(repo, 'tabs/hp-piping-class-workbench-tab.js'), 'utf8');
 const stateSource = fs.readFileSync(path.join(repo, 'tabs/hp-piping-class-workbench-state.js'), 'utf8');
 const sampleSource = fs.readFileSync(path.join(repo, 'tabs/hp-piping-class-reference-samples.js'), 'utf8');
@@ -173,7 +174,7 @@ test('workbench restores the five-step application workflow, sample selector and
   assert.match(workbenchSource, /CORE pressure states/);
   assert.match(workbenchSource, /External Seq/);
   assert.match(workbenchSource, /External N/);
-  assert.match(workbenchSource, /CORE Σ n\/N/);
+  assert.match(workbenchSource, /CORE n\/N \+ ΣU/);
   assert.match(workbenchSource, /GOVERNED MASTER/);
   assert.match(workbenchSource, /Projected EOL wall/);
   assert.match(workbenchSource, /applyHpPipingClassRelationalEdit/);
@@ -196,7 +197,9 @@ test('workbench remains a presentation/controller surface with no duplicated eng
 });
 
 test('Engineering > HP Piping Class activates the real workbench instead of the placeholder-style I5 editor', () => {
-  assert.match(workspaceSource, /hp-piping-class-workbench-tab\.js\?v=20260816-hp-real-workbench-2/);
+  assert.match(workspaceSource, /hp-piping-class-product-bulk-workbench-tab\.js\?v=[\w-]+'/);
   assert.match(workspaceSource, /renderHpPipingClassWorkbenchTab/);
-  assert.doesNotMatch(workspaceSource, /hp-piping-class-tab\.js\?v=20260816-hp-i5-native-editors-1/);
+  assert.match(readTab('hp-piping-class-product-bulk-workbench-tab.js'), /from '\.\/hp-piping-class-kd-bulk-workbench-tab\.js'/);
+  assert.match(readTab('hp-piping-class-kd-bulk-workbench-tab.js'), /from '\.\/hp-piping-class-workbench-tab\.js'/);
+  assert.doesNotMatch(workspaceSource, /hp-piping-class-tab\.js/);
 });

@@ -1,0 +1,62 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.SLUG.TIME_HISTORY",
+  "caseId": "WB_ITHACA_ELBOW_78",
+  "label": "ITHACA slug loads workbook, 78 deg elbow on line 12\"-FDH-3636-006",
+  "basis": "ORACLE",
+  "source": {
+    "label": "ITHACA slug loads workbook",
+    "detail": "Values as transcribed into PR 494; workbook not in the repo; re-derived by hand.",
+    "url": null
+  },
+  "note": "The workbook uses pi = 3.142 and shows forces to 2 decimals.",
+  "request": {
+    "inputs": {
+      "mode": "SINGLE_ELBOW_MOMENTUM",
+      "densityKgM3": 900,
+      "insideDiameterMm": 350,
+      "velocityMS": 20,
+      "elbowAngleDeg": 78,
+      "dynamicFactor": 2
+    },
+    "inputUnits": {
+      "densityKgM3": "kg/m3",
+      "insideDiameterMm": "mm",
+      "velocityMS": "m/s"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "Ka = 2 DLF sin^2(theta/2)",
+      "unit": "",
+      "value": 1.584176618,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Kp = 2 DLF sin(theta/2) cos(theta/2)",
+      "unit": "",
+      "value": 1.956295201,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Fx = rho A v^2 Ka",
+      "unit": "kN",
+      "value": 54.88,
+      "tolerance": 0.00036443148688046647,
+      "note": ""
+    },
+    {
+      "quantity": "Fy = rho A v^2 Kp",
+      "unit": "kN",
+      "value": 67.77,
+      "tolerance": 0.00029511583296443856,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "8153c232",
+  "designAuthority": false
+}

@@ -1,0 +1,43 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.SURGE.MOMENTUM",
+  "caseId": "VERIDIAN_LINE_7",
+  "label": "Veridian line 7: relief line upstream of PSV (dry gas opening)",
+  "basis": "ORACLE",
+  "source": {
+    "label": "Energy-Institute-AVIFF---Worked-Examples.eit (Veridian)",
+    "detail": "Line results at full precision, git blob aaf3afe2.",
+    "url": "https://github.com/reallakshman19/Common/tree/1b31aeb9c63bd075465ad696bb8c19cba471cfb6"
+  },
+  "note": "Veridian stores this LOF at full precision (line 7).",
+  "request": {
+    "inputs": {
+      "operationCase": "DRY_GAS_OPENING",
+      "massFlowKgS": 53482,
+      "gamma": 1.33,
+      "upstreamTemperatureK": 136.7,
+      "molecularWeightKgPerKmol": 21.75,
+      "outsideDiameterMm": 114.3,
+      "wallThicknessMm": 11.125,
+      "schedule40ThicknessMm": 6.0198,
+      "supportStiffness": "MEDIUM_STIFF"
+    },
+    "inputUnits": {
+      "massFlowKgS": "kg/h",
+      "upstreamTemperatureK": "C"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "Surge / momentum LOF",
+      "unit": "",
+      "value": 3.7702700564044735,
+      "tolerance": 1e-9,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "9b2e2a93",
+  "designAuthority": false
+}

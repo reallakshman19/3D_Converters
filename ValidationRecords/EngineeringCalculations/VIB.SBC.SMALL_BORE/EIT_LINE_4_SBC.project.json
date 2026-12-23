@@ -1,0 +1,42 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.SBC.SMALL_BORE",
+  "caseId": "EIT_LINE_4_SBC",
+  "label": "Veridian line 4 (Stream 7): Example D5 pressure tapping",
+  "basis": "ORACLE",
+  "source": {
+    "label": "Energy-Institute-AVIFF---Worked-Examples.eit (Veridian)",
+    "detail": "Line 4 sbc_data at full precision, git blob aaf3afe2.",
+    "url": "https://github.com/reallakshman19/Common/tree/1b31aeb9c63bd075465ad696bb8c19cba471cfb6"
+  },
+  "note": "Veridian stores mlof 1.00, schedule 80, length < 600 mm, 1 valve below class 900, 1\" DN25, mid span, modifier 0.66/1.00/0.66.",
+  "request": {
+    "inputs": {
+      "fittingKey": "WELDOLET",
+      "valvePressureClass": "600",
+      "valveConfiguration": "ONE_VALVE_OR_INTEGRAL_DBB",
+      "sbcType": "TYPE_1",
+      "branchLengthMm": 500,
+      "parentSchedule": "80",
+      "sbcMinDiameterIn": "1",
+      "mainLineStatus": "QUALIFIED_ASSESSED",
+      "mainLineLof": 1,
+      "mainLineSourceRef": "Veridian line 4 mlof",
+      "locationKey": "MID_SPAN"
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "SBC LOF",
+      "unit": "",
+      "value": 0.6599999999999999,
+      "tolerance": 1e-9,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "8cfabe05",
+  "designAuthority": false
+}

@@ -1,5 +1,5 @@
 {
-  "lastId": 1306,
+  "lastId": 1588,
   "entries": [
     {
       "id": 1,
@@ -9103,41 +9103,2225 @@
     },
     {
       "id": 1301,
+      "timestamp": "2026-12-21 07:27:53",
+      "file": "tabs/engineering-calculations-tab.js",
+      "context": "PR496 restore lifecycle and roadmap wiring names",
+      "backupFile": "1301_tabs_engineering_calculations_tab_js.bak"
+    },
+    {
+      "id": 1302,
+      "timestamp": "2026-12-21 07:28:18",
+      "file": "tabs/engineering-console-actions.js",
+      "context": "PR496 no automatic starter values",
+      "backupFile": "1302_tabs_engineering_console_actions_js.bak"
+    },
+    {
+      "id": 1303,
+      "timestamp": "2026-12-21 07:28:18",
+      "file": "tabs/engineering-console-datasheet-bar.js",
+      "context": "PR496 no automatic starter values",
+      "backupFile": "1303_tabs_engineering_console_datasheet_bar_js.bak"
+    },
+    {
+      "id": 1304,
+      "timestamp": "2026-12-21 07:28:18",
+      "file": "converters/engineering-calculations/catalog/starter-seeds.js",
+      "context": "PR496 no automatic starter values",
+      "backupFile": "1304_converters_engineering_calculations_catalog_starter_seeds_js.bak"
+    },
+    {
+      "id": 1305,
+      "timestamp": "2026-12-21 07:28:18",
+      "file": "scripts/validate-engineering-benchmark-apps-browser.mjs",
+      "context": "PR496 no automatic starter values",
+      "backupFile": "1305_scripts_validate_engineering_benchmark_apps_browser_mjs.bak"
+    },
+    {
+      "id": 1306,
+      "timestamp": "2026-12-21 07:41:38",
+      "file": "tabs/engineering-calculation-validation-sections.js",
+      "context": "R2.4 validation record icons",
+      "backupFile": "1306_tabs_engineering_calculation_validation_sections_js.bak"
+    },
+    {
+      "id": 1307,
+      "timestamp": "2026-12-21 07:41:38",
+      "file": "tabs/engineering-console-actions.js",
+      "context": "R2.4 validation record icons",
+      "backupFile": "1307_tabs_engineering_console_actions_js.bak"
+    },
+    {
+      "id": 1308,
+      "timestamp": "2026-12-21 07:41:44",
+      "file": "tabs/engineering-calculations.css",
+      "context": "R2.4 record buttons",
+      "backupFile": "1308_tabs_engineering_calculations_css.bak"
+    },
+    {
+      "id": 1309,
+      "timestamp": "2026-12-21 07:43:00",
+      "file": "tabs/engineering-calculation-validation-view.js",
+      "context": "R2.4 open project",
+      "backupFile": "1309_tabs_engineering_calculation_validation_view_js.bak"
+    },
+    {
+      "id": 1310,
+      "timestamp": "2026-12-21 07:47:34",
+      "file": "converters/engineering-calculations/validation/index.js",
+      "context": "R2.5 FIT suite",
+      "backupFile": "1310_converters_engineering_calculations_validation_index_js.bak"
+    },
+    {
+      "id": 1311,
+      "timestamp": "2026-12-21 07:47:59",
+      "file": "converters/engineering-calculations/validation/runner.js",
+      "context": "R2.5 absolute band display",
+      "backupFile": "1311_converters_engineering_calculations_validation_runner_js.bak"
+    },
+    {
+      "id": 1312,
+      "timestamp": "2026-12-21 07:47:59",
+      "file": "tabs/engineering-calculation-validation-sections.js",
+      "context": "R2.5 absolute band display",
+      "backupFile": "1312_tabs_engineering_calculation_validation_sections_js.bak"
+    },
+    {
+      "id": 1313,
+      "timestamp": "2026-12-21 07:48:17",
+      "file": "tabs/engineering-schematics/index.js",
+      "context": "R2.5 FIT schematic",
+      "backupFile": "1313_tabs_engineering_schematics_index_js.bak"
+    },
+    {
+      "id": 1314,
+      "timestamp": "2026-12-21 07:48:51",
+      "file": "converters/engineering-calculations/validation/analysis-formatter.js",
+      "context": "R2.5 FIT steps",
+      "backupFile": "1314_converters_engineering_calculations_validation_analysis_formatter_js.bak"
+    },
+    {
+      "id": 1315,
+      "timestamp": "2026-12-21 07:52:33",
+      "file": "tests/engineering-calculation-validation-reports.test.mjs",
+      "context": "R2.5 FIT count (after edit)",
+      "backupFile": "1315_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1316,
+      "timestamp": "2026-12-21 07:55:19",
+      "file": "converters/engineering-calculations/catalog/prefill-presets.js",
+      "context": "R4.1 field sources",
+      "backupFile": "1306_converters_engineering_calculations_catalog_prefill_presets_js.bak"
+    },
+    {
+      "id": 1317,
+      "timestamp": "2026-12-21 07:55:32",
+      "file": "converters/engineering-calculations/catalog/starter-seeds.js",
+      "context": "R4.1 seed field sources",
+      "backupFile": "1307_converters_engineering_calculations_catalog_starter_seeds_js.bak"
+    },
+    {
+      "id": 1318,
+      "timestamp": "2026-12-21 07:55:36",
+      "file": "converters/engineering-calculations/catalog/index.js",
+      "context": "R4.1 export",
+      "backupFile": "1308_converters_engineering_calculations_catalog_index_js.bak"
+    },
+    {
+      "id": 1319,
+      "timestamp": "2026-12-21 07:55:49",
+      "file": "tabs/engineering-console-prefill-state.js",
+      "context": "R4.1 field provenance",
+      "backupFile": "1309_tabs_engineering_console_prefill_state_js.bak"
+    },
+    {
+      "id": 1320,
+      "timestamp": "2026-12-21 07:55:49",
+      "file": "tabs/engineering-calculation-console-sections.js",
+      "context": "R4.1 field provenance",
+      "backupFile": "1310_tabs_engineering_calculation_console_sections_js.bak"
+    },
+    {
+      "id": 1321,
+      "timestamp": "2026-12-21 07:55:49",
+      "file": "tabs/engineering-calculations-tab.js",
+      "context": "R4.1 field provenance",
+      "backupFile": "1311_tabs_engineering_calculations_tab_js.bak"
+    },
+    {
+      "id": 1322,
+      "timestamp": "2026-12-21 07:55:49",
+      "file": "tabs/engineering-calculations.css",
+      "context": "R4.1 field provenance",
+      "backupFile": "1312_tabs_engineering_calculations_css.bak"
+    },
+    {
+      "id": 1323,
+      "timestamp": "2026-12-21 07:56:36",
+      "file": "docs/APIEngineeringCalcContracts.md",
+      "context": "R4.1 contract section",
+      "backupFile": "1313_docs_APIEngineeringCalcContracts_md.bak"
+    },
+    {
+      "id": 1324,
+      "timestamp": "2026-12-21 08:01:33",
+      "file": "converters/engineering-calculations/pending-definitions.js",
+      "context": "R3.1 surge registration",
+      "backupFile": "1324_converters_engineering_calculations_pending_definitions_js.bak"
+    },
+    {
+      "id": 1325,
+      "timestamp": "2026-12-21 08:01:33",
+      "file": "converters/engineering-calculations/default-registry.js",
+      "context": "R3.1 surge registration",
+      "backupFile": "1325_converters_engineering_calculations_default_registry_js.bak"
+    },
+    {
+      "id": 1326,
+      "timestamp": "2026-12-21 08:03:23",
+      "file": "converters/engineering-calculations/validation/index.js",
+      "context": "R3.1 surge suite",
+      "backupFile": "1326_converters_engineering_calculations_validation_index_js.bak"
+    },
+    {
+      "id": 1327,
+      "timestamp": "2026-12-21 08:03:46",
+      "file": "tabs/engineering-schematics/index.js",
+      "context": "R3.1 surge schematic",
+      "backupFile": "1327_tabs_engineering_schematics_index_js.bak"
+    },
+    {
+      "id": 1328,
+      "timestamp": "2026-12-21 08:03:57",
+      "file": "converters/engineering-calculations/catalog/prefill-presets.js",
+      "context": "R3.1 surge pipe prefill",
+      "backupFile": "1328_converters_engineering_calculations_catalog_prefill_presets_js.bak"
+    },
+    {
+      "id": 1329,
+      "timestamp": "2026-12-21 08:04:18",
+      "file": "tests/engineering-calculation-validation-reports.test.mjs",
+      "context": "R3.1 surge count",
+      "backupFile": "1329_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1330,
+      "timestamp": "2026-12-21 08:05:37",
+      "file": "converters/vibration/benchmark-registry.js",
+      "context": "R3.1 surge benchmark custody",
+      "backupFile": "1330_converters_vibration_benchmark_registry_js.bak"
+    },
+    {
+      "id": 1331,
+      "timestamp": "2026-12-21 08:06:33",
+      "file": "tests/engineering-calculation-console-fit-preflight.test.mjs",
+      "context": "R3.1 surge active",
+      "backupFile": "1331_tests_engineering_calculation_console_fit_preflight_test_mjs.bak"
+    },
+    {
+      "id": 1332,
+      "timestamp": "2026-12-21 08:06:33",
+      "file": "tests/engineering-calculation-core.test.mjs",
+      "context": "R3.1 surge active",
+      "backupFile": "1332_tests_engineering_calculation_core_test_mjs.bak"
+    },
+    {
+      "id": 1333,
+      "timestamp": "2026-12-21 08:06:33",
+      "file": "tests/vibration-benchmark-registry.test.mjs",
+      "context": "R3.1 surge active",
+      "backupFile": "1333_tests_vibration_benchmark_registry_test_mjs.bak"
+    },
+    {
+      "id": 1334,
+      "timestamp": "2026-12-21 08:12:20",
+      "file": "converters/engineering-calculations/adapters/vibration-surge.js",
+      "context": "R3.1 reasons fix",
+      "backupFile": "1334_converters_engineering_calculations_adapters_vibration_surge_js.bak"
+    },
+    {
+      "id": 1335,
+      "timestamp": "2026-12-21 08:11:48",
+      "file": "converters/vibration/masters/index.js",
+      "context": "R3.2 SBC activation",
+      "backupFile": "1334_converters_vibration_masters_index_js.bak"
+    },
+    {
+      "id": 1336,
+      "timestamp": "2026-12-21 08:11:48",
+      "file": "converters/engineering-calculations/default-registry.js",
+      "context": "R3.2 SBC activation",
+      "backupFile": "1335_converters_engineering_calculations_default_registry_js.bak"
+    },
+    {
+      "id": 1337,
+      "timestamp": "2026-12-21 08:11:48",
+      "file": "converters/engineering-calculations/pending-definitions.js",
+      "context": "R3.2 SBC activation",
+      "backupFile": "1336_converters_engineering_calculations_pending_definitions_js.bak"
+    },
+    {
+      "id": 1338,
+      "timestamp": "2026-12-21 08:11:49",
+      "file": "converters/vibration/validation/worked-examples.js",
+      "context": "R3.2 SBC activation",
+      "backupFile": "1337_converters_vibration_validation_worked_examples_js.bak"
+    },
+    {
+      "id": 1339,
+      "timestamp": "2026-12-21 08:11:49",
+      "file": "converters/vibration/benchmark-registry.js",
+      "context": "R3.2 SBC activation",
+      "backupFile": "1338_converters_vibration_benchmark_registry_js.bak"
+    },
+    {
+      "id": 1340,
+      "timestamp": "2026-12-21 08:15:20",
+      "file": "converters/engineering-calculations/adapters/vibration-sbc.js",
+      "context": "R3.2 adapter rewrite",
+      "backupFile": "1340_converters_engineering_calculations_adapters_vibration_sbc_js.bak"
+    },
+    {
+      "id": 1341,
+      "timestamp": "2026-12-21 08:17:50",
+      "file": "converters/engineering-calculations/validation/index.js",
+      "context": "R3.2 register SBC suite",
+      "backupFile": "1341_converters_engineering_calculations_validation_index_js.bak"
+    },
+    {
+      "id": 1342,
+      "timestamp": "2026-12-21 08:18:42",
+      "file": "tests/vibration-benchmark-registry.test.mjs",
+      "context": "R3.2",
+      "backupFile": "1342_tests_vibration_benchmark_registry_test_mjs.bak"
+    },
+    {
+      "id": 1343,
+      "timestamp": "2026-12-21 08:18:58",
+      "file": "converters/engineering-calculations/validation/analysis-formatter.js",
+      "context": "R3.2 SBC steps",
+      "backupFile": "1343_converters_engineering_calculations_validation_analysis_formatter_js.bak"
+    },
+    {
+      "id": 1344,
+      "timestamp": "2026-12-21 08:19:29",
+      "file": "tabs/engineering-schematics/index.js",
+      "context": "R3.2",
+      "backupFile": "1344_tabs_engineering_schematics_index_js.bak"
+    },
+    {
+      "id": 1345,
+      "timestamp": "2026-12-21 08:20:47",
+      "file": "tabs/vibration-integrity-sbc-workspace-view.js",
+      "context": "R3.2 SBC active",
+      "backupFile": "1345_tabs_vibration_integrity_sbc_workspace_view_js.bak"
+    },
+    {
+      "id": 1346,
+      "timestamp": "2026-12-21 08:20:47",
+      "file": "tabs/vibration-integrity-sbc-workspace-model.js",
+      "context": "R3.2 SBC active",
+      "backupFile": "1346_tabs_vibration_integrity_sbc_workspace_model_js.bak"
+    },
+    {
+      "id": 1347,
+      "timestamp": "2026-12-21 08:20:47",
+      "file": "tests/vibration-sbc-full-workspace.test.mjs",
+      "context": "R3.2 SBC active",
+      "backupFile": "1347_tests_vibration_sbc_full_workspace_test_mjs.bak"
+    },
+    {
+      "id": 1348,
+      "timestamp": "2026-12-21 08:21:20",
+      "file": "tests/engineering-calculation-console-fit-preflight.test.mjs",
+      "context": "R3.2",
+      "backupFile": "1348_tests_engineering_calculation_console_fit_preflight_test_mjs.bak"
+    },
+    {
+      "id": 1349,
+      "timestamp": "2026-12-21 08:21:20",
+      "file": "tests/engineering-calculation-core.test.mjs",
+      "context": "R3.2",
+      "backupFile": "1349_tests_engineering_calculation_core_test_mjs.bak"
+    },
+    {
+      "id": 1350,
+      "timestamp": "2026-12-21 08:21:20",
+      "file": "tests/engineering-calculation-validation-reports.test.mjs",
+      "context": "R3.2",
+      "backupFile": "1350_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1351,
+      "timestamp": "2026-12-22 03:06:23",
+      "file": "converters/engineering-calculations/validation/analysis-formatter.js",
+      "context": "R3.2 readable SBC LOF step",
+      "backupFile": "1351_converters_engineering_calculations_validation_analysis_formatter_js.bak"
+    },
+    {
+      "id": 1352,
+      "timestamp": "2026-12-22 03:16:44",
+      "file": "converters/engineering-calculations/catalog/prefill-presets.js",
+      "context": "R3.3 slug pipe-size prefill",
+      "backupFile": "1352_converters_engineering_calculations_catalog_prefill_presets_js.bak"
+    },
+    {
+      "id": 1353,
+      "timestamp": "2026-12-22 03:17:36",
+      "file": "converters/engineering-calculations/default-registry.js",
+      "context": "R3.3 register slug",
+      "backupFile": "1353_converters_engineering_calculations_default_registry_js.bak"
+    },
+    {
+      "id": 1354,
+      "timestamp": "2026-12-22 03:17:36",
+      "file": "converters/engineering-calculations/pending-definitions.js",
+      "context": "R3.3 register slug",
+      "backupFile": "1354_converters_engineering_calculations_pending_definitions_js.bak"
+    },
+    {
+      "id": 1355,
+      "timestamp": "2026-12-22 03:19:19",
+      "file": "converters/engineering-calculations/validation/index.js",
+      "context": "R3.3 register slug suite",
+      "backupFile": "1355_converters_engineering_calculations_validation_index_js.bak"
+    },
+    {
+      "id": 1356,
+      "timestamp": "2026-12-22 03:20:07",
+      "file": "converters/engineering-calculations/validation/analysis-formatter.js",
+      "context": "R3.3 slug steps",
+      "backupFile": "1356_converters_engineering_calculations_validation_analysis_formatter_js.bak"
+    },
+    {
+      "id": 1357,
+      "timestamp": "2026-12-22 03:20:39",
+      "file": "tabs/engineering-schematics/index.js",
+      "context": "R3.3 slug schematic",
+      "backupFile": "1357_tabs_engineering_schematics_index_js.bak"
+    },
+    {
+      "id": 1358,
+      "timestamp": "2026-12-22 03:21:04",
+      "file": "tabs/engineering-calculation-console-json-guidance.js",
+      "context": "R3.3 bends guidance",
+      "backupFile": "1358_tabs_engineering_calculation_console_json_guidance_js.bak"
+    },
+    {
+      "id": 1359,
+      "timestamp": "2026-12-22 03:21:16",
+      "file": "tests/engineering-calculation-core.test.mjs",
+      "context": "R3.3 slug active",
+      "backupFile": "1359_tests_engineering_calculation_core_test_mjs.bak"
+    },
+    {
+      "id": 1360,
+      "timestamp": "2026-12-22 03:21:16",
+      "file": "tests/engineering-calculation-validation-reports.test.mjs",
+      "context": "R3.3 slug active",
+      "backupFile": "1360_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1361,
+      "timestamp": "2026-12-22 03:24:28",
+      "file": "converters/vibration/benchmark-registry.js",
+      "context": "R3.3 slug families",
+      "backupFile": "1361_converters_vibration_benchmark_registry_js.bak"
+    },
+    {
+      "id": 1362,
+      "timestamp": "2026-12-22 03:25:39",
+      "file": "tests/engineering-calculation-console-fit-preflight.test.mjs",
+      "context": "R3.3 slug active",
+      "backupFile": "1362_tests_engineering_calculation_console_fit_preflight_test_mjs.bak"
+    },
+    {
+      "id": 1363,
+      "timestamp": "2026-12-22 03:25:39",
+      "file": "tests/vibration-benchmark-registry.test.mjs",
+      "context": "R3.3 slug active",
+      "backupFile": "1363_tests_vibration_benchmark_registry_test_mjs.bak"
+    },
+    {
+      "id": 1364,
+      "timestamp": "2026-12-22 03:30:09",
+      "file": "converters/engineering-calculations/default-registry.js",
+      "context": "R3.4 blast",
+      "backupFile": "1364_converters_engineering_calculations_default_registry_js.bak"
+    },
+    {
+      "id": 1365,
+      "timestamp": "2026-12-22 03:30:09",
+      "file": "converters/engineering-calculations/pending-definitions.js",
+      "context": "R3.4 blast",
+      "backupFile": "1365_converters_engineering_calculations_pending_definitions_js.bak"
+    },
+    {
+      "id": 1366,
+      "timestamp": "2026-12-22 03:30:10",
+      "file": "tests/engineering-calculation-core.test.mjs",
+      "context": "R3.4 blast",
+      "backupFile": "1366_tests_engineering_calculation_core_test_mjs.bak"
+    },
+    {
+      "id": 1367,
+      "timestamp": "2026-12-22 03:30:10",
+      "file": "tests/engineering-calculation-validation-reports.test.mjs",
+      "context": "R3.4 blast",
+      "backupFile": "1367_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1368,
+      "timestamp": "2026-12-22 03:30:10",
+      "file": "converters/engineering-calculations/catalog/prefill-presets.js",
+      "context": "R3.4 blast",
+      "backupFile": "1368_converters_engineering_calculations_catalog_prefill_presets_js.bak"
+    },
+    {
+      "id": 1369,
+      "timestamp": "2026-12-22 03:30:10",
+      "file": "converters/engineering-calculations/validation/index.js",
+      "context": "R3.4 blast",
+      "backupFile": "1369_converters_engineering_calculations_validation_index_js.bak"
+    },
+    {
+      "id": 1370,
+      "timestamp": "2026-12-22 03:30:10",
+      "file": "converters/engineering-calculations/validation/analysis-formatter.js",
+      "context": "R3.4 blast",
+      "backupFile": "1370_converters_engineering_calculations_validation_analysis_formatter_js.bak"
+    },
+    {
+      "id": 1371,
+      "timestamp": "2026-12-22 03:30:10",
+      "file": "tabs/engineering-schematics/index.js",
+      "context": "R3.4 blast",
+      "backupFile": "1371_tabs_engineering_schematics_index_js.bak"
+    },
+    {
+      "id": 1372,
+      "timestamp": "2026-12-22 03:53:53",
+      "file": "converters/engineering-calculations/catalog/prefill-presets.js",
+      "context": "R4.2 wire B31.3 thickness and material design prefill",
+      "backupFile": "1372_converters_engineering_calculations_catalog_prefill_presets_js.bak"
+    },
+    {
+      "id": 1373,
+      "timestamp": "2026-12-22 03:54:00",
+      "file": "tabs/engineering-console-datasheet-bar.js",
+      "context": "R4.2 hide header/branch role select for single-pipe B31.3 calcs",
+      "backupFile": "1373_tabs_engineering_console_datasheet_bar_js.bak"
+    },
+    {
+      "id": 1374,
+      "timestamp": "2026-12-22 04:00:41",
+      "file": "converters/engineering-calculations/catalog/index.js",
+      "context": "R9.1 route selectors through the selector hub",
+      "backupFile": "1374_converters_engineering_calculations_catalog_index_js.bak"
+    },
+    {
+      "id": 1375,
+      "timestamp": "2026-12-22 04:01:11",
+      "file": "tabs/engineering-console-datasheet-bar.js",
+      "context": "R9.1 render the piping class picker",
+      "backupFile": "1375_tabs_engineering_console_datasheet_bar_js.bak"
+    },
+    {
+      "id": 1376,
+      "timestamp": "2026-12-22 04:01:12",
+      "file": "tabs/engineering-console-actions.js",
+      "context": "R9.1 piping class picker actions",
+      "backupFile": "1376_tabs_engineering_console_actions_js.bak"
+    },
+    {
+      "id": 1377,
+      "timestamp": "2026-12-22 04:02:43",
+      "file": "tests/engineering-console-prefill.test.mjs",
+      "context": "R9.1 branch reinforcement now lists the piping class picker first",
+      "backupFile": "1377_tests_engineering_console_prefill_test_mjs.bak"
+    },
+    {
+      "id": 1378,
+      "timestamp": "2026-12-22 04:17:55",
+      "file": "converters/engineering-calculations/catalog/pipe-catalog.js",
+      "context": "R9.9 exact pipe ODs from the inch column",
+      "backupFile": "1378_converters_engineering_calculations_catalog_pipe_catalog_js.bak"
+    },
+    {
+      "id": 1379,
+      "timestamp": "2026-12-22 04:18:37",
+      "file": "tests/engineering-console-prefill.test.mjs",
+      "context": "R9.9 exact OD expectation",
+      "backupFile": "1379_tests_engineering_console_prefill_test_mjs.bak"
+    },
+    {
+      "id": 1380,
+      "timestamp": "2026-12-22 04:29:01",
+      "file": "tabs/engineering-console-datasheet-bar.js",
+      "context": "R4.3 weight component picker",
+      "backupFile": "1380_tabs_engineering_console_datasheet_bar_js.bak"
+    },
+    {
+      "id": 1381,
+      "timestamp": "2026-12-22 04:29:01",
+      "file": "tabs/engineering-console-actions.js",
+      "context": "R4.3 weight component picker actions",
+      "backupFile": "1381_tabs_engineering_console_actions_js.bak"
+    },
+    {
+      "id": 1382,
+      "timestamp": "2026-12-21 08:22:43",
+      "file": "converters/engineering-calculations/adapters/b313.js",
+      "context": "B31.3 allowances required (owner decision 21 Dec)",
+      "backupFile": "1301_converters_engineering_calculations_adapters_b313_js.bak"
+    },
+    {
+      "id": 1383,
+      "timestamp": "2026-12-21 08:23:01",
+      "file": "converters/xml-cii2019-core/b313-preview-wall-update.js",
+      "context": "B31.3 allowances explicit",
+      "backupFile": "1302_converters_xml_cii2019_core_b313_preview_wall_update_js.bak"
+    },
+    {
+      "id": 1384,
+      "timestamp": "2026-12-21 08:23:19",
+      "file": "tests/engineering-calculation-core.test.mjs",
+      "context": "B31.3 allowances explicit",
+      "backupFile": "1303_tests_engineering_calculation_core_test_mjs.bak"
+    },
+    {
+      "id": 1385,
+      "timestamp": "2026-12-22 04:41:13",
+      "file": "converters/engineering-calculations/supports/cl-a1/fea-master-r50.mjs",
+      "context": "R7 CL-A1 ear fill from drawing -0022 (owner choice 22 Dec)",
+      "backupFile": "1301_converters_engineering_calculations_supports_cl_a1_fea_master_r50_mjs.bak"
+    },
+    {
+      "id": 1386,
+      "timestamp": "2026-12-22 04:41:13",
+      "file": "converters/engineering-calculations/supports/cl-a1/fea-master-view.mjs",
+      "context": "R7 CL-A1 ear fill from drawing -0022 (owner choice 22 Dec)",
+      "backupFile": "1302_converters_engineering_calculations_supports_cl_a1_fea_master_view_mjs.bak"
+    },
+    {
+      "id": 1387,
+      "timestamp": "2026-12-22 04:41:13",
+      "file": "tests/cl-a1-fea-master.test.mjs",
+      "context": "R7 CL-A1 ear fill from drawing -0022 (owner choice 22 Dec)",
+      "backupFile": "1303_tests_cl_a1_fea_master_test_mjs.bak"
+    },
+    {
+      "id": 1388,
+      "timestamp": "2026-12-22 04:41:13",
+      "file": "converters/engineering-calculations/supports/cl-a1/INPUT_BASIS.md",
+      "context": "R7 CL-A1 ear fill from drawing -0022 (owner choice 22 Dec)",
+      "backupFile": "1304_converters_engineering_calculations_supports_cl_a1_INPUT_BASIS_md.bak"
+    },
+    {
+      "id": 1389,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "converters/vibration/cavitation/calculate-t29.js",
+      "context": "R3.5 cavitation",
+      "backupFile": "1372_converters_vibration_cavitation_calculate_t29_js.bak"
+    },
+    {
+      "id": 1390,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "converters/engineering-calculations/adapters/vibration-cavitation.js",
+      "context": "R3.5 cavitation",
+      "backupFile": "1373_converters_engineering_calculations_adapters_vibration_cavitation_js.bak"
+    },
+    {
+      "id": 1391,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "scripts/data/build-liquid-vapour-pressure-table.py",
+      "context": "R3.5 cavitation",
+      "backupFile": "1374_scripts_data_build_liquid_vapour_pressure_table_py.bak"
+    },
+    {
+      "id": 1392,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "converters/vibration/cavitation/liquid-vapour-pressure-data.js",
+      "context": "R3.5 cavitation",
+      "backupFile": "1375_converters_vibration_cavitation_liquid_vapour_pressure_data_js.bak"
+    },
+    {
+      "id": 1393,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "tests/fixtures/cavitation-t29-benchmark-cases.json",
+      "context": "R3.5 cavitation",
+      "backupFile": "1376_tests_fixtures_cavitation_t29_benchmark_cases_json.bak"
+    },
+    {
+      "id": 1394,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "converters/vibration/benchmark-registry.js",
+      "context": "R3.5 cavitation",
+      "backupFile": "1377_converters_vibration_benchmark_registry_js.bak"
+    },
+    {
+      "id": 1395,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "tests/engineering-calculation-core.test.mjs",
+      "context": "R3.5 cavitation",
+      "backupFile": "1378_tests_engineering_calculation_core_test_mjs.bak"
+    },
+    {
+      "id": 1396,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "tests/engineering-calculation-validation-reports.test.mjs",
+      "context": "R3.5 cavitation",
+      "backupFile": "1379_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1397,
+      "timestamp": "2026-12-22 04:38:05",
+      "file": "tests/engineering-calculation-console-fit-preflight.test.mjs",
+      "context": "R3.5 cavitation",
+      "backupFile": "1380_tests_engineering_calculation_console_fit_preflight_test_mjs.bak"
+    },
+    {
+      "id": 1398,
+      "timestamp": "2026-12-22 04:50:56",
+      "file": "agents/PR511_cavitation-t29_workreport.md",
+      "context": "R3.5 CI result",
+      "backupFile": "1381_agents_PR511_cavitation_t29_workreport_md.bak"
+    },
+    {
+      "id": 1399,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "converters/engineering-calculations/default-registry.js",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1381_converters_engineering_calculations_default_registry_js.bak"
+    },
+    {
+      "id": 1400,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "converters/engineering-calculations/validation/index.js",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1382_converters_engineering_calculations_validation_index_js.bak"
+    },
+    {
+      "id": 1401,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "converters/engineering-calculations/validation/analysis-formatter.js",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1383_converters_engineering_calculations_validation_analysis_formatter_js.bak"
+    },
+    {
+      "id": 1402,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "tabs/engineering-schematics/index.js",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1384_tabs_engineering_schematics_index_js.bak"
+    },
+    {
+      "id": 1403,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "converters/vibration/benchmark-registry.js",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1385_converters_vibration_benchmark_registry_js.bak"
+    },
+    {
+      "id": 1404,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "tests/vibration-benchmark-registry.test.mjs",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1386_tests_vibration_benchmark_registry_test_mjs.bak"
+    },
+    {
+      "id": 1405,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "tests/engineering-calculation-core.test.mjs",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1387_tests_engineering_calculation_core_test_mjs.bak"
+    },
+    {
+      "id": 1406,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "tests/engineering-calculation-validation-reports.test.mjs",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1388_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1407,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "tests/engineering-calculation-console-fit-preflight.test.mjs",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1389_tests_engineering_calculation_console_fit_preflight_test_mjs.bak"
+    },
+    {
+      "id": 1408,
+      "timestamp": "2026-12-22 04:46:28",
+      "file": "tests/vibration-ei-mainline-aggregation.test.mjs",
+      "context": "R6.2 mechanical excitation",
+      "backupFile": "1390_tests_vibration_ei_mainline_aggregation_test_mjs.bak"
+    },
+    {
+      "id": 1409,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "converters/vibration/deadleg/method.js",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1392_converters_vibration_deadleg_method_js.bak"
+    },
+    {
+      "id": 1410,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "converters/engineering-calculations/default-registry.js",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1393_converters_engineering_calculations_default_registry_js.bak"
+    },
+    {
+      "id": 1411,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "converters/engineering-calculations/validation/index.js",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1394_converters_engineering_calculations_validation_index_js.bak"
+    },
+    {
+      "id": 1412,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "converters/engineering-calculations/validation/analysis-formatter.js",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1395_converters_engineering_calculations_validation_analysis_formatter_js.bak"
+    },
+    {
+      "id": 1413,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "tabs/engineering-schematics/index.js",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1396_tabs_engineering_schematics_index_js.bak"
+    },
+    {
+      "id": 1414,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "converters/vibration/benchmark-families-t2-coverage.js",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1397_converters_vibration_benchmark_families_t2_coverage_js.bak"
+    },
+    {
+      "id": 1415,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "tests/vibration-benchmark-registry.test.mjs",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1398_tests_vibration_benchmark_registry_test_mjs.bak"
+    },
+    {
+      "id": 1416,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "tests/engineering-calculation-core.test.mjs",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1399_tests_engineering_calculation_core_test_mjs.bak"
+    },
+    {
+      "id": 1417,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "tests/engineering-calculation-validation-reports.test.mjs",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1400_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1418,
+      "timestamp": "2026-12-22 04:55:03",
+      "file": "tests/engineering-calculation-console-fit-preflight.test.mjs",
+      "context": "R6.3 deadleg pulsation",
+      "backupFile": "1401_tests_engineering_calculation_console_fit_preflight_test_mjs.bak"
+    },
+    {
+      "id": 1419,
+      "timestamp": "2026-12-22 04:26:36",
+      "file": "converters/engineering-calculations/catalog/selector-hub.js",
+      "context": "R9.2 fluid table and picker",
+      "backupFile": "1380_converters_engineering_calculations_catalog_selector_hub_js.bak"
+    },
+    {
+      "id": 1420,
+      "timestamp": "2026-12-22 04:26:36",
+      "file": "converters/engineering-calculations/catalog/index.js",
+      "context": "R9.2 fluid table and picker",
+      "backupFile": "1381_converters_engineering_calculations_catalog_index_js.bak"
+    },
+    {
+      "id": 1421,
+      "timestamp": "2026-12-22 04:26:36",
+      "file": "converters/engineering-calculations/catalog/flange-relief-catalog.js",
+      "context": "R9.2 fluid table and picker",
+      "backupFile": "1382_converters_engineering_calculations_catalog_flange_relief_catalog_js.bak"
+    },
+    {
+      "id": 1422,
+      "timestamp": "2026-12-22 04:26:36",
+      "file": "converters/engineering-calculations/catalog/prefill-presets.js",
+      "context": "R9.2 fluid table and picker",
+      "backupFile": "1383_converters_engineering_calculations_catalog_prefill_presets_js.bak"
+    },
+    {
+      "id": 1423,
+      "timestamp": "2026-12-22 04:26:36",
+      "file": "tabs/engineering-console-actions.js",
+      "context": "R9.2 fluid table and picker",
+      "backupFile": "1384_tabs_engineering_console_actions_js.bak"
+    },
+    {
+      "id": 1424,
+      "timestamp": "2026-12-22 04:26:36",
+      "file": "tabs/engineering-console-datasheet-bar.js",
+      "context": "R9.2 fluid table and picker",
+      "backupFile": "1385_tabs_engineering_console_datasheet_bar_js.bak"
+    },
+    {
+      "id": 1425,
+      "timestamp": "2026-12-22 04:26:36",
+      "file": "tabs/engineering-console-prefill-state.js",
+      "context": "R9.2 fluid table and picker",
+      "backupFile": "1386_tabs_engineering_console_prefill_state_js.bak"
+    },
+    {
+      "id": 1426,
+      "timestamp": "2026-12-22 04:26:36",
+      "file": "tests/engineering-console-prefill.test.mjs",
+      "context": "R9.2 fluid table and picker",
+      "backupFile": "1387_tests_engineering_console_prefill_test_mjs.bak"
+    },
+    {
+      "id": 1427,
+      "timestamp": "2026-12-22 04:26:36",
+      "file": "tests/engineering-basis-prefill-contract.test.mjs",
+      "context": "R9.2 fluid table and picker",
+      "backupFile": "1388_tests_engineering_basis_prefill_contract_test_mjs.bak"
+    },
+    {
+      "id": 1428,
+      "timestamp": "2026-12-22 04:34:27",
+      "file": "tabs/vibration-integrity-actions.js",
+      "context": "R9.2 FIT workspace fluid picker",
+      "backupFile": "1389_tabs_vibration_integrity_actions_js.bak"
+    },
+    {
+      "id": 1429,
+      "timestamp": "2026-12-22 04:34:28",
+      "file": "tabs/vibration-integrity-engineering-basis-view.js",
+      "context": "R9.2 FIT workspace fluid picker",
+      "backupFile": "1390_tabs_vibration_integrity_engineering_basis_view_js.bak"
+    },
+    {
+      "id": 1430,
+      "timestamp": "2026-12-22 04:35:40",
+      "file": "tabs/engineering-calculations.css",
+      "context": "R9.2 field column and fluid bar layout",
+      "backupFile": "1391_tabs_engineering_calculations_css.bak"
+    },
+    {
+      "id": 1431,
+      "timestamp": "2026-12-22 04:35:40",
+      "file": "tabs/vibration-integrity.css",
+      "context": "R9.2 field column and fluid bar layout",
+      "backupFile": "1392_tabs_vibration_integrity_css.bak"
+    },
+    {
+      "id": 1432,
+      "timestamp": "2026-12-22 04:27:06",
+      "file": "tabs/engineering-schematics/index.js",
+      "context": "R9.5 drawings and step breakdown",
+      "backupFile": "1380_tabs_engineering_schematics_index_js.bak"
+    },
+    {
+      "id": 1433,
+      "timestamp": "2026-12-22 04:27:06",
+      "file": "tabs/engineering-schematics/svg-primitives.js",
+      "context": "R9.5 drawings and step breakdown",
+      "backupFile": "1381_tabs_engineering_schematics_svg_primitives_js.bak"
+    },
+    {
+      "id": 1434,
+      "timestamp": "2026-12-22 04:27:06",
+      "file": "converters/engineering-calculations/validation/analysis-formatter.js",
+      "context": "R9.5 drawings and step breakdown",
+      "backupFile": "1382_converters_engineering_calculations_validation_analysis_formatter_js.bak"
+    },
+    {
+      "id": 1435,
+      "timestamp": "2026-12-22 04:27:06",
+      "file": "tabs/engineering-calculation-console-sections.js",
+      "context": "R9.5 drawings and step breakdown",
+      "backupFile": "1383_tabs_engineering_calculation_console_sections_js.bak"
+    },
+    {
+      "id": 1436,
+      "timestamp": "2026-12-22 04:27:06",
+      "file": "tabs/engineering-calculations.css",
+      "context": "R9.5 drawings and step breakdown",
+      "backupFile": "1384_tabs_engineering_calculations_css.bak"
+    },
+    {
+      "id": 1437,
+      "timestamp": "2026-12-22 04:27:06",
+      "file": "tabs/vibration-aiv-qualification-view.js",
+      "context": "R9.5 drawings and step breakdown",
+      "backupFile": "1385_tabs_vibration_aiv_qualification_view_js.bak"
+    },
+    {
+      "id": 1438,
+      "timestamp": "2026-12-22 04:27:06",
+      "file": "tests/engineering-schematics-svg.test.mjs",
+      "context": "R9.5 drawings and step breakdown",
+      "backupFile": "1386_tests_engineering_schematics_svg_test_mjs.bak"
+    },
+    {
+      "id": 1439,
+      "timestamp": "2026-12-22 04:29:38",
+      "file": "tabs/engineering-console-prefill-state.js",
+      "context": "R9.5: object prefill values (mill tolerance) reached the page as [object Object]",
+      "backupFile": "1387_tabs_engineering_console_prefill_state_js.bak"
+    },
+    {
+      "id": 1440,
+      "timestamp": "2026-12-22 09:14:05",
+      "file": "tabs/engineering-schematics/b313-schematic.js",
+      "context": "R9.5: allowances are required on main (owner decision 21 Dec)",
+      "backupFile": "1397_tabs_engineering_schematics_b313_schematic_js.bak"
+    },
+    {
+      "id": 1441,
+      "timestamp": "2026-12-22 09:14:06",
+      "file": "tests/engineering-pipe-bolt-weight-drawings.test.mjs",
+      "context": "R9.5: allowances are required on main (owner decision 21 Dec)",
+      "backupFile": "1398_tests_engineering_pipe_bolt_weight_drawings_test_mjs.bak"
+    },
+    {
+      "id": 1442,
+      "timestamp": "2026-12-22 04:35:21",
+      "file": "tabs/vibration-integrity-actions.js",
+      "context": "R9.7 main-line LOF into SBC",
+      "backupFile": "1388_tabs_vibration_integrity_actions_js.bak"
+    },
+    {
+      "id": 1443,
+      "timestamp": "2026-12-22 04:35:21",
+      "file": "tabs/vibration-aiv-screening-session.js",
+      "context": "R9.7 main-line LOF into SBC",
+      "backupFile": "1389_tabs_vibration_aiv_screening_session_js.bak"
+    },
+    {
+      "id": 1444,
+      "timestamp": "2026-12-22 04:35:21",
+      "file": "tabs/engineering-console-actions.js",
+      "context": "R9.7 main-line LOF into SBC",
+      "backupFile": "1390_tabs_engineering_console_actions_js.bak"
+    },
+    {
+      "id": 1445,
+      "timestamp": "2026-12-22 04:35:21",
+      "file": "tabs/engineering-console-datasheet-bar.js",
+      "context": "R9.7 main-line LOF into SBC",
+      "backupFile": "1391_tabs_engineering_console_datasheet_bar_js.bak"
+    },
+    {
+      "id": 1446,
+      "timestamp": "2026-12-22 04:37:20",
+      "file": "tabs/engineering-calculations-tab.js",
+      "context": "R9.7 Calculate follows the run mode",
+      "backupFile": "1392_tabs_engineering_calculations_tab_js.bak"
+    },
+    {
+      "id": 1447,
+      "timestamp": "2026-12-22 04:37:58",
+      "file": "tabs/engineering-console-plain-result.js",
+      "context": "R9.7 SBC result line",
+      "backupFile": "1393_tabs_engineering_console_plain_result_js.bak"
+    },
+    {
+      "id": 1448,
+      "timestamp": "2026-12-22 04:40:58",
+      "file": "tabs/engineering-calculation-console-sections.js",
+      "context": "R9.4 standard choices",
+      "backupFile": "1394_tabs_engineering_calculation_console_sections_js.bak"
+    },
+    {
+      "id": 1449,
+      "timestamp": "2026-12-22 04:40:58",
+      "file": "tabs/engineering-console-actions.js",
+      "context": "R9.4 standard choices",
+      "backupFile": "1395_tabs_engineering_console_actions_js.bak"
+    },
+    {
+      "id": 1450,
+      "timestamp": "2026-12-22 04:40:58",
+      "file": "tabs/engineering-console-plain-result.js",
+      "context": "R9.4 standard choices",
+      "backupFile": "1396_tabs_engineering_console_plain_result_js.bak"
+    },
+    {
+      "id": 1451,
+      "timestamp": "2026-12-22 04:40:58",
+      "file": "tabs/engineering-schematics/slug-schematic.js",
+      "context": "R9.4 standard choices",
+      "backupFile": "1397_tabs_engineering_schematics_slug_schematic_js.bak"
+    },
+    {
+      "id": 1452,
+      "timestamp": "2026-12-22 04:40:58",
+      "file": "converters/engineering-calculations/catalog/index.js",
+      "context": "R9.4 standard choices",
+      "backupFile": "1398_converters_engineering_calculations_catalog_index_js.bak"
+    },
+    {
+      "id": 1453,
+      "timestamp": "2026-12-22 04:41:34",
+      "file": "tabs/engineering-calculations.css",
+      "context": "R9.4 choice field layout",
+      "backupFile": "1399_tabs_engineering_calculations_css.bak"
+    },
+    {
+      "id": 1454,
+      "timestamp": "2026-12-22 14:38:41",
+      "file": "tests/hp-piping-class-orchestrator-parity.test.mjs",
+      "context": "Update stale fatigue calculation ID in HP orchestrator parity test",
+      "backupFile": "1454_tests_hp_piping_class_orchestrator_parity_test_mjs.bak"
+    },
+    {
+      "id": 1455,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-776-validation.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1419__github_workflows_issue_776_validation_yml.bak"
+    },
+    {
+      "id": 1456,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-781-worker-weight-validation.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1420__github_workflows_issue_781_worker_weight_validation_yml.bak"
+    },
+    {
+      "id": 1457,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-836-c05-2-piping-class.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1421__github_workflows_issue_836_c05_2_piping_class_yml.bak"
+    },
+    {
+      "id": 1458,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-837-c05-3-mat-map.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1422__github_workflows_issue_837_c05_3_mat_map_yml.bak"
+    },
+    {
+      "id": 1459,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-841-c05-7-final-qualification.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1423__github_workflows_issue_841_c05_7_final_qualification_yml.bak"
+    },
+    {
+      "id": 1460,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-859-c05-4-5-valve-weight.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1424__github_workflows_issue_859_c05_4_5_valve_weight_yml.bak"
+    },
+    {
+      "id": 1461,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-860-c05-4-6-valve-weight-final.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1425__github_workflows_issue_860_c05_4_6_valve_weight_final_yml.bak"
+    },
+    {
+      "id": 1462,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-892-c05-6-1-three-master.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1426__github_workflows_issue_892_c05_6_1_three_master_yml.bak"
+    },
+    {
+      "id": 1463,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-893-c05-6-2-consumer-authority.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1427__github_workflows_issue_893_c05_6_2_consumer_authority_yml.bak"
+    },
+    {
+      "id": 1464,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-894-c05-6-3-dataset-scale.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1428__github_workflows_issue_894_c05_6_3_dataset_scale_yml.bak"
+    },
+    {
+      "id": 1465,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-895-c05-6-4-final-qualification.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1429__github_workflows_issue_895_c05_6_4_final_qualification_yml.bak"
+    },
+    {
+      "id": 1466,
+      "timestamp": "2026-12-22 09:54:58",
+      "file": ".github/workflows/issue-903-c06-3-topology-delta.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1430__github_workflows_issue_903_c06_3_topology_delta_yml.bak"
+    },
+    {
+      "id": 1467,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/issue-781-regex-master-evidence.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1466__github_workflows_issue_781_regex_master_evidence_yml.bak"
+    },
+    {
+      "id": 1468,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/issue-902-c06-2-combined-authority.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1467__github_workflows_issue_902_c06_2_combined_authority_yml.bak"
+    },
+    {
+      "id": 1469,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/issue-905-c06-5-final-qualification.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1468__github_workflows_issue_905_c06_5_final_qualification_yml.bak"
+    },
+    {
+      "id": 1470,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-1105-original-idb.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1469__github_workflows_lfj_1105_original_idb_yml.bak"
+    },
+    {
+      "id": 1471,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-1105-provisional-stage.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1470__github_workflows_lfj_1105_provisional_stage_yml.bak"
+    },
+    {
+      "id": 1472,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-1147-b0-06-page-integrity.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1471__github_workflows_lfj_1147_b0_06_page_integrity_yml.bak"
+    },
+    {
+      "id": 1473,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-1147-b0-07-head-fencing.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1472__github_workflows_lfj_1147_b0_07_head_fencing_yml.bak"
+    },
+    {
+      "id": 1474,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-1147-b0-consumer-projection.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1473__github_workflows_lfj_1147_b0_consumer_projection_yml.bak"
+    },
+    {
+      "id": 1475,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-1147-b0-query-experiment.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1474__github_workflows_lfj_1147_b0_query_experiment_yml.bak"
+    },
+    {
+      "id": 1476,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-1147-b0-sparse-experiment.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1475__github_workflows_lfj_1147_b0_sparse_experiment_yml.bak"
+    },
+    {
+      "id": 1477,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-1147-b0-xml-csv-parity.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1476__github_workflows_lfj_1147_b0_xml_csv_parity_yml.bak"
+    },
+    {
+      "id": 1478,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-226-o1-default-route.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1477__github_workflows_lfj_226_o1_default_route_yml.bak"
+    },
+    {
+      "id": 1479,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-226-o1-generated-capacity.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1478__github_workflows_lfj_226_o1_generated_capacity_yml.bak"
+    },
+    {
+      "id": 1480,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-226-o1-lifecycle.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1479__github_workflows_lfj_226_o1_lifecycle_yml.bak"
+    },
+    {
+      "id": 1481,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-226-o1-policy-boundaries.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1480__github_workflows_lfj_226_o1_policy_boundaries_yml.bak"
+    },
+    {
+      "id": 1482,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-226-o1-semantic-served.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1481__github_workflows_lfj_226_o1_semantic_served_yml.bak"
+    },
+    {
+      "id": 1483,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-226-o1-w10-asset-parity.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1482__github_workflows_lfj_226_o1_w10_asset_parity_yml.bak"
+    },
+    {
+      "id": 1484,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-226-o1-w11-scope-nc.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1483__github_workflows_lfj_226_o1_w11_scope_nc_yml.bak"
+    },
+    {
+      "id": 1485,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-226-o1-w15-joint-boundary.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1484__github_workflows_lfj_226_o1_w15_joint_boundary_yml.bak"
+    },
+    {
+      "id": 1486,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-226-o1-worker-intake.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1485__github_workflows_lfj_226_o1_worker_intake_yml.bak"
+    },
+    {
+      "id": 1487,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-r10-ports.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1486__github_workflows_lfj_r10_ports_yml.bak"
+    },
+    {
+      "id": 1488,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-v4-integrated-consumers.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1487__github_workflows_lfj_v4_integrated_consumers_yml.bak"
+    },
+    {
+      "id": 1489,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-v41-deploy.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1488__github_workflows_lfj_v41_deploy_yml.bak"
+    },
+    {
+      "id": 1490,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/lfj-v41-store.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1489__github_workflows_lfj_v41_store_yml.bak"
+    },
+    {
+      "id": 1491,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/vibration-mechanical-stage4-validation.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1490__github_workflows_vibration_mechanical_stage4_validation_yml.bak"
+    },
+    {
+      "id": 1492,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/vibration-roadmap-portability-audit.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1491__github_workflows_vibration_roadmap_portability_audit_yml.bak"
+    },
+    {
+      "id": 1493,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/vibration-roadmap-ui-regression.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1492__github_workflows_vibration_roadmap_ui_regression_yml.bak"
+    },
+    {
+      "id": 1494,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/vibration-roadmap-ui012-viewport-audit.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1493__github_workflows_vibration_roadmap_ui012_viewport_audit_yml.bak"
+    },
+    {
+      "id": 1495,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/xml-cii-229-combined-main-qa.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1494__github_workflows_xml_cii_229_combined_main_qa_yml.bak"
+    },
+    {
+      "id": 1496,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/xml-cii-229-lfj-progress.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1495__github_workflows_xml_cii_229_lfj_progress_yml.bak"
+    },
+    {
+      "id": 1497,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/xml-cii-229-p1b-source-badge-browser.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1496__github_workflows_xml_cii_229_p1b_source_badge_browser_yml.bak"
+    },
+    {
+      "id": 1498,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/xml-cii-229-p3a-preview-worker-authority.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1497__github_workflows_xml_cii_229_p3a_preview_worker_authority_yml.bak"
+    },
+    {
+      "id": 1499,
+      "timestamp": "2026-12-22 14:38:42",
+      "file": ".github/workflows/xml-cii-229-p3b3-real-preview.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1498__github_workflows_xml_cii_229_p3b3_real_preview_yml.bak"
+    },
+    {
+      "id": 1500,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml-cii-229-r02-master-rows.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1499__github_workflows_xml_cii_229_r02_master_rows_yml.bak"
+    },
+    {
+      "id": 1501,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml-cii-229-weight-blank.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1500__github_workflows_xml_cii_229_weight_blank_yml.bak"
+    },
+    {
+      "id": 1502,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml-cii-browser-semantic-core-timing.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1501__github_workflows_xml_cii_browser_semantic_core_timing_yml.bak"
+    },
+    {
+      "id": 1503,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml-cii-preview-b2a-worker-rebuild.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1502__github_workflows_xml_cii_preview_b2a_worker_rebuild_yml.bak"
+    },
+    {
+      "id": 1504,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml-cii-preview-modeb-custody.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1503__github_workflows_xml_cii_preview_modeb_custody_yml.bak"
+    },
+    {
+      "id": 1505,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml-cii-preview-modeb-real-button.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1504__github_workflows_xml_cii_preview_modeb_real_button_yml.bak"
+    },
+    {
+      "id": 1506,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml-cii-preview-modeb-session.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1505__github_workflows_xml_cii_preview_modeb_session_yml.bak"
+    },
+    {
+      "id": 1507,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml-cii-preview-p0-red.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1506__github_workflows_xml_cii_preview_p0_red_yml.bak"
+    },
+    {
+      "id": 1508,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml-cii-preview-p22a-worker.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1507__github_workflows_xml_cii_preview_p22a_worker_yml.bak"
+    },
+    {
+      "id": 1509,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml-cii-preview-p22b-job-lifecycle.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1508__github_workflows_xml_cii_preview_p22b_job_lifecycle_yml.bak"
+    },
+    {
+      "id": 1510,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml-cii-preview-p3a-button.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1509__github_workflows_xml_cii_preview_p3a_button_yml.bak"
+    },
+    {
+      "id": 1511,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml-cii-preview-p3b1-source-pages.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1510__github_workflows_xml_cii_preview_p3b1_source_pages_yml.bak"
+    },
+    {
+      "id": 1512,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml-cii-preview-v7-observer-feedback.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1511__github_workflows_xml_cii_preview_v7_observer_feedback_yml.bak"
+    },
+    {
+      "id": 1513,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml229-bc4-real-ef05-production-candidate.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1512__github_workflows_xml229_bc4_real_ef05_production_candidate_yml.bak"
+    },
+    {
+      "id": 1514,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml229-bundled-weight-existing-workflow.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1513__github_workflows_xml229_bundled_weight_existing_workflow_yml.bak"
+    },
+    {
+      "id": 1515,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml229-canonical-output-readiness.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1514__github_workflows_xml229_canonical_output_readiness_yml.bak"
+    },
+    {
+      "id": 1516,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml229-full-master-original-preview-integrity.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1515__github_workflows_xml229_full_master_original_preview_integrity_yml.bak"
+    },
+    {
+      "id": 1517,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml229-p263-existing-workflow-browser.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1516__github_workflows_xml229_p263_existing_workflow_browser_yml.bak"
+    },
+    {
+      "id": 1518,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml229-postmerge-full-regression.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1517__github_workflows_xml229_postmerge_full_regression_yml.bak"
+    },
+    {
+      "id": 1519,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml229-published-pages-smoke.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1518__github_workflows_xml229_published_pages_smoke_yml.bak"
+    },
+    {
+      "id": 1520,
+      "timestamp": "2026-12-22 14:38:43",
+      "file": ".github/workflows/xml229-simple-applied-weight-ui.yml",
+      "context": "Pin browser jobs to ubuntu-24.04",
+      "backupFile": "1519__github_workflows_xml229_simple_applied_weight_ui_yml.bak"
+    },
+    {
+      "id": 1455,
+      "timestamp": "2026-12-22 15:12:59",
+      "file": "tabs/hp-piping-class-intake-package-review.js",
+      "context": "HP: accept v1 review packages; show why a calculation is blocked",
+      "backupFile": "1455_tabs_hp_piping_class_intake_package_review_js.bak"
+    },
+    {
+      "id": 1456,
+      "timestamp": "2026-12-22 15:12:59",
+      "file": "tabs/hp-piping-class-review-package-verifier.js",
+      "context": "HP: accept v1 review packages; show why a calculation is blocked",
+      "backupFile": "1456_tabs_hp_piping_class_review_package_verifier_js.bak"
+    },
+    {
+      "id": 1457,
+      "timestamp": "2026-12-22 15:12:59",
+      "file": "tabs/hp-piping-class-workbench-tab.js",
+      "context": "HP: accept v1 review packages; show why a calculation is blocked",
+      "backupFile": "1457_tabs_hp_piping_class_workbench_tab_js.bak"
+    },
+    {
+      "id": 1458,
+      "timestamp": "2026-12-22 15:12:59",
+      "file": "tests/hp-piping-class-intake-package.test.mjs",
+      "context": "HP: accept v1 review packages; show why a calculation is blocked",
+      "backupFile": "1458_tests_hp_piping_class_intake_package_test_mjs.bak"
+    },
+    {
+      "id": 1459,
+      "timestamp": "2026-12-22 15:12:59",
+      "file": "tests/hp-piping-class-review-package-verifier-v2.test.mjs",
+      "context": "HP: accept v1 review packages; show why a calculation is blocked",
+      "backupFile": "1459_tests_hp_piping_class_review_package_verifier_v2_test_mjs.bak"
+    },
+    {
+      "id": 1521,
+      "timestamp": "2026-12-22 15:30:22",
+      "file": "scripts/xml-cii-229-p3b3-authored-preview-browser.mjs",
+      "context": "Remove the 35-field cut-off",
+      "backupFile": "1521_scripts_xml_cii_229_p3b3_authored_preview_browser_mjs.bak"
+    },
+    {
+      "id": 1522,
+      "timestamp": "2026-12-22 15:30:23",
+      "file": "scripts/xml-cii-229-bundled-weight-existing-workflow-browser.mjs",
+      "context": "Remove the 35-field cut-off",
+      "backupFile": "1522_scripts_xml_cii_229_bundled_weight_existing_workflow_browser_mjs.bak"
+    },
+    {
+      "id": 1523,
+      "timestamp": "2026-12-22 15:30:23",
+      "file": "scripts/xml-cii-229-four-real-masters-existing-workflow-browser.mjs",
+      "context": "Remove the 35-field cut-off",
+      "backupFile": "1523_scripts_xml_cii_229_four_real_masters_existing_workflow_browser_mjs.bak"
+    },
+    {
+      "id": 1524,
+      "timestamp": "2026-12-22 15:30:23",
+      "file": "scripts/xml-cii-229-p263-existing-workflow-browser.mjs",
+      "context": "Remove the 35-field cut-off",
+      "backupFile": "1524_scripts_xml_cii_229_p263_existing_workflow_browser_mjs.bak"
+    },
+    {
+      "id": 1521,
+      "timestamp": "2026-12-22 15:31:15",
+      "file": "tests/hp-piping-class-engineering-review-disposition-ui.test.mjs",
+      "context": "Correct out-of-date HP test expectations",
+      "backupFile": "1521_tests_hp_piping_class_engineering_review_disposition_ui_test_mjs.bak"
+    },
+    {
+      "id": 1522,
+      "timestamp": "2026-12-22 15:31:15",
+      "file": "tests/hp-piping-class-intake-package-failclosed.test.mjs",
+      "context": "Correct out-of-date HP test expectations",
+      "backupFile": "1522_tests_hp_piping_class_intake_package_failclosed_test_mjs.bak"
+    },
+    {
+      "id": 1523,
+      "timestamp": "2026-12-22 15:31:15",
+      "file": "tests/hp-piping-class-intake-package-ui.test.mjs",
+      "context": "Correct out-of-date HP test expectations",
+      "backupFile": "1523_tests_hp_piping_class_intake_package_ui_test_mjs.bak"
+    },
+    {
+      "id": 1524,
+      "timestamp": "2026-12-22 15:31:15",
+      "file": "tests/hp-piping-class-legacy-kd3-hard-block.test.mjs",
+      "context": "Correct out-of-date HP test expectations",
+      "backupFile": "1524_tests_hp_piping_class_legacy_kd3_hard_block_test_mjs.bak"
+    },
+    {
+      "id": 1525,
+      "timestamp": "2026-12-22 15:31:15",
+      "file": "tests/hp-piping-class-master-ownership.test.mjs",
+      "context": "Correct out-of-date HP test expectations",
+      "backupFile": "1525_tests_hp_piping_class_master_ownership_test_mjs.bak"
+    },
+    {
+      "id": 1526,
+      "timestamp": "2026-12-22 15:31:15",
+      "file": "tests/hp-piping-class-native-editors.test.mjs",
+      "context": "Correct out-of-date HP test expectations",
+      "backupFile": "1526_tests_hp_piping_class_native_editors_test_mjs.bak"
+    },
+    {
+      "id": 1527,
+      "timestamp": "2026-12-22 15:31:15",
+      "file": "tests/hp-piping-class-native-shell.test.mjs",
+      "context": "Correct out-of-date HP test expectations",
+      "backupFile": "1527_tests_hp_piping_class_native_shell_test_mjs.bak"
+    },
+    {
+      "id": 1528,
+      "timestamp": "2026-12-22 15:31:15",
+      "file": "tests/hp-piping-class-real-workbench.test.mjs",
+      "context": "Correct out-of-date HP test expectations",
+      "backupFile": "1528_tests_hp_piping_class_real_workbench_test_mjs.bak"
+    },
+    {
+      "id": 1529,
+      "timestamp": "2026-12-22 15:31:15",
+      "file": "tests/hp-piping-class-review-package-verifier.test.mjs",
+      "context": "Correct out-of-date HP test expectations",
+      "backupFile": "1529_tests_hp_piping_class_review_package_verifier_test_mjs.bak"
+    },
+    {
+      "id": 1530,
+      "timestamp": "2026-12-22 15:31:15",
+      "file": "tests/hp-piping-class-review-package-verifier-ui.test.mjs",
+      "context": "Correct out-of-date HP test expectations",
+      "backupFile": "1530_tests_hp_piping_class_review_package_verifier_ui_test_mjs.bak"
+    },
+    {
+      "id": 1531,
+      "timestamp": "2026-12-22 05:02:50",
+      "file": "converters/engineering-calculations/catalog/selector-hub.js",
+      "context": "R9.6 bolt thread table and pickers",
+      "backupFile": "1393_converters_engineering_calculations_catalog_selector_hub_js.bak"
+    },
+    {
+      "id": 1532,
+      "timestamp": "2026-12-22 05:02:50",
+      "file": "converters/engineering-calculations/catalog/index.js",
+      "context": "R9.6 bolt thread table and pickers",
+      "backupFile": "1394_converters_engineering_calculations_catalog_index_js.bak"
+    },
+    {
+      "id": 1533,
+      "timestamp": "2026-12-22 05:02:50",
+      "file": "tabs/engineering-console-actions.js",
+      "context": "R9.6 bolt thread table and pickers",
+      "backupFile": "1395_tabs_engineering_console_actions_js.bak"
+    },
+    {
+      "id": 1534,
+      "timestamp": "2026-12-22 05:02:50",
+      "file": "tabs/engineering-console-datasheet-bar.js",
+      "context": "R9.6 bolt thread table and pickers",
+      "backupFile": "1396_tabs_engineering_console_datasheet_bar_js.bak"
+    },
+    {
+      "id": 1535,
+      "timestamp": "2026-12-22 15:42:51",
+      "file": "converters/engineering-calculations/catalog/bolt-prefill.js",
+      "context": "R9.6 bolt grade yield picker",
+      "backupFile": "1529_converters_engineering_calculations_catalog_bolt_prefill_js.bak"
+    },
+    {
+      "id": 1536,
+      "timestamp": "2026-12-22 15:42:51",
+      "file": "converters/engineering-calculations/catalog/index.js",
+      "context": "R9.6 bolt grade yield picker",
+      "backupFile": "1530_converters_engineering_calculations_catalog_index_js.bak"
+    },
+    {
+      "id": 1537,
+      "timestamp": "2026-12-22 15:42:51",
+      "file": "tabs/engineering-console-bolt-control.js",
+      "context": "R9.6 bolt grade yield picker",
+      "backupFile": "1531_tabs_engineering_console_bolt_control_js.bak"
+    },
+    {
+      "id": 1538,
+      "timestamp": "2026-12-22 15:42:51",
+      "file": "tabs/engineering-console-actions.js",
+      "context": "R9.6 bolt grade yield picker",
+      "backupFile": "1532_tabs_engineering_console_actions_js.bak"
+    },
+    {
+      "id": 1539,
+      "timestamp": "2026-12-22 15:42:51",
+      "file": "tests/engineering-bolt-prefill.test.mjs",
+      "context": "R9.6 bolt grade yield picker",
+      "backupFile": "1533_tests_engineering_bolt_prefill_test_mjs.bak"
+    },
+    {
+      "id": 1540,
+      "timestamp": "2026-12-22 09:16:53",
+      "file": "converters/engineering-calculations/catalog/selector-hub.js",
+      "context": "R9.3 elastic modulus picker",
+      "backupFile": "1406_converters_engineering_calculations_catalog_selector_hub_js.bak"
+    },
+    {
+      "id": 1541,
+      "timestamp": "2026-12-22 09:16:53",
+      "file": "converters/engineering-calculations/catalog/index.js",
+      "context": "R9.3 elastic modulus picker",
+      "backupFile": "1407_converters_engineering_calculations_catalog_index_js.bak"
+    },
+    {
+      "id": 1542,
+      "timestamp": "2026-12-22 09:16:53",
+      "file": "tabs/engineering-console-actions.js",
+      "context": "R9.3 elastic modulus picker",
+      "backupFile": "1408_tabs_engineering_console_actions_js.bak"
+    },
+    {
+      "id": 1543,
+      "timestamp": "2026-12-22 09:16:53",
+      "file": "tabs/engineering-console-datasheet-bar.js",
+      "context": "R9.3 elastic modulus picker",
+      "backupFile": "1409_tabs_engineering_console_datasheet_bar_js.bak"
+    },
+    {
+      "id": 1544,
+      "timestamp": "2026-12-22 23:23:00",
+      "file": "tabs/engineering-schematics/pipe-schematic.js",
+      "context": "UG-28 drawing shows Pa 0.00 MPa",
+      "backupFile": "1544_tabs_engineering_schematics_pipe_schematic_js.bak"
+    },
+    {
+      "id": 1545,
+      "timestamp": "2026-12-22 23:23:00",
+      "file": "tests/engineering-schematics-svg.test.mjs",
+      "context": "UG-28 drawing test",
+      "backupFile": "1545_tests_engineering_schematics_svg_test_mjs.bak"
+    },
+    {
+      "id": 1546,
+      "timestamp": "2026-12-22 19:13:29",
+      "file": "scripts/xml-cii-229-p263-existing-workflow-browser.mjs",
+      "context": "Before moving Weight Match checks to the v0.45 page",
+      "backupFile": "1531_scripts_xml_cii_229_p263_existing_workflow_browser_mjs.bak"
+    },
+    {
+      "id": 1547,
+      "timestamp": "2026-12-22 19:13:29",
+      "file": "scripts/xml-cii-229-bundled-weight-existing-workflow-browser.mjs",
+      "context": "Before moving Weight Match checks to the v0.45 page",
+      "backupFile": "1532_scripts_xml_cii_229_bundled_weight_existing_workflow_browser_mjs.bak"
+    },
+    {
+      "id": 1548,
+      "timestamp": "2026-12-22 19:13:29",
+      "file": "scripts/xml-cii-229-four-real-masters-existing-workflow-browser.mjs",
+      "context": "Before moving Weight Match checks to the v0.45 page",
+      "backupFile": "1533_scripts_xml_cii_229_four_real_masters_existing_workflow_browser_mjs.bak"
+    },
+    {
+      "id": 1546,
+      "timestamp": "2026-12-22 23:36:42",
+      "file": "scripts/xml229-ef05-native-output-e2e.mjs",
+      "context": "Site check: follow the v0.45 Weight Match and Run pages",
+      "backupFile": "1546_scripts_xml229_ef05_native_output_e2e_mjs.bak"
+    },
+    {
+      "id": 1547,
+      "timestamp": "2026-12-22 23:36:42",
+      "file": "scripts/xml229-issue376-ui-click-e2e.mjs",
+      "context": "Site check: follow the v0.45 Run page",
+      "backupFile": "1547_scripts_xml229_issue376_ui_click_e2e_mjs.bak"
+    },
+    {
+      "id": 1549,
+      "timestamp": "2026-12-22 23:38:44",
+      "file": "v045/converters/scripts/xml_to_cii2019.py",
+      "context": "before the CII weight fix (branch starts and weight guard)",
+      "backupFile": "1549_v045_converters_scripts_xml_to_cii2019_py.bak"
+    },
+    {
+      "id": 1550,
+      "timestamp": "2026-12-22 23:38:44",
+      "file": "v045/converters/scripts/xml_to_cii2019_runtime_custody.py",
+      "context": "before the CII weight fix (branch starts and weight guard)",
+      "backupFile": "1550_v045_converters_scripts_xml_to_cii2019_runtime_custody_py.bak"
+    },
+    {
+      "id": 1551,
+      "timestamp": "2026-12-22 23:38:44",
+      "file": "v045/converters/scripts/uxml_tree.py",
+      "context": "before the CII weight fix (branch starts and weight guard)",
+      "backupFile": "1551_v045_converters_scripts_uxml_tree_py.bak"
+    },
+    {
+      "id": 1552,
+      "timestamp": "2026-12-22 23:38:44",
+      "file": "v045/converters/xml-cii-2019-standalone/engine.js",
+      "context": "before the CII weight fix (branch starts and weight guard)",
+      "backupFile": "1552_v045_converters_xml_cii_2019_standalone_engine_js.bak"
+    },
+    {
+      "id": 1553,
+      "timestamp": "2026-12-22 23:38:44",
+      "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-route.js",
+      "context": "before the CII weight fix (branch starts and weight guard)",
+      "backupFile": "1553_v045_tabs_xml_cii_2019_standalone_xml_cii_uxml_route_js.bak"
+    },
+    {
+      "id": 1554,
+      "timestamp": "2026-12-22 23:38:44",
+      "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-workflow-service.js",
+      "context": "before the CII weight fix (branch starts and weight guard)",
+      "backupFile": "1554_v045_tabs_xml_cii_2019_standalone_xml_cii_workflow_service_js.bak"
+    },
+    {
+      "id": 1555,
+      "timestamp": "2026-12-23 00:23:29",
+      "file": "v045/roundtrip_foundation/lineage.py",
+      "context": "CII weight fix: lineage follows the branch-start node",
+      "backupFile": "1555_v045_roundtrip_foundation_lineage_py.bak"
+    },
+    {
+      "id": 1549,
+      "timestamp": "2026-12-23 01:17:59",
+      "file": "v045/tabs/model-converters/converters/xmltocii2019_helper/enrichment-core.js",
+      "context": "Skipped rigid weights stay 0 kg in the CII",
+      "backupFile": "1549_v045_tabs_model_converters_converters_xmltocii2019_helper_enrichment_core_js.bak"
+    },
+    {
+      "id": 1550,
+      "timestamp": "2026-12-23 01:17:59",
+      "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-standalone-run-parity.js",
+      "context": "Skipped rigid weights stay 0 kg in the CII",
+      "backupFile": "1550_v045_tabs_xml_cii_2019_standalone_xml_cii_standalone_run_parity_js.bak"
+    },
+    {
+      "id": 1551,
+      "timestamp": "2026-12-23 01:17:59",
+      "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-route.js",
+      "context": "Skipped rigid weights stay 0 kg in the CII",
+      "backupFile": "1551_v045_tabs_xml_cii_2019_standalone_xml_cii_uxml_route_js.bak"
+    },
+    {
+      "id": 1552,
+      "timestamp": "2026-12-23 01:17:59",
+      "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-stage-files.js",
+      "context": "Skipped rigid weights stay 0 kg in the CII",
+      "backupFile": "1552_v045_tabs_xml_cii_2019_standalone_xml_cii_uxml_stage_files_js.bak"
+    },
+    {
+      "id": 1553,
+      "timestamp": "2026-12-23 01:17:59",
+      "file": "scripts/xml229-issue376-ui-click-e2e.mjs",
+      "context": "Skipped rigid weights stay 0 kg in the CII",
+      "backupFile": "1553_scripts_xml229_issue376_ui_click_e2e_mjs.bak"
+    },
+    {
+      "id": 1554,
+      "timestamp": "2026-12-23 01:17:59",
+      "file": "scripts/xml229-ef05-native-output-e2e.mjs",
+      "context": "Skipped rigid weights stay 0 kg in the CII",
+      "backupFile": "1554_scripts_xml229_ef05_native_output_e2e_mjs.bak"
+    },
+    {
+      "id": 1555,
+      "timestamp": "2026-12-23 01:24:17",
+      "file": "v045/converters/xml-cii2019-core/config.js",
+      "context": "Config parser keeps the weight review's skips",
+      "backupFile": "1555_v045_converters_xml_cii2019_core_config_js.bak"
+    },
+    {
+      "id": 1556,
+      "timestamp": "2026-12-23 01:31:15",
+      "file": "scripts/xml229-ef05-v045-run-route.mjs",
+      "context": "Site check fails if a skipped part has weight in the CII",
+      "backupFile": "1556_scripts_xml229_ef05_v045_run_route_mjs.bak"
+    },
+    {
+      "id": 1557,
+      "timestamp": "2026-12-23 01:31:15",
+      "file": "scripts/xml229-v045-weight-source.mjs",
+      "context": "Site check fails if a skipped part has weight in the CII",
+      "backupFile": "1557_scripts_xml229_v045_weight_source_mjs.bak"
+    },
+    {
+      "id": 1558,
+      "timestamp": "2026-12-23 01:57:33",
+      "file": "v045/converters/scripts/cii2019_weight_custody.py",
+      "context": "Unmarked weights: before blind/flange-once/olet rules",
+      "backupFile": "1556_v045_converters_scripts_cii2019_weight_custody_py.bak"
+    },
+    {
+      "id": 1559,
+      "timestamp": "2026-12-23 01:57:33",
+      "file": "v045/converters/scripts/xml_to_cii2019_runtime_custody.py",
+      "context": "Unmarked weights: before blind/flange-once/olet rules",
+      "backupFile": "1557_v045_converters_scripts_xml_to_cii2019_runtime_custody_py.bak"
+    },
+    {
+      "id": 1560,
+      "timestamp": "2026-12-23 01:57:33",
+      "file": "v045/converters/xml-cii-2019-standalone/engine.js",
+      "context": "Unmarked weights: before blind/flange-once/olet rules",
+      "backupFile": "1558_v045_converters_xml_cii_2019_standalone_engine_js.bak"
+    },
+    {
+      "id": 1561,
+      "timestamp": "2026-12-23 01:57:33",
+      "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-weight-custody.js",
+      "context": "Unmarked weights: before blind/flange-once/olet rules",
+      "backupFile": "1559_v045_tabs_xml_cii_2019_standalone_xml_cii_weight_custody_js.bak"
+    },
+    {
+      "id": 1562,
+      "timestamp": "2026-12-23 01:58:15",
+      "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-workflow-service.js",
+      "context": "Unmarked weights: olet line in the Run log",
+      "backupFile": "1560_v045_tabs_xml_cii_2019_standalone_xml_cii_workflow_service_js.bak"
+    },
+    {
+      "id": 1563,
+      "timestamp": "2026-12-23 02:03:28",
+      "file": "v045/roundtrip_foundation/lineage.py",
+      "context": "Unmarked weights: evidence follows a blind's own weight",
+      "backupFile": "1561_v045_roundtrip_foundation_lineage_py.bak"
+    },
+    {
+      "id": 1564,
+      "timestamp": "2026-12-23 05:01:20",
+      "file": "converters/engineering-calculations/supports/cl-a1/fea-master-r50.mjs",
+      "context": "R7.2 CL-A1 ear bolt force from 0014",
+      "backupFile": "1558_converters_engineering_calculations_supports_cl_a1_fea_master_r50_mjs.bak"
+    },
+    {
+      "id": 1565,
+      "timestamp": "2026-12-23 05:01:20",
+      "file": "converters/engineering-calculations/supports/cl-a1/fea-master-ear.mjs",
+      "context": "R7.2 CL-A1 ear bolt force from 0014",
+      "backupFile": "1559_converters_engineering_calculations_supports_cl_a1_fea_master_ear_mjs.bak"
+    },
+    {
+      "id": 1566,
+      "timestamp": "2026-12-23 05:01:20",
+      "file": "converters/engineering-calculations/supports/cl-a1/INPUT_BASIS.md",
+      "context": "R7.2 CL-A1 ear bolt force from 0014",
+      "backupFile": "1560_converters_engineering_calculations_supports_cl_a1_INPUT_BASIS_md.bak"
+    },
+    {
+      "id": 1567,
+      "timestamp": "2026-12-23 05:01:20",
+      "file": "tests/cl-a1-fea-ear-fill.test.mjs",
+      "context": "R7.2 ear force now filled",
+      "backupFile": "1561_tests_cl_a1_fea_ear_fill_test_mjs.bak"
+    },
+    {
+      "id": 1568,
+      "timestamp": "2026-12-23 05:01:20",
+      "file": "tests/cl-a1-fea-master.test.mjs",
+      "context": "R7.2 mirror list",
+      "backupFile": "1562_tests_cl_a1_fea_master_test_mjs.bak"
+    },
+    {
+      "id": 1569,
+      "timestamp": "2026-12-23 05:28:20",
+      "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-weight-custody.js",
+      "context": "App-matched weights on branch connections",
+      "backupFile": "1569_v045_tabs_xml_cii_2019_standalone_xml_cii_weight_custody_js.bak"
+    },
+    {
+      "id": 1570,
+      "timestamp": "2026-12-23 05:28:20",
+      "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-workflow-service.js",
+      "context": "App-matched weights on branch connections",
+      "backupFile": "1570_v045_tabs_xml_cii_2019_standalone_xml_cii_workflow_service_js.bak"
+    },
+    {
+      "id": 1571,
+      "timestamp": "2026-12-23 05:28:21",
+      "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-route.js",
+      "context": "App-matched weights on branch connections",
+      "backupFile": "1571_v045_tabs_xml_cii_2019_standalone_xml_cii_uxml_route_js.bak"
+    },
+    {
+      "id": 1572,
+      "timestamp": "2026-12-23 05:28:21",
+      "file": "v045/converters/scripts/cii2019_weight_check.py",
+      "context": "App-matched weights on branch connections",
+      "backupFile": "1572_v045_converters_scripts_cii2019_weight_check_py.bak"
+    },
+    {
+      "id": 1573,
+      "timestamp": "2026-12-23 05:28:21",
+      "file": "tests/xml-cii-v045-weight-custody.test.mjs",
+      "context": "App-matched weights on branch connections",
+      "backupFile": "1573_tests_xml_cii_v045_weight_custody_test_mjs.bak"
+    },
+    {
+      "id": 1574,
+      "timestamp": "2026-12-23 05:28:21",
+      "file": "tests/xml-cii-v045-weight-custody.test.py",
+      "context": "App-matched weights on branch connections",
+      "backupFile": "1574_tests_xml_cii_v045_weight_custody_test_py.bak"
+    },
+    {
+      "id": 1575,
+      "timestamp": "2026-12-23 05:55:52",
+      "file": "converters/engineering-calculations/catalog/flange-relief-catalog.js",
+      "context": "R4.2 cite API 526 orifice source",
+      "backupFile": "1575_converters_engineering_calculations_catalog_flange_relief_catalog_js.bak"
+    },
+    {
+      "id": 1576,
+      "timestamp": "2026-12-23 05:55:52",
+      "file": "converters/engineering-calculations/catalog/prefill-presets.js",
+      "context": "R4.2 cite API 526 orifice source",
+      "backupFile": "1576_converters_engineering_calculations_catalog_prefill_presets_js.bak"
+    },
+    {
+      "id": 1577,
+      "timestamp": "2026-12-23 05:56:14",
+      "file": "converters/engineering-calculations/catalog/index.js",
+      "context": "R4.2 export orifice source",
+      "backupFile": "1577_converters_engineering_calculations_catalog_index_js.bak"
+    },
+    {
+      "id": 1558,
+      "timestamp": "2026-12-23 02:13:36",
+      "file": "v045/converters/xml-cii2019-core/weight-match-model.js",
+      "context": "Weight review lists every part the Run weighs",
+      "backupFile": "1558_v045_converters_xml_cii2019_core_weight_match_model_js.bak"
+    },
+    {
+      "id": 1559,
+      "timestamp": "2026-12-23 02:13:36",
+      "file": "v045/converters/xml-cii2019-core/rigid-weight-skip.js",
+      "context": "Weight review lists every part the Run weighs",
+      "backupFile": "1559_v045_converters_xml_cii2019_core_rigid_weight_skip_js.bak"
+    },
+    {
+      "id": 1560,
+      "timestamp": "2026-12-23 02:13:36",
+      "file": "v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-rigid-review-mode-a.js",
+      "context": "Weight review lists every part the Run weighs",
+      "backupFile": "1560_v045_tabs_xml_cii_2019_standalone_ui_adapted_xml_cii_adapted_rigid_review_mode_a_js.bak"
+    },
+    {
+      "id": 1561,
+      "timestamp": "2026-12-23 02:13:36",
+      "file": "v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-run-workflow-atta-default.js",
+      "context": "Weight review lists every part the Run weighs",
+      "backupFile": "1561_v045_tabs_xml_cii_2019_standalone_ui_adapted_xml_cii_adapted_run_workflow_atta_default_js.bak"
+    },
+    {
+      "id": 1562,
+      "timestamp": "2026-12-23 02:13:36",
+      "file": "v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-run-workflow.js",
+      "context": "Weight review lists every part the Run weighs",
+      "backupFile": "1562_v045_tabs_xml_cii_2019_standalone_ui_adapted_xml_cii_adapted_run_workflow_js.bak"
+    },
+    {
+      "id": 1563,
+      "timestamp": "2026-12-23 02:13:36",
+      "file": "scripts/xml229-ef05-v045-run-route.mjs",
+      "context": "Weight review lists every part the Run weighs",
+      "backupFile": "1563_scripts_xml229_ef05_v045_run_route_mjs.bak"
+    },
+    {
+      "id": 1564,
+      "timestamp": "2026-12-23 02:17:39",
+      "file": "scripts/xml229-ef05-native-output-e2e.mjs",
+      "context": "Weight review lists every part the Run weighs",
+      "backupFile": "1564_scripts_xml229_ef05_native_output_e2e_mjs.bak"
+    },
+    {
+      "id": 1565,
+      "timestamp": "2026-12-23 02:23:57",
+      "file": "v045/tabs/model-converters/converters/xmltocii2019_helper/enrichment-core.js",
+      "context": "Weight review lists every part the Run weighs",
+      "backupFile": "1565_v045_tabs_model_converters_converters_xmltocii2019_helper_enrichment_core_js.bak"
+    },
+    {
+      "id": 1566,
+      "timestamp": "2026-12-23 02:28:08",
+      "file": "tests/xml-cii-skipped-rigid-weights.test.mjs",
+      "context": "Weight review lists every part the Run weighs",
+      "backupFile": "1566_tests_xml_cii_skipped_rigid_weights_test_mjs.bak"
+    },
+    {
+      "id": 1567,
+      "timestamp": "2026-12-23 05:14:25",
+      "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-skipped-weights.js",
+      "context": "Weight review lists every part the Run weighs",
+      "backupFile": "1567_v045_tabs_xml_cii_2019_standalone_xml_cii_uxml_skipped_weights_js.bak"
+    },
+    {
+      "id": 1569,
+      "timestamp": "2026-12-23 05:41:35",
+      "file": "scripts/xml229-v045-weight-source.mjs",
+      "context": "Weight review lists every part the Run weighs",
+      "backupFile": "1569_scripts_xml229_v045_weight_source_mjs.bak"
+    },
+    {
+      "id": 1570,
+      "timestamp": "2026-12-23 05:41:35",
+      "file": "scripts/xml229-v045-weight-review-checks.mjs",
+      "context": "Weight review lists every part the Run weighs",
+      "backupFile": "1570_scripts_xml229_v045_weight_review_checks_mjs.bak"
+    },
+    {
+      "id": 1578,
+      "timestamp": "2026-12-23 05:59:28",
+      "file": "converters/engineering-calculations/default-registry.js",
+      "context": "R6.1 register thermowell scope",
+      "backupFile": "1575_converters_engineering_calculations_default_registry_js.bak"
+    },
+    {
+      "id": 1579,
+      "timestamp": "2026-12-23 06:00:46",
+      "file": "converters/engineering-calculations/validation/index.js",
+      "context": "R6.1 thermowell suite",
+      "backupFile": "1576_converters_engineering_calculations_validation_index_js.bak"
+    },
+    {
+      "id": 1580,
+      "timestamp": "2026-12-23 06:00:56",
+      "file": "tests/engineering-calculation-validation-reports.test.mjs",
+      "context": "R6.1 thermowell suite count",
+      "backupFile": "1577_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1581,
+      "timestamp": "2026-12-23 06:02:05",
+      "file": "tabs/engineering-schematics/index.js",
+      "context": "R6.1 thermowell schematic",
+      "backupFile": "1578_tabs_engineering_schematics_index_js.bak"
+    },
+    {
+      "id": 1582,
+      "timestamp": "2026-12-23 06:02:53",
+      "file": "converters/engineering-calculations/validation/analysis-formatter.js",
+      "context": "R6.1 thermowell analysis steps",
+      "backupFile": "1579_converters_engineering_calculations_validation_analysis_formatter_js.bak"
+    },
+    {
+      "id": 1583,
       "timestamp": "2026-12-21 07:23:27",
       "file": "converters/vibration/topology/graph.js",
       "context": "PR495 split bipartite route helpers",
       "backupFile": "1301_converters_vibration_topology_graph_js.bak"
     },
     {
-      "id": 1302,
+      "id": 1584,
       "timestamp": "2026-12-21 07:24:28",
       "file": "tabs/vibration-aiv-screening-package-state.js",
       "context": "PR495 F12 historical AIV canvas export",
       "backupFile": "1302_tabs_vibration_aiv_screening_package_state_js.bak"
     },
     {
-      "id": 1303,
+      "id": 1585,
       "timestamp": "2026-12-21 07:24:28",
       "file": "tabs/vibration-aiv-canvas-export-controller.js",
       "context": "PR495 F12 historical AIV canvas export",
       "backupFile": "1303_tabs_vibration_aiv_canvas_export_controller_js.bak"
     },
     {
-      "id": 1304,
+      "id": 1586,
       "timestamp": "2026-12-21 07:24:28",
       "file": "tabs/vibration-aiv-unified-canvas-view.js",
       "context": "PR495 F12 historical AIV canvas export",
       "backupFile": "1304_tabs_vibration_aiv_unified_canvas_view_js.bak"
     },
     {
-      "id": 1305,
+      "id": 1587,
       "timestamp": "2026-12-21 07:24:28",
       "file": "converters/vibration/aiv/aiv-screening-export.js",
       "context": "PR495 F12 historical AIV canvas export",
       "backupFile": "1305_converters_vibration_aiv_aiv_screening_export_js.bak"
     },
     {
-      "id": 1306,
+      "id": 1588,
       "timestamp": "2026-12-21 07:24:40",
       "file": "tabs/vibration-aiv-execution.js",
       "context": "PR495 F12 historical AIV screening export",

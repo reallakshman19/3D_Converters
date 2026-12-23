@@ -16,7 +16,7 @@ test('active HP route preserves product/transient paths and composes intake pack
 });
 
 test('package UI requires explicit validate/apply and reuses canonical JSON import controller bridge', () => {
-  assert.match(enhancer, /Validate package/);
+  assert.match(enhancer, /data-hpwb-intake-package-action="validate"[^>]*>Validate \+ compare</);
   assert.match(enhancer, /Apply \+ calculate/);
   assert.match(enhancer, /serializeHpPipingClassWorkspaceProject/);
   assert.match(enhancer, /new DataTransfer\(\)/);
@@ -30,7 +30,8 @@ test('package UI states full-replacement semantics and clears applied badge afte
   assert.match(enhancer, /replaces the current HP Piping Class workspace project/);
   assert.match(enhancer, /It is not a merge or patch operation/);
   assert.match(enhancer, /state\.applied/);
-  assert.match(enhancer, /setState\(\{ applied: false \}\)/);
+  assert.match(enhancer, /function invalidateComparison\([^\n]*\n\s*state = \{[^\n]*applied: false/);
+  assert.match(enhancer, /closest\('\[data-hpwb-bind\]'\)\) invalidateComparison\(\)/);
 });
 
 test('package adapter delegates each table to existing bulk validators instead of reimplementing formulas', () => {

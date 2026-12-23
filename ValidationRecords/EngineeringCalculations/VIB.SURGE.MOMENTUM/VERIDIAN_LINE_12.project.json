@@ -1,0 +1,47 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.SURGE.MOMENTUM",
+  "caseId": "VERIDIAN_LINE_12",
+  "label": "Veridian line 12: FCV1002 closure, produced water (liquid closure)",
+  "basis": "ORACLE",
+  "source": {
+    "label": "Energy-Institute-AVIFF---Worked-Examples.eit (Veridian)",
+    "detail": "Line results at full precision, git blob aaf3afe2.",
+    "url": "https://github.com/reallakshman19/Common/tree/1b31aeb9c63bd075465ad696bb8c19cba471cfb6"
+  },
+  "note": "Veridian stores this LOF at full precision (line 12).",
+  "request": {
+    "inputs": {
+      "operationCase": "LIQUID_CLOSURE",
+      "densityKgM3": 1000,
+      "massFlowKgS": 525616,
+      "outsideDiameterMm": 273.05,
+      "wallThicknessMm": 9.271,
+      "schedule40ThicknessMm": 9.271,
+      "closureTimeS": 5,
+      "upstreamPressurePa": 6.5,
+      "bulkModulusPa": 2190000000,
+      "youngsModulusPa": 207000000000,
+      "upstreamLengthM": 2,
+      "valveType": "GLOBE",
+      "supportStiffness": "FLEXIBLE"
+    },
+    "inputUnits": {
+      "massFlowKgS": "kg/h",
+      "upstreamPressurePa": "bara"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "Surge / momentum LOF",
+      "unit": "",
+      "value": 0.057702457517102096,
+      "tolerance": 1e-9,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "9b2e2a93",
+  "designAuthority": false
+}

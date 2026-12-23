@@ -1,0 +1,54 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.CAVITATION.FLASHING",
+  "caseId": "DB_WATER_80_5C_INTERPOLATED",
+  "label": "Liquid table: water at 80.5 degC (between table rows), orifice",
+  "basis": "ORACLE",
+  "source": {
+    "label": "CoolProp 8.1.0 saturation pressures (water: IAPWS-95)",
+    "detail": "Bell, Wronski, Quoilin, Lemort, Ind. Eng. Chem. Res. 2014, 53(6), 2498-2508, doi:10.1021/ie4033999. Run outside the app. The table in the app was generated with the same library, so these cases check the table and its interpolation, not CoolProp itself.",
+    "url": null
+  },
+  "note": "CoolProp direct at 353.65 K = 48382.603 Pa; the table interpolates ln(Pv) in 1/T between 80 and 81 degC (worst error 9e-5); ratio = 100000 / (500000 - 48382.6) = 0.2214: LOF 0",
+  "request": {
+    "inputs": {
+      "discontinuityType": "RESTRICTION",
+      "vapourPressureBasis": "LIQUID_TABLE",
+      "liquid": "WATER",
+      "upstreamTemperatureC": 80.5,
+      "upstreamPressurePa": 5,
+      "downstreamPressurePa": 4
+    },
+    "inputUnits": {
+      "upstreamPressurePa": "bara",
+      "downstreamPressurePa": "bara"
+    }
+  },
+  "expected": [
+    {
+      "quantity": "Vapour pressure Pv",
+      "unit": "Pa",
+      "value": 48382.60305351479,
+      "tolerance": 0.0001,
+      "note": ""
+    },
+    {
+      "quantity": "Drop ratio (P1 - P2) / delta",
+      "unit": "",
+      "value": 0.2214263681517335,
+      "tolerance": 0.0001,
+      "note": ""
+    },
+    {
+      "quantity": "Main line LOF",
+      "unit": "",
+      "value": 0,
+      "tolerance": 1e-12,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "be34515a",
+  "designAuthority": false
+}

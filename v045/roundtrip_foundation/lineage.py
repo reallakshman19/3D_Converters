@@ -74,6 +74,21 @@ def inventory_xml(xml: bytes, source_sha: str, *, stage="ENGINE_INPUT_XML"):
             })
     return result, len(branches)
 
+def blind_in_element(originals, source_from, source_to):
+    """The weighted blind flange (FBLI) without the Rigid mark that lies in the element between two source nodes, or None.
+    The writer puts its weight on that element (cii2019_weight_check.py, Owner 23 Dec 2026)."""
+    first = source_from["nodeOrdinal"] if source_from["branchOrdinal"] == source_to["branchOrdinal"] else 0
+    found = [n for n in originals if n["branchOrdinal"] == source_to["branchOrdinal"]
+             and first <= n["nodeOrdinal"] <= source_to["nodeOrdinal"]
+             and n["componentType"] == "FBLI" and n["fields"]["Rigid"] != "2" and _kg(n) > 0]
+    return found[0] if len(found) == 1 else None
+
+def _kg(node):
+    try:
+        return float(node["fields"]["Weight"] or 0)
+    except ValueError:
+        return math.nan
+
 def stable_match(a, b):
     # Original *node* identity must not require a physical ComponentRefNo.
     # Stable ordinal + exact branch, position, type and same (possibly empty)
@@ -141,7 +156,7 @@ def detect_removed_short_nodes(processed_nodes, parsed_document, source_binding)
         dropped = []
         for original_index, cur in enumerate(positive[1:], 1):
             prev = predicted[-1]
-            dist = math.dist(prev["position"], cur["position"])
+            dist = math.dist(parser_position(prev), parser_position(cur))
             if dist <= 6.0:
                 dropped.append((cur, prev, dist, original_index))
             else:
@@ -149,7 +164,7 @@ def detect_removed_short_nodes(processed_nodes, parsed_document, source_binding)
         if len(predicted) < 2:
             predicted = positive
             dropped = []
-        signatures = [(n["originalNodeNumber"], tuple(n["position"]), n["componentType"])
+        signatures = [(n["originalNodeNumber"], parser_position(n), n["componentType"])
                       for n in predicted]
         if signatures != output_signatures:
             continue
@@ -195,7 +210,7 @@ def detect_nonpositive_node_omissions(processed_nodes, parsed_document, source_b
         for row in rows:
             if row["position"] is not None:
                 exact_signatures[(
-                    row["originalNodeNumber"], tuple(row["position"]), row["componentType"]
+                    row["originalNodeNumber"], parser_position(row), row["componentType"]
                 )].append(row)
         retained = []
         unique = True
@@ -239,6 +254,41 @@ def detect_nonpositive_node_omissions(processed_nodes, parsed_document, source_b
                         left["originalNodeNumber"], right["originalNodeNumber"]],
                     "evidence": "Unique processed XML identity, actual parser kept endpoint adjacency",
                 })
+    return events
+
+def parser_position(row):
+    """Where the parser has this node: a joined branch start stands on the node it joined, not at its source position."""
+    return tuple(row.get("parserPosition") or row["position"])
+
+def number_branch_starts(processed_nodes, parsed_document, source_binding):
+    """Give an unnumbered branch start the number and place the parser gave it (core._add_branch_start).
+
+    The parser counts the Node elements in document order, as inventory_xml lists them. A row that is not the start the
+    parser reports (another branch or type, a number of its own, more than the join length away) is left alone, so its
+    elements stay UNMATCHED.
+    """
+    first_nodes = {branch.nodes[0].source_index: (branch.branch_name, branch.nodes[0])
+                   for branch in parsed_document.branches if branch.nodes}
+    events = []
+    for entry in core.BRANCH_START_NODES:
+        index = entry["sourceIndex"]
+        name, start = first_nodes.get(index, (None, None))
+        row = processed_nodes[index] if 0 <= index < len(processed_nodes) else None
+        if (start is None or row is None or row["branchName"] != name or row["position"] is None
+                or row["componentType"] != start.component_type
+                or row["originalNodeNumber"].isdigit() and int(row["originalNodeNumber"]) > 0
+                or math.dist(row["position"], start.position) > core.COINCIDENT_ORPHAN_NODE_TOLERANCE_MM):
+            continue
+        written, source_id = row["originalNodeNumber"], source_binding.get(row["identity"])
+        row["originalNodeNumber"], row["parserPosition"] = str(start.node_number), tuple(start.position)
+        events.append({
+            "stage": "PYTHON_NODE_RENUMBER",
+            "status": "TRANSFORMED_WITH_LINEAGE" if source_id else "UNMATCHED",
+            "sourceIdentity": source_id, "outputIdentity": row["identity"], "branchName": name,
+            "originalNodeNumber": written, "generatedNodeNumber": str(start.node_number),
+            "reason": "The branch starts on a node without a number; the parser numbers it so its element is written",
+            "evidence": "The parser's own document-order index, with branch, ComponentType and position checked",
+        })
     return events
 
 def parse_elements_and_auxiliaries(cii_bytes):
@@ -378,6 +428,7 @@ def build_lineage_ledger(*, conversion_snapshot, engine_input_xml: bytes,
                     "reason": "Real Python preprocessing changed NodeNumber",
                     "evidence": "Exact ordinal, branch, ComponentRefNo, ComponentType and position across stage snapshots",
                 })
+    transformations.extend(number_branch_starts(processed, parsed_document, transformed_to_source))
     # Compare retention with the actual parser. Unknown branch/reordering ->
     # no fabricated short-deletion lineage.
     deletions, retained = detect_removed_short_nodes(
@@ -406,7 +457,7 @@ def build_lineage_ledger(*, conversion_snapshot, engine_input_xml: bytes,
     processed_by_key = defaultdict(list)
     for n in processed:
         processed_by_key[(n["branchName"], n["originalNodeNumber"],
-                          n["position"])].append(n)
+                          parser_position(n) if n["position"] else None)].append(n)
     for b in parsed_document.branches:
         for e in core._build_edges([b]):
             a = core._map_position_to_cii(e.from_node.position)
@@ -530,8 +581,16 @@ def build_lineage_ledger(*, conversion_snapshot, engine_input_xml: bytes,
         owner = (source_to if source_to["fields"]["Rigid"] == "2" else None)
         if owner is None and source_from["fields"]["Rigid"] == "2" and source_to["componentType"] == "FLAN":
             owner = source_to
+        scale = float(conversion_snapshot["configuration"]["weightScale"])
+        blind = blind_in_element(originals, source_from, source_to)
+        if blind and abs(_kg(blind) * scale - aux["weight"]) <= 1e-5:
+            owner = blind
         if owner is None:
             aux["ownershipStatus"] = "CONFLICT"
+        elif blind and owner is not blind and abs((_kg(blind) + _kg(owner)) * scale - aux["weight"]) <= 1e-5:
+            aux["ownershipStatus"] = "AMBIGUOUS"
+            aux["reason"] = ("Two components in one element: RIGID is the sum of the source weights of blind flange "
+                             f"{blind['componentRefNo'] or blind['identity']} and {owner['componentRefNo'] or owner['identity']}")
         else:
             cref = owner["componentRefNo"]
             other_nodes = component_to_all_nodes.get(cref, []) if cref else []
@@ -541,7 +600,6 @@ def build_lineage_ledger(*, conversion_snapshot, engine_input_xml: bytes,
             aux["writerWeightSourceNode"] = owner["identity"]
             aux["ownerCandidates"] = [cref] if cref else []
             aux["observedSourceWeight"] = owner["fields"]["Weight"]
-            scale = float(conversion_snapshot["configuration"]["weightScale"])
             try:
                 expected = float(owner["fields"]["Weight"]) * scale
             except ValueError:

@@ -28,11 +28,14 @@ import { changeList } from '../../../vendor/uxml-v2/supports/ChangeList.js';
 import { noteLockStage } from '../../../vendor/uxml-v2/transfer/TransferStage.js';
 import { noteFromLocks, readTransferNote, withTransferNote, withoutTransferNote } from '../../../vendor/uxml-v2/transfer/TransferNote.js';
 import { ENGINE_SHORT_DROP_MM, topologyTolerances } from './ui-adapted/xml-cii-topology-tolerances.js';
+import { applyFlangeWeights } from './xml-cii-weight-custody.js';
 import { parsePlainXml, serializePlainXml } from '../../../vendor/uxml-v2/supports/PlainDom.js';
 /** The document's XML laid out as today's supports stage writes it (SupportsAsChanges.js engineXml), note taken out. */
 const asToday = (xmlText) => serializePlainXml(parsePlainXml(withoutTransferNote(xmlText)));
 import { carryTransferNote } from './xml-cii-transfer-protection.js';
 import { buildUxmlRunRecord, rememberUxmlRunRecord } from './xml-cii-uxml-run-record.js';
+import { skippedRigidWeightParts } from '../../converters/xml-cii2019-core/rigid-weight-skip.js';
+import { keepSkippedWeightsAtZero } from './xml-cii-uxml-skipped-weights.js';
 
 export const UXML_ROUTE_STORAGE_KEY = 'xmlCii.uxmlRoute';
 /** End-to-end plan E3 (Owner 21 Nov 2026): "Engine reads UXML", off unless turned on in step 10 of this browser. */
@@ -111,13 +114,14 @@ export async function runUxmlSupportsStage(job, extraOptions = {}) {
   const prepared = prepareSource(String(job?.sourceText ?? ''), options);
   const materialMapRows = await loadXmlCiiMaterialMap(parseXmlCiiEnrichmentConfig(options.supportConfigJson), []);
   const started = Date.now();
-  const runToday = (xmlText) => runSupportsStage({
+  const weightSkips = skippedRigidWeightParts(job?.sourceText, parseConfig(options.supportConfigJson));
+  const runToday = (xmlText) => keepSkippedWeightsAtZero(runSupportsStage({
     xmlText,
     stagedJsonText: String(job?.stagedJsonText ?? ''),
     supportConfig: parseConfig(options.supportConfigJson),
     masters: { materialMapRows },
     restraintAudit: true, // E5c: the restraint audit's records (recordStageAudit below)
-  });
+  }), weightSkips);
   let changes = null;
   if (prepared.uxml) {
     let last = null;
@@ -189,17 +193,21 @@ function stageOp({ before, ...op }) {
  */
 function dropAndJoinUnder(under, settings) {
   try {
-    const named = dropAndJoin(under.uxml, settings);
+    // The Owner's flange weight rules first (17 Nov): a weight on a node the drop removes goes on its flange.
+    const flange = applyFlangeWeights(under.uxml, settings);
+    const joined = dropAndJoin(flange.uxml, settings);
+    const named = flange.delta ? { ...joined, deltas: [flange.delta, ...joined.deltas] } : joined;
     let engineUxml = under.engineUxml;
     if (engineUxml.revision.id === under.uxml.revision.id) engineUxml = named.uxml;
     else {
       for (const d of named.deltas) {
         const stage = { id: d.stage, rulesVersion: d.rulesVersion, reads: ['topology', 'names', 'supports'],
-          writes: ['topology', 'names', 'supports'], run: () => ({ ops: d.ops.map(stageOp) }) };
+          writes: ['topology', 'names', 'supports', 'engineering'], run: () => ({ ops: d.ops.map(stageOp) }) };
         engineUxml = runStage(stage, engineUxml).uxml;
       }
     }
-    const record = { made: true, settings, dropped: named.dropped, joined: named.joined, listed: named.listed };
+    const record = { made: true, settings, dropped: named.dropped, joined: named.joined, listed: named.listed,
+      ...(flange.moved.length ? { flangeWeights: flange.moved } : {}) };
     // Nothing to drop or join: the documents stay as they were (a stage with no ops still makes a new revision, which
     // no recorded step would lead to). Otherwise every step is kept, also one with no ops, so each starts where the
     // one before ended.
@@ -470,7 +478,8 @@ export async function enrichStandaloneXmlForUxmlRoute(job, extraOptions = {}) {
     // Today's parity on the stage's XML: the expectations today's preview gives for it, with the source walls and the
     // transfer's values winning, as in today's route (xml-cii-standalone-run-parity.js).
     const wallDiagnostics = [];
-    const expected = await expectStandaloneProcessParity(stageXml, config, String(job?.stagedJsonText ?? ''), wallDiagnostics);
+    const expected = await expectStandaloneProcessParity(stageXml, config, String(job?.stagedJsonText ?? ''), wallDiagnostics,
+      skippedRigidWeightParts(sourceText, config));
     out.branchRows = expected.branchRows;
     out.nodeRows = expected.nodeRows;
     const walls = snapshotSourceWalls(sourceText);
@@ -514,6 +523,9 @@ export async function enrichStandaloneXmlForUxmlRoute(job, extraOptions = {}) {
   }
   const supportWarnings = stageSupportWarnings(stage);
   out.diagnostics.push(...supportWarnings.warnings);
+  // Component weights: the XML before the drop and join (the supports step can add weights), for the weight check.
+  out.weightCustody = { beforeDrop: stage.preTopology?.xmlText || null, moved: stage.changes?.topology?.flangeWeights || [],
+    dropped: stage.changes?.topology?.dropped || [] };
   // Support locks in step 10 (Owner 18 Nov): the stage's own line for nodes that keep their transferred supports.
   const keptSupports = stage.changes?.made ? keptSupportsDiagnostics(stage.changes)
     : (stage.result?.diagnostics || []).filter((d) => d?.type === 'transfer-supports');
@@ -531,10 +543,12 @@ export async function enrichStandaloneXmlForUxmlRoute(job, extraOptions = {}) {
     if (stage.changes?.made) out.uxmlChanges = { names: stage.changes.names, conflicts: stage.changes.conflicts };
   }
   out.diagnostics.push(...keptSupports);
+  const keptSkips = (stage.result?.diagnostics || []).filter((d) => d?.type === 'rigid-weight-skip-kept');
+  out.diagnostics.push(...keptSkips);
   out.logs = [...out.logs,
     `Step 10 parity on the UXML stage's XML PASS (${evidence.status}): ${evidence.comparisons} comparison(s); today's route did not run.`,
     ...supportWarnings.logs,
-    ...keptSupports.map((d) => `UXML route: ${d.message}`),
+    ...[...keptSupports, ...keptSkips].map((d) => `UXML route: ${d.message}`),
     stage.document.refusal ? `UXML route: no UXML document (${stage.document.refusal}); today's gasket drop ran on the XML text.`
       : `UXML route: the source was read into a UXML document; the gasket drop removed ${stage.document.removed.length} node(s) (recorded in the Run record).`,
     `UXML route ON: CII input from the UXML supports stage (${UXML_ROUTE_VENDOR}, ${stage.ms} ms); parity PASS, input ${evidence.engineInputDigest}.`,

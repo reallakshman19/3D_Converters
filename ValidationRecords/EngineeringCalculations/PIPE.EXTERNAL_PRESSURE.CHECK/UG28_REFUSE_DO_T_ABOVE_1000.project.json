@@ -1,0 +1,30 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.EXTERNAL_PRESSURE.CHECK",
+  "caseId": "UG28_REFUSE_DO_T_ABOVE_1000",
+  "label": "Do/t above 1000 (outside Fig. G) is refused",
+  "basis": "REFUSAL",
+  "source": {
+    "label": "CRF-4-1 External Pressure Calculation to ASME VIII Div1 (13 columns)",
+    "detail": "Extended calc2/External Pressure Calculation to ASME VIII Div1.xls, A333 Gr 6 at 180 °C, A and B read by hand in the workbook.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {},
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Calculation refuses the input",
+      "unit": "",
+      "value": "OUTSIDE_SCOPE",
+      "tolerance": null,
+      "note": "Fig. G covers Do/t up to 1000."
+    }
+  ],
+  "loadable": false,
+  "recordStatus": "PASS",
+  "testedRevision": "92ec149",
+  "designAuthority": false
+}

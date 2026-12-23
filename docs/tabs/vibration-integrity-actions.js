@@ -7,10 +7,12 @@ import {
   captureVibrationIntegrityExecutionState, createVibrationIntegrityInputRuntimeState,
   readVibrationIntegrityInputFile,
 } from './vibration-integrity-input-runtime.js';
+import { handleVibrationIntegrityFluidFillClick } from './vibration-integrity-fluid-fill.js';
 import { downloadVibrationIntegrityText } from './vibration-integrity-dom.js';
 import {
   appendVibrationIntegrityAuditEvent, createVibrationIntegrityAuditLog, serializeVibrationIntegrityAuditExport,
 } from './vibration-integrity-audit-log.js';
+import { noteFitLofEvent } from './main-line-lof-session.js';
 import { vibrationIntegrityCapturedInputDrifted } from './vibration-integrity-run-controller.js';
 import { createVibrationActionVerificationUiState } from './vibration-integrity-action-verification-controller.js';
 import { createVibrationUserDataUiState } from './vibration-integrity-user-data-shell.js?v=20260819-sbc-connection-authoring-1';
@@ -71,6 +73,7 @@ export function appendIntegrityAudit(state, workflowId, eventType, details = {},
   state.auditLog = appendVibrationIntegrityAuditEvent(state.auditLog, {
     timestamp: new Date().toISOString(), eventType, workflowBefore: before, workflowAfter, scopeId, details,
   });
+  noteFitLofEvent(state, eventType);
 }
 
 export function dispatchIntegrityCustomEvent(container, eventName, initOrDetail) {
@@ -88,6 +91,7 @@ export async function runIntegrityFileLoad({ state, target, file, workflowId, sy
     if (state.destroyed) return;
     state.files[target] = loaded.file;
     state.tables[target] = loaded.table;
+    if (target === 'operating') state.fluidFill = null;
     if (state.benchmark.loaded) state.benchmark.detachedFromSource = true;
     syncBenchmarkModified();
     const transitioned = staleCalculatedState();
@@ -108,6 +112,7 @@ export function runIntegrityBenchmarkLoad({ state, workflowId, discardCalculated
     state.benchmark.loaded = benchmark.loaded;
     state.benchmark.detachedFromSource = false;
     state.tables = benchmark.tables;
+    state.fluidFill = null;
     state.files = benchmark.files;
     state.allowLimitedExchange = benchmark.allowLimitedExchange;
     discardCalculatedState();
@@ -162,6 +167,7 @@ export function exportIntegrityAuditLog({ state, recordAudit, render }) {
 }
 
 export function handleIntegritySecondaryTableClicks(event, state, applyTableMutation) {
+  if (handleVibrationIntegrityFluidFillClick(event, state, applyTableMutation)) return true;
   const addKind = event.target.closest('[data-vi-table-add]')?.dataset.viTableAdd;
   if (addKind) { applyTableMutation(addKind, addVibrationIntegrityInputRow(state.tables[addKind]), 'INPUT_ROW_ADDED'); return true; }
   const button = event.target.closest('[data-vi-table-delete]');

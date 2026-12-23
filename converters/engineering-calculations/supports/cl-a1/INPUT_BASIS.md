@@ -47,5 +47,27 @@ CL-A1 enters kₙ in N/mm³ (contact pressure per mm of closure). 1 MPa/µm = 1,
   -0022 calls for on SS/DSS lines.
 - Still R50 trial values, not measured: tangential penalty kₜ = 100 N/mm³, split clearance 3 mm, prescribed
   closure 1 mm, split springs 1×10⁵ N/mm, Young's modulus 210,000 MPa, Poisson ratio 0.3, twist history and meshes.
-- Ear sizes are available from drawing -0022 (thickness B, width A, hole G direct; lever = C/2 − OD/2 − B derived)
-  but are not filled, because the fill models the shoe web strip, not the ear strip.
+- Ear fill (owner's choice, 22 Dec 2026): choosing **Strip and joint → Ear (drawing -0022)** before **Fill from R50**
+  fills the ear root strip and the perforated-ear joint from clamp drawing STD-00-000000-MP-4337-00001-0022 Rev 02,
+  clamp table (NPS 2 to 48 are the same in Rev 01): strip length = lever = C/2 − OD/2 − B, strip depth = ear
+  thickness B (the ear bends through its thickness), strip width = ear root width A; perforated plate length =
+  lever + D, plate width = A, plate thickness = B, hole radius = G/2 at the lever from the root, centred on the
+  width as drawn in detail 1. Code: `fea-master-ear.mjs`.
+- Bolt force per ear (owner's choice, 23 Dec 2026): the ear fill also puts the force in bolt from torque calc
+  workbook STD-00-000000-CX-1206-00001-0014, sheet `Clamped Shoe p1&2`, row 41, on the ear root strip as the end
+  transverse force Fy, with Fx = 0 and Mz = 0 (the bolt line is the strip end). Row 41 = row 11 pipe OD × row 18
+  clamp width × row 36 clamp strip stress 3 MPa, per DN column P to AC and AF to AI (for example DN150, column U:
+  U41 = 159 × 50 × 3 = 23,850 N). The sheet divides row 41 by one bolt's minor area (row 42) even where row 20
+  lists 2 or 4 bolts, so the force is read as the force in each bolt, and the ear's bolt carries the full listed
+  value. That is the conservative reading. The value stays editable and its cell reference shows next to it.
+  Code: `fea-master-ear-bolt.mjs`.
+  - NPS map: 1, 1-1/2, 2, 3, 4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 28, 32, 42 and 48 to DN 25 to 1200. Sizes with no
+    column (for example NPS 1/2, 3/4, 5, 30 and 36) get no force and show a message instead.
+  - The sheet's ODs are its own (DN150 = 159 mm, DN250 = 267 mm), not the B36.10M ODs CL-A1 uses elsewhere, so
+    the listed force is used as written.
+  - The 0014 bolt (row 19) is larger than the drawing -0022 hole G for NPS 4 to 12 (M16 in a 14 mm hole); the
+    fill flags those sizes so the bolt size can be confirmed.
+  - The superseded bolted-shoe calc 3427571 A (friction 0.5, strip stress 2.2 MPa) is not used.
+- The perforated-ear joint is a planar model in the ear plane. The bolt clamp force acts through the ear
+  thickness, out of that plane, so the joint loads and the hole bearing pressure stay blank and are listed as
+  the gap.

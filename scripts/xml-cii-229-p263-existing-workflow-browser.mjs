@@ -1,11 +1,13 @@
 /**
- * XML229/P263 correction: authored application Preview → same GC-PW Weight Match → 5 Run.
+ * XML229/P263 correction: authored application Preview → v0.45 Weight Match review → Run.
  * This is not Owner's private 622,915-occurrence case.
  */
 import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {chromium} from 'playwright';
+import {checkNothingMissing,checkBrokenJsonBlocks,checkMissingWeightReview,checkRunAsksForWeights}
+  from './xml229-v045-weight-review-checks.mjs';
 const xmlPath='Benchmarks/1885Sjson/FirstpassXML';
 const jsonPath='Benchmarks/1885Sjson/Sjson.json';
 const x=await readFile(xmlPath),j=await readFile(jsonPath);
@@ -87,7 +89,7 @@ try{
         ? Object.fromEntries(Object.entries(r.branchRows[0])
           .filter(([k,v])=>/dtxr|bore|wall|rating|material|source|branch|density/i.test(k)&&
             (typeof v==='string'||typeof v==='number'||typeof v==='boolean'))
-          .slice(0,35)) : {},
+        ) : {},
       firstBranchKeys:Object.keys(r?.branchRows?.[0]||{}).slice(0,80),
       originalSourceBranches:h?.__xmlCiiPreviewOriginalOccurrences?.branches?.length||0,
       errorText:(h?.textContent||'').slice(0,1000),
@@ -116,29 +118,9 @@ try{
   assert.equal(await page.locator('[data-p4-preview-build]').count(),0);
   assert.equal(await page.locator('[data-p4-weight-build]').count(),0);
   record.stages.workerScriptSeen=true;
-  // Cross the ACTUAL Weight Match stage, not the isolated /test.html UI.
-  await page.locator('[data-phase="weight-match"]').click();
-  await page.locator('[data-p4-weight-root]').waitFor({timeout:30000});
-  assert.equal(await page.locator('[data-p4-weight-build]').count(),0);
-  await page.locator('tr[data-p4-row]').first().waitFor({timeout:120000});
-  record.stages.weightRows=await page.locator('tr[data-p4-row]').count();
-  assert.ok(record.stages.weightRows>0);
-  record.stages.weightText=await page.locator('[data-p4-weight-status]').textContent();
-  assert.match(record.stages.weightText,/Existing verified Preview facts/);
-  // The revised UI exposes explicit two-step review, but merely editing
-  // Applied Weight must never create an accepted Match-1 or Final decision.
-  assert.equal(await page.locator('[data-p4-accept-match1],[data-p4-accept-final],[data-p4-candidate]').count(),0);
-  assert.equal(await page.locator('[data-p4-review-match1],[data-p4-review-final],[data-p4-reason],[data-p4-confirm-single]').count(),0);
-  const applied=page.locator('tr[data-p4-row] [data-p4-applied-weight]').first();
-  await applied.fill('35');
-  assert.equal(await applied.inputValue(),'35');
-  assert.equal(await page.locator('[data-p4-confirm-single]').isHidden(),true,
-    'editing kg cannot arm review confirmation without a separate first click');
-  const draftOccurrence=await page.locator('tr[data-p4-row]').first().getAttribute('data-p4-occurrence');
-  const reviewedOccurrence=null; // No Match-1/Final approvals by UI navigation.
-  record.stages.appliedWeightDraftOnly=true;
-  // The existing Preview Build must reuse the same canonical GC-PW basis,
-  // not silently open a different weight/final decision population.
+  // Steps 6 and 10 come from the v0.45 copy. The Run checks v0.45 does not pass yet are in the four-masters script.
+  await checkNothingMissing(page,x.toString('utf8'),record);
+  // Building the same Preview again must give the same source and master basis.
   const firstBasis=actual.basisId;
   await page.locator('[data-phase="preview"]').click();
   await page.locator('#mc-preview-table-host [data-mc-preview-build]').first().click();
@@ -149,54 +131,10 @@ try{
   },null,{timeout:240000});
   record.stages.repeatBasis=await page.locator('#mc-preview-table-host').evaluate(el=>el.dataset.mcPreviewBasisId);
   assert.equal(record.stages.repeatBasis,firstBasis,'same source/master Build replaced the reviewed InputBasis');
-  await page.locator('[data-phase="weight-match"]').click();
-  await page.locator('tr[data-p4-row]').first().waitFor({timeout:120000});
-  assert.equal(await page.locator('tr[data-p4-row]').first().getAttribute('data-p4-occurrence'),draftOccurrence);
-  assert.equal(await page.locator('tr[data-p4-row] [data-p4-applied-weight]').first().inputValue(),'35',
-    'the same verified InputBasis must preserve unapproved kg drafts across phase navigation');
-  assert.equal(await page.locator('[data-p4-review-match1],[data-p4-review-final],[data-p4-confirm-single]').count(),0);
-  if(reviewedOccurrence){
-    const retained=await page.evaluate(occurrence=>{
-      const row=[...document.querySelectorAll('tr[data-p4-row]')]
-        .find(tr=>tr.dataset.p4Occurrence===occurrence);
-      return row?{
-        match1:row.querySelector('[data-p4-applied-weight]')?.value,
-        final:'40 kg (retained in Worker)',
-      }:null;
-    },reviewedOccurrence);
-    record.stages.retainedDecisions=retained;
-    assert.deepEqual(retained,{match1:'40',final:'40 kg (retained in Worker)'},
-      'Repeated existing Preview Build discarded accepted Match-1/Final decisions');
-  }
-  await page.locator('[data-phase="run"]').click();
-  await page.waitForFunction(()=>{
-    const section=document.querySelector('[data-active-phase="run"]');
-    return [...(section?.querySelectorAll('tbody tr')||[])]
-      .some(tr=>tr.children[0]?.textContent==='preview-audit'&&
-        tr.children[1]?.textContent==='Original Preview engineering facts'&&
-        tr.children[2]?.textContent==='ready');
-  },null,{timeout:30000});
-  record.stages.runText=await page.locator('[data-active-phase="run"]').textContent();
-  assert.match(record.stages.runText,/HELD|blocking|Native CII|Run remains/i);
-  assert.match(record.stages.runText,/Original Preview engineering facts/);
-  assert.doesNotMatch(record.stages.runText,/Preview has not been built yet\./);
-  assert.equal(await page.locator('[data-xml229-p4-run-advisory]').count(),0);
-  // Real replacement must revoke old Worker File custody / CSV rights.
-  await page.locator('[data-phase="json-trace"]').click();
-  await page.locator('[data-field="staged-json-file"]').setInputFiles({
-    name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('[{"broken":}')
-  });
-  await page.waitForFunction(()=>(
-    document.querySelector('[data-lfj-o1-status]')?.textContent||''
-  ).startsWith('LFJ Worker FAILED'),null,{timeout:60000});
-  await page.locator('[data-phase="preview"]').click();
-  await evidence.waitFor({timeout:30000});
-  record.stages.invalidReplacement=await evidence.evaluate(el=>
-    el.parentElement?.dataset.mcPreviewCacheStatus||'');
-  record.stages.invalidTables=await page.locator('#mc-preview-table-host table').count();
-  assert.equal(record.stages.invalidReplacement,'JSON_SOURCE_PENDING');
-  assert.equal(record.stages.invalidTables,0);
+  await checkBrokenJsonBlocks(page,record);
   assert.equal(record.errors.length,0);
+  const review=await checkMissingWeightReview(browser,record);
+  await checkRunAsksForWeights(review,record);
   record.pass=true;
 }catch(e){record.failures.push(String(e?.stack||e).slice(0,2800));}
 finally{
