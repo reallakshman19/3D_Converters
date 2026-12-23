@@ -1,5 +1,5 @@
 {
-  "lastId": 1636,
+  "lastId": 1638,
   "entries": [
     {
       "id": 1,
@@ -11662,6 +11662,20 @@
       "file": "tests/engineering-calculation-core.test.mjs",
       "context": "Old failures R81: core test fixtures restored to repo benchmark and master data",
       "backupFile": "1636_tests_engineering_calculation_core_test_mjs.bak"
+    },
+    {
+      "id": 1637,
+      "timestamp": "2026-12-23 13:41:33",
+      "file": "docs/converters/engineering-calculations/supports/pu-a1-r10.html",
+      "context": "Old failures R82: docs mirror of PU-A1 R10 after PR 476",
+      "backupFile": "1636_docs_converters_engineering_calculations_supports_pu_a1_r10_html.bak"
+    },
+    {
+      "id": 1638,
+      "timestamp": "2026-12-23 13:41:33",
+      "file": "tests/engineering-pua1-workspace.test.mjs",
+      "context": "Old failures R82: R10 hash and versioned import chain",
+      "backupFile": "1637_tests_engineering_pua1_workspace_test_mjs.bak"
     }
   ]
 }
