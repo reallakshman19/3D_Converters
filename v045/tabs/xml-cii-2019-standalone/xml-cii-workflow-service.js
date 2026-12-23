@@ -11,6 +11,7 @@ import { writeJoinedNames } from './xml-cii-joined-names.js';
 import { noteEngineOnRunRecord, noteEnrichedOnRunRecord, noteSidecarOnRunRecord } from './xml-cii-uxml-run-record.js';
 import { enrichedFromDocument } from './xml-cii-uxml-enriched.js';
 import { buildCiiSidecar, sidecarFileName } from './xml-cii-uxml-sidecar.js';
+import { startWeightsAddedByApp, weightCustodyLog, weightsGone, withWeightFacts } from './xml-cii-weight-custody.js';
 import {captureActiveRestraintAudit} from '../../../tabs/xml-cii-2019-standalone/xml-cii-active-restraint-audit.js';
 import { withCiiLineNumberOption } from './ui-adapted/xml-cii-line-number-switch.js';
 // E6 (PR 450 review round 1): the sidecar records the fingerprint of the CII file it goes beside (the downloaded one).
@@ -136,8 +137,12 @@ async function runWorkflow(job, runtime) {
   }
 
   assertModeBRunRestraints(factedJob, parity.xmlText, 'Run engine input XML', { allowAdditions: true });
+  // Component weights (Owner 22 Dec 2026): what the preparation lost goes to the engine, which then makes no CII.
+  const moved = parity.weightCustody?.moved || [];
+  const weights = weightsGone([factedJob.sourceText, parity.weightCustody?.beforeDrop].filter(Boolean), parity.xmlText, moved);
+  parity.logs = [...(parity.logs || []), ...weightCustodyLog(moved, weights.gaskets)];
   // E3 (Owner 21 Nov 2026): with "Engine reads UXML" on, the route also hands the document parity.xmlText is written from.
-  const engineJob = { ...factedJob, sourceText: parity.xmlText, ...(parity.engineUxml ? { engineUxml: parity.engineUxml } : {}),
+  const engineJob = { ...withWeightFacts(factedJob, weights.lost, startWeightsAddedByApp(factedJob.sourceText, parity.xmlText)), sourceText: parity.xmlText, ...(parity.engineUxml ? { engineUxml: parity.engineUxml } : {}),
     // E4: the engine then skips its Enriched XML pass over the XML; the Enriched XML is written from the document below.
     // Only when an Enriched XML is asked for (PR 440 review N2: "CII only" gives none, as today; engine.js checks the same).
     ...(parity.engineUxml && parity.enrichedUxml && factedJob.options?.outputMode === 'both' ? { enrichedFromUxml: true } : {}),

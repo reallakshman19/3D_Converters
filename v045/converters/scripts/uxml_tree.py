@@ -180,12 +180,14 @@ def _number(text: str) -> int | None:
         return None
 
 
-def node_map(tree: ET.ElementTree, cii_numbers: set[int], joined: list[str]) -> dict[str, Any]:
+def node_map(tree: ET.ElementTree, cii_numbers: set[int], joined: list[str], starts: list[dict[str, Any]] = ()) -> dict[str, Any]:
     """E4b step 2 (Owner 21 Nov 2026, "Yes, as suggested"): which UXML node ids made each CII node number, for the
     sidecar. A node's number is its NodeNumber after the engine's prepare steps (the split valve/flange renumbering
     changes the tree in place), then the engine's joins of unconnected island nodes (`joined`, its own log lines
     "NodeNumber <old> renamed to <new>: ..."). A CII node number can come from several ids (a branch's first node on its
-    parent's node); every id is listed once, in `nodes` or in `notInCii` (unnumbered, or not written to the CII)."""
+    parent's node); every id is listed once, in `nodes` or in `notInCii` (unnumbered, or not written to the CII).
+    An unnumbered branch start the engine gave a node (`starts`, its BRANCH_START_NODES) is listed under that number."""
+    given = {entry["sourceId"]: entry["joinedTo"] or entry["number"] for entry in starts}
     renamed: dict[int, int] = {}
     for entry in joined:
         m = _JOINED.match(entry)
@@ -207,7 +209,7 @@ def node_map(tree: ET.ElementTree, cii_numbers: set[int], joined: list[str]) -> 
         if not uid or element.tag.split("}")[-1] != "Node":
             continue
         text = next(((c.text or "").strip() for c in element if c.tag.split("}")[-1] == "NodeNumber"), "")
-        number = _number(text)
+        number = given.get(uid, _number(text))
         if number is not None and number > 0 and final(number) in cii_numbers:
             by_number.setdefault(final(number), []).append(uid)
         else:

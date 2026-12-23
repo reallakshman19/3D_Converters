@@ -20,6 +20,7 @@ const SCRIPT_FILE_NAMES = Object.freeze([
   'inputxml_to_cii2019_config.json',
   'cii2019_hanger_miscel_control.py',
   'cii2019_reparse_proof.py', // R1 independent CII reparser for R4A bridge
+  'cii2019_weight_custody.py', // every component weight on its own CII element, or no CII
   'uxml_tree.py', // E3: the engine's input tree built from the UXML document (--input-uxml)
 ]);
 
@@ -126,7 +127,10 @@ async function runPythonScript(pyodide, scriptPath, argv, stdout, stderr) {
   pyodide.globals.set('job_script_path', scriptPath);
   pyodide.globals.set('job_argv', argv);
   const exitCode = await pyodide.runPythonAsync(RUN_SNIPPET);
-  if (Number(exitCode) !== 0) throw new Error(`Converter exited with code ${exitCode}. ${logs(stderr).slice(-6).join(' | ')}`);
+  if (Number(exitCode) === 0) return;
+  // A refusal that names the weights is the whole message; the lines before it are other notes of the run.
+  const refused = logs(stderr).filter((line) => line.startsWith('CII_WEIGHT_NOT_WRITTEN')).at(-1);
+  throw new Error(refused || `Converter exited with code ${exitCode}. ${logs(stderr).slice(-6).join(' | ')}`);
 }
 
 async function runEnrichedXml(pyodide, job, paths, jobDir, stdout) {
