@@ -8,15 +8,14 @@
 //
 // Checked on 24 Dec 2026 against published tables (bolt circle within 0.01 in, same bolt count, bolt
 // diameter within 0.01 in; Texas Flange prints the hole diameter, taken as bolt diameter + 1/8 in):
-//   B16.5 Class 150 to 2500: Engineering ToolBox, ASME/ANSI B16.5 Flanges and Bolt Dimensions.
+//   B16.5 Class 150 to 2500: Engineering ToolBox, ASME/ANSI B16.5 Flanges and Bolt Dimensions, and the
+//   Texas Flange B16.5 tables (Class 900 NPS 1/2 to 2-1/2 by its note that they are as Class 1500).
 //   B16.47 Series A Class 150 and 300: API International flange dimension tables.
 //   B16.47 Series A Class 400, 600, 900 and Series B Class 75, 150, 300, 400, 600, 900: Texas Flange tables.
-// Every row below agreed. Eight B16.5 rows of the file disagreed and are left out:
-//   Class 150 NPS 2-1/2 (file bolt circle 5.00 in, published 5.50 in)
-//   Class 300, 400 and 600 NPS 1-1/4 (file bolt 1/2 in, published 5/8 in)
-//   Class 400 and 600 NPS 3-1/2 (file bolt circle 7.00 in, published 7.25 in)
-//   Class 900 NPS 3 (file bolt circle 8.00 in, published 7.50 in)
-//   Class 900 NPS 16 (file bolt circle 24.25 in, published 24.50 in)
+// Every row below agreed with both. Class 900 NPS 16 (24.25 in) agrees with Texas Flange and with the pinned
+// PipeComponentData row (616 mm, 20 x 1-5/8 in); the Engineering ToolBox's 24.50 in is the outlier.
+// Seven B16.5 rows of the file disagree with both published tables. They are not taken from the file: the
+// values in FLANGE_BOLTING_CORRECTED_ROWS come from the sources named on each row instead.
 
 // [NPS, series, bolt circle in, number of bolts, bolt diameter in], by pressure class.
 export const FLANGE_BOLTING_ROWS = Object.freeze({
@@ -77,7 +76,7 @@ export const FLANGE_BOLTING_ROWS = Object.freeze({
   900: Object.freeze([
     [0.5,0,3.25,4,0.75], [0.75,0,3.5,4,0.75], [1,0,4,4,0.875], [1.25,0,4.38,4,0.875], [1.5,0,4.88,4,1],
     [2,0,6.5,8,0.875], [2.5,0,7.5,8,1], [4,0,9.25,8,1.125], [5,0,11,8,1.25], [6,0,12.5,12,1.125],
-    [8,0,15.5,12,1.375], [10,0,18.5,16,1.375], [12,0,21,20,1.375], [14,0,22,20,1.5], [18,0,27,20,1.875],
+    [8,0,15.5,12,1.375], [10,0,18.5,16,1.375], [12,0,21,20,1.375], [14,0,22,20,1.5], [16,0,24.25,20,1.625], [18,0,27,20,1.875],
     [20,0,29.5,20,2], [24,0,35.5,20,2.5], [26,1,37.5,20,2.75], [28,1,40.25,20,3], [30,1,42.75,20,3],
     [32,1,45.5,20,3.25], [34,1,48.25,20,3.5], [36,1,50.75,20,3.5], [38,1,50.75,20,3.5], [40,1,52.75,24,3.5],
     [42,1,54.75,24,3.5], [44,1,57.62,24,3.75], [46,1,60.5,24,4], [48,1,62.5,24,4], [26,2,35.5,20,2.5],
@@ -94,5 +93,21 @@ export const FLANGE_BOLTING_ROWS = Object.freeze({
     [6,0,14.5,8,2], [8,0,17.25,12,2], [10,0,21.25,12,2.5], [12,0,24.38,12,2.75],
   ]),
 });
+
+const TF = 'Texas Flange ASME B16.5 table';
+const ETB = 'Engineering ToolBox ASME/ANSI B16.5 table';
+const PCD = 'PipeComponentData pinned row (reallakshman19/advanced_analysis src/core/flange-axisymmetric/pipecomponentdata-pinned-rows.json, PipeComponentData commit 7f40546)';
+
+// Rows where the PV Elite file disagrees with the published tables: [class, NPS, series, bolt circle in, number of
+// bolts, bolt diameter in, file value, sources]. Each row is offered with the value its sources agree on.
+export const FLANGE_BOLTING_CORRECTED_ROWS = Object.freeze([
+  [150, 2.5, 0, 5.5, 4, 0.625, 'file bolt circle 5.00 in', [TF, ETB, `${PCD}: 139.7 mm, 4 x 5/8 in`]],
+  [300, 1.25, 0, 3.88, 4, 0.625, 'file bolt 1/2 in', [TF, ETB, `${PCD}: 98.4 mm, 4 x 5/8 in`]],
+  [400, 1.25, 0, 3.88, 4, 0.625, 'file bolt 1/2 in', [TF, ETB, `${PCD}: 98.4 mm, 4 x 5/8 in`]],
+  [600, 1.25, 0, 3.88, 4, 0.625, 'file bolt 1/2 in', [TF, ETB, `${PCD}: 98.4 mm, 4 x 5/8 in`]],
+  [400, 3.5, 0, 7.25, 8, 0.875, 'file bolt circle 7.00 in', [TF, ETB]],
+  [600, 3.5, 0, 7.25, 8, 0.875, 'file bolt circle 7.00 in', [TF, ETB]],
+  [900, 3, 0, 7.5, 8, 0.875, 'file bolt circle 8.00 in', [TF, ETB, `${PCD}: 190.5 mm, 8 x 7/8 in`]],
+].map((row) => Object.freeze(row)));
 
 export const FLANGE_BOLTING_SOURCE = 'PV Elite ANSIFlangeDimensions.txt (reallakshman19/advanced_analysis commit 7bbf0f5), rows checked against published B16.5 / B16.47 tables on 24 Dec 2026';

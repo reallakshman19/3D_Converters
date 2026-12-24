@@ -6,7 +6,7 @@
 // the repo's ASME B1.1 thread table (bolt-thread-data.js, H28 1969 tables 2.8 and 2.13). This reproduces the
 // UNC and TEMA root areas in PV Elite BoltData.txt (advanced_analysis commit 7bbf0f5) within 0.001 in2, and the
 // workbook root areas of the built-in presets (3/4 in 0.302 in2, 1-1/8 in 0.693 in2, 2-3/4 in 4.62 in2).
-import { FLANGE_BOLTING_ROWS, FLANGE_BOLTING_SOURCE } from './flange-bolting-data.js';
+import { FLANGE_BOLTING_CORRECTED_ROWS, FLANGE_BOLTING_ROWS, FLANGE_BOLTING_SOURCE } from './flange-bolting-data.js';
 import { H28_1969, UN8_ROWS, UNC_ROWS } from './bolt-thread-data.js';
 
 const IN_TO_MM = 25.4;
@@ -30,24 +30,35 @@ const fraction = (value) => {
 
 const rowKey = (cls, nps, series) => `${cls}|${nps}|${series}`;
 
+// All offered rows by class, NPS order: the PV Elite rows, plus the corrected rows with their own sources.
+function rowsByClass() {
+  const byClass = new Map(Object.entries(FLANGE_BOLTING_ROWS).map(([cls, rows]) => [cls, rows.map((r) => ({ row: r, source: FLANGE_BOLTING_SOURCE }))]));
+  for (const [cls, nps, series, bcd, count, dia, fileValue, sources] of FLANGE_BOLTING_CORRECTED_ROWS) {
+    const source = `${sources.join('; ')} (the PV Elite file differs: ${fileValue})`;
+    byClass.get(String(cls)).push({ row: [nps, series, bcd, count, dia], source });
+  }
+  for (const list of byClass.values()) list.sort((a, b) => a.row[1] - b.row[1] || a.row[0] - b.row[0]);
+  return [...byClass.entries()].sort(([a], [b]) => Number(a) - Number(b));
+}
+
+const ROWS_BY_CLASS = rowsByClass();
+
 export function listFlangeBoltingGroups() {
-  return Object.entries(FLANGE_BOLTING_ROWS)
-    .sort(([a], [b]) => Number(a) - Number(b))
-    .map(([cls, rows]) => ({
-      label: `Class ${cls}`,
-      options: rows.map(([nps, series, bcd, count, dia]) => ({
-        id: rowKey(cls, nps, series),
-        label: `Class ${cls} NPS ${fraction(nps)} (${SERIES_LABEL[series]}): ${count} x ${fraction(dia)} in on ${bcd} in`,
-      })),
-    }));
+  return ROWS_BY_CLASS.map(([cls, rows]) => ({
+    label: `Class ${cls}`,
+    options: rows.map(({ row: [nps, series, bcd, count, dia] }) => ({
+      id: rowKey(cls, nps, series),
+      label: `Class ${cls} NPS ${fraction(nps)} (${SERIES_LABEL[series]}): ${count} x ${fraction(dia)} in on ${bcd} in`,
+    })),
+  }));
 }
 
 export function lookupFlangeBolting(key) {
   const [cls, nps, series] = String(key ?? '').split('|');
-  const row = (FLANGE_BOLTING_ROWS[cls] ?? []).find((r) => String(r[0]) === nps && String(r[1]) === series);
-  if (!row) return null;
-  const [npsValue, seriesValue, boltCircleIn, boltCount, boltDiameterIn] = row;
-  return { pressureClass: Number(cls), nps: npsValue, series: SERIES_LABEL[seriesValue], boltCircleIn, boltCount, boltDiameterIn };
+  const found = (ROWS_BY_CLASS.find(([c]) => c === cls)?.[1] ?? []).find(({ row: r }) => String(r[0]) === nps && String(r[1]) === series);
+  if (!found) return null;
+  const [npsValue, seriesValue, boltCircleIn, boltCount, boltDiameterIn] = found.row;
+  return { pressureClass: Number(cls), nps: npsValue, series: SERIES_LABEL[seriesValue], boltCircleIn, boltCount, boltDiameterIn, source: found.source };
 }
 
 function threadPitch(threadSeries, diameterIn) {
@@ -82,8 +93,8 @@ export function resolveFlangeBoltingPrefill({ flangeBolting, boltThreadSeries } 
     boltRootArea: Number((root.areaIn2 * IN2_TO_MM2).toFixed(3)),
   };
   const fieldSources = {
-    boltCircleDiameter: `${name} bolt circle ${row.boltCircleIn} in: ${FLANGE_BOLTING_SOURCE}`,
-    boltCount: `${name} ${row.boltCount} bolts: ${FLANGE_BOLTING_SOURCE}`,
+    boltCircleDiameter: `${name} bolt circle ${row.boltCircleIn} in: ${row.source}`,
+    boltCount: `${name} ${row.boltCount} bolts: ${row.source}`,
     boltRootArea: `${fraction(row.boltDiameterIn)} in - ${root.tpi} TPI root area pi/4 (D - 1.299038/n)^2 = ${root.areaIn2.toFixed(4)} in2; threads per inch from ${H28_1969} ${root.table}`,
   };
   return {

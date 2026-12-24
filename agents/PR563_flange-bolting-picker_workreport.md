@@ -12,20 +12,30 @@ Owner, 24 Dec 2026: "Merge + build bolting". Add a class and NPS picker to the f
 ## Check against published values (24 Dec 2026)
 Rule: bolt circle within 0.01 in, same bolt count, bolt diameter within 0.01 in. Texas Flange prints hole diameter; bolt diameter taken as hole minus 1/8 in, per its own footnote.
 
-| Rows | Published source | Rows checked | Agree | Differ |
+| Rows | Published sources | Rows checked | Agree with the file | Differ |
 |---|---|---|---|---|
-| B16.5 Class 150, 300, 400, 600, 900, 1500, 2500 | Engineering ToolBox, ASME/ANSI B16.5 Flanges and Bolt Dimensions | 135 | 127 | 8 |
+| B16.5 Class 150, 300, 400, 600, 900, 1500, 2500 | Engineering ToolBox and Texas Flange B16.5 tables (each row checked against both) | 127 | 120 | 7 |
 | B16.47 Series A Class 150, 300 | API International flange dimension tables | 36 | 36 | 0 |
 | B16.47 Series A Class 400, 600, 900 | Texas Flange tables | 48 | 48 | 0 |
 | B16.47 Series B Class 75, 150, 300, 400, 600, 900 | Texas Flange tables | 72 | 72 | 0 |
 
-Every row of the file for classes 75 to 2500 was checked. The 8 rows that differ are left out and are not offered:
-- Class 150 NPS 2-1/2: file bolt circle 5.00 in, published 5.50 in.
-- Class 300, 400 and 600 NPS 1-1/4: file bolt 1/2 in, published 5/8 in.
-- Class 400 and 600 NPS 3-1/2: file bolt circle 7.00 in, published 7.25 in.
-- Class 900 NPS 3: file bolt circle 8.00 in, published 7.50 in.
-- Class 900 NPS 16: file bolt circle 24.25 in, published 24.50 in.
-275 rows are offered.
+Texas Flange gives no Class 900 values for NPS 1/2 to 2-1/2; its note says they are as Class 1500, and they were checked that way.
+
+Engineering ToolBox and Texas Flange agree on every B16.5 row except one: Class 900 NPS 16, where the ToolBox gives a 24.50 in bolt circle and Texas Flange 24.25 in. The file (24.25 in) agrees with Texas Flange and with the pinned PipeComponentData row in advanced_analysis (src/core/flange-axisymmetric/pipecomponentdata-pinned-rows.json, 616 mm, 20 x 1-5/8 in). The ToolBox is the outlier, and the file row is offered.
+
+Seven B16.5 rows of the file disagree with both published tables. They are offered with the value the published sources agree on, and the page and data file name those sources, not the PV Elite file:
+
+| Row | PV Elite file | Offered | Sources |
+|---|---|---|---|
+| Class 150 NPS 2-1/2 | bolt circle 5.00 in | 5.50 in, 4 x 5/8 in | Texas Flange, Engineering ToolBox, PipeComponentData (139.7 mm) |
+| Class 300 NPS 1-1/4 | 4 x 1/2 in | 3.88 in, 4 x 5/8 in | Texas Flange, Engineering ToolBox, PipeComponentData (98.4 mm) |
+| Class 400 NPS 1-1/4 | 4 x 1/2 in | 3.88 in, 4 x 5/8 in | Texas Flange, Engineering ToolBox, PipeComponentData (98.4 mm) |
+| Class 600 NPS 1-1/4 | 4 x 1/2 in | 3.88 in, 4 x 5/8 in | Texas Flange, Engineering ToolBox, PipeComponentData (98.4 mm) |
+| Class 400 NPS 3-1/2 | bolt circle 7.00 in | 7.25 in, 8 x 7/8 in | Texas Flange, Engineering ToolBox (no pinned row) |
+| Class 600 NPS 3-1/2 | bolt circle 7.00 in | 7.25 in, 8 x 7/8 in | Texas Flange, Engineering ToolBox (no pinned row) |
+| Class 900 NPS 3 | bolt circle 8.00 in | 7.50 in, 8 x 7/8 in | Texas Flange, Engineering ToolBox, PipeComponentData (190.5 mm) |
+
+No row is left out: 283 rows are offered (every file row for classes 75 to 2500). Texas Flange also lists NPS 22 for Class 150 to 600 and Class 2500 NPS 1/2, 3/4, 1-1/4, 1-1/2 and 2-1/2, which the file does not hold; they are not added.
 
 ## Root area of one bolt
 - The user picks the thread series: UNC for all sizes, or 8UN for 1 in and larger with UNC below 1 in. There is no default.
@@ -44,7 +54,7 @@ Every row of the file for classes 75 to 2500 was checked. The 8 rows that differ
 - Changed: catalog/prefill-presets.js, catalog/selector-hub.js, tabs/engineering-console-datasheet-bar.js, tabs/engineering-console-actions.js (+ docs copies), scripts/ci/eng-calc-extra-test-files.txt.
 
 ## Results
-- tests/r4-2-flange-bolting-picker.test.mjs: 8 PASS (presets unchanged, benchmark cases still run, 275 rows, 8 rows absent, series labels, spot rows, root areas, fill and required thread, picker vs NPS 6 Class 300 preset allowable within 1e-5, control HTML).
+- tests/r4-2-flange-bolting-picker.test.mjs: 8 PASS (presets unchanged, benchmark cases still run, 283 rows, the seven corrected rows with their own sources, Class 900 NPS 16 at 24.25 in, series labels, spot rows, root areas, fill and required thread, picker vs NPS 6 Class 300 preset allowable within 1e-5, control HTML).
 - Engineering, flange, prefill, console and CI list tests: 957 PASS, 0 FAIL, 2 skipped.
 - Import check: 223 files, 0 missing, 0 mirror diffs.
 - Browser: NOT_RUN (no browser here).
