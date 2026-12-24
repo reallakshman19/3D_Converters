@@ -1,4 +1,5 @@
 import { esc } from './engineering-calculation-console-sections.js';
+import { renderNozzleSizeSelect } from './engineering-nozzle-size-options.js';
 
 export function parseNozzleRowsState(raw) {
   if (Array.isArray(raw)) return { ok: true, rows: raw, error: '' };
@@ -81,7 +82,7 @@ function renderRow(calculationId, row, idx, total) {
     : `<div class="engineering-nozzle-vec">${vecInputs(idx, 'positionMm', row.positionMm)}</div>`;
   return `<tr class="${issues.length ? 'has-error' : ''}">
     <td><input type="text" class="engineering-nozzle-id" data-nozzle-row="${idx}" data-nozzle-cell="id" value="${esc(row.id ?? '')}" title="${esc(issues.join('; '))}"></td>
-    <td><input type="number" step="any" class="engineering-nozzle-num" data-nozzle-row="${idx}" data-nozzle-cell="${sizeKey}" value="${esc(row[sizeKey] ?? '')}"></td>
+    <td>${renderNozzleSizeSelect(calculationId, idx, sizeKey, row[sizeKey])}</td>
     <td>${axisOrPos}</td>
     <td><div class="engineering-nozzle-vec">${vecInputs(idx, 'forceN', row.forceN)}</div></td>
     <td><div class="engineering-nozzle-vec">${vecInputs(idx, 'momentNm', row.momentNm)}</div></td>

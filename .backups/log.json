@@ -1,5 +1,5 @@
 {
-  "lastId": 1690,
+  "lastId": 1693,
   "entries": [
     {
       "id": 1,
@@ -12040,6 +12040,27 @@
       "file": "scripts/ci/eng-calc-extra-test-files.txt",
       "context": "R10.10: run the Chapter IX test in CI",
       "backupFile": "1686_scripts_ci_eng_calc_extra_test_files_txt.bak"
+    },
+    {
+      "id": 1691,
+      "timestamp": "2026-12-24 09:34:10",
+      "file": "tabs/engineering-nozzle-table-editor.js",
+      "context": "R4.2: nozzle size picked from a list",
+      "backupFile": "1691_tabs_engineering_nozzle_table_editor_js.bak"
+    },
+    {
+      "id": 1692,
+      "timestamp": "2026-12-24 09:34:10",
+      "file": "docs/tabs/engineering-nozzle-table-editor.js",
+      "context": "R4.2: nozzle size picked from a list",
+      "backupFile": "1692_docs_tabs_engineering_nozzle_table_editor_js.bak"
+    },
+    {
+      "id": 1693,
+      "timestamp": "2026-12-24 09:34:45",
+      "file": "scripts/ci/eng-calc-extra-test-files.txt",
+      "context": "R4.2: run the nozzle dropdown test in CI",
+      "backupFile": "1693_scripts_ci_eng_calc_extra_test_files_txt.bak"
     }
   ]
 }
