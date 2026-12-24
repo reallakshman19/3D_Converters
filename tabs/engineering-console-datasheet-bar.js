@@ -7,6 +7,7 @@ import { renderMainLineLofControl } from './engineering-console-main-line-lof-co
 import { renderPipingClassControl } from './engineering-console-piping-class-control.js';
 import { renderFluidControl } from './engineering-console-fluid-control.js';
 import { renderBoltThreadControl } from './engineering-console-bolt-control.js';
+import { renderFlangeBoltingControl } from './engineering-console-flange-bolting-control.js';
 import { ensureModulusImportRestored, renderModulusControl } from './engineering-console-modulus-control.js';
 import { renderWeightComponentControl } from './engineering-console-weight-control.js';
 
@@ -101,6 +102,7 @@ function renderSelectorGroup(sel, state) {
   if (sel.key === 'fluid') return renderFluidControl(sel, state);
   if (sel.key === 'elasticModulus') return renderModulusControl(sel, state);
   if (sel.key === 'boltThread') return renderBoltThreadControl(sel, state);
+  if (sel.key === 'flangeBolting') return renderFlangeBoltingControl(sel, state);
   if (sel.key === 'weightComponent') return renderWeightComponentControl(sel);
   if (sel.sizes) return sizeScheduleControls(sel.key, sel.label, sel.sizes);
   if (sel.materials) return materialTempControl(sel, state);

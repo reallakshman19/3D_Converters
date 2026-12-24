@@ -12,6 +12,7 @@ import {
   lookupNc3658Preset,
 } from './flange-relief-catalog.js';
 import { getStarterSeedForDefinition } from './starter-seeds.js';
+import { flangeBoltingSelector } from './flange-bolting.js';
 import { MILL_TOLERANCE_SOURCE, addFieldSources } from './basis-prefill.js';
 
 const UNRECORDED = 'source not recorded in the repository; check against your process data';
@@ -85,7 +86,7 @@ function reliefLiquidSelectors() {
 function flangeSelectors(id) {
   if (id === 'FLANGE.RATED_LOAD.UG44B') return [{ key: 'ug44Flange', label: 'B16.5 / Rev.3 Flange Class & NPS', options: listUg44Options() }];
   if (id === 'FLANGE.GRE.CHECK') return [{ key: 'greFlange', label: 'GRE Flange Size Preset (DN / G)', options: GRE_FLANGE_PRESETS }];
-  return [{ key: 'nc3658Joint', label: 'ASME B16.5 Joint & B7 Bolting Preset', options: NC3658_JOINT_PRESETS }];
+  return [flangeBoltingSelector(), { key: 'nc3658Joint', label: 'ASME B16.5 Joint & B7 Bolting Preset', options: NC3658_JOINT_PRESETS }];
 }
 
 export function listCatalogSelectors(calculationId) {

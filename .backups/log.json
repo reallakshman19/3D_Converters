@@ -1,5 +1,5 @@
 {
-  "lastId": 1693,
+  "lastId": 1698,
   "entries": [
     {
       "id": 1,
@@ -12061,6 +12061,41 @@
       "file": "scripts/ci/eng-calc-extra-test-files.txt",
       "context": "R4.2: run the nozzle dropdown test in CI",
       "backupFile": "1693_scripts_ci_eng_calc_extra_test_files_txt.bak"
+    },
+    {
+      "id": 1694,
+      "timestamp": "2026-12-24 09:48:16",
+      "file": "converters/engineering-calculations/catalog/prefill-presets.js",
+      "context": "R4.2 flange bolting picker",
+      "backupFile": "1694_converters_engineering_calculations_catalog_prefill_presets_js.bak"
+    },
+    {
+      "id": 1695,
+      "timestamp": "2026-12-24 09:48:16",
+      "file": "converters/engineering-calculations/catalog/selector-hub.js",
+      "context": "R4.2 flange bolting picker",
+      "backupFile": "1695_converters_engineering_calculations_catalog_selector_hub_js.bak"
+    },
+    {
+      "id": 1696,
+      "timestamp": "2026-12-24 09:48:16",
+      "file": "tabs/engineering-console-datasheet-bar.js",
+      "context": "R4.2 flange bolting picker",
+      "backupFile": "1696_tabs_engineering_console_datasheet_bar_js.bak"
+    },
+    {
+      "id": 1697,
+      "timestamp": "2026-12-24 09:48:16",
+      "file": "tabs/engineering-console-actions.js",
+      "context": "R4.2 flange bolting picker",
+      "backupFile": "1697_tabs_engineering_console_actions_js.bak"
+    },
+    {
+      "id": 1698,
+      "timestamp": "2026-12-24 09:49:34",
+      "file": "scripts/ci/eng-calc-extra-test-files.txt",
+      "context": "R4.2 flange bolting picker test",
+      "backupFile": "1698_scripts_ci_eng_calc_extra_test_files_txt.bak"
     }
   ]
 }
