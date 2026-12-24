@@ -1,5 +1,5 @@
 {
-  "lastId": 1659,
+  "lastId": 1661,
   "entries": [
     {
       "id": 1,
@@ -11823,6 +11823,20 @@
       "file": "tests/engineering-calculation-console-json-guidance.test.mjs",
       "context": "Old failures R85: retire the two JSON-guidance tests for removed features (owner decision 23 Dec)",
       "backupFile": "1642_tests_engineering_calculation_console_json_guidance_test_mjs.bak"
+    },
+    {
+      "id": 1660,
+      "timestamp": "2026-12-24 04:30:39",
+      "file": "converters/engineering-calculations/pending-definitions.js",
+      "context": "R10.3 link local stress placeholders to LAFEA-Empirical-WRC",
+      "backupFile": "1660_converters_engineering_calculations_pending_definitions_js.bak"
+    },
+    {
+      "id": 1661,
+      "timestamp": "2026-12-24 04:30:39",
+      "file": "tabs/engineering-calculation-console-sections.js",
+      "context": "R10.3 link local stress placeholders to LAFEA-Empirical-WRC",
+      "backupFile": "1661_tabs_engineering_calculation_console_sections_js.bak"
     }
   ]
 }
