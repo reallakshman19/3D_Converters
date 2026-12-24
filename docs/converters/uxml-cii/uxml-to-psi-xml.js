@@ -859,7 +859,7 @@ export function convertUxmlToPsiXml(doc, options = {}) {
           if (comp.type !== 'REDUCER' && num(attr(comp, 'CII-RIGID-TYPE')) > 0) typesLost.push(comp.id);
           branch.components.push({ id: comp.id, proc });
         }
-        const psiWeight = w !== null && fromCii(comp) ? w * G / ENGINE_WEIGHT_SCALE : w;
+        const psiWeight = w !== null && fromCii(comp) && !options.useSourceMassKg?.(comp,w) ? w * G / ENGINE_WEIGHT_SCALE : w;
         const startNumbered = !branch.lastNumbered || dist(branch.lastNumbered, pIn) > COINCIDENT_MM;
         const rowBefore = branch.lastNumberedRow;
         // XML->CII(2019) treats an element as RIGID when its end row has Rigid=2 and

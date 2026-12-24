@@ -11826,45 +11826,45 @@
     },
     {
       "id": 1660,
-      "timestamp": "2026-12-24 04:30:39",
-      "file": "converters/engineering-calculations/pending-definitions.js",
-      "context": "R10.3 link local stress placeholders to LAFEA-Empirical-WRC",
-      "backupFile": "1660_converters_engineering_calculations_pending_definitions_js.bak"
+      "timestamp": "2026-12-24 04:10:36",
+      "file": "tests/x5a.test.mjs",
+      "context": "R86 fix X5a and UXML docs-mirror tests on main",
+      "backupFile": "1660_tests_x5a_test_mjs.bak"
     },
     {
       "id": 1661,
-      "timestamp": "2026-12-24 04:30:39",
-      "file": "tabs/engineering-calculation-console-sections.js",
-      "context": "R10.3 link local stress placeholders to LAFEA-Empirical-WRC",
-      "backupFile": "1661_tabs_engineering_calculation_console_sections_js.bak"
+      "timestamp": "2026-12-24 04:10:36",
+      "file": "docs/converters/uxml-cii/uxml-to-psi-xml.js",
+      "context": "R86 fix X5a and UXML docs-mirror tests on main",
+      "backupFile": "1661_docs_converters_uxml_cii_uxml_to_psi_xml_js.bak"
     },
     {
       "id": 1662,
-      "timestamp": "2026-12-24 04:33:53",
-      "file": "converters/engineering-calculations/default-registry.js",
-      "context": "R10.4 register flange Appendix 2 link",
-      "backupFile": "1662_converters_engineering_calculations_default_registry_js.bak"
+      "timestamp": "2026-12-24 04:10:36",
+      "file": "tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-uxml-stage-downloads.js",
+      "context": "R86 fix X5a and UXML docs-mirror tests on main",
+      "backupFile": "1662_tabs_xml_cii_2019_standalone_ui_adapted_xml_cii_adapted_uxml_stage_downloads_js.bak"
     },
     {
       "id": 1663,
-      "timestamp": "2026-12-24 04:33:53",
-      "file": "converters/engineering-calculations/index.js",
-      "context": "R10.4 register flange Appendix 2 link",
-      "backupFile": "1663_converters_engineering_calculations_index_js.bak"
+      "timestamp": "2026-12-24 04:11:29",
+      "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-stage-files.js",
+      "context": "R86 version X5a-chain imports",
+      "backupFile": "1663_v045_tabs_xml_cii_2019_standalone_xml_cii_uxml_stage_files_js.bak"
     },
     {
       "id": 1664,
-      "timestamp": "2026-12-24 04:40:34",
-      "file": "converters/engineering-calculations/catalog/fluid-prefill.js",
-      "context": "R10.5 database pickers for deadleg and thermowell stress",
-      "backupFile": "1660_converters_engineering_calculations_catalog_fluid_prefill_js.bak"
+      "timestamp": "2026-12-24 04:11:29",
+      "file": "tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-workflow-shell-mode-a-easy-bulk-v6.js",
+      "context": "R86 version X5a-chain imports",
+      "backupFile": "1664_tabs_xml_cii_2019_standalone_ui_adapted_xml_cii_adapted_workflow_shell_mode_a_easy_bulk_v6_js.bak"
     },
     {
       "id": 1665,
-      "timestamp": "2026-12-24 04:40:34",
-      "file": "converters/engineering-calculations/catalog/modulus-prefill.js",
-      "context": "R10.5 database pickers for deadleg and thermowell stress",
-      "backupFile": "1661_converters_engineering_calculations_catalog_modulus_prefill_js.bak"
+      "timestamp": "2026-12-24 04:11:51",
+      "file": "v045/tabs/xml-cii-2019-standalone/xml-cii-output-run-readiness.js",
+      "context": "R86 X4 import key on workflow-types",
+      "backupFile": "1665_v045_tabs_xml_cii_2019_standalone_xml_cii_output_run_readiness_js.bak"
     },
     {
       "id": 1666,
