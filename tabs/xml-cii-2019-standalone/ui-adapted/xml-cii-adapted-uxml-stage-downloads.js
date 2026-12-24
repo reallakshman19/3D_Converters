@@ -7,7 +7,7 @@ import { createElement } from './xml-cii-adapted-dom.js?v=20260813-mode-a-consol
 import { ensureV045Inputs, v045ViewRef } from './xml-cii-v055-seam.js?v=20261113-x5a-2';
 import { modeARawRef } from '../../../v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-mode-a-propagation.js?v=20260813-mode-a-rigid-review-1';
 import { modeARunJobFromUi } from '../../../v045/tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-run-workflow-mode-a-fast.js?v=20261113-x5a-2';
-import { buildUxmlStageFile, STAGES_OF_PHASE } from '../../../v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-stage-files.js';
+import { buildUxmlStageFile, STAGES_OF_PHASE } from '../../../v045/tabs/xml-cii-2019-standalone/xml-cii-uxml-stage-files.js?v=20261113-x5a-2';
 
 const LABELS = Object.freeze({
   S0: 'UXML: source read (S0)',
