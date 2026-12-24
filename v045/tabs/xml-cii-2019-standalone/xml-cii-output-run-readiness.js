@@ -1,5 +1,5 @@
 import { failedStaging, stagedWarning, configWarning } from './xml-cii-run-recovery.js';
-import { validateSupportConfigJson } from './xml-cii-workflow-types.js';
+import { validateSupportConfigJson } from './xml-cii-workflow-types.js?v=20261113-x4-1';
 import { detectXmlCiiWorkflowSourceKind } from '../../../tabs/xml-cii-2019-standalone/xml-cii-workflow-source-detect.js';
 
 function text(value) { return String(value ?? '').trim(); }
