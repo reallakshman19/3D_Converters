@@ -1,5 +1,5 @@
 {
-  "lastId": 1659,
+  "lastId": 1664,
   "entries": [
     {
       "id": 1,
@@ -11823,6 +11823,41 @@
       "file": "tests/engineering-calculation-console-json-guidance.test.mjs",
       "context": "Old failures R85: retire the two JSON-guidance tests for removed features (owner decision 23 Dec)",
       "backupFile": "1642_tests_engineering_calculation_console_json_guidance_test_mjs.bak"
+    },
+    {
+      "id": 1660,
+      "timestamp": "2026-12-24 04:40:34",
+      "file": "converters/engineering-calculations/catalog/fluid-prefill.js",
+      "context": "R10.5 database pickers for deadleg and thermowell stress",
+      "backupFile": "1660_converters_engineering_calculations_catalog_fluid_prefill_js.bak"
+    },
+    {
+      "id": 1661,
+      "timestamp": "2026-12-24 04:40:34",
+      "file": "converters/engineering-calculations/catalog/modulus-prefill.js",
+      "context": "R10.5 database pickers for deadleg and thermowell stress",
+      "backupFile": "1661_converters_engineering_calculations_catalog_modulus_prefill_js.bak"
+    },
+    {
+      "id": 1662,
+      "timestamp": "2026-12-24 04:40:34",
+      "file": "converters/engineering-calculations/catalog/prefill-presets.js",
+      "context": "R10.5 database pickers for deadleg and thermowell stress",
+      "backupFile": "1662_converters_engineering_calculations_catalog_prefill_presets_js.bak"
+    },
+    {
+      "id": 1663,
+      "timestamp": "2026-12-24 04:42:07",
+      "file": "tests/engineering-fluid-prefill.test.mjs",
+      "context": "R10.5 cover the new fluid and modulus picker calcs",
+      "backupFile": "1663_tests_engineering_fluid_prefill_test_mjs.bak"
+    },
+    {
+      "id": 1664,
+      "timestamp": "2026-12-24 04:42:07",
+      "file": "tests/engineering-modulus-prefill.test.mjs",
+      "context": "R10.5 cover the new fluid and modulus picker calcs",
+      "backupFile": "1664_tests_engineering_modulus_prefill_test_mjs.bak"
     }
   ]
 }

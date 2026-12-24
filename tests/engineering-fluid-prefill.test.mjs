@@ -115,6 +115,9 @@ test('R9.2: each calc offers the fluid picker and fills only its fluid propertie
     [SLUG, liquid('N_HEXANE', 40), ['densityKgM3', 'slugDensityKgM3']],
     [RELIEF_GAS, gas('NITROGEN', 25), ['molecularWeight', 'specificHeatRatio']],
     [RELIEF_LIQUID, liquid('TOLUENE', 60), ['density']],
+    ['VIB.DEADLEG.PULSATION', gas('METHANE', 20), ['dynamicViscosityPaS']],
+    ['PIPE.THERMOWELL.STRESS', liquid('WATER', 20), ['fluidDensityKgM3', 'fluidViscosityPaS']],
+    ['PIPE.THERMOWELL.STRESS', gas('METHANE', 20), ['fluidViscosityPaS']],
   ];
   assert.deepEqual([...new Set(cases.map((c) => c[0]))].sort(), [...FLUID_CALC_IDS].sort());
   for (const [id, pick, keys] of cases) {

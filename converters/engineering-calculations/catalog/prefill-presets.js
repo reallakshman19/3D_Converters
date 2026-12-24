@@ -42,6 +42,24 @@ function branchSelectors() {
   ];
 }
 
+// R10.5: deadleg main line and sidebranch bores from B36.10M / B36.19M (bore = OD - 2t).
+function deadlegSelectors() {
+  const sizes = listPipeSizes();
+  return [
+    { key: 'headerPipe', label: 'Main line pipe size (B36.10M / B36.19M); fills the main line bore', fields: ['mainInsideDiameterMm'], sizes },
+    { key: 'branchPipe', label: 'Sidebranch pipe size (B36.10M / B36.19M); fills the sidebranch bore', fields: ['branchInsideDiameterMm'], sizes },
+  ];
+}
+
+function resolveDeadlegBorePrefill({ role, nps, schedule }) {
+  const dim = nps && schedule ? lookupPipeDimensions(nps, schedule) : null;
+  if (!dim) return { ok: false, message: `Pipe NPS ${nps} Sch ${schedule} not found in B36.10M/B36.19M table.` };
+  const key = role === 'branch' ? 'branchInsideDiameterMm' : 'mainInsideDiameterMm';
+  const bore = Number((dim.outsideDiameterMm - 2 * dim.nominalWallMm).toFixed(2));
+  const values = { [key]: bore };
+  return { ok: true, values, inputUnits: { [key]: 'mm' }, fieldSources: sourcesFor(values, `${pipeSource(dim)}; bore = OD - 2 x nominal wall`), metadata: { source: `${dim.dimensionStandard} NPS ${dim.nps} ${dim.schedule}: bore ${bore} mm (OD ${dim.outsideDiameterMm} mm, t ${dim.nominalWallMm} mm)`, disclaimer: 'Nominal wall; a lined or corroded line has a different bore.' } };
+}
+
 function externalPressureSelectors() {
   const sizes = listPipeSizes().filter((s) => Number(s.nps) >= 0.5 && Number(s.nps) <= 48);
   return [
@@ -80,6 +98,7 @@ export function listCatalogSelectors(calculationId) {
   if (calculationId === 'VIB.SURGE.MOMENTUM') return [{ key: 'shellPipe', label: 'Pipe Size (B36.10M / B36.19M); also fills the Sch 40 wall of that size', sizes: listPipeSizes() }];
   if (calculationId === 'VIB.FIV.FLOW_TURBULENCE') return [{ key: 'shellPipe', label: 'Pipe Size (B36.10M / B36.19M)', sizes: listPipeSizes() }];
   if (calculationId === 'HAZARD.BLAST.SCREENING') return [{ key: 'shellPipe', label: 'Pipe size (B36.10M / B36.19M); fills the outside diameter', sizes: listPipeSizes() }];
+  if (calculationId === 'VIB.DEADLEG.PULSATION') return deadlegSelectors();
   if (calculationId === 'VIB.SLUG.TIME_HISTORY') return [{ key: 'shellPipe', label: 'Base pipe size (B36.10M / B36.19M); fills OD, wall and bore', sizes: listPipeSizes() }];
   if (EQUIP_LAYOUT_PRESETS[calculationId]) return [{ key: 'equipLayout', label: 'Equipment Axis & Factor Preset', options: EQUIP_LAYOUT_PRESETS[calculationId] }];
   return [];
@@ -258,6 +277,7 @@ export function resolveCatalogPrefill(calculationId, selection = {}) {
   if (calculationId === 'VIB.FIV.FLOW_TURBULENCE') return resolveFitPipePrefill(selection);
   if (calculationId === 'VIB.SURGE.MOMENTUM') return resolveSurgePipePrefill(selection);
   if (calculationId === 'VIB.SLUG.TIME_HISTORY') return resolveSlugPipePrefill(selection);
+  if (calculationId === 'VIB.DEADLEG.PULSATION') return resolveDeadlegBorePrefill(selection);
   if (calculationId === 'HAZARD.BLAST.SCREENING') return pickKeys(resolveSlugPipePrefill(selection), { baseOutsideDiameterMm: 'pipeOutsideDiameterMm' });
   const equipList = EQUIP_LAYOUT_PRESETS[calculationId];
   if (equipList) {
