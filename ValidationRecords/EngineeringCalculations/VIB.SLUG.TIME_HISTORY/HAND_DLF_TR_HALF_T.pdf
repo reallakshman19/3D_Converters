@@ -50,7 +50,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 8153c232) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: 30f6c4dc) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -499,7 +499,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 8153c232) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: 30f6c4dc) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -570,7 +570,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 3170 >>
+<< /Length 3144 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -605,7 +605,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 8153c232) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: 30f6c4dc) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -778,13 +778,13 @@ BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
 40 550.49 Td
-(Workbook: half a unit where it shows whole numbers, 1e-9 for the 6-decimal components, 0.02 kN for ITHACA \(pi 3.142 and 2) Tj
+(Rev A workbook: 1e-9 relative on every cell \(full precision\). ITHACA: 0.02 kN \(pi 3.142 and 2 decimals\). DLF: 1e-4 \(sampled) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
 40 538.34 Td
-(decimals\). DLF: 1e-4 \(sampled response\). Hand forces: 1e-12.) Tj
+(response\). Hand forces: 1e-12.) Tj
 ET
 endstream
 endobj
@@ -792,7 +792,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 3760 >>
+<< /Length 3849 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -827,7 +827,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 8153c232) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: 30f6c4dc) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -1072,12 +1072,18 @@ BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
 52 512.59 Td
-(The workbook files themselves: values were transcribed in PR 494 and checked by hand here.) Tj
+(The workbook files themselves: Rev A values were read from its cells, ITHACA values transcribed in PR 494; both checked by) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 500.44 Td
+(hand.) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 8.5 Tf
-40 496.94 Td
+40 484.79 Td
 (This record compares the app with an independent source. It does not establish design approval or code compliance.) Tj
 ET
 endstream
@@ -1098,11 +1104,11 @@ xref
 0000006117 00000 n 
 0000007518 00000 n 
 0000007660 00000 n 
-0000010883 00000 n 
-0000011027 00000 n 
-0000014840 00000 n 
+0000010857 00000 n 
+0000011001 00000 n 
+0000014903 00000 n 
 trailer
 << /Size 14 /Root 1 0 R /Info 5 0 R >>
 startxref
-14984
+15047
 %%EOF

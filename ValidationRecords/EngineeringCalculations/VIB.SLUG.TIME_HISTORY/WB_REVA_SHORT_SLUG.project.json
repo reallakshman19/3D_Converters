@@ -6,10 +6,10 @@
   "basis": "ORACLE",
   "source": {
     "label": "Slugflow Time History master, Rev A (workbook)",
-    "detail": "Values as transcribed into PR 494 (Benchmarks/VibrationSlug/slug-tha-benchmarks-v1.json); workbook not in the repo; re-derived by hand.",
+    "detail": "Cell values at full precision, read on 24 Dec 2026 (no macros run); the workbook stays out of the repo. Re-derived by hand on 22 Dec 2026.",
     "url": null
   },
-  "note": "Sheet \"Time-History - Short Slug\". Times and W are shown as whole numbers, so they get half a unit.",
+  "note": "Sheet \"Time-History - Short Slug\". Every value is the workbook cell at full precision.",
   "request": {
     "inputs": {
       "mode": "TRAVELING_WAVE_THA",
@@ -93,37 +93,23 @@
   },
   "expected": [
     {
-      "quantity": "Ramp time, bend 1 (arc / v)",
-      "unit": "ms",
-      "value": 6,
-      "tolerance": 0.08333333333333333,
-      "note": ""
-    },
-    {
-      "quantity": "Full-load time, bend 1 (L / v - ramp)",
-      "unit": "ms",
-      "value": 1,
-      "tolerance": 0.5,
-      "note": ""
-    },
-    {
       "quantity": "Force W, bend 1",
       "unit": "N",
-      "value": 11481,
-      "tolerance": 0.00004355021339604564,
-      "note": "Shown as a whole number."
+      "value": 11480.678357275572,
+      "tolerance": 1e-9,
+      "note": ""
     },
     {
       "quantity": "Component 1, bend 1",
       "unit": "N",
-      "value": 8118.065519,
+      "value": 8118.065519051189,
       "tolerance": 1e-9,
       "note": ""
     },
     {
       "quantity": "Component 2, bend 1",
       "unit": "N",
-      "value": 8118.065519,
+      "value": 8118.065519051191,
       "tolerance": 1e-9,
       "note": ""
     },
@@ -131,229 +117,425 @@
       "quantity": "Load starts tn1, bend 1",
       "unit": "ms",
       "value": 0,
-      "tolerance": 0.5,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Full load reached tn2, bend 1",
+      "unit": "ms",
+      "value": 5.513151664815229,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Load starts to fall tn3, bend 1",
+      "unit": "ms",
+      "value": 6.904487917146144,
+      "tolerance": 1e-9,
       "note": ""
     },
     {
       "quantity": "Load ends tn4, bend 1",
       "unit": "ms",
-      "value": 12,
-      "tolerance": 0.041666666666666664,
+      "value": 12.417639581961375,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Ramp time, bend 1",
+      "unit": "ms",
+      "value": 5.513151664815229,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Full-load time, bend 1",
+      "unit": "ms",
+      "value": 1.3913362523309152,
+      "tolerance": 1e-9,
       "note": ""
     },
     {
       "quantity": "Force W, bend 2",
       "unit": "N",
-      "value": 11481,
-      "tolerance": 0.00004355021339604564,
-      "note": "Shown as a whole number."
+      "value": 11480.678357275572,
+      "tolerance": 1e-9,
+      "note": ""
     },
     {
       "quantity": "Component 1, bend 2",
       "unit": "N",
-      "value": 8118.065519,
+      "value": 8118.065519051189,
       "tolerance": 1e-9,
       "note": ""
     },
     {
       "quantity": "Component 2, bend 2",
       "unit": "N",
-      "value": 8118.065519,
+      "value": 8118.065519051191,
       "tolerance": 1e-9,
       "note": ""
     },
     {
       "quantity": "Load starts tn1, bend 2",
       "unit": "ms",
-      "value": 47,
-      "tolerance": 0.010638297872340425,
+      "value": 47.45791576147806,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Full load reached tn2, bend 2",
+      "unit": "ms",
+      "value": 52.97106742629329,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Load starts to fall tn3, bend 2",
+      "unit": "ms",
+      "value": 54.362403678624204,
+      "tolerance": 1e-9,
       "note": ""
     },
     {
       "quantity": "Load ends tn4, bend 2",
       "unit": "ms",
-      "value": 60,
-      "tolerance": 0.008333333333333333,
+      "value": 59.87555534343943,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Ramp time, bend 2",
+      "unit": "ms",
+      "value": 5.513151664815229,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Full-load time, bend 2",
+      "unit": "ms",
+      "value": 1.3913362523309152,
+      "tolerance": 1e-9,
       "note": ""
     },
     {
       "quantity": "Force W, bend 3",
       "unit": "N",
-      "value": 11481,
-      "tolerance": 0.00004355021339604564,
-      "note": "Shown as a whole number."
+      "value": 11480.678357275572,
+      "tolerance": 1e-9,
+      "note": ""
     },
     {
       "quantity": "Component 1, bend 3",
       "unit": "N",
-      "value": 8118.065519,
+      "value": 8118.065519051189,
       "tolerance": 1e-9,
       "note": ""
     },
     {
       "quantity": "Component 2, bend 3",
       "unit": "N",
-      "value": 8118.065519,
+      "value": 8118.065519051191,
       "tolerance": 1e-9,
       "note": ""
     },
     {
       "quantity": "Load starts tn1, bend 3",
       "unit": "ms",
-      "value": 302,
-      "tolerance": 0.0016556291390728477,
+      "value": 301.981424158169,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Full load reached tn2, bend 3",
+      "unit": "ms",
+      "value": 307.4945758229842,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Load starts to fall tn3, bend 3",
+      "unit": "ms",
+      "value": 308.8859120753151,
+      "tolerance": 1e-9,
       "note": ""
     },
     {
       "quantity": "Load ends tn4, bend 3",
       "unit": "ms",
-      "value": 314,
-      "tolerance": 0.0015923566878980893,
+      "value": 314.3990637401303,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Ramp time, bend 3",
+      "unit": "ms",
+      "value": 5.513151664815229,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Full-load time, bend 3",
+      "unit": "ms",
+      "value": 1.3913362523309152,
+      "tolerance": 1e-9,
       "note": ""
     },
     {
       "quantity": "Force W, bend 4",
       "unit": "N",
-      "value": 11481,
-      "tolerance": 0.00004355021339604564,
-      "note": "Shown as a whole number."
+      "value": 11480.678357275572,
+      "tolerance": 1e-9,
+      "note": ""
     },
     {
       "quantity": "Component 1, bend 4",
       "unit": "N",
-      "value": 8118.065519,
+      "value": 8118.065519051189,
       "tolerance": 1e-9,
       "note": ""
     },
     {
       "quantity": "Component 2, bend 4",
       "unit": "N",
-      "value": 8118.065519,
+      "value": 8118.065519051191,
       "tolerance": 1e-9,
       "note": ""
     },
     {
       "quantity": "Load starts tn1, bend 4",
       "unit": "ms",
-      "value": 339,
-      "tolerance": 0.0014749262536873156,
+      "value": 338.9445182855849,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Full load reached tn2, bend 4",
+      "unit": "ms",
+      "value": 344.4576699504001,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Load starts to fall tn3, bend 4",
+      "unit": "ms",
+      "value": 345.849006202731,
+      "tolerance": 1e-9,
       "note": ""
     },
     {
       "quantity": "Load ends tn4, bend 4",
       "unit": "ms",
-      "value": 351,
-      "tolerance": 0.0014245014245014246,
+      "value": 351.3621578675462,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Ramp time, bend 4",
+      "unit": "ms",
+      "value": 5.513151664815229,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Full-load time, bend 4",
+      "unit": "ms",
+      "value": 1.3913362523309152,
+      "tolerance": 1e-9,
       "note": ""
     },
     {
       "quantity": "Force W, bend 5",
       "unit": "N",
-      "value": 11481,
-      "tolerance": 0.00004355021339604564,
-      "note": "Shown as a whole number."
+      "value": 11480.678357275572,
+      "tolerance": 1e-9,
+      "note": ""
     },
     {
       "quantity": "Component 1, bend 5",
       "unit": "N",
-      "value": 8118.065519,
+      "value": 8118.065519051189,
       "tolerance": 1e-9,
       "note": ""
     },
     {
       "quantity": "Component 2, bend 5",
       "unit": "N",
-      "value": 8118.065519,
+      "value": 8118.065519051191,
       "tolerance": 1e-9,
       "note": ""
     },
     {
       "quantity": "Load starts tn1, bend 5",
       "unit": "ms",
-      "value": 381,
-      "tolerance": 0.0013123359580052493,
+      "value": 381.3161279480986,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Full load reached tn2, bend 5",
+      "unit": "ms",
+      "value": 386.8292796129138,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Load starts to fall tn3, bend 5",
+      "unit": "ms",
+      "value": 388.2206158652447,
+      "tolerance": 1e-9,
       "note": ""
     },
     {
       "quantity": "Load ends tn4, bend 5",
       "unit": "ms",
-      "value": 394,
-      "tolerance": 0.0012690355329949238,
+      "value": 393.73376753005994,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Ramp time, bend 5",
+      "unit": "ms",
+      "value": 5.513151664815229,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Full-load time, bend 5",
+      "unit": "ms",
+      "value": 1.3913362523309152,
+      "tolerance": 1e-9,
       "note": ""
     },
     {
       "quantity": "Force W, bend 6",
       "unit": "N",
-      "value": 6213,
-      "tolerance": 0.00008047642040882022,
-      "note": "Shown as a whole number."
+      "value": 6213.298353990388,
+      "tolerance": 1e-9,
+      "note": ""
     },
     {
       "quantity": "Component 1, bend 6",
       "unit": "N",
-      "value": 5740.339179,
+      "value": 5740.339178637787,
       "tolerance": 1e-9,
       "note": ""
     },
     {
       "quantity": "Component 2, bend 6",
       "unit": "N",
-      "value": 2377.72634,
+      "value": 2377.7263404134046,
       "tolerance": 1e-9,
       "note": ""
     },
     {
       "quantity": "Load starts tn1, bend 6",
       "unit": "ms",
-      "value": 1861,
-      "tolerance": 0.00026867275658248256,
+      "value": 1860.7149512294409,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Full load reached tn2, bend 6",
+      "unit": "ms",
+      "value": 1863.4715270618485,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Load starts to fall tn3, bend 6",
+      "unit": "ms",
+      "value": 1867.619439146587,
+      "tolerance": 1e-9,
       "note": ""
     },
     {
       "quantity": "Load ends tn4, bend 6",
       "unit": "ms",
-      "value": 1870,
-      "tolerance": 0.00026737967914438503,
+      "value": 1870.3760149789946,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Ramp time, bend 6",
+      "unit": "ms",
+      "value": 2.7565758324076146,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Full-load time, bend 6",
+      "unit": "ms",
+      "value": 4.14791208473853,
+      "tolerance": 1e-9,
       "note": ""
     },
     {
       "quantity": "Force W, bend 7",
       "unit": "N",
-      "value": 11481,
-      "tolerance": 0.00004355021339604564,
-      "note": "Shown as a whole number."
+      "value": 11480.678357275572,
+      "tolerance": 1e-9,
+      "note": ""
     },
     {
       "quantity": "Component 1, bend 7",
       "unit": "N",
-      "value": 8118.065519,
+      "value": 8118.065519051189,
       "tolerance": 1e-9,
       "note": ""
     },
     {
       "quantity": "Component 2, bend 7",
       "unit": "N",
-      "value": 8118.065519,
+      "value": 8118.065519051191,
       "tolerance": 1e-9,
       "note": ""
     },
     {
       "quantity": "Load starts tn1, bend 7",
       "unit": "ms",
-      "value": 1871,
-      "tolerance": 0.0002672367717797969,
+      "value": 1871.3963241099061,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Full load reached tn2, bend 7",
+      "unit": "ms",
+      "value": 1876.9094757747214,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Load starts to fall tn3, bend 7",
+      "unit": "ms",
+      "value": 1878.3008120270522,
+      "tolerance": 1e-9,
       "note": ""
     },
     {
       "quantity": "Load ends tn4, bend 7",
       "unit": "ms",
-      "value": 1884,
-      "tolerance": 0.0002653927813163482,
+      "value": 1883.8139636918675,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Ramp time, bend 7",
+      "unit": "ms",
+      "value": 5.513151664815229,
+      "tolerance": 1e-9,
+      "note": ""
+    },
+    {
+      "quantity": "Full-load time, bend 7",
+      "unit": "ms",
+      "value": 1.3913362523309152,
+      "tolerance": 1e-9,
       "note": ""
     }
   ],
   "loadable": true,
   "recordStatus": "PASS",
-  "testedRevision": "8153c232",
+  "testedRevision": "30f6c4dc",
   "designAuthority": false
 }

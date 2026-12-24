@@ -2,19 +2,19 @@
   "schema": "EngineeringValidationRecordManifest.v1",
   "calculationId": "VIB.SLUG.TIME_HISTORY",
   "title": "Slug loads at bends",
-  "testedRevision": "8153c232",
+  "testedRevision": "30f6c4dc",
   "status": "PASS",
   "summary": {
     "cases": 11,
     "passedCases": 11,
     "failedCases": 0,
-    "checks": 87,
-    "passedChecks": 87,
+    "checks": 139,
+    "passedChecks": 139,
     "byBasis": {
       "ORACLE": {
         "cases": 3,
         "passed": 3,
-        "largestRelativeDeviation": 0.3913362523309152
+        "largestRelativeDeviation": 0.00018886972805442237
       },
       "HAND": {
         "cases": 4,
@@ -28,16 +28,16 @@
       }
     },
     "largestRelativeDeviation": {
-      "caseId": "WB_REVA_SHORT_SLUG",
-      "label": "Full-load time, bend 1 (L / v - ramp)",
-      "deviation": 0.3913362523309152
+      "caseId": "WB_ITHACA_ELBOW_78",
+      "label": "Fx = rho A v^2 Ka",
+      "deviation": -0.00018886972805442237
     }
   },
   "sources": [
     {
       "id": "slugflow-reva",
       "label": "Slugflow Time History master, Rev A (workbook)",
-      "detail": "Values as transcribed into PR 494 (Benchmarks/VibrationSlug/slug-tha-benchmarks-v1.json); workbook not in the repo; re-derived by hand."
+      "detail": "Cell values at full precision, read on 24 Dec 2026 (no macros run); the workbook stays out of the repo. Re-derived by hand on 22 Dec 2026."
     },
     {
       "id": "ithaca",
@@ -62,7 +62,7 @@
     "outOfScope": [
       "Slug length, density and velocity: these come from a multiphase flow study, not from this calc.",
       "Stresses: the force table goes into the piping time-history model.",
-      "The workbook files themselves: values were transcribed in PR 494 and checked by hand here."
+      "The workbook files themselves: Rev A values were read from its cells, ITHACA values transcribed in PR 494; both checked by hand."
     ]
   },
   "cases": [
