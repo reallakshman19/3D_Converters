@@ -1,6 +1,8 @@
 // Builds and caches validation reports for the console; each report is built once per page load.
 import { buildValidationReport, fetchValidationFixture, hasValidationReport } from '../converters/engineering-calculations/validation/index.js';
 import { esc } from './engineering-calculation-console-sections.js';
+// Registers the AIV D.2.3 report with the panel (R10.6); AIV runs as a network, outside the suite runner.
+import './vibration-aiv-d23-validation.js';
 
 export function createValidationReportLoader({ calculate, onSettled, loadFixture = (fileName) => fetchValidationFixture(fileName) }) {
   const cache = new Map();
