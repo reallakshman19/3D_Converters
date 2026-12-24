@@ -17,7 +17,7 @@ otherwise leave it out and say so.
   provided wall, wall state from new to end of life and from the measured wall, pressure cycle with usage bar).
 - Records built for all six under `ValidationRecords/EngineeringCalculations/PIPE.B313.CH9.*`.
 - `tests/engineering-calculation-validation-reports.test.mjs`: the six suites added to its list with their case counts.
-- New `tests/r10-10-chapter-ix-validation.test.mjs`.
+- New `tests/r10-10-chapter-ix-validation.test.mjs`, added to `scripts/ci/eng-calc-extra-test-files.txt` so CI runs it.
 - docs/ copies of every changed file under converters/ and tabs/.
 
 ## Left out
@@ -33,6 +33,7 @@ otherwise leave it out and say so.
 | Six new suites, 32 cases | PASS (32/32) |
 | tests/r10-10-chapter-ix-validation | PASS (15/15) |
 | engineering, b313, hp-piping, r9, r10 and vibration tests (2394) | PASS (2393 pass, 0 fail, 1 skipped) |
+| After syncing with main (43ab20a2): wide set plus the CI test list (2596) | PASS (2593 pass, 0 fail, 3 skipped) |
 | docs/ mirrors byte-identical | PASS |
 | New files under 300 lines, functions under 40 lines | PASS |
 | Drawings looked at in a browser | NOT_RUN (no browser or SVG renderer here) |

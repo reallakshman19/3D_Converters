@@ -1,5 +1,5 @@
 {
-  "lastId": 1685,
+  "lastId": 1686,
   "entries": [
     {
       "id": 1,
@@ -12005,6 +12005,13 @@
       "file": "tests/engineering-calculation-validation-reports.test.mjs",
       "context": "R10.10: list the Chapter IX suites",
       "backupFile": "1678_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1686,
+      "timestamp": "2026-12-24 06:29:13",
+      "file": "scripts/ci/eng-calc-extra-test-files.txt",
+      "context": "R10.10: run the Chapter IX test in CI",
+      "backupFile": "1686_scripts_ci_eng_calc_extra_test_files_txt.bak"
     }
   ]
 }
