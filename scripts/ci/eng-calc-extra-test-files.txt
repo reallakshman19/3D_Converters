@@ -74,3 +74,4 @@ tests/r10-10-chapter-ix-validation.test.mjs
 tests/relief-gas-reaction-registry.test.mjs
 tests/relief-liquid-reaction-registry.test.mjs
 tests/r4-2-nozzle-size-dropdown.test.mjs
+tests/r4-2-flange-bolting-picker.test.mjs

@@ -6,6 +6,7 @@ import { PIPING_CLASS_CALC_IDS, pipingClassSelector, resolvePipingClassPrefill }
 import { FLUID_CALC_IDS, fluidSelector, resolveFluidPrefill } from './fluid-prefill.js';
 import { BOLT_CALC_IDS, boltThreadSelector, resolveBoltThreadPrefill } from './bolt-prefill.js';
 import { MODULUS_CALC_IDS, elasticModulusSelector, resolveModulusPrefill } from './modulus-prefill.js';
+import { resolveFlangeBoltingPrefill } from './flange-bolting.js';
 import { WEIGHT_CALC_ID, resolveWeightComponentPrefill, weightComponentSelector } from './weight-component-prefill.js';
 
 export function listCatalogSelectors(calculationId, saved = {}) {
@@ -19,6 +20,7 @@ export function resolveCatalogPrefill(calculationId, selection = {}) {
   if (selection?.pipingClass !== undefined) return resolvePipingClassPrefill(calculationId, selection);
   if (selection?.fluidKey !== undefined) return resolveFluidPrefill(calculationId, selection);
   if (selection?.boltThread !== undefined) return resolveBoltThreadPrefill(calculationId, selection);
+  if (selection?.flangeBolting !== undefined) return resolveFlangeBoltingPrefill(selection);
   if (selection?.modulusMaterial !== undefined) return resolveModulusPrefill(calculationId, selection);
   if (calculationId === WEIGHT_CALC_ID) return resolveWeightComponentPrefill(selection);
   return resolveOwnPrefill(calculationId, selection);

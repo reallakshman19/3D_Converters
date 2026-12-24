@@ -24,7 +24,7 @@ import { readFluidSelection } from './engineering-console-fluid-control.js';
 import { handleModulusImportAction } from './engineering-console-modulus-control.js';
 
 // Pickers whose choices survive a redraw of the page.
-const REMEMBERED_PICKERS = Object.freeze(['b313Material', 'pipingClass', 'weightComponent', 'fluid', 'boltThread', 'elasticModulus']);
+const REMEMBERED_PICKERS = Object.freeze(['b313Material', 'pipingClass', 'weightComponent', 'fluid', 'boltThread', 'elasticModulus', 'flangeBolting']);
 
 function readCatalogSelection(role, groupEl) {
   if (!groupEl) return {};
@@ -41,6 +41,7 @@ function readCatalogSelection(role, groupEl) {
   if (role === 'fluid') return readFluidSelection(val);
   if (role === 'elasticModulus') return { modulusMaterial: val('modulusMaterial'), modulusTemperatureC: val('modulusTemperatureC').trim() };
   if (role === 'boltThread') return { boltThread: val('boltThread'), boltGrade: val('boltGrade') };
+  if (role === 'flangeBolting') return { flangeBolting: val('flangeBolting'), boltThreadSeries: val('boltThreadSeries') };
   if (role === 'ug44Flange') {
     const [pressureClass, nps] = rawOpt.split('|');
     return { pressureClass: Number(pressureClass), nps: Number(nps) };
