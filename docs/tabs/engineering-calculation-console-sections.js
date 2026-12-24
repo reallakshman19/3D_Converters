@@ -75,6 +75,13 @@ function blockedDefinitionMessage(definition) {
   return `No authorized numerical kernel is registered.${definition.qualificationIssue ? ` Qualification issue #${definition.qualificationIssue}.` : ''}`;
 }
 
+function externalCalculatorLinks(definition) {
+  const ext = definition?.ui?.externalCalculator;
+  if (!ext?.url) return '';
+  const source = ext.sourceUrl ? ` <a class="engineering-console-external-source" href="${esc(ext.sourceUrl)}" target="_blank" rel="noopener noreferrer">Method and validation</a>` : '';
+  return ` <a class="engineering-console-external-link" href="${esc(ext.url)}" target="_blank" rel="noopener noreferrer">Open ${esc(ext.name)}</a>${source}`;
+}
+
 function renderModeSwitcher(definition, state) {
   const groups = getModeGroupsForDefinition(definition);
   if (!groups.length) return '';
@@ -131,7 +138,7 @@ function renderFieldBlock(field, state, definition, inactiveSet) {
 
 export function renderInputForm(definition, state) {
   if (!isEngineeringCalculationExecutable(definition)) {
-    return `<div class="engineering-console-banner bad"><strong>Execution blocked.</strong> ${esc(blockedDefinitionMessage(definition))}</div>`;
+    return `<div class="engineering-console-banner bad"><strong>Execution blocked.</strong> ${esc(blockedDefinitionMessage(definition))}${externalCalculatorLinks(definition)}</div>`;
   }
   const authorityBanner = definition?.ui?.warning ? `<div class="engineering-console-banner warn"><strong>Authority restriction.</strong> ${esc(definition.ui.warning)}</div>` : '';
   const inactiveSet = inactiveFieldSet(definition, state);
