@@ -1,5 +1,5 @@
 {
-  "lastId": 1674,
+  "lastId": 1684,
   "entries": [
     {
       "id": 1,
@@ -11928,6 +11928,76 @@
       "file": ".github/workflows/eng-calc-test-set.yml",
       "context": "R10.7 run the unrun calculation test files",
       "backupFile": "1674__github_workflows_eng_calc_test_set_yml.bak"
+    },
+    {
+      "id": 1675,
+      "timestamp": "2026-12-24 04:30:39",
+      "file": "converters/engineering-calculations/pending-definitions.js",
+      "context": "R10.3 link local stress placeholders to LAFEA-Empirical-WRC",
+      "backupFile": "1660_converters_engineering_calculations_pending_definitions_js.bak"
+    },
+    {
+      "id": 1676,
+      "timestamp": "2026-12-24 04:30:39",
+      "file": "tabs/engineering-calculation-console-sections.js",
+      "context": "R10.3 link local stress placeholders to LAFEA-Empirical-WRC",
+      "backupFile": "1661_tabs_engineering_calculation_console_sections_js.bak"
+    },
+    {
+      "id": 1677,
+      "timestamp": "2026-12-24 04:33:53",
+      "file": "converters/engineering-calculations/default-registry.js",
+      "context": "R10.4 register flange Appendix 2 link",
+      "backupFile": "1662_converters_engineering_calculations_default_registry_js.bak"
+    },
+    {
+      "id": 1678,
+      "timestamp": "2026-12-24 04:33:53",
+      "file": "converters/engineering-calculations/index.js",
+      "context": "R10.4 register flange Appendix 2 link",
+      "backupFile": "1663_converters_engineering_calculations_index_js.bak"
+    },
+    {
+      "id": 1679,
+      "timestamp": "2026-12-24 04:40:34",
+      "file": "converters/engineering-calculations/catalog/fluid-prefill.js",
+      "context": "R10.5 database pickers for deadleg and thermowell stress",
+      "backupFile": "1660_converters_engineering_calculations_catalog_fluid_prefill_js.bak"
+    },
+    {
+      "id": 1680,
+      "timestamp": "2026-12-24 04:40:34",
+      "file": "converters/engineering-calculations/catalog/modulus-prefill.js",
+      "context": "R10.5 database pickers for deadleg and thermowell stress",
+      "backupFile": "1661_converters_engineering_calculations_catalog_modulus_prefill_js.bak"
+    },
+    {
+      "id": 1681,
+      "timestamp": "2026-12-24 06:18:36",
+      "file": "tests/fixtures/slug-benchmark-cases.json",
+      "context": "R10.9: slug workbook values at full precision",
+      "backupFile": "1674_tests_fixtures_slug_benchmark_cases_json.bak"
+    },
+    {
+      "id": 1682,
+      "timestamp": "2026-12-24 06:18:36",
+      "file": "docs/tests/fixtures/slug-benchmark-cases.json",
+      "context": "R10.9: slug workbook values at full precision",
+      "backupFile": "1675_docs_tests_fixtures_slug_benchmark_cases_json.bak"
+    },
+    {
+      "id": 1683,
+      "timestamp": "2026-12-24 06:18:36",
+      "file": "converters/engineering-calculations/validation/suites/vibration-slug.js",
+      "context": "R10.9: slug workbook values at full precision",
+      "backupFile": "1676_converters_engineering_calculations_validation_suites_vibration_slug_js.bak"
+    },
+    {
+      "id": 1684,
+      "timestamp": "2026-12-24 06:18:37",
+      "file": "docs/converters/engineering-calculations/validation/suites/vibration-slug.js",
+      "context": "R10.9: slug workbook values at full precision",
+      "backupFile": "1677_docs_converters_engineering_calculations_validation_suites_vibration_slug_js.bak"
     }
   ]
 }

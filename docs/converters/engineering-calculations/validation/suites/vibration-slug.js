@@ -1,6 +1,7 @@
 // Validation suite: slug loads (VIB.SLUG.TIME_HISTORY).
-// Reference workbooks: the Slugflow time history master Rev A (long and short slug, 7 bends) and the ITHACA slug
-// loads workbook (one elbow), as transcribed into PR 494; each value was re-derived by hand on 22 Dec 2026.
+// Reference workbooks: the Slugflow time history master Rev A (long and short slug, 7 bends), read at full
+// precision from its cells on 24 Dec 2026, and the ITHACA slug loads workbook (one elbow), as transcribed into PR 494.
+// Each Rev A value was also re-derived by hand on 22 Dec 2026.
 // Hand: closed-form single-degree-of-freedom response to a ramped load (Biggs, Introduction to Structural
 // Dynamics, 1964: DLF = 1 + |sin(pi tr/T)| / (pi tr/T)), a 180 deg return bend, and four refusals.
 
@@ -9,29 +10,29 @@ const bend = (i, key) => (result) => result.intermediates.bends[i][key];
 const SCREENING = Object.freeze({ qualificationMode: 'screening' });
 // The runner allows tolerance x max(1, |expected|); this turns an absolute band into that form.
 const band = (abs, expected) => abs / Math.max(1, Math.abs(expected));
-const HALF = 0.5;
+const FULL = 1e-9; // relative: the workbook cells carry full double precision
 
 function bendChecks(e, i) {
   const n = `bend ${e.bendNo}`;
+  const check = (label, unit, key) => ({ label: `${label}, ${n}`, unit, expected: e[key], actual: bend(i, key), tolerance: FULL });
   return [
-    { label: `Force W, ${n}`, unit: 'N', expected: e.wDisplayed, actual: bend(i, 'totalForceN'), tolerance: band(HALF, e.wDisplayed), note: 'Shown as a whole number.' },
-    { label: `Component 1, ${n}`, unit: 'N', expected: e.comp1ForceN, actual: bend(i, 'comp1ForceN'), tolerance: 1e-9 },
-    { label: `Component 2, ${n}`, unit: 'N', expected: e.comp2ForceN, actual: bend(i, 'comp2ForceN'), tolerance: 1e-9 },
-    { label: `Load starts tn1, ${n}`, unit: 'ms', expected: e.tn1Ms, actual: bend(i, 'tn1Ms'), tolerance: band(HALF, e.tn1Ms) },
-    { label: `Load ends tn4, ${n}`, unit: 'ms', expected: e.tn4Ms, actual: bend(i, 'tn4Ms'), tolerance: band(HALF, e.tn4Ms) },
+    check('Force W', 'N', 'totalForceN'),
+    check('Component 1', 'N', 'comp1ForceN'),
+    check('Component 2', 'N', 'comp2ForceN'),
+    check('Load starts tn1', 'ms', 'tn1Ms'),
+    check('Full load reached tn2', 'ms', 'tn2Ms'),
+    check('Load starts to fall tn3', 'ms', 'tn3Ms'),
+    check('Load ends tn4', 'ms', 'tn4Ms'),
+    check('Ramp time', 'ms', 'rampTimeMs'),
+    check('Full-load time', 'ms', 'fullLoadTimeMs'),
   ];
 }
 
 function workbookCase(item) {
-  const first = item.expected[0];
   return {
-    id: item.id, label: item.label, basis: 'ORACLE', source: 'slugflow-reva', note: `Sheet "${item.sheet}". Times and W are shown as whole numbers, so they get half a unit.`,
+    id: item.id, label: item.label, basis: 'ORACLE', source: 'slugflow-reva', note: `Sheet "${item.sheet}". Every value is the workbook cell at full precision.`,
     request: { inputs: item.inputs, inputUnits: item.inputUnits, options: SCREENING },
-    checks: [
-      { label: 'Ramp time, bend 1 (arc / v)', unit: 'ms', expected: first.rampTimeMs, actual: bend(0, 'rampTimeMs'), tolerance: band(HALF, first.rampTimeMs) },
-      { label: 'Full-load time, bend 1 (L / v - ramp)', unit: 'ms', expected: first.fullLoadTimeMs, actual: bend(0, 'fullLoadTimeMs'), tolerance: band(HALF, first.fullLoadTimeMs) },
-      ...item.expected.flatMap(bendChecks),
-    ],
+    checks: item.expected.flatMap(bendChecks),
   };
 }
 
@@ -100,7 +101,7 @@ export const VIBRATION_SLUG_VALIDATION_SUITE = Object.freeze({
   summary: 'Bend forces and load timing for a travelling slug against the Slugflow Rev A workbook, a single elbow against the ITHACA workbook, and the dynamic load factor against the closed-form ramp response.',
   fixtures: Object.freeze({ bench: 'slug-benchmark-cases.json' }),
   sources: Object.freeze([
-    { id: 'slugflow-reva', label: 'Slugflow Time History master, Rev A (workbook)', detail: 'Values as transcribed into PR 494 (Benchmarks/VibrationSlug/slug-tha-benchmarks-v1.json); workbook not in the repo; re-derived by hand.' },
+    { id: 'slugflow-reva', label: 'Slugflow Time History master, Rev A (workbook)', detail: 'Cell values at full precision, read on 24 Dec 2026 (no macros run); the workbook stays out of the repo. Re-derived by hand on 22 Dec 2026.' },
     { id: 'ithaca', label: 'ITHACA slug loads workbook', detail: 'Values as transcribed into PR 494; workbook not in the repo; re-derived by hand.' },
     { id: 'hand-closed-form', label: 'Closed-form hand cases', detail: 'Biggs (1964) ramped-step DLF, momentum on a 180 deg bend, and refusals, computed in the suite file.' },
   ]),
@@ -109,10 +110,10 @@ export const VIBRATION_SLUG_VALIDATION_SUITE = Object.freeze({
     outOfScope: [
       'Slug length, density and velocity: these come from a multiphase flow study, not from this calc.',
       'Stresses: the force table goes into the piping time-history model.',
-      'The workbook files themselves: values were transcribed in PR 494 and checked by hand here.',
+      'The workbook files themselves: Rev A values were read from its cells, ITHACA values transcribed in PR 494; both checked by hand.',
     ],
   }),
-  toleranceNote: 'Workbook: half a unit where it shows whole numbers, 1e-9 for the 6-decimal components, 0.02 kN for ITHACA (pi 3.142 and 2 decimals). DLF: 1e-4 (sampled response). Hand forces: 1e-12.',
+  toleranceNote: 'Rev A workbook: 1e-9 relative on every cell (full precision). ITHACA: 0.02 kN (pi 3.142 and 2 decimals). DLF: 1e-4 (sampled response). Hand forces: 1e-12.',
   buildCases: (fixtures) => [
     ...fixtures.bench.workbook.map(workbookCase),
     ithacaCase(fixtures.bench.ithacaElbow),
