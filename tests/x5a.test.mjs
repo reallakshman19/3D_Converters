@@ -32,7 +32,7 @@ proto.getElementsByTagName = function (tag) {
 Object.getPrototypeOf(doc).importNode = (node, deep) => node.cloneNode(Boolean(deep));
 
 const node = (n, x) => `<Node><NodeNumber>${n}</NodeNumber><ComponentType>PIPE</ComponentType><Position>${x} 0 0</Position><OutsideDiameter>100</OutsideDiameter><WallThickness>5</WallThickness></Node>`;
-const pipe = (name, offset = 0) => `<Pipe><Branch><Branchname>${name}</Branchname>${node(10 + offset, 0)}${node(20 + offset, 1000)}</Branch></Pipe>`;
+const pipe = (name, offset = 0) => `<Pipe><Branch><Branchname>${name}</Branchname><Pressure><Pressure1>1</Pressure1></Pressure><Temperature><Temperature1>20</Temperature1></Temperature>${node(10 + offset, 0)}${node(20 + offset, 1000)}</Branch></Pipe>`;
 const xml = (...pipes) => `<PipeStressExport><Units>mm</Units>${pipes.join('')}</PipeStressExport>`;
 const configA = { overrides: { rating: { 'B': '150', 'A': '300' }, rigidWeight: { '/INVENTED-A::10': 12 } },
   linelist: { branchLineKeyMap: { '/INVENTED-A': 'LA' }, masterRows: [{ secret: 'DO_NOT_CAPTURE_MASTER' }] },
@@ -263,7 +263,12 @@ test('X5a T6 all production importers in the X5a chain are versioned and docs mi
   for (const [path, matches] of refs) for (const m of matches) {
     const directVersion = x4Direct.get(posix.basename(m.target));
     if (directVersion) assert.equal(m.version, directVersion, `${path}: ${m.target}`);
-    if (changed.has(m.target)) assert.equal(m.version, '?v=20261113-x5a-2', `${path}: ${m.target}`);
+    // Every importer in the X5a chain must stay versioned at X5a's key or a later one.
+    // Later PRs (PU-A1, fea handoff) bumped the app entry chain, and their own tests pin those newer keys.
+    if (changed.has(m.target)) {
+      const date = /^\?v=(\d{8})-/.exec(m.version ?? '')?.[1];
+      assert.ok(date && date >= '20261113', `${path}: ${m.target} must carry a ?v= key from 20261113 or later (has ${m.version})`);
+    }
   }
   const divergentAtBase = new Set(['tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-events-mode-a.js', 'tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-workflow-shell-mode-a-easy-bulk-v6.js']);
   for (const path of changed) {
