@@ -1,5 +1,5 @@
 {
-  "lastId": 1661,
+  "lastId": 1663,
   "entries": [
     {
       "id": 1,
@@ -11837,6 +11837,20 @@
       "file": "tabs/engineering-calculation-console-sections.js",
       "context": "R10.3 link local stress placeholders to LAFEA-Empirical-WRC",
       "backupFile": "1661_tabs_engineering_calculation_console_sections_js.bak"
+    },
+    {
+      "id": 1662,
+      "timestamp": "2026-12-24 04:33:53",
+      "file": "converters/engineering-calculations/default-registry.js",
+      "context": "R10.4 register flange Appendix 2 link",
+      "backupFile": "1662_converters_engineering_calculations_default_registry_js.bak"
+    },
+    {
+      "id": 1663,
+      "timestamp": "2026-12-24 04:33:53",
+      "file": "converters/engineering-calculations/index.js",
+      "context": "R10.4 register flange Appendix 2 link",
+      "backupFile": "1663_converters_engineering_calculations_index_js.bak"
     }
   ]
 }
