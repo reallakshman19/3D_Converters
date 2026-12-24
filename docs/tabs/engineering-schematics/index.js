@@ -14,6 +14,7 @@ import { renderThermowellSvg } from './thermowell-schematic.js';
 // The stress calc enters the same well as A, B, d and L; draw it with the scope figure (straight when A = B).
 const thermowellStressGeometry = (v = {}) => ({ shankType: Number(v.rootDiameterMm) === Number(v.tipDiameterMm) ? 'STRAIGHT' : 'TAPERED', insertionLengthMm: v.unsupportedLengthMm, rootDiameterMm: v.rootDiameterMm, tipDiameterMm: v.tipDiameterMm, boreDiameterMm: v.boreDiameterMm });
 import { PIPE_BOLT_WEIGHT_RENDERERS } from './pipe-bolt-weight-renderers.js';
+import { CH9_SCHEMATIC_RENDERERS } from './b313-chapter-ix-schematic.js';
 
 const RENDERERS = Object.freeze({
   'PIPE.BRANCH.REINFORCEMENT': (v, u, r) => renderBranchReinforcementSvg(v, u, r),
@@ -37,6 +38,7 @@ const RENDERERS = Object.freeze({
   'PIPE.THERMOWELL.SCOPE': (v, u, r) => renderThermowellSvg(v, u, r),
   'PIPE.THERMOWELL.STRESS': (v, u, r) => renderThermowellSvg(thermowellStressGeometry(v), { insertionLengthMm: u?.unsupportedLengthMm, rootDiameterMm: u?.rootDiameterMm, tipDiameterMm: u?.tipDiameterMm, boreDiameterMm: u?.boreDiameterMm }, r),
   ...PIPE_BOLT_WEIGHT_RENDERERS,
+  ...CH9_SCHEMATIC_RENDERERS,
 });
 
 export function hasEngineeringSchematic(calculationId) {

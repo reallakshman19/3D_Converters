@@ -1,0 +1,99 @@
+{
+  "schema": "EngineeringValidationRecordManifest.v1",
+  "calculationId": "PIPE.B313.CH9.WALL_STATE",
+  "title": "B31.3 Chapter IX wall state (benchmark)",
+  "testedRevision": "30f6c4dc",
+  "status": "PASS",
+  "summary": {
+    "cases": 5,
+    "passedCases": 5,
+    "failedCases": 0,
+    "checks": 10,
+    "passedChecks": 10,
+    "byBasis": {
+      "HAND": {
+        "cases": 2,
+        "passed": 2,
+        "largestRelativeDeviation": 0
+      },
+      "REFUSAL": {
+        "cases": 3,
+        "passed": 3,
+        "largestRelativeDeviation": 0
+      }
+    },
+    "largestRelativeDeviation": {
+      "caseId": "HAND_WS_NEW_PIPE",
+      "label": "Thinnest as made 30 x 0.875",
+      "deviation": 0
+    }
+  },
+  "sources": [
+    {
+      "id": "hand",
+      "label": "Hand calculation",
+      "detail": "Worked in the suite file from the equations as coded. Edition: 2025, as chosen by the owner; the fatigue cases carry edition 2025 in their basis. The clause text was not checked against the book here."
+    }
+  ],
+  "scope": {
+    "covered": [
+      "Thinnest as-made wall",
+      "Reserved service loss and end-of-life wall",
+      "Measured wall and projected end-of-life wall",
+      "Refusals for missing and inconsistent inputs"
+    ],
+    "outOfScope": [
+      "No published worked example: the one found is to the VIII-3 2023 edition and could not be shown unchanged in 2025, so it is left out.",
+      "Allowable stress, tolerance and corrosion values: entered by the user; the governed basis-package calcs are not covered here.",
+      "Code compliance: these calcs stay benchmark-only until a licensed check of the edition text."
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "HAND_WS_NEW_PIPE",
+      "label": "New pipe: 30 mm nominal, 12.5 % tolerance, 2 + 0.5 mm service allowances",
+      "basis": "HAND",
+      "sourceId": "hand",
+      "status": "PASS",
+      "record": "HAND_WS_NEW_PIPE.pdf",
+      "project": "HAND_WS_NEW_PIPE.project.json"
+    },
+    {
+      "caseId": "HAND_WS_MEASURED",
+      "label": "Pipe in service: 27 mm measured, 1 + 0.25 mm more loss expected",
+      "basis": "HAND",
+      "sourceId": "hand",
+      "status": "PASS",
+      "record": "HAND_WS_MEASURED.pdf",
+      "project": "HAND_WS_MEASURED.project.json"
+    },
+    {
+      "caseId": "REFUSE_WS_LOSS_WITHOUT_MEASURED",
+      "label": "Refusal: future loss given without a measured wall",
+      "basis": "REFUSAL",
+      "sourceId": "hand",
+      "status": "PASS",
+      "record": "REFUSE_WS_LOSS_WITHOUT_MEASURED.pdf",
+      "project": "REFUSE_WS_LOSS_WITHOUT_MEASURED.project.json"
+    },
+    {
+      "caseId": "REFUSE_WS_ALLOWANCE_TOO_LARGE",
+      "label": "Refusal: allowances use up the whole wall",
+      "basis": "REFUSAL",
+      "sourceId": "hand",
+      "status": "PASS",
+      "record": "REFUSE_WS_ALLOWANCE_TOO_LARGE.pdf",
+      "project": "REFUSE_WS_ALLOWANCE_TOO_LARGE.project.json"
+    },
+    {
+      "caseId": "REFUSE_WS_NO_ALLOWANCE",
+      "label": "Refusal: external allowance left blank (no silent zero)",
+      "basis": "REFUSAL",
+      "sourceId": "hand",
+      "status": "PASS",
+      "record": "REFUSE_WS_NO_ALLOWANCE.pdf",
+      "project": "REFUSE_WS_NO_ALLOWANCE.project.json"
+    }
+  ],
+  "designAuthority": false
+}

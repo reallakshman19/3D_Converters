@@ -1,0 +1,45 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.B313.CH9.STRAIGHT_PRESSURE",
+  "caseId": "HAND_SP_ROUND_TRIP",
+  "label": "Provided wall equal to the required nominal wall rates at exactly P",
+  "basis": "HAND",
+  "source": {
+    "label": "Hand calculation",
+    "detail": "Worked in the suite file from the equations as coded. Edition: 2025, as chosen by the owner; the fatigue cases carry edition 2025 in their basis. The clause text was not checked against the book here.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "outsideDiameter": 168.3,
+      "designPressure": 100,
+      "allowableStress": 300,
+      "internalAllowance": 1.5,
+      "externalAllowance": 0.5,
+      "minusTolerancePct": 12.5,
+      "providedNominalThickness": 29.38532099486003
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Rating = design pressure",
+      "unit": "MPa",
+      "value": 100,
+      "tolerance": 1e-12,
+      "note": "The rating equation is the inverse of the thickness equation, so this checks both together."
+    },
+    {
+      "quantity": "Wall margin = 0",
+      "unit": "mm",
+      "value": 0,
+      "tolerance": 1e-12,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "30f6c4dc",
+  "designAuthority": false
+}

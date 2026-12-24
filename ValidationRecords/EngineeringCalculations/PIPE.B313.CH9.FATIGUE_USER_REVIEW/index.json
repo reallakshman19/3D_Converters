@@ -1,0 +1,81 @@
+{
+  "schema": "EngineeringValidationRecordManifest.v1",
+  "calculationId": "PIPE.B313.CH9.FATIGUE_USER_REVIEW",
+  "title": "B31.3 Chapter IX fatigue, user-calculated KD-3 (engineering review)",
+  "testedRevision": "30f6c4dc",
+  "status": "PASS",
+  "summary": {
+    "cases": 3,
+    "passedCases": 3,
+    "failedCases": 0,
+    "checks": 9,
+    "passedChecks": 9,
+    "byBasis": {
+      "HAND": {
+        "cases": 2,
+        "passed": 2,
+        "largestRelativeDeviation": 3.23282682237289e-16
+      },
+      "REFUSAL": {
+        "cases": 1,
+        "passed": 1,
+        "largestRelativeDeviation": 0
+      }
+    },
+    "largestRelativeDeviation": {
+      "caseId": "HAND_FAT_ONE_CYCLE",
+      "label": "App Salt = dP Y^2 / (Y^2 - 1)",
+      "deviation": -3.23282682237289e-16
+    }
+  },
+  "sources": [
+    {
+      "id": "hand",
+      "label": "Hand calculation",
+      "detail": "Worked in the suite file from the equations as coded. Edition: 2025, as chosen by the owner; the fatigue cases carry edition 2025 in their basis. The clause text was not checked against the book here."
+    }
+  ],
+  "scope": {
+    "covered": [
+      "Pressure range from the states",
+      "Salt cross-check against the user value",
+      "Miner usage n / N, below and above 1",
+      "Refusal when no user result is given"
+    ],
+    "outOfScope": [
+      "No published worked example: the one found is to the VIII-3 2023 edition and could not be shown unchanged in 2025, so it is left out.",
+      "Allowable stress, tolerance and corrosion values: entered by the user; the governed basis-package calcs are not covered here.",
+      "Code compliance: these calcs stay benchmark-only until a licensed check of the edition text."
+    ]
+  },
+  "cases": [
+    {
+      "caseId": "HAND_FAT_ONE_CYCLE",
+      "label": "4 in pipe, 5 to 30 MPa, 10,000 cycles, user N = 20,000 (2025 edition basis)",
+      "basis": "HAND",
+      "sourceId": "hand",
+      "status": "PASS",
+      "record": "HAND_FAT_ONE_CYCLE.pdf",
+      "project": "HAND_FAT_ONE_CYCLE.project.json"
+    },
+    {
+      "caseId": "HAND_FAT_OVER_UNITY",
+      "label": "Same cycle with user N = 8,000: usage above 1",
+      "basis": "HAND",
+      "sourceId": "hand",
+      "status": "PASS",
+      "record": "HAND_FAT_OVER_UNITY.pdf",
+      "project": "HAND_FAT_OVER_UNITY.project.json"
+    },
+    {
+      "caseId": "REFUSE_FAT_NO_RESULTS",
+      "label": "Refusal: no user-calculated results for the cycle",
+      "basis": "REFUSAL",
+      "sourceId": "hand",
+      "status": "PASS",
+      "record": "REFUSE_FAT_NO_RESULTS.pdf",
+      "project": "REFUSE_FAT_NO_RESULTS.project.json"
+    }
+  ],
+  "designAuthority": false
+}

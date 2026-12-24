@@ -1,0 +1,44 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.B313.CH9.STRAIGHT_PRESSURE_REVIEW",
+  "caseId": "HAND_SP_NO_ALLOWANCE",
+  "label": "No allowances, no tolerance: t = D/2 (1 - e^(-P/S))",
+  "basis": "HAND",
+  "source": {
+    "label": "Hand calculation",
+    "detail": "Worked in the suite file from the equations as coded. Edition: 2025, as chosen by the owner; the fatigue cases carry edition 2025 in their basis. The clause text was not checked against the book here.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "outsideDiameter": 100,
+      "designPressure": 50,
+      "allowableStress": 200,
+      "internalAllowance": 0,
+      "externalAllowance": 0,
+      "minusTolerancePct": 0
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "t = 50 (1 - e^-0.25)",
+      "unit": "mm",
+      "value": 11.059960846429757,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Required nominal wall = t",
+      "unit": "mm",
+      "value": 11.059960846429757,
+      "tolerance": 1e-12,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "30f6c4dc",
+  "designAuthority": false
+}

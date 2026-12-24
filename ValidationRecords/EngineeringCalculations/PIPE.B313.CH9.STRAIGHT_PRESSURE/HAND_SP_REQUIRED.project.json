@@ -1,0 +1,51 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.B313.CH9.STRAIGHT_PRESSURE",
+  "caseId": "HAND_SP_REQUIRED",
+  "label": "6 in pipe at 100 MPa: required wall with allowances and 12.5 % tolerance",
+  "basis": "HAND",
+  "source": {
+    "label": "Hand calculation",
+    "detail": "Worked in the suite file from the equations as coded. Edition: 2025, as chosen by the owner; the fatigue cases carry edition 2025 in their basis. The clause text was not checked against the book here.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "outsideDiameter": 168.3,
+      "designPressure": 100,
+      "allowableStress": 300,
+      "internalAllowance": 1.5,
+      "externalAllowance": 0.5,
+      "minusTolerancePct": 12.5
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Pressure-design thickness t = 83.65 (1 - e^-1/3)",
+      "unit": "mm",
+      "value": 23.712155870502528,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Required minimum wall t + 1.5 + 0.5",
+      "unit": "mm",
+      "value": 25.712155870502528,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Required nominal wall tm / 0.875",
+      "unit": "mm",
+      "value": 29.38532099486003,
+      "tolerance": 1e-12,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "30f6c4dc",
+  "designAuthority": false
+}

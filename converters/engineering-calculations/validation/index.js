@@ -28,6 +28,7 @@ import { PIPE_B313_MATERIAL_DESIGN_VALIDATION_SUITE } from './suites/pipe-b313-m
 import { BOLT_SHORT_FORM_VALIDATION_SUITE } from './suites/bolt-short-form.js';
 import { BOLT_DETAILED_FRICTION_VALIDATION_SUITE } from './suites/bolt-detailed-friction.js';
 import { BOLT_INSTALLATION_STRENGTH_VALIDATION_SUITE } from './suites/bolt-installation-strength.js';
+import { PIPE_B313_CH9_VALIDATION_SUITES } from './suites/pipe-b313-chapter-ix.js';
 
 export { VALIDATION_BASIS_LABELS, VALIDATION_REPORT_VERSION, runValidationSuite } from './runner.js';
 
@@ -57,6 +58,7 @@ export const VALIDATION_SUITES = Object.freeze([
   BOLT_SHORT_FORM_VALIDATION_SUITE,
   BOLT_DETAILED_FRICTION_VALIDATION_SUITE,
   BOLT_INSTALLATION_STRENGTH_VALIDATION_SUITE,
+  ...PIPE_B313_CH9_VALIDATION_SUITES,
 ]);
 
 // Benchmark fixtures live with the calculation tests; this resolves them from the served app root.

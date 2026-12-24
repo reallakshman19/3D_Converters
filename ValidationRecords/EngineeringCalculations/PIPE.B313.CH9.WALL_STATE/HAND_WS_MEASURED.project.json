@@ -1,0 +1,52 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.B313.CH9.WALL_STATE",
+  "caseId": "HAND_WS_MEASURED",
+  "label": "Pipe in service: 27 mm measured, 1 + 0.25 mm more loss expected",
+  "basis": "HAND",
+  "source": {
+    "label": "Hand calculation",
+    "detail": "Worked in the suite file from the equations as coded. Edition: 2025, as chosen by the owner; the fatigue cases carry edition 2025 in their basis. The clause text was not checked against the book here.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "nominalWall": 30,
+      "minusTolerancePct": 12.5,
+      "internalServiceAllowance": 2,
+      "externalServiceAllowance": 0.5,
+      "measuredCurrentWall": 27,
+      "futureInternalLoss": 1,
+      "futureExternalLoss": 0.25
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Future loss 1 + 0.25",
+      "unit": "mm",
+      "value": 1.25,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Projected end-of-life wall 27 - 1.25",
+      "unit": "mm",
+      "value": 25.75,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Design end-of-life wall is unchanged",
+      "unit": "mm",
+      "value": 23.75,
+      "tolerance": 1e-12,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "30f6c4dc",
+  "designAuthority": false
+}

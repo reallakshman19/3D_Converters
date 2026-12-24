@@ -1,0 +1,66 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.B313.CH9.STRAIGHT_PRESSURE",
+  "caseId": "HAND_SP_PROVIDED_PASS",
+  "label": "Same pipe, 40 mm nominal wall provided",
+  "basis": "HAND",
+  "source": {
+    "label": "Hand calculation",
+    "detail": "Worked in the suite file from the equations as coded. Edition: 2025, as chosen by the owner; the fatigue cases carry edition 2025 in their basis. The clause text was not checked against the book here.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "outsideDiameter": 168.3,
+      "designPressure": 100,
+      "allowableStress": 300,
+      "internalAllowance": 1.5,
+      "externalAllowance": 0.5,
+      "minusTolerancePct": 12.5,
+      "providedNominalThickness": 40
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Thinnest as made 40 x 0.875",
+      "unit": "mm",
+      "value": 35,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Effective net wall 35 - 2",
+      "unit": "mm",
+      "value": 33,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Rating 300 ln(167.3 / 101.3)",
+      "unit": "MPa",
+      "value": 150.51065902144217,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Wall margin 35 - tm",
+      "unit": "mm",
+      "value": 9.287844129497472,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Static check",
+      "unit": "",
+      "value": true,
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "30f6c4dc",
+  "designAuthority": false
+}
