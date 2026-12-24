@@ -1,4 +1,4 @@
-import { validateSupportConfigJson } from './xml-cii-workflow-types.js';
+import { validateSupportConfigJson } from './xml-cii-workflow-types.js?v=20261113-x4-1';
 
 export function failedStaging(state) {
   return (state.xml229StagedSourceReceipt?.phase || state.xml229StagedSourceStatus) === 'FAILED';

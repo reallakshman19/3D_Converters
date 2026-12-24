@@ -12,7 +12,7 @@
 // as saved in every stage. Each file says whether step 10's UXML route is on in this browser (PR 438 review B4): when
 // it is off, the Run sends today's route XML to the CII engine, not S4.
 import { normalizeWorkflowJob } from './xml-cii-workflow-types.js?v=20261113-x4-1';
-import { applyEffectiveFactsToJob } from './xml-cii-workflow-service.js';
+import { applyEffectiveFactsToJob } from './xml-cii-workflow-service.js?v=20261113-x5a-2';
 import { detectXmlCiiWorkflowSourceKind } from '../../../tabs/xml-cii-2019-standalone/xml-cii-workflow-source-detect.js';
 import { runUxmlSupportsStage, uxmlRouteOn, uxmlSourceChain, UXML_ROUTE_VENDOR } from './xml-cii-uxml-route.js';
 import { sha256Text } from './xml-cii-uxml-run-record.js';
