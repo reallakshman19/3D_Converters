@@ -15,7 +15,7 @@ endobj
 << /Title (VIB.SLUG.TIME_HISTORY WB_REVA_LONG_SLUG validation record) /Producer (3D_Converters validation records) >>
 endobj
 6 0 obj
-<< /Length 6459 >>
+<< /Length 6449 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -50,7 +50,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 8153c232) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: 30f6c4dc) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -145,13 +145,13 @@ BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 134 670.19 Td
-(Slugflow Time History master, Rev A \(workbook\) \227 Values as transcribed into PR 494) Tj
+(Slugflow Time History master, Rev A \(workbook\) \227 Cell values at full precision, read on 24 Dec 2026 \(no) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 134 659.14 Td
-(\(Benchmarks/VibrationSlug/slug-tha-benchmarks-v1.json\); workbook not in the repo; re-derived by hand.) Tj
+(macros run\); the workbook stays out of the repo. Re-derived by hand on 22 Dec 2026.) Tj
 ET
 q
 0.8 0.84 0.88 RG
@@ -169,7 +169,7 @@ BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 134 642.09 Td
-(PASS \267 37 of 37 checks match) Tj
+(PASS \267 63 of 63 checks match) Tj
 ET
 q
 0.8 0.84 0.88 RG
@@ -181,7 +181,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 8.5 Tf
 40 620.04 Td
-(Note: Sheet "Time-History - Long Slug". Times and W are shown as whole numbers, so they get half a unit.) Tj
+(Note: Sheet "Time-History - Long Slug". Every value is the workbook cell at full precision.) Tj
 ET
 BT
 0.08 0.24 0.34 rg
@@ -509,7 +509,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 3139 >>
+<< /Length 3113 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -544,7 +544,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 8153c232) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: 30f6c4dc) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -717,13 +717,13 @@ BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
 40 550.49 Td
-(Workbook: half a unit where it shows whole numbers, 1e-9 for the 6-decimal components, 0.02 kN for ITHACA \(pi 3.142 and 2) Tj
+(Rev A workbook: 1e-9 relative on every cell \(full precision\). ITHACA: 0.02 kN \(pi 3.142 and 2 decimals\). DLF: 1e-4 \(sampled) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
 40 538.34 Td
-(decimals\). DLF: 1e-4 \(sampled response\). Hand forces: 1e-12.) Tj
+(response\). Hand forces: 1e-12.) Tj
 ET
 endstream
 endobj
@@ -731,7 +731,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 19329 >>
+<< /Length 20440 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -766,7 +766,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 8153c232) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: 30f6c4dc) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -778,7 +778,7 @@ BT
 0.08 0.5 0.24 rg
 /F2 10 Tf
 40 739.89 Td
-(37 of 37 checks match the independent source. Case status: PASS.) Tj
+(63 of 63 checks match the independent source. Case status: PASS.) Tj
 ET
 q
 0.93 0.95 0.97 rg
@@ -837,37 +837,37 @@ BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 44 703.84 Td
-(Ramp time, bend 1 \(arc / v\)) Tj
+(Force W, bend 1) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 194 703.84 Td
-(ms) Tj
+(N) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 234 703.84 Td
-(6) Tj
+(11480.68) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 304 703.84 Td
-(5.513152) Tj
+(11480.68) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 374 703.84 Td
-(-8.11 %) Tj
+(0 %) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 432 703.84 Td
-(\261 8.3 %) Tj
+(\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
@@ -885,37 +885,37 @@ BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 44 686.79 Td
-(Full-load time, bend 1 \(L / v - ramp\)) Tj
+(Component 1, bend 1) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 194 686.79 Td
-(ms) Tj
+(N) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 234 686.79 Td
-(1145) Tj
+(8118.066) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 304 686.79 Td
-(1145.235) Tj
+(8118.066) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 374 686.79 Td
-(+0.0205 %) Tj
+(0 %) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 432 686.79 Td
-(\261 0.044 %) Tj
+(\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
@@ -933,13 +933,7 @@ BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 44 669.74 Td
-(Force W, bend 1 \(Shown as a whole) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-44 658.69 Td
-(number.\)) Tj
+(Component 2, bend 1) Tj
 ET
 BT
 0.09 0.15 0.21 rg
@@ -951,31 +945,25 @@ BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 234 669.74 Td
-(11481) Tj
+(8118.066) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 304 669.74 Td
-(11480.68) Tj
+(8118.066) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 374 669.74 Td
-(-0.0028 %) Tj
+(0 %) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 432 669.74 Td
-(\261 0.0044) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-432 658.69 Td
-(%) Tj
+(\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
@@ -987,1561 +975,1687 @@ q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 653.14 m 555.28 653.14 l S
+40 664.19 m 555.28 664.19 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 641.64 Td
-(Component 1, bend 1) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-194 641.64 Td
-(N) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-234 641.64 Td
-(8118.066) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-304 641.64 Td
-(8118.066) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-374 641.64 Td
-(0 %) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-432 641.64 Td
-(\261 1e-7 %) Tj
-ET
-BT
-0.08 0.5 0.24 rg
-/F1 8.5 Tf
-482 641.64 Td
-(PASS) Tj
-ET
-q
-0.8 0.84 0.88 RG
-0.5 w
-[] 0 d
-40 636.09 m 555.28 636.09 l S
-Q
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-44 624.59 Td
-(Component 2, bend 1) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-194 624.59 Td
-(N) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-234 624.59 Td
-(8118.066) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-304 624.59 Td
-(8118.066) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-374 624.59 Td
-(0 %) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-432 624.59 Td
-(\261 1e-7 %) Tj
-ET
-BT
-0.08 0.5 0.24 rg
-/F1 8.5 Tf
-482 624.59 Td
-(PASS) Tj
-ET
-q
-0.8 0.84 0.88 RG
-0.5 w
-[] 0 d
-40 619.04 m 555.28 619.04 l S
-Q
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-44 607.54 Td
+44 652.69 Td
 (Load starts tn1, bend 1) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 607.54 Td
+194 652.69 Td
 (ms) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 607.54 Td
+234 652.69 Td
 (0) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-304 607.54 Td
+304 652.69 Td
 (0) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 607.54 Td
+374 652.69 Td
 (0 abs) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 607.54 Td
-(\261 0.5 abs) Tj
+432 652.69 Td
+(\261 1e-9 abs) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 607.54 Td
+482 652.69 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 601.99 m 555.28 601.99 l S
+40 647.14 m 555.28 647.14 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 590.49 Td
+44 635.64 Td
+(Full load reached tn2, bend 1) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 635.64 Td
+(ms) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 635.64 Td
+(5.513152) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 635.64 Td
+(5.513152) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 635.64 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 635.64 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 635.64 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 630.09 m 555.28 630.09 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 618.59 Td
+(Load starts to fall tn3, bend 1) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 618.59 Td
+(ms) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 618.59 Td
+(1150.748) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 618.59 Td
+(1150.748) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 618.59 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 618.59 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 618.59 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 613.04 m 555.28 613.04 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 601.54 Td
 (Load ends tn4, bend 1) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 590.49 Td
+194 601.54 Td
 (ms) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 590.49 Td
-(1156) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-304 590.49 Td
+234 601.54 Td
 (1156.261) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 590.49 Td
-(+0.0226 %) Tj
+304 601.54 Td
+(1156.261) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 590.49 Td
-(\261 0.043 %) Tj
+374 601.54 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 601.54 Td
+(\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 590.49 Td
+482 601.54 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 584.94 m 555.28 584.94 l S
+40 595.99 m 555.28 595.99 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 573.44 Td
-(Force W, bend 2 \(Shown as a whole) Tj
+44 584.49 Td
+(Ramp time, bend 1) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 562.39 Td
-(number.\)) Tj
+194 584.49 Td
+(ms) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 573.44 Td
+234 584.49 Td
+(5.513152) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 584.49 Td
+(5.513152) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 584.49 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 584.49 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 584.49 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 578.94 m 555.28 578.94 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 567.44 Td
+(Full-load time, bend 1) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 567.44 Td
+(ms) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 567.44 Td
+(1145.235) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 567.44 Td
+(1145.235) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 567.44 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 567.44 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 567.44 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 561.89 m 555.28 561.89 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 550.39 Td
+(Force W, bend 2) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 550.39 Td
 (N) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 573.44 Td
-(11481) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-304 573.44 Td
+234 550.39 Td
 (11480.68) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 573.44 Td
-(-0.0028 %) Tj
+304 550.39 Td
+(11480.68) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 573.44 Td
-(\261 0.0044) Tj
+374 550.39 Td
+(0 %) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 562.39 Td
-(%) Tj
+432 550.39 Td
+(\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 573.44 Td
+482 550.39 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 556.84 m 555.28 556.84 l S
+40 544.84 m 555.28 544.84 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 545.34 Td
+44 533.34 Td
 (Component 1, bend 2) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 545.34 Td
+194 533.34 Td
 (N) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 545.34 Td
+234 533.34 Td
 (8118.066) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-304 545.34 Td
+304 533.34 Td
 (8118.066) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 545.34 Td
+374 533.34 Td
 (0 %) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 545.34 Td
+432 533.34 Td
 (\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 545.34 Td
+482 533.34 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 539.79 m 555.28 539.79 l S
+40 527.79 m 555.28 527.79 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 528.29 Td
+44 516.29 Td
 (Component 2, bend 2) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 528.29 Td
+194 516.29 Td
 (N) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 528.29 Td
+234 516.29 Td
 (8118.066) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-304 528.29 Td
+304 516.29 Td
 (8118.066) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 528.29 Td
+374 516.29 Td
 (0 %) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 528.29 Td
+432 516.29 Td
 (\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 528.29 Td
+482 516.29 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 522.74 m 555.28 522.74 l S
+40 510.74 m 555.28 510.74 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 511.24 Td
+44 499.24 Td
 (Load starts tn1, bend 2) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 511.24 Td
+194 499.24 Td
 (ms) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 511.24 Td
-(47) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-304 511.24 Td
+234 499.24 Td
 (47.45792) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 511.24 Td
-(+0.974 %) Tj
+304 499.24 Td
+(47.45792) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 511.24 Td
-(\261 1.1 %) Tj
+374 499.24 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 499.24 Td
+(\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 511.24 Td
+482 499.24 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 505.69 m 555.28 505.69 l S
+40 493.69 m 555.28 493.69 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 494.19 Td
+44 482.19 Td
+(Full load reached tn2, bend 2) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 482.19 Td
+(ms) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 482.19 Td
+(52.97107) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 482.19 Td
+(52.97107) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 482.19 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 482.19 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 482.19 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 476.64 m 555.28 476.64 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 465.14 Td
+(Load starts to fall tn3, bend 2) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 465.14 Td
+(ms) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 465.14 Td
+(1198.206) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 465.14 Td
+(1198.206) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 465.14 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 465.14 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 465.14 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 459.59 m 555.28 459.59 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 448.09 Td
 (Load ends tn4, bend 2) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 494.19 Td
+194 448.09 Td
 (ms) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 494.19 Td
-(1204) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-304 494.19 Td
+234 448.09 Td
 (1203.719) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 494.19 Td
-(-0.0233 %) Tj
+304 448.09 Td
+(1203.719) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 494.19 Td
-(\261 0.042 %) Tj
+374 448.09 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 448.09 Td
+(\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 494.19 Td
+482 448.09 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 488.64 m 555.28 488.64 l S
+40 442.54 m 555.28 442.54 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 477.14 Td
-(Force W, bend 3 \(Shown as a whole) Tj
+44 431.04 Td
+(Ramp time, bend 2) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 466.09 Td
-(number.\)) Tj
+194 431.04 Td
+(ms) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 477.14 Td
+234 431.04 Td
+(5.513152) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 431.04 Td
+(5.513152) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 431.04 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 431.04 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 431.04 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 425.49 m 555.28 425.49 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 413.99 Td
+(Full-load time, bend 2) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 413.99 Td
+(ms) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 413.99 Td
+(1145.235) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 413.99 Td
+(1145.235) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 413.99 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 413.99 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 413.99 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 408.44 m 555.28 408.44 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 396.94 Td
+(Force W, bend 3) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 396.94 Td
 (N) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 477.14 Td
-(11481) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-304 477.14 Td
+234 396.94 Td
 (11480.68) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 477.14 Td
-(-0.0028 %) Tj
+304 396.94 Td
+(11480.68) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 477.14 Td
-(\261 0.0044) Tj
+374 396.94 Td
+(0 %) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 466.09 Td
-(%) Tj
+432 396.94 Td
+(\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 477.14 Td
+482 396.94 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 460.54 m 555.28 460.54 l S
+40 391.39 m 555.28 391.39 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 449.04 Td
+44 379.89 Td
 (Component 1, bend 3) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 449.04 Td
+194 379.89 Td
 (N) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 449.04 Td
+234 379.89 Td
 (8118.066) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-304 449.04 Td
+304 379.89 Td
 (8118.066) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 449.04 Td
+374 379.89 Td
 (0 %) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 449.04 Td
+432 379.89 Td
 (\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 449.04 Td
+482 379.89 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 443.49 m 555.28 443.49 l S
+40 374.34 m 555.28 374.34 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 431.99 Td
+44 362.84 Td
 (Component 2, bend 3) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 431.99 Td
+194 362.84 Td
 (N) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 431.99 Td
+234 362.84 Td
 (8118.066) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-304 431.99 Td
+304 362.84 Td
 (8118.066) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 431.99 Td
+374 362.84 Td
 (0 %) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 431.99 Td
+432 362.84 Td
 (\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 431.99 Td
+482 362.84 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 426.44 m 555.28 426.44 l S
+40 357.29 m 555.28 357.29 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 414.94 Td
+44 345.79 Td
 (Load starts tn1, bend 3) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 414.94 Td
+194 345.79 Td
 (ms) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 414.94 Td
-(302) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-304 414.94 Td
+234 345.79 Td
 (301.9814) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 414.94 Td
-(-0.00615 %) Tj
+304 345.79 Td
+(301.9814) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 414.94 Td
-(\261 0.17 %) Tj
+374 345.79 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 345.79 Td
+(\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 414.94 Td
+482 345.79 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 409.39 m 555.28 409.39 l S
+40 340.24 m 555.28 340.24 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 397.89 Td
+44 328.74 Td
+(Full load reached tn2, bend 3) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 328.74 Td
+(ms) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 328.74 Td
+(307.4946) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 328.74 Td
+(307.4946) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 328.74 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 328.74 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 328.74 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 323.19 m 555.28 323.19 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 311.69 Td
+(Load starts to fall tn3, bend 3) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 311.69 Td
+(ms) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 311.69 Td
+(1452.729) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 311.69 Td
+(1452.729) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 311.69 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 311.69 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 311.69 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 306.14 m 555.28 306.14 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 294.64 Td
 (Load ends tn4, bend 3) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 397.89 Td
+194 294.64 Td
 (ms) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 397.89 Td
-(1458) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-304 397.89 Td
+234 294.64 Td
 (1458.243) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 397.89 Td
-(+0.0166 %) Tj
+304 294.64 Td
+(1458.243) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 397.89 Td
-(\261 0.034 %) Tj
+374 294.64 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 294.64 Td
+(\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 397.89 Td
+482 294.64 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 392.34 m 555.28 392.34 l S
+40 289.09 m 555.28 289.09 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 380.84 Td
-(Force W, bend 4 \(Shown as a whole) Tj
+44 277.59 Td
+(Ramp time, bend 3) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 369.79 Td
-(number.\)) Tj
+194 277.59 Td
+(ms) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 380.84 Td
+234 277.59 Td
+(5.513152) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 277.59 Td
+(5.513152) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 277.59 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 277.59 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 277.59 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 272.04 m 555.28 272.04 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 260.54 Td
+(Full-load time, bend 3) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 260.54 Td
+(ms) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 260.54 Td
+(1145.235) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 260.54 Td
+(1145.235) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 260.54 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 260.54 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 260.54 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 254.99 m 555.28 254.99 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 243.49 Td
+(Force W, bend 4) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 243.49 Td
 (N) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 380.84 Td
-(11481) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-304 380.84 Td
+234 243.49 Td
 (11480.68) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 380.84 Td
-(-0.0028 %) Tj
+304 243.49 Td
+(11480.68) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 380.84 Td
-(\261 0.0044) Tj
+374 243.49 Td
+(0 %) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 369.79 Td
-(%) Tj
+432 243.49 Td
+(\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 380.84 Td
+482 243.49 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 364.24 m 555.28 364.24 l S
+40 237.94 m 555.28 237.94 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 352.74 Td
+44 226.44 Td
 (Component 1, bend 4) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 352.74 Td
+194 226.44 Td
 (N) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 352.74 Td
+234 226.44 Td
 (8118.066) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-304 352.74 Td
+304 226.44 Td
 (8118.066) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 352.74 Td
+374 226.44 Td
 (0 %) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 352.74 Td
+432 226.44 Td
 (\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 352.74 Td
+482 226.44 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 347.19 m 555.28 347.19 l S
+40 220.89 m 555.28 220.89 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 335.69 Td
+44 209.39 Td
 (Component 2, bend 4) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 335.69 Td
+194 209.39 Td
 (N) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 335.69 Td
+234 209.39 Td
 (8118.066) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-304 335.69 Td
+304 209.39 Td
 (8118.066) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 335.69 Td
+374 209.39 Td
 (0 %) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 335.69 Td
+432 209.39 Td
 (\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 335.69 Td
+482 209.39 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 330.14 m 555.28 330.14 l S
+40 203.84 m 555.28 203.84 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 318.64 Td
+44 192.34 Td
 (Load starts tn1, bend 4) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 318.64 Td
+194 192.34 Td
 (ms) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 318.64 Td
-(339) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-304 318.64 Td
+234 192.34 Td
 (338.9445) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 318.64 Td
-(-0.0164 %) Tj
+304 192.34 Td
+(338.9445) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 318.64 Td
-(\261 0.15 %) Tj
+374 192.34 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 192.34 Td
+(\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 318.64 Td
+482 192.34 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 313.09 m 555.28 313.09 l S
+40 186.79 m 555.28 186.79 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 301.59 Td
+44 175.29 Td
+(Full load reached tn2, bend 4) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 175.29 Td
+(ms) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 175.29 Td
+(344.4577) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 175.29 Td
+(344.4577) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 175.29 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 175.29 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 175.29 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 169.74 m 555.28 169.74 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 158.24 Td
+(Load starts to fall tn3, bend 4) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 158.24 Td
+(ms) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 158.24 Td
+(1489.693) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 158.24 Td
+(1489.693) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 158.24 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 158.24 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 158.24 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 152.69 m 555.28 152.69 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 141.19 Td
 (Load ends tn4, bend 4) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 301.59 Td
+194 141.19 Td
 (ms) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 301.59 Td
-(1495) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-304 301.59 Td
+234 141.19 Td
 (1495.206) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 301.59 Td
-(+0.0138 %) Tj
+304 141.19 Td
+(1495.206) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 301.59 Td
-(\261 0.033 %) Tj
+374 141.19 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 141.19 Td
+(\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 301.59 Td
+482 141.19 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 296.04 m 555.28 296.04 l S
+40 135.64 m 555.28 135.64 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 284.54 Td
-(Force W, bend 5 \(Shown as a whole) Tj
+44 124.14 Td
+(Ramp time, bend 4) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 273.49 Td
-(number.\)) Tj
+194 124.14 Td
+(ms) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 284.54 Td
+234 124.14 Td
+(5.513152) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 124.14 Td
+(5.513152) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 124.14 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 124.14 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 124.14 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 118.59 m 555.28 118.59 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 107.09 Td
+(Full-load time, bend 4) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 107.09 Td
+(ms) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 107.09 Td
+(1145.235) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 107.09 Td
+(1145.235) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 107.09 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 107.09 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 107.09 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 101.54 m 555.28 101.54 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 90.04 Td
+(Force W, bend 5) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 90.04 Td
 (N) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 284.54 Td
-(11481) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-304 284.54 Td
+234 90.04 Td
 (11480.68) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 284.54 Td
-(-0.0028 %) Tj
+304 90.04 Td
+(11480.68) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 284.54 Td
-(\261 0.0044) Tj
+374 90.04 Td
+(0 %) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 273.49 Td
-(%) Tj
+432 90.04 Td
+(\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 284.54 Td
+482 90.04 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 267.94 m 555.28 267.94 l S
+40 84.49 m 555.28 84.49 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 256.44 Td
+44 72.99 Td
 (Component 1, bend 5) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-194 256.44 Td
+194 72.99 Td
 (N) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-234 256.44 Td
+234 72.99 Td
 (8118.066) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-304 256.44 Td
+304 72.99 Td
 (8118.066) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-374 256.44 Td
+374 72.99 Td
 (0 %) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-432 256.44 Td
+432 72.99 Td
 (\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
 /F1 8.5 Tf
-482 256.44 Td
+482 72.99 Td
 (PASS) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 250.89 m 555.28 250.89 l S
-Q
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-44 239.39 Td
-(Component 2, bend 5) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-194 239.39 Td
-(N) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-234 239.39 Td
-(8118.066) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-304 239.39 Td
-(8118.066) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-374 239.39 Td
-(0 %) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-432 239.39 Td
-(\261 1e-7 %) Tj
-ET
-BT
-0.08 0.5 0.24 rg
-/F1 8.5 Tf
-482 239.39 Td
-(PASS) Tj
-ET
-q
-0.8 0.84 0.88 RG
-0.5 w
-[] 0 d
-40 233.84 m 555.28 233.84 l S
-Q
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-44 222.34 Td
-(Load starts tn1, bend 5) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-194 222.34 Td
-(ms) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-234 222.34 Td
-(381) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-304 222.34 Td
-(381.3161) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-374 222.34 Td
-(+0.083 %) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-432 222.34 Td
-(\261 0.13 %) Tj
-ET
-BT
-0.08 0.5 0.24 rg
-/F1 8.5 Tf
-482 222.34 Td
-(PASS) Tj
-ET
-q
-0.8 0.84 0.88 RG
-0.5 w
-[] 0 d
-40 216.79 m 555.28 216.79 l S
-Q
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-44 205.29 Td
-(Load ends tn4, bend 5) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-194 205.29 Td
-(ms) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-234 205.29 Td
-(1538) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-304 205.29 Td
-(1537.577) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-374 205.29 Td
-(-0.0275 %) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-432 205.29 Td
-(\261 0.033 %) Tj
-ET
-BT
-0.08 0.5 0.24 rg
-/F1 8.5 Tf
-482 205.29 Td
-(PASS) Tj
-ET
-q
-0.8 0.84 0.88 RG
-0.5 w
-[] 0 d
-40 199.74 m 555.28 199.74 l S
-Q
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-44 188.24 Td
-(Force W, bend 6 \(Shown as a whole) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-44 177.19 Td
-(number.\)) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-194 188.24 Td
-(N) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-234 188.24 Td
-(6213) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-304 188.24 Td
-(6213.298) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-374 188.24 Td
-(+0.0048 %) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-432 188.24 Td
-(\261 0.008 %) Tj
-ET
-BT
-0.08 0.5 0.24 rg
-/F1 8.5 Tf
-482 188.24 Td
-(PASS) Tj
-ET
-q
-0.8 0.84 0.88 RG
-0.5 w
-[] 0 d
-40 171.64 m 555.28 171.64 l S
-Q
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-44 160.14 Td
-(Component 1, bend 6) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-194 160.14 Td
-(N) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-234 160.14 Td
-(5740.339) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-304 160.14 Td
-(5740.339) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-374 160.14 Td
-(-6.3e-9 %) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-432 160.14 Td
-(\261 1e-7 %) Tj
-ET
-BT
-0.08 0.5 0.24 rg
-/F1 8.5 Tf
-482 160.14 Td
-(PASS) Tj
-ET
-q
-0.8 0.84 0.88 RG
-0.5 w
-[] 0 d
-40 154.59 m 555.28 154.59 l S
-Q
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-44 143.09 Td
-(Component 2, bend 6) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-194 143.09 Td
-(N) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-234 143.09 Td
-(2377.726) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-304 143.09 Td
-(2377.726) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-374 143.09 Td
-(+1.7e-8 %) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-432 143.09 Td
-(\261 1e-7 %) Tj
-ET
-BT
-0.08 0.5 0.24 rg
-/F1 8.5 Tf
-482 143.09 Td
-(PASS) Tj
-ET
-q
-0.8 0.84 0.88 RG
-0.5 w
-[] 0 d
-40 137.54 m 555.28 137.54 l S
-Q
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-44 126.04 Td
-(Load starts tn1, bend 6) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-194 126.04 Td
-(ms) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-234 126.04 Td
-(1861) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-304 126.04 Td
-(1860.715) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-374 126.04 Td
-(-0.0153 %) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-432 126.04 Td
-(\261 0.027 %) Tj
-ET
-BT
-0.08 0.5 0.24 rg
-/F1 8.5 Tf
-482 126.04 Td
-(PASS) Tj
-ET
-q
-0.8 0.84 0.88 RG
-0.5 w
-[] 0 d
-40 120.49 m 555.28 120.49 l S
-Q
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-44 108.99 Td
-(Load ends tn4, bend 6) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-194 108.99 Td
-(ms) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-234 108.99 Td
-(3014) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-304 108.99 Td
-(3014.22) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-374 108.99 Td
-(+0.00728 %) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-432 108.99 Td
-(\261 0.017 %) Tj
-ET
-BT
-0.08 0.5 0.24 rg
-/F1 8.5 Tf
-482 108.99 Td
-(PASS) Tj
-ET
-q
-0.8 0.84 0.88 RG
-0.5 w
-[] 0 d
-40 103.44 m 555.28 103.44 l S
-Q
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-44 91.94 Td
-(Force W, bend 7 \(Shown as a whole) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-44 80.89 Td
-(number.\)) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-194 91.94 Td
-(N) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-234 91.94 Td
-(11481) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-304 91.94 Td
-(11480.68) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-374 91.94 Td
-(-0.0028 %) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-432 91.94 Td
-(\261 0.0044) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-432 80.89 Td
-(%) Tj
-ET
-BT
-0.08 0.5 0.24 rg
-/F1 8.5 Tf
-482 91.94 Td
-(PASS) Tj
-ET
-q
-0.8 0.84 0.88 RG
-0.5 w
-[] 0 d
-40 75.34 m 555.28 75.34 l S
-Q
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-44 63.84 Td
-(Component 1, bend 7) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-194 63.84 Td
-(N) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-234 63.84 Td
-(8118.066) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-304 63.84 Td
-(8118.066) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-374 63.84 Td
-(0 %) Tj
-ET
-BT
-0.09 0.15 0.21 rg
-/F1 8.5 Tf
-432 63.84 Td
-(\261 1e-7 %) Tj
-ET
-BT
-0.08 0.5 0.24 rg
-/F1 8.5 Tf
-482 63.84 Td
-(PASS) Tj
-ET
-q
-0.8 0.84 0.88 RG
-0.5 w
-[] 0 d
-40 58.29 m 555.28 58.29 l S
+40 67.44 m 555.28 67.44 l S
 Q
 endstream
 endobj
@@ -2549,7 +2663,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4492 >>
+<< /Length 15684 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -2584,7 +2698,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 8153c232) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: 30f6c4dc) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -2649,7 +2763,7 @@ BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 44 721.34 Td
-(Component 2, bend 7) Tj
+(Component 2, bend 5) Tj
 ET
 BT
 0.09 0.15 0.21 rg
@@ -2697,7 +2811,7 @@ BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 44 704.29 Td
-(Load starts tn1, bend 7) Tj
+(Load starts tn1, bend 5) Tj
 ET
 BT
 0.09 0.15 0.21 rg
@@ -2709,25 +2823,25 @@ BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 234 704.29 Td
-(1871) Tj
+(381.3161) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 304 704.29 Td
-(1871.396) Tj
+(381.3161) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 374 704.29 Td
-(+0.0212 %) Tj
+(0 %) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 432 704.29 Td
-(\261 0.027 %) Tj
+(\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
@@ -2745,7 +2859,7 @@ BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 44 687.24 Td
-(Load ends tn4, bend 7) Tj
+(Full load reached tn2, bend 5) Tj
 ET
 BT
 0.09 0.15 0.21 rg
@@ -2757,25 +2871,25 @@ BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 234 687.24 Td
-(3028) Tj
+(386.8293) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 304 687.24 Td
-(3027.657) Tj
+(386.8293) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 374 687.24 Td
-(-0.0113 %) Tj
+(0 %) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 432 687.24 Td
-(\261 0.017 %) Tj
+(\261 1e-7 %) Tj
 ET
 BT
 0.08 0.5 0.24 rg
@@ -2790,129 +2904,1191 @@ q
 40 681.69 m 555.28 681.69 l S
 Q
 BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 670.19 Td
+(Load starts to fall tn3, bend 5) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 670.19 Td
+(ms) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 670.19 Td
+(1532.064) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 670.19 Td
+(1532.064) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 670.19 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 670.19 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 670.19 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 664.64 m 555.28 664.64 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 653.14 Td
+(Load ends tn4, bend 5) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 653.14 Td
+(ms) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 653.14 Td
+(1537.577) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 653.14 Td
+(1537.577) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 653.14 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 653.14 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 653.14 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 647.59 m 555.28 647.59 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 636.09 Td
+(Ramp time, bend 5) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 636.09 Td
+(ms) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 636.09 Td
+(5.513152) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 636.09 Td
+(5.513152) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 636.09 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 636.09 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 636.09 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 630.54 m 555.28 630.54 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 619.04 Td
+(Full-load time, bend 5) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 619.04 Td
+(ms) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 619.04 Td
+(1145.235) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 619.04 Td
+(1145.235) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 619.04 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 619.04 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 619.04 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 613.49 m 555.28 613.49 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 601.99 Td
+(Force W, bend 6) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 601.99 Td
+(N) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 601.99 Td
+(6213.298) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 601.99 Td
+(6213.298) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 601.99 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 601.99 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 601.99 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 596.44 m 555.28 596.44 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 584.94 Td
+(Component 1, bend 6) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 584.94 Td
+(N) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 584.94 Td
+(5740.339) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 584.94 Td
+(5740.339) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 584.94 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 584.94 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 584.94 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 579.39 m 555.28 579.39 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 567.89 Td
+(Component 2, bend 6) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 567.89 Td
+(N) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 567.89 Td
+(2377.726) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 567.89 Td
+(2377.726) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 567.89 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 567.89 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 567.89 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 562.34 m 555.28 562.34 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 550.84 Td
+(Load starts tn1, bend 6) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 550.84 Td
+(ms) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 550.84 Td
+(1860.715) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 550.84 Td
+(1860.715) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 550.84 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 550.84 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 550.84 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 545.29 m 555.28 545.29 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 533.79 Td
+(Full load reached tn2, bend 6) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 533.79 Td
+(ms) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 533.79 Td
+(1863.472) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 533.79 Td
+(1863.472) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 533.79 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 533.79 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 533.79 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 528.24 m 555.28 528.24 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 516.74 Td
+(Load starts to fall tn3, bend 6) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 516.74 Td
+(ms) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 516.74 Td
+(3011.463) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 516.74 Td
+(3011.463) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 516.74 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 516.74 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 516.74 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 511.19 m 555.28 511.19 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 499.69 Td
+(Load ends tn4, bend 6) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 499.69 Td
+(ms) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 499.69 Td
+(3014.22) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 499.69 Td
+(3014.22) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 499.69 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 499.69 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 499.69 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 494.14 m 555.28 494.14 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 482.64 Td
+(Ramp time, bend 6) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 482.64 Td
+(ms) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 482.64 Td
+(2.756576) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 482.64 Td
+(2.756576) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 482.64 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 482.64 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 482.64 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 477.09 m 555.28 477.09 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 465.59 Td
+(Full-load time, bend 6) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 465.59 Td
+(ms) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 465.59 Td
+(1147.991) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 465.59 Td
+(1147.991) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 465.59 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 465.59 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 465.59 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 460.04 m 555.28 460.04 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 448.54 Td
+(Force W, bend 7) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 448.54 Td
+(N) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 448.54 Td
+(11480.68) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 448.54 Td
+(11480.68) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 448.54 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 448.54 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 448.54 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 442.99 m 555.28 442.99 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 431.49 Td
+(Component 1, bend 7) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 431.49 Td
+(N) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 431.49 Td
+(8118.066) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 431.49 Td
+(8118.066) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 431.49 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 431.49 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 431.49 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 425.94 m 555.28 425.94 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 414.44 Td
+(Component 2, bend 7) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 414.44 Td
+(N) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 414.44 Td
+(8118.066) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 414.44 Td
+(8118.066) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 414.44 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 414.44 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 414.44 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 408.89 m 555.28 408.89 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 397.39 Td
+(Load starts tn1, bend 7) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 397.39 Td
+(ms) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 397.39 Td
+(1871.396) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 397.39 Td
+(1871.396) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 397.39 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 397.39 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 397.39 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 391.84 m 555.28 391.84 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 380.34 Td
+(Full load reached tn2, bend 7) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 380.34 Td
+(ms) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 380.34 Td
+(1876.909) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 380.34 Td
+(1876.909) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 380.34 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 380.34 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 380.34 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 374.79 m 555.28 374.79 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 363.29 Td
+(Load starts to fall tn3, bend 7) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 363.29 Td
+(ms) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 363.29 Td
+(3022.144) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 363.29 Td
+(3022.144) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 363.29 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 363.29 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 363.29 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 357.74 m 555.28 357.74 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 346.24 Td
+(Load ends tn4, bend 7) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 346.24 Td
+(ms) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 346.24 Td
+(3027.657) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 346.24 Td
+(3027.657) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 346.24 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 346.24 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 346.24 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 340.69 m 555.28 340.69 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 329.19 Td
+(Ramp time, bend 7) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 329.19 Td
+(ms) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 329.19 Td
+(5.513152) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 329.19 Td
+(5.513152) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 329.19 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 329.19 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 329.19 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 323.64 m 555.28 323.64 l S
+Q
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+44 312.14 Td
+(Full-load time, bend 7) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+194 312.14 Td
+(ms) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+234 312.14 Td
+(1145.235) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+304 312.14 Td
+(1145.235) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+374 312.14 Td
+(0 %) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+432 312.14 Td
+(\261 1e-7 %) Tj
+ET
+BT
+0.08 0.5 0.24 rg
+/F1 8.5 Tf
+482 312.14 Td
+(PASS) Tj
+ET
+q
+0.8 0.84 0.88 RG
+0.5 w
+[] 0 d
+40 306.59 m 555.28 306.59 l S
+Q
+BT
 0.08 0.24 0.34 rg
 /F2 11 Tf
-40 658.69 Td
+40 283.59 Td
 (Covered by this calculation) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 641.99 Td
+42 266.89 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 641.99 Td
+52 266.89 Td
 (Bend force 2 rho A v^2 sin\(theta/2\) and its two components) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 629.84 Td
+42 254.74 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 629.84 Td
+52 254.74 Td
 (Ramp, plateau and start/end times along 7 bends) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 617.69 Td
+42 242.59 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 617.69 Td
+52 242.59 Td
 (Short slug \(plateau shorter than the ramp\)) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 605.54 Td
+42 230.44 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 605.54 Td
+52 230.44 Td
 (Single elbow Fx, Fy) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 593.39 Td
+42 218.29 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 593.39 Td
+52 218.29 Td
 (Dynamic load factor for a ramped load) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 581.24 Td
+42 206.14 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 581.24 Td
+52 206.14 Td
 (Refusals for missing engineering inputs) Tj
 ET
 BT
 0.08 0.24 0.34 rg
 /F2 11 Tf
-40 559.09 Td
+40 183.99 Td
 (Not covered) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 542.39 Td
+42 167.29 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 542.39 Td
+52 167.29 Td
 (Slug length, density and velocity: these come from a multiphase flow study, not from this calc.) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 530.24 Td
+42 155.14 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 530.24 Td
+52 155.14 Td
 (Stresses: the force table goes into the piping time-history model.) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 9 Tf
-42 518.09 Td
+42 142.99 Td
 (\225) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-52 518.09 Td
-(The workbook files themselves: values were transcribed in PR 494 and checked by hand here.) Tj
+52 142.99 Td
+(The workbook files themselves: Rev A values were read from its cells, ITHACA values transcribed in PR 494; both checked by) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 9 Tf
+52 130.84 Td
+(hand.) Tj
 ET
 BT
 0.28 0.33 0.41 rg
 /F1 8.5 Tf
-40 502.44 Td
+40 115.19 Td
 (This record compares the app with an independent source. It does not establish design approval or code compliance.) Tj
 ET
 endstream
@@ -2929,15 +4105,15 @@ xref
 0000000232 00000 n 
 0000000334 00000 n 
 0000000467 00000 n 
-0000006978 00000 n 
-0000007120 00000 n 
-0000010311 00000 n 
-0000010453 00000 n 
-0000029836 00000 n 
-0000029980 00000 n 
-0000034525 00000 n 
+0000006968 00000 n 
+0000007110 00000 n 
+0000010275 00000 n 
+0000010417 00000 n 
+0000030911 00000 n 
+0000031055 00000 n 
+0000046793 00000 n 
 trailer
 << /Size 14 /Root 1 0 R /Info 5 0 R >>
 startxref
-34669
+46937
 %%EOF
