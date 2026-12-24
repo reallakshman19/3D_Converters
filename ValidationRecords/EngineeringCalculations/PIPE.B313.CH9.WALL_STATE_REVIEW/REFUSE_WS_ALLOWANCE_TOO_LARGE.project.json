@@ -1,0 +1,30 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.B313.CH9.WALL_STATE_REVIEW",
+  "caseId": "REFUSE_WS_ALLOWANCE_TOO_LARGE",
+  "label": "Refusal: allowances use up the whole wall",
+  "basis": "REFUSAL",
+  "source": {
+    "label": "Hand calculation",
+    "detail": "Worked in the suite file from the equations as coded. Edition: 2025, as chosen by the owner; the fatigue cases carry edition 2025 in their basis. The clause text was not checked against the book here.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {},
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Calculation refuses the input",
+      "unit": "",
+      "value": "INPUT_INVALID",
+      "tolerance": null,
+      "note": "26.25 + 0.5 mm is more than the 26.25 mm thinnest as-made wall."
+    }
+  ],
+  "loadable": false,
+  "recordStatus": "PASS",
+  "testedRevision": "30f6c4dc",
+  "designAuthority": false
+}

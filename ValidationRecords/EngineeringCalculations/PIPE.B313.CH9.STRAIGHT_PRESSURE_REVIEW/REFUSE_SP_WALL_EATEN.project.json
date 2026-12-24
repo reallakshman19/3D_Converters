@@ -1,0 +1,30 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "PIPE.B313.CH9.STRAIGHT_PRESSURE_REVIEW",
+  "caseId": "REFUSE_SP_WALL_EATEN",
+  "label": "Refusal: provided wall used up by the allowances",
+  "basis": "REFUSAL",
+  "source": {
+    "label": "Hand calculation",
+    "detail": "Worked in the suite file from the equations as coded. Edition: 2025, as chosen by the owner; the fatigue cases carry edition 2025 in their basis. The clause text was not checked against the book here.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {},
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "Calculation refuses the input",
+      "unit": "",
+      "value": "INPUT_INVALID",
+      "tolerance": null,
+      "note": "2 x 0.875 = 1.75 mm is less than the 2 mm of allowances."
+    }
+  ],
+  "loadable": false,
+  "recordStatus": "PASS",
+  "testedRevision": "30f6c4dc",
+  "designAuthority": false
+}

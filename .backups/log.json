@@ -1,5 +1,5 @@
 {
-  "lastId": 1684,
+  "lastId": 1690,
   "entries": [
     {
       "id": 1,
@@ -11998,6 +11998,48 @@
       "file": "docs/converters/engineering-calculations/validation/suites/vibration-slug.js",
       "context": "R10.9: slug workbook values at full precision",
       "backupFile": "1677_docs_converters_engineering_calculations_validation_suites_vibration_slug_js.bak"
+    },
+    {
+      "id": 1685,
+      "timestamp": "2026-12-24 06:22:20",
+      "file": "converters/engineering-calculations/validation/index.js",
+      "context": "R10.10: Chapter IX validation suites",
+      "backupFile": "1674_converters_engineering_calculations_validation_index_js.bak"
+    },
+    {
+      "id": 1686,
+      "timestamp": "2026-12-24 06:23:33",
+      "file": "tabs/engineering-schematics/index.js",
+      "context": "R10.10: Chapter IX drawings",
+      "backupFile": "1675_tabs_engineering_schematics_index_js.bak"
+    },
+    {
+      "id": 1687,
+      "timestamp": "2026-12-24 06:24:15",
+      "file": "docs/converters/engineering-calculations/validation/index.js",
+      "context": "R10.10: Chapter IX suites and drawings mirror",
+      "backupFile": "1676_docs_converters_engineering_calculations_validation_index_js.bak"
+    },
+    {
+      "id": 1688,
+      "timestamp": "2026-12-24 06:24:15",
+      "file": "docs/tabs/engineering-schematics/index.js",
+      "context": "R10.10: Chapter IX suites and drawings mirror",
+      "backupFile": "1677_docs_tabs_engineering_schematics_index_js.bak"
+    },
+    {
+      "id": 1689,
+      "timestamp": "2026-12-24 06:24:51",
+      "file": "tests/engineering-calculation-validation-reports.test.mjs",
+      "context": "R10.10: list the Chapter IX suites",
+      "backupFile": "1678_tests_engineering_calculation_validation_reports_test_mjs.bak"
+    },
+    {
+      "id": 1690,
+      "timestamp": "2026-12-24 06:29:13",
+      "file": "scripts/ci/eng-calc-extra-test-files.txt",
+      "context": "R10.10: run the Chapter IX test in CI",
+      "backupFile": "1686_scripts_ci_eng_calc_extra_test_files_txt.bak"
     }
   ]
 }
