@@ -64,12 +64,21 @@ export const VALIDATION_FIXTURE_BASE = new URL('../../../tests/fixtures/', impor
 
 const BY_ID = new Map(VALIDATION_SUITES.map((suite) => [suite.calculationId, suite]));
 
+// A calculation whose benchmark cannot run through the suite runner (AIV runs as a network of sources,
+// fittings and relationships) registers a builder that returns a finished EngineeringValidationReport.
+const EXTERNAL_BUILDERS = new Map();
+
+export function registerValidationReportBuilder(calculationId, build) {
+  if (BY_ID.has(calculationId)) throw new Error(`${calculationId} already has a validation suite.`);
+  EXTERNAL_BUILDERS.set(calculationId, build);
+}
+
 export function getValidationSuite(calculationId) {
   return BY_ID.get(calculationId) ?? null;
 }
 
 export function hasValidationReport(calculationId) {
-  return BY_ID.has(calculationId);
+  return BY_ID.has(calculationId) || EXTERNAL_BUILDERS.has(calculationId);
 }
 
 export function listValidationSuites() {
@@ -108,6 +117,7 @@ export function getValidationReportCasePreset(report, caseId) {
 // loadFixture(fileName) -> parsed JSON; calculate(request) -> engine result. Both are passed in explicitly.
 export async function buildValidationReport(calculationId, { loadFixture, calculate }) {
   const suite = getValidationSuite(calculationId);
+  if (!suite && EXTERNAL_BUILDERS.has(calculationId)) return EXTERNAL_BUILDERS.get(calculationId)();
   if (!suite) throw new Error(`No validation report is registered for ${calculationId}.`);
   const fixtures = await loadValidationFixtures(suite, loadFixture);
   return runValidationSuite(suite, fixtures, calculate);

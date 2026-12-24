@@ -9,6 +9,7 @@ const LIQUID_NOTE = 'Liquid values are at atmospheric or saturation pressure; li
 
 // Per calc and phase: input key -> property of the lookup, with the unit it is written in.
 const DENSITY = Object.freeze({ prop: 'densityKgM3', unit: 'kg/m3' });
+const VISCOSITY = Object.freeze({ prop: 'viscosityPaS', unit: 'Pa*s' });
 const FIELD_MAPS = Object.freeze({
   'VIB.FIV.FLOW_TURBULENCE': {
     LIQUID: { density: DENSITY },
@@ -29,10 +30,23 @@ const FIELD_MAPS = Object.freeze({
     gasNote: 'cp/cv is at atmospheric pressure; enter the relieving temperature yourself.',
   },
   'RELIEF.LIQUID.REACTION_FORCE': { LIQUID: { density: DENSITY } },
+  // R10.5: deadleg takes only the gas viscosity from the table; its molecular weight comes from the
+  // form's own EI B.4 gas list, and gas density needs the line pressure.
+  'VIB.DEADLEG.PULSATION': {
+    GAS: { dynamicViscosityPaS: VISCOSITY },
+    gasNote: 'Only the viscosity is filled. Gas density needs your line pressure; the molecular weight comes from the Gas list on the form (EI B.4).',
+    label: 'Gas and temperature (fills the gas viscosity)',
+  },
+  'PIPE.THERMOWELL.STRESS': {
+    LIQUID: { fluidDensityKgM3: DENSITY, fluidViscosityPaS: VISCOSITY },
+    GAS: { fluidViscosityPaS: VISCOSITY },
+    gasNote: 'Gas density is not filled: it needs your line pressure.',
+  },
 });
 export const FLUID_CALC_IDS = Object.freeze(Object.keys(FIELD_MAPS));
 
 function pickerLabel(map) {
+  if (map.label) return map.label;
   if (map.LIQUID && map.GAS) return 'Fluid and temperature (liquid or gas; fills the fluid properties)';
   return map.GAS ? 'Gas and temperature (fills k and molecular weight)' : 'Liquid and temperature (fills density)';
 }
