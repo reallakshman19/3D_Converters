@@ -34,6 +34,7 @@ import { EQUIP_API610_ENGINEERING_CALCULATION_DEFINITION } from './adapters/equi
 import { PIPE_EXTERNAL_PRESSURE_ENGINEERING_CALCULATION_DEFINITION } from './adapters/pipe-external-pressure.js';
 import { FLANGE_LEAKAGE_NC3658_ENGINEERING_CALCULATION_DEFINITION } from './adapters/flange-leakage-nc3658.js';
 import { PENDING_ENGINEERING_CALCULATION_DEFINITIONS } from './pending-definitions.js';
+import { LINKED_ENGINEERING_CALCULATION_DEFINITIONS } from './linked-definitions.js';
 
 export const ACTIVE_ENGINEERING_CALCULATION_DEFINITIONS = Object.freeze([
   ...B313_ENGINEERING_CALCULATION_DEFINITIONS,
@@ -73,6 +74,7 @@ export const ACTIVE_ENGINEERING_CALCULATION_DEFINITIONS = Object.freeze([
 export const DEFAULT_ENGINEERING_CALCULATION_DEFINITIONS = Object.freeze([
   ...ACTIVE_ENGINEERING_CALCULATION_DEFINITIONS,
   ...PENDING_ENGINEERING_CALCULATION_DEFINITIONS,
+  ...LINKED_ENGINEERING_CALCULATION_DEFINITIONS,
 ]);
 
 export function createDefaultEngineeringCalculationRegistry({ includePending = true } = {}) {
