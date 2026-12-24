@@ -90,6 +90,11 @@ function renderDefinitionBody(definition, state) {
   if (isFitWorkspace(definition)) {
     return `<section class="engineering-console-card engineering-console-product-card"><div data-fit-workspace-host><div class="tab-loading">Loading Flow-Induced Vibration Screening workspace...</div></div></section>`;
   }
+  if (isAivQualificationWorkspace(definition) && state.activeView === 'validation') {
+    // R10.6: the D.2.3 validation report opens in place of the workspace; the button brings the workspace back.
+    const back = `<button type="button" class="engineering-console-btn secondary" data-calc-id="${esc(definition.id)}">Back to the AIV workspace</button>`;
+    return `<section class="engineering-console-card"><div class="engineering-console-actions">${back}</div>${renderValidationPanel(state.validationEntry, state.validationFilter || 'ALL')}</section>`;
+  }
   if (isAivQualificationWorkspace(definition)) {
     return `<section class="engineering-console-card engineering-console-product-card"><div data-aiv-qualification-host><div class="tab-loading">Loading Acoustic-Induced Vibration qualification workspace...</div></div></section>`;
   }

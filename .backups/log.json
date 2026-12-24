@@ -1,5 +1,5 @@
 {
-  "lastId": 1659,
+  "lastId": 1664,
   "entries": [
     {
       "id": 1,
@@ -11823,6 +11823,41 @@
       "file": "tests/engineering-calculation-console-json-guidance.test.mjs",
       "context": "Old failures R85: retire the two JSON-guidance tests for removed features (owner decision 23 Dec)",
       "backupFile": "1642_tests_engineering_calculation_console_json_guidance_test_mjs.bak"
+    },
+    {
+      "id": 1660,
+      "timestamp": "2026-12-24 04:45:45",
+      "file": "converters/engineering-calculations/validation/index.js",
+      "context": "R10.6 AIV D.2.3 report in the one-click validation panel",
+      "backupFile": "1660_converters_engineering_calculations_validation_index_js.bak"
+    },
+    {
+      "id": 1661,
+      "timestamp": "2026-12-24 04:45:46",
+      "file": "scripts/run-aiv-d23-product-path-validation.mjs",
+      "context": "R10.6 AIV D.2.3 report in the one-click validation panel",
+      "backupFile": "1661_scripts_run_aiv_d23_product_path_validation_mjs.bak"
+    },
+    {
+      "id": 1662,
+      "timestamp": "2026-12-24 04:45:46",
+      "file": "scripts/lib/aiv-d23-validation-report.mjs",
+      "context": "R10.6 AIV D.2.3 report in the one-click validation panel",
+      "backupFile": "1662_scripts_lib_aiv_d23_validation_report_mjs.bak"
+    },
+    {
+      "id": 1663,
+      "timestamp": "2026-12-24 04:45:46",
+      "file": "tabs/engineering-calculation-validation-controller.js",
+      "context": "R10.6 AIV D.2.3 report in the one-click validation panel",
+      "backupFile": "1663_tabs_engineering_calculation_validation_controller_js.bak"
+    },
+    {
+      "id": 1664,
+      "timestamp": "2026-12-24 04:47:07",
+      "file": "tabs/engineering-calculation-console-view.js",
+      "context": "R10.6 show the AIV validation report in the AIV workspace",
+      "backupFile": "1664_tabs_engineering_calculation_console_view_js.bak"
     }
   ]
 }
