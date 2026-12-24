@@ -75,7 +75,11 @@ test('R9.3: straight line between printed rows, no fill outside the table, no de
 });
 
 test('R9.3: a pick fills one sourced field on each calc and leaves the rest blank', () => {
-  assert.deepEqual([...MODULUS_CALC_IDS].sort(), [UG28, SURGE]);
+  assert.deepEqual([...MODULUS_CALC_IDS].sort(), [UG28, 'PIPE.THERMOWELL.STRESS', SURGE]);
+  // R10.5: the thermowell stress field is in GPa, so the same pick is written in GPa.
+  const tw = pick('PIPE.THERMOWELL.STRESS', 'TYPE_304', 66);
+  assert.deepEqual([tw.values, tw.inputUnits], [{ elasticModulusGPa: 192.7 }, { elasticModulusGPa: 'GPa' }]);
+  assert.match(tw.fieldSources.elasticModulusGPa, /ORNL-5377.*table 7, static/);
   for (const [id, key] of [[SURGE, 'youngsModulusPa'], [UG28, 'elasticModulus']]) {
     const r = pick(id, 'TYPE_304', 66);
     assert.deepEqual(r.values, { [key]: 192700 });
