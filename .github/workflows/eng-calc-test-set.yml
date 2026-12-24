@@ -1,5 +1,7 @@
 # Engineering calculation test set, compared with the base branch (roadmap R8.1, owner decision 22 Dec 2026).
-# Runs the vibration, engineering, hazard and app test files on the PR head and on its base branch, and fails only
+# Runs the vibration, engineering, hazard and app test files, plus the calculation test files listed in
+# scripts/ci/eng-calc-extra-test-files.txt (R10.7, 24 Dec 2026; the head's list is used for both trees), on the PR head
+# and on its base branch, and fails only
 # on tests that fail on the head but pass (or do not exist) on the base. Tests that fail only in the full run are
 # run again on their own in both trees before they count. This includes the validation record staleness checks.
 name: eng-calc-test-set
@@ -46,14 +48,14 @@ jobs:
       - name: Run the test set on the head
         run: |
           cd head
-          files=$(ls tests/*.test.mjs | grep -E 'vibration|engineering|hazard|app-')
+          files=$( (ls tests/*.test.mjs | grep -E 'vibration|engineering|hazard|app-'; grep -v '^#' scripts/ci/eng-calc-extra-test-files.txt | while read -r f; do [ -f "$f" ] && echo "$f"; done) | sort -u)
           node --test --test-reporter=tap --test-concurrency=4 $files > ../head.tap 2>&1 || true
           grep -E '^# (tests|pass|fail)' ../head.tap
       - name: Run the test set on the base
         if: github.event_name == 'pull_request'
         run: |
           cd base
-          files=$(ls tests/*.test.mjs | grep -E 'vibration|engineering|hazard|app-')
+          files=$( (ls tests/*.test.mjs | grep -E 'vibration|engineering|hazard|app-'; grep -v '^#' ../head/scripts/ci/eng-calc-extra-test-files.txt | while read -r f; do [ -f "$f" ] && echo "$f"; done) | sort -u)
           node --test --test-reporter=tap --test-concurrency=4 $files > ../base.tap 2>&1 || true
           grep -E '^# (tests|pass|fail)' ../base.tap
       - name: Compare, then rerun new failures on their own
