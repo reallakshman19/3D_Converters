@@ -163,7 +163,7 @@ test('deviation below 1 is reported as absolute, matching the tolerance rule', (
 test('AIV D.2.3: live run matches the published values and the committed records are current', async () => {
   const report = await buildAivD23ValidationReport();
   assert.equal(report.status, 'PASS');
-  assert.deepEqual(report.cases.map((item) => item.id), ['D23_SOURCES', 'D23_WELDOLET_01', 'D23_RELIEF_LINE']);
+  assert.deepEqual(report.cases.map((item) => item.id), ['D23_SOURCES', 'D23_WELDOLET_01', 'D23_WELDOLET_01_GEOMETRY', 'D23_RELIEF_LINE']);
   const dir = path.join(ROOT, VALIDATION_RECORDS_ROOT, report.calculationId);
   const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'));
   const svg = aivD23Schematic();

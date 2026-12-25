@@ -32,21 +32,21 @@
       "note": ""
     },
     {
-      "quantity": "Configured published A",
+      "quantity": "Printed A, entered",
       "unit": "",
       "value": 0.93989,
       "tolerance": 1e-9,
       "note": ""
     },
     {
-      "quantity": "Configured published S",
+      "quantity": "Printed S, entered",
       "unit": "",
       "value": 68.229,
       "tolerance": 1.4656524351815212e-11,
       "note": ""
     },
     {
-      "quantity": "Configured published B",
+      "quantity": "Printed B, entered",
       "unit": "",
       "value": 152.207,
       "tolerance": 6.570000065700002e-12,
@@ -74,7 +74,7 @@
       "note": ""
     },
     {
-      "quantity": "Published FLM1 branch",
+      "quantity": "Printed FLM1, entered",
       "unit": "",
       "value": 1.2133,
       "tolerance": 8.241984669908515e-10,
@@ -125,6 +125,6 @@
   ],
   "loadable": false,
   "recordStatus": "PASS",
-  "testedRevision": "92ec149",
+  "testedRevision": "c93b2123",
   "designAuthority": false
 }

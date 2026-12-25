@@ -1,0 +1,67 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "VIB.AIV.ACOUSTIC",
+  "caseId": "D23_WELDOLET_01_GEOMETRY",
+  "label": "D.2.3 first discontinuity worked out from the line geometry",
+  "basis": "PUBLISHED",
+  "source": {
+    "label": "EI AVIFF Guidelines 2nd edition, Appendix D.2.3 (High frequency acoustic excitation)",
+    "detail": "Owner-supplied EI worked examples, reallakshman19/Common at 1b31aeb9.",
+    "url": "https://github.com/reallakshman19/Common/tree/1b31aeb9c63bd075465ad696bb8c19cba471cfb6"
+  },
+  "note": "Run live through the AIV network calculation with the D.2.3 tables.",
+  "request": {
+    "inputs": {
+      "assessments": "Assessment Canonical ID,Assessment Type,Main Outside Diameter,Main Outside Diameter Unit,Main Inside Diameter,Main Inside Diameter Unit,Main Wall Thickness,Main Wall Thickness Unit,Branch Outside Diameter,Branch Outside Diameter Unit,Branch Wall Thickness,Branch Wall Thickness Unit,Material,Duplex State,Source,Source Revision,Record ID,Status,Reviewer\r\nAIV-D23-WELDOLET-01,WELDOLET,168.3,mm,154,mm,7.11,mm,60.3,mm,,,Carbon Steel,NO,EI D.2.3 first discontinuity,8f243592d73ccf4790d9e308a311003ce7d8f5bb,D2.3-WELDOLET-01,CONTROLLED_BENCHMARK,QUALIFICATION_REFERENCE\r\n"
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "A from Dext/T",
+      "unit": "",
+      "value": 0.93989,
+      "tolerance": 0.000005,
+      "note": ""
+    },
+    {
+      "quantity": "S from Dext/T",
+      "unit": "",
+      "value": 68.229,
+      "tolerance": 0.0000073282621759076054,
+      "note": ""
+    },
+    {
+      "quantity": "B from Dext/T and the point sound power",
+      "unit": "",
+      "value": 152.207,
+      "tolerance": 0.0003087553525042701,
+      "note": ""
+    },
+    {
+      "quantity": "FLM1 from Dext/dext",
+      "unit": "",
+      "value": 1.2133,
+      "tolerance": 0.001978076320778043,
+      "note": ""
+    },
+    {
+      "quantity": "Loss factor Lf from geometry",
+      "unit": "",
+      "value": 0.31,
+      "tolerance": 0.01,
+      "note": ""
+    },
+    {
+      "quantity": "First-discontinuity LOF from geometry",
+      "unit": "",
+      "value": 0.29,
+      "tolerance": 0.01,
+      "note": ""
+    }
+  ],
+  "loadable": false,
+  "recordStatus": "PASS",
+  "testedRevision": "c93b2123",
+  "designAuthority": false
+}

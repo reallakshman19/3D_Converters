@@ -1,4 +1,4 @@
-import { AIV_T2_6_ERRATA_FEED_EQUATION } from './aiv-errata-evidence.js';
+import { calculateEiT26Discontinuity } from './aiv-t26-discontinuity.js';
 import {
   AIV_DEFAULT_ASSUMPTION_PROFILE,
   validateAivAssumptionProfile,
@@ -39,81 +39,25 @@ function profileNumber(profile, key) {
   return value;
 }
 
-function quantityMm(quantity, field) {
-  const value = Number(quantity?.value);
-  const unit = String(quantity?.unit ?? '').trim();
-  if (!(value > 0)) throw new TypeError(`AIV calculator requires positive ${field}.`);
-  if (unit === 'mm') return value;
-  if (unit === 'm') return value * 1000;
-  throw new TypeError(`AIV calculator ${field} must use mm or m.`);
-}
-
-function errataLog10N(B) {
-  const c = AIV_T2_6_ERRATA_FEED_EQUATION.coefficients;
-  return c.c0 + c.cLog10B * Math.log10(B) + c.cInvSqrtB / Math.sqrt(B) + c.cInvBPower / (B ** 0.1);
-}
-
-function flm1(diameterRatio) {
-  return -0.07
-    + 0.91 * diameterRatio
-    + 1.32 / diameterRatio
-    - 0.48 * (diameterRatio ** 1.5)
-    + 0.065 * (diameterRatio ** 2);
-}
-
-function flm2(pointPwlDb) {
-  return 0.29 + 0.09 * Math.tanh((pointPwlDb - 172) / 2.9);
-}
-
-function fatigueFactor(N) {
-  return -0.1303 * Math.log(N) + 3.1;
-}
-
-function finalLof(Lf) {
-  return Lf < 0.5 ? 0.29 : Math.min(1, Math.max(0, Lf));
-}
-
 function difference(actual, expected, tolerance) {
   const delta = Math.abs(actual - expected);
   return { expected, actual, delta, tolerance, status: delta <= tolerance ? 'MATCH' : 'MISMATCH' };
 }
 
+// EI Flowchart T2-6 from this discontinuity's own geometry and sound power (aiv-t26-discontinuity.js). The
+// profile's D.2.3 values are kept only as the worked-example reference for the FLM1 variance shown beside it.
 function calculateDiscontinuity(combination, assessment, profile) {
   if (profile.benchmark.stage8Model !== 'CONFIGURED_D23_INTERMEDIATES') {
     throw new RangeError('AIV stage 8 supports CONFIGURED_D23_INTERMEDIATES only.');
   }
-  const B = profileNumber(profile, 'publishedB');
-  const log10N = errataLog10N(B);
-  const N = 10 ** log10N;
-  const diameterRatio = quantityMm(assessment.mainOutsideDiameter, 'Main Outside Diameter')
-    / quantityMm(assessment.branchOutsideDiameter, 'Branch Outside Diameter');
-  const calculatedFLM1FromGeometry = flm1(diameterRatio);
-  const FLM1 = profile.benchmark.flm1Mode === 'PUBLISHED'
-    ? profileNumber(profile, 'flm1Published')
-    : profileNumber(profile, 'flm1Recalculated');
-  const NAfterFLM1 = N * FLM1;
-  const FLM2 = flm2(combination.combinedPointPwlDb);
-  const NAfterFLM2 = NAfterFLM1 * FLM2;
-  const Lf = fatigueFactor(NAfterFLM2);
-  const lof = finalLof(Lf);
+  const t26 = calculateEiT26Discontinuity({ assessment, pointPwlDb: combination.combinedPointPwlDb });
+  const publishedFLM1 = profileNumber(profile, 'flm1Published');
   return {
-    A: profileNumber(profile, 'publishedA'),
-    S: profileNumber(profile, 'publishedS'),
-    B,
-    log10N,
-    N,
-    diameterRatio,
-    FLM1,
-    FLM1Mode: profile.benchmark.flm1Mode,
-    calculatedFLM1FromGeometry,
-    publishedFLM1: profileNumber(profile, 'flm1Published'),
-    FLM1Variance: Math.abs(calculatedFLM1FromGeometry - profileNumber(profile, 'flm1Published')),
+    ...t26,
+    FLM1Mode: t26.enteredValues?.FLM1 !== undefined ? 'ENTERED' : 'GEOMETRY',
+    publishedFLM1,
+    FLM1Variance: Math.abs(t26.calculatedFLM1FromGeometry - publishedFLM1),
     FLM1ToleranceAbs: profileNumber(profile, 'flm1ToleranceAbs'),
-    NAfterFLM1,
-    FLM2,
-    NAfterFLM2,
-    Lf,
-    lof,
   };
 }
 
@@ -194,6 +138,7 @@ export function calculateAiv({
       combinedPointPwlDb: combined.combinedPointPwlDb,
       t26Intermediates: t26,
       lof: t26.lof,
+      warnings: t26.warnings,
       comparison: difference(
         t26.lof,
         profileNumber(assumptionProfile, 'd23FirstDiscontinuityLof'),

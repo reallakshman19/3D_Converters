@@ -2,14 +2,14 @@
   "schema": "EngineeringValidationRecordManifest.v1",
   "calculationId": "VIB.AIV.ACOUSTIC",
   "title": "Acoustic-induced vibration (EI AVIFF T2.6), worked example D.2.3",
-  "testedRevision": "92ec149",
+  "testedRevision": "c93b2123",
   "status": "PASS",
   "summary": {
-    "cases": 3,
-    "passedCases": 3,
+    "cases": 4,
+    "passedCases": 4,
     "failedCases": 0,
-    "checks": 19,
-    "passedChecks": 19
+    "checks": 25,
+    "passedChecks": 25
   },
   "sources": [
     {
@@ -50,6 +50,15 @@
       "status": "PASS",
       "record": "D23_WELDOLET_01.pdf",
       "project": "D23_WELDOLET_01.project.json"
+    },
+    {
+      "caseId": "D23_WELDOLET_01_GEOMETRY",
+      "label": "D.2.3 first discontinuity worked out from the line geometry",
+      "basis": "PUBLISHED",
+      "sourceId": "ei-d23",
+      "status": "PASS",
+      "record": "D23_WELDOLET_01_GEOMETRY.pdf",
+      "project": "D23_WELDOLET_01_GEOMETRY.project.json"
     },
     {
       "caseId": "D23_RELIEF_LINE",
