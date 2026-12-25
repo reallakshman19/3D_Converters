@@ -12,6 +12,12 @@ const LINE_FIELDS = ['mainOutsideDiameter', 'mainInsideDiameter', 'mainWallThick
 test('the default profile holds no example pipe for line data', () => {
   for (const field of LINE_FIELDS) assert.equal(AIV_DEFAULT_ASSUMPTION_PROFILE.assessment[field], '', field);
   assert.equal(AIV_DEFAULT_ASSUMPTION_PROFILE.assessment.duplexState, 'UNRESOLVED');
+  for (const field of ['massFlow', 'massFlowUnit', 'upstreamPressure', 'upstreamPressureUnit', 'downstreamPressure', 'downstreamPressureUnit', 'upstreamTemperature', 'upstreamTemperatureUnit', 'molecularWeight', 'molecularWeightUnit', 'lowNoiseTrimReduction']) {
+    assert.equal(AIV_DEFAULT_ASSUMPTION_PROFILE.source[field], '', field);
+  }
+  assert.equal(AIV_DEFAULT_ASSUMPTION_PROFILE.source.sonicState, 'UNRESOLVED');
+  assert.equal(AIV_DEFAULT_ASSUMPTION_PROFILE.relationship.physicalDistance, '');
+  assert.equal(AIV_DEFAULT_ASSUMPTION_PROFILE.relationship.physicalDistanceUnit, '');
   assert.equal(validateAivAssumptionProfile(AIV_DEFAULT_ASSUMPTION_PROFILE).status, 'PASS');
 });
 

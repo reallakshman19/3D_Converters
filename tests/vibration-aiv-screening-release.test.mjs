@@ -51,15 +51,21 @@ function blankTables() {
   };
 }
 
-// Blank rows with only the line's own pipe data entered (ASME B36.10M NPS 8
-// Sch 40 main, NPS 2 branch); no example pipe stands in for a line.
-function lineDataTables() {
+// Blank rows with only the line's own data entered: an ASME B36.10M NPS 8
+// Sch 40 main with an NPS 2 branch, the source's operating data (test values)
+// and the path distance. No example or placeholder stands in for these.
+function fill(table, cells) {
+  return cells.reduce((out, [column, value]) => updateAivInputCell(out, 0, out.header.indexOf(column), value), table);
+}
+
+function lineDataTables(sourceTable = blankTables().sources) {
   const tables = blankTables();
-  let assessments = tables.assessments;
-  for (const [column, value] of [['Main Outside Diameter', '219.1'], ['Main Inside Diameter', '202.74'], ['Main Wall Thickness', '8.18'], ['Branch Outside Diameter', '60.3'], ['Duplex State', 'NO']]) {
-    assessments = updateAivInputCell(assessments, 0, assessments.header.indexOf(column), value);
-  }
-  return { ...tables, assessments };
+  return {
+    sources: fill(sourceTable, [['Mass Flow Unit', 'kg/s'], ['Upstream Pressure', '5'], ['Upstream Pressure Unit', 'MPa'], ['Downstream Pressure', '1'], ['Downstream Pressure Unit', 'MPa'], ['Upstream Temperature', '300'], ['Upstream Temperature Unit', 'K'], ['Molecular Weight', '20'], ['Molecular Weight Unit', 'g/mol'], ['Sonic State', 'NON_SONIC']]
+      .concat(String(sourceTable.rows[0][sourceTable.header.indexOf('Mass Flow')] ?? '') ? [] : [['Mass Flow', '10']])),
+    assessments: fill(tables.assessments, [['Main Outside Diameter', '219.1'], ['Main Outside Diameter Unit', 'mm'], ['Main Inside Diameter', '202.74'], ['Main Inside Diameter Unit', 'mm'], ['Main Wall Thickness', '8.18'], ['Main Wall Thickness Unit', 'mm'], ['Branch Outside Diameter', '60.3'], ['Branch Outside Diameter Unit', 'mm'], ['Duplex State', 'NO']]),
+    relationships: fill(tables.relationships, [['Physical Distance', '0.8'], ['Physical Distance Unit', 'm']]),
+  };
 }
 
 function simpleAssumedTopology(resolution) {
@@ -148,10 +154,11 @@ test('single and batch screening use the same kernel and produce identical resul
 
 test('blank project rows resolve visible assumptions and explicit values override them', () => {
   const resolution = resolveAivWorkingTablesWithAssumptions(lineDataTables(), AIV_DEFAULT_ASSUMPTION_PROFILE);
-  // 56 assumed cells before line data had to be entered, less the 4 geometry
-  // values and the duplex state now entered by the user.
-  assert.equal(resolution.assumptionCount, 51);
-  assert.deepEqual(resolution.lineDataRequired, []);
+  // 56 assumed cells before a line's own data had to be entered, less the 22
+  // cells (geometry, source data, units, distance, duplex and sonic states)
+  // now entered by the user.
+  assert.equal(resolution.assumptionCount, 34);
+  assert.deepEqual(resolution.requiredInputs, []);
   assert.equal(resolution.policy.assumptionsMustBeVisible, true);
   assert.equal(resolution.policy.assumptionsMustBeEditable, true);
   const sources = parseAivSourceCsv(serializeAivInputTable(resolution.tables.sources));
@@ -161,10 +168,7 @@ test('blank project rows resolve visible assumptions and explicit values overrid
   const assumed = calculateAiv({ sources, assessments, relationships, exchange: topology, assumptionProfile: AIV_DEFAULT_ASSUMPTION_PROFILE, qualificationMode: 'screening' });
 
   const flowColumn = resolution.tables.sources.header.indexOf('Mass Flow');
-  const overrideTables = {
-    ...lineDataTables(),
-    sources: updateAivInputCell(blankTables().sources, 0, flowColumn, '12'),
-  };
+  const overrideTables = lineDataTables(updateAivInputCell(blankTables().sources, 0, flowColumn, '12'));
   const overriddenResolution = resolveAivWorkingTablesWithAssumptions(overrideTables, AIV_DEFAULT_ASSUMPTION_PROFILE);
   const overrideFlowIndex = overriddenResolution.tables.sources.header.indexOf('Mass Flow');
   assert.equal(overriddenResolution.tables.sources.rows[0][overrideFlowIndex], '12');
