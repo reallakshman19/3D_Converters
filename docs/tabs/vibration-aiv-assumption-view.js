@@ -41,7 +41,7 @@ export function renderAivAssumptionProfileHtml(state = {}) {
   return `<section class="aivq-card aivq-assumption-card">
     <div class="aivq-section-head"><div><h4>Missing-data assumptions</h4><p>Blank AIV cells are filled from this profile before readiness/calculation. Every assumed value remains visible, editable and traceable; values entered directly in the tables always win.</p></div><button type="button" class="engineering-console-btn" data-aiv-action="reset-assumptions">Reset benchmark defaults</button></div>
     <div class="aivq-banner"><strong>No human evidence gate.</strong><span>Release qualification is benchmark- and machine-parity-driven. Assumptions are explicit inputs, not hidden engineering defaults.</span></div>
-    <details open data-aiv-disclosure-key="assumption-source-defaults"><summary>Source defaults</summary><div class="aivq-assumption-grid">
+    <details open data-aiv-disclosure-key="assumption-source-defaults"><summary>Source defaults (flow, pressures, temperature, molecular weight, their units and the sonic state are never assumed: enter each source's own)</summary><div class="aivq-assumption-grid">
       ${select('source.sourceDeviceType', 'Device type', profile.source.sourceDeviceType, ['RELIEF_VALVE','CONTROL_VALVE','RESTRICTION_ORIFICE','PRESSURE_REDUCING_BRANCH_CONNECTION'])}
       ${select('source.sourceState', 'Source state', profile.source.sourceState, ['ACTIVE','OPEN','RELIEVING','CLOSED'])}
       ${select('source.phase', 'Phase', profile.source.phase, ['GAS','WET_GAS','TWO_PHASE','LIQUID'])}
@@ -63,7 +63,7 @@ export function renderAivAssumptionProfileHtml(state = {}) {
       ${input('assessment.branchWallThickness', 'Branch wall', profile.assessment.branchWallThickness, 'number')}${input('assessment.branchWallThicknessUnit', 'Branch wall unit', profile.assessment.branchWallThicknessUnit)}
       ${input('assessment.material', 'Material', profile.assessment.material)}${select('assessment.duplexState', 'Duplex state', profile.assessment.duplexState, ['NO','YES','UNRESOLVED'])}
     </div></details>
-    <details data-aiv-disclosure-key="assumption-relationship-defaults"><summary>Relationship + identity defaults</summary><div class="aivq-assumption-grid">
+    <details data-aiv-disclosure-key="assumption-relationship-defaults"><summary>Relationship + identity defaults (physical distance is never assumed)</summary><div class="aivq-assumption-grid">
       ${input('relationship.physicalDistance', 'Physical distance', profile.relationship.physicalDistance, 'number')}${input('relationship.physicalDistanceUnit', 'Distance unit', profile.relationship.physicalDistanceUnit)}
       ${input('relationship.simultaneousSourceGroup', 'Simultaneous group', profile.relationship.simultaneousSourceGroup)}${select('relationship.applicabilityDisposition', 'Applicability', profile.relationship.applicabilityDisposition, ['APPLICABLE','NOT_APPLICABLE','UNRESOLVED'])}
       ${input('identity.sourceIdPrefix', 'Source ID prefix', profile.identity.sourceIdPrefix)}${input('identity.assessmentIdPrefix', 'Assessment ID prefix', profile.identity.assessmentIdPrefix)}${input('identity.relationshipIdPrefix', 'Relationship record prefix', profile.identity.relationshipIdPrefix)}${input('identity.caseIdPrefix', 'Case ID prefix', profile.identity.caseIdPrefix)}

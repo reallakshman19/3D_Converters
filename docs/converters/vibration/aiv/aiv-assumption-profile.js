@@ -14,37 +14,41 @@ const DEFAULTS = {
     sourceDeviceType: 'RELIEF_VALVE',
     sourceState: 'ACTIVE',
     phase: 'GAS',
-    massFlow: '10',
-    massFlowUnit: 'kg/s',
-    upstreamPressure: '5',
-    upstreamPressureUnit: 'MPa',
+    // A source's own operating data: blank on purpose, asked for by row and
+    // column. A placeholder (or a guessed unit) could lower the LOF unseen.
+    massFlow: '',
+    massFlowUnit: '',
+    upstreamPressure: '',
+    upstreamPressureUnit: '',
     upstreamPressureBasis: 'ABSOLUTE',
-    downstreamPressure: '1',
-    downstreamPressureUnit: 'MPa',
+    downstreamPressure: '',
+    downstreamPressureUnit: '',
     downstreamPressureBasis: 'ABSOLUTE',
     referencePressure: '1',
     referencePressureUnit: 'bar',
-    upstreamTemperature: '300',
-    upstreamTemperatureUnit: 'K',
-    molecularWeight: '20',
-    molecularWeightUnit: 'g/mol',
+    upstreamTemperature: '',
+    upstreamTemperatureUnit: '',
+    molecularWeight: '',
+    molecularWeightUnit: '',
     lowNoiseTrimState: 'NONE',
-    lowNoiseTrimReduction: '30',
+    // A trim reduction lowers the LOF, so it comes only from the vendor.
+    lowNoiseTrimReduction: '',
     lowNoiseTrimUnit: 'dB',
-    sonicState: 'NON_SONIC',
+    // Sonic adds 6 dB (EI Flowchart T2-5); unknown is asked for, never NON_SONIC.
+    sonicState: 'UNRESOLVED',
   },
   assessment: {
     assessmentType: 'WELDOLET',
     // The line's own data. Blank on purpose: D.2.3's pipe must never stand in
     // for a real line, so a blank cell stays blank and readiness asks for it.
     mainOutsideDiameter: '',
-    mainOutsideDiameterUnit: 'mm',
+    mainOutsideDiameterUnit: '',
     mainInsideDiameter: '',
-    mainInsideDiameterUnit: 'mm',
+    mainInsideDiameterUnit: '',
     mainWallThickness: '',
-    mainWallThicknessUnit: 'mm',
+    mainWallThicknessUnit: '',
     branchOutsideDiameter: '',
-    branchOutsideDiameterUnit: 'mm',
+    branchOutsideDiameterUnit: '',
     branchWallThickness: '',
     branchWallThicknessUnit: '',
     material: 'CARBON_STEEL_ASSUMED',
@@ -52,8 +56,9 @@ const DEFAULTS = {
     duplexState: 'UNRESOLVED',
   },
   relationship: {
-    physicalDistance: '0.8',
-    physicalDistanceUnit: 'm',
+    // Longer distance means more attenuation, so it is asked for, not assumed.
+    physicalDistance: '',
+    physicalDistanceUnit: '',
     simultaneousSourceGroup: 'ASSUMED_GROUP_1',
     applicabilityDisposition: 'APPLICABLE',
   },
@@ -213,23 +218,37 @@ function fillTrimAssumptions(sources, profile, assumptions) {
   });
 }
 
-// Line data that no profile value may stand in for (EI Flowchart T2-6 needs
-// each line's own Dext, T and dext; the attenuation needs its own Dint).
-const LINE_DATA_COLUMNS = Object.freeze(['Main Outside Diameter', 'Main Inside Diameter', 'Main Wall Thickness']);
+// Inputs that no profile value may stand in for: each line's own geometry
+// (EI Flowchart T2-6), each source's operating data (T2-5) and each path's
+// distance. A blank one is asked for by table, row and column.
+const QUANTITY_PAIRS = Object.freeze({
+  sources: ['Mass Flow', 'Upstream Pressure', 'Downstream Pressure', 'Upstream Temperature', 'Molecular Weight'],
+  assessments: ['Main Outside Diameter', 'Main Inside Diameter', 'Main Wall Thickness'],
+  relationships: ['Physical Distance'],
+});
 const BRANCHED_TYPES = Object.freeze(['WELDOLET', 'WELDED_TEE']);
 
-function blankLineData(assessments) {
-  const typeIndex = assessments.header.indexOf('Assessment Type');
+function cellText(table, row, column) {
+  const index = table.header.indexOf(column);
+  return index < 0 ? null : String(row[index] ?? '').trim();
+}
+
+function columnsFor(table, row) {
+  const pairs = [...(QUANTITY_PAIRS[table.kind] ?? [])];
+  if (table.kind === 'assessments' && BRANCHED_TYPES.includes(cellText(table, row, 'Assessment Type')?.toUpperCase())) pairs.push('Branch Outside Diameter');
+  if (table.kind === 'relationships' && cellText(table, row, 'Applicability Disposition') === 'NOT_APPLICABLE') return [];
+  return pairs.flatMap((column) => [column, `${column} Unit`]);
+}
+
+function blankRequiredInputs(tables) {
   const blanks = [];
-  assessments.rows.forEach((row, rowIndex) => {
-    const columns = BRANCHED_TYPES.includes(String(row[typeIndex] ?? '').trim().toUpperCase())
-      ? [...LINE_DATA_COLUMNS, 'Branch Outside Diameter']
-      : LINE_DATA_COLUMNS;
-    for (const column of columns) {
-      const columnIndex = assessments.header.indexOf(column);
-      if (columnIndex >= 0 && !nonBlank(row[columnIndex])) blanks.push({ tableKind: assessments.kind, rowIndex, column });
-    }
-  });
+  for (const table of tables) {
+    table.rows.forEach((row, rowIndex) => {
+      for (const column of columnsFor(table, row)) {
+        if (cellText(table, row, column) === '') blanks.push({ tableKind: table.kind, rowIndex, column });
+      }
+    });
+  }
   return blanks;
 }
 
@@ -311,7 +330,7 @@ export function resolveAivWorkingTablesWithAssumptions(tables, profileInput = AI
     assumptions,
     assumptionCount: assumptions.length,
     hasAssumptions: assumptions.length > 0,
-    lineDataRequired: blankLineData(assessments),
+    requiredInputs: blankRequiredInputs([sources, assessments, relationships]),
     policy: profile.policy,
   });
 }
@@ -325,12 +344,6 @@ export function validateAivAssumptionProfile(profileInput) {
     ['identity.assessmentIdPrefix', profile.identity.assessmentIdPrefix],
     ['identity.relationshipIdPrefix', profile.identity.relationshipIdPrefix],
     ['identity.caseIdPrefix', profile.identity.caseIdPrefix],
-    ['source.massFlow', profile.source.massFlow],
-    ['source.upstreamPressure', profile.source.upstreamPressure],
-    ['source.downstreamPressure', profile.source.downstreamPressure],
-    ['source.upstreamTemperature', profile.source.upstreamTemperature],
-    ['source.molecularWeight', profile.source.molecularWeight],
-    ['relationship.physicalDistance', profile.relationship.physicalDistance],
     ['benchmark.publishedA', profile.benchmark.publishedA],
     ['benchmark.publishedS', profile.benchmark.publishedS],
     ['benchmark.publishedB', profile.benchmark.publishedB],
@@ -338,8 +351,16 @@ export function validateAivAssumptionProfile(profileInput) {
     ['benchmark.lossFactor', profile.benchmark.lossFactor],
     ['benchmark.lofToleranceAbs', profile.benchmark.lofToleranceAbs],
   ];
+  // Blank by default (asked for per row), but a value the user types into the
+  // profile must still be a number.
+  const optionalNumeric = [
+    'source.massFlow', 'source.upstreamPressure', 'source.downstreamPressure', 'source.upstreamTemperature',
+    'source.molecularWeight', 'source.lowNoiseTrimReduction', 'assessment.mainOutsideDiameter',
+    'assessment.mainInsideDiameter', 'assessment.mainWallThickness', 'assessment.branchOutsideDiameter',
+    'relationship.physicalDistance',
+  ].map((path) => [path, path.split('.').reduce((node, key) => node?.[key], profile)]).filter(([, value]) => nonBlank(value));
   const missing = required.filter(([, value]) => !nonBlank(value)).map(([path]) => path);
-  const numericPaths = required.filter(([path]) => !path.startsWith('identity.'));
+  const numericPaths = [...required.filter(([path]) => !path.startsWith('identity.')), ...optionalNumeric];
   const invalidNumeric = numericPaths
     .filter(([, value]) => !Number.isFinite(Number(value)))
     .map(([path]) => path);

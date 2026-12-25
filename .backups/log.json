@@ -1,5 +1,5 @@
 {
-  "lastId": 1716,
+  "lastId": 1724,
   "entries": [
     {
       "id": 1,
@@ -12222,6 +12222,62 @@
       "file": "scripts/ci/eng-calc-extra-test-files.txt",
       "context": "PR-R aiv no example line data: add new test to CI list",
       "backupFile": "1716_scripts_ci_eng_calc_extra_test_files_txt.bak"
+    },
+    {
+      "id": 1717,
+      "timestamp": "2026-12-25 07:23:02",
+      "file": "converters/vibration/aiv/aiv-assumption-profile.js",
+      "context": "PR-R aiv no placeholder source data: ask for blank flow, pressures, temperature, MW, distance, units and sonic state",
+      "backupFile": "1717_converters_vibration_aiv_aiv_assumption_profile_js.bak"
+    },
+    {
+      "id": 1718,
+      "timestamp": "2026-12-25 07:23:02",
+      "file": "tabs/vibration-aiv-execution.js",
+      "context": "PR-R aiv no placeholder source data: ask for blank flow, pressures, temperature, MW, distance, units and sonic state",
+      "backupFile": "1718_tabs_vibration_aiv_execution_js.bak"
+    },
+    {
+      "id": 1719,
+      "timestamp": "2026-12-25 07:23:02",
+      "file": "tabs/vibration-aiv-assumption-view.js",
+      "context": "PR-R aiv no placeholder source data: ask for blank flow, pressures, temperature, MW, distance, units and sonic state",
+      "backupFile": "1719_tabs_vibration_aiv_assumption_view_js.bak"
+    },
+    {
+      "id": 1720,
+      "timestamp": "2026-12-25 07:23:02",
+      "file": "tests/vibration-aiv-assumption-profile.test.mjs",
+      "context": "PR-R aiv no placeholder source data: ask for blank flow, pressures, temperature, MW, distance, units and sonic state",
+      "backupFile": "1720_tests_vibration_aiv_assumption_profile_test_mjs.bak"
+    },
+    {
+      "id": 1721,
+      "timestamp": "2026-12-25 07:23:02",
+      "file": "tests/vibration-aiv-flare-network-readiness.test.mjs",
+      "context": "PR-R aiv no placeholder source data: ask for blank flow, pressures, temperature, MW, distance, units and sonic state",
+      "backupFile": "1721_tests_vibration_aiv_flare_network_readiness_test_mjs.bak"
+    },
+    {
+      "id": 1722,
+      "timestamp": "2026-12-25 07:23:03",
+      "file": "tests/vibration-aiv-screening-release.test.mjs",
+      "context": "PR-R aiv no placeholder source data: ask for blank flow, pressures, temperature, MW, distance, units and sonic state",
+      "backupFile": "1722_tests_vibration_aiv_screening_release_test_mjs.bak"
+    },
+    {
+      "id": 1723,
+      "timestamp": "2026-12-25 07:23:03",
+      "file": "tests/aiv-no-example-line-data.test.mjs",
+      "context": "PR-R aiv no placeholder source data: ask for blank flow, pressures, temperature, MW, distance, units and sonic state",
+      "backupFile": "1723_tests_aiv_no_example_line_data_test_mjs.bak"
+    },
+    {
+      "id": 1724,
+      "timestamp": "2026-12-25 07:23:03",
+      "file": "scripts/ci/eng-calc-extra-test-files.txt",
+      "context": "PR-R aiv no placeholder source data: ask for blank flow, pressures, temperature, MW, distance, units and sonic state",
+      "backupFile": "1724_scripts_ci_eng_calc_extra_test_files_txt.bak"
     }
   ]
 }

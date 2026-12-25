@@ -30,13 +30,16 @@ function ensureAssumableRows(state) {
   };
 }
 
-// No example pipe stands in for a line: blank line data is asked for by name.
-export function assertAivLineDataEntered(assumptionResolution) {
-  const blanks = assumptionResolution?.lineDataRequired ?? [];
+// No example or placeholder value stands in for a line's own data: each blank
+// required cell is asked for by table, row and column.
+const TABLE_LABELS = Object.freeze({ sources: 'Sources', assessments: 'Assessments', relationships: 'Source-assessment links' });
+
+export function assertAivRequiredInputsEntered(assumptionResolution) {
+  const blanks = assumptionResolution?.requiredInputs ?? [];
   if (!blanks.length) return;
-  const cells = blanks.map((item) => `row ${item.rowIndex + 1} ${item.column}`).join(', ');
-  const error = new Error(`Enter each line's own pipe data (pick the pipe size and schedule, or type the values); no example values are used. Still blank: ${cells}.`);
-  error.code = 'AIV_LINE_DATA_REQUIRED';
+  const cells = blanks.map((item) => `${TABLE_LABELS[item.tableKind] ?? item.tableKind} row ${item.rowIndex + 1} ${item.column}`).join(', ');
+  const error = new Error(`Enter each line's own data (pick the pipe size and schedule, or type the values with their units); no example or placeholder values are used. Still blank: ${cells}.`);
+  error.code = 'AIV_REQUIRED_INPUT_BLANK';
   throw error;
 }
 
@@ -87,7 +90,7 @@ export function createAivExecutionActions({ state, render, downloadText }) {
       if (!isAivAsyncOperationCurrent(state, 'readiness', operation)) return;
       const tables = ensureAssumableRows(state);
       const assumptionResolution = resolveAivWorkingTablesWithAssumptions(tables, state.assumptionProfile);
-      assertAivLineDataEntered(assumptionResolution);
+      assertAivRequiredInputsEntered(assumptionResolution);
       const readinessEnvelope = buildAivReadinessFromTables({
         topology: {
           format: topologyFormat(state, AIV_TOPOLOGY_INPUT_FORMAT),

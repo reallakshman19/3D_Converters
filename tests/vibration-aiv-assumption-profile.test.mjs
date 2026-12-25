@@ -52,8 +52,11 @@ test('missing source, assessment and relationship cells are filled from visible 
   const rel = resolved.tables.relationships.rows[0];
   assert.equal(src[sourceHeader.indexOf('Source Canonical ID')], 'AIV-ASSUMED-SRC-1');
   assert.equal(src[sourceHeader.indexOf('Operating Case')], 'AIV-ASSUMED-CASE-1');
-  assert.equal(src[sourceHeader.indexOf('Mass Flow')], '10');
-  assert.equal(src[sourceHeader.indexOf('Sonic State')], 'NON_SONIC');
+  // No placeholder stands in for a source's operating data, and an unknown
+  // sonic state is UNRESOLVED (readiness asks), never NON_SONIC.
+  assert.equal(src[sourceHeader.indexOf('Mass Flow')], '');
+  assert.equal(src[sourceHeader.indexOf('Mass Flow Unit')], '');
+  assert.equal(src[sourceHeader.indexOf('Sonic State')], 'UNRESOLVED');
   assert.equal(assess[assessmentHeader.indexOf('Assessment Canonical ID')], 'AIV-ASSUMED-ASSESS-1');
   // No example pipe stands in for the line: geometry stays blank and is listed
   // as required, and an unknown duplex state is UNRESOLVED (readiness asks).
@@ -61,11 +64,13 @@ test('missing source, assessment and relationship cells are filled from visible 
     assert.equal(assess[assessmentHeader.indexOf(column)], '', column);
   }
   assert.equal(assess[assessmentHeader.indexOf('Duplex State')], 'UNRESOLVED');
-  assert.deepEqual(resolved.lineDataRequired.map((item) => item.column), ['Main Outside Diameter', 'Main Inside Diameter', 'Main Wall Thickness', 'Branch Outside Diameter']);
+  assert.deepEqual(resolved.requiredInputs.filter((item) => item.tableKind === 'assessments').map((item) => item.column), ['Main Outside Diameter', 'Main Outside Diameter Unit', 'Main Inside Diameter', 'Main Inside Diameter Unit', 'Main Wall Thickness', 'Main Wall Thickness Unit', 'Branch Outside Diameter', 'Branch Outside Diameter Unit']);
+  assert.equal(resolved.requiredInputs.filter((item) => item.tableKind === 'sources').length, 10);
+  assert.deepEqual(resolved.requiredInputs.filter((item) => item.tableKind === 'relationships').map((item) => item.column), ['Physical Distance', 'Physical Distance Unit']);
   assert.equal(rel[relationshipHeader.indexOf('Source Canonical ID')], 'AIV-ASSUMED-SRC-1');
   assert.equal(rel[relationshipHeader.indexOf('Assessment Canonical ID')], 'AIV-ASSUMED-ASSESS-1');
   assert.equal(rel[relationshipHeader.indexOf('Operating Case')], 'AIV-ASSUMED-CASE-1');
-  assert.equal(rel[relationshipHeader.indexOf('Physical Distance')], '0.8');
+  assert.equal(rel[relationshipHeader.indexOf('Physical Distance')], '');
 });
 
 test('explicit user cells always win over assumptions', () => {
@@ -108,7 +113,7 @@ test('entered line geometry is kept and nothing is listed as required', () => {
   const assessments = blankTable('assessments', assessmentHeader);
   const row = assessments.rows[0];
   // ASME B36.10M NPS 8 Sch 40 main (219.1 x 8.18 mm, ID 202.7) with an NPS 2 branch (60.3 mm).
-  for (const [column, value] of [['Main Outside Diameter', '219.1'], ['Main Inside Diameter', '202.74'], ['Main Wall Thickness', '8.18'], ['Branch Outside Diameter', '60.3'], ['Duplex State', 'NO']]) {
+  for (const [column, value] of [['Main Outside Diameter', '219.1'], ['Main Outside Diameter Unit', 'mm'], ['Main Inside Diameter', '202.74'], ['Main Inside Diameter Unit', 'mm'], ['Main Wall Thickness', '8.18'], ['Main Wall Thickness Unit', 'mm'], ['Branch Outside Diameter', '60.3'], ['Branch Outside Diameter Unit', 'mm'], ['Duplex State', 'NO']]) {
     row[assessmentHeader.indexOf(column)] = value;
   }
   const resolved = resolveAivWorkingTablesWithAssumptions({
@@ -116,7 +121,7 @@ test('entered line geometry is kept and nothing is listed as required', () => {
     assessments,
     relationships: blankTable('relationships', relationshipHeader),
   });
-  assert.deepEqual(resolved.lineDataRequired, []);
+  assert.deepEqual(resolved.requiredInputs.filter((item) => item.tableKind === 'assessments'), []);
   assert.equal(resolved.tables.assessments.rows[0][assessmentHeader.indexOf('Main Wall Thickness')], '8.18');
   assert.equal(resolved.assumptions.some((item) => ['Main Outside Diameter', 'Main Inside Diameter', 'Main Wall Thickness', 'Branch Outside Diameter', 'Duplex State'].includes(item.column)), false);
 });
