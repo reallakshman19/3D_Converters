@@ -35,18 +35,21 @@ const DEFAULTS = {
   },
   assessment: {
     assessmentType: 'WELDOLET',
-    mainOutsideDiameter: '168.3',
+    // The line's own data. Blank on purpose: D.2.3's pipe must never stand in
+    // for a real line, so a blank cell stays blank and readiness asks for it.
+    mainOutsideDiameter: '',
     mainOutsideDiameterUnit: 'mm',
-    mainInsideDiameter: '154',
+    mainInsideDiameter: '',
     mainInsideDiameterUnit: 'mm',
-    mainWallThickness: '7.11',
+    mainWallThickness: '',
     mainWallThicknessUnit: 'mm',
-    branchOutsideDiameter: '60.3',
+    branchOutsideDiameter: '',
     branchOutsideDiameterUnit: 'mm',
     branchWallThickness: '',
     branchWallThicknessUnit: '',
     material: 'CARBON_STEEL_ASSUMED',
-    duplexState: 'NO',
+    // Unknown until the material says otherwise; readiness asks for it.
+    duplexState: 'UNRESOLVED',
   },
   relationship: {
     physicalDistance: '0.8',
@@ -210,6 +213,26 @@ function fillTrimAssumptions(sources, profile, assumptions) {
   });
 }
 
+// Line data that no profile value may stand in for (EI Flowchart T2-6 needs
+// each line's own Dext, T and dext; the attenuation needs its own Dint).
+const LINE_DATA_COLUMNS = Object.freeze(['Main Outside Diameter', 'Main Inside Diameter', 'Main Wall Thickness']);
+const BRANCHED_TYPES = Object.freeze(['WELDOLET', 'WELDED_TEE']);
+
+function blankLineData(assessments) {
+  const typeIndex = assessments.header.indexOf('Assessment Type');
+  const blanks = [];
+  assessments.rows.forEach((row, rowIndex) => {
+    const columns = BRANCHED_TYPES.includes(String(row[typeIndex] ?? '').trim().toUpperCase())
+      ? [...LINE_DATA_COLUMNS, 'Branch Outside Diameter']
+      : LINE_DATA_COLUMNS;
+    for (const column of columns) {
+      const columnIndex = assessments.header.indexOf(column);
+      if (columnIndex >= 0 && !nonBlank(row[columnIndex])) blanks.push({ tableKind: assessments.kind, rowIndex, column });
+    }
+  });
+  return blanks;
+}
+
 export function createAivAssumptionProfile(overrides = {}) {
   const profile = clone(DEFAULTS);
   for (const section of Object.keys(profile)) {
@@ -288,6 +311,7 @@ export function resolveAivWorkingTablesWithAssumptions(tables, profileInput = AI
     assumptions,
     assumptionCount: assumptions.length,
     hasAssumptions: assumptions.length > 0,
+    lineDataRequired: blankLineData(assessments),
     policy: profile.policy,
   });
 }
@@ -306,9 +330,6 @@ export function validateAivAssumptionProfile(profileInput) {
     ['source.downstreamPressure', profile.source.downstreamPressure],
     ['source.upstreamTemperature', profile.source.upstreamTemperature],
     ['source.molecularWeight', profile.source.molecularWeight],
-    ['assessment.mainOutsideDiameter', profile.assessment.mainOutsideDiameter],
-    ['assessment.mainInsideDiameter', profile.assessment.mainInsideDiameter],
-    ['assessment.mainWallThickness', profile.assessment.mainWallThickness],
     ['relationship.physicalDistance', profile.relationship.physicalDistance],
     ['benchmark.publishedA', profile.benchmark.publishedA],
     ['benchmark.publishedS', profile.benchmark.publishedS],

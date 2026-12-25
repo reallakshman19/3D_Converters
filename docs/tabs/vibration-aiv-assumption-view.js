@@ -13,6 +13,12 @@ function input(path, label, value, type = 'text') {
   return `<label class="aivq-assumption-field"><span>${esc(label)}</span><input type="${type}" data-aiv-assumption="${esc(path)}" value="${esc(value)}"></label>`;
 }
 
+// D.2.3 printed values are shown for comparison only; the calc works A, S, B
+// and FLM1 out from each line, so these boxes cannot be edited.
+function reference(path, label, value) {
+  return `<label class="aivq-assumption-field"><span>${esc(label)}</span><input type="number" data-aiv-assumption-reference="${esc(path)}" value="${esc(value)}" readonly aria-readonly="true" title="D.2.3 printed value, comparison only"></label>`;
+}
+
 function select(path, label, value, options) {
   return `<label class="aivq-assumption-field"><span>${esc(label)}</span><select data-aiv-assumption="${esc(path)}">${options.map((option) => `<option value="${esc(option)}"${option === value ? ' selected' : ''}>${esc(option)}</option>`).join('')}</select></label>`;
 }
@@ -48,7 +54,7 @@ export function renderAivAssumptionProfileHtml(state = {}) {
       ${select('source.lowNoiseTrimState', 'Trim state', profile.source.lowNoiseTrimState, ['NONE','MANUFACTURER_REDUCTION','UNRESOLVED'])}${input('source.lowNoiseTrimReduction', 'Trim reduction when used', profile.source.lowNoiseTrimReduction, 'number')}${input('source.lowNoiseTrimUnit', 'Trim unit', profile.source.lowNoiseTrimUnit)}
       ${select('source.sonicState', 'Sonic state', profile.source.sonicState, ['NON_SONIC','SONIC','UNRESOLVED'])}
     </div></details>
-    <details data-aiv-disclosure-key="assumption-assessment-defaults"><summary>Assessment defaults</summary><div class="aivq-assumption-grid">
+    <details data-aiv-disclosure-key="assumption-assessment-defaults"><summary>Assessment defaults (main OD, ID, wall and branch OD are never filled from an example: enter each line's own, and an unknown duplex state is asked for)</summary><div class="aivq-assumption-grid">
       ${select('assessment.assessmentType', 'Assessment type', profile.assessment.assessmentType, ['WELDOLET','WELDED_TEE','WELDED_SUPPORT','OTHER_WELDED_DISCONTINUITY'])}
       ${input('assessment.mainOutsideDiameter', 'Main OD', profile.assessment.mainOutsideDiameter, 'number')}${input('assessment.mainOutsideDiameterUnit', 'Main OD unit', profile.assessment.mainOutsideDiameterUnit)}
       ${input('assessment.mainInsideDiameter', 'Main ID', profile.assessment.mainInsideDiameter, 'number')}${input('assessment.mainInsideDiameterUnit', 'Main ID unit', profile.assessment.mainInsideDiameterUnit)}
@@ -65,10 +71,10 @@ export function renderAivAssumptionProfileHtml(state = {}) {
     </div></details>
     <details data-aiv-disclosure-key="assumption-benchmark-defaults"><summary>D.2.3 worked-example reference values (comparison only: each discontinuity's A, S, B and FLM1 come from its own geometry, EI Flowchart T2-6)</summary><div class="aivq-assumption-grid">
       ${select('benchmark.stage8Model', 'Stage-8 model', profile.benchmark.stage8Model, ['CONFIGURED_D23_INTERMEDIATES'])}
-      ${input('benchmark.publishedA', 'A', profile.benchmark.publishedA, 'number')}${input('benchmark.publishedS', 'S', profile.benchmark.publishedS, 'number')}${input('benchmark.publishedB', 'B', profile.benchmark.publishedB, 'number')}
-      ${select('benchmark.flm1Mode', 'FLM1 mode', profile.benchmark.flm1Mode, ['PUBLISHED','RECALCULATED'])}${input('benchmark.flm1Published', 'FLM1 published', profile.benchmark.flm1Published, 'number')}${input('benchmark.flm1Recalculated', 'FLM1 recalculated', profile.benchmark.flm1Recalculated, 'number')}${input('benchmark.flm1ToleranceAbs', 'FLM1 tolerance', profile.benchmark.flm1ToleranceAbs, 'number')}
-      ${input('benchmark.flm2', 'FLM2', profile.benchmark.flm2, 'number')}${input('benchmark.lossFactor', 'Loss factor Lf', profile.benchmark.lossFactor, 'number')}${input('benchmark.lofToleranceAbs', 'LOF comparison tolerance', profile.benchmark.lofToleranceAbs, 'number')}
-      ${input('benchmark.d23FirstDiscontinuityLof', 'D.2.3 assessment LOF ref', profile.benchmark.d23FirstDiscontinuityLof, 'number')}${input('benchmark.workedExampleReliefLineLof', 'Worked-example line LOF ref', profile.benchmark.workedExampleReliefLineLof, 'number')}
+      ${reference('benchmark.publishedA', 'A', profile.benchmark.publishedA)}${reference('benchmark.publishedS', 'S', profile.benchmark.publishedS)}${reference('benchmark.publishedB', 'B', profile.benchmark.publishedB)}
+      ${select('benchmark.flm1Mode', 'FLM1 mode', profile.benchmark.flm1Mode, ['PUBLISHED','RECALCULATED'])}${reference('benchmark.flm1Published', 'FLM1 published', profile.benchmark.flm1Published)}${reference('benchmark.flm1Recalculated', 'FLM1 recalculated', profile.benchmark.flm1Recalculated)}${input('benchmark.flm1ToleranceAbs', 'FLM1 tolerance', profile.benchmark.flm1ToleranceAbs, 'number')}
+      ${reference('benchmark.flm2', 'FLM2', profile.benchmark.flm2)}${reference('benchmark.lossFactor', 'Loss factor Lf', profile.benchmark.lossFactor)}${input('benchmark.lofToleranceAbs', 'LOF comparison tolerance', profile.benchmark.lofToleranceAbs, 'number')}
+      ${reference('benchmark.d23FirstDiscontinuityLof', 'D.2.3 assessment LOF ref', profile.benchmark.d23FirstDiscontinuityLof)}${reference('benchmark.workedExampleReliefLineLof', 'Worked-example line LOF ref', profile.benchmark.workedExampleReliefLineLof)}
       ${select('benchmark.lineAggregationMode', 'Line aggregation mode', profile.benchmark.lineAggregationMode, ['SEPARATE_RESULT_SCOPES'])}${select('benchmark.assessmentMode', 'Assessment mode', profile.benchmark.assessmentMode, ['BENCHMARK_COMPARE_ONLY'])}
     </div></details>
     <div class="aivq-result-summary"><span>Latest assumed cells <strong>${esc(last?.assumptionCount ?? 0)}</strong></span><span>Human evidence required <strong>false</strong></span><span>Design authority <strong>false</strong></span></div>

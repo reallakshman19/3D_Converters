@@ -14,13 +14,24 @@ import {
 } from '../converters/vibration/aiv/aiv-readiness-tables.js';
 import { serializeVibrationCsvRows } from '../converters/vibration/tabular/csv.js';
 import { projectAivFlareNetworkIntoWorkspace } from '../tabs/vibration-aiv-flare-network-state.js';
+import { assertAivLineDataEntered } from '../tabs/vibration-aiv-execution.js';
 
-function simpleNetwork() {
+// The line's own data: ASME B36.10M NPS 8 Sch 40 main (219.1 x 8.18 mm) with an NPS 2 branch.
+const LINE_DATA = Object.freeze({
+  assessmentType: 'WELDOLET',
+  mainOutsideDiameter: { value: 219.1, unit: 'mm' },
+  mainInsideDiameter: { value: 202.74, unit: 'mm' },
+  mainWallThickness: { value: 8.18, unit: 'mm' },
+  branchOutsideDiameter: { value: 60.3, unit: 'mm' },
+  duplexState: 'NO',
+});
+
+function simpleNetwork(assessmentInput = LINE_DATA) {
   return createAivFlareNetwork({
     networkId: 'FLARE-READY', revision: 'R1', source: 'AIV_FLARE_NETWORK_UI', sourceRevision: 'R1',
     nodes: [
       { canonicalId: 'PSV-101', kind: 'SOURCE', tag: 'PSV-101', line: 'FL-100', sourceInput: { caseId: 'RELIEF' }, presentation: { x: 100, y: 100 } },
-      { canonicalId: 'WO-101', kind: 'ASSESSMENT', tag: 'WO-101', line: 'FL-100', assessmentInput: {}, presentation: { x: 600, y: 100 } },
+      { canonicalId: 'WO-101', kind: 'ASSESSMENT', tag: 'WO-101', line: 'FL-100', assessmentInput, presentation: { x: 600, y: 100 } },
     ],
     segments: [
       { segmentId: 'FL-P-001', fromNodeId: 'PSV-101', toNodeId: 'WO-101', line: 'FL-100', physicalLength: { value: 0.8, unit: 'm' } },
@@ -38,6 +49,7 @@ test('workspace projection declares FLARE_NETWORK and generated tables reach REA
   assert.equal(projected.generatedInputSet.pathEvidence[0].physicalDistanceM, 0.8);
 
   const resolved = resolveAivWorkingTablesWithAssumptions(projected.tables, AIV_DEFAULT_ASSUMPTION_PROFILE);
+  assertAivLineDataEntered(resolved);
   const envelope = buildAivReadinessFromTables({
     topology: {
       format: AIV_TOPOLOGY_INPUT_FORMAT.FLARE_NETWORK,
@@ -56,6 +68,29 @@ test('workspace projection declares FLARE_NETWORK and generated tables reach REA
   assert.equal(envelope.readiness.rows[0].topology.pathStatus, 'RESOLVED');
   assert.equal(envelope.readiness.rows[0].physicalDistance.value, 0.8);
   assert.equal(envelope.readiness.rows[0].physicalDistance.unit, 'm');
+});
+
+test('blank line geometry is asked for by name and never filled from an example', () => {
+  const projected = projectAivFlareNetworkIntoWorkspace(simpleNetwork({}));
+  const resolved = resolveAivWorkingTablesWithAssumptions(projected.tables, AIV_DEFAULT_ASSUMPTION_PROFILE);
+  assert.deepEqual(resolved.lineDataRequired.map((item) => item.column), ['Main Outside Diameter', 'Main Inside Diameter', 'Main Wall Thickness', 'Branch Outside Diameter']);
+  assert.throws(() => assertAivLineDataEntered(resolved), (error) => error.code === 'AIV_LINE_DATA_REQUIRED'
+    && /row 1 Main Outside Diameter/.test(error.message) && /no example values are used/.test(error.message));
+});
+
+test('an unknown duplex state becomes UNRESOLVED and readiness asks for it', () => {
+  const { duplexState, ...withoutDuplex } = LINE_DATA;
+  const projected = projectAivFlareNetworkIntoWorkspace(simpleNetwork(withoutDuplex));
+  const resolved = resolveAivWorkingTablesWithAssumptions(projected.tables, AIV_DEFAULT_ASSUMPTION_PROFILE);
+  assertAivLineDataEntered(resolved);
+  const envelope = buildAivReadinessFromTables({
+    topology: { format: AIV_TOPOLOGY_INPUT_FORMAT.FLARE_NETWORK, data: projected.topology, sourceFileName: projected.topology.sourceFileName },
+    sourceCsv: csv(resolved.tables.sources),
+    assessmentCsv: csv(resolved.tables.assessments),
+    sourceAssessmentCsv: csv(resolved.tables.relationships),
+  });
+  assert.equal(envelope.readiness.counts.notReady, 1);
+  assert.ok(envelope.readiness.rows[0].missing.some((item) => item.code === 'AIV_ASSESSMENT_DUPLEX_STATE_UNRESOLVED'));
 });
 
 test('authored flare topology never claims SVG presentation as distance authority', () => {
