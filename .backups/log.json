@@ -1,5 +1,5 @@
 {
-  "lastId": 1708,
+  "lastId": 1716,
   "entries": [
     {
       "id": 1,
@@ -12166,6 +12166,62 @@
       "file": "tests/engineering-validation-records.test.mjs",
       "context": "AIV geometry case in records",
       "backupFile": "1708_tests_engineering_validation_records_test_mjs.bak"
+    },
+    {
+      "id": 1709,
+      "timestamp": "2026-12-25 07:07:42",
+      "file": "converters/vibration/aiv/aiv-assumption-profile.js",
+      "context": "PR-R aiv no example line data: stop filling line geometry and duplex state from D.2.3",
+      "backupFile": "1709_converters_vibration_aiv_aiv_assumption_profile_js.bak"
+    },
+    {
+      "id": 1710,
+      "timestamp": "2026-12-25 07:07:42",
+      "file": "converters/vibration/aiv/aiv-readiness.js",
+      "context": "PR-R aiv no example line data: stop filling line geometry and duplex state from D.2.3",
+      "backupFile": "1710_converters_vibration_aiv_aiv_readiness_js.bak"
+    },
+    {
+      "id": 1711,
+      "timestamp": "2026-12-25 07:07:42",
+      "file": "tabs/vibration-aiv-assumption-view.js",
+      "context": "PR-R aiv no example line data: stop filling line geometry and duplex state from D.2.3",
+      "backupFile": "1711_tabs_vibration_aiv_assumption_view_js.bak"
+    },
+    {
+      "id": 1712,
+      "timestamp": "2026-12-25 07:07:42",
+      "file": "tabs/vibration-aiv-execution.js",
+      "context": "PR-R aiv no example line data: stop filling line geometry and duplex state from D.2.3",
+      "backupFile": "1712_tabs_vibration_aiv_execution_js.bak"
+    },
+    {
+      "id": 1713,
+      "timestamp": "2026-12-25 07:09:30",
+      "file": "tests/vibration-aiv-assumption-profile.test.mjs",
+      "context": "PR-R aiv no example line data: tests enter line geometry, blank geometry asked for",
+      "backupFile": "1713_tests_vibration_aiv_assumption_profile_test_mjs.bak"
+    },
+    {
+      "id": 1714,
+      "timestamp": "2026-12-25 07:09:30",
+      "file": "tests/vibration-aiv-flare-network-readiness.test.mjs",
+      "context": "PR-R aiv no example line data: tests enter line geometry, blank geometry asked for",
+      "backupFile": "1714_tests_vibration_aiv_flare_network_readiness_test_mjs.bak"
+    },
+    {
+      "id": 1715,
+      "timestamp": "2026-12-25 07:09:30",
+      "file": "tests/vibration-aiv-screening-release.test.mjs",
+      "context": "PR-R aiv no example line data: tests enter line geometry, blank geometry asked for",
+      "backupFile": "1715_tests_vibration_aiv_screening_release_test_mjs.bak"
+    },
+    {
+      "id": 1716,
+      "timestamp": "2026-12-25 07:09:56",
+      "file": "scripts/ci/eng-calc-extra-test-files.txt",
+      "context": "PR-R aiv no example line data: add new test to CI list",
+      "backupFile": "1716_scripts_ci_eng_calc_extra_test_files_txt.bak"
     }
   ]
 }

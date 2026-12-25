@@ -51,6 +51,17 @@ function blankTables() {
   };
 }
 
+// Blank rows with only the line's own pipe data entered (ASME B36.10M NPS 8
+// Sch 40 main, NPS 2 branch); no example pipe stands in for a line.
+function lineDataTables() {
+  const tables = blankTables();
+  let assessments = tables.assessments;
+  for (const [column, value] of [['Main Outside Diameter', '219.1'], ['Main Inside Diameter', '202.74'], ['Main Wall Thickness', '8.18'], ['Branch Outside Diameter', '60.3'], ['Duplex State', 'NO']]) {
+    assessments = updateAivInputCell(assessments, 0, assessments.header.indexOf(column), value);
+  }
+  return { ...tables, assessments };
+}
+
 function simpleAssumedTopology(resolution) {
   const sourceId = resolution.tables.sources.rows[0][resolution.tables.sources.header.indexOf('Source Canonical ID')];
   const assessmentId = resolution.tables.assessments.rows[0][resolution.tables.assessments.header.indexOf('Assessment Canonical ID')];
@@ -136,8 +147,11 @@ test('single and batch screening use the same kernel and produce identical resul
 });
 
 test('blank project rows resolve visible assumptions and explicit values override them', () => {
-  const resolution = resolveAivWorkingTablesWithAssumptions(blankTables(), AIV_DEFAULT_ASSUMPTION_PROFILE);
-  assert.equal(resolution.assumptionCount, 56);
+  const resolution = resolveAivWorkingTablesWithAssumptions(lineDataTables(), AIV_DEFAULT_ASSUMPTION_PROFILE);
+  // 56 assumed cells before line data had to be entered, less the 4 geometry
+  // values and the duplex state now entered by the user.
+  assert.equal(resolution.assumptionCount, 51);
+  assert.deepEqual(resolution.lineDataRequired, []);
   assert.equal(resolution.policy.assumptionsMustBeVisible, true);
   assert.equal(resolution.policy.assumptionsMustBeEditable, true);
   const sources = parseAivSourceCsv(serializeAivInputTable(resolution.tables.sources));
@@ -148,7 +162,7 @@ test('blank project rows resolve visible assumptions and explicit values overrid
 
   const flowColumn = resolution.tables.sources.header.indexOf('Mass Flow');
   const overrideTables = {
-    ...blankTables(),
+    ...lineDataTables(),
     sources: updateAivInputCell(blankTables().sources, 0, flowColumn, '12'),
   };
   const overriddenResolution = resolveAivWorkingTablesWithAssumptions(overrideTables, AIV_DEFAULT_ASSUMPTION_PROFILE);

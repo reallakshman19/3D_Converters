@@ -30,6 +30,16 @@ function ensureAssumableRows(state) {
   };
 }
 
+// No example pipe stands in for a line: blank line data is asked for by name.
+export function assertAivLineDataEntered(assumptionResolution) {
+  const blanks = assumptionResolution?.lineDataRequired ?? [];
+  if (!blanks.length) return;
+  const cells = blanks.map((item) => `row ${item.rowIndex + 1} ${item.column}`).join(', ');
+  const error = new Error(`Enter each line's own pipe data (pick the pipe size and schedule, or type the values); no example values are used. Still blank: ${cells}.`);
+  error.code = 'AIV_LINE_DATA_REQUIRED';
+  throw error;
+}
+
 function topologyFormat(state, formats) {
   if (state.topologyInput.format === 'FLARE_NETWORK') return formats.FLARE_NETWORK;
   if (state.topologyInput.format === 'PARSED_EXCHANGE') return formats.PARSED_EXCHANGE;
@@ -77,6 +87,7 @@ export function createAivExecutionActions({ state, render, downloadText }) {
       if (!isAivAsyncOperationCurrent(state, 'readiness', operation)) return;
       const tables = ensureAssumableRows(state);
       const assumptionResolution = resolveAivWorkingTablesWithAssumptions(tables, state.assumptionProfile);
+      assertAivLineDataEntered(assumptionResolution);
       const readinessEnvelope = buildAivReadinessFromTables({
         topology: {
           format: topologyFormat(state, AIV_TOPOLOGY_INPUT_FORMAT),

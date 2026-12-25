@@ -55,7 +55,13 @@ test('missing source, assessment and relationship cells are filled from visible 
   assert.equal(src[sourceHeader.indexOf('Mass Flow')], '10');
   assert.equal(src[sourceHeader.indexOf('Sonic State')], 'NON_SONIC');
   assert.equal(assess[assessmentHeader.indexOf('Assessment Canonical ID')], 'AIV-ASSUMED-ASSESS-1');
-  assert.equal(assess[assessmentHeader.indexOf('Main Inside Diameter')], '154');
+  // No example pipe stands in for the line: geometry stays blank and is listed
+  // as required, and an unknown duplex state is UNRESOLVED (readiness asks).
+  for (const column of ['Main Outside Diameter', 'Main Inside Diameter', 'Main Wall Thickness', 'Branch Outside Diameter']) {
+    assert.equal(assess[assessmentHeader.indexOf(column)], '', column);
+  }
+  assert.equal(assess[assessmentHeader.indexOf('Duplex State')], 'UNRESOLVED');
+  assert.deepEqual(resolved.lineDataRequired.map((item) => item.column), ['Main Outside Diameter', 'Main Inside Diameter', 'Main Wall Thickness', 'Branch Outside Diameter']);
   assert.equal(rel[relationshipHeader.indexOf('Source Canonical ID')], 'AIV-ASSUMED-SRC-1');
   assert.equal(rel[relationshipHeader.indexOf('Assessment Canonical ID')], 'AIV-ASSUMED-ASSESS-1');
   assert.equal(rel[relationshipHeader.indexOf('Operating Case')], 'AIV-ASSUMED-CASE-1');
@@ -96,4 +102,21 @@ test('invalid numeric assumption values are rejected by profile validation', () 
   const validation = validateAivAssumptionProfile(profile);
   assert.equal(validation.status, 'INVALID_ASSUMPTION_PROFILE');
   assert.ok(validation.invalidNumeric.includes('source.massFlow'));
+});
+
+test('entered line geometry is kept and nothing is listed as required', () => {
+  const assessments = blankTable('assessments', assessmentHeader);
+  const row = assessments.rows[0];
+  // ASME B36.10M NPS 8 Sch 40 main (219.1 x 8.18 mm, ID 202.7) with an NPS 2 branch (60.3 mm).
+  for (const [column, value] of [['Main Outside Diameter', '219.1'], ['Main Inside Diameter', '202.74'], ['Main Wall Thickness', '8.18'], ['Branch Outside Diameter', '60.3'], ['Duplex State', 'NO']]) {
+    row[assessmentHeader.indexOf(column)] = value;
+  }
+  const resolved = resolveAivWorkingTablesWithAssumptions({
+    sources: blankTable('sources', sourceHeader),
+    assessments,
+    relationships: blankTable('relationships', relationshipHeader),
+  });
+  assert.deepEqual(resolved.lineDataRequired, []);
+  assert.equal(resolved.tables.assessments.rows[0][assessmentHeader.indexOf('Main Wall Thickness')], '8.18');
+  assert.equal(resolved.assumptions.some((item) => ['Main Outside Diameter', 'Main Inside Diameter', 'Main Wall Thickness', 'Branch Outside Diameter', 'Duplex State'].includes(item.column)), false);
 });
