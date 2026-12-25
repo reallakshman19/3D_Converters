@@ -1,5 +1,5 @@
 {
-  "lastId": 1698,
+  "lastId": 1708,
   "entries": [
     {
       "id": 1,
@@ -12096,6 +12096,76 @@
       "file": "scripts/ci/eng-calc-extra-test-files.txt",
       "context": "R4.2 flange bolting picker test",
       "backupFile": "1698_scripts_ci_eng_calc_extra_test_files_txt.bak"
+    },
+    {
+      "id": 1699,
+      "timestamp": "2026-12-25 06:48:46",
+      "file": "converters/vibration/aiv/aiv-calculator.js",
+      "context": "AIV T2-6 from line geometry",
+      "backupFile": "1699_converters_vibration_aiv_aiv_calculator_js.bak"
+    },
+    {
+      "id": 1700,
+      "timestamp": "2026-12-25 06:48:56",
+      "file": "converters/engineering-calculations/adapters/vibration-aiv.js",
+      "context": "AIV T2-6 warnings",
+      "backupFile": "1700_converters_engineering_calculations_adapters_vibration_aiv_js.bak"
+    },
+    {
+      "id": 1701,
+      "timestamp": "2026-12-25 06:49:42",
+      "file": "tabs/vibration-aiv-d23-validation.js",
+      "context": "AIV T2-6 from geometry: printed and geometry layers",
+      "backupFile": "1701_tabs_vibration_aiv_d23_validation_js.bak"
+    },
+    {
+      "id": 1702,
+      "timestamp": "2026-12-25 06:50:33",
+      "file": "tests/vibration-aiv-auto-product-path.test.mjs",
+      "context": "AIV T2-6 geometry expectations",
+      "backupFile": "1702_tests_vibration_aiv_auto_product_path_test_mjs.bak"
+    },
+    {
+      "id": 1703,
+      "timestamp": "2026-12-25 06:50:33",
+      "file": "tests/r10-6-aiv-validation-panel.test.mjs",
+      "context": "AIV T2-6 geometry case",
+      "backupFile": "1703_tests_r10_6_aiv_validation_panel_test_mjs.bak"
+    },
+    {
+      "id": 1704,
+      "timestamp": "2026-12-25 06:51:58",
+      "file": "tabs/vibration-aiv-assumption-view.js",
+      "context": "AIV T2-6 from geometry labels",
+      "backupFile": "1704_tabs_vibration_aiv_assumption_view_js.bak"
+    },
+    {
+      "id": 1705,
+      "timestamp": "2026-12-25 06:51:58",
+      "file": "tabs/vibration-aiv-result-view.js",
+      "context": "AIV T2-6 from geometry labels",
+      "backupFile": "1705_tabs_vibration_aiv_result_view_js.bak"
+    },
+    {
+      "id": 1706,
+      "timestamp": "2026-12-25 06:51:58",
+      "file": "converters/engineering-calculations/validation/pipe-bolt-weight-analyzers.js",
+      "context": "AIV T2-6 from geometry labels",
+      "backupFile": "1706_converters_engineering_calculations_validation_pipe_bolt_weight_analyzers_js.bak"
+    },
+    {
+      "id": 1707,
+      "timestamp": "2026-12-25 06:53:08",
+      "file": "scripts/ci/eng-calc-extra-test-files.txt",
+      "context": "AIV T2-6 test",
+      "backupFile": "1707_scripts_ci_eng_calc_extra_test_files_txt.bak"
+    },
+    {
+      "id": 1708,
+      "timestamp": "2026-12-25 06:54:38",
+      "file": "tests/engineering-validation-records.test.mjs",
+      "context": "AIV geometry case in records",
+      "backupFile": "1708_tests_engineering_validation_records_test_mjs.bak"
     }
   ]
 }

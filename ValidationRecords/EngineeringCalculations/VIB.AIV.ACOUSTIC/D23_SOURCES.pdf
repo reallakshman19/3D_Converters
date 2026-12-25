@@ -15,7 +15,7 @@ endobj
 << /Title (VIB.AIV.ACOUSTIC D23_SOURCES validation record) /Producer (3D_Converters validation records) >>
 endobj
 6 0 obj
-<< /Length 7365 >>
+<< /Length 7366 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -50,7 +50,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: c93b2123) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -638,7 +638,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 1938 >>
+<< /Length 1939 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -673,7 +673,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: c93b2123) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -778,7 +778,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 3451 >>
+<< /Length 3522 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -813,7 +813,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: c93b2123) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -920,114 +920,120 @@ BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 44 634.89 Td
-(Published A / S / B) Tj
+(A / S / B) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 214 634.89 Td
-(EI D.2.3 values, entered as published) Tj
+(EI Flowchart T2-6 from Dext/T and the point sound) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 623.84 Td
+(power) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 424 634.89 Td
-(0.93989 / 68.229 / 152.207) Tj
+(0.9398945 / 68.22911 / 152.1928) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 629.34 m 555.28 629.34 l S
+40 618.29 m 555.28 618.29 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 617.84 Td
+44 606.79 Td
 (Fatigue cycles N \(log10 N\)) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-214 617.84 Td
+214 606.79 Td
 (EI T2.6 with the published errata) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-424 617.84 Td
-(7990388000 \(9.902568\) cycles) Tj
+424 606.79 Td
+(8066690000 \(9.906695\) cycles) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 612.29 m 555.28 612.29 l S
+40 601.24 m 555.28 601.24 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 600.79 Td
+44 589.74 Td
 (Fitting modifiers FLM1 / FLM2) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-214 600.79 Td
+214 589.74 Td
 (EI T2.6 fitting factors) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-424 600.79 Td
-(1.2133 / 0.2009306) Tj
+424 589.74 Td
+(1.210976 / 0.2009306) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 595.24 m 555.28 595.24 l S
+40 584.19 m 555.28 584.19 l S
 Q
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-44 583.74 Td
+44 572.69 Td
 (Loss factor Lf / LOF) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-214 583.74 Td
+214 572.69 Td
 (EI T2.6) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
-424 583.74 Td
-(0.312876 / 0.29) Tj
+424 572.69 Td
+(0.3118875 / 0.29) Tj
 ET
 q
 0.8 0.84 0.88 RG
 0.5 w
 [] 0 d
-40 578.19 m 555.28 578.19 l S
+40 567.14 m 555.28 567.14 l S
 Q
 BT
 0.08 0.24 0.34 rg
 /F2 11 Tf
-40 555.19 Td
+40 544.14 Td
 (Tolerances) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-40 538.49 Td
+40 527.44 Td
 (Absolute bands from the published rounding: 0.05 dB for sound power, 0.001 dB attenuation, 0.0001 on log10 N and FLM2, 0.01) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
-40 526.34 Td
+40 515.29 Td
 (on Lf and LOF.) Tj
 ET
 endstream
@@ -1036,7 +1042,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4576 >>
+<< /Length 4577 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -1071,7 +1077,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: c93b2123) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -1410,15 +1416,15 @@ xref
 0000000232 00000 n 
 0000000334 00000 n 
 0000000456 00000 n 
-0000007873 00000 n 
-0000008015 00000 n 
-0000010005 00000 n 
-0000010147 00000 n 
-0000013651 00000 n 
-0000013795 00000 n 
-0000018424 00000 n 
+0000007874 00000 n 
+0000008016 00000 n 
+0000010007 00000 n 
+0000010149 00000 n 
+0000013724 00000 n 
+0000013868 00000 n 
+0000018498 00000 n 
 trailer
 << /Size 14 /Root 1 0 R /Info 5 0 R >>
 startxref
-18568
+18642
 %%EOF

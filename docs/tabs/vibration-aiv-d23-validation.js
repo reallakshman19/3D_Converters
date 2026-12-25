@@ -28,11 +28,23 @@ function exactCheck(id, label, expected, actual, scope) {
   return { id, label, scope, expected, actual, delta: expected === actual ? 0 : null, tolerance: 0, status: expected === actual ? 'PASS' : 'FAIL' };
 }
 
+// EI D.2.3's printed A, S, B and FLM1, entered on the weldolet for the printed-chain checks (06 to 18), so that
+// the N, FLM and Lf arithmetic is checked against EI's own printed numbers. The geometry run enters nothing.
+export const AIV_D23_PRINTED_T26_VALUES = Object.freeze({
+  A: 0.93989, S: 68.229, B: 152.207, FLM1: 1.2133,
+  source: 'EI AVIFF Guidelines 2nd ed., worked example D.2.3, page 185 (printed values)',
+});
+
+function d23Assessments(loaded, entered) {
+  const rows = parseAivAssessmentCsv(serializeAivInputTable(loaded.tables.assessments));
+  return entered ? rows.map((row) => ({ ...row, t26EnteredValues: entered })) : rows;
+}
+
 // Same call as scripts/aiv-auto-product-path.mjs: the calculator in benchmark mode.
-function runD23Network(loaded) {
+function runD23Network(loaded, entered = null) {
   const result = calculateAiv({
     sources: parseAivSourceCsv(serializeAivInputTable(loaded.tables.sources)),
-    assessments: parseAivAssessmentCsv(serializeAivInputTable(loaded.tables.assessments)),
+    assessments: d23Assessments(loaded, entered),
     relationships: parseAivSourceAssessmentCsv(serializeAivInputTable(loaded.tables.relationships)),
     exchange: loaded.topology,
     assumptionProfile: AIV_DEFAULT_ASSUMPTION_PROFILE,
@@ -58,19 +70,32 @@ function sourceAndPointChecks({ relief, recycle, assessment, point }) {
 
 function t26Checks({ assessment, t26 }) {
   return [
-    numericCheck('06', 'Configured published A', 0.93989, t26.A, 1e-9, 'ASSESSMENT'),
-    numericCheck('07', 'Configured published S', 68.229, t26.S, 1e-9, 'ASSESSMENT'),
-    numericCheck('08', 'Configured published B', 152.207, t26.B, 1e-9, 'ASSESSMENT'),
+    numericCheck('06', 'Printed A, entered', 0.93989, t26.A, 1e-9, 'ASSESSMENT'),
+    numericCheck('07', 'Printed S, entered', 68.229, t26.S, 1e-9, 'ASSESSMENT'),
+    numericCheck('08', 'Printed B, entered', 152.207, t26.B, 1e-9, 'ASSESSMENT'),
     numericCheck('09', 'Errata log10(N)', 9.9026, t26.log10N, 0.0001, 'ASSESSMENT'),
     numericCheck('10', 'Fatigue cycles N', 7.99e9, t26.N, 1e7, 'ASSESSMENT'),
     numericCheck('11', 'Dext/dext ratio', 2.791, t26.diameterRatio, 0.001, 'ASSESSMENT'),
-    numericCheck('12', 'Published FLM1 branch', 1.2133, t26.FLM1, 1e-9, 'ASSESSMENT'),
+    numericCheck('12', 'Printed FLM1, entered', 1.2133, t26.FLM1, 1e-9, 'ASSESSMENT'),
     numericCheck('13', 'Displayed-input FLM1 arithmetic variance', 1.2133, t26.calculatedFLM1FromGeometry, t26.FLM1ToleranceAbs, 'ASSESSMENT'),
     numericCheck('14', 'FLM2', 0.2009, t26.FLM2, 0.0001, 'ASSESSMENT'),
     numericCheck('15', 'N after FLM1', 9.70e9, t26.NAfterFLM1, 1e7, 'ASSESSMENT'),
     numericCheck('16', 'N after FLM2', 1.95e9, t26.NAfterFLM2, 5e6, 'ASSESSMENT'),
     numericCheck('17', 'Loss factor Lf', 0.31, t26.Lf, 0.01, 'ASSESSMENT'),
     numericCheck('18', 'First-discontinuity LOF', 0.29, assessment.lof, 0.01, 'ASSESSMENT'),
+  ];
+}
+
+// The same weldolet worked out from its geometry and sound power, with nothing entered. EI prints the point
+// sound power to 0.1 dB (164.4), so B can be checked to a x 0.05 dB; A and S to half their last printed digit.
+function geometryChecks({ assessment, t26 }) {
+  return [
+    numericCheck('26', 'A from Dext/T', 0.93989, t26.A, 5e-6, 'ASSESSMENT'),
+    numericCheck('27', 'S from Dext/T', 68.229, t26.S, 5e-4, 'ASSESSMENT'),
+    numericCheck('28', 'B from Dext/T and the point sound power', 152.207, t26.B, 0.05 * t26.A, 'ASSESSMENT'),
+    numericCheck('29', 'FLM1 from Dext/dext', 1.2133, t26.FLM1, t26.FLM1ToleranceAbs, 'ASSESSMENT'),
+    numericCheck('30', 'Loss factor Lf from geometry', 0.31, t26.Lf, 0.01, 'ASSESSMENT'),
+    numericCheck('31', 'First-discontinuity LOF from geometry', 0.29, assessment.lof, 0.01, 'ASSESSMENT'),
   ];
 }
 
@@ -101,7 +126,7 @@ function resultSnapshot({ relief, recycle, assessment, line, point, t26 }) {
   };
 }
 
-function receiptOf(loaded, run, checks, failed) {
+function receiptOf(loaded, run, checks, failed, geometry) {
   return deepFreeze({
     schema: AIV_D23_PRODUCT_PATH_RECEIPT_SCHEMA,
     methodId: 'VIB.AIV.ACOUSTIC',
@@ -118,14 +143,16 @@ function receiptOf(loaded, run, checks, failed) {
       && run.line.authoritativeForScreening === false,
     counts: { checks: checks.length, passed: checks.length - failed.length, failed: failed.length },
     checks,
-    resultSnapshot: resultSnapshot(run),
+    resultSnapshot: resultSnapshot(geometry),
+    printedChainSnapshot: resultSnapshot(run),
     benchmarkReferences: {
       workedExampleReliefLineLof: run.workedExampleLineReference,
       role: 'BENCHMARK_ORACLE_ONLY',
     },
     assumptions: {
       profileSchema: AIV_DEFAULT_ASSUMPTION_PROFILE.schema,
-      configuredStage8Intermediates: ['A', 'S', 'B'],
+      printedT26ValuesEnteredForChecks: ['A', 'S', 'B', 'FLM1'],
+      geometryRunChecks: ['26', '27', '28', '29', '30', '31'],
       lineLofDerivedFromAssessmentResults: true,
       workedExampleLineLofRuntimeInput: false,
       humanEvidenceRequired: false,
@@ -141,16 +168,18 @@ function receiptOf(loaded, run, checks, failed) {
 
 export function runAivD23ProductPathValidation() {
   const loaded = buildLoadedAivD23Benchmark();
-  const run = runD23Network(loaded);
-  const checks = [...sourceAndPointChecks(run), ...t26Checks(run), ...lineAndMethodChecks(run)];
+  const run = runD23Network(loaded, AIV_D23_PRINTED_T26_VALUES);
+  const geometry = runD23Network(loaded);
+  const checks = [...sourceAndPointChecks(run), ...t26Checks(run), ...lineAndMethodChecks(geometry), ...geometryChecks(geometry)];
   const failed = checks.filter((item) => item.status === 'FAIL');
-  return receiptOf(loaded, run, checks, failed);
+  return receiptOf(loaded, run, checks, failed, geometry);
 }
 
 const UNITS = Object.freeze({ '01': 'dB', '02': 'dB', '03': 'dB', '04': 'dB', '05': 'dB', '10': 'cycles', '15': 'cycles', '16': 'cycles' });
 const CASES = Object.freeze([
   { id: 'D23_SOURCES', label: 'D.2.3 sources: relief valve and recycle valve sound power', ids: ['01', '02', '03'], table: 'sources' },
   { id: 'D23_WELDOLET_01', label: 'D.2.3 first discontinuity: weldolet on the relief line', ids: ['04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18'], table: 'assessments' },
+  { id: 'D23_WELDOLET_01_GEOMETRY', label: 'D.2.3 first discontinuity worked out from the line geometry', ids: ['26', '27', '28', '29', '30', '31'], table: 'assessments' },
   { id: 'D23_RELIEF_LINE', label: 'D.2.3 relief line result from the discontinuities entered', ids: ['20'], table: 'relationships' },
 ]);
 
@@ -186,7 +215,7 @@ function analysisSteps(snapshot) {
   return [
     s('Source PWL relief / recycle (after trim)', 'EI T2.6 source sound power', `${v(snapshot.reliefRawSourcePwlDb)} / ${v(snapshot.recycleEffectiveSourcePwlDb)}`, 'dB'),
     s('Attenuation to the weldolet / point PWL', 'EI T2.6 attenuation over the 0.8 m run', `${v(snapshot.attenuationDb)} / ${v(snapshot.firstDiscontinuityPointPwlDb)}`, 'dB'),
-    s('Published A / S / B', 'EI D.2.3 values, entered as published', `${v(t.A)} / ${v(t.S)} / ${v(t.B)}`),
+    s('A / S / B', 'EI Flowchart T2-6 from Dext/T and the point sound power', `${v(t.A)} / ${v(t.S)} / ${v(t.B)}`),
     s('Fatigue cycles N (log10 N)', 'EI T2.6 with the published errata', `${v(t.N)} (${v(t.log10N)})`, 'cycles'),
     s('Fitting modifiers FLM1 / FLM2', 'EI T2.6 fitting factors', `${v(t.FLM1)} / ${v(t.FLM2)}`),
     s('Loss factor Lf / LOF', 'EI T2.6', `${v(t.Lf)} / ${v(snapshot.firstDiscontinuityLof)}`),

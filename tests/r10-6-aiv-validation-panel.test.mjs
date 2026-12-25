@@ -15,21 +15,22 @@ test('loading the validation controller registers the AIV report', () => {
   assert.throws(() => registerValidationReportBuilder('VIB.SURGE.MOMENTUM', () => null), /already has a validation suite/);
 });
 
-test('the panel report is the D.2.3 report: 3 published cases, 19 checks, all pass', async () => {
+test('the panel report is the D.2.3 report: 4 published cases, 25 checks, all pass', async () => {
   const report = await buildValidationReport(AIV, { loadFixture: () => { throw new Error('AIV needs no fixture'); }, calculate: () => { throw new Error('AIV runs its own network'); } });
   assert.equal(report.calculationId, AIV);
   assert.equal(report.status, 'PASS');
-  assert.deepEqual(report.summary, { cases: 3, passedCases: 3, failedCases: 0, checks: 19, passedChecks: 19 });
+  assert.deepEqual(report.summary, { cases: 4, passedCases: 4, failedCases: 0, checks: 25, passedChecks: 25 });
   assert.deepEqual(report.cases.map((c) => [c.id, c.basis, c.status]), [
-    ['D23_SOURCES', 'PUBLISHED', 'PASS'], ['D23_WELDOLET_01', 'PUBLISHED', 'PASS'], ['D23_RELIEF_LINE', 'PUBLISHED', 'PASS'],
+    ['D23_SOURCES', 'PUBLISHED', 'PASS'], ['D23_WELDOLET_01', 'PUBLISHED', 'PASS'],
+    ['D23_WELDOLET_01_GEOMETRY', 'PUBLISHED', 'PASS'], ['D23_RELIEF_LINE', 'PUBLISHED', 'PASS'],
   ]);
   assert.deepEqual(report, await fromScripts());
 });
 
-test('the D.2.3 product-path receipt still passes all 25 checks', () => {
+test('the D.2.3 product-path receipt passes all 31 checks', () => {
   const receipt = runAivD23ProductPathValidation();
   assert.equal(receipt.status, 'PASS');
-  assert.deepEqual(receipt.counts, { checks: 25, passed: 25, failed: 0 });
+  assert.deepEqual(receipt.counts, { checks: 31, passed: 31, failed: 0 });
 });
 
 test('the console loader builds the AIV report on demand', async () => {

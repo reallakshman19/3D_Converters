@@ -107,6 +107,7 @@ function aivAnalysis(kit, o = {}) {
     step('Sound power at the valve', 'EI T2.6 source sound power, after trim', pair(...sources.map((s) => s.effectiveSourcePwlDb)), 'dB'),
     step('Loss along the pipe', 'EI T2.6 attenuation over the distance', pair(...sources.map((s) => s.attenuationDb)), 'dB'),
     step('Sound power at the weld', 'All sources at the point added together', top.combinedPointPwlDb, 'dB'),
+    step('A / S / B', 'EI Flowchart T2-6 from Dext/T and the sound power at the weld', pair(t.A, t.S, t.B)),
     step('Cycles to failure N', 'EI T2.6 fatigue fit, before the fitting factors', t.N, 'cycles'),
     step('Fitting factors FLM1 / FLM2', 'EI T2.6', pair(t.FLM1, t.FLM2)),
     step('Loss factor Lf / LOF', 'EI T2.6', pair(t.Lf, top.lof)),

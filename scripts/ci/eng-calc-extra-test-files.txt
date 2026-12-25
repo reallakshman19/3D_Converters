@@ -75,3 +75,4 @@ tests/relief-gas-reaction-registry.test.mjs
 tests/relief-liquid-reaction-registry.test.mjs
 tests/r4-2-nozzle-size-dropdown.test.mjs
 tests/r4-2-flange-bolting-picker.test.mjs
+tests/aiv-t26-from-geometry.test.mjs

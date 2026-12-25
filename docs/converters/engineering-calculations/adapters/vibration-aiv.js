@@ -82,6 +82,14 @@ function validateInput(input) {
   };
 }
 
+// One warning per discontinuity and code, naming the assessment, so that nothing entered or unresolved is silent.
+function discontinuityWarnings(result) {
+  return (result.assessmentResults ?? []).flatMap((row) => (row.warnings ?? []).map((w) => ({
+    code: w.code,
+    message: `${row.assessmentCanonicalId} (${row.caseId}): ${w.message}`,
+  })));
+}
+
 function calculate(input, runtime = {}) {
   const mode = runtime.options?.qualificationMode;
   if (!['benchmark', 'screening'].includes(mode)) {
@@ -160,13 +168,13 @@ function calculate(input, runtime = {}) {
       domainResult: result,
       stageOrder: result.stageOrder,
     },
-    warnings: screening ? [{
+    warnings: [...discontinuityWarnings(result), ...(screening ? [{
       code: 'SCREENING_ONLY_NOT_DESIGN_AUTHORITY',
       message: 'AIV assessment result is qualified for screening only; inventory completeness evidence does not itself promote the derived line/case candidate to screening authority, and design authority remains false.',
     }] : [{
       code: 'BENCHMARK_REFERENCE_ONLY',
       message: 'AIV result is running in benchmark mode and does not carry screening authority.',
-    }],
+    }])],
   };
 }
 
