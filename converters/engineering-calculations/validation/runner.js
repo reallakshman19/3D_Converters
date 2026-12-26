@@ -96,7 +96,8 @@ function largestDeviation(cases) {
   return largest;
 }
 
-function summarize(cases) {
+/** Case totals per basis, the shape the validation panel reads (report.summary). */
+export function summarizeValidationCases(cases) {
   const rows = cases.flatMap((item) => item.rows);
   const byBasis = {};
   for (const item of cases) {
@@ -128,7 +129,7 @@ export function runValidationSuite(suite, fixtures, calculate) {
     note: testCase.note ?? '',
     ...runCase(suite.calculationId, testCase, calculate),
   }));
-  const summary = summarize(cases);
+  const summary = summarizeValidationCases(cases);
   return {
     reportVersion: VALIDATION_REPORT_VERSION,
     calculationId: suite.calculationId,

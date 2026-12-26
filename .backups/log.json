@@ -1,5 +1,5 @@
 {
-  "lastId": 1730,
+  "lastId": 1734,
   "entries": [
     {
       "id": 1,
@@ -12320,6 +12320,34 @@
       "file": "tabs/vibration-aiv-qualification-tab.js",
       "context": "pass a changed facility handoff into the kept AIV workspace (PR 567 review)",
       "backupFile": "1726_tabs_vibration_aiv_qualification_tab_js.bak"
+    },
+    {
+      "id": 1731,
+      "timestamp": "2026-12-26 04:51:12",
+      "file": "converters/engineering-calculations/validation/runner.js",
+      "context": "R10.13.17 AIV validation report crash: summary.byBasis missing",
+      "backupFile": "1731_converters_engineering_calculations_validation_runner_js.bak"
+    },
+    {
+      "id": 1732,
+      "timestamp": "2026-12-26 04:51:12",
+      "file": "tabs/vibration-aiv-d23-validation.js",
+      "context": "R10.13.17 AIV validation report crash: summary.byBasis missing",
+      "backupFile": "1732_tabs_vibration_aiv_d23_validation_js.bak"
+    },
+    {
+      "id": 1733,
+      "timestamp": "2026-12-26 04:51:12",
+      "file": "tabs/engineering-calculation-validation-view.js",
+      "context": "R10.13.17 AIV validation report crash: summary.byBasis missing",
+      "backupFile": "1733_tabs_engineering_calculation_validation_view_js.bak"
+    },
+    {
+      "id": 1734,
+      "timestamp": "2026-12-26 04:54:16",
+      "file": "tests/r10-6-aiv-validation-panel.test.mjs",
+      "context": "R10.13.17: AIV report summary now has the runner's per-basis totals",
+      "backupFile": "1734_tests_r10_6_aiv_validation_panel_test_mjs.bak"
     }
   ]
 }
