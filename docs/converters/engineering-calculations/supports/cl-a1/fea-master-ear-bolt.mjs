@@ -82,7 +82,7 @@ export function boltLimit(r,bolt){
 function boltNotes(r,bolt,holeDiameter,lim){
  const notes=[];
  if(Number.isFinite(holeDiameter)&&!(holeDiameter>bolt.size))notes.push(['boltFit',`The drawing bolt M${bolt.size} for NPS ${r.nps} does not pass the ${holeDiameter} mm hole; check drawing -0022`]);
- if(lim?.limited)notes.push(['boltLimited',`NPS ${r.nps}: the bolt force is capped at 225 MPa in the drawing M${bolt.size} (${lim.perBolt} N per bolt, torque ${lim.torque} N·m), as torque calc 0014 does for DN300 (note B52)`]);
+ if(lim?.limited)notes.push(['boltLimited',`NPS ${r.nps}: the bolt force is capped at 225 MPa in the drawing M${bolt.size} (${lim.perBolt} N per bolt, torque ${lim.torque} N·m), as torque calc 0014 does for its DN300 column (note B52)`]);
  if(lim?.limited&&lim.status==='FAIL')notes.push(['stripStress',`NPS ${r.nps} FAILS: at the 225 MPa bolt limit the clamp strip stress is ${lim.stripStress} MPa, below the 1.5 MPa that torque calc 0014 needs (rows 21 and 34); the clamp carries ${Math.round(lim.capacityFraction*100)} % of 0014's allowable friction load`]);
  return notes;
 }
