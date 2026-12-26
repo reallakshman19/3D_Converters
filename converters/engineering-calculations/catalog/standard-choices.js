@@ -16,7 +16,12 @@ const routes = [...new Set(factors.E.records.map((row) => row.manufacturingRoute
 
 const MILL_TOLERANCE = choices(MILL_TOLERANCE_SOURCE, [option(Object.freeze({ basis: 'percent', value: 12.5 }), '12.5 % (ASTM A106, A53, A333)')], true);
 
+const BLAST_CD_SOURCE = 'DNVGL-RP-D101 (July 2017) 3.11.2.5, which follows API RP 2FB';
+
 const STANDARD_CHOICES = Object.freeze({
+  'HAZARD.BLAST.SCREENING': Object.freeze({
+    dragCoefficient: choices(BLAST_CD_SOURCE, [option(1, '1.0 for piping (DNVGL-RP-D101 3.11.2.5, API RP 2FB)')], true),
+  }),
   'VIB.SLUG.TIME_HISTORY': Object.freeze({
     elbowAngleDeg: choices('ASME B16.9 factory-made 45 and 90 degree elbows and 180 degree returns', [option(45, '45 degrees'), option(90, '90 degrees'), option(180, '180 degrees (return)')], true),
   }),
