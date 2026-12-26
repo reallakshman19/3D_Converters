@@ -21,5 +21,11 @@ Owner, Dec 26: "when you can remove 'qualified', 'screen only' etc". Display cha
 ## Open technical point
 `PIPE.B313.MATERIAL_DESIGN` has no declared mode, so it runs in strict, as the page's default did before. Strict refuses the material table rows (their status is screening), so the table lookup on that page only works with typed factors. Before this change a user could pick "screening" in the hidden Run Mode menu. Whether that calc should declare screening is left to the owner.
 
+## Review fixes (coordinator, Dec 26)
+- `tabs/vibration-aiv-qualification-tab.js` line 36 (and docs/ copy) had an unescaped apostrophe in a single-quoted string ("the facility's AIV check"), so the module did not parse and the AIV page would not open. Reworded to "do not cover the AIV check for the facility". `node --input-type=module --check` now exits 0 on both copies.
+- New `tests/console-modules-syntax.test.mjs`: walks every module the calculations console can load (the AIV and FIT workspaces it imports on demand included) and syntax-checks each one in tabs/ and docs/. It fails on the old head with the two SyntaxError lines and passes now.
+- The B31.3 thickness and material design pages get a plain note on where the picker factors come from: the app's own table for six materials (the owner's screening values); S compared with ASME B31.3-2022 Table A-1, within 1.2 %; the B31.3 extract on file (Table A-1/A-1M and para 302.3.2 only) has no E, W or Y tables, so those have not been checked against the Code. Consistent with the B31.3 suite's scope note. The mode for the material design page waits for the owner.
+- Engineering test set after the fixes: 2,671 tests, 2,661 pass, the same 7 environment-only failures as main, 3 skipped.
+
 ## Highest risk
 A page or test elsewhere that reads the removed labels. Searched tabs/ and tests/ for each removed string.

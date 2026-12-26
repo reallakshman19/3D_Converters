@@ -12,11 +12,16 @@ export function effectiveQualificationMode(definition) {
 // Limits that change how a result may be used, in plain words, shown above the inputs.
 // Written from each adapter's own ui.warning; notes that only named the status or the source are
 // left out (the source is on the Basis tab).
+const B313_FACTOR_NOTE = 'S, E, W and Y from the B31.3 material picker come from this app\'s own table for six materials, which holds the owner\'s screening values. S was compared with ASME B31.3-2022 Table A-1 and is within 1.2 %. The B31.3 extract on file has no E, W or Y tables, so those three have not been checked against the Code; confirm them before use.';
+
 const LIMIT_NOTES = Object.freeze({
   'PIPE.THERMOWELL.SCOPE': 'This checks the PTC 19.3 TW geometry scope only. The frequency, stress and pressure checks are not run here.',
   'PIPE.THERMOWELL.STRESS': 'You enter the PTC 19.3 TW factors and limits yourself; none are filled in for you.',
   'VIB.SBC.SMALL_BORE': 'Covers small-bore connection Types 1 to 4 (EI AVIFF 2nd Ed. T3). A FIT likelihood of failure on its own is not accepted.',
   'VIB.AIV.ACOUSTIC': 'The line and case result is a candidate only, even when every welded discontinuity on the line is entered.',
+  // R10.15 review: where the B31.3 factors come from, checked against the sources package (Table A-1/A-1M extract only).
+  'PIPE.B313.MATERIAL_DESIGN': B313_FACTOR_NOTE,
+  'PIPE.B313.THICKNESS': B313_FACTOR_NOTE,
 });
 
 export function plainLimitNote(definition) {

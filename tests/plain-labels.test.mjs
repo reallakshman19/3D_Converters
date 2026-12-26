@@ -77,3 +77,12 @@ test('registry states are unchanged: nothing is promoted and nothing reads as co
   assert.equal(blast.ui.requiredQualificationMode, 'screening');
   for (const definition of definitions) assert.notEqual(definition.authority?.codeCompliance, true, definition.id);
 });
+
+test('the B31.3 pages say where the picker factors come from and that E, W and Y are unchecked', () => {
+  for (const id of ['PIPE.B313.MATERIAL_DESIGN', 'PIPE.B313.THICKNESS']) {
+    const note = plainLimitNote(byId(id));
+    assert.match(note, /owner's screening values/u);
+    assert.match(note, /ASME B31\.3-2022 Table A-1 and is within 1\.2 %/u);
+    assert.match(note, /no E, W or Y tables, so those three have not been checked against the Code; confirm them before use/u);
+  }
+});
