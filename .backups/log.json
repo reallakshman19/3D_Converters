@@ -1,5 +1,5 @@
 {
-  "lastId": 1724,
+  "lastId": 1728,
   "entries": [
     {
       "id": 1,
@@ -12278,6 +12278,34 @@
       "file": "scripts/ci/eng-calc-extra-test-files.txt",
       "context": "PR-R aiv no placeholder source data: ask for blank flow, pressures, temperature, MW, distance, units and sonic state",
       "backupFile": "1724_scripts_ci_eng_calc_extra_test_files_txt.bak"
+    },
+    {
+      "id": 1725,
+      "timestamp": "2026-12-26 04:26:32",
+      "file": "converters/engineering-calculations/supports/cl-a1/empirical-view.mjs",
+      "context": "CL-A1 Design tab bolt source, FEA cap note and drawing torque check (R10.14, R10.13.5, R10.13.8)",
+      "backupFile": "1725_converters_engineering_calculations_supports_cl_a1_empirical_view_mjs.bak"
+    },
+    {
+      "id": 1726,
+      "timestamp": "2026-12-26 04:26:32",
+      "file": "converters/engineering-calculations/supports/cl-a1/workspace.mjs",
+      "context": "CL-A1 Design tab bolt source, FEA cap note and drawing torque check (R10.14, R10.13.5, R10.13.8)",
+      "backupFile": "1726_converters_engineering_calculations_supports_cl_a1_workspace_mjs.bak"
+    },
+    {
+      "id": 1727,
+      "timestamp": "2026-12-26 04:26:32",
+      "file": "converters/engineering-calculations/supports/cl-a1/fea-master-ear-bolt.mjs",
+      "context": "CL-A1 Design tab bolt source, FEA cap note and drawing torque check (R10.14, R10.13.5, R10.13.8)",
+      "backupFile": "1727_converters_engineering_calculations_supports_cl_a1_fea_master_ear_bolt_mjs.bak"
+    },
+    {
+      "id": 1728,
+      "timestamp": "2026-12-26 04:26:50",
+      "file": "converters/engineering-calculations/supports/cl-a1/linked-inputs.mjs",
+      "context": "label 0014's own bolt as comparison only (R10.14)",
+      "backupFile": "1728_converters_engineering_calculations_supports_cl_a1_linked_inputs_mjs.bak"
     }
   ]
 }
