@@ -1,5 +1,5 @@
 {
-  "lastId": 1785,
+  "lastId": 1787,
   "entries": [
     {
       "id": 1,
@@ -12705,6 +12705,20 @@
       "file": "agents/PR_R_cl-a1-gusset-basis_workreport.md",
       "context": "rename",
       "backupFile": "1759_agents_PR_R_cl_a1_gusset_basis_workreport_md.bak"
+    },
+    {
+      "id": 1786,
+      "timestamp": "2026-12-26 06:19:57",
+      "file": "tests/browser/vibration-roadmap-interaction.html",
+      "context": "Add node:crypto import map matching index.html so the roadmap controller loads in the test page",
+      "backupFile": "1786_tests_browser_vibration_roadmap_interaction_html.bak"
+    },
+    {
+      "id": 1787,
+      "timestamp": "2026-12-26 06:19:57",
+      "file": "tests/browser/vibration-roadmap-viewport-audit.html",
+      "context": "Add node:crypto import map matching index.html so the roadmap controller loads in the test page",
+      "backupFile": "1787_tests_browser_vibration_roadmap_viewport_audit_html.bak"
     }
   ]
 }
