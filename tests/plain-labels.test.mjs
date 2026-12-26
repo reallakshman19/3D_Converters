@@ -112,3 +112,46 @@ test('B31.3 material design: a picked material with no typed factors calculates 
   assert.equal(strict.ok, false);
   assert.equal(strict.errors[0].code, 'B313_FACTOR_DATA_INCOMPLETE');
 });
+
+test('R10.15b: shown limitation lines use plain words, keep real limits and leave the registry text alone', async () => {
+  const { DEFAULT_ENGINEERING_CALCULATION_DEFINITIONS } = await import('../converters/engineering-calculations/default-registry.js');
+  const { plainLimitation, plainLimitations } = await import('../tabs/engineering-console-plain-limits.js');
+  for (const definition of DEFAULT_ENGINEERING_CALCULATION_DEFINITIONS) {
+    for (const line of plainLimitations(definition.applicability?.limitations)) {
+      assert.doesNotMatch(line.replace(/qualified-pressure/giu, ''), /authorit|qualif|screening only|designAuthority|governed|fail-closed|benchmark-only/iu, `${definition.id}: ${line}`);
+    }
+  }
+  assert.equal(plainLimitation('Screening only; designAuthority=false.'), null);
+  assert.match(plainLimitation('Outside diameter 219.1 mm < Dext < 273 mm remains excluded and fail-closed.'), /between 219\.1 mm and 273 mm are excluded/u);
+  assert.match(plainLimitation('Liquid valve closure applies only for Tclose <= 30 s and Lup <= 100 m.'), /Tclose <= 30 s/u);
+  const fit = DEFAULT_ENGINEERING_CALCULATION_DEFINITIONS.find((d) => d.id === 'VIB.FIV.FLOW_TURBULENCE');
+  assert.ok(fit.applicability.limitations.some((line) => /designAuthority=false/u.test(line)), 'registry text is unchanged');
+});
+
+test('R10.13.11: a unit label with nested brackets drops the dimensionless note', async () => {
+  const { fieldQuantityNote } = await import('../tabs/engineering-console-plain-labels.js');
+  assert.equal(fieldQuantityNote({ quantity: 'dimensionless', label: 'Universal gas constant R (J/(kmol K))' }), '');
+  assert.equal(fieldQuantityNote({ quantity: 'dimensionless', label: 'Drag coefficient Cd' }), 'dimensionless');
+  assert.equal(fieldQuantityNote({ quantity: 'pressure', label: 'Drag pressure' }), 'pressure');
+});
+
+test('R10.13.14: a discipline filter that leaves out the open calculation says so and keeps it open', () => {
+  const blast = byId('HAZARD.BLAST.SCREENING');
+  const other = families.find((family) => family.id !== blast.family);
+  const html = renderEngineeringCalculationConsoleHtml({ definitions, families, definition: blast, state: { ...stateFor(blast), selectedCategory: other.id } });
+  assert.match(html, /data-filter-note/u);
+  assert.match(html, /stays open with what you entered/u);
+  const all = renderEngineeringCalculationConsoleHtml({ definitions, families, definition: blast, state: stateFor(blast) });
+  assert.doesNotMatch(all, /data-filter-note/u);
+});
+
+test('R10.13.12/13: result rows are rounded for display and get a label and unit from the key', async () => {
+  const { displayNumber, outputLabelAndUnit } = await import('../tabs/engineering-console-output-format.js');
+  assert.equal(displayNumber(0.07500000000000001), 0.075);
+  assert.equal(displayNumber(137.89514586336722), 137.895);
+  assert.equal(displayNumber(4), 4);
+  assert.deepEqual(outputLabelAndUnit('allowableStressMPa', null), { label: 'Allowable stress', unit: 'MPa' });
+  assert.deepEqual(outputLabelAndUnit('qualityFactorE', null), { label: 'Quality factor E', unit: '' });
+  assert.deepEqual(outputLabelAndUnit('lineLoadKnPerM', { label: 'Line load (kN/m)', canonicalUnit: 'dimensionless' }), { label: 'Line load', unit: 'kN/m' });
+  assert.deepEqual(outputLabelAndUnit('dragPressureBar', { label: 'Drag pressure used', canonicalUnit: 'bar' }), { label: 'Drag pressure used', unit: 'bar' });
+});

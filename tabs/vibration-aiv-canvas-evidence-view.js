@@ -31,6 +31,6 @@ export function renderAivCanvasInventoryEvidenceHtml(state = {}) {
   const className = verified ? 'is-qualified' : 'is-warning';
   return `<div class="aivq-banner ${className}" data-aiv-canvas-inventory-evidence="true" role="status">
     <strong>Welded-discontinuity inventory · ${esc(status)}</strong>
-    <span>Current-revision attestations: ${esc(attestations)}. This is completeness evidence only. AIV line/case screening authority remains NOT_AUTHORIZED and design authority remains false.</span>
+    <span>Current-revision attestations: ${esc(attestations)}. This shows whether the inventory is complete; it does not make the line and case summary final.</span>
   </div>`;
 }

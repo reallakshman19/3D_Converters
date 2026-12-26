@@ -51,7 +51,7 @@ function renderSources(report) {
   for (const item of report.cases) counts[item.sourceId] = (counts[item.sourceId] ?? 0) + 1;
   return report.sources.map((source) => {
     const link = source.url ? ` <a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">Open source</a>` : '';
-    return `<li><strong>${esc(source.label)}</strong> <small>(${counts[source.id] ?? 0} cases)</small><br><span>${esc(source.detail || '')}</span>${link}</li>`;
+    return `<li><strong>${esc(source.label)}</strong> <small>(${counts[source.id] ?? 0} ${(counts[source.id] ?? 0) === 1 ? 'case' : 'cases'})</small><br><span>${esc(source.detail || '')}</span>${link}</li>`;
   }).join('');
 }
 

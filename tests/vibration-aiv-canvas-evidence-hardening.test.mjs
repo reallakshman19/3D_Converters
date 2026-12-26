@@ -45,7 +45,8 @@ test('canvas inventory evidence distinguishes current verification from attestat
   const html = renderAivCanvasInventoryEvidenceHtml(current);
   assert.match(html, /VERIFIED_COMPLETE/u);
   assert.match(html, /Current-revision attestations: 1/u);
-  assert.match(html, /line\/case screening authority remains NOT_AUTHORIZED/u);
+  assert.match(html, /does not make the line and case summary final/u);
+  assert.doesNotMatch(html, /NOT_AUTHORIZED|design authority/u);
   const stale = { ...current, inputRevision: 5 };
   assert.match(renderAivCanvasInventoryEvidenceHtml(stale), /NOT_CURRENT · RUN SCREENING/u);
 });

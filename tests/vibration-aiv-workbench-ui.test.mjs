@@ -84,10 +84,11 @@ test('AIV workbench presents bounded screening authority before secondary qualif
   assert.match(html, /The line and case result is a candidate only/);
   assert.match(html, /data-aiv-file="eit"/);
   assert.match(html, /Import EI \.eit/);
-  assert.match(html, /Qualification evidence & method trace/);
+  assert.match(html, /Method trace and sources/);
+  assert.doesNotMatch(html, /permanent authority boundaries/);
   assert.doesNotMatch(html, /TABLE\/IMPORT MODE ACTIVE/);
   assert.ok(html.indexOf('Start an AIV assessment') < html.indexOf('AIV result scopes'));
-  assert.ok(html.indexOf('AIV result scopes') < html.indexOf('Qualification evidence'));
+  assert.ok(html.indexOf('AIV result scopes') < html.indexOf('Method trace and sources'));
 });
 
 test('mock flare entry point is wired and EIT export remains fail-closed until screening succeeds', () => {

@@ -78,6 +78,15 @@ function renderConsoleActions(definition, state) {
   return `<div class="engineering-console-actions">${toggleBtn}<details class="engineering-console-advanced-opts"><summary>Run Mode &amp; Export</summary><div class="engineering-console-adv-row"><label>Mode <select class="engineering-console-input" data-console-mode><option value="single" ${state.mode === 'single' ? 'selected' : ''}>Single</option><option value="sandbox" ${state.mode === 'sandbox' ? 'selected' : ''}>Sandbox</option></select></label><button type="button" class="engineering-console-btn" data-action="export-package" ${state.result ? '' : 'disabled'}>Export JSON</button></div></details></div>`;
 }
 
+// R10.13.14: the discipline filter changes the list only, so an open calculation from another discipline stays
+// (its typed data is kept); say so plainly instead of leaving an unrelated calc in view without a word.
+function filterNote(definition, families, state) {
+  const cat = state.selectedCategory || 'ALL';
+  if (cat === 'ALL' || definition.family === cat) return '';
+  const label = families.find((family) => family.id === cat)?.label || cat;
+  return `<div class="engineering-console-banner" data-filter-note>${esc(definition.shortName || definition.name)} is not in ${esc(label)}. It stays open with what you entered; pick a calculation on the left to switch.</div>`;
+}
+
 function renderDefinitionBody(definition, state) {
   if (isClA1Workspace(definition)) return renderClA1Workspace();
   if (isPuA1Workspace(definition)) return renderPuA1Workspace();
@@ -109,5 +118,5 @@ export function renderEngineeringCalculationConsoleHtml({ definitions, families,
   if (state.familyLanding === 'VIB') return renderFamilyLanding(definitions, families, state);
   const categoryBar = renderCategoryFilterBar(families, state.selectedCategory || 'ALL');
   const shellClass = `engineering-console-layout engineering-console-shell ${state.sidebarCollapsed ? 'is-sidebar-collapsed' : ''}`;
-  return `<div class="engineering-console-root"><header class="engineering-console-header"><div><h2>Engineering Calculations</h2><p>Pick a calculation, fill its inputs and press Calculate. Each result lists the limits that apply to it.</p></div>${renderConsoleActions(definition, state)}</header>${categoryBar}<div class="${shellClass}"><aside class="engineering-console-sidebar">${renderCatalog(definitions, families, state)}</aside><main class="engineering-console-main"><section class="engineering-console-definition"><div><h3>${esc(definition.name)}</h3><div class="engineering-console-id">${esc(definition.id)}</div></div><div>${hasValidationReport(definition.id) ? renderValidationHeaderButton(definition) : ''}</div></section>${renderDefinitionBody(definition, state)}</main></div></div>`;
+  return `<div class="engineering-console-root"><header class="engineering-console-header"><div><h2>Engineering Calculations</h2><p>Pick a calculation, fill its inputs and press Calculate. Each result lists the limits that apply to it.</p></div>${renderConsoleActions(definition, state)}</header>${categoryBar}<div class="${shellClass}"><aside class="engineering-console-sidebar">${renderCatalog(definitions, families, state)}</aside><main class="engineering-console-main">${filterNote(definition, families, state)}<section class="engineering-console-definition"><div><h3>${esc(definition.name)}</h3><div class="engineering-console-id">${esc(definition.id)}</div></div><div>${hasValidationReport(definition.id) ? renderValidationHeaderButton(definition) : ''}</div></section>${renderDefinitionBody(definition, state)}</main></div></div>`;
 }

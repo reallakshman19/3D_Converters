@@ -44,7 +44,7 @@ function independentBenchmarkRows() {
 }
 
 function evidenceHtml(state) {
-  return `<details class="aivq-disclosure aivq-evidence-disclosure" data-aiv-disclosure-key="qualification-evidence"><summary><span>Qualification evidence & method trace</span><small>Controlled sources, benchmark vectors, promotion evidence and permanent authority boundaries</small></summary><div class="aivq-disclosure-body">
+  return `<details class="aivq-disclosure aivq-evidence-disclosure" data-aiv-disclosure-key="qualification-evidence"><summary><span>Method trace and sources</span><small>Sources, benchmark cases and what the method does not cover</small></summary><div class="aivq-disclosure-body">
     ${renderAivPromotionReadinessHtml(state)}
     <section class="aivq-card"><h4>Controlled source set</h4><div class="aivq-grid">
       <div><small>Qualification issue</small><strong>#441</strong></div>
