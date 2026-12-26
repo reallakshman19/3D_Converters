@@ -1,5 +1,5 @@
 {
-  "lastId": 1805,
+  "lastId": 1807,
   "entries": [
     {
       "id": 1,
@@ -12792,55 +12792,69 @@
     },
     {
       "id": 1798,
+      "timestamp": "2026-12-26 06:19:57",
+      "file": "tests/browser/vibration-roadmap-interaction.html",
+      "context": "Add node:crypto import map matching index.html so the roadmap controller loads in the test page",
+      "backupFile": "1786_tests_browser_vibration_roadmap_interaction_html.bak"
+    },
+    {
+      "id": 1799,
+      "timestamp": "2026-12-26 06:19:57",
+      "file": "tests/browser/vibration-roadmap-viewport-audit.html",
+      "context": "Add node:crypto import map matching index.html so the roadmap controller loads in the test page",
+      "backupFile": "1787_tests_browser_vibration_roadmap_viewport_audit_html.bak"
+    },
+    {
+      "id": 1800,
       "timestamp": "2026-12-26 07:04:00",
       "file": "converters/engineering-calculations/validation/analysis-formatter.js",
       "context": "R10.13 second pass: API 610 step label",
       "backupFile": "1798_converters_engineering_calculations_validation_analysis_formatter_js.bak"
     },
     {
-      "id": 1799,
+      "id": 1801,
       "timestamp": "2026-12-26 07:04:29",
       "file": "tests/api610-annex-f.test.mjs",
       "context": "R10.13 second pass: API 610 step label test",
       "backupFile": "1799_tests_api610_annex_f_test_mjs.bak"
     },
     {
-      "id": 1800,
+      "id": 1802,
       "timestamp": "2026-12-26 07:04:47",
       "file": "converters/engineering-calculations/supports/cl-a1/empirical-view.mjs",
       "context": "R10.13.13 CL-A1 grip labels",
       "backupFile": "1800_converters_engineering_calculations_supports_cl_a1_empirical_view_mjs.bak"
     },
     {
-      "id": 1801,
+      "id": 1803,
       "timestamp": "2026-12-26 07:08:36",
       "file": "tabs/vibration-aiv-readiness-view.js",
       "context": "R10.15b leftover status words",
       "backupFile": "1801_tabs_vibration_aiv_readiness_view_js.bak"
     },
     {
-      "id": 1802,
+      "id": 1804,
       "timestamp": "2026-12-26 07:08:36",
       "file": "tabs/vibration-aiv-unified-canvas-author-view.js",
       "context": "R10.15b leftover status words",
       "backupFile": "1802_tabs_vibration_aiv_unified_canvas_author_view_js.bak"
     },
     {
-      "id": 1803,
+      "id": 1805,
       "timestamp": "2026-12-26 07:08:36",
       "file": "tabs/vibration-aiv-screening-request.js",
       "context": "R10.15b leftover status words",
       "backupFile": "1803_tabs_vibration_aiv_screening_request_js.bak"
     },
     {
-      "id": 1804,
+      "id": 1806,
       "timestamp": "2026-12-26 07:08:36",
       "file": "converters/engineering-calculations/adapters/vibration-fit.js",
       "context": "R10.15b leftover status words",
       "backupFile": "1804_converters_engineering_calculations_adapters_vibration_fit_js.bak"
     },
     {
-      "id": 1805,
+      "id": 1807,
       "timestamp": "2026-12-26 07:08:36",
       "file": "converters/engineering-calculations/adapters/vibration-aiv.js",
       "context": "R10.15b leftover status words",
