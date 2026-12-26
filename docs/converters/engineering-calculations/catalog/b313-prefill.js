@@ -4,6 +4,7 @@
 // material; pressure, allowances and temperature basis stay the user's inputs.
 import { listPipeSizes, listB313Materials, lookupPipeDimensions, resolveB313UiPrefill } from './pipe-catalog.js';
 import { MILL_TOLERANCE_SOURCE, addFieldSources } from './basis-prefill.js';
+import { listB3132022StressMaterials, lookupB3132022AllowableStress } from '../../b313-material-factors/b313-2022-allowable-stress.js';
 
 export const B313_PREFILL_CALC_IDS = Object.freeze(['PIPE.B313.THICKNESS', 'PIPE.B313.MATERIAL_DESIGN']);
 
@@ -24,6 +25,11 @@ export function listB313PrefillSelectors(calculationId) {
       materials: listB313Materials(),
       roleSelect: false,
     },
+    ...(isThickness ? [{
+      key: 'b313Stress2022',
+      label: 'ASME B31.3-2022 Table A-1M allowable stress (fills S only; E, W and Y stay yours to enter)',
+      stressMaterials: listB3132022StressMaterials(),
+    }] : []),
   ];
 }
 
@@ -50,6 +56,18 @@ function materialPatch(calculationId, mat) {
   return { values, inputUnits, fieldSources, note: `${mat.specGrade} (${mat.manufacturingRoute}) at ${mat.temperatureC} °C (S = ${mat.allowableStressMPa} MPa)` };
 }
 
+// S alone, from a printed 2022 column. E, W and Y are not in that table, so they are left as they are.
+function stressPatch(calculationId, stressMaterialId, stressTemperatureC) {
+  if (calculationId !== 'PIPE.B313.THICKNESS') return { ok: false, message: 'The 2022 stress table fills the thickness calc only.' };
+  const hit = lookupB3132022AllowableStress(stressMaterialId, stressTemperatureC);
+  if (!hit.ok) return hit;
+  const values = { allowableStress: hit.allowableStressMPa };
+  const fieldSources = { allowableStress: `${hit.source}; ${hit.basis}` };
+  const cautions = hit.notes.filter(Boolean).join(' ');
+  const note = `${hit.label} at ${hit.columnLabel}: S = ${hit.allowableStressMPa} MPa (B31.3-2022). E, W and Y not filled.${cautions ? ` ${cautions}` : ''}`;
+  return { ok: true, values, inputUnits: { allowableStress: 'MPa' }, fieldSources, note };
+}
+
 function merge(patches) {
   const out = { values: {}, inputUnits: {}, fieldSources: {} };
   for (const p of patches) {
@@ -60,8 +78,13 @@ function merge(patches) {
   return out;
 }
 
-export function resolveB313Prefill(calculationId, { nps, schedule, materialId, temperatureC, manufacturingRoute = 'SEAMLESS' } = {}) {
+export function resolveB313Prefill(calculationId, { nps, schedule, materialId, temperatureC, manufacturingRoute = 'SEAMLESS', stressMaterialId, stressTemperatureC } = {}) {
   const patches = [];
+  if (stressMaterialId) {
+    const stress = stressPatch(calculationId, stressMaterialId, stressTemperatureC);
+    if (!stress.ok) return { ok: false, message: stress.message };
+    patches.push(stress);
+  }
   if (nps && schedule) {
     const dim = lookupPipeDimensions(nps, schedule);
     if (!dim) return { ok: false, message: `Pipe NPS ${nps} Sch ${schedule} not found in the B36.10M/B36.19M table.` };

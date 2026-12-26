@@ -10,6 +10,7 @@ import { renderBoltThreadControl } from './engineering-console-bolt-control.js';
 import { renderFlangeBoltingControl } from './engineering-console-flange-bolting-control.js';
 import { ensureModulusImportRestored, renderModulusControl } from './engineering-console-modulus-control.js';
 import { renderWeightComponentControl } from './engineering-console-weight-control.js';
+import { renderB313StressControl } from './engineering-console-b313-stress-control.js';
 
 const CATEGORY_ORDER = Object.freeze(['ALL', 'PIPE', 'RELIEF', 'EQUIP', 'FLANGE', 'VIB', 'HAZARD', 'SUPPORT', 'ESTIMATION']);
 const CATEGORY_SHORT = Object.freeze({
@@ -104,6 +105,7 @@ function renderSelectorGroup(sel, state) {
   if (sel.key === 'boltThread') return renderBoltThreadControl(sel, state);
   if (sel.key === 'flangeBolting') return renderFlangeBoltingControl(sel, state);
   if (sel.key === 'weightComponent') return renderWeightComponentControl(sel);
+  if (sel.key === 'b313Stress2022') return renderB313StressControl(sel, state);
   if (sel.sizes) return sizeScheduleControls(sel.key, sel.label, sel.sizes);
   if (sel.materials) return materialTempControl(sel, state);
   return genericOptionControl(sel);
