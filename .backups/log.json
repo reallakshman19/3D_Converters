@@ -1,5 +1,5 @@
 {
-  "lastId": 1785,
+  "lastId": 1793,
   "entries": [
     {
       "id": 1,
@@ -12705,6 +12705,62 @@
       "file": "agents/PR_R_cl-a1-gusset-basis_workreport.md",
       "context": "rename",
       "backupFile": "1759_agents_PR_R_cl_a1_gusset_basis_workreport_md.bak"
+    },
+    {
+      "id": 1786,
+      "timestamp": "2026-12-26 05:59:51",
+      "file": "converters/engineering-calculations/adapters/equipment-api610.js",
+      "context": "R10.16 API 610 Annex F optional check and text corrections",
+      "backupFile": "1754_converters_engineering_calculations_adapters_equipment_api610_js.bak"
+    },
+    {
+      "id": 1787,
+      "timestamp": "2026-12-26 05:59:51",
+      "file": "converters/engineering-calculations/equipment/api610.js",
+      "context": "R10.16 API 610 Annex F optional check and text corrections",
+      "backupFile": "1755_converters_engineering_calculations_equipment_api610_js.bak"
+    },
+    {
+      "id": 1788,
+      "timestamp": "2026-12-26 05:59:51",
+      "file": "converters/engineering-calculations/equipment/API610_BASIS.md",
+      "context": "R10.16 API 610 Annex F optional check and text corrections",
+      "backupFile": "1756_converters_engineering_calculations_equipment_API610_BASIS_md.bak"
+    },
+    {
+      "id": 1789,
+      "timestamp": "2026-12-26 06:00:45",
+      "file": "tests/equipment-api610-registry.test.mjs",
+      "context": "R10.16 in-line axes from Figure 21; clause 6.5 warning",
+      "backupFile": "1757_tests_equipment_api610_registry_test_mjs.bak"
+    },
+    {
+      "id": 1790,
+      "timestamp": "2026-12-26 06:04:42",
+      "file": "agents/PR_R_api610-annex-f_workreport.md",
+      "context": "rename",
+      "backupFile": "1758_agents_PR_R_api610_annex_f_workreport_md.bak"
+    },
+    {
+      "id": 1791,
+      "timestamp": "2026-12-26 06:10:15",
+      "file": "converters/engineering-calculations/adapters/equipment-api610.js",
+      "context": "PR 573 review: Annex F governs the headline above multiplier 1",
+      "backupFile": "1759_converters_engineering_calculations_adapters_equipment_api610_js.bak"
+    },
+    {
+      "id": 1792,
+      "timestamp": "2026-12-26 06:10:41",
+      "file": "tests/api610-annex-f.test.mjs",
+      "context": "PR 573 review tests",
+      "backupFile": "1760_tests_api610_annex_f_test_mjs.bak"
+    },
+    {
+      "id": 1793,
+      "timestamp": "2026-12-26 06:12:14",
+      "file": "converters/engineering-calculations/equipment/API610_BASIS.md",
+      "context": "verdict rule",
+      "backupFile": "1761_converters_engineering_calculations_equipment_API610_BASIS_md.bak"
     }
   ]
 }
