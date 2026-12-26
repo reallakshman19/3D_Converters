@@ -152,7 +152,9 @@ function enrichAssessment(db, table, row, rowIndex, element, trace, unresolved) 
     setBlank(table, row, rowIndex, 'Material', materialLabel(material), trace, meta);
     setBlank(table, row, rowIndex, 'Duplex State', material.IsDuplex, trace, meta);
   }
-  if (!mainDim) unresolved.push({ tableKind: table.kind, rowIndex, code: 'MAIN_GEOMETRY_NOT_RESOLVED' });
+  // Only a row that still has no main OD or wall counts; a row whose own values cover it is resolved.
+  const hasOwnMain = tableValue(table, row, 'Main Outside Diameter') && tableValue(table, row, 'Main Wall Thickness');
+  if (!mainDim && !hasOwnMain) unresolved.push({ tableKind: table.kind, rowIndex, code: 'MAIN_GEOMETRY_NOT_RESOLVED' });
 }
 function enrichSource(db, table, row, rowIndex, element, trace) {
   if (tableValue(table, row, 'Source Device Type')) return;

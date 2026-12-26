@@ -103,3 +103,26 @@ test('explicit project values remain authoritative over master enrichment', () =
   assert.equal(value(result.tables.assessments, 0, 'Main Outside Diameter'), '999');
   assert.equal(result.resolutions.some((item) => item.column === 'Main Outside Diameter'), false);
 });
+
+// R10.13.4: a row whose own main OD and wall are entered is not counted as unresolved geometry.
+const noMasterSizeTopology = { elements: [
+  topology.elements[0],
+  { ...topology.elements[1], dnInMm: 300 },
+] };
+function assessmentTables(values) {
+  return { ...tables(), assessments: table('assessments', assessmentHeader, [row(assessmentHeader, { 'Assessment Canonical ID': 'TEE-1', ...values })]) };
+}
+
+test('main geometry the row already holds is not counted as unresolved', () => {
+  const db = parseAivMasterDatabase(packageTexts(), verification());
+  const result = resolveAivTablesFromMasterDb({ tables: assessmentTables({ 'Main Outside Diameter': '323.9', 'Main Wall Thickness': '9.53' }), topology: noMasterSizeTopology, masterDb: db });
+  assert.equal(result.unresolved.length, 0);
+});
+
+test('main geometry still blank after master lookup is counted as unresolved', () => {
+  const db = parseAivMasterDatabase(packageTexts(), verification());
+  for (const values of [{}, { 'Main Outside Diameter': '323.9' }]) {
+    const result = resolveAivTablesFromMasterDb({ tables: assessmentTables(values), topology: noMasterSizeTopology, masterDb: db });
+    assert.deepEqual(result.unresolved.map((item) => item.code), ['MAIN_GEOMETRY_NOT_RESOLVED']);
+  }
+});
