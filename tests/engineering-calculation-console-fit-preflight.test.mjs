@@ -67,27 +67,26 @@ test('VIB family shows FIT production, AIV, surge, SBC, slug, cavitation, mechan
   const state = { ...baseState(), selectedId: null, familyLanding: 'VIB' };
   const html = renderEngineeringCalculationConsoleHtml({ definitions, families, definition: fit, state });
   assert.match(html, /Vibration &amp; Dynamic Screening/u);
-  assert.match(html, /8 mechanisms · 0 blocked/u);
+  assert.match(html, /8 mechanisms</u);
   assert.match(html, /Flow-Induced Vibration Screening/u);
-  assert.match(html, />PRODUCTION</u);
-  assert.match(html, /Programme #429/u);
-  assert.match(html, /Screening authority: BOUNDED/u);
   assert.match(html, /Acoustic-Induced Vibration/u);
-  assert.match(html, />SCREENING</u);
-  assert.match(html, /8 mechanisms currently carry registered SCREENING authority/u);
+  // R10.15 (owner, Dec 26): no status pills or authority labels on the landing; one plain limit instead.
+  assert.doesNotMatch(html, />(?:PRODUCTION|SCREENING|BENCHMARK_ONLY|IMPLEMENTED)</u);
+  assert.doesNotMatch(html, /Screening authority|Design authority|Programme #/u);
+  assert.match(html, /No result here is a design approval or a complete vibration integrity assessment/u);
   const landingGrid = html.split('<div class="engineering-vibration-grid">')[1] ?? '';
   assert.equal((landingGrid.match(/>(?:BLOCKED|RESERVED)</gu) ?? []).length, 0);
   assert.match(html, /Open FIT workspace/u);
-  assert.match(html, /Open AIV qualification workspace/u);
+  assert.match(html, /Open AIV workspace/u);
 });
 
 test('selecting FIT renders production bounded-screening table workspace', () => {
   const html = renderEngineeringCalculationConsoleHtml({
     definitions, families, definition: fit, state: baseState(fit),
   });
-  assert.match(html, /TABLE WORKSPACE/u);
-  assert.match(html, /PRODUCTION/u);
-  assert.match(html, /BOUNDED SCREENING/u);
+  // R10.15: the FIT header shows no workspace or status pills; the registry still holds the bounded screening authority.
+  assert.doesNotMatch(html, /TABLE WORKSPACE|BOUNDED SCREENING|engineering-console-pill/u);
+  assert.equal(fit.authority.screeningAuthority, 'AUTHORIZED_BOUNDED');
   assert.match(html, /data-fit-workspace-host/u);
   assert.doesNotMatch(html, /data-action="calculate"/u);
   assert.doesNotMatch(html, /data-action="add-current-batch"/u);
@@ -102,8 +101,7 @@ test('AIV remains a separate executable SCREENING qualification workspace', () =
   const html = renderEngineeringCalculationConsoleHtml({
     definitions, families, definition: aiv, state: baseState(aiv),
   });
-  assert.match(html, /QUALIFICATION WORKSPACE/u);
-  assert.match(html, /SCREENING/u);
+  assert.doesNotMatch(html, /QUALIFICATION WORKSPACE|engineering-console-pill/u);
   assert.match(html, /data-aiv-qualification-host/u);
 });
 

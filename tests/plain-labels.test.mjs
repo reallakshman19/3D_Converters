@@ -1,0 +1,114 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { DEFAULT_ENGINEERING_CALCULATION_DEFINITIONS as definitions } from '../converters/engineering-calculations/default-registry.js';
+import { canExecuteEngineeringCalculation, createEngineeringConsoleDraft, isEngineeringCalculationExecutable } from '../tabs/engineering-calculation-console-model.js';
+import { renderEngineeringCalculationConsoleHtml } from '../tabs/engineering-calculation-console-view.js';
+import { renderBasis, renderResults } from '../tabs/engineering-calculation-console-sections.js';
+import { basisCheckSentence, effectiveQualificationMode, plainLimitNote } from '../tabs/engineering-console-plain-labels.js';
+
+// R10.15 (owner, Dec 26: "when you can remove 'qualified', 'screen only' etc"). Display only:
+// no status pills or run-mode choice on the pages; the registry states stay as they were.
+
+const byId = (id) => definitions.find((d) => d.id === id);
+const families = [...new Set(definitions.map((d) => d.family))].map((id) => ({ id, label: id, count: definitions.filter((d) => d.family === id).length }));
+const stateFor = (definition) => ({
+  selectedFamily: definition.family, selectedId: definition.id, selectedCategory: 'ALL', familyLanding: null,
+  draft: createEngineeringConsoleDraft(definition), mode: 'single', qualificationMode: 'strict', activeView: 'results',
+  editorErrors: [], validation: null, resolution: null, result: null, batchText: '[]', validationEntry: null,
+});
+
+test('each calculation runs in its declared mode, otherwise strict', () => {
+  assert.equal(effectiveQualificationMode(byId('HAZARD.BLAST.SCREENING')), 'screening');
+  assert.equal(effectiveQualificationMode(byId('PIPE.B313.CH9.WALL_STATE')), 'benchmark');
+  assert.equal(effectiveQualificationMode(byId('PIPE.B313.THICKNESS')), 'strict');
+});
+
+test('every runnable calculation can press Calculate without choosing a mode (R10.13.10)', () => {
+  const runnable = definitions.filter(isEngineeringCalculationExecutable);
+  assert.ok(runnable.length >= 30);
+  for (const definition of runnable) assert.equal(canExecuteEngineeringCalculation(definition, effectiveQualificationMode(definition)), true, definition.id);
+});
+
+test('the blast page enables Calculate even though the old default mode was strict', () => {
+  const blast = byId('HAZARD.BLAST.SCREENING');
+  const html = renderEngineeringCalculationConsoleHtml({ definitions, families, definition: blast, state: stateFor(blast) });
+  assert.match(html, /data-action="calculate" >Calculate/u);
+  assert.doesNotMatch(html, /data-qualification-mode/u);
+});
+
+test('the list and header show no status pills; blocked entries say they are not available here', () => {
+  const blast = byId('HAZARD.BLAST.SCREENING');
+  const html = renderEngineeringCalculationConsoleHtml({ definitions, families, definition: blast, state: { ...stateFor(blast), selectedCategory: 'ALL' } });
+  assert.doesNotMatch(html, /engineering-console-pill/u);
+  assert.doesNotMatch(html, />(?:SCREENING|BENCHMARK_ONLY|IMPLEMENTED|QUALIFIED|BOUNDED SCREENING)</u);
+  assert.doesNotMatch(html, /SCREENING ONLY/u);
+  const trunnion = byId('SUPPORT.TRUNNION.LOCAL_STRESS');
+  const blocked = renderEngineeringCalculationConsoleHtml({ definitions, families, definition: trunnion, state: stateFor(trunnion) });
+  assert.match(blocked, /Not available here/u);
+  assert.match(blocked, /Execution blocked\./u);
+  assert.match(blocked, /LAFEA-Empirical-WRC/u);
+});
+
+test('limits that change how a result may be used stay, in plain words', () => {
+  assert.match(plainLimitNote(byId('PIPE.THERMOWELL.SCOPE')), /frequency, stress and pressure checks are not run here/u);
+  assert.match(plainLimitNote(byId('VIB.AIV.ACOUSTIC')), /candidate only/u);
+  assert.equal(plainLimitNote(byId('HAZARD.BLAST.SCREENING')), '');
+});
+
+test('the Basis tab says what the result was checked against and what it does not cover', () => {
+  const material = byId('PIPE.B313.MATERIAL_DESIGN');
+  assert.match(basisCheckSentence(material), /^Checked against: One published tube calculation/u);
+  assert.match(basisCheckSentence(material), /Not covered: /u);
+  assert.match(renderBasis(material, null), /What the result was checked against/u);
+  assert.doesNotMatch(renderBasis(material, null), /Method state|Qualification issue|Lifecycle/u);
+  assert.match(basisCheckSentence(byId('SUPPORT.TRUNNION.LOCAL_STRESS')), /No benchmark cases are held here/u);
+});
+
+test('results show no qualification, design authority or code compliance cards', () => {
+  const html = renderResults({ ok: true, outputs: { x: 1 }, checks: [{ id: 'C', status: 'PASS', authority: 'BENCHMARK_ONLY' }], assessment: { status: 'PASS', codeCompliance: false }, qualification: { effective: 'SCREENING', designAuthority: false }, execution: { executionId: 'e1' } }, null, byId('HAZARD.BLAST.SCREENING'));
+  assert.doesNotMatch(html, /<small>(?:Qualification|Design authority|Code compliance|Governing eligible)<\/small>/u);
+  assert.doesNotMatch(html, /Code-compliant|YES<\/strong>/u);
+});
+
+test('registry states are unchanged: nothing is promoted and nothing reads as code compliant', () => {
+  const blast = byId('HAZARD.BLAST.SCREENING');
+  assert.equal(blast.authority.qualificationState, 'SCREENING');
+  assert.equal(blast.authority.codeCompliance, false);
+  assert.equal(blast.ui.requiredQualificationMode, 'screening');
+  for (const definition of definitions) assert.notEqual(definition.authority?.codeCompliance, true, definition.id);
+});
+
+test('the B31.3 pages say where the picker factors come from and that E, W and Y are unchecked', () => {
+  for (const id of ['PIPE.B313.MATERIAL_DESIGN', 'PIPE.B313.THICKNESS']) {
+    const note = plainLimitNote(byId(id));
+    assert.match(note, /owner's screening values/u);
+    assert.match(note, /ASME B31\.3-2022 Table A-1 and is within 1\.2 %/u);
+    assert.match(note, /no E, W or Y tables, so those three have not been checked against the Code; confirm them before use/u);
+  }
+});
+
+test('B31.3 material design: a picked material with no typed factors calculates in the page run mode (owner, Dec 26)', async () => {
+  const { buildValidatedRequest } = await import('../tabs/engineering-console-batch-audit.js');
+  const { calculateEngineering } = await import('../converters/engineering-calculations/index.js');
+  const material = byId('PIPE.B313.MATERIAL_DESIGN');
+  assert.equal(effectiveQualificationMode(material), 'screening');
+  assert.equal(material.ui?.requiredQualificationMode, undefined); // registry entry unchanged
+  const seed = {
+    materialId: 'CS-A106-B', designTemperature: 120, manufacturingRoute: 'SEAMLESS', designPressure: 5.11, outsideDiameter: 273,
+    corrosionAllowance: 6, mechanicalAllowance: 0, erosionAllowance: 0, otherAllowance: 0,
+    negativeMillTolerance: { basis: 'percent', value: 12.5 }, dn: 250, dimensionStandard: 'ASME B36.10M',
+  };
+  const run = (qualificationMode) => {
+    const state = { draft: createEngineeringConsoleDraft(material, seed), mode: 'single', qualificationMode };
+    const built = buildValidatedRequest(state, material);
+    assert.equal(built.ok, true, JSON.stringify(built.errors));
+    return calculateEngineering(built.request);
+  };
+  const page = run(effectiveQualificationMode(material));
+  assert.equal(page.ok, true, JSON.stringify(page.errors));
+  assert.ok(page.outputs.allowableStressMPa > 0);
+  assert.notEqual(page.intermediates.factorSources.S.authority, 'CALLER_OVERRIDE');
+  const strict = run('strict');
+  assert.equal(strict.ok, false);
+  assert.equal(strict.errors[0].code, 'B313_FACTOR_DATA_INCOMPLETE');
+});

@@ -110,7 +110,9 @@ test('generic engineering console shows SBC as runnable with its inputs', () => 
   assert.match(inputHtml, /Fitting at the main line/u);
   assert.match(inputHtml, /Small-Bore Connection \(EI AVIFF T3\)/u);
   const basisHtml = renderBasis(definition, null);
-  assert.match(basisHtml, /ACTIVE/u);
+  // R10.15: the Basis tab says what the result was checked against instead of showing the lifecycle state.
+  assert.match(basisHtml, /What the result was checked against/u);
+  assert.equal(definition.ui?.lifecycleState ?? definition.lifecycle?.state, 'ACTIVE');
 });
 
 test('vibration family landing lists SBC without the reserved banner', () => {

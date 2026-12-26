@@ -143,9 +143,11 @@ test('R9.7: line and case names are escaped in the list', () => {
   assert.doesNotMatch(renderMainLineLofControl(SBC, {}), /<img/u);
 });
 
-test('R9.7: choosing the run mode updates the Calculate button straight away', async () => {
+test('R10.15: there is no run-mode picker; each calculation runs in its declared mode', async () => {
+  // Replaces the R9.7 picker check: the owner asked (Dec 26) for no mode to set before Calculate works.
   const source = await readFile(new URL('../tabs/engineering-calculations-tab.js', import.meta.url), 'utf8');
-  assert.match(source, /data-qualification-mode[^\n]*toggleAttribute\('disabled', !canExecuteEngineeringCalculation\(/u);
+  assert.doesNotMatch(source, /data-qualification-mode/u);
+  assert.match(source, /state\.qualificationMode = effectiveQualificationMode\(next\)/u);
 });
 
 test('R9.7: the SBC result line covers every EI action band', () => {

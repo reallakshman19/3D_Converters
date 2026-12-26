@@ -77,12 +77,11 @@ function fakeDetail(key, tabs = [], panels = []) {
 
 test('AIV workbench presents bounded screening authority before secondary qualification evidence', () => {
   const html = renderAivQualificationWorkspaceHtml(createInitialAivQualificationState());
-  assert.match(html, /EI AVIFF · screening workbench/);
-  assert.match(html, /SCREENING QUALIFIED/);
-  assert.match(html, /Authority scope: Assessment LOF only/);
-  assert.match(html, /bounded release envelope/);
-  assert.match(html, /Design authority: false/);
-  assert.match(html, /aivq-banner is-qualified/);
+  // R10.15 (owner, Dec 26): no status labels; the two limits on how the result may be used stay, in plain words.
+  assert.match(html, /EI AVIFF 2nd Ed\. T2\.6/);
+  assert.doesNotMatch(html, /SCREENING QUALIFIED|bounded release envelope|Design authority: false|Machine-qualified/);
+  assert.match(html, /Gives the likelihood of failure at each welded discontinuity/);
+  assert.match(html, /The line and case result is a candidate only/);
   assert.match(html, /data-aiv-file="eit"/);
   assert.match(html, /Import EI \.eit/);
   assert.match(html, /Qualification evidence & method trace/);

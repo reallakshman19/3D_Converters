@@ -8,7 +8,7 @@ import {
   validateEngineeringCalculationInput,
 } from '../converters/engineering-calculations/index.js';
 import {
-  canExecuteEngineeringCalculation, createEngineeringConsoleDraft,
+  createEngineeringConsoleDraft,
   invalidateEngineeringConsoleExecution,
   isEngineeringCalculationExecutable,
 } from './engineering-calculation-console-model.js';
@@ -40,6 +40,7 @@ import { VIBRATION_PROJECT_LIFECYCLE_CHANGED_EVENT, VIBRATION_PROJECT_LIFECYCLE_
 import { PU_A1_WORKSPACE, PU_A1_WORKSPACE_ID, includePuA1Workspace } from './engineering-pua1-workspace.js';
 import { CL_A1_WORKSPACE, CL_A1_WORKSPACE_ID, includeClA1Workspace } from './engineering-cla1-workspace.js';
 import { keepableProduct, pushHandoffs, recordMountedProduct, releaseProduct, restoreProduct } from './engineering-product-surface-keeper.js';
+import { effectiveQualificationMode } from './engineering-console-plain-labels.js';
 
 const FIT_CALCULATION_ID = 'VIB.FIV.FLOW_TURBULENCE';
 const AIV_CALCULATION_ID = 'VIB.AIV.ACOUSTIC';
@@ -120,7 +121,7 @@ function buildInitialState(definition, context, initialFamilyLanding) {
     sidebarCollapsed: false,
     draft: createEngineeringConsoleDraft(definition, context?.inputs ?? {}),
     mode: context?.executionMode === 'sandbox' ? 'sandbox' : 'single',
-    qualificationMode: context?.qualificationMode || 'strict',
+    qualificationMode: effectiveQualificationMode(definition),
     activeView: isEngineeringCalculationExecutable(definition) ? 'results' : 'basis',
     validationFilter: 'ALL',
     inputModes: {},
@@ -194,7 +195,6 @@ function createInputHandlers(ctx) {
   };
   const onChange = (event) => {
     if (event.target.matches('[data-console-mode]')) { state.mode = event.target.value; invalidateEngineeringConsoleExecution(state); }
-    if (event.target.matches('[data-qualification-mode]')) { state.qualificationMode = event.target.value; invalidateEngineeringConsoleExecution(state); container.querySelector('[data-action="calculate"]')?.toggleAttribute('disabled', !canExecuteEngineeringCalculation(ctx.definition, state.qualificationMode)); }
     onInput(event);
   };
   return { onInput, onChange };
@@ -240,6 +240,7 @@ function setupRenderHooks(ctx) {
   };
   ctx.resetForDefinition = (next, view = null) => {
     ctx.definition = next; state.familyLanding = null; state.selectedId = next.id; state.selectedFamily = next.family;
+    state.qualificationMode = effectiveQualificationMode(next); // R10.15: each calculation runs in its declared mode.
     state.draft = createEngineeringConsoleDraft(next, context?.calculationId === next.id ? context?.inputs ?? {} : {});
     state.prefillNotice = null; state.prefillError = null; state.catalogSelections = {}; state.validationFilter = 'ALL'; state.editorErrors = [];
     hydrateInteractiveDefaults(state, next, context, ctx.validationLoader);

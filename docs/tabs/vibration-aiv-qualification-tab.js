@@ -33,7 +33,7 @@ function esc(value) {
 
 function facilityLinkStatusHtml(state) {
   if (!state.facilityLinkIntent) {
-    return '<section class="aivq-card aivq-banner"><strong>STANDALONE AIV</strong><span>This workspace is not linked to a current Vibration Integrity facility scenario set. Results remain valid only inside the standalone AIV workbench and cannot satisfy facility mechanism coverage.</span></section>';
+    return '<section class="aivq-card aivq-banner"><strong>Not linked to a facility</strong><span>This page is not linked to a Vibration Integrity facility scenario set, so its results count on this page only and do not cover the AIV check for the facility.</span></section>';
   }
   if (state.facilityScenarioHandoffStatus === 'CURRENT' && state.facilityScenarioHandoff) {
     return `<section class="aivq-card aivq-banner is-qualified"><strong>FACILITY LINKED</strong><span>Dataset ${esc(state.facilityScenarioHandoff.datasetId)} · Facility run ${esc(state.facilityScenarioHandoff.facilityRunId)} · exact source/assessment OperatingScenario snapshots are required before AIV execution.</span></section>`;

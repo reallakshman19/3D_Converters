@@ -116,12 +116,13 @@
   },
   "consoleProjectionRules": [{
     "path": "tabs/engineering-calculation-console-view.js",
-    "requiredStrings": ["isAivQualificationWorkspace(definition)", "pill(definitionState(definition), authorityPillKind(definition))"],
-    "forbiddenStrings": ["${pill('QUALIFICATION WORKSPACE', 'warn')} ${pill('BLOCKED', 'bad')}"]
+    "requiredStrings": ["isAivQualificationWorkspace(definition)", "catalogNoteHtml(definition)"],
+    "forbiddenStrings": ["${pill('QUALIFICATION WORKSPACE', 'warn')} ${pill('BLOCKED', 'bad')}",
+        "pill('QUALIFICATION WORKSPACE'"]
   }],
   "familyProjectionRules": [{
     "path": "tabs/engineering-calculation-vibration-family.js",
-    "requiredStrings": ["TABLES / explicit engineering contracts = engineering facts", "SVG / pixel geometry = presentation only"],
+    "requiredStrings": ["The values in each page's tables are what the calculation uses.", "a position on a drawing never sets a distance or any other number"],
     "forbiddenStrings": ["No 3D viewer or canvas is embedded here."]
   }],
   "resultScopeProjectionRules": [{
