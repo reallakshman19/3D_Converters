@@ -19,7 +19,10 @@ test('the panel report is the D.2.3 report: 4 published cases, 25 checks, all pa
   const report = await buildValidationReport(AIV, { loadFixture: () => { throw new Error('AIV needs no fixture'); }, calculate: () => { throw new Error('AIV runs its own network'); } });
   assert.equal(report.calculationId, AIV);
   assert.equal(report.status, 'PASS');
-  assert.deepEqual(report.summary, { cases: 4, passedCases: 4, failedCases: 0, checks: 25, passedChecks: 25 });
+  const { cases, passedCases, failedCases, checks, passedChecks, byBasis } = report.summary;
+  assert.deepEqual({ cases, passedCases, failedCases, checks, passedChecks }, { cases: 4, passedCases: 4, failedCases: 0, checks: 25, passedChecks: 25 });
+  // R10.13.17: the same per-basis totals as the suite runner, which the panel draws.
+  assert.deepEqual({ cases: byBasis.PUBLISHED.cases, passed: byBasis.PUBLISHED.passed }, { cases: 4, passed: 4 });
   assert.deepEqual(report.cases.map((c) => [c.id, c.basis, c.status]), [
     ['D23_SOURCES', 'PUBLISHED', 'PASS'], ['D23_WELDOLET_01', 'PUBLISHED', 'PASS'],
     ['D23_WELDOLET_01_GEOMETRY', 'PUBLISHED', 'PASS'], ['D23_RELIEF_LINE', 'PUBLISHED', 'PASS'],

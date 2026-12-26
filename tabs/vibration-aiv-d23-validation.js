@@ -8,6 +8,7 @@ import { AIV_LINE_AGGREGATION_RULE_ID } from '../converters/vibration/aiv/aiv-li
 import { parseAivSourceCsv } from '../converters/vibration/aiv/source-csv.js';
 import { parseAivSourceAssessmentCsv } from '../converters/vibration/aiv/source-assessment-csv.js';
 import { registerValidationReportBuilder } from '../converters/engineering-calculations/validation/index.js';
+import { summarizeValidationCases } from '../converters/engineering-calculations/validation/runner.js';
 import { serializeAivInputTable } from './vibration-aiv-input-model.js';
 import { buildLoadedAivD23Benchmark } from './vibration-aiv-benchmarks.js';
 
@@ -240,8 +241,7 @@ function d23Cases(receipt, loaded) {
 export async function buildAivD23ValidationReport() {
   const receipt = runAivD23ProductPathValidation();
   const cases = d23Cases(receipt, buildLoadedAivD23Benchmark());
-  const rows = cases.flatMap((item) => item.rows);
-  const passed = cases.filter((item) => item.status === 'PASS').length;
+  const summary = summarizeValidationCases(cases);
   return {
     reportVersion: 'EngineeringValidationReport.v1', calculationId: 'VIB.AIV.ACOUSTIC',
     title: 'Acoustic-induced vibration (EI AVIFF T2.6), worked example D.2.3',
@@ -252,8 +252,9 @@ export async function buildAivD23ValidationReport() {
       outOfScope: ['The full relief line LOF of 1.48 in D.2.3 needs every discontinuity on the line; only the first is entered, so the line result here is 0.29 and stays non-authoritative', 'Veridian .eit AIV values (0.29, 0.29, 1.48) are imported as legacy review evidence, not compared here', 'Screening authority for AIV (blocked until the discontinuity inventory is complete)'],
     },
     toleranceNote: 'Absolute bands from the published rounding: 0.05 dB for sound power, 0.001 dB attenuation, 0.0001 on log10 N and FLM2, 0.01 on Lf and LOF.',
-    fixtures: [], status: passed === cases.length ? 'PASS' : 'FAIL',
-    summary: { cases: cases.length, passedCases: passed, failedCases: cases.length - passed, checks: rows.length, passedChecks: rows.filter((row) => row.pass).length },
+    fixtures: [], status: summary.failedCases === 0 ? 'PASS' : 'FAIL',
+    // Same summary shape as the suite runner, so the panel's per-basis lines render (R10.13.17).
+    summary,
     cases,
   };
 }

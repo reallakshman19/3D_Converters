@@ -1,5 +1,5 @@
 {
-  "lastId": 1748,
+  "lastId": 1752,
   "entries": [
     {
       "id": 1,
@@ -12323,125 +12323,153 @@
     },
     {
       "id": 1731,
+      "timestamp": "2026-12-26 04:51:12",
+      "file": "converters/engineering-calculations/validation/runner.js",
+      "context": "R10.13.17 AIV validation report crash: summary.byBasis missing",
+      "backupFile": "1731_converters_engineering_calculations_validation_runner_js.bak"
+    },
+    {
+      "id": 1732,
+      "timestamp": "2026-12-26 04:51:12",
+      "file": "tabs/vibration-aiv-d23-validation.js",
+      "context": "R10.13.17 AIV validation report crash: summary.byBasis missing",
+      "backupFile": "1732_tabs_vibration_aiv_d23_validation_js.bak"
+    },
+    {
+      "id": 1733,
+      "timestamp": "2026-12-26 04:51:12",
+      "file": "tabs/engineering-calculation-validation-view.js",
+      "context": "R10.13.17 AIV validation report crash: summary.byBasis missing",
+      "backupFile": "1733_tabs_engineering_calculation_validation_view_js.bak"
+    },
+    {
+      "id": 1734,
+      "timestamp": "2026-12-26 04:54:16",
+      "file": "tests/r10-6-aiv-validation-panel.test.mjs",
+      "context": "R10.13.17: AIV report summary now has the runner's per-basis totals",
+      "backupFile": "1734_tests_r10_6_aiv_validation_panel_test_mjs.bak"
+    },
+    {
+      "id": 1735,
       "timestamp": "2026-12-26 05:00:38",
       "file": "tabs/engineering-calculation-console-view.js",
       "context": "R10.15 plain labels: remove status pills and run-mode switch",
       "backupFile": "1731_tabs_engineering_calculation_console_view_js.bak"
     },
     {
-      "id": 1732,
+      "id": 1736,
       "timestamp": "2026-12-26 05:00:38",
       "file": "tabs/engineering-calculation-console-sections.js",
       "context": "R10.15 plain labels: remove status pills and run-mode switch",
       "backupFile": "1732_tabs_engineering_calculation_console_sections_js.bak"
     },
     {
-      "id": 1733,
+      "id": 1737,
       "timestamp": "2026-12-26 05:00:38",
       "file": "tabs/engineering-calculations-tab.js",
       "context": "R10.15 plain labels: remove status pills and run-mode switch",
       "backupFile": "1733_tabs_engineering_calculations_tab_js.bak"
     },
     {
-      "id": 1734,
+      "id": 1738,
       "timestamp": "2026-12-26 05:00:38",
       "file": "tabs/vibration-aiv-qualification-view.js",
       "context": "R10.15 plain labels: remove status pills and run-mode switch",
       "backupFile": "1734_tabs_vibration_aiv_qualification_view_js.bak"
     },
     {
-      "id": 1735,
+      "id": 1739,
       "timestamp": "2026-12-26 05:00:38",
       "file": "tabs/vibration-aiv-qualification-tab.js",
       "context": "R10.15 plain labels: remove status pills and run-mode switch",
       "backupFile": "1735_tabs_vibration_aiv_qualification_tab_js.bak"
     },
     {
-      "id": 1736,
+      "id": 1740,
       "timestamp": "2026-12-26 05:00:38",
       "file": "tabs/vibration-aiv-readiness-view.js",
       "context": "R10.15 plain labels: remove status pills and run-mode switch",
       "backupFile": "1736_tabs_vibration_aiv_readiness_view_js.bak"
     },
     {
-      "id": 1737,
+      "id": 1741,
       "timestamp": "2026-12-26 05:00:38",
       "file": "tabs/vibration-aiv-result-view.js",
       "context": "R10.15 plain labels: remove status pills and run-mode switch",
       "backupFile": "1737_tabs_vibration_aiv_result_view_js.bak"
     },
     {
-      "id": 1738,
+      "id": 1742,
       "timestamp": "2026-12-26 05:00:38",
       "file": "converters/engineering-calculations/supports/cl-a1/index.html",
       "context": "R10.15 plain labels: remove status pills and run-mode switch",
       "backupFile": "1738_converters_engineering_calculations_supports_cl_a1_index_html.bak"
     },
     {
-      "id": 1739,
+      "id": 1743,
       "timestamp": "2026-12-26 05:02:19",
       "file": "tabs/engineering-calculation-vibration-family.js",
       "context": "R10.15 plain labels on the vibration landing",
       "backupFile": "1739_tabs_engineering_calculation_vibration_family_js.bak"
     },
     {
-      "id": 1740,
+      "id": 1744,
       "timestamp": "2026-12-26 05:04:00",
       "file": "tests/engineering-calculation-console-fit-preflight.test.mjs",
       "context": "R10.15 plain labels: tests follow the new page text",
       "backupFile": "1740_tests_engineering_calculation_console_fit_preflight_test_mjs.bak"
     },
     {
-      "id": 1741,
+      "id": 1745,
       "timestamp": "2026-12-26 05:04:06",
       "file": "tests/engineering-calculation-console-static.test.mjs",
       "context": "R10.15 plain labels: tests follow the new page text",
       "backupFile": "1741_tests_engineering_calculation_console_static_test_mjs.bak"
     },
     {
-      "id": 1742,
+      "id": 1746,
       "timestamp": "2026-12-26 05:04:15",
       "file": "tests/engineering-sbc-main-line-lof.test.mjs",
       "context": "R10.15: run mode follows the calc, no picker",
       "backupFile": "1742_tests_engineering_sbc_main_line_lof_test_mjs.bak"
     },
     {
-      "id": 1743,
+      "id": 1747,
       "timestamp": "2026-12-26 05:04:23",
       "file": "tests/vibration-aiv-topology-view.test.mjs",
       "context": "R10.15 plain labels: tests follow the new page text",
       "backupFile": "1743_tests_vibration_aiv_topology_view_test_mjs.bak"
     },
     {
-      "id": 1744,
+      "id": 1748,
       "timestamp": "2026-12-26 05:04:23",
       "file": "tests/vibration-aiv-workbench-ui.test.mjs",
       "context": "R10.15 plain labels: tests follow the new page text",
       "backupFile": "1744_tests_vibration_aiv_workbench_ui_test_mjs.bak"
     },
     {
-      "id": 1745,
+      "id": 1749,
       "timestamp": "2026-12-26 05:05:01",
       "file": "engineering/workpacks/VIB-AIV.json",
       "context": "R10.15: drift gates follow the plain page text",
       "backupFile": "1745_engineering_workpacks_VIB_AIV_json.bak"
     },
     {
-      "id": 1746,
+      "id": 1750,
       "timestamp": "2026-12-26 05:05:10",
       "file": "tests/vibration-aiv-workpack-drift.test.mjs",
       "context": "R10.15 plain labels: tests follow the new page text",
       "backupFile": "1746_tests_vibration_aiv_workpack_drift_test_mjs.bak"
     },
     {
-      "id": 1747,
+      "id": 1751,
       "timestamp": "2026-12-26 05:05:21",
       "file": "tests/vibration-fit-workpack-drift.test.mjs",
       "context": "R10.15 plain labels: tests follow the new page text",
       "backupFile": "1747_tests_vibration_fit_workpack_drift_test_mjs.bak"
     },
     {
-      "id": 1748,
+      "id": 1752,
       "timestamp": "2026-12-26 05:05:21",
       "file": "tests/vibration-sbc-activation.test.mjs",
       "context": "R10.15 plain labels: tests follow the new page text",

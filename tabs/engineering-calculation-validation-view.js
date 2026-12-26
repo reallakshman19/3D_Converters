@@ -39,7 +39,8 @@ function renderCase(item, sourceLabels) {
 }
 
 function renderBasisSummary(summary) {
-  return Object.entries(summary.byBasis).map(([basis, entry]) => {
+  // A report without per-basis totals shows no basis lines rather than breaking the console (R10.13.17).
+  return Object.entries(summary?.byBasis ?? {}).map(([basis, entry]) => {
     const largest = entry.largestRelativeDeviation ? `, largest deviation ${fmtDeviation({ deviationKind: 'RELATIVE', deviation: entry.largestRelativeDeviation })}` : '';
     return `<li><strong>${esc(VALIDATION_BASIS_LABELS[basis] || basis)}</strong>: ${entry.passed} of ${entry.cases} cases pass${largest}</li>`;
   }).join('');
