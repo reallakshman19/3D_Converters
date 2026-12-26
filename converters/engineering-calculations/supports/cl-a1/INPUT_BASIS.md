@@ -37,12 +37,29 @@ CL-A1 enters kₙ in N/mm³ (contact pressure per mm of closure). 1 MPa/µm = 1,
   [ANSYS Mechanical](https://ansyshelp.ansys.com/public/views/secured/corp/v261/en/wb_sim/ds_Contact_Advanced.html)
   derives it from the underlying elements and suggests a factor of 0.01 to 0.1 when bending dominates.
 
+## Shoe and gusset shape (shoe drawings CL-S1 and CL-S2)
+
+Source: PDO standard drawings STD-00-000000-MP-4337-00001-0023 (CL-S1, horizontal lines) and -0024 (CL-S2, sloped
+lines), Rev 01, 18 Nov 2019, supplied by the owner on 26 Dec 2026. The drawings are not kept in this public
+repository; the facts below are read from them and written in our own words.
+
+- **Gusset tip depth = root depth.** Both drawings draw the shoe stiffener plates as full-height rectangles between
+  the shoe top and base plates, with no taper, for NPS 6 to 24 and NPS 30 to 48. The fill's "rectangular web, tip
+  depth = root depth" therefore follows the drawings and is no longer listed as a gap. Code:
+  `fea-master-sourced.mjs` (`RECTANGULAR_WEB`).
+- **Shoe height:** Table A gives a normal shoe height of 100 mm minimum (250 mm maximum for NPS 2 and 3, 300 mm for
+  NPS 4 to 48). The fill's 100 mm free web length (torque calc 0014, `Clamped Shoe p1&2` row 14) is that minimum.
+- **Member M:** cut IPE220 for NPS 2 to 6, cut HE220A for NPS 8 to 16, cut HE300A for NPS 18 to 24, and a built-up
+  section of 16 mm and 20 mm plates for NPS 30 to 48 (width A 450, 500, 700 and 700 mm for NPS 30, 36, 42 and 48).
+  These sections are recorded here only; the fill still takes the web depth and thickness from the R50 trial.
+- **Stiffener thickness:** 16 mm for NPS 30 to 48 (section A-A). The drawings give no thickness for the NPS 6 to 24
+  shoe stiffeners. The 10 mm dimension in CL-S1's NPS 6 to 24 view belongs to the stiffener plate on the secondary
+  member under the shoe, which note 6 leaves to the project's structural engineer for NPS 10 and above. The NPS 6 to 24
+  shoe stiffener thickness is still needed from the drawing owner.
+- CL-S1 and CL-S2 carry the same Table A; CL-S2 differs only in the sloped-line arrangement.
+
 ## Assumptions still in the fill
 
-- **Gusset tip depth = web depth** (rectangular shoe web). No supplied file shows the gusset shape; drawing
-  -0022 note 7 refers to CL-S1/CL-S2, which were not supplied, and no public standard covers them.
-  The torque calc's "Gussett plate width" B (0–271 mm, `Clamped Shoe p1&2` row 16 = shoe drawing
-  BA1200DX1051 value − 20) is a width, not a tip depth, and is not used.
 - **Contact stiffness is for bare steel on steel.** It does not cover the 0.6–0.8 mm stainless foil that drawing
   -0022 calls for on SS/DSS lines.
 - Still R50 trial values, not measured: tangential penalty kₜ = 100 N/mm³, split clearance 3 mm, prescribed

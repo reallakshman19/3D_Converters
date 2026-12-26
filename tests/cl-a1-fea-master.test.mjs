@@ -61,8 +61,8 @@ test('R50 fill gives the pipe ring check every input, each with its source',()=>
   assert.ok(Math.abs(ann.ri-(ann.ro-wall))<1e-9);assert.equal(ann.po,.75);assert.equal(r.sources.pipePo,SOURCE.pressure);
   for(const id of F.CHECKS.map(c=>c[0]))assert.equal(checkStatus(id,r.values).ready,true,id+' NPS '+nps);
   assert.equal(r.values.localLength,100);assert.equal(r.values.jointLength,100);assert.match(r.sources.localLength,/Shoe height E = 100 mm/);
-  assert.equal(r.values.tipDepth,r.values.jointDepth);assert.match(r.sources.tipDepth,/^Assumption: rectangular shoe web/);
-  assert.deepEqual(r.gaps.map(g=>g[0]),['tipDepth','ear']);
+  assert.equal(r.values.tipDepth,r.values.jointDepth);assert.match(r.sources.tipDepth,/^Shoe drawings CL-S1 and CL-S2 Rev 01: .*no taper, so tip depth = root depth$/);
+  assert.deepEqual(r.gaps.map(g=>g[0]),['ear']); // R10.12: tip depth now comes from CL-S1/CL-S2 Rev 01, so it is no longer a gap
   assert.equal(r.values.kn,3000);assert.match(r.sources.kn,/Steel-on-steel joint stiffness/);
  }
  const big=r50Master(r50Design(42));
