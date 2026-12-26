@@ -52,5 +52,5 @@ test('every drawing row keeps the hole inside the plate, and the web fill is unc
  for(const nps of [0.5,2,8,14,24,48]){const e=earGeometry(nps);assert.ok(e.plateLength.value-e.holeX.value>e.holeRadius.value&&e.rootWidth.value/2>e.holeRadius.value,'NPS '+nps);}
  assert.equal(earGeometry(5),null);
  const web=r50Master(r50Design(8));
- assert.equal(web.values.localRegion,'web');assert.equal(web.values.localLength,100);assert.deepEqual(web.gaps.map(g=>g[0]),['tipDepth','ear']);
+ assert.equal(web.values.localRegion,'web');assert.equal(web.values.localLength,100);assert.deepEqual(web.gaps.map(g=>g[0]),['ear']);
 });

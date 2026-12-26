@@ -25,5 +25,6 @@ export const SHOE_HEIGHT={value:100,source:`Shoe height E = 100 mm (${WORKBOOK} 
 // Normal contact (penalty) stiffness: measured steel-on-steel joint stiffness at CL-A1's pressures, chosen by you
 // on 19 Dec 2026 (2,110-8,800 N/mm³ measured at 1.9-6.3 MPa; power law gives 2,740-6,340 at 0.75-3 MPa). See INPUT_BASIS.md.
 export const CONTACT_STIFFNESS={value:3000,source:'Steel-on-steel joint stiffness, about 3,000 N/mm³ at 1-3 MPa from published tests (bare steel, not foil; see INPUT_BASIS.md)'};
-// No gusset shape in any supplied file (drawing note 7 refers to CL-S1/CL-S2, not supplied).
-export const RECTANGULAR_WEB='Assumption: rectangular shoe web, tip depth = root depth (gusset shape needs CL-S1/CL-S2)';
+// Shoe drawings CL-S1 and CL-S2 Rev 01 (18 Nov 2019, supplied 26 Dec 2026, not in this repo) draw the shoe
+// stiffener plates as full-height rectangles between the shoe top and base plates, with no taper. See INPUT_BASIS.md.
+export const RECTANGULAR_WEB='Shoe drawings CL-S1 and CL-S2 Rev 01: the shoe stiffener plates are full-height rectangles with no taper, so tip depth = root depth';

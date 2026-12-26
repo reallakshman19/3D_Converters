@@ -14,10 +14,18 @@ export function aivFacilityHandoffFields(source = {}) {
   };
 }
 
-/** True when any of the three fields differs from what the workspace holds. */
+// The roadmap panel may build a new handoff object for every publish, so compare by content:
+// an equal handoff in a new object must not clear readiness and results.
+function sameValue(a, b) {
+  if (a === b) return true;
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return false;
+  try { return JSON.stringify(a) === JSON.stringify(b); } catch { return false; }
+}
+
+/** True when any of the three fields differs, by content, from what the workspace holds. */
 export function aivFacilityHandoffChanged(state, next) {
   const fields = aivFacilityHandoffFields(next);
-  return Object.keys(fields).some((key) => state[key] !== fields[key]);
+  return Object.keys(fields).some((key) => !sameValue(state[key], fields[key]));
 }
 
 /**

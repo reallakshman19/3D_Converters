@@ -23,7 +23,7 @@ export const TRIAL_WALL=.10; // R50 annulus trials: wall = 10% of the outer radi
 export const R50_GAPS=[
  ['pipeRi','Actual pipe wall thickness (STD from your workbook where it lists the size; otherwise a trial or assumed wall)'],
  ['localLength','Free length of the ear, web or weld strip'],
- ['jointLength','Free length of the joint plate'],['tipDepth','Gusset tip depth (assumed rectangular web; needs CL-S1/CL-S2)'],
+ ['jointLength','Free length of the joint plate'],['tipDepth','Gusset tip depth (rectangular, from shoe drawings CL-S1/CL-S2 Rev 01)'],
  ['ear','Ear lever, thickness and root width (no R50 ear data)']
 ];
 const ASSUMED='Assumption';
