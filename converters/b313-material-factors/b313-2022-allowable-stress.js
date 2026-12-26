@@ -18,6 +18,7 @@ export const B313_2022_COLUMN_BASIS = Object.freeze({
 });
 
 const NOTE_TEXT = Object.freeze({
+  3: 'These austenitic stainless values may not apply if the material has had a final heat treatment other than the one required. The extract on file cuts this note off, so read the rest in the Code.',
   25: 'Duplex grades can lose toughness after long service at about 316 °C and above.',
   26: 'Unstabilized austenitic grades become more prone to carbide precipitation at grain boundaries as carbon rises above 0.03 %.',
   28: 'Above 538 °C these values hold only when the carbon content is 0.04 % or more.',
@@ -36,8 +37,8 @@ const CS_A106_A333 = [
 ];
 
 const TP316 = [
-  [40, 138, 'T'], [65, 138, 'T'], [100, 138, 'T'], [125, 138, 'T'], [150, 138, 'T'],
-  [175, 138, 'T'], [200, 134, 'Y'], [225, 129, 'Y'], [250, 125, 'Y'], [275, 122, 'Y'],
+  [40, 138, 'Y'], [65, 138, 'Y'], [100, 138, 'Y'], [125, 138, 'Y'], [150, 138, 'Y'],
+  [175, 138, 'Y'], [200, 134, 'Y'], [225, 129, 'Y'], [250, 125, 'Y'], [275, 122, 'Y'],
   [300, 119, 'Y'], [325, 116, 'Y'], [350, 114, 'Y'], [375, 112, 'Y'], [400, 111, 'Y'],
   [425, 110, 'Y'], [450, 109, 'Y'], [475, 108, 'Y'], [500, 107, 'Y'], [525, 106, 'Y'],
   [550, 105, 'Y'], [575, 97.8, 'C'], [600, 80.8, 'C'], [625, 65.0, 'C'], [650, 50.4, 'C'],
@@ -46,7 +47,7 @@ const TP316 = [
 ];
 
 const TP304 = [
-  [40, 138, 'T'], [65, 138, 'T'], [100, 138, 'T'], [125, 138, 'T'], [150, 138, 'T'],
+  [40, 138, 'Y'], [65, 138, 'Y'], [100, 138, 'Y'], [125, 138, 'Y'], [150, 138, 'Y'],
   [175, 134, 'Y'], [200, 129, 'Y'], [225, 125, 'Y'], [250, 122, 'Y'], [275, 119, 'Y'],
   [300, 116, 'Y'], [325, 113, 'Y'], [350, 111, 'Y'], [375, 109, 'Y'], [400, 107, 'Y'],
   [425, 105, 'Y'], [450, 103, 'Y'], [475, 101, 'Y'], [500, 99.1, 'Y'], [525, 97.3, 'Y'],
@@ -72,8 +73,8 @@ const material = (spec) => Object.freeze({ ...spec, notes: Object.freeze(spec.no
 export const B313_2022_ALLOWABLE_STRESS = Object.freeze([
   material({ materialId: 'CS-A106-B', label: 'ASTM A106 B', uns: 'K03006', minTemperature: 'curve B of Fig. 323.2.2A', maxTemperatureC: 593, tensileMPa: 414, yieldMPa: 241, notes: [57], columns: CS_A106_A333 }),
   material({ materialId: 'LTCS-A333-6', label: 'ASTM A333 6', uns: 'K03006', minTemperature: '-46 °C', maxTemperatureC: 593, tensileMPa: 414, yieldMPa: 241, notes: [57], columns: CS_A106_A333 }),
-  material({ materialId: 'SS-A312-TP304', label: 'ASTM A312 TP304', uns: 'S30400', minTemperature: '-254 °C', maxTemperatureC: 816, tensileMPa: 517, yieldMPa: 207, notes: [26, 28], columns: TP304 }),
-  material({ materialId: 'SS-A312-TP316', label: 'ASTM A312 TP316', uns: 'S31600', minTemperature: '-254 °C', maxTemperatureC: 816, tensileMPa: 517, yieldMPa: 207, notes: [26, 28], columns: TP316 }),
+  material({ materialId: 'SS-A312-TP304', label: 'ASTM A312 TP304', uns: 'S30400', minTemperature: '-254 °C', maxTemperatureC: 816, tensileMPa: 517, yieldMPa: 207, notes: [3, 26, 28], columns: TP304 }),
+  material({ materialId: 'SS-A312-TP316', label: 'ASTM A312 TP316', uns: 'S31600', minTemperature: '-254 °C', maxTemperatureC: 816, tensileMPa: 517, yieldMPa: 207, notes: [3, 26, 28], columns: TP316 }),
   material({ materialId: 'DSS-A790-S31803', label: 'ASTM A790 S31803', uns: 'S31803', minTemperature: '-51 °C', maxTemperatureC: 316, tensileMPa: 621, yieldMPa: 448, notes: [25], columns: S31803 }),
   material({ materialId: 'SDSS-A790-S32760', label: 'ASTM A790 S32760', uns: 'S32760', minTemperature: '-51 °C', maxTemperatureC: 316, tensileMPa: 750, yieldMPa: 550, notes: [25], columns: S32760 }),
 ]);

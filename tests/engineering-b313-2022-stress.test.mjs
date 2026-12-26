@@ -51,6 +51,20 @@ test('B31.3-2022 S: columns rise in temperature, S never rises, nothing above th
   assert.equal(lookupB3132022AllowableStress('CS-A106-B', 600).code, 'B313_2022_ABOVE_MAX_TEMPERATURE');
 });
 
+test('B31.3-2022 S: column basis follows the print (italic tensile, normal yield, bold creep)', () => {
+  const basis = (id, t) => lookupB3132022AllowableStress(id, t).basis;
+  assert.equal(basis('SS-A312-TP304', 40), 'set by yield strength');
+  assert.equal(basis('SS-A312-TP316', 40), 'set by yield strength');
+  assert.equal(basis('SS-A312-TP316', 175), 'set by yield strength');
+  assert.equal(basis('SS-A312-TP304', 575), 'time-dependent (creep range)');
+  assert.equal(basis('CS-A106-B', 40), 'set by tensile strength');
+  assert.equal(basis('CS-A106-B', 250), 'set by yield strength');
+  assert.equal(basis('LTCS-A333-6', 375), 'time-dependent (creep range)');
+  assert.equal(basis('DSS-A790-S31803', 300), 'set by tensile strength');
+  assert.equal(basis('SDSS-A790-S32760', 40), 'set by tensile strength');
+  for (const id of ['SS-A312-TP304', 'SS-A312-TP316']) assert.match(lookupB3132022AllowableStress(id, 40).notes[0], /final heat treatment/u);
+});
+
 test('B31.3-2022 S: a temperature between printed columns is refused, not interpolated', () => {
   const r = lookupB3132022AllowableStress('CS-A106-B', 80);
   assert.equal(r.ok, false);
