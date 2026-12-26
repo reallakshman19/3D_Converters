@@ -39,7 +39,7 @@ import { VIBRATION_PROJECT_EVIDENCE_HANDOFF_EVENT, createVibrationProjectEvidenc
 import { VIBRATION_PROJECT_LIFECYCLE_CHANGED_EVENT, VIBRATION_PROJECT_LIFECYCLE_HANDOFF_EVENT, createVibrationProjectLifecycleHandoff } from './vibration-project-lifecycle-handoff.js';
 import { PU_A1_WORKSPACE, PU_A1_WORKSPACE_ID, includePuA1Workspace } from './engineering-pua1-workspace.js';
 import { CL_A1_WORKSPACE, CL_A1_WORKSPACE_ID, includeClA1Workspace } from './engineering-cla1-workspace.js';
-import { keepableProduct, recordMountedProduct, releaseProduct, restoreProduct } from './engineering-product-surface-keeper.js';
+import { keepableProduct, pushHandoffs, recordMountedProduct, releaseProduct, restoreProduct } from './engineering-product-surface-keeper.js';
 
 const FIT_CALCULATION_ID = 'VIB.FIV.FLOW_TURBULENCE';
 const AIV_CALCULATION_ID = 'VIB.AIV.ACOUSTIC';
@@ -211,6 +211,7 @@ function createRoadmapHandlers(ctx) {
       state.facilityScenarioHandoff = ec.selectedAssessment?.facilityScenarioHandoff ?? null;
       state.facilityScenarioHandoffStatus = ec.selectedAssessment?.facilityScenarioHandoffStatus ?? null;
       state.facilityScenarioHandoffErrorCode = ec.selectedAssessment?.facilityScenarioHandoffErrorCode ?? null;
+      pushHandoffs(ctx, state);
     },
     onProject: (e) => {
       const project = e.detail?.project ?? null;
@@ -234,7 +235,7 @@ function setupRenderHooks(ctx) {
     const { definition } = ctx;
     container.innerHTML = renderEngineeringCalculationConsoleHtml({ definitions, families, definition, state });
     ctx.roadmapController.render({ definition, state });
-    if (kept) restoreProduct(container, kept);
+    if (kept) { restoreProduct(container, kept); pushHandoffs(ctx, state); }
     else mountProductSurface(container, state, ctx.definition, ctx);
   };
   ctx.resetForDefinition = (next, view = null) => {

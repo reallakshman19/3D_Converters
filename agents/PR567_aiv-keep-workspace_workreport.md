@@ -32,16 +32,32 @@ own pages and are not affected either.
 ## Tests
 | Check | Result |
 |---|---|
-| tests/engineering-product-surface-keeper.test.mjs (kept on same calculation; detached while the validation report shows; released on another calculation or the family landing; render no longer destroys) | PASS (4) |
+| tests/engineering-product-surface-keeper.test.mjs (kept on same calculation; detached while the validation report shows; released on another calculation or the family landing; render no longer destroys; handoff changed while AIV stays open; handoff cleared; unchanged handoff leaves results; console pushes handoffs, FIT uses events) | PASS (9) |
 | Every test file that imports engineering-calculations-tab.js, one at a time | PASS |
-| Engineering CI test set (vibration, engineering, hazard, app, extra list) | PASS: 2,560 tests, 2,557 pass, 0 fail, 3 skipped |
-| docs mirror and import check | PASS: 551 files, 0 missing, 0 mirror diffs |
+| Engineering CI test set (vibration, engineering, hazard, app, extra list) | PASS: 2,565 tests, 2,562 pass, 0 fail, 3 skipped |
+| docs mirror and import check | PASS: 552 files, 0 missing, 0 mirror diffs |
 | Browser check of the fix | NOT_RUN: GitHub Pages serves main only and this machine has no working headless browser. Check on the live site after merge: load D.2.3, type a value, click Supports then Vibration, the value must remain. |
 
+## Facility handoff while the workspace stays open (review correction, 26 Dec 2026)
+The first version of this report said neither workspace reads the console's handoffs after mounting. That was
+wrong for AIV: `tabs/vibration-aiv-state.js` copies the facility scenario handoff, status and error code at
+mount, `tabs/vibration-aiv-execution.js` passes them into the screening run, and the FACILITY LINKED banner shows
+them. On main a re-render remounted AIV and picked up a new handoff from the roadmap panel; with the workspace
+kept, a run could carry the old facility run while the banner still read FACILITY LINKED.
+- New `tabs/vibration-aiv-facility-handoff-update.js`: applies a changed handoff to the workspace state, sets the
+  link intent from the new status, and clears readiness and results (they were checked against the old link).
+  Typed line, source and path data stays.
+- `tabs/vibration-aiv-qualification-tab.js`: the returned cleanup carries an `updateHandoffs` hook that applies the
+  change and re-renders. Backup taken before editing.
+- Console: after putting a kept workspace back, and whenever the roadmap panel reports a new facility selection,
+  the current handoffs are pushed through that hook (`pushHandoffs`).
+- FIT: no gap. It gets its project evidence and lifecycle handoffs as events dispatched to its host, which stays
+  in the page, so a kept FIT workspace receives them as before.
+
 ## Highest risk
-A workspace that listens to the console's own state after mounting would now keep stale handoff
-values (facility scenario handoff) until the calculation is reopened. Neither workspace reads them
-after mount, so no change in behaviour is expected.
+A workspace that reads some other console state after mounting and has no update hook would keep the old value
+until the calculation is reopened. AIV's facility handoff and FIT's project handoffs are covered; no other console
+state is passed to either workspace.
 
 ## EXACT_NEXT_ACTION
 Done: renamed for PR 567. Next: browser check on the live site after merge.
