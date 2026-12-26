@@ -44,4 +44,4 @@ values (facility scenario handoff) until the calculation is reopened. Neither wo
 after mount, so no change in behaviour is expected.
 
 ## EXACT_NEXT_ACTION
-Rename this report to agents/PR<N>_aiv-keep-workspace_workreport.md once the PR number is known.
+Done: renamed for PR 567. Next: browser check on the live site after merge.
