@@ -120,7 +120,7 @@ test('Advanced_Analysis reuse is source-pinned and limited to inline presentatio
 test('AIV qualification workspace exposes EI coverage gaps and screening readiness controls', () => {
   const html = renderAivQualificationWorkspaceHtml();
   assert.match(html, /VIB\.AIV\.ACOUSTIC/u);
-  assert.match(html, /SCREENING QUALIFIED/u);
+  assert.doesNotMatch(html, /SCREENING QUALIFIED/u); // R10.15
   assert.match(html, /#441/u);
   assert.match(html, /fb549185b9b27edc2379734240320a85c5bef9f6/u);
   assert.match(html, /ceee15ed5f7f320045d5f3979024e2e8664613f2/u);

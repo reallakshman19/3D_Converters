@@ -47,15 +47,14 @@ test('selected AIV console projects registered SCREENING state instead of hard-c
     state: aivState(),
   });
   const actionBar = html.match(/<div class="engineering-console-actions">[^]*?<\/div>/u)?.[0] ?? '';
-  assert.match(actionBar, /QUALIFICATION WORKSPACE/u);
-  assert.match(actionBar, /SCREENING/u);
-  assert.doesNotMatch(actionBar, /BLOCKED/u);
+  // R10.15: no status pills in the header; the registry state is checked in the test below.
+  assert.doesNotMatch(actionBar, /QUALIFICATION WORKSPACE|SCREENING|BLOCKED/u);
 });
 
 test('VIB family projection acknowledges governed AIV canvas while preserving engineering authority boundary', () => {
   const html = renderVibrationFamilyLanding(definitions);
-  assert.match(html, /TABLES \/ explicit engineering contracts = engineering facts/u);
-  assert.match(html, /SVG \/ pixel geometry = presentation only/u);
+  assert.match(html, /The values in each page's tables are what the calculation uses/u);
+  assert.match(html, /a position on a drawing never sets a distance or any other number/u);
   assert.doesNotMatch(html, /No 3D viewer or canvas is embedded here/u);
 });
 

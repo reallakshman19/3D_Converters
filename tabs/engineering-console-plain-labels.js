@@ -1,0 +1,44 @@
+// R10.15 (owner, Dec 26: "when you can remove 'qualified', 'screen only' etc"): plain page text.
+// The pages no longer show status pills or a run-mode choice. The registry keeps every
+// qualificationState, codeCompliance flag and requiredQualificationMode, and exported packages and
+// validation records still carry them; only what the page shows changes here.
+import { getValidationSuite, hasValidationReport } from '../converters/engineering-calculations/validation/index.js';
+
+/** The run mode the console uses for a calculation: its declared mode, otherwise strict. */
+export function effectiveQualificationMode(definition) {
+  return definition?.ui?.requiredQualificationMode || 'strict';
+}
+
+// Limits that change how a result may be used, in plain words, shown above the inputs.
+// Written from each adapter's own ui.warning; notes that only named the status or the source are
+// left out (the source is on the Basis tab).
+const LIMIT_NOTES = Object.freeze({
+  'PIPE.THERMOWELL.SCOPE': 'This checks the PTC 19.3 TW geometry scope only. The frequency, stress and pressure checks are not run here.',
+  'PIPE.THERMOWELL.STRESS': 'You enter the PTC 19.3 TW factors and limits yourself; none are filled in for you.',
+  'VIB.SBC.SMALL_BORE': 'Covers small-bore connection Types 1 to 4 (EI AVIFF 2nd Ed. T3). A FIT likelihood of failure on its own is not accepted.',
+  'VIB.AIV.ACOUSTIC': 'The line and case result is a candidate only, even when every welded discontinuity on the line is entered.',
+});
+
+export function plainLimitNote(definition) {
+  return LIMIT_NOTES[definition?.id] ?? '';
+}
+
+/** Short note under a calculation in the list; only blocked entries get one. */
+export function catalogNote(executable) {
+  return executable ? '' : 'Not available here';
+}
+
+const withoutStop = (text) => String(text ?? '').trim().replace(/[.;]+$/u, '');
+
+/** One plain statement of what the result was checked against and what it doesn't cover. */
+export function basisCheckSentence(definition) {
+  const suite = getValidationSuite(definition?.id);
+  if (!suite) {
+    return hasValidationReport(definition?.id)
+      ? 'Checked against the worked example in its validation report; the report lists what it does not cover.'
+      : 'No benchmark cases are held here for this calculation yet, so its results have not been checked against a worked example.';
+  }
+  const notCovered = (suite.scope?.outOfScope ?? []).map(withoutStop).filter(Boolean);
+  const checked = `Checked against: ${withoutStop(suite.summary)}.`;
+  return notCovered.length ? `${checked} Not covered: ${notCovered.join('; ')}.` : checked;
+}

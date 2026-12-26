@@ -48,20 +48,17 @@ test('FIT engineering work pack verifies all deterministic drift gates', async (
   assert.equal(result.checks.every((entry) => entry.status === 'PASS'), true);
 });
 
-test('selected FIT console projects registered SCREENING state without BENCHMARK ONLY copy', () => {
+test('selected FIT console shows no status pills (R10.15) while the registry keeps SCREENING', () => {
   const html = renderEngineeringCalculationConsoleHtml({ definitions, families, definition: fit, state: fitState() });
-  assert.match(html, /TABLE WORKSPACE/u);
-  assert.match(html, /SCREENING/u);
-  assert.doesNotMatch(html, /BENCHMARK ONLY/u);
+  assert.doesNotMatch(html, /TABLE WORKSPACE|BENCHMARK ONLY|engineering-console-pill/u);
+  assert.equal(fit.authority.qualificationState, 'SCREENING');
 });
 
-test('vibration family authority banner is derived from registered screening definitions', () => {
+test('vibration family landing states the use limit in plain words, without authority labels (R10.15)', () => {
   const html = renderVibrationFamilyLanding(definitions);
   assert.equal(screeningDefinitionCount > 0, true);
-  assert.match(html, /carry registered SCREENING authority/u);
-  assert.match(html, new RegExp(`${screeningDefinitionCount} mechanisms`, 'u'));
-  assert.doesNotMatch(html, /No mechanism on this page has screening or design authority/u);
-  assert.match(html, /no screening result grants design authority or complete vibration integrity/u);
+  assert.doesNotMatch(html, /carry registered SCREENING authority|Screening authority:/u);
+  assert.match(html, /No result here is a design approval or a complete vibration integrity assessment/u);
 });
 
 test('Product Freeze remains explicitly independent from FIT engineering qualification', async () => {

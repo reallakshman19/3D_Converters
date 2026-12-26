@@ -1,35 +1,12 @@
 import { isEngineeringCalculationExecutable } from './engineering-calculation-console-model.js';
-import { definitionState, esc, pill } from './engineering-calculation-console-sections.js';
+import { esc } from './engineering-calculation-console-sections.js';
+import { catalogNote } from './engineering-console-plain-labels.js';
 
 const FIT_ID = 'VIB.FIV.FLOW_TURBULENCE';
 const AIV_ID = 'VIB.AIV.ACOUSTIC';
 const FIT_PRODUCT_SURFACE = 'VIBRATION_INTEGRITY_TABLE_WORKSPACE';
 const AIV_QUALIFICATION_SURFACE = 'VIBRATION_AIV_QUALIFICATION_WORKSPACE';
-
-function statusKind(definition) {
-  const state = definitionState(definition);
-  if (state === 'BENCHMARK_ONLY') return 'warn';
-  return isEngineeringCalculationExecutable(definition) ? 'ok' : 'bad';
-}
-
-function hasScreeningAuthority(definition) {
-  const authority = definition.authority ?? {};
-  return authority.engineeringAuthority === 'SCREENING'
-    || ['AUTHORIZED', 'AUTHORIZED_BOUNDED'].includes(authority.screeningAuthority)
-    || authority.qualificationState === 'SCREENING';
-}
-
-function screeningAuthorityLabel(definition) {
-  const authority = definition.authority ?? {};
-  if (authority.screeningAuthority === 'AUTHORIZED_BOUNDED') return 'Screening authority: BOUNDED';
-  if (authority.screeningAuthority === 'AUTHORIZED') return 'Screening authority: AUTHORIZED';
-  return hasScreeningAuthority(definition) ? 'Screening authority: SCREENING' : 'Screening authority: NONE';
-}
-
-function programmeLabel(definition) {
-  if (definition.id === FIT_ID && definitionState(definition) === 'PRODUCTION') return `Programme #${definition.qualificationIssue ?? 429}`;
-  return definition.qualificationIssue ? `Issue #${definition.qualificationIssue}` : 'No qualification issue';
-}
+// R10.15: status pills, authority labels and the authority banner are not shown on this landing.
 
 function mechanismAction(definition) {
   const executable = isEngineeringCalculationExecutable(definition);
@@ -41,10 +18,10 @@ function mechanismAction(definition) {
   const label = fitWorkspace
     ? 'Open FIT workspace'
     : aivQualification
-      ? 'Open AIV qualification workspace'
+      ? 'Open AIV workspace'
       : executable
         ? 'Open calculation'
-        : 'View qualification basis';
+        : 'View basis';
   return `<button type="button" class="engineering-console-btn ${fitWorkspace ? 'primary' : ''}" data-calc-id="${esc(definition.id)}">${label}</button>`;
 }
 
@@ -56,22 +33,12 @@ function mechanismCard(definition) {
         <h3>${esc(definition.shortName || definition.name)}</h3>
         <div class="engineering-console-id">${esc(definition.id)}</div>
       </div>
-      <div class="engineering-vibration-card-status">${pill(definitionState(definition), statusKind(definition))}</div>
+      ${catalogNote(isEngineeringCalculationExecutable(definition)) ? `<div class="engineering-vibration-card-status"><small>${esc(catalogNote(false))}</small></div>` : ''}
     </div>
     <p>${esc(definition.purpose || '')}</p>
-    <div class="engineering-vibration-meta"><span>${esc(programmeLabel(definition))}</span><span>${esc(screeningAuthorityLabel(definition))}</span><span>Design authority: NO</span></div>
     ${limitations.length ? `<ul>${limitations.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>` : ''}
     <div class="engineering-console-actions">${mechanismAction(definition)}</div>
   </article>`;
-}
-
-function authorityBanner(rows) {
-  const screening = rows.filter((definition) => hasScreeningAuthority(definition)
-    && isEngineeringCalculationExecutable(definition));
-  if (screening.length === 0) {
-    return '<div class="engineering-console-banner warn"><strong>Authority boundary.</strong> No registered mechanism currently carries SCREENING authority; evidence or benchmark capability does not imply screening authority.</div>';
-  }
-  return `<div class="engineering-console-banner warn"><strong>Authority boundary.</strong> ${screening.length} mechanisms currently carry registered SCREENING authority. Product lifecycle is shown separately; no screening result grants design authority or complete vibration integrity.</div>`;
 }
 
 export function renderVibrationFamilyLanding(definitions = []) {
@@ -81,12 +48,11 @@ export function renderVibrationFamilyLanding(definitions = []) {
     <header class="engineering-vibration-header">
       <div>
         <h2>Vibration &amp; Dynamic Screening</h2>
-        <p>Mechanism-specific vibration integrity. Product lifecycle and engineering screening authority are shown separately without promoting evidence into design authority.</p>
+        <p>Pick a mechanism to open its calculation. No result here is a design approval or a complete vibration integrity assessment.</p>
       </div>
-      <div class="engineering-vibration-count">${rows.length} mechanisms · ${blocked} blocked</div>
+      <div class="engineering-vibration-count">${rows.length} mechanisms${blocked ? ` · ${blocked} not available here` : ''}</div>
     </header>
-    ${authorityBanner(rows)}
-    <div class="engineering-vibration-boundary"><strong>ENGINEERING AUTHORITY BOUNDARY</strong><span>TABLES / explicit engineering contracts = engineering facts. SVG / pixel geometry = presentation only. Governed AIV canvas/navigation/relationship authoring may exist, but presentation geometry never creates engineering physical distance or numerical authority.</span></div>
+    <div class="engineering-vibration-boundary"><span>The values in each page's tables are what the calculation uses. The drawings only show those values; a position on a drawing never sets a distance or any other number.</span></div>
     <div class="engineering-vibration-grid">${rows.map(mechanismCard).join('')}</div>
   </section>`;
 }
