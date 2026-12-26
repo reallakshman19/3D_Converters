@@ -67,7 +67,7 @@ function summary(state) {
   const cards = [
     ['Relationships', readiness.counts.rows],
     ['Ready', readiness.counts.readyForQualification],
-    ['Method gap', readiness.counts.methodGap],
+    ['No method', readiness.counts.methodGap],
     ['Not ready', readiness.counts.notReady],
     ['Not applicable', readiness.counts.notApplicable],
   ];
@@ -79,7 +79,7 @@ function blockerSummary(state) {
   if (!readiness) return '';
   const blockers = (readiness.rows ?? []).filter((row) => !['READY_FOR_QUALIFICATION', 'NOT_APPLICABLE'].includes(row.status));
   if (!blockers.length) {
-    return '<div class="aivq-banner is-qualified"><strong>Readiness clear</strong><span>No relationship-level NOT_READY or METHOD_GAP blocker remains. Review any resolved assumptions below before screening.</span></div>';
+    return '<div class="aivq-banner is-qualified"><strong>Readiness clear</strong><span>No relationship is not ready or missing a method. Review any assumptions below before screening.</span></div>';
   }
   const rows = blockers.slice(0, 6).map((row) => {
     const issue = issueItems(row, false)[0];
@@ -98,8 +98,8 @@ function assumptionReview(state) {
   const fingerprint = aivAssumptionResolutionFingerprint(resolution);
   return `<div class="aivq-banner ${accepted ? 'is-qualified' : 'is-warning'} aivq-assumption-review">
     <strong>${accepted ? 'Assumptions accepted for this run' : 'Assumption review required before screening'}</strong>
-    <span>${esc(count)} resolved assumptions are part of the current screening inputs · set ${esc(fingerprint)}. Acceptance is an execution safeguard only; it does not change screening or design authority.</span>
-    <div class="aivq-actions"><button type="button" class="engineering-console-btn" data-aiv-action="review-assumptions">Review assumptions</button>${accepted ? '<span class="aivq-status ok">ACCEPTED</span>' : `<button type="button" class="engineering-console-btn primary" data-aiv-action="accept-assumptions">Accept ${esc(count)} assumptions for this run</button>`}</div>
+    <span>${esc(count)} ${count === 1 ? 'assumption is' : 'assumptions are'} part of the current screening inputs · set ${esc(fingerprint)}. Accepting ${count === 1 ? 'it' : 'them'} only lets this run go ahead; it changes no result.</span>
+    <div class="aivq-actions"><button type="button" class="engineering-console-btn" data-aiv-action="review-assumptions">Review assumptions</button>${accepted ? '<span class="aivq-status ok">Accepted</span>' : `<button type="button" class="engineering-console-btn primary" data-aiv-action="accept-assumptions">Accept ${esc(count)} ${count === 1 ? 'assumption' : 'assumptions'} for this run</button>`}</div>
   </div>`;
 }
 
