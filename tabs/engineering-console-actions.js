@@ -24,7 +24,7 @@ import { readFluidSelection } from './engineering-console-fluid-control.js';
 import { handleModulusImportAction } from './engineering-console-modulus-control.js';
 
 // Pickers whose choices survive a redraw of the page.
-const REMEMBERED_PICKERS = Object.freeze(['b313Material', 'pipingClass', 'weightComponent', 'fluid', 'boltThread', 'elasticModulus', 'flangeBolting']);
+const REMEMBERED_PICKERS = Object.freeze(['b313Material', 'pipingClass', 'weightComponent', 'fluid', 'boltThread', 'elasticModulus', 'flangeBolting', 'b313Stress2022']);
 
 function readCatalogSelection(role, groupEl) {
   if (!groupEl) return {};
@@ -35,6 +35,7 @@ function readCatalogSelection(role, groupEl) {
   if (role === 'pipingClass') return { pipingClass: val('pipingClass'), nps: val('nps'), role: val('role') || 'header' };
   if (role === 'shellPipe' || role === 'tailpipe') return { nps: val('nps'), schedule: val('schedule') };
   if (role === 'b313Material') return { materialId: val('materialId'), manufacturingRoute: val('manufacturingRoute') || 'SEAMLESS', temperatureC: val('temperatureC'), role: val('role') || 'both' };
+  if (role === 'b313Stress2022') return { stressMaterialId: val('stressMaterialId'), stressTemperatureC: val('stressTemperatureC') };
   const rawOpt = val('option');
   if (role === 'ug28Material' || role === 'greFlange' || role === 'nc3658Joint' || role === 'equipLayout') return { presetId: rawOpt };
   if (role === 'orifice') return { orificeLetter: rawOpt };
@@ -165,7 +166,7 @@ function handleCatalogParamInput(target, { state, eventType, render }) {
   const role = groupEl.dataset.catalogGroup;
   if (eventType === 'change') {
     state.catalogSelections = { ...(state.catalogSelections ?? {}), [role]: readCatalogSelection(role, groupEl) };
-    if (['materialId', 'pipingClass', 'target', 'typeDesc', 'rating', 'fluid', 'modulusMaterial'].includes(target.dataset.catalogParam)) render?.();
+    if (['materialId', 'pipingClass', 'target', 'typeDesc', 'rating', 'fluid', 'modulusMaterial', 'stressMaterialId'].includes(target.dataset.catalogParam)) render?.();
   }
   return true;
 }
