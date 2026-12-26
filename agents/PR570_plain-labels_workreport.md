@@ -18,8 +18,8 @@ Owner, Dec 26: "when you can remove 'qualified', 'screen only' etc". Display cha
 - Engineering test set: 2,666 tests, 2,656 pass, 7 fail, 3 skipped. The same 7 fail on main (six CL-A1 R04c-R09 files that need the drawing source in the environment, and the B31.3 preview wall audit controller).
 - Browser check on the branch: NOT_RUN (no headless browser here).
 
-## Open technical point
-`PIPE.B313.MATERIAL_DESIGN` has no declared mode, so it runs in strict, as the page's default did before. Strict refuses the material table rows (their status is screening), so the table lookup on that page only works with typed factors. Before this change a user could pick "screening" in the hidden Run Mode menu. Whether that calc should declare screening is left to the owner.
+## B31.3 material design run mode (owner's decision, Dec 26)
+`PIPE.B313.MATERIAL_DESIGN` declares no mode. The owner chose the built-in table ("Yes, merge that way", Dec 26), so the page runs that calc in screening through a page run-mode entry in `tabs/engineering-console-plain-labels.js`; a picked material with no typed factors calculates from the table. The registry entry, its state and the REFUSE_STRICT validation case are unchanged, and strict still refuses. Test: `tests/plain-labels.test.mjs` runs the console request path with a picked A106 B material in the page mode (calculates, S from the table) and in strict (refused with B313_FACTOR_DATA_INCOMPLETE).
 
 ## Review fixes (coordinator, Dec 26)
 - `tabs/vibration-aiv-qualification-tab.js` line 36 (and docs/ copy) had an unescaped apostrophe in a single-quoted string ("the facility's AIV check"), so the module did not parse and the AIV page would not open. Reworded to "do not cover the AIV check for the facility". `node --input-type=module --check` now exits 0 on both copies.

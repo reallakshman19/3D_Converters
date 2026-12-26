@@ -86,3 +86,29 @@ test('the B31.3 pages say where the picker factors come from and that E, W and Y
     assert.match(note, /no E, W or Y tables, so those three have not been checked against the Code; confirm them before use/u);
   }
 });
+
+test('B31.3 material design: a picked material with no typed factors calculates in the page run mode (owner, Dec 26)', async () => {
+  const { buildValidatedRequest } = await import('../tabs/engineering-console-batch-audit.js');
+  const { calculateEngineering } = await import('../converters/engineering-calculations/index.js');
+  const material = byId('PIPE.B313.MATERIAL_DESIGN');
+  assert.equal(effectiveQualificationMode(material), 'screening');
+  assert.equal(material.ui?.requiredQualificationMode, undefined); // registry entry unchanged
+  const seed = {
+    materialId: 'CS-A106-B', designTemperature: 120, manufacturingRoute: 'SEAMLESS', designPressure: 5.11, outsideDiameter: 273,
+    corrosionAllowance: 6, mechanicalAllowance: 0, erosionAllowance: 0, otherAllowance: 0,
+    negativeMillTolerance: { basis: 'percent', value: 12.5 }, dn: 250, dimensionStandard: 'ASME B36.10M',
+  };
+  const run = (qualificationMode) => {
+    const state = { draft: createEngineeringConsoleDraft(material, seed), mode: 'single', qualificationMode };
+    const built = buildValidatedRequest(state, material);
+    assert.equal(built.ok, true, JSON.stringify(built.errors));
+    return calculateEngineering(built.request);
+  };
+  const page = run(effectiveQualificationMode(material));
+  assert.equal(page.ok, true, JSON.stringify(page.errors));
+  assert.ok(page.outputs.allowableStressMPa > 0);
+  assert.notEqual(page.intermediates.factorSources.S.authority, 'CALLER_OVERRIDE');
+  const strict = run('strict');
+  assert.equal(strict.ok, false);
+  assert.equal(strict.errors[0].code, 'B313_FACTOR_DATA_INCOMPLETE');
+});

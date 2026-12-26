@@ -4,9 +4,14 @@
 // validation records still carry them; only what the page shows changes here.
 import { getValidationSuite, hasValidationReport } from '../converters/engineering-calculations/validation/index.js';
 
-/** The run mode the console uses for a calculation: its declared mode, otherwise strict. */
+// Page run modes for calcs that declare none. Owner, Dec 26 ("Yes, merge that way", answering whether the
+// B31.3 material design page should use its built-in table): that page runs in screening, so a picked
+// material calculates from the table. The registry entry and its strict refusal case are unchanged.
+const PAGE_RUN_MODES = Object.freeze({ 'PIPE.B313.MATERIAL_DESIGN': 'screening' });
+
+/** The run mode the console uses for a calculation: its declared mode, then its page mode, otherwise strict. */
 export function effectiveQualificationMode(definition) {
-  return definition?.ui?.requiredQualificationMode || 'strict';
+  return definition?.ui?.requiredQualificationMode || PAGE_RUN_MODES[definition?.id] || 'strict';
 }
 
 // Limits that change how a result may be used, in plain words, shown above the inputs.
