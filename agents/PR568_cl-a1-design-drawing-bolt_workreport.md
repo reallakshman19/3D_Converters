@@ -82,4 +82,4 @@ M24 24-36, M30 42-48). Nothing changed at other sizes.
 | Browser check of the branch | NOT_RUN (Pages serves main only; no headless browser here) |
 
 ## EXACT_NEXT_ACTION
-Rename this report once the PR number is known; owner to raise the drawing torque with the drawing's owner.
+Renamed for PR 568. Owner to raise the drawing torque with the drawing's owner.
