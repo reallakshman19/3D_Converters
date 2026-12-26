@@ -1,5 +1,5 @@
 {
-  "lastId": 1831,
+  "lastId": 1834,
   "entries": [
     {
       "id": 1,
@@ -13027,6 +13027,27 @@
       "file": "converters/engineering-calculations/supports/cl-a1/fea-master-view.mjs",
       "context": "R10.13.12: All inputs shows filled numbers to ten figures; stored values unchanged",
       "backupFile": "1831_converters_engineering_calculations_supports_cl_a1_fea_master_view_mjs.bak"
+    },
+    {
+      "id": 1832,
+      "timestamp": "2026-12-26 08:05:51",
+      "file": "converters/engineering-calculations/supports/cl-a1/workspace-ui.mjs",
+      "context": "R10.13.9: long result notes span the row so the cards are not cramped",
+      "backupFile": "1832_converters_engineering_calculations_supports_cl_a1_workspace_ui_mjs.bak"
+    },
+    {
+      "id": 1833,
+      "timestamp": "2026-12-26 08:05:51",
+      "file": "converters/engineering-calculations/supports/cl-a1/index.html",
+      "context": "R10.13.9: long result notes span the row so the cards are not cramped",
+      "backupFile": "1833_converters_engineering_calculations_supports_cl_a1_index_html.bak"
+    },
+    {
+      "id": 1834,
+      "timestamp": "2026-12-26 08:06:32",
+      "file": "tabs/engineering-calculations.css",
+      "context": "R10.13.9: CL-A1 and PU-A1 launcher cards get padding and a button-style link",
+      "backupFile": "1834_tabs_engineering_calculations_css.bak"
     }
   ]
 }

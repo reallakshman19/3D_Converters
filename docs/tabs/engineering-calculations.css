@@ -82,3 +82,7 @@
 @media (max-width:640px){.engineering-console-card,.engineering-console-definition{padding:10px}.engineering-console-actions-bar .engineering-console-actions{width:100%}.engineering-console-control-row{flex-wrap:wrap}}
 .engineering-console-field{align-content:start;grid-template-columns:minmax(0,1fr)}.engineering-console-field-source{overflow-wrap:anywhere}
 .engineering-console-choice,.engineering-console-choice>div:not([hidden]){display:grid;gap:5px;flex:1;min-width:0;grid-template-columns:minmax(0,1fr)}
+/* R10.13.9: the CL-A1 and PU-A1 launcher cards hold plain text, so they need the card padding the product hosts drop. */
+.engineering-console-product-card[data-cl-a1-workspace],.engineering-console-product-card[data-pu-a1-workspace]{padding:16px;display:grid;gap:10px}
+.engineering-console-product-card[data-cl-a1-workspace] h2{margin:0;font-size:18px}.engineering-console-product-card[data-cl-a1-workspace] p,.engineering-console-product-card[data-pu-a1-workspace] p{margin:0;color:var(--text-muted,#9aa8b8)}
+a.engineering-console-btn{display:inline-block;text-decoration:none}
