@@ -27,7 +27,7 @@ const LIMIT_NOTES = Object.freeze({
   'VIB.AIV.ACOUSTIC': 'The line and case result is a candidate only, even when every welded discontinuity on the line is entered.',
   // R10.15 review: where the B31.3 factors come from, checked against the sources package (Table A-1/A-1M extract only).
   'PIPE.B313.MATERIAL_DESIGN': B313_FACTOR_NOTE,
-  'PIPE.B313.THICKNESS': B313_FACTOR_NOTE,
+  'PIPE.B313.THICKNESS': `${B313_FACTOR_NOTE} The separate 2022 picker fills S alone from ASME B31.3-2022 Table A-1M at a printed temperature and leaves E, W and Y as they are, so make sure those three suit the same material and temperature.`,
 });
 
 export function plainLimitNote(definition) {

@@ -13,11 +13,9 @@ const THK = 'PIPE.B313.THICKNESS';
 const MAT = 'PIPE.B313.MATERIAL_DESIGN';
 const ALLOWANCES = { corrosionAllowance: 0, mechanicalAllowance: 0, erosionAllowance: 0, otherAllowance: 0 };
 
-test('R4.2: both B31.3 calcs offer a pipe size and a material picker', () => {
-  for (const id of [THK, MAT]) {
-    const keys = listCatalogSelectors(id).map((s) => s.key);
-    assert.deepEqual(keys, ['pipingClass', 'shellPipe', 'b313Material'], id);
-  }
+test('R4.2: both B31.3 calcs offer a pipe size and a material picker; the thickness calc also offers the 2022 S table', () => {
+  assert.deepEqual(listCatalogSelectors(THK).map((s) => s.key), ['pipingClass', 'shellPipe', 'b313Material', 'b313Stress2022']);
+  assert.deepEqual(listCatalogSelectors(MAT).map((s) => s.key), ['pipingClass', 'shellPipe', 'b313Material']);
 });
 
 test('R4.2: every listed material, route and temperature fills S, E, W and Y with a source (thickness)', () => {
