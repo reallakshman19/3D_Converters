@@ -1,5 +1,5 @@
 {
-  "lastId": 1724,
+  "lastId": 1725,
   "entries": [
     {
       "id": 1,
@@ -12278,6 +12278,13 @@
       "file": "scripts/ci/eng-calc-extra-test-files.txt",
       "context": "PR-R aiv no placeholder source data: ask for blank flow, pressures, temperature, MW, distance, units and sonic state",
       "backupFile": "1724_scripts_ci_eng_calc_extra_test_files_txt.bak"
+    },
+    {
+      "id": 1725,
+      "timestamp": "2026-12-26 04:19:13",
+      "file": "tabs/engineering-calculations-tab.js",
+      "context": "keep AIV/FIT workspace across console re-renders (browser check fault R10.13a)",
+      "backupFile": "1725_tabs_engineering_calculations_tab_js.bak"
     }
   ]
 }
