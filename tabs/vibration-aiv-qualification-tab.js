@@ -20,6 +20,7 @@ import { createAivUnifiedCanvasController } from './vibration-aiv-unified-canvas
 import { renderAivUnifiedCanvasSelectedDetailHtml } from './vibration-aiv-unified-canvas-inspector.js?v=20260816-aiv-canvas-release-1';
 import { downloadAivText, ensureAivQualificationStylesheet } from './vibration-aiv-workspace-browser.js';
 import { applyAivFlareNetworkPresentationState, loadAivSmallFlareMock } from './vibration-aiv-workspace-loaders.js?v=20260816-aiv-526-editor-3';
+import { applyAivFacilityHandoff } from './vibration-aiv-facility-handoff-update.js';
 
 function esc(value) {
   return String(value ?? '')
@@ -197,11 +198,16 @@ export function renderAivQualificationWorkspace(container, options = {}) {
   render();
   masterDbController.loadBundled();
 
-  return () => {
+  const destroy = () => {
     state.destroyed = true;
     canvasExportController.destroy();
     canvasController.destroy();
     container.removeEventListener('click', onClick);
     container.removeEventListener('change', onChange);
   };
+  // The console keeps this workspace mounted across its re-renders; a changed facility handoff comes in here.
+  destroy.updateHandoffs = (handoffs) => {
+    if (applyAivFacilityHandoff(state, handoffs, { clearReadiness: execution.clearReadiness })) render();
+  };
+  return destroy;
 }

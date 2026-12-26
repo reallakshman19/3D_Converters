@@ -39,6 +39,7 @@ import { VIBRATION_PROJECT_EVIDENCE_HANDOFF_EVENT, createVibrationProjectEvidenc
 import { VIBRATION_PROJECT_LIFECYCLE_CHANGED_EVENT, VIBRATION_PROJECT_LIFECYCLE_HANDOFF_EVENT, createVibrationProjectLifecycleHandoff } from './vibration-project-lifecycle-handoff.js';
 import { PU_A1_WORKSPACE, PU_A1_WORKSPACE_ID, includePuA1Workspace } from './engineering-pua1-workspace.js';
 import { CL_A1_WORKSPACE, CL_A1_WORKSPACE_ID, includeClA1Workspace } from './engineering-cla1-workspace.js';
+import { keepableProduct, pushHandoffs, recordMountedProduct, releaseProduct, restoreProduct } from './engineering-product-surface-keeper.js';
 
 const FIT_CALCULATION_ID = 'VIB.FIV.FLOW_TURBULENCE';
 const AIV_CALCULATION_ID = 'VIB.AIV.ACOUSTIC';
@@ -87,7 +88,7 @@ async function mountProductSurface(container, state, definition, ctx) {
       const module = await import('./vibration-integrity-tab.js?v=20260821-m14-verification-authoring-1');
       if (ctx.destroyed || token !== ctx.productToken || definition.id !== FIT_CALCULATION_ID || state.familyLanding) return;
       host.innerHTML = '';
-      ctx.productDestroy = module.renderVibrationIntegrityTab(host, { projectEvidenceHandoff: state.projectEvidenceHandoff, projectLifecycleHandoff: state.projectLifecycleHandoff }) || null;
+      recordMountedProduct(ctx, definition.id, host, module.renderVibrationIntegrityTab(host, { projectEvidenceHandoff: state.projectEvidenceHandoff, projectLifecycleHandoff: state.projectLifecycleHandoff }));
       return;
     }
     if (definition.id === AIV_CALCULATION_ID) {
@@ -96,11 +97,11 @@ async function mountProductSurface(container, state, definition, ctx) {
       const module = await import('./vibration-aiv-qualification-tab.js?v=20260820-aiv-facility-scenario-1');
       if (ctx.destroyed || token !== ctx.productToken || definition.id !== AIV_CALCULATION_ID || state.familyLanding) return;
       host.innerHTML = '';
-      ctx.productDestroy = module.renderAivQualificationWorkspace(host, {
+      recordMountedProduct(ctx, definition.id, host, module.renderAivQualificationWorkspace(host, {
         facilityScenarioHandoff: state.facilityScenarioHandoff,
         facilityScenarioHandoffStatus: state.facilityScenarioHandoffStatus,
         facilityScenarioHandoffErrorCode: state.facilityScenarioHandoffErrorCode,
-      }) || null;
+      }));
     }
   } catch (error) {
     if (ctx.destroyed || token !== ctx.productToken) return;
@@ -210,6 +211,7 @@ function createRoadmapHandlers(ctx) {
       state.facilityScenarioHandoff = ec.selectedAssessment?.facilityScenarioHandoff ?? null;
       state.facilityScenarioHandoffStatus = ec.selectedAssessment?.facilityScenarioHandoffStatus ?? null;
       state.facilityScenarioHandoffErrorCode = ec.selectedAssessment?.facilityScenarioHandoffErrorCode ?? null;
+      pushHandoffs(ctx, state);
     },
     onProject: (e) => {
       const project = e.detail?.project ?? null;
@@ -226,14 +228,15 @@ function setupRenderHooks(ctx) {
   const { container, state, context, definitions, families } = ctx;
   ctx.render = () => {
     ctx.productToken += 1;
-    try { ctx.productDestroy?.(); } catch (err) { console.warn('Engineering product cleanup failed', err); }
-    ctx.productDestroy = null;
+    const kept = keepableProduct(ctx, state);
+    if (!kept) releaseProduct(ctx);
     if (state.activeView === 'validation' && !state.familyLanding) ctx.validationLoader.ensure(ctx.definition.id);
     state.validationEntry = ctx.validationLoader.get(ctx.definition.id);
     const { definition } = ctx;
     container.innerHTML = renderEngineeringCalculationConsoleHtml({ definitions, families, definition, state });
     ctx.roadmapController.render({ definition, state });
-    mountProductSurface(container, state, ctx.definition, ctx);
+    if (kept) { restoreProduct(container, kept); pushHandoffs(ctx, state); }
+    else mountProductSurface(container, state, ctx.definition, ctx);
   };
   ctx.resetForDefinition = (next, view = null) => {
     ctx.definition = next; state.familyLanding = null; state.selectedId = next.id; state.selectedFamily = next.family;
@@ -281,7 +284,7 @@ export function renderEngineeringCalculationsTab(container, { context = null } =
   container.addEventListener('change', onChange);
   ctx.render();
   return () => {
-    ctx.destroyed = true; ctx.productToken += 1; try { ctx.productDestroy?.(); } catch {}
+    ctx.destroyed = true; ctx.productToken += 1; releaseProduct(ctx);
     ctx.roadmapController.destroy();
     container.removeEventListener(VIBRATION_ROADMAP_STATE_EVENT, rm.onFacility);
     container.removeEventListener(VIBRATION_PROJECT_CHANGED_EVENT, rm.onProject);
