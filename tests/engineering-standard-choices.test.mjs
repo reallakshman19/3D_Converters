@@ -27,7 +27,7 @@ const typedHidden = (html, key) => new RegExp(`data-choice-typed="${key}" hidden
 
 test('R9.4: every choice names its source, and its field exists on the calc', () => {
   const fields = listStandardChoiceFields();
-  assert.equal(fields.length, 7);
+  assert.equal(fields.length, 8);
   for (const { calculationId, fieldKey } of fields) {
     const spec = getStandardChoices(calculationId, fieldKey);
     assert.ok(spec.source.length > 10 && spec.options.length > 0, fieldKey);
@@ -36,9 +36,20 @@ test('R9.4: every choice names its source, and its field exists on the calc', ()
   assert.deepEqual(getStandardChoices(SLUG.id, 'elbowAngleDeg').options.map((item) => item.value), [45, 90, 180]);
 });
 
-test('R9.4: the blast drag coefficient stays a typed number until a sourced list exists', () => {
-  assert.equal(getStandardChoices('HAZARD.BLAST.SCREENING', 'dragCoefficient'), null);
-  assert.equal(getEngineeringCalculationDefinition('HAZARD.BLAST.SCREENING').inputs.find((i) => i.key === 'dragCoefficient').type, 'number');
+test('R10.17: the blast drag coefficient offers the DNVGL-RP-D101 value with its source, picks nothing for the user and keeps Other', () => {
+  const blast = getEngineeringCalculationDefinition('HAZARD.BLAST.SCREENING');
+  const spec = getStandardChoices(blast.id, 'dragCoefficient');
+  assert.match(spec.source, /DNVGL-RP-D101 \(July 2017\) 3\.11\.2\.5, which follows API RP 2FB/u);
+  assert.deepEqual(spec.options.map((item) => item.value), [1]);
+  assert.equal(spec.other, true);
+  const field = blast.inputs.find((i) => i.key === 'dragCoefficient');
+  assert.equal(field.type, 'number');
+  assert.match(field.help, /recommends 1\.0 for blast loads on piping, following API RP 2FB/u);
+  assert.match(blast.inputs.find((i) => i.key === 'fdlf').help, /3\.11\.2\.6: without a dynamic or modal analysis, a conservative 1\.5 to 2\.0/u);
+  const state = newState(blast);
+  assert.equal(state.draft.values.dragCoefficient ?? '', '', 'no value is filled until the user picks');
+  choose(blast, state, 'dragCoefficient', '0');
+  assert.equal(Number(state.draft.values.dragCoefficient), 1);
 });
 
 test('R9.4: no choice is made for the user, and a blank angle is still refused', () => {

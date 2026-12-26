@@ -136,8 +136,8 @@ const inputs = Object.freeze([
   pressure('dragPressureBar', 'Drag pressure'),
   pressure('overpressureBar', 'Side-on overpressure'),
   pressure('criticality1DragPressureBar', 'Criticality 1 drag pressure'),
-  factor('fdlf', 'Dynamic load factor FDLF'),
-  factor('dragCoefficient', 'Drag coefficient Cd'),
+  { ...factor('fdlf', 'Dynamic load factor FDLF'), help: 'From the explosion study or a dynamic analysis. DNVGL-RP-D101 (2017) 3.11.2.6: without a dynamic or modal analysis, a conservative 1.5 to 2.0; with the span frequency and blast duration, read it from a response chart.' },
+  { ...factor('dragCoefficient', 'Drag coefficient Cd'), help: 'DNVGL-RP-D101 (2017) 3.11.2.5 recommends 1.0 for blast loads on piping, following API RP 2FB. Steady-flow charts give about 0.6 to 0.7, but they do not hold for an accelerating blast wind.' },
   { key: 'referenceWindPressureKpa', label: 'Reference wind pressure in the CAESAR model', type: 'number', quantity: 'pressure', canonicalUnit: 'kPa', pressureReference: 'gauge', minExclusive: 0, required: false },
   { key: 'pipeOutsideDiameterMm', label: 'Pipe outside diameter', type: 'number', quantity: 'length', canonicalUnit: 'mm', minExclusive: 0, required: false },
 ]);

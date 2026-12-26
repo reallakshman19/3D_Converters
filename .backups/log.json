@@ -1,5 +1,5 @@
 {
-  "lastId": 1793,
+  "lastId": 1797,
   "entries": [
     {
       "id": 1,
@@ -12761,6 +12761,34 @@
       "file": "converters/engineering-calculations/equipment/API610_BASIS.md",
       "context": "verdict rule",
       "backupFile": "1761_converters_engineering_calculations_equipment_API610_BASIS_md.bak"
+    },
+    {
+      "id": 1794,
+      "timestamp": "2026-12-26 06:08:13",
+      "file": "converters/engineering-calculations/adapters/hazard-blast.js",
+      "context": "R10.17 blast Cd and FDLF source",
+      "backupFile": "1754_converters_engineering_calculations_adapters_hazard_blast_js.bak"
+    },
+    {
+      "id": 1795,
+      "timestamp": "2026-12-26 06:08:13",
+      "file": "converters/engineering-calculations/catalog/standard-choices.js",
+      "context": "R10.17 blast Cd and FDLF source",
+      "backupFile": "1755_converters_engineering_calculations_catalog_standard_choices_js.bak"
+    },
+    {
+      "id": 1796,
+      "timestamp": "2026-12-26 06:08:37",
+      "file": "tests/engineering-standard-choices.test.mjs",
+      "context": "R10.17 blast Cd sourced list",
+      "backupFile": "1756_tests_engineering_standard_choices_test_mjs.bak"
+    },
+    {
+      "id": 1797,
+      "timestamp": "2026-12-26 06:09:52",
+      "file": "agents/PR_R_blast-cd-source_workreport.md",
+      "context": "rename",
+      "backupFile": "1757_agents_PR_R_blast_cd_source_workreport_md.bak"
     }
   ]
 }
