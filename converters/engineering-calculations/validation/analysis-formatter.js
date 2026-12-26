@@ -96,12 +96,21 @@ function flangeAnalysis(id, o = {}, i = {}) {
   ];
 }
 
+// Table 5 verdict from its own utilization, so an Annex F failure is not reported as a Table 5 one.
+function table5Text(u) {
+  if (!Number.isFinite(u)) return '—';
+  return u <= 1 ? 'All within Table 5 × mult' : 'Exceeded Table 5 limit';
+}
+
 function equipAnalysis(id, o = {}, i = {}, d = {}) {
   if (id === 'EQUIP.API610.NOZZLE_LOADS') {
     const count = i?.nozzles?.length ?? d?.nozzles?.length ?? '—';
     return [
       step('Pump orientation & governing nozzle', `Max utilization across ${count} nozzles`, `${o.governingNozzle ?? '—'} (${o.governingComponent ?? '—'})`, `u=${fmtVal(o.governingUtilization)}`),
-      step('Resultant forces / moments checked', '8 criteria/nozzle: FX, FY, FZ, FR, MX, MY, MZ, MR', o.allChecksPass === true ? 'All within Table 5 × mult' : 'Exceeded Table 5 limit', 'N / N·m'),
+      step('Resultant forces / moments checked', '8 criteria/nozzle: FX, FY, FZ, FR, MX, MY, MZ, MR', table5Text(o.governingUtilization), 'N / N·m'),
+      ...(o.annexFResult && o.annexFResult !== 'NOT_CHECKED'
+        ? [step('Annex F check', `${o.annexFGoverningCheck ?? '—'} governs`, o.annexFResult === 'PASS' ? 'Annex F passes' : 'Annex F fails', `u=${fmtVal(o.annexFGoverningUtilization)}`)]
+        : []),
     ];
   }
   const comb = i?.combined ?? {};

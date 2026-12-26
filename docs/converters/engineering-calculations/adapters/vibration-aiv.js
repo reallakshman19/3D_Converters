@@ -195,7 +195,7 @@ export const VIBRATION_AIV_ENGINEERING_CALCULATION_DEFINITION = Object.freeze({
   name: 'Acoustic-Induced Vibration Screening',
   shortName: 'Acoustic-Induced Vibration',
   methodRevision: 'ei-aviff2-aiv-auto-screening-v3',
-  purpose: 'Execute the traceable 10-stage AIV method for assessment-level screening, derived line/case reduction and explicit welded-discontinuity inventory completeness custody.',
+  purpose: 'Run the 10-stage EI AIV method: likelihood of failure for each source and line, with the line and case reduction shown and a check that every welded discontinuity is listed.',
   authority: {
     calculationState: 'IMPLEMENTED',
     qualificationState: 'SCREENING',

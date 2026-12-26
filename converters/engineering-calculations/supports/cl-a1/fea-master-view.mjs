@@ -3,6 +3,7 @@
 import {MASTER_GROUPS,MASTER_FIELDS,CHECKS,CHECK_MAPS,caseFromMaster,checksUsing,parseMasterValue,formatMasterValue} from './fea-master-fields.mjs';
 import {r50Master,R50_GAPS} from './fea-master-r50.mjs';
 import {templatePort} from './benchmark-template-links.mjs';
+import {feaCheckState} from './fea-check-state.mjs';
 import {historicalSizes,historicalCoverage} from './historical-preset.mjs';
 import {validateAnnulus} from './continuum-fea.mjs';
 import {validateSplit} from './split-continuum.mjs';
@@ -77,10 +78,10 @@ export function setupFEAMaster(doc,{getDesign,getLibrary,useAllHistory}={}){
  function refresh(){
   const needed=new Set();
   for(const [id,tab] of CHECKS){
-   const s=checkStatus(id,m),r=rows[id],solved=!!templatePort(doc,id)?.result();s.missing.forEach(k=>needed.add(k));
+   const s=checkStatus(id,m),r=rows[id],res=templatePort(doc,id)?.result(),solved=!!res,warned=feaCheckState(res)==='warning';s.missing.forEach(k=>needed.add(k));
    r.state.textContent=s.ready?'Ready':'Needs: '+[...s.missing.map(label),...s.other].join('; ');
-   r.result.textContent=r.solving&&!solved?'Solving… (open the tab to follow it)':solved?'Solved. Open the tab to read it.':'Not solved';
-   const b=doc.querySelector(`[data-fea-subtab="${tab}"]`);if(b)b.dataset.state=solved?'solved':s.ready?'ready':'missing';
+   r.result.textContent=r.solving&&!solved?'Solving… (open the tab to follow it)':warned?'Solved with a warning: the solver did not fully converge. Open the tab to read it.':solved?'Solved. Open the tab to read it.':'Not solved';
+   const b=doc.querySelector(`[data-fea-subtab="${tab}"]`);if(b)b.dataset.state=warned?'warning':solved?'solved':s.ready?'ready':'missing';
   }
   for(const [k,i] of Object.entries(inputs)){
    if(doc.activeElement!==i)i.value=formatMasterValue(MASTER_FIELDS.find(f=>f[0]===k),m[k]);const miss=needed.has(k);

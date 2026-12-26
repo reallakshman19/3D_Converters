@@ -26,6 +26,10 @@ function issueList(groups) {
   return items.map((item) => `<div class="aivq-issue"><code>${esc(item.code)}</code><span>${esc(item.message)}</span></div>`).join('');
 }
 
+// Plain words for the readiness states; the stored state names stay as they are.
+const STATUS_WORDS = Object.freeze({ READY_FOR_QUALIFICATION: 'Ready', NOT_APPLICABLE: 'Not applicable', NOT_READY: 'Not ready', METHOD_GAP: 'No method' });
+const statusWord = (status) => STATUS_WORDS[status] ?? status;
+
 function statusKind(status) {
   if (status === 'READY_FOR_QUALIFICATION' || status === 'NOT_APPLICABLE') return 'ok';
   if (status === 'METHOD_GAP') return 'gap';
@@ -52,7 +56,7 @@ function readinessRows(state) {
     <td>${esc(row.simultaneousSourceGroup ?? '—')}</td>
     <td>${esc(row.phase ?? '—')}</td>
     <td>${esc(row.lowNoiseTrimState ?? '—')}</td>
-    <td><span class="aivq-status ${statusKind(row.status)}">${esc(row.status)}</span></td>
+    <td><span class="aivq-status ${statusKind(row.status)}">${esc(statusWord(row.status))}</span></td>
     <td>${issueList([row.missing, row.invalid, row.methodGaps, row.warnings])}</td>
   </tr>`).join('');
 }
@@ -80,7 +84,7 @@ function blockerSummary(state) {
   const rows = blockers.slice(0, 6).map((row) => {
     const issue = issueItems(row, false)[0];
     const label = `${row.sourceTag || row.sourceCanonicalId} → ${row.assessmentTag || row.assessmentCanonicalId} · ${row.caseId}`;
-    return `<li><button type="button" class="aivq-row-link" data-aiv-row="${esc(row.rowKey)}">${esc(label)}</button><span> · ${esc(row.status)}${issue ? ` · ${esc(issue.code)} — ${esc(issue.message)}` : ''}</span></li>`;
+    return `<li><button type="button" class="aivq-row-link" data-aiv-row="${esc(row.rowKey)}">${esc(label)}</button><span> · ${esc(statusWord(row.status))}${issue ? ` · ${esc(issue.code)} — ${esc(issue.message)}` : ''}</span></li>`;
   }).join('');
   const more = blockers.length > 6 ? `<li>${esc(blockers.length - 6)} additional blocking relationships are listed in Engineering details below.</li>` : '';
   return `<div class="aivq-banner is-warning"><strong>${esc(blockers.length)} relationship${blockers.length === 1 ? '' : 's'} need engineering input</strong><span>Resolve these blockers before screening. Select a relationship to inspect its evidence path.</span><ol class="aivq-list">${rows}${more}</ol></div>`;
@@ -104,7 +108,7 @@ function selectedPath(state) {
   const row = rows.find((item) => item.rowKey === state.selectedRowKey);
   if (!row) return '';
   const relationship = row.relationshipTrace;
-  return `<section class="aivq-card"><div class="aivq-section-head"><div><h4>Selected source → assessment evidence</h4><p>${esc(row.sourceTag || row.sourceCanonicalId)} → ${esc(row.assessmentTag || row.assessmentCanonicalId)} · ${esc(row.caseId)} · ${esc(row.status)}</p></div></div>
+  return `<section class="aivq-card"><div class="aivq-section-head"><div><h4>Selected source → assessment evidence</h4><p>${esc(row.sourceTag || row.sourceCanonicalId)} → ${esc(row.assessmentTag || row.assessmentCanonicalId)} · ${esc(row.caseId)} · ${esc(statusWord(row.status))}</p></div></div>
     <div class="aivq-import-facts"><span>Applicability <strong>${esc(row.applicabilityDisposition)}</strong></span><span>Engineering distance <strong>${distanceCell(row)}</strong></span><span>Distance source <strong>${esc(relationship?.distanceSource ?? '—')}</strong></span><span>Simultaneous group <strong>${esc(row.simultaneousSourceGroup ?? '—')}</strong></span></div>
     ${renderAivTopologyPathHtml(row.topology)}</section>`;
 }
@@ -117,7 +121,7 @@ export function renderAivReadinessPanelHtml(state = {}) {
   const busy = state.busy === true;
   const imports = state.readinessEnvelope?.imports;
   return `<section class="aivq-card">
-    <div class="aivq-section-head"><div><h4>AIV readiness & screening</h4><p>Readiness joins the current visible Sources, Assessments and Source→Assessment tables to topology. Screening requires at least one READY_FOR_QUALIFICATION relationship and no NOT_READY or METHOD_GAP blockers.</p></div></div>
+    <div class="aivq-section-head"><div><h4>AIV readiness & screening</h4><p>Readiness joins the current visible Sources, Assessments and Source→Assessment tables to topology. The calc runs once at least one source and assessment pair is ready and none is not ready or missing a method.</p></div></div>
     <div class="aivq-actions">
       <button type="button" class="engineering-console-btn" data-aiv-action="check-readiness"${!busy && hasWorkingInput(state) ? '' : ' disabled'}>${busy ? 'Working…' : 'Check AIV readiness'}</button>
       <button type="button" class="engineering-console-btn primary" data-aiv-action="run-screening"${!busy && isAivScreeningReady(state) ? '' : ' disabled'}>Run AIV screening</button>

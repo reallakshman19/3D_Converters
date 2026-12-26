@@ -50,7 +50,7 @@ function assertReadiness(envelope) {
     || Number(counts.notReady) !== 0 || Number(counts.methodGap) !== 0) {
     throw screeningRequestError(
       'AIV_SCREENING_REQUEST_NOT_READY',
-      'AIV screening requires at least one READY_FOR_QUALIFICATION relationship and no NOT_READY or METHOD_GAP blockers.',
+      'The AIV calc needs at least one ready source and assessment pair, and no pair that is not ready or has no method.',
       { counts: counts ?? null },
     );
   }

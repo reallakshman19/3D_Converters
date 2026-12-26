@@ -43,7 +43,7 @@ function segmentRows(network) {
 }
 function tableDrivenTools() {
   return `<section class="aiv-canvas-editor-panel" data-aiv-canvas-table-editor="true">
-    <div class="aiv-canvas-editor-title"><div><strong>AIV input editor</strong><small>TABLE_DRIVEN · working tables are engineering authority</small></div></div>
+    <div class="aiv-canvas-editor-title"><div><strong>AIV input editor</strong><small>The tables below are the input the calc reads</small></div></div>
     <div class="aiv-network-authoring-grid">
       <fieldset><legend>Create Source</legend>
         <label>Canonical ID <input data-aiv-table-new-source-id placeholder="PSV-101"></label>

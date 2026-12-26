@@ -81,6 +81,7 @@ test('B31.3-2022 S: the thickness calc picker fills S only, with its source; E, 
   assert.deepEqual(r.inputUnits, { allowableStress: 'MPa' });
   assert.deepEqual(unsourcedPrefillKeys(r), []);
   assert.match(r.metadata.source, /E, W and Y not filled/u);
+  assert.match(r.metadata.disclaimer, /Table A-1M/u);
   assert.equal(resolveCatalogPrefill(THK, { stressMaterialId: 'SS-A312-TP316', stressTemperatureC: '210' }).ok, false);
   assert.equal(resolveCatalogPrefill('PIPE.B313.MATERIAL_DESIGN', { stressMaterialId: 'SS-A312-TP316', stressTemperatureC: '200' }).ok, false);
 });

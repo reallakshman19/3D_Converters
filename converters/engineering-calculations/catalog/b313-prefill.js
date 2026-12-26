@@ -97,5 +97,5 @@ export function resolveB313Prefill(calculationId, { nps, schedule, materialId, t
   }
   if (!patches.length) return { ok: false, message: 'Pick a pipe size or a material first.' };
   const merged = merge(patches);
-  return { ok: true, ...merged, clearKeys: [], metadata: { source: patches.map((p) => p.note).join(' · '), disclaimer: 'From the project masters; check against your line list and pipe specification.' } };
+  return { ok: true, ...merged, clearKeys: [], metadata: { source: patches.map((p) => p.note).join(' · '), disclaimer: stressMaterialId ? 'From ASME B31.3-2022 Table A-1M; enter E, W and Y for the same material and temperature.' : 'From the project masters; check against your line list and pipe specification.' } };
 }
