@@ -18,6 +18,8 @@ const BASIS_FIELD = Object.freeze({
   ONE_THIRD_OF_CRITICALITY_1_DRAG: 'criticality1DragPressureBar',
 });
 const ALWAYS = Object.freeze(['fdlf', 'dragCoefficient', 'referenceWindPressureKpa', 'pipeOutsideDiameterMm']);
+/** Inputs the blast check always needs, whatever the regime and drag basis (shown as required on the page, R10.13.11). */
+export const HAZARD_BLAST_ALWAYS_REQUIRED_KEYS = ALWAYS;
 const blank = (v) => v === undefined || v === null || v === '';
 
 function qualification(mode) {

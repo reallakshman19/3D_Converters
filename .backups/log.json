@@ -1,5 +1,5 @@
 {
-  "lastId": 1753,
+  "lastId": 1779,
   "entries": [
     {
       "id": 1,
@@ -12477,10 +12477,192 @@
     },
     {
       "id": 1753,
+      "timestamp": "2026-12-26 05:20:31",
+      "file": "tabs/engineering-calculation-console-view.js",
+      "context": "R10.13 page fixes",
+      "backupFile": "1753_tabs_engineering_calculation_console_view_js.bak"
+    },
+    {
+      "id": 1754,
+      "timestamp": "2026-12-26 05:20:31",
+      "file": "tabs/engineering-calculation-validation-view.js",
+      "context": "R10.13 page fixes",
+      "backupFile": "1754_tabs_engineering_calculation_validation_view_js.bak"
+    },
+    {
+      "id": 1755,
+      "timestamp": "2026-12-26 05:20:31",
+      "file": "tabs/vibration-aiv-master-db-view.js",
+      "context": "R10.13 page fixes",
+      "backupFile": "1755_tabs_vibration_aiv_master_db_view_js.bak"
+    },
+    {
+      "id": 1756,
+      "timestamp": "2026-12-26 05:20:31",
+      "file": "tabs/vibration-aiv-facility-handoff-update.js",
+      "context": "R10.13 page fixes",
+      "backupFile": "1756_tabs_vibration_aiv_facility_handoff_update_js.bak"
+    },
+    {
+      "id": 1757,
+      "timestamp": "2026-12-26 05:21:02",
+      "file": "tests/engineering-product-surface-keeper.test.mjs",
+      "context": "R10.13 handoff compared by content",
+      "backupFile": "1757_tests_engineering_product_surface_keeper_test_mjs.bak"
+    },
+    {
+      "id": 1758,
+      "timestamp": "2026-12-26 05:24:17",
+      "file": "converters/engineering-calculations/adapters/hazard-blast.js",
+      "context": "R10.13.11 required factors shown as required",
+      "backupFile": "1758_converters_engineering_calculations_adapters_hazard_blast_js.bak"
+    },
+    {
+      "id": 1759,
+      "timestamp": "2026-12-26 05:24:17",
+      "file": "tabs/engineering-calculation-console-sections.js",
+      "context": "R10.13.11 required factors shown as required",
+      "backupFile": "1759_tabs_engineering_calculation_console_sections_js.bak"
+    },
+    {
+      "id": 1760,
+      "timestamp": "2026-12-26 05:24:17",
+      "file": "tabs/engineering-console-plain-labels.js",
+      "context": "R10.13.11 required factors shown as required",
+      "backupFile": "1760_tabs_engineering_console_plain_labels_js.bak"
+    },
+    {
+      "id": 1761,
       "timestamp": "2026-12-26 05:21:21",
       "file": "tabs/engineering-console-plain-labels.js",
       "context": "R10.15: B31.3 material design runs in screening (owner, Dec 26)",
       "backupFile": "1753_tabs_engineering_console_plain_labels_js.bak"
+    },
+    {
+      "id": 1762,
+      "timestamp": "2026-12-26 05:40:25",
+      "file": "tabs/engineering-console-plain-labels.js",
+      "context": "R10.13.11 nested-paren unit labels",
+      "backupFile": "1762_tabs_engineering_console_plain_labels_js.bak"
+    },
+    {
+      "id": 1763,
+      "timestamp": "2026-12-26 05:41:43",
+      "file": "tabs/engineering-calculation-vibration-family.js",
+      "context": "R10.15b plain limitation wording",
+      "backupFile": "1763_tabs_engineering_calculation_vibration_family_js.bak"
+    },
+    {
+      "id": 1764,
+      "timestamp": "2026-12-26 05:41:43",
+      "file": "tabs/engineering-calculation-console-sections.js",
+      "context": "R10.15b plain limitation wording",
+      "backupFile": "1764_tabs_engineering_calculation_console_sections_js.bak"
+    },
+    {
+      "id": 1765,
+      "timestamp": "2026-12-26 05:41:43",
+      "file": "tabs/vibration-roadmap-panel.js",
+      "context": "R10.15b plain limitation wording",
+      "backupFile": "1765_tabs_vibration_roadmap_panel_js.bak"
+    },
+    {
+      "id": 1766,
+      "timestamp": "2026-12-26 05:41:43",
+      "file": "tabs/vibration-aiv-master-db-view.js",
+      "context": "R10.15b plain limitation wording",
+      "backupFile": "1766_tabs_vibration_aiv_master_db_view_js.bak"
+    },
+    {
+      "id": 1767,
+      "timestamp": "2026-12-26 05:41:43",
+      "file": "tabs/vibration-aiv-canvas-evidence-view.js",
+      "context": "R10.15b plain limitation wording",
+      "backupFile": "1767_tabs_vibration_aiv_canvas_evidence_view_js.bak"
+    },
+    {
+      "id": 1768,
+      "timestamp": "2026-12-26 05:41:43",
+      "file": "tabs/vibration-aiv-qualification-view.js",
+      "context": "R10.15b plain limitation wording",
+      "backupFile": "1768_tabs_vibration_aiv_qualification_view_js.bak"
+    },
+    {
+      "id": 1769,
+      "timestamp": "2026-12-26 05:41:43",
+      "file": "tabs/vibration-aiv-unified-canvas-view.js",
+      "context": "R10.15b plain limitation wording",
+      "backupFile": "1769_tabs_vibration_aiv_unified_canvas_view_js.bak"
+    },
+    {
+      "id": 1770,
+      "timestamp": "2026-12-26 05:42:07",
+      "file": "tests/vibration-aiv-workbench-ui.test.mjs",
+      "context": "R10.15b plain wording",
+      "backupFile": "1770_tests_vibration_aiv_workbench_ui_test_mjs.bak"
+    },
+    {
+      "id": 1771,
+      "timestamp": "2026-12-26 05:42:07",
+      "file": "tests/vibration-roadmap-controller.test.mjs",
+      "context": "R10.15b plain wording",
+      "backupFile": "1771_tests_vibration_roadmap_controller_test_mjs.bak"
+    },
+    {
+      "id": 1772,
+      "timestamp": "2026-12-26 05:42:07",
+      "file": "tests/vibration-roadmap-projection.test.mjs",
+      "context": "R10.15b plain wording",
+      "backupFile": "1772_tests_vibration_roadmap_projection_test_mjs.bak"
+    },
+    {
+      "id": 1773,
+      "timestamp": "2026-12-26 05:42:07",
+      "file": "tests/vibration-roadmap-source-identity.test.mjs",
+      "context": "R10.15b plain wording",
+      "backupFile": "1773_tests_vibration_roadmap_source_identity_test_mjs.bak"
+    },
+    {
+      "id": 1774,
+      "timestamp": "2026-12-26 05:42:26",
+      "file": "tests/plain-labels.test.mjs",
+      "context": "R10.15b and R10.13.11 tests",
+      "backupFile": "1774_tests_plain_labels_test_mjs.bak"
+    },
+    {
+      "id": 1775,
+      "timestamp": "2026-12-26 05:44:58",
+      "file": "tests/vibration-aiv-canvas-evidence-hardening.test.mjs",
+      "context": "R10.15b plain wording",
+      "backupFile": "1775_tests_vibration_aiv_canvas_evidence_hardening_test_mjs.bak"
+    },
+    {
+      "id": 1776,
+      "timestamp": "2026-12-26 05:46:58",
+      "file": "agents/PR_R_page-faults-r10-13_workreport.md",
+      "context": "rename to PR571",
+      "backupFile": "1776_agents_PR_R_page_faults_r10_13_workreport_md.bak"
+    },
+    {
+      "id": 1777,
+      "timestamp": "2026-12-26 05:49:31",
+      "file": "tabs/engineering-console-output-format.js",
+      "context": "coordinator review: unit allowlist, UG-44b phrase",
+      "backupFile": "1777_tabs_engineering_console_output_format_js.bak"
+    },
+    {
+      "id": 1778,
+      "timestamp": "2026-12-26 05:49:31",
+      "file": "tabs/engineering-console-plain-limits.js",
+      "context": "coordinator review: unit allowlist, UG-44b phrase",
+      "backupFile": "1778_tabs_engineering_console_plain_limits_js.bak"
+    },
+    {
+      "id": 1779,
+      "timestamp": "2026-12-26 05:49:31",
+      "file": "tests/plain-labels.test.mjs",
+      "context": "coordinator review: unit allowlist, UG-44b phrase",
+      "backupFile": "1779_tests_plain_labels_test_mjs.bak"
     }
   ]
 }

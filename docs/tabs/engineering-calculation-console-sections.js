@@ -8,13 +8,15 @@ import {
   engineeringConsoleJsonExampleText,
   getEngineeringConsoleJsonGuidance,
 } from './engineering-calculation-console-json-guidance.js';
+import { plainLimitations } from './engineering-console-plain-limits.js';
+import { displayNumber, outputLabelAndUnit } from './engineering-console-output-format.js';
 import { renderChoiceField } from './engineering-console-choice-field.js';
 import { renderNozzleTableEditor } from './engineering-nozzle-table-editor.js';
 import { hasEngineeringSchematic, renderEngineeringSchematicPanel } from './engineering-schematics/index.js';
 import { getModeGroupsForDefinition } from './engineering-console-prefill-state.js';
 import { renderPlainResult, renderStepBreakdown } from './engineering-console-plain-result.js';
 import { buildEngineeringResultViewModel, renderEngineeringAssessmentBanner } from './engineering-calculation-console-assessment.js';
-import { basisCheckSentence, effectiveQualificationMode, plainLimitNote } from './engineering-console-plain-labels.js';
+import { basisCheckSentence, effectiveQualificationMode, fieldQuantityNote, fieldShownRequired, plainLimitNote } from './engineering-console-plain-labels.js';
 
 export function esc(value) {
   return String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -130,11 +132,12 @@ function renderFieldBlock(field, state, definition, inactiveSet) {
     ? `Default: ${esc(String(field.engineeringDefault))}`
     : isInactive
       ? 'Inactive under selected mode'
-      : (field.required === false ? 'Optional' : '');
-  const metaHtml = meta ? `<div class="engineering-console-field-meta">${meta}${field.quantity ? ` · ${esc(field.quantity)}` : ''}</div>` : '';
+      : (field.required === false && !fieldShownRequired(definition, field) ? 'Optional' : '');
+  const quantity = fieldQuantityNote(field);
+  const metaHtml = meta ? `<div class="engineering-console-field-meta">${meta}${quantity ? ` · ${esc(quantity)}` : ''}</div>` : '';
   const filled = state.draft.fieldSources?.[field.key];
   const sourceHtml = filled ? `<div class="engineering-console-field-source" data-field-source="${esc(field.key)}">Filled from: ${esc(filled.source)}. ${getStandardChoices(definition?.id, field.key) ? 'Pick again to change it.' : 'Type over it to use your own value.'}</div>` : '';
-  return `<div class="engineering-console-field ${errors.length ? 'has-error' : ''} ${isInactive ? 'is-inactive-mode' : ''}"><label for="${id}">${esc(field.label || field.key)}${field.required ? ' *' : ''}</label>${helpHtml}<div class="engineering-console-control-row">${renderChoiceField(field, state, definition, fieldControl(field, state, definition))}${renderUnitControl(field, state)}</div>${metaHtml}${sourceHtml}${errors.map((item) => `<div class="engineering-console-field-error">${esc(item.message)}</div>`).join('')}</div>`;
+  return `<div class="engineering-console-field ${errors.length ? 'has-error' : ''} ${isInactive ? 'is-inactive-mode' : ''}"><label for="${id}">${esc(field.label || field.key)}${fieldShownRequired(definition, field) ? ' *' : ''}</label>${helpHtml}<div class="engineering-console-control-row">${renderChoiceField(field, state, definition, fieldControl(field, state, definition))}${renderUnitControl(field, state)}</div>${metaHtml}${sourceHtml}${errors.map((item) => `<div class="engineering-console-field-error">${esc(item.message)}</div>`).join('')}</div>`;
 }
 
 export function renderInputForm(definition, state) {
@@ -162,8 +165,9 @@ export function renderResults(result, validation, definition = null) {
   const outputDefs = new Map((definition?.outputs || []).map((row) => [row.key, row]));
   const view = buildEngineeringResultViewModel(definition, result);
   return `${validationBanner}${renderPlainResult(definition?.id, result)}${renderEngineeringAssessmentBanner(view)}<div class="engineering-console-metrics"><div class="engineering-console-card"><small>Assessment outcome</small><strong>${esc(engineeringResultLabel(result))}</strong></div>${view.assessment.disposition ? `<div class="engineering-console-card"><small>Disposition</small><strong>${esc(view.assessment.disposition)}</strong></div>` : ''}<div class="engineering-console-card"><small>Execution</small><strong>${esc(view.execution.status)}</strong></div><div class="engineering-console-card"><small>Execution ID</small><strong>${esc(result.execution?.executionId ?? '—')}</strong></div></div>${(result.errors || []).map((error) => `<div class="engineering-console-banner bad">${esc(error.code)} — ${esc(error.message)}</div>`).join('')}${(result.warnings || []).map((warning) => `<div class="engineering-console-banner warn">${esc(warning.message || warning.code || warning)}</div>`).join('')}${rows.length ? `<div class="engineering-console-table-wrap"><table class="engineering-console-table"><thead><tr><th>Output</th><th>Value</th><th>Unit</th><th>Key</th></tr></thead><tbody>${rows.map(([key, value]) => {
-    const def = outputDefs.get(key);
-    return `<tr><td><strong>${esc(def?.label || key)}</strong></td><td>${scalar(value)}</td><td>${esc(def?.canonicalUnit || '—')}</td><td class="engineering-console-id">${esc(key)}</td></tr>`;
+    const shown = outputLabelAndUnit(key, outputDefs.get(key));
+    const title = typeof value === 'number' && displayNumber(value) !== value ? ` title="${esc(value)}"` : '';
+    return `<tr><td><strong>${esc(shown.label)}</strong></td><td${title}>${scalar(displayNumber(value))}</td><td>${esc(shown.unit || '—')}</td><td class="engineering-console-id">${esc(key)}</td></tr>`;
   }).join('')}</tbody></table></div>` : '<div class="engineering-console-empty">No authoritative outputs returned.</div>'}${renderStepBreakdown(definition?.id, result)}`;
 }
 
@@ -180,7 +184,7 @@ export function renderChecks(result) {
 
 export function renderBasis(definition, resolution) {
   // R10.15: method state, lifecycle and qualification issue are not shown here (the registry and exports keep them).
-  return `<div class="engineering-console-metrics"><div class="engineering-console-card"><small>Calculation ID</small><strong>${esc(definition.id)}</strong></div><div class="engineering-console-card"><small>Method revision</small><strong>${esc(definition.methodRevision)}</strong></div></div><div class="engineering-console-card" data-basis-checked><h3>What the result was checked against</h3><p>${esc(basisCheckSentence(definition))}</p></div><div class="engineering-console-card"><h3>Purpose</h3><p>${esc(definition.purpose || '')}</p></div><div class="engineering-console-card"><h3>Applicability</h3><p>${esc(definition.applicability?.description || 'Not declared.')}</p><ul>${(definition.applicability?.limitations || []).map((item) => `<li>${esc(item)}</li>`).join('')}</ul></div>${resolution ? `<div class="engineering-console-card"><h3>Latest resolved inputs</h3><pre class="engineering-console-json">${esc(pretty(resolution))}</pre></div>` : ''}`;
+  return `<div class="engineering-console-metrics"><div class="engineering-console-card"><small>Calculation ID</small><strong>${esc(definition.id)}</strong></div><div class="engineering-console-card"><small>Method revision</small><strong>${esc(definition.methodRevision)}</strong></div></div><div class="engineering-console-card" data-basis-checked><h3>What the result was checked against</h3><p>${esc(basisCheckSentence(definition))}</p></div><div class="engineering-console-card"><h3>Purpose</h3><p>${esc(definition.purpose || '')}</p></div><div class="engineering-console-card"><h3>Applicability</h3><p>${esc(definition.applicability?.description || 'Not declared.')}</p><ul>${plainLimitations(definition.applicability?.limitations).map((item) => `<li>${esc(item)}</li>`).join('')}</ul></div>${resolution ? `<div class="engineering-console-card"><h3>Latest resolved inputs</h3><pre class="engineering-console-json">${esc(pretty(resolution))}</pre></div>` : ''}`;
 }
 
 export function renderEvidence(result) {

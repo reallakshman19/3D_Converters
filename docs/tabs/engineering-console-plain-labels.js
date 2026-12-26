@@ -3,6 +3,7 @@
 // qualificationState, codeCompliance flag and requiredQualificationMode, and exported packages and
 // validation records still carry them; only what the page shows changes here.
 import { getValidationSuite, hasValidationReport } from '../converters/engineering-calculations/validation/index.js';
+import { HAZARD_BLAST_ALWAYS_REQUIRED_KEYS } from '../converters/engineering-calculations/adapters/hazard-blast.js';
 
 // Page run modes for calcs that declare none. Owner, Dec 26 ("Yes, merge that way", answering whether the
 // B31.3 material design page should use its built-in table): that page runs in screening, so a picked
@@ -31,6 +32,22 @@ const LIMIT_NOTES = Object.freeze({
 
 export function plainLimitNote(definition) {
   return LIMIT_NOTES[definition?.id] ?? '';
+}
+
+// R10.13.11: fields the calc always needs although the registry marks them optional (they depend on the
+// regime for the form check, but the blast calc refuses without them). Shown as required, never "Optional".
+const ALWAYS_NEEDED = Object.freeze({ 'HAZARD.BLAST.SCREENING': new Set(HAZARD_BLAST_ALWAYS_REQUIRED_KEYS) });
+
+/** True when the page should show the field as required. */
+export function fieldShownRequired(definition, field) {
+  return field?.required === true || Boolean(ALWAYS_NEEDED[definition?.id]?.has(field?.key));
+}
+
+/** The quantity word for the field note; "dimensionless" is left off when the label already gives units. */
+export function fieldQuantityNote(field) {
+  if (!field?.quantity) return '';
+  if (field.quantity === 'dimensionless' && /\([^()]*[A-Za-z][^()]*\)\)?\s*$/u.test(field.label || '')) return '';
+  return field.quantity;
 }
 
 /** Short note under a calculation in the list; only blocked entries get one. */
