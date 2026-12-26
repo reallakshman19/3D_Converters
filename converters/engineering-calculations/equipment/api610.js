@@ -2,8 +2,9 @@
 //
 // Allowable values: SI form of API 610 Table 5 as carried in the CRF-4-1 misc-calc master tables
 // (misc calc update/viewer/calc/master/api-610-master-data.js). Every one of the 144 CRF rows is a
-// permutation of the three base rows below (see API610_BASIS.md). The API 610 text is not on file,
-// so the calculation is benchmark-only.
+// permutation of the three base rows below (see API610_BASIS.md). The SI values match API 610 12th edition
+// (2021) Table 5, and the 11th edition (2010) has the same SI values; the standard is not kept in the controlled
+// package, so the calculation stays benchmark-only.
 //
 // API 610 pump axes: X along the shaft (horizontal pumps), Z vertical, Y horizontal across the shaft.
 // Top nozzle: centerline along Z. Side nozzle: centerline along Y. End nozzle: centerline along X.
