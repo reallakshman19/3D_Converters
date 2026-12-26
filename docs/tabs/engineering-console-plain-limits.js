@@ -44,7 +44,7 @@ const PHRASES = Object.freeze([
   [/^Benchmark-only:\s*/u, ''],
   [/,?\s*so this is not Code or design authority\.$/u, '.'],
   [/,\s*so this is a workbook method, not Code or design authority\.$/u, ', so this is a workbook method.'],
-  [/;?\s*no governed master-data lookup is used/u, '; nothing is looked up from a master'],
+  [/no governed master-data lookup is used/u, 'nothing is looked up from a master'],
   [/^Qualification gate:\s*/u, 'Open item: '],
 ]);
 

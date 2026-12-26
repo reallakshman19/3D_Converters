@@ -3,6 +3,14 @@
 
 const SIGNIFICANT_DIGITS = 6;
 
+// Bracketed label endings that are units and may move to the Unit column. Anything else in
+// brackets (a formula, a note, a symbol) stays in the label.
+export const LABEL_UNITS = Object.freeze(new Set([
+  'mm', 'm', 'in', 'ft', 'mm²', 'mm2', 'm²', 'm/s', 'm³/s', 'kg', 'kg/s', 'kg/m³', 'N', 'kN', 'N/mm', 'kN/m', 'N/m',
+  'N·m', 'N.m', 'Nm', 'kN·m', 'kN.m', 'Pa', 'kPa', 'MPa', 'GPa', 'bar', 'barg', 'bara', 'psi', 'psig', 'ksi', 'Hz',
+  'rad/s', 's', 'ms', 'min', 'h', 'deg', '°', '°C', 'C', 'K', '%', 'dB', 'J', 'kJ', 'W', 'kW', 'J/(kmol K)', 'lbf', 'lbf·ft',
+]));
+
 // Unit written at the end of an output key, longest first, with the unit it stands for.
 const KEY_UNIT_SUFFIXES = Object.freeze([
   ['KnPerM', 'kN/m'], ['NPerMm', 'N/mm'], ['MPa', 'MPa'], ['Mpa', 'MPa'], ['Kpa', 'kPa'], ['KPa', 'kPa'],
@@ -39,7 +47,7 @@ export function outputLabelAndUnit(key, outputDefinition) {
   const label = outputDefinition?.label;
   if (label) {
     const bracket = /^(.*\S)\s*\(([^()]+)\)\s*$/u.exec(label);
-    if (!declaredUnit && bracket && /[A-Za-z%/]/u.test(bracket[2])) return { label: bracket[1], unit: bracket[2] };
+    if (!declaredUnit && bracket && LABEL_UNITS.has(bracket[2].trim())) return { label: bracket[1], unit: bracket[2].trim() };
     return { label, unit: declaredUnit };
   }
   const { stem, unit } = splitKeyUnit(key);

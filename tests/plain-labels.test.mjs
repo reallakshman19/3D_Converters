@@ -155,3 +155,27 @@ test('R10.13.12/13: result rows are rounded for display and get a label and unit
   assert.deepEqual(outputLabelAndUnit('lineLoadKnPerM', { label: 'Line load (kN/m)', canonicalUnit: 'dimensionless' }), { label: 'Line load', unit: 'kN/m' });
   assert.deepEqual(outputLabelAndUnit('dragPressureBar', { label: 'Drag pressure used', canonicalUnit: 'bar' }), { label: 'Drag pressure used', unit: 'bar' });
 });
+
+test('R10.13.13 review: only a real unit moves to the Unit column; formulas and notes stay in the label', async () => {
+  const { DEFAULT_ENGINEERING_CALCULATION_DEFINITIONS } = await import('../converters/engineering-calculations/default-registry.js');
+  const { LABEL_UNITS, outputLabelAndUnit } = await import('../tabs/engineering-console-output-format.js');
+  const keyUnits = new Set(['kN/m', 'N/mm', 'MPa', 'kPa', 'bar', 'mm', 'Hz', 'deg', '%', 'kg']);
+  for (const definition of DEFAULT_ENGINEERING_CALCULATION_DEFINITIONS) {
+    for (const output of definition.outputs || []) {
+      const shown = outputLabelAndUnit(output.key, output);
+      const declared = output.canonicalUnit && output.canonicalUnit !== 'dimensionless' ? output.canonicalUnit : '';
+      assert.ok(!shown.unit || shown.unit === declared || LABEL_UNITS.has(shown.unit) || (!output.label && keyUnits.has(shown.unit)), `${definition.id} ${output.key}: unit ${shown.unit}`);
+      if (output.label && shown.label !== output.label) assert.equal(`${shown.label} (${shown.unit})`, output.label, `${definition.id} ${output.key}`);
+    }
+  }
+  assert.deepEqual(outputLabelAndUnit('ratio', { label: 'A1 / (A2 + A3 + A4)', canonicalUnit: 'dimensionless' }), { label: 'A1 / (A2 + A3 + A4)', unit: '' });
+  assert.deepEqual(outputLabelAndUnit('lof', { label: 'Main line LOF (LOF 0.3 or more)' }), { label: 'Main line LOF (LOF 0.3 or more)', unit: '' });
+});
+
+test('R10.15b review: the UG-44(b) limitation reads as one plain sentence', async () => {
+  const { plainLimitation } = await import('../tabs/engineering-console-plain-limits.js');
+  assert.equal(
+    plainLimitation('Flange pressure-temperature rating, moment factor FM and gasket reaction diameter G are entered by the user; no value is defaulted and no governed master-data lookup is used. Workbook values are shown as hints only.'),
+    'Flange pressure-temperature rating, moment factor FM and gasket reaction diameter G are entered by the user; no value is defaulted and nothing is looked up from a master. Workbook values are shown as hints only.',
+  );
+});
