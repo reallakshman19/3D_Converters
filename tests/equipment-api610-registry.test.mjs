@@ -216,8 +216,10 @@ test('hand case: vertical in-line pump uses the side-nozzle row with Y along the
   close(u('MZ'), 1400 / 1440);
   close(u('MY'), 900 / 940);
   assert.equal(result.outputs.allChecksPass, true);
-  assert(result.warnings.some((item) => item.code === 'INLINE_AXIS_ASSIGNMENT_ASSUMED'));
-  assert(result.warnings.some((item) => item.code === 'MULTIPLIER_ABOVE_TABLE5'));
+  // Figure 21 confirms the in-line axes, so there is no axis assumption warning (coordinator review, Dec 26).
+  assert(!result.warnings.some((item) => item.code === 'INLINE_AXIS_ASSIGNMENT_ASSUMED'));
+  const multiplier = result.warnings.find((item) => item.code === 'MULTIPLIER_ABOVE_TABLE5');
+  assert.match(multiplier.message, /clause 6\.5 allows twice the side-nozzle values only for vertical in-line pumps whose supports are not anchored/);
 });
 
 test('the same pump gives the same result in Y-up and Z-up models and either shaft direction', () => {
@@ -345,6 +347,7 @@ test('fail-closed inputs', () => {
 test('docs mirror carries identical copies of the API 610 files', () => {
   for (const file of [
     'converters/engineering-calculations/equipment/api610.js',
+    'converters/engineering-calculations/equipment/api610-annex-f.js',
     'converters/engineering-calculations/adapters/equipment-api610.js',
     'converters/engineering-calculations/default-registry.js',
     'converters/engineering-calculations/index.js',

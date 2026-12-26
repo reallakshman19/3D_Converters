@@ -1,5 +1,5 @@
 {
-  "lastId": 1753,
+  "lastId": 1757,
   "entries": [
     {
       "id": 1,
@@ -12481,6 +12481,34 @@
       "file": "tabs/engineering-console-plain-labels.js",
       "context": "R10.15: B31.3 material design runs in screening (owner, Dec 26)",
       "backupFile": "1753_tabs_engineering_console_plain_labels_js.bak"
+    },
+    {
+      "id": 1754,
+      "timestamp": "2026-12-26 05:59:51",
+      "file": "converters/engineering-calculations/adapters/equipment-api610.js",
+      "context": "R10.16 API 610 Annex F optional check and text corrections",
+      "backupFile": "1754_converters_engineering_calculations_adapters_equipment_api610_js.bak"
+    },
+    {
+      "id": 1755,
+      "timestamp": "2026-12-26 05:59:51",
+      "file": "converters/engineering-calculations/equipment/api610.js",
+      "context": "R10.16 API 610 Annex F optional check and text corrections",
+      "backupFile": "1755_converters_engineering_calculations_equipment_api610_js.bak"
+    },
+    {
+      "id": 1756,
+      "timestamp": "2026-12-26 05:59:51",
+      "file": "converters/engineering-calculations/equipment/API610_BASIS.md",
+      "context": "R10.16 API 610 Annex F optional check and text corrections",
+      "backupFile": "1756_converters_engineering_calculations_equipment_API610_BASIS_md.bak"
+    },
+    {
+      "id": 1757,
+      "timestamp": "2026-12-26 06:00:45",
+      "file": "tests/equipment-api610-registry.test.mjs",
+      "context": "R10.16 in-line axes from Figure 21; clause 6.5 warning",
+      "backupFile": "1757_tests_equipment_api610_registry_test_mjs.bak"
     }
   ]
 }

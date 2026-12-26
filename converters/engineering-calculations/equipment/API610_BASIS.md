@@ -1,8 +1,10 @@
 # API 610 pump nozzle loads — basis note (`EQUIP.API610.NOZZLE_LOADS`)
 
-Status: **BENCHMARK_ONLY**. The API 610 text is not on file, and no API 610 workbook or project calculation was found in
-CRF-4-1 or the project Drive. The values and method are cross-checked against a public USC Table 5 and worked example
-(below). Not Code or design authority.
+Status: **BENCHMARK_ONLY**, unchanged until the responsible engineer signs the review. The owner supplied extracts of
+API 610 12th edition (2021) and 11th edition (2010), Table 5 and Annex F, on 26 Dec 2026; they are not kept in this
+public repository (registry reason `PRIMARY_STANDARD_TEXT_NOT_IN_CONTROLLED_PACKAGE` stays). No API 610 workbook or project
+calculation was found in CRF-4-1 or the project Drive. The values and method are also cross-checked against a public USC
+Table 5 and worked example (below). Not Code or design authority.
 
 ## Source of the allowables
 
@@ -22,8 +24,11 @@ the kernel stores only the base set (`equipment/api610.js`, `BASE`). The test ch
 | 14 | 8900, 7120, 5780 | 6370, 4750, 3120 |
 | 16 | 10230, 8450, 6670 | 7320, 5420, 3660 |
 
-Edition: the CRF tables carry no edition label. The midstreamcalculator.com guide below cites API 610 12th edition Table 5;
+Edition: the CRF tables carry no edition label. All SI values above were checked against the SI Table 5 of the 12th edition
+(2021); the 11th edition (2010) has the same SI values. The midstreamcalculator.com guide below also cites the 12th edition;
 the SI values here convert to its USC values within 0.4 % (forces) and 1 % (moments), which is the SI/USC rounding.
+Table 5 applies to steel and alloy-steel casings; for other casing materials, and for nozzles above NPS 16, the pump vendor
+gives the allowable loads (clause 6.5).
 
 ## Axes and nozzle rows
 
@@ -37,13 +42,34 @@ as listed in the public PASS/START-PROF help page "Loads on Nozzles and Equipmen
 | End | X | axial | middle | smallest |
 
 Moments are the same for every nozzle. The calc picks the row from each nozzle's centerline in model axes.
-Vertical in-line pumps: Z along the vertical shaft, Y along the nozzle centerline, side-nozzle row (assumption, flagged as a
-warning; confirm against the API 610 in-line figure).
+Vertical in-line pumps: Z along the vertical shaft, Y along the nozzle centerline, side-nozzle row, as API 610 Figure 21
+shows (12th edition). The earlier axis-assumption warning is removed.
 
 ## Checks
 
 Per nozzle: |FX|, |FY|, |FZ|, FR, |MX|, |MY|, |MZ|, MR ≤ k × Table 5, with k the user-entered multiplier (no default).
-FR and MR allowables are the root-sum-square of the tabulated components (the CRF kernel does the same).
+FR and MR allowables are the root-sum-square of the tabulated components (the CRF kernel does the same); they are up to
+0.34 % above the 12th edition's printed FR and MR. This is unchanged.
+
+A multiplier above 1 gives a warning. For horizontal pumps it points to Annex F; for vertical in-line pumps it points to
+clause 6.5, which allows twice the side-nozzle values only when the pump supports are not anchored to the foundation.
+
+## Annex F (optional, `annexFCheck`)
+
+Run only when the user chooses it (`equipment/api610-annex-f.js`). Loads above Table 5 need the purchaser's approval and can
+give up to 50 % more misalignment (clause 6.5); the calc says so in a warning and does not give that approval. The Table 5
+outputs, checks and assessment are unchanged; Annex F adds its own checks and three outputs.
+
+- `F1_2_HORIZONTAL` (F.1.2): a) each force and moment component on each nozzle ≤ 2 × Table 5; b) on each nozzle
+  FR / (1.5 FR) + MR / (1.5 MR) ≤ 2 (F.1, F.2); c) suction and discharge loads moved to the pump centre:
+  FRC ≤ 1.5 (FR S + FR D), |MYC| ≤ 2.0 (MY S + MY D), MRC ≤ 1.5 (MR S + MR D) (F.3 to F.5). The nozzles need a role
+  (SUCTION, DISCHARGE) and the flange position from the pump centre in mm. Moments at the centre are M + r × F/1000 in
+  right-handed model axes, which is the same as F.5.1.1 to F.5.1.3 with the SI constant 1000 (test written out with the
+  API terms).
+- `F2_INLINE_PIPING_SUPPORTED` (F.2): vertical in-line pumps supported only by the attached piping. Principal stress in
+  each nozzle ≤ 41 MPa, with the nozzle taken as Schedule 40 pipe of its size (from the repo pipe table, ASME B36.10M).
+  SI equations F.6 to F.8; a test checks they agree with the USC form F.9 to F.11 within 0.5 %. FY is positive in tension,
+  so the nozzle's centerline axis takes a sign for the direction from the pump to the piping.
 
 ## CRF axis-match finding (not ported)
 
@@ -75,8 +101,8 @@ https://midstreamcalculator.com/engineering/pumps/api610-nozzle-loads-fundamenta
 
 ## Not covered
 
-Annex F (F.1.2 b resultant interaction on each nozzle and F.1.2 c loads moved to the pump centre), USC table, sizes outside
-NPS 2 to 16, vertical suspended pumps, manufacturer limits.
+Annex F unless chosen, F.1.3 (purchaser and vendor approval beyond F.1.2), the USC table, sizes outside NPS 2 to 16,
+casings other than steel and alloy steel, vertical suspended pumps, manufacturer limits.
 
 ## Regenerating the CRF fixture
 
