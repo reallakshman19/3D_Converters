@@ -114,6 +114,17 @@ test('an unchanged handoff leaves readiness and results alone', () => {
   assert.deepEqual(state.screeningResult, { lof: 0.29 });
 });
 
+test('an equal handoff in a new object leaves readiness and results alone (compared by content)', () => {
+  const state = aivState();
+  let cleared = 0;
+  const copy = JSON.parse(JSON.stringify(state.facilityScenarioHandoff));
+  assert.notEqual(copy, state.facilityScenarioHandoff);
+  const next = { facilityScenarioHandoff: copy, facilityScenarioHandoffStatus: 'CURRENT', facilityScenarioHandoffErrorCode: null };
+  assert.equal(applyAivFacilityHandoff(state, next, { clearReadiness: () => { cleared += 1; } }), false);
+  assert.equal(cleared, 0);
+  assert.deepEqual(state.screeningResult, { lof: 0.29 });
+});
+
 test('the console pushes its current handoffs into a kept workspace that takes them', () => {
   const seen = [];
   const destroy = () => {};

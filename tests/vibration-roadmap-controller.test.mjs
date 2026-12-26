@@ -45,5 +45,5 @@ test('collapsed presentation retains non-binding authority statement', () => {
   const html = renderVibrationRoadmapPanel(projection, { collapsed: true });
   assert.match(html, /vibration-roadmap-panel is-collapsed/);
   // #667 reworded the panel header; it now disclaims every kind of authority, source identity included.
-  assert.match(html, /Right-panel workflow guidance · no applicability, completeness, screening or design authority/);
+  assert.match(html, /Steps of an EI vibration assessment\. A step shown here does not mean it is done\./);
 });

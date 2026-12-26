@@ -1,6 +1,7 @@
 import { isEngineeringCalculationExecutable } from './engineering-calculation-console-model.js';
 import { esc } from './engineering-calculation-console-sections.js';
 import { catalogNote } from './engineering-console-plain-labels.js';
+import { plainLimitations } from './engineering-console-plain-limits.js';
 
 const FIT_ID = 'VIB.FIV.FLOW_TURBULENCE';
 const AIV_ID = 'VIB.AIV.ACOUSTIC';
@@ -26,7 +27,7 @@ function mechanismAction(definition) {
 }
 
 function mechanismCard(definition) {
-  const limitations = definition.applicability?.limitations ?? [];
+  const limitations = plainLimitations(definition.applicability?.limitations);
   return `<article class="engineering-vibration-card" data-vibration-mechanism="${esc(definition.id)}">
     <div class="engineering-vibration-card-head">
       <div>
