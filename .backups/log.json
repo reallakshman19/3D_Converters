@@ -1,5 +1,5 @@
 {
-  "lastId": 1753,
+  "lastId": 1756,
   "entries": [
     {
       "id": 1,
@@ -12481,6 +12481,27 @@
       "file": "tabs/engineering-console-plain-labels.js",
       "context": "R10.15: B31.3 material design runs in screening (owner, Dec 26)",
       "backupFile": "1753_tabs_engineering_console_plain_labels_js.bak"
+    },
+    {
+      "id": 1754,
+      "timestamp": "2026-12-26 06:08:13",
+      "file": "converters/engineering-calculations/adapters/hazard-blast.js",
+      "context": "R10.17 blast Cd and FDLF source",
+      "backupFile": "1754_converters_engineering_calculations_adapters_hazard_blast_js.bak"
+    },
+    {
+      "id": 1755,
+      "timestamp": "2026-12-26 06:08:13",
+      "file": "converters/engineering-calculations/catalog/standard-choices.js",
+      "context": "R10.17 blast Cd and FDLF source",
+      "backupFile": "1755_converters_engineering_calculations_catalog_standard_choices_js.bak"
+    },
+    {
+      "id": 1756,
+      "timestamp": "2026-12-26 06:08:37",
+      "file": "tests/engineering-standard-choices.test.mjs",
+      "context": "R10.17 blast Cd sourced list",
+      "backupFile": "1756_tests_engineering_standard_choices_test_mjs.bak"
     }
   ]
 }
