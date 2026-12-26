@@ -1,5 +1,5 @@
 {
-  "lastId": 1757,
+  "lastId": 1758,
   "entries": [
     {
       "id": 1,
@@ -12509,6 +12509,13 @@
       "file": "tests/equipment-api610-registry.test.mjs",
       "context": "R10.16 in-line axes from Figure 21; clause 6.5 warning",
       "backupFile": "1757_tests_equipment_api610_registry_test_mjs.bak"
+    },
+    {
+      "id": 1758,
+      "timestamp": "2026-12-26 06:04:42",
+      "file": "agents/PR_R_api610-annex-f_workreport.md",
+      "context": "rename",
+      "backupFile": "1758_agents_PR_R_api610_annex_f_workreport_md.bak"
     }
   ]
 }
