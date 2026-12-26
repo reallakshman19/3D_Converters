@@ -1,5 +1,10 @@
 import { AIV_MASTER_DB_REFERENCE } from '../converters/vibration/aiv/aiv-master-db-reference.js';
 
+// R10.13.2: the pin record keeps the repository name it was taken under; the pinned commit is now
+// served from reallakshman19/advanced_analysis (checked Dec 26 by fetching dad2f1db from it), and the
+// old address no longer opens. The page shows where to find it; the record and its pin check are unchanged.
+const CURRENT_MASTER_REPOSITORY = 'reallakshman19/advanced_analysis';
+
 function esc(value) {
   return String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 }
@@ -28,7 +33,7 @@ export function renderAivMasterDbHtml(state = {}) {
     : '';
   return `<section class="aivq-card aivq-master-db-card">
     <div class="aivq-section-head"><div><h4>AIV master database</h4><p>The controlled DB-creator master snapshot is bundled with the product and verified automatically at runtime. End users do not load or maintain master CSVs.</p></div><span class="aivq-status ${kind}">${label}</span></div>
-    <div class="aivq-grid"><div><small>Source repository</small><strong>${esc(AIV_MASTER_DB_REFERENCE.repository)}</strong><span>${esc(AIV_MASTER_DB_REFERENCE.commit)}</span></div><div><small>Master path</small><strong>${esc(AIV_MASTER_DB_REFERENCE.path)}</strong><span>Seven vendored files · exact source Git blobs</span></div><div><small>Authority</small><strong>REFERENCE ENRICHMENT</strong><span>Structural/pin verification does not confer new screening or design authority.</span></div></div>
+    <div class="aivq-grid"><div><small>Source repository</small><strong>${esc(CURRENT_MASTER_REPOSITORY)}</strong><span>${esc(AIV_MASTER_DB_REFERENCE.commit)} · recorded as ${esc(AIV_MASTER_DB_REFERENCE.repository)}</span></div><div><small>Master path</small><strong>${esc(AIV_MASTER_DB_REFERENCE.path)}</strong><span>Seven vendored files · exact source Git blobs</span></div><div><small>Use</small><strong>Fills missing reference data</strong><span>The pinned commit check only confirms the files are unchanged; it does not check the method.</span></div></div>
     ${loadError}${countFacts(state.masterDb)}
     <div class="aivq-actions"><button type="button" class="engineering-console-btn" data-aiv-action="apply-master-data"${disabled}>Reapply master data</button></div>
     ${resolutionFacts(state)}
