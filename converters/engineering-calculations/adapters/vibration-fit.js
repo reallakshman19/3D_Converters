@@ -277,7 +277,7 @@ export const VIBRATION_FIT_ENGINEERING_CALCULATION_DEFINITION = Object.freeze({
   name: 'Flow-Induced Vibration Screening — FIT',
   shortName: 'Flow-Induced Vibration Screening',
   methodRevision: 'ei-aviff2-fit-screening-v1',
-  purpose: 'Execute the production-authorized controlled EI/FIT method for bounded screening with explicit evidence, exclusions and reproducibility.',
+  purpose: 'Run the EI flow-induced turbulence (FIT) method, with its evidence, the cases it leaves out and a record that can be rerun.',
   authority: {
     calculationState: 'IMPLEMENTED',
     qualificationState: 'SCREENING',

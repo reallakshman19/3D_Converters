@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import { calculateEngineering, EQUIP_API610_ENGINEERING_CALCULATION_ID as ID, getEngineeringCalculationDefinition } from '../converters/engineering-calculations/index.js';
+import { buildCaseLedgerDetails } from '../converters/engineering-calculations/validation/analysis-formatter.js';
 import { api610Table5Allowables } from '../converters/engineering-calculations/equipment/api610.js';
 import { api610AnnexFHorizontal, api610AnnexFNozzleStress, api610AnnexFVerticalInline } from '../converters/engineering-calculations/equipment/api610-annex-f.js';
 
@@ -146,4 +147,21 @@ test('multiplier 2 with F.2 chosen: a nozzle over 41 MPa fails the result', () =
   assert.equal(r.outputs.annexFResult, 'FAIL');
   assert.equal(r.outputs.allChecksPass, false);
   assert.equal(r.assessment.disposition, 'API610_ANNEX_F_CHECK_FAILED');
+});
+
+test('step-by-step view: when only Annex F fails, Table 5 reads within limits and Annex F reads as the failure', () => {
+  const inputs = {
+    modelVerticalAxis: 'Y', pumpArrangement: 'HORIZONTAL', shaftAxis: 'X', allowableMultiplier: 2, annexFCheck: 'F1_2_HORIZONTAL',
+    nozzles: [
+      { id: 'S', role: 'SUCTION', nominalSizeIn: 6, centerlineAxis: 'X', positionMm: [400, 0, 0], forceN: [6000, -4000, 4800], momentNm: [4400, -3300, 2200] },
+      { id: 'D', role: 'DISCHARGE', nominalSizeIn: 4, centerlineAxis: 'Y', positionMm: [0, 300, -200], forceN: [2700, 3400, -2200], momentNm: [2500, 1900, -1300] },
+    ],
+  };
+  const r = calculateEngineering({ calculationId: ID, inputs });
+  const steps = buildCaseLedgerDetails(ID, { inputs }, r).analysisSteps;
+  assert.equal(steps[1].value, 'All within Table 5 × mult');
+  assert.equal(steps[2].label, 'Annex F check');
+  assert.equal(steps[2].value, 'Annex F fails');
+  const noF = calculateEngineering({ calculationId: ID, inputs: { ...inputs, annexFCheck: undefined } });
+  assert.equal(buildCaseLedgerDetails(ID, { inputs }, noF).analysisSteps.length, 2);
 });
