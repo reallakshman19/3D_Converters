@@ -1,5 +1,5 @@
 {
-  "lastId": 1758,
+  "lastId": 1761,
   "entries": [
     {
       "id": 1,
@@ -12516,6 +12516,27 @@
       "file": "agents/PR_R_api610-annex-f_workreport.md",
       "context": "rename",
       "backupFile": "1758_agents_PR_R_api610_annex_f_workreport_md.bak"
+    },
+    {
+      "id": 1759,
+      "timestamp": "2026-12-26 06:10:15",
+      "file": "converters/engineering-calculations/adapters/equipment-api610.js",
+      "context": "PR 573 review: Annex F governs the headline above multiplier 1",
+      "backupFile": "1759_converters_engineering_calculations_adapters_equipment_api610_js.bak"
+    },
+    {
+      "id": 1760,
+      "timestamp": "2026-12-26 06:10:41",
+      "file": "tests/api610-annex-f.test.mjs",
+      "context": "PR 573 review tests",
+      "backupFile": "1760_tests_api610_annex_f_test_mjs.bak"
+    },
+    {
+      "id": 1761,
+      "timestamp": "2026-12-26 06:12:14",
+      "file": "converters/engineering-calculations/equipment/API610_BASIS.md",
+      "context": "verdict rule",
+      "backupFile": "1761_converters_engineering_calculations_equipment_API610_BASIS_md.bak"
     }
   ]
 }

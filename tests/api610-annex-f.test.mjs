@@ -94,3 +94,56 @@ test('registry text: edition checked, steel and alloy-steel casings, no in-line 
   assert.match(definition.applicability.description, /Figure 21/);
   assert.ok(definition.authority.calculationState === 'BENCHMARK_ONLY', 'status not promoted');
 });
+
+// Coordinator review (Dec 26): above multiplier 1 a failed Annex F check fails the result; at 1.0 Table 5 stands.
+test('multiplier 2 with F.1.2 chosen: a failed Annex F check makes the result FAIL and names Annex F', () => {
+  const inputs = {
+    modelVerticalAxis: 'Y', pumpArrangement: 'HORIZONTAL', shaftAxis: 'X', allowableMultiplier: 2, annexFCheck: 'F1_2_HORIZONTAL',
+    nozzles: [
+      { id: 'S', role: 'SUCTION', nominalSizeIn: 6, centerlineAxis: 'X', positionMm: [400, 0, 0], forceN: [6000, -4000, 4800], momentNm: [4400, -3300, 2200] },
+      { id: 'D', role: 'DISCHARGE', nominalSizeIn: 4, centerlineAxis: 'Y', positionMm: [0, 300, -200], forceN: [2700, 3400, -2200], momentNm: [2500, 1900, -1300] },
+    ],
+  };
+  const r = calculateEngineering({ calculationId: ID, inputs });
+  assert.equal(r.ok, true, JSON.stringify(r.errors));
+  assert.equal(r.intermediates.nozzles.every((n) => n.pass), true, 'Table 5 x 2 passes on its own');
+  assert.equal(r.outputs.annexFResult, 'FAIL');
+  close(r.outputs.annexFGoverningUtilization, 1.276, 0.001);
+  assert.equal(r.outputs.allChecksPass, false);
+  assert.equal(r.assessment.status, 'FAIL');
+  assert.equal(r.assessment.disposition, 'API610_ANNEX_F_CHECK_FAILED');
+  const passing = calculateEngineering({ calculationId: ID, inputs: { ...inputs, nozzles: inputs.nozzles.map((n) => ({ ...n, forceN: n.forceN.map((v) => v / 4), momentNm: n.momentNm.map((v) => v / 4) })) } });
+  assert.equal(passing.outputs.annexFResult, 'PASS');
+  assert.equal(passing.outputs.allChecksPass, true);
+  assert.equal(passing.assessment.disposition, 'WITHIN_MULTIPLIED_TABLE5_AND_ANNEX_F');
+});
+
+test('multiplier 1: a Table 5 pass stands, with the Annex F result shown beside it', () => {
+  // Small loads far from the pump centre: Table 5 passes, the pump-centre moment (F.5) does not.
+  const inputs = {
+    modelVerticalAxis: 'Z', pumpArrangement: 'HORIZONTAL', shaftAxis: 'X', allowableMultiplier: 1, annexFCheck: 'F1_2_HORIZONTAL',
+    nozzles: [
+      { id: 'S', role: 'SUCTION', nominalSizeIn: 6, centerlineAxis: 'X', positionMm: [-4000, 0, 0], forceN: [0, 2400, 2000], momentNm: [0, 0, 0] },
+      { id: 'D', role: 'DISCHARGE', nominalSizeIn: 4, centerlineAxis: 'Z', positionMm: [4000, 0, 0], forceN: [0, -1100, -1400], momentNm: [0, 0, 0] },
+    ],
+  };
+  const r = calculateEngineering({ calculationId: ID, inputs });
+  assert.equal(r.ok, true, JSON.stringify(r.errors));
+  assert.equal(r.outputs.annexFResult, 'FAIL');
+  assert.equal(r.outputs.allChecksPass, true);
+  assert.equal(r.assessment.status, 'PASS');
+  assert.equal(r.assessment.disposition, 'WITHIN_API610_TABLE5_LIMITS');
+});
+
+test('multiplier 2 with F.2 chosen: a nozzle over 41 MPa fails the result', () => {
+  const inputs = {
+    modelVerticalAxis: 'Z', pumpArrangement: 'VERTICAL_INLINE', allowableMultiplier: 2, annexFCheck: 'F2_INLINE_PIPING_SUPPORTED',
+    nozzles: [{ id: 'In', nominalSizeIn: 2, centerlineAxis: 'X', forceN: [0, 0, 0], momentNm: [0, 800, 0] }],
+  };
+  const r = calculateEngineering({ calculationId: ID, inputs });
+  assert.equal(r.ok, true, JSON.stringify(r.errors));
+  assert.equal(r.intermediates.nozzles[0].pass, true, '800 N·m is within 2 x Table 5 (920)');
+  assert.equal(r.outputs.annexFResult, 'FAIL');
+  assert.equal(r.outputs.allChecksPass, false);
+  assert.equal(r.assessment.disposition, 'API610_ANNEX_F_CHECK_FAILED');
+});

@@ -57,8 +57,14 @@ clause 6.5, which allows twice the side-nozzle values only when the pump support
 ## Annex F (optional, `annexFCheck`)
 
 Run only when the user chooses it (`equipment/api610-annex-f.js`). Loads above Table 5 need the purchaser's approval and can
-give up to 50 % more misalignment (clause 6.5); the calc says so in a warning and does not give that approval. The Table 5
-outputs, checks and assessment are unchanged; Annex F adds its own checks and three outputs.
+give up to 50 % more misalignment (clause 6.5); the calc says so in a warning and does not give that approval. Annex F adds
+its own checks and three outputs.
+
+Overall result (review, 26 Dec 2026): with a multiplier above 1 the loads are above Table 5 and hold only if the chosen
+Annex F check holds, so a failed Annex F check makes the result FAIL (`API610_ANNEX_F_CHECK_FAILED`, `allChecksPass`
+false), and a pass gives `WITHIN_MULTIPLIED_TABLE5_AND_ANNEX_F`. At a multiplier of 1.0 a Table 5 pass stands on its own
+under the standard, so the result stays PASS and the Annex F result is shown beside it. Without Annex F the result is
+exactly as before.
 
 - `F1_2_HORIZONTAL` (F.1.2): a) each force and moment component on each nozzle ≤ 2 × Table 5; b) on each nozzle
   FR / (1.5 FR) + MR / (1.5 MR) ≤ 2 (F.1, F.2); c) suction and discharge loads moved to the pump centre:

@@ -62,7 +62,7 @@ const INPUTS = Object.freeze([
 const ratio = (key, label) => ({ key, label, type: 'number', quantity: 'dimensionless', canonicalUnit: null });
 
 const OUTPUTS = Object.freeze([
-  { key: 'allChecksPass', label: 'All API 610 Table 5 checks pass', type: 'boolean' },
+  { key: 'allChecksPass', label: 'All checks pass (Table 5, and Annex F when chosen with a multiplier above 1)', type: 'boolean' },
   ratio('governingUtilization', 'Governing utilization'),
   { key: 'governingNozzle', label: 'Governing nozzle', type: 'string' },
   { key: 'governingComponent', label: 'Governing component (API pump axes)', type: 'string' },
@@ -134,10 +134,21 @@ function annexFChecks(annexF) {
   }));
 }
 
+// Above Table 5 (multiplier > 1) the loads hold only if the chosen Annex F check holds, so a failed Annex F check
+// fails the result. At multiplier 1 a Table 5 pass stands on its own and Annex F is shown beside it.
+function overallVerdict(result, annexF) {
+  const annexFGoverns = Boolean(annexF) && result.allowableMultiplier > 1;
+  if (!result.pass) return { pass: false, disposition: 'API610_TABLE5_LIMIT_EXCEEDED' };
+  if (annexFGoverns && !annexF.pass) return { pass: false, disposition: 'API610_ANNEX_F_CHECK_FAILED' };
+  if (annexFGoverns) return { pass: true, disposition: 'WITHIN_MULTIPLIED_TABLE5_AND_ANNEX_F' };
+  return { pass: true, disposition: 'WITHIN_API610_TABLE5_LIMITS' };
+}
+
 function calculate(input) {
   const result = calculateApi610NozzleLoads(kernelInputs(input));
   const annexF = calculateApi610AnnexF({ mode: input.annexFCheck, ...kernelInputs(input) });
-  const pass = result.pass;
+  const verdict = overallVerdict(result, annexF);
+  const pass = verdict.pass;
   return {
     ok: true,
     outputs: {
@@ -154,7 +165,7 @@ function calculate(input) {
     assessment: {
       status: pass ? 'PASS' : 'FAIL',
       outcome: pass ? 'PASS' : 'FAIL',
-      disposition: pass ? 'WITHIN_API610_TABLE5_LIMITS' : 'API610_TABLE5_LIMIT_EXCEEDED',
+      disposition: verdict.disposition,
       governingEligible: false,
       designAuthority: false,
       codeCompliance: false,
