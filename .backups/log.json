@@ -1,5 +1,5 @@
 {
-  "lastId": 1827,
+  "lastId": 1829,
   "entries": [
     {
       "id": 1,
@@ -12999,6 +12999,20 @@
       "file": "tabs/vibration-aiv-result-view.js",
       "context": "R10.13.12: round T2-6 detail numbers; hover keeps full precision",
       "backupFile": "1827_tabs_vibration_aiv_result_view_js.bak"
+    },
+    {
+      "id": 1828,
+      "timestamp": "2026-12-26 07:59:20",
+      "file": "tabs/engineering-nozzle-table-editor.js",
+      "context": "R10.13.12: nozzle table shows forces and moments to six figures; stored values unchanged",
+      "backupFile": "1828_tabs_engineering_nozzle_table_editor_js.bak"
+    },
+    {
+      "id": 1829,
+      "timestamp": "2026-12-26 07:59:20",
+      "file": "tabs/engineering-calculation-console-sections.js",
+      "context": "R10.13.12: checks tab rounds actual, allowable and utilization for display",
+      "backupFile": "1829_tabs_engineering_calculation_console_sections_js.bak"
     }
   ]
 }
