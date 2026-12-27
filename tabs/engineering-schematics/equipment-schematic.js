@@ -46,6 +46,14 @@ function drawNozzles(nozzles) {
   }).join('') + (nozzles.length > 4 ? svgText(485, 198, `+${nozzles.length - 4} more`, { anchor: 'end', fill: '#cbd5e1' }) : '');
 }
 
+// Badge colour follows the result: amber when the check fails or a utilization is above 1.
+export function nozzleStatusKind(o = {}) {
+  if (o.allChecksPass === false) return 'warn';
+  const util = o.governingUtilization ?? o.combinedResultantUtilization
+    ?? (o.combinedPercent !== undefined ? Number(o.combinedPercent) / 100 : undefined);
+  return Number.isFinite(util) && util > 1 ? 'warn' : 'ok';
+}
+
 export function renderEquipmentNozzleSvg(id, values = {}, result = null) {
   const nozzles = parseNozzlePreview(values.nozzles);
   const vert = values.modelVerticalAxis || '?';
@@ -67,5 +75,5 @@ export function renderEquipmentNozzleSvg(id, values = {}, result = null) {
     ${triadSvg(vert, shaft, isVert ? 'Vertical In-Line' : '3D Global Frame')}
   `;
   const title = id.includes('API610') ? 'API 610 Pump Nozzle Loads' : id.includes('API617') ? 'API 617 Compressor Casing' : 'NEMA SM 23 Steam Turbine';
-  return wrapSchematicFigure(title, 'Axis mapping + individual/combined nozzle vectors', body, { isPlaceholder: !nozzles.length, statusText: utilTxt });
+  return wrapSchematicFigure(title, 'Axis mapping + individual/combined nozzle vectors', body, { isPlaceholder: !nozzles.length, statusText: utilTxt, statusKind: nozzleStatusKind(o) });
 }

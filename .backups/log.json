@@ -1,5 +1,5 @@
 {
-  "lastId": 1834,
+  "lastId": 1838,
   "entries": [
     {
       "id": 1,
@@ -13048,6 +13048,34 @@
       "file": "tabs/engineering-calculations.css",
       "context": "R10.13.9: CL-A1 and PU-A1 launcher cards get padding and a button-style link",
       "backupFile": "1834_tabs_engineering_calculations_css.bak"
+    },
+    {
+      "id": 1835,
+      "timestamp": "2026-12-27 06:51:21",
+      "file": "converters/engineering-calculations/supports/cl-a1/index.html",
+      "context": "R10.13 fourth pass: grip load point wording, API 610 badge and overlap, -0 display",
+      "backupFile": "1835_converters_engineering_calculations_supports_cl_a1_index_html.bak"
+    },
+    {
+      "id": 1836,
+      "timestamp": "2026-12-27 06:51:21",
+      "file": "converters/engineering-calculations/supports/cl-a1/workspace.mjs",
+      "context": "R10.13 fourth pass: grip load point wording, API 610 badge and overlap, -0 display",
+      "backupFile": "1836_converters_engineering_calculations_supports_cl_a1_workspace_mjs.bak"
+    },
+    {
+      "id": 1837,
+      "timestamp": "2026-12-27 06:51:21",
+      "file": "tabs/engineering-schematics/equipment-schematic.js",
+      "context": "R10.13 fourth pass: grip load point wording, API 610 badge and overlap, -0 display",
+      "backupFile": "1837_tabs_engineering_schematics_equipment_schematic_js.bak"
+    },
+    {
+      "id": 1838,
+      "timestamp": "2026-12-27 06:51:21",
+      "file": "tabs/engineering-calculations.css",
+      "context": "R10.13 fourth pass: grip load point wording, API 610 badge and overlap, -0 display",
+      "backupFile": "1838_tabs_engineering_calculations_css.bak"
     }
   ]
 }

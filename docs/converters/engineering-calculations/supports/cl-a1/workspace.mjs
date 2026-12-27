@@ -1,4 +1,5 @@
 import {loadNominalSizes,loadDefaultLibrary,saveDefaultLibrary,forgetDefaultLibrary} from './default-catalogue.mjs';
+import {formatTableNumber} from './display-number.mjs';
 import {renderAssemblyMethod} from './service-method-view.mjs';
 import {caseAuthority,mountCaseAuthority,registerEvidenceImporter} from './case-authority.mjs';
 import {refreshDesignBenchmark} from './analytical-benchmark-check.mjs';
@@ -155,7 +156,7 @@ function render(){
  state.welds.forEach((w,i)=>{const d=el('details');d.open=true;d.append(el('summary','Weld segment '+(i+1)));$('welds').append(d);fields(grid(d),w,[['x1','x1'],['y1','y1'],['x2','x2'],['y2','y2'],['throat','Effective throat (mm)']]);action(d,'Remove segment',()=>state.welds.splice(i,1))});
  queueIllustrations();
 }
-const fmt=v=>typeof v==='number'?Number(v.toPrecision(7)).toLocaleString('en-US'):v??'Unknown';
+const fmt=v=>typeof v==='number'?formatTableNumber(v):v??'Unknown';
 function table(host,entries){
  const t=el('table');for(const [label,value] of entries){const r=el('tr');r.append(el('th',label),el('td',fmt(value)));t.append(r)}host.append(t);
 }
