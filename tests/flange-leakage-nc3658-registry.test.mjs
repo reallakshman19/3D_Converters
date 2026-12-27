@@ -131,7 +131,18 @@ test('docs mirror is byte-identical for the kernel, adapter, registry and basis 
   }
 });
 
-test('the 138 MPa bolting gate and its effect at exactly 20,000 psi are stated', () => {
-  const definition = getEngineeringCalculationDefinition('FLANGE.LEAKAGE.CHECK');
-  assert.match(definition.applicability.limitations.join('\n'), /137\.895 MPa\) is refused too/);
+test('bolting at exactly 20,000 psi is accepted in psi, ksi or rounded MPa; anything lower is refused', () => {
+  const joint = (S, unit) => run({ ...SI_JOINT, boltingAllowableAt38C: S }, unit ? { boltingAllowableAt38C: unit } : {});
+  const strong = joint(172.4);
+  for (const [S, unit] of [[20000, 'psi'], [20, 'ksi'], [137.895], [138]]) {
+    const result = joint(S, unit);
+    assert.equal(result.ok, true, `${S} ${unit ?? 'MPa'}: ${JSON.stringify(result.errors)}`);
+    assert.deepEqual(result.outputs, strong.outputs, 'the bolting stress is a gate only');
+  }
+  for (const [S, unit] of [[19999, 'psi'], [137.89], [15000, 'psi']]) {
+    const refused = joint(S, unit);
+    assert.equal(refused.ok, false, `${S} ${unit ?? 'MPa'}`);
+    assert.equal(refused.errors[0].code, 'METHOD_NOT_APPLICABLE');
+  }
+  assert.match(getEngineeringCalculationDefinition(ID).applicability.limitations.join('\n'), /at least 20,000 psi \(137\.895 MPa\)/);
 });

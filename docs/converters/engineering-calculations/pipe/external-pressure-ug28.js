@@ -1,30 +1,32 @@
 // Allowable external pressure of a cylinder (pipe or shell) by ASME VIII Div 1 UG-28(c), as in the
 // workbook "External Pressure Calculation to ASME VIII Div1.xls" (CRF-4-1, Extended calc2).
-// No imports outside this folder. Lengths in mm, stresses, modulus and pressure in MPa. Basis and sources:
+// No imports outside this folder (Factor A formulas: external-pressure-factor-a.js). Lengths in mm, stresses, modulus and pressure in MPa. Basis and sources:
 // EXTERNAL_PRESSURE_UG28_BASIS.md.
 //
 //   t     = T̄·(1 − tol%) or T̄ − tol, less corrosion allowance c       wall used for Do/t
 //   L/Do  limited to 0.05 … 50 (UG-28(c)(1) Step 2)
-//   A     Fig. G factor: entered by the user, or the public Windenburg–Trilling / long-cylinder equation
-//         A = min(0.1, max(1.1(t/Do)², 1.21(t/Do)^1.5 / ((1 − ν²)^0.75 (L/Do − 0.45(t/Do)^0.5)))), ν = 0.3
+//   A     Fig. G factor: entered by the user, or by public buckling formulas: the lower of Windenburg–Trilling and
+//         bridged von Mises, not below the long-cylinder value 1.1(t/Do)² and not above 0.1
 //         Do/t < 4: A = 1.1/(Do/t)², not more than 0.1 (UG-28(c)(2) Step 1)
 //   B     material chart factor: entered by the user, or B = A·E/2 where A falls left of the material line, or
 //         from the Div 2 Annex 3-D stress-strain curve by the tangent-modulus rule (external-pressure-material-curve.js)
 //   Do/t ≥ 10: Pa = 4B / (3 Do/t)
 //   Do/t < 10: Pa1 = (2.167/(Do/t) − 0.0833)·B, Pa2 = 2S/(Do/t)·(1 − 1/(Do/t)),
-//              S = lesser of 2 × allowable stress and 0.9 × yield at design temperature; Pa = min(Pa1, Pa2)
+//              S = lesser of k × allowable stress and 0.9 × yield at design temperature; Pa = min(Pa1, Pa2)
+//              k = 2 by VIII-1 UG-28(c)(2), or 1.5 (on the B31.3 Table A-1 stress) by B31.3 304.1.3 when chosen
 
+import { FACTOR_A_L_DO_MAX, FACTOR_A_L_DO_MIN, FACTOR_A_MAX, factorAByFormula } from './external-pressure-factor-a.js';
 import { ANNEX_3D_MATERIAL_CLASSES, annex3dFactorB } from './external-pressure-material-curve.js';
 
 export const UG28_EXTERNAL_PRESSURE_METHOD = 'ASME_VIII_1_UG28C_CYLINDER';
+// WINDENBURG_TRILLING_EQUATION is the stored name of the formula route; kept so saved cases still open.
 export const UG28_FACTOR_A_METHODS = Object.freeze(['ENTERED_FIG_G', 'WINDENBURG_TRILLING_EQUATION']);
 export const UG28_FACTOR_B_METHODS = Object.freeze(['ENTERED_MATERIAL_CHART', 'ELASTIC_LEFT_OF_MATERIAL_LINE', 'DIV2_ANNEX_3D_TANGENT_MODULUS']);
 export const UG28_MATERIAL_CLASSES = Object.freeze(Object.keys(ANNEX_3D_MATERIAL_CLASSES));
 
-const POISSON = 0.3;
-const A_MAX = 0.1;
-const L_DO_MIN = 0.05;
-const L_DO_MAX = 50;
+// Stress limit in Pa2 for Do/t < 10: multiple of the entered allowable stress. Left blank, VIII-1 applies.
+export const UG28_THICK_WALL_STRESS_RULES = Object.freeze({ ASME_VIII_1_UG_28: 2, ASME_B31_3_304_1_3: 1.5 });
+
 const DO_T_MAX = 1000;
 const FACTOR_A_CROSS_CHECK = 0.1;
 // Chart E lines and the entered E differ by a few percent; flag B only when clearly above A·E/2.
@@ -85,7 +87,7 @@ function factorInputs(input) {
   const factorBMPa = optionalPositive(input.factorBMPa, 'factorBMPa');
   if (factorAMethod === 'ENTERED_FIG_G' && factorA === null) fail('factorA', 'factorA is required for ENTERED_FIG_G.');
   if (factorAMethod !== 'ENTERED_FIG_G' && factorA !== null) fail('factorA', 'factorA is used only with ENTERED_FIG_G.');
-  if (factorA !== null && factorA > A_MAX) fail('factorA', 'factorA cannot exceed 0.1, the top of Fig. G.');
+  if (factorA !== null && factorA > FACTOR_A_MAX) fail('factorA', 'factorA cannot exceed 0.1, the top of Fig. G.');
   if (factorBMethod === 'ENTERED_MATERIAL_CHART' && factorBMPa === null) fail('factorBMPa', 'factorBMPa is required for ENTERED_MATERIAL_CHART.');
   if (factorBMethod !== 'ENTERED_MATERIAL_CHART' && factorBMPa !== null) fail('factorBMPa', 'factorBMPa is used only with ENTERED_MATERIAL_CHART.');
   return { factorAMethod, factorBMethod, factorA, factorBMPa };
@@ -103,6 +105,7 @@ function normalize(input = {}) {
     allowableStressMPa: optionalPositive(input.allowableStressMPa, 'allowableStressMPa'),
     yieldStressMPa: optionalPositive(input.yieldStressMPa, 'yieldStressMPa'),
     tensileStrengthMPa: optionalPositive(input.tensileStrengthMPa, 'tensileStrengthMPa'),
+    thickWallStressRule: has(input.thickWallStressRule) ? oneOf(input.thickWallStressRule, Object.keys(UG28_THICK_WALL_STRESS_RULES), 'thickWallStressRule') : null,
     materialClass: has(input.materialClass) ? oneOf(input.materialClass, UG28_MATERIAL_CLASSES, 'materialClass') : null,
     ...factorInputs(input),
   };
@@ -131,18 +134,9 @@ function wallThickness(n) {
   return { minimumMm: minimum, thicknessMm: thickness };
 }
 
-// Fig. G by equation: Windenburg–Trilling short-cylinder collapse, long-cylinder (Bresse) floor, A ≤ 0.1.
+// Fig. G by formula, geometry only (external-pressure-factor-a.js).
 export function ug28FactorAEquation(diameterRatio, lengthRatio) {
-  const doT = positive(diameterRatio, 'diameterRatio');
-  const lDo = Math.min(L_DO_MAX, Math.max(L_DO_MIN, positive(lengthRatio, 'lengthRatio')));
-  if (doT < 4) return { factorA: Math.min(A_MAX, 1.1 / doT ** 2), basis: 'UG28_C2_DO_T_BELOW_4', capped: 1.1 / doT ** 2 > A_MAX };
-  const tD = 1 / doT;
-  const longA = 1.1 * tD ** 2;
-  const denominator = lDo - 0.45 * Math.sqrt(tD);
-  if (!(denominator > 0)) return { factorA: A_MAX, basis: 'SHORT_CYLINDER_LIMIT', capped: true };
-  const shortA = (1.21 * tD ** 1.5) / ((1 - POISSON ** 2) ** 0.75 * denominator);
-  const raw = Math.max(longA, shortA);
-  return { factorA: Math.min(A_MAX, raw), basis: shortA > longA ? 'WINDENBURG_TRILLING_SHORT' : 'LONG_CYLINDER', capped: raw > A_MAX };
+  return factorAByFormula(positive(diameterRatio, 'diameterRatio'), positive(lengthRatio, 'lengthRatio'));
 }
 
 function geometry(n) {
@@ -150,7 +144,7 @@ function geometry(n) {
   const doT = n.outsideDiameterMm / wall.thicknessMm;
   if (doT > DO_T_MAX) fail('nominalThicknessMm', `Do/t = ${doT.toFixed(1)} is above ${DO_T_MAX}, the range of Fig. G.`, 'OUTSIDE_SCOPE');
   const lDoRaw = n.unsupportedLengthMm / n.outsideDiameterMm;
-  const lDo = Math.min(L_DO_MAX, Math.max(L_DO_MIN, lDoRaw));
+  const lDo = Math.min(FACTOR_A_L_DO_MAX, Math.max(FACTOR_A_L_DO_MIN, lDoRaw));
   return { ...wall, doT, lDoRaw, lDo };
 }
 
@@ -177,7 +171,8 @@ function thickWallStress(n) {
   if (n.allowableStressMPa === null || n.yieldStressMPa === null) {
     fail('allowableStressMPa', 'Do/t < 10: allowable stress and yield stress at design temperature are both required (UG-28(c)(2) Step 3).');
   }
-  return Math.min(2 * n.allowableStressMPa, 0.9 * n.yieldStressMPa);
+  const multiple = UG28_THICK_WALL_STRESS_RULES[n.thickWallStressRule ?? 'ASME_VIII_1_UG_28'];
+  return Math.min(multiple * n.allowableStressMPa, 0.9 * n.yieldStressMPa);
 }
 
 function allowablePressure(n, g, bMPa) {
@@ -222,6 +217,8 @@ export function calculateUg28ExternalPressure(input) {
     pa1MPa: p.pa1MPa,
     pa2MPa: p.pa2MPa,
     thickWallStressMPa: p.sMPa,
+    thickWallStressRule: p.sMPa === null ? null : (n.thickWallStressRule ?? 'ASME_VIII_1_UG_28'),
+    thickWallStressRuleChosen: n.thickWallStressRule !== null,
     allowableExternalPressureMPa: p.paMPa,
     utilization,
     adequate: utilization <= 1,

@@ -7,7 +7,7 @@ file; the equations below are as quoted by the sources listed, which agree with 
 ## Method
 
 NC-3658.3 covers flanged joints in Class 2 piping where flanges, bolting and gaskets are ASME B16.5 items and the bolting
-has an allowable stress S at 100 °F (38 °C) of at least 20,000 psi (138 MPa).
+has an allowable stress S at 100 °F (38 °C) of at least 20,000 psi (137.895 MPa).
 
 | Item | Equation | Source |
 |---|---|---|
@@ -26,8 +26,8 @@ The SI form rounds these to 21.7 and 250. The ratio 21.7/250 equals 3125/36,000 
 Sy passes 248 MPa; above 250 MPa (both capped) the SI form allows 0.71 % more. The user picks the form; neither is
 defaulted.
 
-The bolting gate is coded as 138 MPa. 20,000 psi converted exactly is 137.895 MPa, so bolting listed at exactly 20,000 psi is
-refused. Lowering the gate to 137.895 MPa would turn that refusal into a result, so it waits for the owner's yes.
+The bolting gate is 20,000 psi converted exactly, 137.895 MPa, with an allowance of 1 in 100,000 so that the value typed to
+three decimals is accepted. Until PR 581 it was coded as 138 MPa, which refused bolting listed at exactly 20,000 psi.
 
 ## Not done (left out on purpose)
 
