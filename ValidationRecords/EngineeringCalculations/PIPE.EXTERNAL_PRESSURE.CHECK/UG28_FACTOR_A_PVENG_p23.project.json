@@ -2,7 +2,7 @@
   "schema": "EngineeringValidationCase.v1",
   "calculationId": "PIPE.EXTERNAL_PRESSURE.CHECK",
   "caseId": "UG28_FACTOR_A_PVENG_p23",
-  "label": "Factor A equation vs table g log interpolated: Do/t 503.145, L/Do 0.073",
+  "label": "Factor A formula vs table g log interpolated: Do/t 503.145, L/Do 0.073",
   "basis": "PUBLISHED",
   "source": {
     "label": "Pressure Vessel Engineering calculation set (2010)",
@@ -26,7 +26,7 @@
   },
   "expected": [
     {
-      "quantity": "Factor A (equation)",
+      "quantity": "Factor A (formula)",
       "unit": "",
       "value": 0.0023854,
       "tolerance": 0.1,
@@ -35,6 +35,6 @@
   ],
   "loadable": true,
   "recordStatus": "PASS",
-  "testedRevision": "298c3f6b9b7dfc1cee7706304d0a1f0395e68a0e",
+  "testedRevision": "375c70d",
   "designAuthority": false
 }

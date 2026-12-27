@@ -2,7 +2,7 @@
   "schema": "EngineeringValidationRecordManifest.v1",
   "calculationId": "FLANGE.LEAKAGE.CHECK",
   "title": "Flange leakage (ASME III NC-3658.3)",
-  "testedRevision": "92ec149",
+  "testedRevision": "375c70d",
   "status": "PASS",
   "summary": {
     "cases": 13,
@@ -187,7 +187,7 @@
     },
     {
       "caseId": "REFUSE_LOW_STRENGTH_BOLTING",
-      "label": "Bolting allowable below 138 MPa (20,000 psi) at 38 °C is outside NC-3658.3",
+      "label": "Bolting allowable below 20,000 psi (137.895 MPa) at 38 °C is outside NC-3658.3",
       "basis": "REFUSAL",
       "sourceId": "caesar",
       "status": "PASS",

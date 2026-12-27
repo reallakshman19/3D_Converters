@@ -15,7 +15,7 @@ endobj
 << /Title (FLANGE.LEAKAGE.CHECK REFUSE_LOW_STRENGTH_BOLTING validation record) /Producer (3D_Converters validation records) >>
 endobj
 6 0 obj
-<< /Length 5960 >>
+<< /Length 5968 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -38,7 +38,7 @@ BT
 1 1 1 rg
 /F2 12 Tf
 40 795.89 Td
-(01 Inputs \227 Bolting allowable below 138 MPa \(20,000 psi\) at 38 \260C is outside NC-3658.3) Tj
+(01 Inputs \227 Bolting allowable below 20,000 psi \(137.895 MPa\) at 38 \260C is outside NC-3658.3) Tj
 ET
 q
 0.8 0.84 0.88 RG
@@ -50,7 +50,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: 375c70d) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -109,13 +109,13 @@ BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 134 704.29 Td
-(REFUSE_LOW_STRENGTH_BOLTING \227 Bolting allowable below 138 MPa \(20,000 psi\) at 38 \260C is outside) Tj
+(REFUSE_LOW_STRENGTH_BOLTING \227 Bolting allowable below 20,000 psi \(137.895 MPa\) at 38 \260C is) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 134 693.24 Td
-(NC-3658.3) Tj
+(outside NC-3658.3) Tj
 ET
 q
 0.8 0.84 0.88 RG
@@ -488,7 +488,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 5577 >>
+<< /Length 5581 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -511,7 +511,7 @@ BT
 1 1 1 rg
 /F2 12 Tf
 40 795.89 Td
-(01 Inputs \227 Bolting allowable below 138 MPa \(20,000 psi\) at 38 \260C is outside NC-3658.3) Tj
+(01 Inputs \227 Bolting allowable below 20,000 psi \(137.895 MPa\) at 38 \260C is outside NC-3658.3) Tj
 ET
 q
 0.8 0.84 0.88 RG
@@ -523,7 +523,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: 375c70d) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -626,7 +626,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 2079 >>
+<< /Length 2083 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -649,7 +649,7 @@ BT
 1 1 1 rg
 /F2 12 Tf
 40 795.89 Td
-(02 Calculation \227 Bolting allowable below 138 MPa \(20,000 psi\) at 38 \260C is outside NC-3658.3) Tj
+(02 Calculation \227 Bolting allowable below 20,000 psi \(137.895 MPa\) at 38 \260C is outside NC-3658.3) Tj
 ET
 q
 0.8 0.84 0.88 RG
@@ -661,7 +661,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: 375c70d) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -770,7 +770,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4014 >>
+<< /Length 4018 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -793,7 +793,7 @@ BT
 1 1 1 rg
 /F2 12 Tf
 40 795.89 Td
-(03 Results \227 Bolting allowable below 138 MPa \(20,000 psi\) at 38 \260C is outside NC-3658.3) Tj
+(03 Results \227 Bolting allowable below 20,000 psi \(137.895 MPa\) at 38 \260C is outside NC-3658.3) Tj
 ET
 q
 0.8 0.84 0.88 RG
@@ -805,7 +805,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 92ec149) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: 375c70d) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -1096,15 +1096,15 @@ xref
 0000000232 00000 n 
 0000000334 00000 n 
 0000000476 00000 n 
-0000006488 00000 n 
-0000006630 00000 n 
-0000012259 00000 n 
-0000012401 00000 n 
-0000014533 00000 n 
-0000014677 00000 n 
-0000018744 00000 n 
+0000006496 00000 n 
+0000006638 00000 n 
+0000012271 00000 n 
+0000012413 00000 n 
+0000014549 00000 n 
+0000014693 00000 n 
+0000018764 00000 n 
 trailer
 << /Size 14 /Root 1 0 R /Info 5 0 R >>
 startxref
-18888
+18908
 %%EOF
