@@ -3,6 +3,11 @@ import {
   calculateB313MaterialDesign,
   getB313MaterialFactorCoverage,
 } from '../converters/b313-material-factors/index.js';
+import { B313_OWNER_SEWY_RIDER, B313_OWNER_SEWY_RIDER_SHORT, isOwnerSewyRecord } from '../converters/b313-material-factors/owner-basis-rider.js';
+
+// R10.18 (owner, 27 Dec): rider on the owner's 2016/2018 rows. The master's "edition 2024" label is the
+// project edition the factor blocks are filed under, not the edition of those values.
+const RIDER_BANNER = `<div class="engineering-master-banner warn" data-b313-owner-rider>${B313_OWNER_SEWY_RIDER} They are the rows at 20, 80, 120, 300 and 420 °C with source authority USER_SUPPLIED_ENGINEERING_SCREENING_BASIS. The edition 2024 label on the factor lists is the project edition, not the edition of these values.</div>`;
 
 const DRAFT_KEY = 'format-converters.b313-material-factor-draft.v1';
 const FACTORS = ['S', 'E', 'W', 'Y'];
@@ -97,7 +102,7 @@ export function renderB313MaterialFactorsTab(container,{context=null,emit}={}){
     ['coverage','Coverage'],['materials','Materials'],...FACTORS.map((f)=>[`factor-${f}`,`${f} ${f==='S'?'Allowable Stress':f==='E'?'Quality Factor':f==='W'?'Weld Strength':'Coefficient'}`]),['preview','Preview'],['validation','Validation']
   ].map(([id,label])=>`<button class="engineering-master-nav-btn ${view===id?'is-active':''}" data-view="${id}">${esc(label)}</button>`).join('');}
 
-  function coverageHtml(){const rows=coverageFor(draft);const strictReady=rows.filter((r)=>r.S&&r.E&&r.W&&r.Y).length;return`
+  function coverageHtml(){const rows=coverageFor(draft);const strictReady=rows.filter((r)=>r.S&&r.E&&r.W&&r.Y).length;return`${RIDER_BANNER}
     <div class="engineering-master-grid">
       <div class="engineering-master-card"><h3>Material identities</h3><div class="engineering-master-metric">${rows.length}</div></div>
       <div class="engineering-master-card"><h3>Families</h3><div class="engineering-master-metric">${new Set(rows.map(r=>r.family)).size}</div></div>
@@ -109,7 +114,7 @@ export function renderB313MaterialFactorsTab(container,{context=null,emit}={}){
   function materialsHtml(){return`<div class="engineering-master-table-wrap"><table class="engineering-master-table"><thead><tr><th>Material ID</th><th>Family</th><th>Spec</th><th>Grade</th><th>Product</th><th>Identity status</th></tr></thead><tbody>${filteredMaterials().map((m)=>`<tr><td>${esc(m.materialId)}</td><td>${esc(m.family)}</td><td>${esc(m.spec)}</td><td>${esc(m.grade)}</td><td>${esc(m.productForm)}</td><td>${esc(m.identityStatus)}</td></tr>`).join('')}</tbody></table></div>`;}
 
   function factorHtml(){const rows=filteredFactorRows();return`
-    <div class="engineering-master-banner warn">Edits are candidate data only. Saving a draft does not change the active B31.3 resolver or design-authority status.</div>
+    ${RIDER_BANNER}<div class="engineering-master-banner warn">Edits are candidate data only. Saving a draft does not change the active B31.3 resolver or design-authority status.</div>
     <div class="engineering-master-toolbar"><button class="engineering-master-btn" data-action="add-factor">Add ${factor} row</button><span class="engineering-master-muted">${rows.length} visible records</span></div>
     <div class="engineering-master-table-wrap"><table class="engineering-master-table"><thead><tr><th>Material</th><th>Family</th><th>Temp °C</th><th>${factor}</th>${factor==='S'?'<th>Unit</th>':''}<th>Product</th>${['E','W'].includes(factor)?'<th>Route</th>':''}<th>Status</th><th>Source authority</th><th></th></tr></thead><tbody>${rows.map(({row,index,material})=>`<tr>
       <td><select class="engineering-master-select" data-factor-index="${index}" data-key="materialId">${(draft.materials||[]).map(m=>`<option value="${esc(m.materialId)}" ${m.materialId===row.materialId?'selected':''}>${esc(m.materialId)}</option>`).join('')}</select></td>
@@ -119,7 +124,7 @@ export function renderB313MaterialFactorsTab(container,{context=null,emit}={}){
       <td><input class="engineering-master-input" data-factor-index="${index}" data-key="productForm" value="${esc(row.productForm||'PIPE')}"></td>
       ${['E','W'].includes(factor)?`<td><input class="engineering-master-input" data-factor-index="${index}" data-key="manufacturingRoute" value="${esc(row.manufacturingRoute||'')}"></td>`:''}
       <td><select class="engineering-master-select" data-factor-index="${index}" data-key="status">${[...STATUSES].map(s=>`<option ${s===row.status?'selected':''}>${s}</option>`).join('')}</select></td>
-      <td><input class="engineering-master-input" data-factor-index="${index}" data-key="sourceAuthority" value="${esc(row.sourceAuthority||'')}"></td>
+      <td><input class="engineering-master-input" data-factor-index="${index}" data-key="sourceAuthority" value="${esc(row.sourceAuthority||'')}">${isOwnerSewyRecord(row)?`<div class="engineering-master-muted" data-b313-owner-row-rider>${esc(B313_OWNER_SEWY_RIDER_SHORT)}</div>`:''}</td>
       <td><button class="engineering-master-btn" data-action="delete-factor" data-index="${index}">Retire/Delete</button></td></tr>`).join('')}</tbody></table></div>`;}
 
   function previewHtml(){const result=preview();return`<div class="engineering-master-preview"><div class="engineering-master-card"><h3>Candidate calculation preview</h3>

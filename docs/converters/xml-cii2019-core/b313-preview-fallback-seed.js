@@ -2,6 +2,7 @@ import {
   B313_MATERIAL_FACTOR_MASTER,
   resolveB313DesignFactors,
 } from '../b313-material-factors/index.js';
+import { B313_OWNER_SEWY_REFERENCE_TOKEN, ownerSewyRiderFor } from '../b313-material-factors/owner-basis-rider.js';
 
 const FACTORS = Object.freeze(['S', 'E', 'W', 'Y']);
 
@@ -63,6 +64,7 @@ function factorEvidence(source, factor) {
     sourceAuthority: text(source.sourceAuthority || source.authority || source.basisId),
     manufacturingRoute: text(source.manufacturingRoute),
     productForm: text(source.productForm),
+    ...(source.basisId ? { basisId: text(source.basisId) } : {}),
   };
 }
 
@@ -116,6 +118,8 @@ export function suggestPreviewB313FallbackBasis({ materialIdentity, designTemper
   const evidence = Object.fromEntries(FACTORS.map((factor) => [factor, factorEvidence(resolved.factorSources?.[factor], factor)]));
   const statuses = [...new Set(FACTORS.map((factor) => evidence[factor]?.status).filter(Boolean))];
   const authorities = [...new Set(FACTORS.map((factor) => evidence[factor]?.sourceAuthority).filter(Boolean))];
+  // R10.18: a seed from the owner's 2016/2018 table carries the rider and says so in its reference.
+  const rider = ownerSewyRiderFor(evidence);
   const sourceReference = [
     'B313_ACTIVE_MASTER_CANDIDATE_SEED',
     materialId,
@@ -123,6 +127,7 @@ export function suggestPreviewB313FallbackBasis({ materialIdentity, designTemper
     `SEED_T=${selected.temperatureC}C`,
     route ? `ROUTE=${route}` : '',
     statuses.length ? `STATUS=${statuses.join('+')}` : '',
+    rider ? B313_OWNER_SEWY_REFERENCE_TOKEN : '',
   ].filter(Boolean).join(' | ');
 
   return {
@@ -144,6 +149,7 @@ export function suggestPreviewB313FallbackBasis({ materialIdentity, designTemper
     candidateStatuses: statuses,
     candidateAuthorities: authorities,
     sourceReference,
+    ...(rider ? { rider } : {}),
     designAuthority: false,
     qualificationMode: resolved.qualificationMode,
   };

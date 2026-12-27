@@ -4,6 +4,7 @@ import {
 import {
   suggestPreviewB313FallbackBasis,
 } from '../../../converters/xml-cii2019-core/b313-preview-fallback-seed.js?v=20260930-issue781-fallback-seed-1';
+import { B313_OWNER_SEWY_RIDER_SHORT, usesOwnerSewyBasis } from '../../../converters/b313-material-factors/owner-basis-rider.js';
 import {
   previewB313BasisKey,
   resolvePreviewB313MaterialFromRow,
@@ -96,7 +97,9 @@ function strictFactorSummary(factorBasis) {
 function fallbackFactorSummary(fallback, accepted = false) {
   if (!fallback?.ok) return '';
   const prefix = accepted ? 'CONTROLLED FALLBACK' : `CANDIDATE SEED @ ${fallback.seedTemperatureC} °C`;
-  return `${prefix}: S ${Number(fallback.allowableStress).toPrecision(6)} ${text(fallback.stressUnit)} · E ${fallback.qualityFactorE} · W ${fallback.weldStrengthReductionW} · Y ${fallback.coefficientY}`;
+  // R10.18: a seed from the owner's 2016/2018 table shows its rider.
+  const rider = usesOwnerSewyBasis(fallback.factorSources) ? ` · ${B313_OWNER_SEWY_RIDER_SHORT}` : '';
+  return `${prefix}: S ${Number(fallback.allowableStress).toPrecision(6)} ${text(fallback.stressUnit)} · E ${fallback.qualityFactorE} · W ${fallback.weldStrengthReductionW} · Y ${fallback.coefficientY}${rider}`;
 }
 
 function storedValue(stored, key, fallback) {
