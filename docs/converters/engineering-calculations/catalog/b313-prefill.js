@@ -5,11 +5,15 @@
 import { listPipeSizes, listB313Materials, lookupPipeDimensions, resolveB313UiPrefill } from './pipe-catalog.js';
 import { MILL_TOLERANCE_SOURCE, addFieldSources } from './basis-prefill.js';
 import { listB3132022StressMaterials, lookupB3132022AllowableStress } from '../../b313-material-factors/b313-2022-allowable-stress.js';
+import { B313_OWNER_SEWY_RIDER_SHORT } from '../../b313-material-factors/owner-basis-rider.js';
 
 export const B313_PREFILL_CALC_IDS = Object.freeze(['PIPE.B313.THICKNESS', 'PIPE.B313.MATERIAL_DESIGN']);
 
 const pipeSource = (dim) => `${dim.dimensionStandard} size, NPS ${dim.nps} Sch ${dim.schedule}, from the project pipe master ${dim.source ?? ''}`.trim();
-const materialSource = (mat) => `ASME B31.3 Table A-1 and 302.3, ${mat.specGrade} (${mat.manufacturingRoute}) at ${mat.temperatureC} °C, from the B31.3 material master`;
+// R10.18: values from the owner's 2016/2018 table name that basis, not the Code tables.
+const materialSource = (mat) => (mat.rider
+  ? `${mat.specGrade} (${mat.manufacturingRoute}) at ${mat.temperatureC} °C, from the B31.3 material master: ${B313_OWNER_SEWY_RIDER_SHORT}`
+  : `ASME B31.3 Table A-1 and 302.3, ${mat.specGrade} (${mat.manufacturingRoute}) at ${mat.temperatureC} °C, from the B31.3 material master`);
 
 export function listB313PrefillSelectors(calculationId) {
   const isThickness = calculationId === 'PIPE.B313.THICKNESS';
@@ -53,7 +57,8 @@ function materialPatch(calculationId, mat) {
     : { materialId: mat.materialId, manufacturingRoute: mat.manufacturingRoute, designTemperature: mat.temperatureC };
   const inputUnits = calculationId === 'PIPE.B313.THICKNESS' ? { allowableStress: 'MPa' } : { designTemperature: 'C' };
   const fieldSources = addFieldSources({}, Object.keys(values), materialSource(mat));
-  return { values, inputUnits, fieldSources, note: `${mat.specGrade} (${mat.manufacturingRoute}) at ${mat.temperatureC} °C (S = ${mat.allowableStressMPa} MPa)` };
+  const note = `${mat.specGrade} (${mat.manufacturingRoute}) at ${mat.temperatureC} °C (S = ${mat.allowableStressMPa} MPa)`;
+  return { values, inputUnits, fieldSources, note, rider: mat.rider || '' };
 }
 
 // S alone, from a printed 2022 column. E, W and Y are not in that table, so they are left as they are.
@@ -97,5 +102,7 @@ export function resolveB313Prefill(calculationId, { nps, schedule, materialId, t
   }
   if (!patches.length) return { ok: false, message: 'Pick a pipe size or a material first.' };
   const merged = merge(patches);
-  return { ok: true, ...merged, clearKeys: [], metadata: { source: patches.map((p) => p.note).join(' · '), disclaimer: stressMaterialId ? 'From ASME B31.3-2022 Table A-1M; enter E, W and Y for the same material and temperature.' : 'From the project masters; check against your line list and pipe specification.' } };
+  const base = stressMaterialId ? 'From ASME B31.3-2022 Table A-1M; enter E, W and Y for the same material and temperature.' : 'From the project masters; check against your line list and pipe specification.';
+  const rider = patches.map((p) => p.rider).find(Boolean);
+  return { ok: true, ...merged, clearKeys: [], metadata: { source: patches.map((p) => p.note).join(' · '), disclaimer: rider ? `${base} ${rider}` : base, ...(rider ? { rider } : {}) } };
 }

@@ -6,6 +6,7 @@ import {
   B313_MATERIAL_FACTOR_MASTER,
   resolveB313DesignFactors,
 } from '../../b313-material-factors/index.js';
+import { ownerSewyRiderFor } from '../../b313-material-factors/owner-basis-rider.js';
 import { ANNEX_3D_MATERIAL_CLASSES } from '../pipe/external-pressure-material-curve.js';
 
 export const UG28_MATERIAL_PRESETS = Object.freeze([
@@ -154,6 +155,7 @@ export function resolveB313UiPrefill(materialId, temperatureC, manufacturingRout
     qualityFactorE: result.factors.qualityFactorE,
     weldStrengthFactorW: result.factors.weldStrengthReductionW,
     coefficientY: result.factors.coefficientY,
+    rider: ownerSewyRiderFor(result.factorSources),
   };
 }
 

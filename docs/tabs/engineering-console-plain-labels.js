@@ -4,6 +4,7 @@
 // validation records still carry them; only what the page shows changes here.
 import { getValidationSuite, hasValidationReport } from '../converters/engineering-calculations/validation/index.js';
 import { HAZARD_BLAST_ALWAYS_REQUIRED_KEYS } from '../converters/engineering-calculations/adapters/hazard-blast.js';
+import { B313_OWNER_SEWY_RIDER } from '../converters/b313-material-factors/owner-basis-rider.js';
 
 // Page run modes for calcs that declare none. Owner, Dec 26 ("Yes, merge that way", answering whether the
 // B31.3 material design page should use its built-in table): that page runs in screening, so a picked
@@ -18,7 +19,8 @@ export function effectiveQualificationMode(definition) {
 // Limits that change how a result may be used, in plain words, shown above the inputs.
 // Written from each adapter's own ui.warning; notes that only named the status or the source are
 // left out (the source is on the Basis tab).
-const B313_FACTOR_NOTE = 'S, E, W and Y from the B31.3 material picker come from this app\'s own table for six materials, which holds the owner\'s screening values. S was compared with ASME B31.3-2022 Table A-1 and is within 1.2 %. The B31.3 extract on file has no E, W or Y tables, so those three have not been checked against the Code; confirm them before use.';
+// R10.18 (owner, 27 Dec: "its ok use it, add rider"): the table stays in use with its rider.
+const B313_FACTOR_NOTE = `S, E, W and Y from the B31.3 material picker come from this app's own table for six materials at 20, 80, 120, 300 and 420 °C. ${B313_OWNER_SEWY_RIDER} S was compared with ASME B31.3-2022 Table A-1 and is within 1.2 %; E, W and Y were not compared with a Code edition. The 0 °C entry for A106 B is a separate worked benchmark with its own source.`;
 
 const LIMIT_NOTES = Object.freeze({
   'PIPE.THERMOWELL.SCOPE': 'This checks the PTC 19.3 TW geometry scope only. The frequency, stress and pressure checks are not run here.',

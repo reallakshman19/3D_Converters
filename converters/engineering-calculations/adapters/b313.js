@@ -3,6 +3,7 @@ import {
   evaluateB313ProvidedWall,
 } from '../../b313-thickness/index.js';
 import { calculateB313MaterialDesign } from '../../b313-material-factors/index.js';
+import { ownerSewyRiderFor } from '../../b313-material-factors/owner-basis-rider.js';
 import {
   ENGINEERING_CALCULATION_CONTRACT_VERSION,
   createEngineeringCalculationError,
@@ -242,8 +243,11 @@ function materialDefinition(deps) {
       const qualification = materialQualification(result);
       if (!result?.ok) return failureFragment(result, qualification);
       const wall = result.pipeWall?.selected ?? null;
+      // R10.18: the rider goes with any result whose S, E, W or Y came from the owner's 2016/2018 table.
+      const rider = ownerSewyRiderFor(result.materialFactors.factorSources);
       return {
         ok: true,
+        ...(rider ? { warnings: [{ code: 'B313_OWNER_2016_2018_BASIS', message: rider }] } : {}),
         outputs: {
           materialId: result.materialFactors.material.materialId,
           allowableStressMPa: result.materialFactors.factors.allowableStressMPa,
