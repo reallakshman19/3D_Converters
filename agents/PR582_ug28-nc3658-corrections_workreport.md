@@ -1,4 +1,4 @@
-# Work report: three calculation corrections from the calc sign-off packs (WIP)
+# Work report: three calculation corrections from the calc sign-off packs (PR 582)
 
 Changes calculated results. Calculation statuses stay as they are.
 
