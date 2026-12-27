@@ -1,4 +1,4 @@
-# Work report: wording corrections from the calc sign-off packs
+# Work report: wording corrections from the calc sign-off packs (PR 581)
 
 Text and warnings only. No equation, constant, default, verdict or calculation status changes.
 
