@@ -35,7 +35,8 @@ A-1M S picker have their own sources and get no rider.
   keeps; the seed summary shows the short rider. Its strict path accepts only VERIFIED or PROJECT_APPROVED
   records, so it never takes values from this table.
 - Thickness calc export: the field sources are not part of its exported record, so there is nothing to add.
-- docs/ mirrors updated byte for byte. `scripts/ci/eng-calc-extra-test-files.txt` lists the new test file.
+- docs/ mirrors updated byte for byte. `scripts/ci/eng-calc-extra-test-files.txt` lists the new test file and
+  `tests/plain-labels.test.mjs`, which was not in the CI list.
 
 ## Tests
 `tests/b313-owner-basis-rider.test.mjs` (8 tests): rider matches the master's editionBasis; only owner rows
@@ -43,9 +44,15 @@ use the basis (A106 B 0 °C benchmark does not); thickness pick values unchanged
 field sources; 0 °C benchmark and 2022 S pick get none; material design warning with unchanged S; page note;
 CII fallback seed rider, token and basis id; Material Factors tab banner and one mark per owner S row.
 
+`tests/plain-labels.test.mjs`: the B31.3 note test (first head expected the old wording and failed; found in
+review) now asserts the table source, the 1.2 % S comparison, that E, W and Y were not compared with a Code
+edition, and the rider.
+
 | Check | Result |
 | --- | --- |
 | New tests (8) | PASS |
+| tests/plain-labels.test.mjs (16 tests) | PASS (FAIL at the first head 22e1e746, corrected) |
+| All 74 test files that import a changed module, branch against main | Same failure count file by file; 2 xml-cii files fail 1 test each on main too |
 | Engineering test set (393 files, 2,602 tests, CI list with the new file) | PASS: 2,599 pass, 0 fail, 3 skipped |
 | Every b313 and xml-cii test file, branch against main | Same failure count file by file; all failures also fail on main |
 | Import check from the console and the CII tab | 0 missing; one mirror difference (branch-format-extraction.js) is on main already |

@@ -78,12 +78,15 @@ test('registry states are unchanged: nothing is promoted and nothing reads as co
   for (const definition of definitions) assert.notEqual(definition.authority?.codeCompliance, true, definition.id);
 });
 
-test('the B31.3 pages say where the picker factors come from and that E, W and Y are unchecked', () => {
+// R10.18 (owner, 27 Dec: "its ok use it, add rider"): the note now carries the rider in place of
+// "confirm them before use"; the source, the 1.2 % S comparison and the unchecked E, W, Y stay.
+test('the B31.3 pages say where the picker factors come from, that E, W and Y are unchecked, and carry the rider', () => {
   for (const id of ['PIPE.B313.MATERIAL_DESIGN', 'PIPE.B313.THICKNESS']) {
     const note = plainLimitNote(byId(id));
-    assert.match(note, /owner's screening values/u);
+    assert.match(note, /this app's own table for six materials at 20, 80, 120, 300 and 420 °C/u);
     assert.match(note, /ASME B31\.3-2022 Table A-1 and is within 1\.2 %/u);
-    assert.match(note, /no E, W or Y tables, so those three have not been checked against the Code; confirm them before use/u);
+    assert.match(note, /E, W and Y were not compared with a Code edition/u);
+    assert.match(note, /owner\u2019s B31\.3 2016\/2018 basis, supplied on 11 Aug 2026\. They have not been checked against B31\.3-2024\./u);
   }
 });
 

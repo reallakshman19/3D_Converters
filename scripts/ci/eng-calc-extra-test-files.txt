@@ -78,3 +78,4 @@ tests/r4-2-flange-bolting-picker.test.mjs
 tests/aiv-t26-from-geometry.test.mjs
 tests/aiv-no-example-line-data.test.mjs
 tests/b313-owner-basis-rider.test.mjs
+tests/plain-labels.test.mjs
