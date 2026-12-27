@@ -16,8 +16,9 @@ const APPLICABILITY = Object.freeze({
   description: 'Maximum allowable external pressure of a cylindrical pipe or shell by ASME VIII Div 1 UG-28(c), for Do/t ≥ 10 and Do/t < 10, compared with the design external pressure.',
   limitations: Object.freeze([
     'Benchmark-only: reproduces the CRF-4-1 workbook "External Pressure Calculation to ASME VIII Div1" and public COMPRESS / worked examples. The ASME code text and Section II-D charts are not on file, so this is not Code or design authority.',
-    'Factor B: read it from the Section II-D material chart, use the elastic rule B = A·E/2 where A falls left of the material line, or estimate it from the Div 2 Annex 3-D stress-strain curve (tangent modulus) with yield and tensile strength at design temperature. The estimate is 0 to 15 % below 17 public chart points; no chart data is copied into the repository.',
-    'Factor A by equation (Windenburg–Trilling short cylinder, 1.1(t/Do)² long cylinder) agrees with public Table G values within −8.9 % to +3.5 %; enter the Fig. G value where that matters.',
+    'Factor B: read it from the Section II-D material chart, use the elastic rule B = A·E/2 where A falls left of the material line, or estimate it from the Div 2 Annex 3-D stress-strain curve (tangent modulus) with yield and tensile strength at design temperature. The estimate is 0 to 15 % below 17 public chart points when yield at temperature is entered; a room-temperature yield can put it well above the chart. No chart data is copied into the repository.',
+    'Factor A by equation (Windenburg–Trilling short cylinder, 1.1(t/Do)² long cylinder) can read high against Table G, which makes the allowable pressure too high: up to 15 % for L/Do 1 to 50, up to 4 % for L/Do 0.1 to 1 and up to 58 % below 0.1 (140 points, Do/t 150 to 1000). Enter A from Fig. G or Table G for design.',
+    'For B31.3 pipe with Do/t < 10, para. 304.1.3 is quoted as limiting S to 1.5 × the Table A-1 stress, not the 2 × used here. Enter 0.75 × the Table A-1 stress as the allowable stress to apply that limit.',
     'Unstiffened cylinder only: stiffening rings (UG-29), cones and heads (UG-33) and the required thickness search are not done. L is entered as defined in UG-28(b).',
     'Do/t is taken on the wall less mill tolerance and corrosion allowance, as in the workbook. L/Do is limited to 0.05 … 50 and Do/t to 1000.',
     'All factors, stresses, E and tolerances are entered by the user; none are defaulted.',
@@ -39,7 +40,7 @@ const INPUTS = Object.freeze([
   }),
   {
     key: 'factorAMethod', label: 'Factor A source (Fig. G)', type: 'enum', required: true, values: [...UG28_FACTOR_A_METHODS],
-    help: 'ENTERED_FIG_G: enter A read from Section II-D Fig. G / Table G. WINDENBURG_TRILLING_EQUATION: A from the public buckling equation (see basis). Both are reported. Do/t < 4 always uses A = 1.1/(Do/t)².',
+    help: 'ENTERED_FIG_G: enter A read from Section II-D Fig. G / Table G. WINDENBURG_TRILLING_EQUATION: A from the public buckling equation, which can read up to 15 % above Table G at ordinary lengths (see the limits). Both are reported. Do/t < 4 always uses A = 1.1/(Do/t)².',
   },
   optional('factorA', 'Factor A (from Fig. G)', 'dimensionless', null, { minExclusive: 0, max: 0.1, help: 'Only for ENTERED_FIG_G. Long pipe (L/Do = 50): Table G gives about 1.1/(Do/t)².' }),
   {
@@ -52,7 +53,7 @@ const INPUTS = Object.freeze([
   },
   optional('factorB', 'Factor B (from the material chart)', 'stress', 'MPa', { minExclusive: 0, help: 'Only for ENTERED_MATERIAL_CHART. Charts give B in psi; 1 psi = 0.006895 MPa. Workbook 8 in: 6800 psi.' }),
   optional('elasticModulus', "Young's modulus at design temperature (E)", 'modulus', 'MPa', { minExclusive: 0, help: 'Required for the elastic B rule; otherwise used to check that the entered B is not above the elastic line. Workbook: 192805 MPa.' }),
-  optional('allowableStress', 'Allowable stress at design temperature', 'stress', 'MPa', { minExclusive: 0, help: 'Needed only when Do/t < 10 (UG-28(c)(2)). Workbook: 137.93 MPa.' }),
+  optional('allowableStress', 'Allowable stress at design temperature', 'stress', 'MPa', { minExclusive: 0, help: 'Needed only when Do/t < 10 (UG-28(c)(2)). For B31.3 pipe enter 0.75 × the Table A-1 stress (304.1.3 limit of 1.5 ×). Workbook: 137.93 MPa.' }),
   optional('yieldStress', 'Yield stress at design temperature', 'stress', 'MPa', { minExclusive: 0, help: 'Needed when Do/t < 10 (S = lesser of 2 × allowable and 0.9 × yield) and for the Annex 3-D Factor B. Use the value at design temperature (Section II-D Table Y-1); a room-temperature value overstates B. Workbook: 209.49 MPa.' }),
   optional('tensileStrength', 'Tensile strength at design temperature', 'stress', 'MPa', { minExclusive: 0, help: 'Only for DIV2_ANNEX_3D_TANGENT_MODULUS (Section II-D Table U). Workbook material A333 Gr 6: 415 MPa minimum.' }),
 ]);
@@ -98,7 +99,10 @@ function kernelInputs(input) {
 function warnings(r) {
   const list = [];
   if (r.factorAEnteredDeviationFlag) {
-    list.push({ code: 'FACTOR_A_DIFFERS_FROM_EQUATION', message: `Entered A = ${r.factorA.toPrecision(3)} differs by ${(r.factorAEnteredDeviation * 100).toFixed(0)} % from the equation value ${r.factorAEquation.toPrecision(3)}. Check the Fig. G reading (Do/t ${r.diameterRatioDoT.toFixed(1)}, L/Do ${r.lengthRatioLDo.toFixed(2)}).` });
+    list.push({ code: 'FACTOR_A_DIFFERS_FROM_EQUATION', message: `Entered A = ${r.factorA.toPrecision(3)} differs by ${(r.factorAEnteredDeviation * 100).toFixed(0)} % from the equation value ${r.factorAEquation.toPrecision(3)}. Check the Fig. G reading (Do/t ${r.diameterRatioDoT.toFixed(1)}, L/Do ${r.lengthRatioLDo.toFixed(2)}). The equation itself can read up to 15 % above Table G, so a correct table value may be lower.` });
+  }
+  if (r.factorASource === 'WINDENBURG_TRILLING_EQUATION' && r.factorAEquationBasis === 'WINDENBURG_TRILLING_SHORT') {
+    list.push({ code: 'FACTOR_A_EQUATION_MAY_READ_HIGH', message: 'Factor A by equation can be up to 15 % above Table G for L/Do 1 to 50 and further above for very short lengths, so the allowable pressure may be too high. Enter A from Table G for design.' });
   }
   if (r.factorBAboveElasticLine) {
     list.push({ code: 'FACTOR_B_ABOVE_ELASTIC_LINE', message: `Entered B is above A·E/2 = ${r.factorBElasticMPa.toFixed(2)} MPa. No material chart lies above the elastic line; check B, A and E.` });

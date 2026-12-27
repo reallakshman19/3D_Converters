@@ -164,3 +164,11 @@ test('docs mirror holds the same branch reinforcement kernel, adapter and regist
     assert.equal(mirror, source, `docs/${path} differs from ${path}`);
   }
 });
+
+test('branch limits say what the verdict and entered throats do not cover', () => {
+  const definition = getEngineeringCalculationDefinition(PIPE_BRANCH_REINFORCEMENT_ENGINEERING_CALCULATION_ID);
+  const lines = definition.applicability.limitations.join('\n');
+  assert.match(lines, /branch weld is not cut at d2 nor the pad weld at L4/);
+  assert.match(lines, /verdict covers area only/);
+  assert.match(definition.inputs.find((field) => field.key === 'weldAreaBasis').help, /check that the weld lies inside it/);
+});

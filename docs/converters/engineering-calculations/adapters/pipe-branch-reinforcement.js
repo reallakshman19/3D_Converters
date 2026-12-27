@@ -21,7 +21,8 @@ const APPLICABILITY = Object.freeze({
     'Welded-in branches (fabricated tees) only: extruded outlet headers (304.3.4), branch fittings and the 304.3.2 exemptions are out of scope.',
     'Scope per 304.3.1(b): Dh/Th < 100 with Db/Dh <= 1, or Dh/Th >= 100 with Db/Dh < 0.5; branch angle 45° to 90°. Inputs outside this are refused.',
     'Pressure design thickness by 304.1.2 Eq. (3a), refused when t >= D/6 or P/(S·E) > 0.385.',
-    'Pad width is measured along the run axis; a pad narrower than the hole length Db/sinβ is refused. Pad and weld geometry follows the workbook (45° fillets, weld trimmed at L4 and d2).',
+    'Pad width is measured along the run axis; a pad narrower than the hole length Db/sinβ is refused. Pad and weld geometry follows the workbook: 45° fillets, the branch weld cut at the zone top L4 and the pad weld at the zone side d2. The branch weld is not cut at d2 nor the pad weld at L4, so large entered throats can credit weld outside the zone.',
+    'The verdict covers area only. It can pass while the header or branch wall is below its pressure design thickness; check both pipe walls as well.',
     'All allowable stresses, E, W, Y, allowances and mill tolerances are entered by the user; none are defaulted.',
   ]),
 });
@@ -86,7 +87,7 @@ const INPUTS = Object.freeze([
     type: 'enum',
     required: true,
     values: [...BRANCH_WELD_AREA_BASES],
-    help: 'CODE_MINIMUM_328_5_4: B31.3 Fig. 328.5.4D minimum throats, tc = lesser of 0.7T̄b or 6 mm, pad weld 0.5T̄r (the workbook basis, data sheet 6.8 and 6.9). ENTERED_THROAT: enter actual fillet throats. EXCLUDED: no weld area.',
+    help: 'CODE_MINIMUM_328_5_4: B31.3 Fig. 328.5.4D minimum throats, tc = lesser of 0.7T̄b or 6 mm, pad weld 0.5T̄r (the workbook basis, data sheet 6.8 and 6.9). ENTERED_THROAT: enter actual fillet throats; large throats can be credited beyond the reinforcement zone, so check that the weld lies inside it. EXCLUDED: no weld area.',
   },
   optional('branchWeldThroat', 'Branch fillet weld throat (tc)', 'length', 'mm', { min: 0, help: 'Only for ENTERED_THROAT.' }),
   optional('padWeldThroat', 'Pad fillet weld throat', 'length', 'mm', { min: 0, help: 'Only for ENTERED_THROAT with a pad.' }),
@@ -172,10 +173,10 @@ function kernelInputs(input) {
 function warnings(r) {
   const list = [];
   if (r.runWallExcessMm < 0) {
-    list.push({ code: 'RUN_WALL_BELOW_PRESSURE_DESIGN', message: 'Header minimum wall less allowance is below its pressure design thickness, so A2 is negative. Check the run pipe wall first.' });
+    list.push({ code: 'RUN_WALL_BELOW_PRESSURE_DESIGN', message: 'Header minimum wall less allowance is below its pressure design thickness, so A2 is negative. Check the run pipe wall first; a pass on area does not cover it.' });
   }
   if (r.branchWallExcessMm < 0) {
-    list.push({ code: 'BRANCH_WALL_BELOW_PRESSURE_DESIGN', message: 'Branch minimum wall less allowance is below its pressure design thickness, so A3 is negative. Check the branch pipe wall first.' });
+    list.push({ code: 'BRANCH_WALL_BELOW_PRESSURE_DESIGN', message: 'Branch minimum wall less allowance is below its pressure design thickness, so A3 is negative. Check the branch pipe wall first; a pass on area does not cover it.' });
   }
   if (r.zoneHalfWidthD2UncappedMm > r.zoneHalfWidthD2Mm) {
     list.push({ code: 'ZONE_HALF_WIDTH_LIMITED_TO_DH', message: 'Reinforcement zone half-width d2 is limited to the run outside diameter Dh.' });

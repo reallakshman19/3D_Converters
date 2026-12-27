@@ -57,8 +57,32 @@ same as UG-28(c)(2) Step 1. Sources:
 | Class slides, chart read | 32 | 1.75 | 0.0045 | 0.004295 | −4.6 % |
 | Class slides, chart read | 48.08 | 1.81 | 0.0022 | 0.002232 | +1.5 % |
 
-The equation is lower than the reference (conservative) in 12 of 15 points and at most 3.5 % higher. The largest gap
-(−8.9 %) is near the bottom of Fig. G (L/Do 0.073). For a final design, enter A from Fig. G.
+The equation is lower than the reference in 12 of these 15 points and at most 3.5 % higher. These points are too few, and
+some of them are straight-line interpolations that sit above the table curve, so they understate how high the equation
+can read. The wider check below replaces the earlier −8.9 % to +3.5 % statement on the page.
+
+### Wider check against Table G (27 Dec 2026)
+
+140 Table G points (Do/t 150 to 1000) from the owner's II-D Metric extracts, compared outside the repository. The table
+values stay out of the repository (owner decision R10.11); only the ranges are given. Plus means the equation reads high,
+which raises Pa.
+
+| L/Do | Points | Equation vs Table G |
+|---|---|---|
+| below 0.1 | 28 | up to +58 % |
+| 0.1 to 0.3 | 25 | −0.1 % to +3.5 % |
+| 0.3 to 1 | 24 | +0.1 % to +1.0 % |
+| 1 to 5 | 25 | +0.5 % to +6.2 % |
+| 5 to 15 | 25 | +2.8 % to +15.3 % |
+| 15 to 50 | 13 | −4.1 % to +15.2 % |
+
+- The equation is above the table at 130 of the 140 points (median +1.1 %). The long-cylinder floor 1.1(t/Do)² never read
+  more than 0.2 % high, so the page warns only where the short-cylinder line governs.
+- For Do/t 10 to 150 there are almost no table points. Against the von Mises buckling pressure for simply supported ends
+  (hydrostatic, lowest number of lobes; Report 385 above) the equation is up to 15 % high for L/Do 1 to 15.
+- That von Mises form, with the peaks between lobe numbers bridged by a straight line on log axes, matches the same 140
+  points within −5.1 % to +0.3 %. It is a candidate to replace the equation. It is not coded, because it changes results
+  and needs the owner's yes.
 
 Reference sources:
 - COMPRESS 5.x output, LIGO Vacuum Equipment Final Design Report Vol II Att. 3, Process Systems International, 1996:
@@ -130,6 +154,15 @@ workbook is higher.
 - For NPS 24 and 42 the entered B (2100 psi) is 11 % above A·E/2 at the workbook's own A.
 - NPS 42 with the Table G value of A (0.000119) and the elastic rule gives Pa = 1.59 bar, against 2.01 bar in the
   workbook, so that column overstates Pa by about 26 %. NPS 24 the other way: 3.61 bar against 2.64 bar.
+
+## B31.3 pipe with Do/t < 10
+
+ASME B31.3 para. 304.1.3 sends external pressure design to UG-28 but is quoted as setting S for Do/t < 10 to the lesser of
+1.5 × the Table A-1 stress and 0.9 × yield at temperature, not 2 × the allowable stress
+(https://www.piping-world.com/calculation-for-straight-pipe-under-external-pressure; the Code text is not on file). This calculation keeps the
+VIII-1 rule. Entering 0.75 × the Table A-1 stress gives the B31.3 limit. With the Annex 3-D Factor B at 20 °C the choice
+matters only for strong, very thick pipe: at Do/t 3 the VIII-1 rule is 13 % higher for X52, 15 % for X60 and 4 % for
+S31803, and equal for A106 B, TP316 and P22 at Do/t 3 to 9.9.
 
 ## Not covered
 

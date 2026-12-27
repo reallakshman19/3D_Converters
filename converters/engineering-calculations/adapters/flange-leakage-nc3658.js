@@ -20,8 +20,8 @@ const APPLICABILITY = Object.freeze({
   limitations: Object.freeze([
     'Benchmark-only: reproduces the Ithaca NC-3658.3 Flange Allowables workbook, the owner\'s TRN-001 NC-3658.3 sheet and public worked examples. The ASME code text is not on file, so this is not Code or design authority.',
     'NC-3658.3 method only. Blick / low-stress-gasket (FPF1-HC-008), Kellogg equivalent pressure, UG-44(b) (separate calc), EN 1591 and Div 2 Part 4.16 are not done here.',
-    'B16.5 flanges, bolting and gaskets only. Bolting must have an allowable stress at 38 °C (100 °F) of at least 138 MPa (20,000 psi); lower values are refused.',
-    'Design and Service Levels A and B: moment check (eq. 12 sustained, eq. 13 including dynamic loads) and pressure not above the rated pressure (Level A). The Level B pressure allowance and the Level C / D equation are not done.',
+    'B16.5 flanges, bolting and gaskets only. Bolting must have an allowable stress at 38 °C (100 °F) of at least 138 MPa (20,000 psi); lower values are refused. The check uses 138 MPa, so 20,000 psi converted exactly (137.895 MPa) is refused too.',
+    'Design and Service Levels A and B: moment check (eq. 12 sustained, eq. 13 including dynamic loads) and pressure not above the rated pressure (Level A). For Level B the pressure is held to the full rating, without the higher Level B allowance. The Level C / D equation is not done.',
     'Bending and torsion are checked separately and the larger governs, as NC-3658.3 defines Mfs and Mfd. Axial force and shear are not part of NC-3658.3 and are not checked.',
     'Bolt circle, bolt root area, flange yield strength, bolting allowable and rated pressure are entered by the user; none are defaulted and no ASME table is stored. Workbook values are shown as hints only.',
   ]),
