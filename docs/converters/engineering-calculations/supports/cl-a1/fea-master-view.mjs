@@ -84,7 +84,7 @@ export function setupFEAMaster(doc,{getDesign,getLibrary,useAllHistory}={}){
    const b=doc.querySelector(`[data-fea-subtab="${tab}"]`);if(b)b.dataset.state=warned?'warning':solved?'solved':s.ready?'ready':'missing';
   }
   for(const [k,i] of Object.entries(inputs)){
-   if(doc.activeElement!==i)i.value=formatMasterValue(MASTER_FIELDS.find(f=>f[0]===k),m[k]);const miss=needed.has(k);
+   if(doc.activeElement!==i){i.value=formatMasterValue(MASTER_FIELDS.find(f=>f[0]===k),m[k]);i.title=typeof m[k]==='number'&&String(m[k])!==i.value?String(m[k]):'';}const miss=needed.has(k);
    i.closest('label').classList.toggle('fea-missing',miss);i.setAttribute('aria-invalid',String(miss));
    notes[k].textContent=[src[k]&&m[k]!=null?src[k]:null,'Used by: '+checksUsing(k).join(', ')].filter(Boolean).join(' · ');
   }

@@ -1,5 +1,6 @@
 import { esc } from './engineering-calculation-console-sections.js';
 import { renderNozzleSizeSelect } from './engineering-nozzle-size-options.js';
+import { displayNumber } from './engineering-console-output-format.js';
 
 export function parseNozzleRowsState(raw) {
   if (Array.isArray(raw)) return { ok: true, rows: raw, error: '' };
@@ -68,8 +69,17 @@ function validateNozzleRow(calculationId, row) {
   return issues;
 }
 
+// Shown to six figures; the row keeps the full value until that cell is edited.
+function vecCell(value) {
+  const shown = displayNumber(value);
+  return { shown, title: shown !== value ? ` title="${esc(value)}"` : '' };
+}
+
 function vecInputs(idx, vecKey, arr = [0, 0, 0]) {
-  return [0, 1, 2].map((i) => `<input type="number" step="any" class="engineering-nozzle-num" data-nozzle-row="${idx}" data-nozzle-cell="${vecKey}.${i}" value="${esc(arr?.[i] ?? 0)}" aria-label="${vecKey}[${i}] row ${idx + 1}">`).join('');
+  return [0, 1, 2].map((i) => {
+    const { shown, title } = vecCell(arr?.[i] ?? 0);
+    return `<input type="number" step="any" class="engineering-nozzle-num" data-nozzle-row="${idx}" data-nozzle-cell="${vecKey}.${i}" value="${esc(shown)}"${title} aria-label="${vecKey}[${i}] row ${idx + 1}">`;
+  }).join('');
 }
 
 function renderRow(calculationId, row, idx, total) {

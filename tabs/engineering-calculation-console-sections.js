@@ -30,6 +30,11 @@ export function definitionState(definition) {
     ?? 'CONCEPT';
 }
 export function pill(text, kind = '') { return `<span class="engineering-console-pill ${kind}">${esc(text)}</span>`; }
+// A check value shown to six figures, with the full value on hover (R10.13.12).
+function shownNumberCell(value) {
+  const title = typeof value === 'number' && displayNumber(value) !== value ? ` title="${esc(value)}"` : '';
+  return `<td${title}>${scalar(displayNumber(value))}</td>`;
+}
 function scalar(value) { return typeof value === 'object' && value !== null ? `<pre class="engineering-console-inline-json">${esc(pretty(value))}</pre>` : esc(value ?? '—'); }
 
 function unitOptionsFor(field, currentUnit) {
@@ -178,7 +183,7 @@ export function renderChecks(result) {
     const isPass = check.status === 'PASS' || check.satisfied === true;
     const isFail = check.status === 'FAIL' || check.satisfied === false;
     const statusLabel = check.status || (check.satisfied !== undefined ? (check.satisfied ? 'PASS' : 'FAIL') : '—');
-    return `<tr><td>${esc(check.label || check.id)}</td><td>${scalar(check.actual)}</td><td>${scalar(check.allowable)}</td><td>${scalar(check.utilization)}</td><td>${pill(statusLabel, isPass ? 'ok' : isFail ? 'bad' : '')}</td></tr>`;
+    return `<tr><td>${esc(check.label || check.id)}</td>${shownNumberCell(check.actual)}${shownNumberCell(check.allowable)}${shownNumberCell(check.utilization)}<td>${pill(statusLabel, isPass ? 'ok' : isFail ? 'bad' : '')}</td></tr>`;
   }).join('')}</tbody></table></div>`;
 }
 

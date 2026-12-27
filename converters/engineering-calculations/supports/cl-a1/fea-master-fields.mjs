@@ -118,4 +118,5 @@ export function parseMasterValue(field,text){
  if(Array.isArray(kind))return kind.some(([v])=>v===text)?text:null;
  const n=Number(text);return Number.isFinite(n)?n:null;
 }
-export function formatMasterValue(field,v){return v==null?'':field[3]==='json'?JSON.stringify(v):String(v);}
+// Shown to ten figures, so 13335.000000000002 reads 13335; the stored value is unchanged (R10.13.12).
+export function formatMasterValue(field,v){if(v==null)return '';if(field[3]==='json')return JSON.stringify(v);return typeof v==='number'&&Number.isFinite(v)&&!Number.isInteger(v)?String(Number(v.toPrecision(10))):String(v);}

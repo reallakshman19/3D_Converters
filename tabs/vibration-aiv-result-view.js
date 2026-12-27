@@ -25,6 +25,13 @@ function fixed(value, decimals) {
 function db(value) { return fixed(value, 1); }
 function factor(value) { return fixed(value, 4); }
 function lof(value) { return fixed(value, 2); }
+function ratio(value) { return fixed(value, 3); }
+function cycles(value) {
+  const number = Number(value);
+  if (!Number.isFinite(number) || number <= 0) return empty(value);
+  const [mantissa, exponent] = number.toExponential(2).split('e');
+  return `<span title="Full precision: ${esc(value)}">${esc(mantissa)} × 10<sup>${esc(Number(exponent))}</sup></span>`;
+}
 function screeningBadge() { return '<span class="aiv-canvas-badge authority">SCREENING OUTPUT</span>'; }
 
 function screeningHtml(engineResult) {
@@ -71,10 +78,10 @@ function validatedBenchmarkHtml() {
     <div class="aivq-result-summary"><span>Validation <strong>${esc(record.status)}</strong></span><span>Checks <strong>${esc(record.counts.passed)}/${esc(record.counts.checks)}</strong></span><span>Stages <strong>${esc(record.completeKernelStageCount)}/10</strong></span></div>
     <h5>Source Results</h5><div class="aivq-example-table"><table><thead><tr><th>Source</th><th>Case</th><th>Raw PWL (dB)</th><th>SFF (dB)</th><th>Trim (dB)</th><th>Effective PWL (dB)</th><th>Status</th></tr></thead><tbody>${sourceRows}</tbody></table></div>
     <h5>Assessment Result</h5><div class="aivq-example-table"><table><thead><tr><th>Assessment</th><th>Line</th><th>Case</th><th>Point PWL (dB)</th><th>Attenuation (dB)</th><th>LOF</th><th>Status</th></tr></thead><tbody><tr><td><code>${esc(a.assessmentCanonicalId)}</code></td><td>${esc(a.line)}</td><td>${esc(a.caseId)}</td><td>${db(a.combinedPointPwlDb)}</td><td>${db(a.attenuationDb)}</td><td>${lof(a.lof)}</td><td><span class="aivq-status ok">VALIDATED</span></td></tr></tbody></table></div>
-    <h5>T2-6 calculation detail</h5><div class="aivq-example-table"><table><thead><tr><th>A</th><th>S</th><th>B</th><th>log10(N)</th><th>N</th><th>Dext/dext</th><th>FLM1</th><th>FLM1 recalculated</th><th>FLM2</th><th>N after FLM2</th><th>Lf</th></tr></thead><tbody><tr><td>${esc(t.A)}</td><td>${esc(t.S)}</td><td>${esc(t.B)}</td><td>${esc(t.log10N)}</td><td>${esc(t.N)}</td><td>${esc(t.diameterRatio)}</td><td>${factor(t.FLM1)}</td><td>${factor(t.calculatedFLM1FromGeometry)}</td><td>${factor(t.FLM2)}</td><td>${esc(t.NAfterFLM2)}</td><td>${esc(t.Lf)}</td></tr></tbody></table></div>
+    <h5>T2-6 calculation detail</h5><div class="aivq-example-table"><table><thead><tr><th>A</th><th>S</th><th>B</th><th>log10(N)</th><th>N</th><th>Dext/dext</th><th>FLM1</th><th>FLM1 recalculated</th><th>FLM2</th><th>N after FLM2</th><th>Lf</th></tr></thead><tbody><tr><td>${esc(t.A)}</td><td>${esc(t.S)}</td><td>${esc(t.B)}</td><td>${ratio(t.log10N)}</td><td>${cycles(t.N)}</td><td>${ratio(t.diameterRatio)}</td><td>${factor(t.FLM1)}</td><td>${factor(t.calculatedFLM1FromGeometry)}</td><td>${factor(t.FLM2)}</td><td>${cycles(t.NAfterFLM2)}</td><td>${ratio(t.Lf)}</td></tr></tbody></table></div>
     <div class="aivq-readiness-note"><strong>Since then:</strong> the live AIV calculation works out A, S, B and FLM1 from each discontinuity's own geometry and sound power (EI Flowchart T2-6). This historical record holds D.2.3's printed A, S, B and FLM1; the live D.2.3 run gives B 152.19 and the same LOF of 0.29.</div>
     <h5>Historical full-line benchmark reference</h5><div class="aivq-example-table"><table><thead><tr><th>Line</th><th>Case</th><th>Reference LOF</th><th>Historical basis</th><th>Current screening authority</th></tr></thead><tbody><tr><td>${esc(record.lineResult.line)}</td><td>${esc(record.lineResult.caseId)}</td><td>${lof(record.lineResult.lof)}</td><td>${esc(record.lineResult.aggregationBasis)}</td><td>NON-AUTHORITATIVE / BENCHMARK ORACLE</td></tr></tbody></table></div>
-    <div class="aivq-readiness-note"><strong>Display precision:</strong> dB values are shown to 0.1 dB, LOF to 0.01 and FLM factors to four decimals, consistent with the controlled D.2.3 reference panel. Hover retains full precision.</div>
+    <div class="aivq-readiness-note"><strong>Display precision:</strong> dB values are shown to 0.1 dB, LOF to 0.01, FLM factors to four decimals, log10(N), Dext/dext and Lf to three decimals and cycle counts to three figures, consistent with the controlled D.2.3 reference panel. Hover retains full precision.</div>
   </section>`;
 }
 

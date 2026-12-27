@@ -65,7 +65,7 @@ export function renderStrengthInputs(host,state,{el,grid,field}){
  else panel.append(el('p','Select or enter shoe geometry to enable the section criterion.'));
 }
 export function showQuickResults(host,result,fmt,state){
- host.replaceChildren();const doc=host.ownerDocument,add=(label,value)=>{const d=doc.createElement('div'),l=doc.createElement('small'),v=doc.createElement('strong');l.textContent=label;v.textContent=value;d.append(l,v);host.append(d);return d};
+ host.replaceChildren();const doc=host.ownerDocument,add=(label,value)=>{const d=doc.createElement('div'),l=doc.createElement('small'),v=doc.createElement('strong');l.textContent=label;v.textContent=value;if(String(value).length>40)d.className='wide';d.append(l,v);host.append(d);return d};
  if(!result){add('Calculation state','Enter inputs / calculate');return;}
  const util=v=>v==='unbounded'?'Unbounded':nonnegative(v)?fmt(v*100)+'%':'Not assessed';
  const value=(v,unit)=>nonnegative(v)?fmt(v)+' '+unit:'Not calculated';

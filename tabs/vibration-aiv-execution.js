@@ -38,7 +38,7 @@ export function assertAivRequiredInputsEntered(assumptionResolution) {
   const blanks = assumptionResolution?.requiredInputs ?? [];
   if (!blanks.length) return;
   const cells = blanks.map((item) => `${TABLE_LABELS[item.tableKind] ?? item.tableKind} row ${item.rowIndex + 1} ${item.column}`).join(', ');
-  const error = new Error(`Enter each line's own data (pick the pipe size and schedule, or type the values with their units); no example or placeholder values are used. Still blank: ${cells}.`);
+  const error = new Error(`Enter each line's own data in the working tables, with its units; no example or placeholder values are used. Still blank: ${cells}.`);
   error.code = 'AIV_REQUIRED_INPUT_BLANK';
   throw error;
 }

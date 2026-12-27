@@ -183,7 +183,7 @@ test('screening stays disabled until current resolved assumptions are explicitly
   state.assumptionAcceptance = createAivAssumptionAcceptance(state.assumptionResolution);
   html = renderAivReadinessPanelHtml(state);
   assert.match(html, /Assumptions accepted for this run/u);
-  assert.match(html, /ACCEPTED/u);
+  assert.match(html, /aivq-status ok">Accepted</u);
   assert.match(html, /data-aiv-action="run-screening">Run AIV screening/u);
 });
 
