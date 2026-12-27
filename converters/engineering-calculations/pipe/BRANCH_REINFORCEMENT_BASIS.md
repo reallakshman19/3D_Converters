@@ -34,6 +34,12 @@ Calculation `PIPE.BRANCH.REINFORCEMENT`, kernel `pipe/branch-reinforcement.js`. 
 
 Code-minimum weld throats (Fig. 328.5.4D): tc = lesser of 0.7T̄b or 6 mm; pad weld 0.5T̄r (nominal thicknesses), as the workbook.
 
+The branch weld is cut only at L4 and the pad weld only at d2, as in the workbook. In a separate recalculation that cuts both
+welds at both zone limits (27 Dec 2026, 786 random code-minimum cases with sound walls), 3 cases differed, by 0.76 % of the
+available area at most and with no verdict change. With entered throats 40 of 718 differed, some by a large margin, because a
+large typed throat can reach past the zone. The verdict covers area only: it can pass, with a warning, while a pipe wall is
+below its pressure design thickness.
+
 ## Choices that differ from the workbook (all user-controlled, none defaulted)
 
 | Workbook | This calculation |

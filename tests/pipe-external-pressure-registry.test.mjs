@@ -164,3 +164,42 @@ test('inputs fail closed: missing factors, both tolerances, Do/t < 10 without st
   errorOf({ ...byId.WB_XXS_2in_thick_wall.inputs, allowableStress: undefined });
   errorOf({ ...base, factorBMethod: 'ELASTIC_LEFT_OF_MATERIAL_LINE', factorB: undefined, elasticModulus: undefined });
 });
+
+test('Factor A by equation warns that it can read above Table G, only where the short-cylinder line governs', () => {
+  const code = 'FACTOR_A_EQUATION_MAY_READ_HIGH';
+  const inputs = {
+    designExternalPressure: 0.06, outsideDiameter: 1000, nominalThickness: 20 / 3, millTolerancePercent: 0, corrosionAllowance: 0,
+    unsupportedLength: 10000, factorAMethod: 'WINDENBURG_TRILLING_EQUATION', factorBMethod: 'ELASTIC_LEFT_OF_MATERIAL_LINE', elasticModulus: 200000,
+  };
+  const short = run(inputs);
+  assert.equal(short.ok, true, JSON.stringify(short.errors));
+  close(short.outputs.factorA, 7.0952234295e-5, 1e-9, 'the equation itself is unchanged');
+  close(short.outputs.allowableExternalPressure, 0.0630686527, 1e-8, 'Pa is unchanged');
+  assert.ok(short.warnings.some((item) => item.code === code));
+  const long = run({ ...inputs, unsupportedLength: 50000 });
+  assert.equal(long.warnings.some((item) => item.code === code), false, 'long-cylinder value agrees with Table G');
+  const entered = run({ ...inputs, factorAMethod: 'ENTERED_FIG_G', factorA: 0.00006 });
+  assert.equal(entered.warnings.some((item) => item.code === code), false, 'an entered A is the table value');
+  assert.match(entered.warnings.find((item) => item.code === 'FACTOR_A_DIFFERS_FROM_EQUATION').message, /correct table value may be lower/);
+});
+
+test('external pressure limits state how high the equation reads and the B31.3 stress rule', () => {
+  const definition = getEngineeringCalculationDefinition(ID);
+  const lines = definition.applicability.limitations.join('\n');
+  assert.doesNotMatch(lines, /8\.9 %/, 'the old, too narrow range is gone');
+  assert.match(lines, /up to 15 % for L\/Do 1 to 50/);
+  assert.match(lines, /304\.1\.3 .*1\.5 × the Table A-1 stress/);
+  assert.match(definition.inputs.find((field) => field.key === 'allowableStress').help, /0\.75 × the Table A-1 stress/);
+});
+
+test('entering 0.75 × the table stress gives the 1.5 × limit quoted for B31.3 304.1.3', () => {
+  const inputs = {
+    designExternalPressure: 90, outsideDiameter: 60, nominalThickness: 20, millTolerancePercent: 0, corrosionAllowance: 0, unsupportedLength: 3000,
+    factorAMethod: 'WINDENBURG_TRILLING_EQUATION', factorBMethod: 'ENTERED_MATERIAL_CHART', factorB: 179.5, yieldStress: 359,
+  };
+  const stressLimit = (S) => (2 * S * (1 / 3)) * (1 - 1 / 3);
+  const b313 = run({ ...inputs, allowableStress: 0.75 * 152 });
+  close(b313.outputs.allowableExternalPressure, stressLimit(1.5 * 152), 1e-9, 'Pa by the 1.5 × limit');
+  const viii = run({ ...inputs, allowableStress: 152 });
+  assert.ok(viii.outputs.allowableExternalPressure > b313.outputs.allowableExternalPressure, 'the VIII-1 rule reads higher here');
+});

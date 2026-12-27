@@ -1,5 +1,5 @@
 {
-  "lastId": 1845,
+  "lastId": 1854,
   "entries": [
     {
       "id": 1,
@@ -13125,6 +13125,69 @@
       "file": "tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-preview-b313-auto-basis.js",
       "context": "R10.18 rider on owner 2016/2018 B31.3 S/E/W/Y basis",
       "backupFile": "1845_tabs_xml_cii_2019_standalone_ui_adapted_xml_cii_adapted_preview_b313_auto_basis_js.bak"
+    },
+    {
+      "id": 1846,
+      "timestamp": "2026-12-27 15:24:06",
+      "file": "converters/engineering-calculations/adapters/pipe-external-pressure.js",
+      "context": "sign-off pack wording corrections",
+      "backupFile": "1846_converters_engineering_calculations_adapters_pipe_external_pressure_js.bak"
+    },
+    {
+      "id": 1847,
+      "timestamp": "2026-12-27 15:24:06",
+      "file": "converters/engineering-calculations/adapters/pipe-branch-reinforcement.js",
+      "context": "sign-off pack wording corrections",
+      "backupFile": "1847_converters_engineering_calculations_adapters_pipe_branch_reinforcement_js.bak"
+    },
+    {
+      "id": 1848,
+      "timestamp": "2026-12-27 15:24:06",
+      "file": "converters/engineering-calculations/adapters/flange-leakage-nc3658.js",
+      "context": "sign-off pack wording corrections",
+      "backupFile": "1848_converters_engineering_calculations_adapters_flange_leakage_nc3658_js.bak"
+    },
+    {
+      "id": 1849,
+      "timestamp": "2026-12-27 15:24:06",
+      "file": "converters/engineering-calculations/pipe/EXTERNAL_PRESSURE_UG28_BASIS.md",
+      "context": "sign-off pack wording corrections",
+      "backupFile": "1849_converters_engineering_calculations_pipe_EXTERNAL_PRESSURE_UG28_BASIS_md.bak"
+    },
+    {
+      "id": 1850,
+      "timestamp": "2026-12-27 15:24:06",
+      "file": "converters/engineering-calculations/pipe/BRANCH_REINFORCEMENT_BASIS.md",
+      "context": "sign-off pack wording corrections",
+      "backupFile": "1850_converters_engineering_calculations_pipe_BRANCH_REINFORCEMENT_BASIS_md.bak"
+    },
+    {
+      "id": 1851,
+      "timestamp": "2026-12-27 15:24:06",
+      "file": "converters/engineering-calculations/flange/NC3658_3_BASIS.md",
+      "context": "sign-off pack wording corrections",
+      "backupFile": "1851_converters_engineering_calculations_flange_NC3658_3_BASIS_md.bak"
+    },
+    {
+      "id": 1852,
+      "timestamp": "2026-12-27 15:24:06",
+      "file": "tests/pipe-external-pressure-registry.test.mjs",
+      "context": "sign-off pack wording corrections",
+      "backupFile": "1852_tests_pipe_external_pressure_registry_test_mjs.bak"
+    },
+    {
+      "id": 1853,
+      "timestamp": "2026-12-27 15:24:06",
+      "file": "tests/pipe-branch-reinforcement-registry.test.mjs",
+      "context": "sign-off pack wording corrections",
+      "backupFile": "1853_tests_pipe_branch_reinforcement_registry_test_mjs.bak"
+    },
+    {
+      "id": 1854,
+      "timestamp": "2026-12-27 15:24:06",
+      "file": "tests/flange-leakage-nc3658-registry.test.mjs",
+      "context": "sign-off pack wording corrections",
+      "backupFile": "1854_tests_flange_leakage_nc3658_registry_test_mjs.bak"
     }
   ]
 }

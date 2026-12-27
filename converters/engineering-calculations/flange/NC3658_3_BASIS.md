@@ -26,6 +26,9 @@ The SI form rounds these to 21.7 and 250. The ratio 21.7/250 equals 3125/36,000 
 Sy passes 248 MPa; above 250 MPa (both capped) the SI form allows 0.71 % more. The user picks the form; neither is
 defaulted.
 
+The bolting gate is coded as 138 MPa. 20,000 psi converted exactly is 137.895 MPa, so bolting listed at exactly 20,000 psi is
+refused. Lowering the gate to 137.895 MPa would turn that refusal into a result, so it waits for the owner's yes.
+
 ## Not done (left out on purpose)
 
 - Level B pressure allowance (1.1 × rated) and the Level C / D equation (eq. 17,

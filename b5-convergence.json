@@ -1,0 +1,518 @@
+{
+  "total": 24,
+  "complete": 24,
+  "comparison": "12 vs 18 half-band elements, final committed state; percent of max absolute result",
+  "max": {
+    "normal": 1.2763615456447874,
+    "meanSlip": 13.650564218527645,
+    "work": 17.74322196638921,
+    "peakPressure": 12.869180505022442,
+    "peakFrameStress": 6.379652007896407
+  },
+  "receipts": [
+    {
+      "name": "axial-cycle",
+      "runs": [
+        {
+          "n": 6,
+          "status": "conditional",
+          "completedLegs": 4,
+          "normal": 85834.27925055468,
+          "meanSlip": 0.0006063315141534439,
+          "work": 12.927708483869164,
+          "peakPressure": 1.7845050699603582,
+          "peakFrameStress": 67.04257161304272,
+          "maxResidual": 0.006441672758739969,
+          "failed": null
+        },
+        {
+          "n": 12,
+          "status": "conditional",
+          "completedLegs": 4,
+          "normal": 86078.27322976242,
+          "meanSlip": 0.0009765525835587443,
+          "work": 19.870820475492472,
+          "peakPressure": 2.433069076556534,
+          "peakFrameStress": 67.34195767704253,
+          "maxResidual": 5.8078235554148705e-9,
+          "failed": null
+        },
+        {
+          "n": 18,
+          "status": "conditional",
+          "completedLegs": 4,
+          "normal": 85450.44966665944,
+          "meanSlip": 0.0008432476460123671,
+          "work": 16.630175568107035,
+          "peakPressure": 2.7465495873435426,
+          "peakFrameStress": 66.86377257741263,
+          "maxResidual": 0.00917919165348735,
+          "failed": null
+        }
+      ],
+      "deltas": {
+        "normal": {
+          "absolute": 627.823563102982,
+          "relativePercent": 0.7293635659107365
+        },
+        "meanSlip": {
+          "absolute": 0.00013330493754637723,
+          "relativePercent": 13.650564218527645
+        },
+        "work": {
+          "absolute": 3.2406449073854375,
+          "relativePercent": 16.308561145636954
+        },
+        "peakPressure": {
+          "absolute": 0.31348051078700845,
+          "relativePercent": 11.413611908977263
+        },
+        "peakFrameStress": {
+          "absolute": 0.4781850996298971,
+          "relativePercent": 0.7100849397981114
+        }
+      }
+    },
+    {
+      "name": "torsion-cycle",
+      "runs": [
+        {
+          "n": 6,
+          "status": "conditional",
+          "completedLegs": 3,
+          "normal": 82761.6832799718,
+          "meanSlip": 0.056815784404694404,
+          "work": 1206.19435969318,
+          "peakPressure": 1.8667987227787344,
+          "peakFrameStress": 72.66293871560933,
+          "maxResidual": 0.008507964124291903,
+          "failed": null
+        },
+        {
+          "n": 12,
+          "status": "conditional",
+          "completedLegs": 3,
+          "normal": 83110.28396232326,
+          "meanSlip": 0.046495942238658945,
+          "work": 1478.3049748808783,
+          "peakPressure": 2.563877930270553,
+          "peakFrameStress": 72.57947576475452,
+          "maxResidual": 0.00951366018466615,
+          "failed": null
+        },
+        {
+          "n": 18,
+          "status": "conditional",
+          "completedLegs": 3,
+          "normal": 82478.00082946628,
+          "meanSlip": 0.05052438360363026,
+          "work": 1737.1769297816043,
+          "peakPressure": 2.9278233209538103,
+          "peakFrameStress": 71.32863991637414,
+          "maxResidual": 0.009632803570355009,
+          "failed": null
+        }
+      ],
+      "deltas": {
+        "normal": {
+          "absolute": 632.2831328569737,
+          "relativePercent": 0.7607760468531299
+        },
+        "meanSlip": {
+          "absolute": 0.004028441364971318,
+          "relativePercent": 7.973261775096387
+        },
+        "work": {
+          "absolute": 258.871954900726,
+          "relativePercent": 14.901876168322765
+        },
+        "peakPressure": {
+          "absolute": 0.36394539068325704,
+          "relativePercent": 12.43057899288448
+        },
+        "peakFrameStress": {
+          "absolute": 1.250835848380376,
+          "relativePercent": 1.7234016024510848
+        }
+      }
+    },
+    {
+      "name": "rotating-vector",
+      "runs": [
+        {
+          "n": 6,
+          "status": "conditional",
+          "completedLegs": 4,
+          "normal": 83965.17273584806,
+          "meanSlip": 0.03533212705882546,
+          "work": 753.5515508158447,
+          "peakPressure": 1.8560500192947662,
+          "peakFrameStress": 70.92132142427612,
+          "maxResidual": 0.009978805418222691,
+          "failed": null
+        },
+        {
+          "n": 12,
+          "status": "conditional",
+          "completedLegs": 4,
+          "normal": 82923.49807774356,
+          "meanSlip": 0.03145075930947413,
+          "work": 776.3894133657251,
+          "peakPressure": 2.5730789060492,
+          "peakFrameStress": 72.64831986400506,
+          "maxResidual": 0.00978691593023541,
+          "failed": null
+        },
+        {
+          "n": 18,
+          "status": "conditional",
+          "completedLegs": 4,
+          "normal": 82258.68076999302,
+          "meanSlip": 0.030164425667639837,
+          "work": 874.1027587222022,
+          "peakPressure": 2.915020385237234,
+          "peakFrameStress": 70.85203168851079,
+          "maxResidual": 0.009964632136106957,
+          "failed": null
+        }
+      ],
+      "deltas": {
+        "normal": {
+          "absolute": 664.8173077505344,
+          "relativePercent": 0.8017236647774385
+        },
+        "meanSlip": {
+          "absolute": 0.0012863336418342912,
+          "relativePercent": 4.089992324753826
+        },
+        "work": {
+          "absolute": 97.71334535647713,
+          "relativePercent": 11.178702318628801
+        },
+        "peakPressure": {
+          "absolute": 0.34194147918803397,
+          "relativePercent": 11.730328917072244
+        },
+        "peakFrameStress": {
+          "absolute": 1.7962881754942686,
+          "relativePercent": 2.472580479296497
+        }
+      }
+    },
+    {
+      "name": "mixed-six",
+      "runs": [
+        {
+          "n": 6,
+          "status": "conditional",
+          "completedLegs": 3,
+          "normal": 84571.80425600361,
+          "meanSlip": 0.02359137274076726,
+          "work": 487.4672132796688,
+          "peakPressure": 1.8254887666258832,
+          "peakFrameStress": 68.84016259091902,
+          "maxResidual": 0.00810044914373386,
+          "failed": null
+        },
+        {
+          "n": 12,
+          "status": "conditional",
+          "completedLegs": 3,
+          "normal": 83405.1304338517,
+          "meanSlip": 0.01988076852464036,
+          "work": 469.0860180645229,
+          "peakPressure": 2.563817930597347,
+          "peakFrameStress": 70.56698471095942,
+          "maxResidual": 0.009176953148951839,
+          "failed": null
+        },
+        {
+          "n": 18,
+          "status": "conditional",
+          "completedLegs": 3,
+          "normal": 82538.64451227637,
+          "meanSlip": 0.018213495315776117,
+          "work": 512.9954599190925,
+          "peakPressure": 2.942492616800341,
+          "peakFrameStress": 70.3206821399495,
+          "maxResidual": 0.007645853758258454,
+          "failed": null
+        }
+      ],
+      "deltas": {
+        "normal": {
+          "absolute": 866.485921575324,
+          "relativePercent": 1.0388880361053219
+        },
+        "meanSlip": {
+          "absolute": 0.0016672732088642422,
+          "relativePercent": 8.386361959789495
+        },
+        "work": {
+          "absolute": 43.90944185456959,
+          "relativePercent": 8.559421142147109
+        },
+        "peakPressure": {
+          "absolute": 0.37867468620299416,
+          "relativePercent": 12.869180505022442
+        },
+        "peakFrameStress": {
+          "absolute": 0.24630257100992026,
+          "relativePercent": 0.3490337188400062
+        }
+      }
+    },
+    {
+      "name": "opposed-axial",
+      "runs": [
+        {
+          "n": 6,
+          "status": "conditional",
+          "completedLegs": 4,
+          "normal": 52286.80907476893,
+          "meanSlip": 0,
+          "work": 0,
+          "peakPressure": 1.005134236505155,
+          "peakFrameStress": 30.7694388788191,
+          "maxResidual": 4.596101277343223e-11,
+          "failed": null
+        },
+        {
+          "n": 12,
+          "status": "conditional",
+          "completedLegs": 4,
+          "normal": 52004.56258489865,
+          "meanSlip": 0,
+          "work": 0,
+          "peakPressure": 1.265858625683359,
+          "peakFrameStress": 31.10139657557533,
+          "maxResidual": 4.597566771735728e-11,
+          "failed": null
+        },
+        {
+          "n": 18,
+          "status": "conditional",
+          "completedLegs": 4,
+          "normal": 51528.9365307658,
+          "meanSlip": 0,
+          "work": 0,
+          "peakPressure": 1.3560954467974589,
+          "peakFrameStress": 29.65765197622867,
+          "maxResidual": 6.044942324479052e-11,
+          "failed": null
+        }
+      ],
+      "deltas": {
+        "normal": {
+          "absolute": 475.626054132852,
+          "relativePercent": 0.9145852411629873
+        },
+        "meanSlip": {
+          "absolute": 0,
+          "relativePercent": 0
+        },
+        "work": {
+          "absolute": 0,
+          "relativePercent": 0
+        },
+        "peakPressure": {
+          "absolute": 0.09023682111409981,
+          "relativePercent": 6.654164448911185
+        },
+        "peakFrameStress": {
+          "absolute": 1.4437445993466582,
+          "relativePercent": 4.642057136689693
+        }
+      }
+    },
+    {
+      "name": "opposed-torsion",
+      "runs": [
+        {
+          "n": 6,
+          "status": "conditional",
+          "completedLegs": 3,
+          "normal": 49727.40717123206,
+          "meanSlip": 0.032407567276500605,
+          "work": 411.6911966468498,
+          "peakPressure": 1.0285778128088823,
+          "peakFrameStress": 33.391234482978135,
+          "maxResidual": 0.009428346595886978,
+          "failed": null
+        },
+        {
+          "n": 12,
+          "status": "conditional",
+          "completedLegs": 3,
+          "normal": 49293.750090879585,
+          "meanSlip": 0.03661233216385885,
+          "work": 681.156015049212,
+          "peakPressure": 1.359564239860667,
+          "peakFrameStress": 35.08471258630303,
+          "maxResidual": 0.008643040906576971,
+          "failed": null
+        },
+        {
+          "n": 18,
+          "status": "conditional",
+          "completedLegs": 3,
+          "normal": 48679.25712929109,
+          "meanSlip": 0.04015330226938759,
+          "work": 727.9749143628663,
+          "peakPressure": 1.4772024561722445,
+          "peakFrameStress": 32.84643001532626,
+          "maxResidual": 0.009143743319618806,
+          "failed": null
+        }
+      ],
+      "deltas": {
+        "normal": {
+          "absolute": 614.4929615884976,
+          "relativePercent": 1.2465940620374754
+        },
+        "meanSlip": {
+          "absolute": 0.003540970105528743,
+          "relativePercent": 8.818627374088575
+        },
+        "work": {
+          "absolute": 46.818899313654356,
+          "relativePercent": 6.431389102827932
+        },
+        "peakPressure": {
+          "absolute": 0.11763821631157745,
+          "relativePercent": 7.9635811475973215
+        },
+        "peakFrameStress": {
+          "absolute": 2.2382825709767644,
+          "relativePercent": 6.379652007896407
+        }
+      }
+    },
+    {
+      "name": "opposed-vector",
+      "runs": [
+        {
+          "n": 6,
+          "status": "conditional",
+          "completedLegs": 4,
+          "normal": 49859.6801192353,
+          "meanSlip": 0.026060419407163703,
+          "work": 327.6998490100748,
+          "peakPressure": 1.0387077096901753,
+          "peakFrameStress": 34.17265979235351,
+          "maxResidual": 0.009860501683647271,
+          "failed": null
+        },
+        {
+          "n": 12,
+          "status": "conditional",
+          "completedLegs": 4,
+          "normal": 49267.59044602158,
+          "meanSlip": 0.028401757373467344,
+          "work": 458.2319441553342,
+          "peakPressure": 1.341335653244017,
+          "peakFrameStress": 34.427994133627436,
+          "maxResidual": 0.00996648216483859,
+          "failed": null
+        },
+        {
+          "n": 18,
+          "status": "conditional",
+          "completedLegs": 4,
+          "normal": 48680.18942438044,
+          "meanSlip": 0.030746605161521886,
+          "work": 536.1958423012436,
+          "peakPressure": 1.4633303777270084,
+          "peakFrameStress": 32.46519960854674,
+          "maxResidual": 0.009621829428994033,
+          "failed": null
+        }
+      ],
+      "deltas": {
+        "normal": {
+          "absolute": 587.4010216411407,
+          "relativePercent": 1.1922665921417597
+        },
+        "meanSlip": {
+          "absolute": 0.0023448477880545424,
+          "relativePercent": 7.626363222008728
+        },
+        "work": {
+          "absolute": 77.96389814590941,
+          "relativePercent": 14.540190727944513
+        },
+        "peakPressure": {
+          "absolute": 0.12199472448299131,
+          "relativePercent": 8.336786165300946
+        },
+        "peakFrameStress": {
+          "absolute": 1.962794525080696,
+          "relativePercent": 5.701158532391936
+        }
+      }
+    },
+    {
+      "name": "opposed-six",
+      "runs": [
+        {
+          "n": 6,
+          "status": "conditional",
+          "completedLegs": 3,
+          "normal": 50629.13610053471,
+          "meanSlip": 0.013212067816360034,
+          "work": 170.932283150466,
+          "peakPressure": 1.0315939076446876,
+          "peakFrameStress": 33.21316805645336,
+          "maxResidual": 0.009449769471229956,
+          "failed": null
+        },
+        {
+          "n": 12,
+          "status": "conditional",
+          "completedLegs": 3,
+          "normal": 49236.827689416925,
+          "meanSlip": 0.01666788084733265,
+          "work": 228.86268332273502,
+          "peakPressure": 1.343114134642792,
+          "peakFrameStress": 34.21173235897425,
+          "maxResidual": 0.009891902875793335,
+          "failed": null
+        },
+        {
+          "n": 18,
+          "status": "conditional",
+          "completedLegs": 3,
+          "normal": 48608.38775449382,
+          "meanSlip": 0.017349159514983115,
+          "work": 278.2295742597891,
+          "peakPressure": 1.470458501847,
+          "peakFrameStress": 32.57621176483272,
+          "maxResidual": 0.009672008004741883,
+          "failed": null
+        }
+      ],
+      "deltas": {
+        "normal": {
+          "absolute": 628.4399349231026,
+          "relativePercent": 1.2763615456447874
+        },
+        "meanSlip": {
+          "absolute": 0.0006812786676504631,
+          "relativePercent": 3.9268684287679525
+        },
+        "work": {
+          "absolute": 49.36689093705408,
+          "relativePercent": 17.74322196638921
+        },
+        "peakPressure": {
+          "absolute": 0.12734436720420805,
+          "relativePercent": 8.660180960173614
+        },
+        "peakFrameStress": {
+          "absolute": 1.635520594141532,
+          "relativePercent": 4.780583973300348
+        }
+      }
+    }
+  ]
+}

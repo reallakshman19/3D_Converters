@@ -130,3 +130,8 @@ test('docs mirror is byte-identical for the kernel, adapter, registry and basis 
     assert.equal(readFileSync(new URL(`../docs/${file}`, import.meta.url), 'utf8'), readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'), file);
   }
 });
+
+test('the 138 MPa bolting gate and its effect at exactly 20,000 psi are stated', () => {
+  const definition = getEngineeringCalculationDefinition('FLANGE.LEAKAGE.CHECK');
+  assert.match(definition.applicability.limitations.join('\n'), /137\.895 MPa\) is refused too/);
+});
