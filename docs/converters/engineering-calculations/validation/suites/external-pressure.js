@@ -1,6 +1,6 @@
 // Validation suite: ASME VIII Div 1 UG-28(c) external pressure of a cylinder (PIPE.EXTERNAL_PRESSURE.CHECK).
 // Cases come from tests/fixtures/external-pressure-ug28-cases.json: the CRF-4-1 workbook columns and recalculated
-// variants, public COMPRESS and worked examples, public Table G values for the Factor A equation, public chart
+// variants, public COMPRESS and worked examples, public Table G values for the Factor A formulas, public chart
 // points for the Annex 3-D Factor B estimate, and one refusal.
 
 import { PSI_PA } from './units.js';
@@ -61,7 +61,7 @@ function factorACase(ref, band) {
   const outside = 1000;
   return {
     id: `UG28_FACTOR_A_${ref.id}`,
-    label: `Factor A equation vs ${ref.kind.replaceAll('_', ' ').toLowerCase()}: Do/t ${ref.Do_t}, L/Do ${ref.L_Do}`,
+    label: `Factor A formula vs ${ref.kind.replaceAll('_', ' ').toLowerCase()}: Do/t ${ref.Do_t}, L/Do ${ref.L_Do}`,
     basis: 'PUBLISHED',
     source: SOURCE_BY_REF[ref.source],
     note: ref.note || '',
@@ -72,7 +72,7 @@ function factorACase(ref, band) {
         factorBMethod: 'ELASTIC_LEFT_OF_MATERIAL_LINE', elasticModulus: 200000,
       },
     },
-    checks: [{ label: 'Factor A (equation)', expected: ref.A, actual: (r) => r.outputs.factorAEquation, tolerance: band, note: 'Band ±10 %: chart reading and interpolation precision.' }],
+    checks: [{ label: 'Factor A (formula)', expected: ref.A, actual: (r) => r.outputs.factorAEquation, tolerance: band, note: 'Band ±10 %: chart reading and interpolation precision.' }],
   };
 }
 
@@ -128,7 +128,7 @@ function buildCases({ cases: f }) {
 export const EXTERNAL_PRESSURE_VALIDATION_SUITE = Object.freeze({
   calculationId: 'PIPE.EXTERNAL_PRESSURE.CHECK',
   title: 'External pressure (ASME VIII Div 1 UG-28)',
-  summary: 'Allowable external pressure Pa of a cylinder for Do/t ≥ 10 and < 10, the Factor A buckling equation against public Table G values, and the chart-free Factor B estimate against public chart points.',
+  summary: 'Allowable external pressure Pa of a cylinder for Do/t ≥ 10 and < 10, the Factor A buckling formulas against public Table G values, and the chart-free Factor B estimate against public chart points.',
   fixtures: Object.freeze({ cases: 'external-pressure-ug28-cases.json' }),
   sources: Object.freeze([
     { id: 'ug28-workbook', label: 'CRF-4-1 External Pressure Calculation to ASME VIII Div1 (13 columns)', detail: 'Extended calc2/External Pressure Calculation to ASME VIII Div1.xls, A333 Gr 6 at 180 °C, A and B read by hand in the workbook.' },
@@ -139,7 +139,7 @@ export const EXTERNAL_PRESSURE_VALIDATION_SUITE = Object.freeze({
     { id: 'eng-tips', label: 'Eng-Tips: Table G values at L/Do = 50', detail: 'https://eng-tips.com/threads/factor-a-in-asme-section-ii-thk-for-external-pressure.500481' },
   ]),
   scope: Object.freeze({
-    covered: ['Pa for Do/t ≥ 10 and Do/t < 10 (Pa1, Pa2)', 'Wall less mill tolerance and corrosion; L/Do limits', 'Factor A by equation (Table G comparison)', 'Factor B by Annex 3-D tangent modulus (chart comparison)', 'Do/t above 1000 refused'],
+    covered: ['Pa for Do/t ≥ 10 and Do/t < 10 (Pa1, Pa2)', 'Wall less mill tolerance and corrosion; L/Do limits', 'Factor A by formula (Table G comparison)', 'Factor B by Annex 3-D tangent modulus (chart comparison)', 'Do/t above 1000 refused'],
     outOfScope: ['Stiffening rings (UG-29)', 'Cones and heads (UG-33)', 'Required-thickness search', 'Section II-D chart data (not copied)'],
   }),
   toleranceNote: 'Workbook Pa 1e-5 (workbook psi/bar 14.5 matched), geometry 1e-12; COMPRESS Pa 2e-4; class slides 2 %; Factor A ±10 %; Factor B within 20 % below and at most 2 % above each chart point.',

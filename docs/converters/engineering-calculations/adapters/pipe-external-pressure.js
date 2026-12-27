@@ -5,6 +5,7 @@ import {
   UG28_FACTOR_A_METHODS,
   UG28_FACTOR_B_METHODS,
   UG28_MATERIAL_CLASSES,
+  UG28_THICK_WALL_STRESS_RULES,
   calculateUg28ExternalPressure,
 } from '../pipe/external-pressure-ug28.js';
 
@@ -17,8 +18,8 @@ const APPLICABILITY = Object.freeze({
   limitations: Object.freeze([
     'Benchmark-only: reproduces the CRF-4-1 workbook "External Pressure Calculation to ASME VIII Div1" and public COMPRESS / worked examples. The ASME code text and Section II-D charts are not on file, so this is not Code or design authority.',
     'Factor B: read it from the Section II-D material chart, use the elastic rule B = A·E/2 where A falls left of the material line, or estimate it from the Div 2 Annex 3-D stress-strain curve (tangent modulus) with yield and tensile strength at design temperature. The estimate is 0 to 15 % below 17 public chart points when yield at temperature is entered; a room-temperature yield can put it well above the chart. No chart data is copied into the repository.',
-    'Factor A by equation (Windenburg–Trilling short cylinder, 1.1(t/Do)² long cylinder) can read high against Table G, which makes the allowable pressure too high: up to 15 % for L/Do 1 to 50, up to 4 % for L/Do 0.1 to 1 and up to 58 % below 0.1 (140 points, Do/t 150 to 1000). Enter A from Fig. G or Table G for design.',
-    'For B31.3 pipe with Do/t < 10, para. 304.1.3 is quoted as limiting S to 1.5 × the Table A-1 stress, not the 2 × used here. Enter 0.75 × the Table A-1 stress as the allowable stress to apply that limit.',
+    'Factor A by formula is the lower of two public buckling formulas (Windenburg–Trilling and von Mises), with 1.1(t/Do)² for long cylinders. It lies within −5.1 % to +0.3 % of 140 Table G points for Do/t 150 to 1000. Below Do/t 150 only 6 public values were available and it is 0 to 10 % below them. Enter A from Fig. G or Table G for design.',
+    'Do/t < 10: choose the stress limit for S. VIII-1 UG-28 uses 2 × the allowable stress. B31.3 304.1.3 uses 1.5 × the Table A-1 stress; that figure was read on a public page quoting the paragraph, so have your engineer confirm it in the Code. Both also use 0.9 × yield. Enter the full allowable stress for either rule.',
     'Unstiffened cylinder only: stiffening rings (UG-29), cones and heads (UG-33) and the required thickness search are not done. L is entered as defined in UG-28(b).',
     'Do/t is taken on the wall less mill tolerance and corrosion allowance, as in the workbook. L/Do is limited to 0.05 … 50 and Do/t to 1000.',
     'All factors, stresses, E and tolerances are entered by the user; none are defaulted.',
@@ -40,7 +41,7 @@ const INPUTS = Object.freeze([
   }),
   {
     key: 'factorAMethod', label: 'Factor A source (Fig. G)', type: 'enum', required: true, values: [...UG28_FACTOR_A_METHODS],
-    help: 'ENTERED_FIG_G: enter A read from Section II-D Fig. G / Table G. WINDENBURG_TRILLING_EQUATION: A from the public buckling equation, which can read up to 15 % above Table G at ordinary lengths (see the limits). Both are reported. Do/t < 4 always uses A = 1.1/(Do/t)².',
+    help: 'ENTERED_FIG_G: enter A read from Section II-D Fig. G / Table G. WINDENBURG_TRILLING_EQUATION: A by formula, the lower of the Windenburg–Trilling and von Mises values (see the limits). Both routes are reported. Do/t < 4 always uses A = 1.1/(Do/t)².',
   },
   optional('factorA', 'Factor A (from Fig. G)', 'dimensionless', null, { minExclusive: 0, max: 0.1, help: 'Only for ENTERED_FIG_G. Long pipe (L/Do = 50): Table G gives about 1.1/(Do/t)².' }),
   {
@@ -53,8 +54,12 @@ const INPUTS = Object.freeze([
   },
   optional('factorB', 'Factor B (from the material chart)', 'stress', 'MPa', { minExclusive: 0, help: 'Only for ENTERED_MATERIAL_CHART. Charts give B in psi; 1 psi = 0.006895 MPa. Workbook 8 in: 6800 psi.' }),
   optional('elasticModulus', "Young's modulus at design temperature (E)", 'modulus', 'MPa', { minExclusive: 0, help: 'Required for the elastic B rule; otherwise used to check that the entered B is not above the elastic line. Workbook: 192805 MPa.' }),
-  optional('allowableStress', 'Allowable stress at design temperature', 'stress', 'MPa', { minExclusive: 0, help: 'Needed only when Do/t < 10 (UG-28(c)(2)). For B31.3 pipe enter 0.75 × the Table A-1 stress (304.1.3 limit of 1.5 ×). Workbook: 137.93 MPa.' }),
-  optional('yieldStress', 'Yield stress at design temperature', 'stress', 'MPa', { minExclusive: 0, help: 'Needed when Do/t < 10 (S = lesser of 2 × allowable and 0.9 × yield) and for the Annex 3-D Factor B. Use the value at design temperature (Section II-D Table Y-1); a room-temperature value overstates B. Workbook: 209.49 MPa.' }),
+  {
+    key: 'thickWallStressRule', label: 'Stress limit rule for Do/t < 10', type: 'enum', required: false, values: Object.keys(UG28_THICK_WALL_STRESS_RULES),
+    help: 'Used only when Do/t < 10. ASME_VIII_1_UG_28: S = lesser of 2 × allowable and 0.9 × yield. ASME_B31_3_304_1_3: S = lesser of 1.5 × the Table A-1 stress and 0.9 × yield, for B31.3 pipe. Left unselected, the VIII-1 rule applies and the result says so.',
+  },
+  optional('allowableStress', 'Allowable stress at design temperature', 'stress', 'MPa', { minExclusive: 0, help: 'Needed only when Do/t < 10. Enter the full value (Section II-D, or B31.3 Table A-1 for the B31.3 rule); the rule above applies the 2 × or 1.5 ×. Workbook: 137.93 MPa.' }),
+  optional('yieldStress', 'Yield stress at design temperature', 'stress', 'MPa', { minExclusive: 0, help: 'Needed when Do/t < 10 (0.9 × yield limits S) and for the Annex 3-D Factor B. Use the value at design temperature (Section II-D Table Y-1); a room-temperature value overstates B. Workbook: 209.49 MPa.' }),
   optional('tensileStrength', 'Tensile strength at design temperature', 'stress', 'MPa', { minExclusive: 0, help: 'Only for DIV2_ANNEX_3D_TANGENT_MODULUS (Section II-D Table U). Workbook material A333 Gr 6: 415 MPa minimum.' }),
 ]);
 
@@ -65,7 +70,7 @@ const OUTPUTS = Object.freeze([
   number('utilization', 'Design external pressure / Pa'),
   { key: 'adequate', label: 'Pa ≥ design external pressure', type: 'boolean' },
   number('factorA', 'Factor A used'),
-  number('factorAEquation', 'Factor A by equation (cross-check)'),
+  number('factorAEquation', 'Factor A by formula (cross-check)'),
   number('factorB', 'Factor B used', 'stress', 'MPa'),
   number('diameterRatio', 'Do/t (wall less tolerance and corrosion)'),
   number('lengthRatio', 'L/Do used (0.05 … 50)'),
@@ -86,6 +91,7 @@ function kernelInputs(input) {
     designExternalPressureMPa: input.designExternalPressure,
     elasticModulusMPa: present(input.elasticModulus) ? input.elasticModulus : null,
     allowableStressMPa: present(input.allowableStress) ? input.allowableStress : null,
+    thickWallStressRule: present(input.thickWallStressRule) ? input.thickWallStressRule : null,
     yieldStressMPa: present(input.yieldStress) ? input.yieldStress : null,
     tensileStrengthMPa: present(input.tensileStrength) ? input.tensileStrength : null,
     materialClass: present(input.materialClass) ? input.materialClass : null,
@@ -96,14 +102,22 @@ function kernelInputs(input) {
   };
 }
 
+function thickWallWarnings(r) {
+  if (r.pressureBranch !== 'DO_T_BELOW_10') return [];
+  const s = r.thickWallStressMPa.toFixed(1);
+  if (r.thickWallStressRule === 'ASME_B31_3_304_1_3') {
+    return [{ code: 'B313_THICK_WALL_STRESS_LIMIT', message: `B31.3 304.1.3 limit used: S = ${s} MPa, the lesser of 1.5 × the entered allowable stress and 0.9 × yield. Enter the full Table A-1 stress; if you already reduced it to 0.75 ×, put it back. The 1.5 × was read on a public page, so confirm it in the Code.` }];
+  }
+  if (r.thickWallStressRuleChosen) return [];
+  return [{ code: 'THICK_WALL_STRESS_RULE_NOT_CHOSEN', message: `No stress limit rule was chosen, so the VIII-1 rule was used: S = ${s} MPa, the lesser of 2 × allowable and 0.9 × yield. For B31.3 pipe choose ASME_B31_3_304_1_3, which can give a lower allowable pressure.` }];
+}
+
 function warnings(r) {
   const list = [];
   if (r.factorAEnteredDeviationFlag) {
-    list.push({ code: 'FACTOR_A_DIFFERS_FROM_EQUATION', message: `Entered A = ${r.factorA.toPrecision(3)} differs by ${(r.factorAEnteredDeviation * 100).toFixed(0)} % from the equation value ${r.factorAEquation.toPrecision(3)}. Check the Fig. G reading (Do/t ${r.diameterRatioDoT.toFixed(1)}, L/Do ${r.lengthRatioLDo.toFixed(2)}). The equation itself can read up to 15 % above Table G, so a correct table value may be lower.` });
+    list.push({ code: 'FACTOR_A_DIFFERS_FROM_EQUATION', message: `Entered A = ${r.factorA.toPrecision(3)} differs by ${(r.factorAEnteredDeviation * 100).toFixed(0)} % from the formula value ${r.factorAEquation.toPrecision(3)}. Check the Fig. G reading (Do/t ${r.diameterRatioDoT.toFixed(1)}, L/Do ${r.lengthRatioLDo.toFixed(2)}).` });
   }
-  if (r.factorASource === 'WINDENBURG_TRILLING_EQUATION' && r.factorAEquationBasis === 'WINDENBURG_TRILLING_SHORT') {
-    list.push({ code: 'FACTOR_A_EQUATION_MAY_READ_HIGH', message: 'Factor A by equation can be up to 15 % above Table G for L/Do 1 to 50 and further above for very short lengths, so the allowable pressure may be too high. Enter A from Table G for design.' });
-  }
+  list.push(...thickWallWarnings(r));
   if (r.factorBAboveElasticLine) {
     list.push({ code: 'FACTOR_B_ABOVE_ELASTIC_LINE', message: `Entered B is above A·E/2 = ${r.factorBElasticMPa.toFixed(2)} MPa. No material chart lies above the elastic line; check B, A and E.` });
   }
@@ -132,7 +146,9 @@ function check(r) {
     utilization: r.utilization,
     status: r.adequate ? 'PASS' : 'FAIL',
     authority: 'BENCHMARK_ONLY',
-    basis: 'ASME VIII-1 UG-28(c) as in CRF-4-1 External Pressure Calculation workbook',
+    basis: r.thickWallStressRule === 'ASME_B31_3_304_1_3'
+      ? 'ASME VIII-1 UG-28(c) with the B31.3 304.1.3 stress limit for Do/t < 10'
+      : 'ASME VIII-1 UG-28(c) as in CRF-4-1 External Pressure Calculation workbook',
   };
 }
 
@@ -161,6 +177,7 @@ function calculate(input) {
       pa1: r.pa1MPa,
       pa2: r.pa2MPa,
       thickWallStress: r.thickWallStressMPa,
+      thickWallStressRule: r.thickWallStressRule,
       factorBYieldLimited: r.factorBYieldLimited,
     },
     checks: [check(r)],
@@ -183,7 +200,7 @@ export const PIPE_EXTERNAL_PRESSURE_ENGINEERING_CALCULATION_DEFINITION = Object.
   family: 'PIPE',
   name: 'External Pressure Check (ASME VIII Div 1 UG-28)',
   shortName: 'External Pressure',
-  methodRevision: 'asme-viii-1-ug28c-benchmark-v1',
+  methodRevision: 'asme-viii-1-ug28c-benchmark-v2',
   purpose: 'Find the maximum allowable external pressure of a pipe or cylindrical shell by UG-28(c) and compare it with the design external pressure.',
   authority: AUTHORITY,
   applicability: APPLICABILITY,

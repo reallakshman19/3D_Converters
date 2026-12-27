@@ -52,7 +52,7 @@ function externalPressureAnalysis(o = {}, i = {}) {
   const pa12 = i.pa1 != null ? `${fmtVal(i.pa1)} / ${fmtVal(i.pa2)}` : `N/A (${i.pressureBranch || 'Do/t ≥ 10'})`;
   return [
     step('Slenderness ratios Do/t & L/Do', 't = min wall less c; Do/t, L/Do capped at [0.05, 50]', `${fmtVal(o.diameterRatio)} / ${fmtVal(o.lengthRatio)}`, '—'),
-    step('Factor A / Factor B', 'Windenburg-Trilling A & Annex 3-D / chart B', `${fmtVal(o.factorA)} / ${fmtVal(o.factorB)}`, '— / MPa'),
+    step('Factor A / Factor B', 'Entered or formula A (lower of Windenburg-Trilling and von Mises) & Annex 3-D / chart B', `${fmtVal(o.factorA)} / ${fmtVal(o.factorB)}`, '— / MPa'),
     step('Allowable external pressure Pa', 'Do/t≥10: 4B/(3 Do/t); <10: min(Pa1, Pa2)', `${fmtVal(o.allowableExternalPressure)} (util ${fmtVal(o.utilization)})`, 'MPa'),
     step('Pa1 / Pa2 intermediates', 'UG-28(c) thick-wall branches (Do/t < 10)', pa12, 'MPa'),
   ];

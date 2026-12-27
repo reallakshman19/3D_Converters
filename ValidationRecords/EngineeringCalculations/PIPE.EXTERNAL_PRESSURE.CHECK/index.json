@@ -2,7 +2,7 @@
   "schema": "EngineeringValidationRecordManifest.v1",
   "calculationId": "PIPE.EXTERNAL_PRESSURE.CHECK",
   "title": "External pressure (ASME VIII Div 1 UG-28)",
-  "testedRevision": "298c3f6b9b7dfc1cee7706304d0a1f0395e68a0e",
+  "testedRevision": "375c70d",
   "status": "PASS",
   "summary": {
     "cases": 57,
@@ -69,7 +69,7 @@
     "covered": [
       "Pa for Do/t ≥ 10 and Do/t < 10 (Pa1, Pa2)",
       "Wall less mill tolerance and corrosion; L/Do limits",
-      "Factor A by equation (Table G comparison)",
+      "Factor A by formula (Table G comparison)",
       "Factor B by Annex 3-D tangent modulus (chart comparison)",
       "Do/t above 1000 refused"
     ],
@@ -299,7 +299,7 @@
     },
     {
       "caseId": "UG28_FACTOR_A_ENGTIPS_DoT60_L50",
-      "label": "Factor A equation vs table g value: Do/t 60, L/Do 50",
+      "label": "Factor A formula vs table g value: Do/t 60, L/Do 50",
       "basis": "PUBLISHED",
       "sourceId": "eng-tips",
       "status": "PASS",
@@ -308,7 +308,7 @@
     },
     {
       "caseId": "UG28_FACTOR_A_ENGTIPS_DoT80_L50",
-      "label": "Factor A equation vs table g value: Do/t 80, L/Do 50",
+      "label": "Factor A formula vs table g value: Do/t 80, L/Do 50",
       "basis": "PUBLISHED",
       "sourceId": "eng-tips",
       "status": "PASS",
@@ -317,7 +317,7 @@
     },
     {
       "caseId": "UG28_FACTOR_A_LIGO_B5_corroded",
-      "label": "Factor A equation vs table g interpolated by compress: Do/t 214.3697, L/Do 2.2903",
+      "label": "Factor A formula vs table g interpolated by compress: Do/t 214.3697, L/Do 2.2903",
       "basis": "PUBLISHED",
       "sourceId": "ligo-compress",
       "status": "PASS",
@@ -326,7 +326,7 @@
     },
     {
       "caseId": "UG28_FACTOR_A_LIGO_B5_MAEP",
-      "label": "Factor A equation vs table g interpolated by compress: Do/t 124, L/Do 2.2903",
+      "label": "Factor A formula vs table g interpolated by compress: Do/t 124, L/Do 2.2903",
       "basis": "PUBLISHED",
       "sourceId": "ligo-compress",
       "status": "PASS",
@@ -335,7 +335,7 @@
     },
     {
       "caseId": "UG28_FACTOR_A_LIGO_B6_corroded",
-      "label": "Factor A equation vs table g interpolated by compress: Do/t 318.6899, L/Do 0.8897",
+      "label": "Factor A formula vs table g interpolated by compress: Do/t 318.6899, L/Do 0.8897",
       "basis": "PUBLISHED",
       "sourceId": "ligo-compress",
       "status": "PASS",
@@ -344,7 +344,7 @@
     },
     {
       "caseId": "UG28_FACTOR_A_LIGO_B6_MAEP",
-      "label": "Factor A equation vs table g interpolated by compress: Do/t 195, L/Do 0.8897",
+      "label": "Factor A formula vs table g interpolated by compress: Do/t 195, L/Do 0.8897",
       "basis": "PUBLISHED",
       "sourceId": "ligo-compress",
       "status": "PASS",
@@ -353,7 +353,7 @@
     },
     {
       "caseId": "UG28_FACTOR_A_PVENG_p5",
-      "label": "Factor A equation vs table g log interpolated: Do/t 213.333, L/Do 2.485",
+      "label": "Factor A formula vs table g log interpolated: Do/t 213.333, L/Do 2.485",
       "basis": "PUBLISHED",
       "sourceId": "pveng",
       "status": "PASS",
@@ -362,7 +362,7 @@
     },
     {
       "caseId": "UG28_FACTOR_A_PVENG_p10",
-      "label": "Factor A equation vs table g log interpolated: Do/t 284.024, L/Do 1.242",
+      "label": "Factor A formula vs table g log interpolated: Do/t 284.024, L/Do 1.242",
       "basis": "PUBLISHED",
       "sourceId": "pveng",
       "status": "PASS",
@@ -371,7 +371,7 @@
     },
     {
       "caseId": "UG28_FACTOR_A_PVENG_p15",
-      "label": "Factor A equation vs table g log interpolated: Do/t 298.137, L/Do 0.5",
+      "label": "Factor A formula vs table g log interpolated: Do/t 298.137, L/Do 0.5",
       "basis": "PUBLISHED",
       "sourceId": "pveng",
       "status": "PASS",
@@ -380,7 +380,7 @@
     },
     {
       "caseId": "UG28_FACTOR_A_PVENG_p23",
-      "label": "Factor A equation vs table g log interpolated: Do/t 503.145, L/Do 0.073",
+      "label": "Factor A formula vs table g log interpolated: Do/t 503.145, L/Do 0.073",
       "basis": "PUBLISHED",
       "sourceId": "pveng",
       "status": "PASS",
@@ -389,7 +389,7 @@
     },
     {
       "caseId": "UG28_FACTOR_A_PVENG_p33",
-      "label": "Factor A equation vs table g log interpolated: Do/t 360, L/Do 0.688",
+      "label": "Factor A formula vs table g log interpolated: Do/t 360, L/Do 0.688",
       "basis": "PUBLISHED",
       "sourceId": "pveng",
       "status": "PASS",
@@ -398,7 +398,7 @@
     },
     {
       "caseId": "UG28_FACTOR_A_PVENG_p38",
-      "label": "Factor A equation vs table g log interpolated: Do/t 311.688, L/Do 0.961",
+      "label": "Factor A formula vs table g log interpolated: Do/t 311.688, L/Do 0.961",
       "basis": "PUBLISHED",
       "sourceId": "pveng",
       "status": "PASS",
@@ -407,7 +407,7 @@
     },
     {
       "caseId": "UG28_FACTOR_A_SLIDES_EX1",
-      "label": "Factor A equation vs hand chart read: Do/t 20, L/Do 12",
+      "label": "Factor A formula vs hand chart read: Do/t 20, L/Do 12",
       "basis": "PUBLISHED",
       "sourceId": "class-slides",
       "status": "PASS",
@@ -416,7 +416,7 @@
     },
     {
       "caseId": "UG28_FACTOR_A_SLIDES_EX2",
-      "label": "Factor A equation vs hand chart read: Do/t 32, L/Do 1.75",
+      "label": "Factor A formula vs hand chart read: Do/t 32, L/Do 1.75",
       "basis": "PUBLISHED",
       "sourceId": "class-slides",
       "status": "PASS",
@@ -425,7 +425,7 @@
     },
     {
       "caseId": "UG28_FACTOR_A_SLIDES_EX3",
-      "label": "Factor A equation vs hand chart read: Do/t 48.08, L/Do 1.81",
+      "label": "Factor A formula vs hand chart read: Do/t 48.08, L/Do 1.81",
       "basis": "PUBLISHED",
       "sourceId": "class-slides",
       "status": "PASS",

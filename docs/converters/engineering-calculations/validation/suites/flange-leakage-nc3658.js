@@ -89,7 +89,7 @@ function handCases() {
       ],
     },
     {
-      id: 'REFUSE_LOW_STRENGTH_BOLTING', label: 'Bolting allowable below 138 MPa (20,000 psi) at 38 °C is outside NC-3658.3', basis: 'REFUSAL', source: 'caesar',
+      id: 'REFUSE_LOW_STRENGTH_BOLTING', label: 'Bolting allowable below 20,000 psi (137.895 MPa) at 38 °C is outside NC-3658.3', basis: 'REFUSAL', source: 'caesar',
       request: { inputs: { ...US_JOINT, constantsBasis: 'US_CUSTOMARY', momentCategory: 'SUSTAINED_MFS', flangeYieldStrength: 30000, bendingMoment: M, boltingAllowableAt38C: 15000 }, inputUnits: US_UNITS },
       expectFailure: { code: 'METHOD_NOT_APPLICABLE', note: 'NC-3658.1 or NC-3658.2 applies instead.' },
     },

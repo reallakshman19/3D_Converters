@@ -15,7 +15,7 @@ endobj
 << /Title (PIPE.EXTERNAL_PRESSURE.CHECK UG28_FACTOR_A_PVENG_p10 validation record) /Producer (3D_Converters validation records) >>
 endobj
 6 0 obj
-<< /Length 5645 >>
+<< /Length 5638 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -38,7 +38,7 @@ BT
 1 1 1 rg
 /F2 12 Tf
 40 795.89 Td
-(01 Inputs \227 Factor A equation vs table g log interpolated: Do/t 284.024, L/Do 1.242) Tj
+(01 Inputs \227 Factor A formula vs table g log interpolated: Do/t 284.024, L/Do 1.242) Tj
 ET
 q
 0.8 0.84 0.88 RG
@@ -50,7 +50,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 298c3f6b9b7d) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: 375c70d) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -109,7 +109,7 @@ BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 134 704.29 Td
-(UG28_FACTOR_A_PVENG_p10 \227 Factor A equation vs table g log interpolated: Do/t 284.024, L/Do 1.242) Tj
+(UG28_FACTOR_A_PVENG_p10 \227 Factor A formula vs table g log interpolated: Do/t 284.024, L/Do 1.242) Tj
 ET
 q
 0.8 0.84 0.88 RG
@@ -464,7 +464,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 3063 >>
+<< /Length 3057 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -487,7 +487,7 @@ BT
 1 1 1 rg
 /F2 12 Tf
 40 795.89 Td
-(01 Inputs \227 Factor A equation vs table g log interpolated: Do/t 284.024, L/Do 1.242) Tj
+(01 Inputs \227 Factor A formula vs table g log interpolated: Do/t 284.024, L/Do 1.242) Tj
 ET
 q
 0.8 0.84 0.88 RG
@@ -499,7 +499,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 298c3f6b9b7d) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: 375c70d) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -687,7 +687,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 3104 >>
+<< /Length 3198 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -710,7 +710,7 @@ BT
 1 1 1 rg
 /F2 12 Tf
 40 795.89 Td
-(02 Calculation \227 Factor A equation vs table g log interpolated: Do/t 284.024, L/Do 1.242) Tj
+(02 Calculation \227 Factor A formula vs table g log interpolated: Do/t 284.024, L/Do 1.242) Tj
 ET
 q
 0.8 0.84 0.88 RG
@@ -722,7 +722,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 298c3f6b9b7d) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: 375c70d) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -734,7 +734,7 @@ BT
 0.09 0.15 0.21 rg
 /F1 9.5 Tf
 40 740.39 Td
-(Allowable external pressure Pa of a cylinder for Do/t >= 10 and < 10, the Factor A buckling equation against public Table) Tj
+(Allowable external pressure Pa of a cylinder for Do/t >= 10 and < 10, the Factor A buckling formulas against public Table) Tj
 ET
 BT
 0.09 0.15 0.21 rg
@@ -811,13 +811,19 @@ BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 214 651.94 Td
-(Windenburg-Trilling A & Annex 3-D / chart B) Tj
+(Entered or formula A \(lower of Windenburg-Trilling) Tj
+ET
+BT
+0.09 0.15 0.21 rg
+/F1 8.5 Tf
+214 640.89 Td
+(and von Mises\) & Annex 3-D / chart B) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 424 651.94 Td
-(0.000223249 / 22.324862 \227 /) Tj
+(0.000217672 / 21.767166 \227 /) Tj
 ET
 BT
 0.09 0.15 0.21 rg
@@ -847,7 +853,7 @@ BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 424 623.84 Td
-(0.104803 \(util 0.009542\) MPa) Tj
+(0.102185 \(util 0.009786\) MPa) Tj
 ET
 q
 0.8 0.84 0.88 RG
@@ -903,7 +909,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 3689 >>
+<< /Length 3680 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -926,7 +932,7 @@ BT
 1 1 1 rg
 /F2 12 Tf
 40 795.89 Td
-(03 Results \227 Factor A equation vs table g log interpolated: Do/t 284.024, L/Do 1.242) Tj
+(03 Results \227 Factor A formula vs table g log interpolated: Do/t 284.024, L/Do 1.242) Tj
 ET
 q
 0.8 0.84 0.88 RG
@@ -938,7 +944,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 298c3f6b9b7d) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: 375c70d) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -1009,7 +1015,7 @@ BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 44 703.84 Td
-(Factor A \(equation\) \(Band \26110 %:) Tj
+(Factor A \(formula\) \(Band \26110 %:) Tj
 ET
 BT
 0.09 0.15 0.21 rg
@@ -1039,13 +1045,13 @@ BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 304 703.84 Td
-(0.0002232486) Tj
+(0.0002176717) Tj
 ET
 BT
 0.09 0.15 0.21 rg
 /F1 8.5 Tf
 374 703.84 Td
-(-0.00000995) Tj
+(-0.0000155) Tj
 ET
 BT
 0.09 0.15 0.21 rg
@@ -1111,7 +1117,7 @@ BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
 52 612.19 Td
-(Factor A by equation \(Table G comparison\)) Tj
+(Factor A by formula \(Table G comparison\)) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -1211,15 +1217,15 @@ xref
 0000000232 00000 n 
 0000000334 00000 n 
 0000000480 00000 n 
-0000006177 00000 n 
-0000006319 00000 n 
-0000009434 00000 n 
-0000009576 00000 n 
-0000012733 00000 n 
-0000012877 00000 n 
-0000016619 00000 n 
+0000006170 00000 n 
+0000006312 00000 n 
+0000009421 00000 n 
+0000009563 00000 n 
+0000012814 00000 n 
+0000012958 00000 n 
+0000016691 00000 n 
 trailer
 << /Size 14 /Root 1 0 R /Info 5 0 R >>
 startxref
-16763
+16835
 %%EOF

@@ -20,8 +20,10 @@ export const NC3658_CONSTANTS = Object.freeze({
   SI_EDITION: Object.freeze({ coefficientMPa: 21.7, yieldReferenceMPa: 250, label: '21.7 (Sy/250) C Ab' }),
 });
 
-// NC-3658.3 applies only where the bolting has an allowable stress S at 100 °F (38 °C) of 20,000 psi (138 MPa) or more.
-export const NC3658_MIN_BOLTING_ALLOWABLE_MPA = 138;
+// NC-3658.3 applies only where the bolting has an allowable stress S at 100 °F (38 °C) of 20,000 psi or more.
+export const NC3658_MIN_BOLTING_ALLOWABLE_MPA = 20000 * PSI_TO_MPA; // 137.895 MPa
+// 20,000 psi typed in MPa to three decimals (137.895) is 1e-6 below the exact value; rounding must not refuse it.
+const BOLTING_ROUNDING = 1e-5;
 
 const CATEGORY_FACTOR = Object.freeze({ SUSTAINED_MFS: 1, INCLUDING_DYNAMIC_MFD: 2 });
 
@@ -72,9 +74,9 @@ export function calculateNc3658FlangeMoment(input = {}) {
   const Mb = nonNegative(input.bendingMomentNm, 'bendingMomentNm');
   const Mt = nonNegative(input.torsionalMomentNm, 'torsionalMomentNm');
 
-  if (boltS < NC3658_MIN_BOLTING_ALLOWABLE_MPA) {
+  if (boltS < NC3658_MIN_BOLTING_ALLOWABLE_MPA * (1 - BOLTING_ROUNDING)) {
     throw inputError(
-      `NC-3658.3 needs bolting with an allowable stress at 38 °C of at least ${NC3658_MIN_BOLTING_ALLOWABLE_MPA} MPa (20,000 psi); ${boltS} MPa was entered. Use NC-3658.1 or NC-3658.2 instead.`,
+      `NC-3658.3 needs bolting with an allowable stress at 38 °C of at least ${NC3658_MIN_BOLTING_ALLOWABLE_MPA.toFixed(3)} MPa (20,000 psi); ${boltS} MPa was entered. Use NC-3658.1 or NC-3658.2 instead.`,
       'boltingAllowableAt38C',
       'METHOD_NOT_APPLICABLE',
     );

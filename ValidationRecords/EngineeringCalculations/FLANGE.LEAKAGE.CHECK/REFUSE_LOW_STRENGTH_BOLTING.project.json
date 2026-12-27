@@ -2,7 +2,7 @@
   "schema": "EngineeringValidationCase.v1",
   "calculationId": "FLANGE.LEAKAGE.CHECK",
   "caseId": "REFUSE_LOW_STRENGTH_BOLTING",
-  "label": "Bolting allowable below 138 MPa (20,000 psi) at 38 °C is outside NC-3658.3",
+  "label": "Bolting allowable below 20,000 psi (137.895 MPa) at 38 °C is outside NC-3658.3",
   "basis": "REFUSAL",
   "source": {
     "label": "CAESAR II Users Guide v13, NC-3658.3 flange check",
@@ -25,6 +25,6 @@
   ],
   "loadable": false,
   "recordStatus": "PASS",
-  "testedRevision": "92ec149",
+  "testedRevision": "375c70d",
   "designAuthority": false
 }

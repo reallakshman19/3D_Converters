@@ -13,22 +13,32 @@ copyrighted and not on file; nothing here is Code or design authority.
 | Factor A | Entered from Fig. G, or by equation (below). Do/t < 4: A = 1.1/(Do/t)², A ≤ 0.1 | UG-28(c)(2) Step 1; workbook row 36 |
 | Factor B | Entered from the material chart, or B = A·E/2 where A falls left of the material line | UG-28(c)(1) Steps 4–6; workbook rows 39, 43 |
 | Do/t ≥ 10 | Pa = 4B / (3·Do/t) | Workbook row 43 |
-| Do/t < 10 | Pa1 = (2.167/(Do/t) − 0.0833)·B; Pa2 = 2S/(Do/t)·(1 − 1/(Do/t)); S = min(2·S_allow, 0.9·S_y); Pa = min(Pa1, Pa2) | Workbook rows 38–40, AK17 |
+| Do/t < 10 | Pa1 = (2.167/(Do/t) − 0.0833)·B; Pa2 = 2S/(Do/t)·(1 − 1/(Do/t)); S = min(k·S_allow, 0.9·S_y), k = 2 (VIII-1) or 1.5 (B31.3 304.1.3, when chosen); Pa = min(Pa1, Pa2) | Workbook rows 38–40, AK17; B31.3 rule below |
 
 The user enters every factor, stress, E and tolerance. Nothing is defaulted.
 
-## Factor A by equation (geometry only, material independent)
+## Factor A by formula (geometry only, material independent)
 
 ```
-long cylinder:  A = 1.1·(t/Do)²                                   (= (t/Do)²/(1 − ν²), ν = 0.3)
-short cylinder: A = 1.21·(t/Do)^1.5 / ((1 − ν²)^0.75 · (L/Do − 0.45·(t/Do)^0.5))
-A = min(0.1, max(long, short)); if L/Do − 0.45·(t/Do)^0.5 ≤ 0, A = 0.1
+long cylinder:       A = 1.1·(t/Do)²                              (= (t/Do)²/(1 − ν²), ν = 0.3)
+short, W–T:          A = 1.21·(t/Do)^1.5 / ((1 − ν²)^0.75 · (L/Do − 0.45·(t/Do)^0.5))
+short, von Mises:    A = Pc·Do/(2·t·E), T = t/Do, x = (π/(2·L/Do))²,
+                     Pc/E = 2T/(n² − 1 + x/2) · [1/(n²/x + 1)² + T²/(3(1 − ν²))·(n² − 1 + x)²], lowest over n ≥ 2
+A = min(0.1, max(long, min(short W–T, bridged von Mises)))
 ```
 
-The short-cylinder line is the Windenburg–Trilling collapse formula
-P = 2.42·E·(t/D)^2.5 / ((1 − ν²)^0.75 · (L/D − 0.45·(t/D)^0.5)) rewritten as hoop strain A = P·Do/(2·t·E),
-which is what Fig. G plots (Pa = 2AE/(3·Do/t) is the collapse pressure over 3). The long-cylinder floor is the
-same as UG-28(c)(2) Step 1. Sources:
+- **Windenburg–Trilling (W–T)** is the collapse formula P = 2.42·E·(t/D)^2.5 / ((1 − ν²)^0.75 · (L/D − 0.45·(t/D)^0.5))
+  rewritten as hoop strain A = P·Do/(2·t·E), which is what Fig. G plots (Pa = 2AE/(3·Do/t) is the collapse pressure over 3).
+  It is a smooth fit and does not follow the change of lobe number.
+- **von Mises** is the elastic buckling pressure of a cylinder with simply supported ends under hydrostatic pressure, in the
+  simplified form of Report 385, at the number of lobes that gives the lowest pressure. Its curve peaks where the lobe
+  number changes. Table G runs under those peaks, so each peak is bridged by the straight line on log–log axes that touches
+  the curve on both sides.
+- **The lower of the two** is used, so no result is higher than with W–T alone, which was the only short-cylinder formula
+  until PR 581. Code: `pipe/external-pressure-factor-a.js`. The stored method name stays `WINDENBURG_TRILLING_EQUATION`, so
+  saved cases still open.
+
+Sources:
 
 - D. F. Windenburg and C. Trilling, *Collapse by Instability of Thin Cylindrical Shells Under External Pressure*,
   US Experimental Model Basin / David Taylor Model Basin Report 385, July 1934:
@@ -39,50 +49,64 @@ same as UG-28(c)(2) Step 1. Sources:
 
 ### Check against public Table G values (acceptance band ±10 %, fixed before comparing)
 
-| Reference | Do/t | L/Do | A (reference) | A (equation) | Diff |
-|---|---|---|---|---|---|
-| Table G quoted on Eng-Tips | 60 | 50 | 0.000306 | 0.0003056 | −0.1 % |
-| Table G quoted on Eng-Tips | 80 | 50 | 0.000172 | 0.0001719 | −0.1 % |
-| COMPRESS, LIGO spool B-5 | 214.37 | 2.290 | 0.000181 | 0.0001831 | +1.2 % |
-| COMPRESS, LIGO spool B-5 | 124 | 2.290 | 0.000404 | 0.0004180 | +3.5 % |
-| COMPRESS, LIGO spool B-6 | 318.69 | 0.890 | 0.000268 | 0.0002641 | −1.5 % |
-| COMPRESS, LIGO spool B-6 | 195 | 0.890 | 0.000559 | 0.0005562 | −0.5 % |
-| PVEng p.5 | 213.33 | 2.485 | 0.0001743 | 0.0001698 | −2.6 % |
-| PVEng p.10 | 284.02 | 1.242 | 0.0002332 | 0.0002232 | −4.3 % |
-| PVEng p.15 | 298.14 | 0.500 | 0.0005546 | 0.0005323 | −4.0 % |
-| PVEng p.23 | 503.15 | 0.073 | 0.0023854 | 0.002174 | −8.9 % |
-| PVEng p.33 | 360 | 0.688 | 0.0002938 | 0.0002862 | −2.6 % |
-| PVEng p.38 | 311.69 | 0.961 | 0.0002537 | 0.0002523 | −0.6 % |
-| Class slides, chart read | 20 | 12 | 0.0028 | 0.00275 | −1.8 % |
-| Class slides, chart read | 32 | 1.75 | 0.0045 | 0.004295 | −4.6 % |
-| Class slides, chart read | 48.08 | 1.81 | 0.0022 | 0.002232 | +1.5 % |
+| Reference | Do/t | L/Do | A (reference) | A (formula) | Diff | W–T alone, before |
+|---|---|---|---|---|---|---|
+| Table G quoted on Eng-Tips | 60 | 50 | 0.000306 | 0.0003056 | −0.1 % | −0.1 % |
+| Table G quoted on Eng-Tips | 80 | 50 | 0.000172 | 0.0001719 | −0.1 % | −0.1 % |
+| COMPRESS, LIGO spool B5 | 214.37 | 2.2903 | 0.000181 | 0.0001736 | −4.1 % | +1.2 % |
+| COMPRESS, LIGO spool B5 | 124 | 2.2903 | 0.000404 | 0.0003947 | −2.3 % | +3.5 % |
+| COMPRESS, LIGO spool B6 | 318.69 | 0.8897 | 0.000268 | 0.0002603 | −2.9 % | −1.5 % |
+| COMPRESS, LIGO spool B6 | 195 | 0.8897 | 0.000559 | 0.0005484 | −1.9 % | −0.5 % |
+| PVEng p5 | 213.33 | 2.485 | 0.0001743 | 0.0001604 | −8.0 % | −2.6 % |
+| PVEng p10 | 284.02 | 1.242 | 0.0002332 | 0.0002177 | −6.7 % | −4.3 % |
+| PVEng p15 | 298.14 | 0.5 | 0.0005546 | 0.00053 | −4.4 % | −4.0 % |
+| PVEng p23 | 503.14 | 0.073 | 0.002385 | 0.002147 | −10.0 % | −8.9 % |
+| PVEng p33 | 360 | 0.688 | 0.0002938 | 0.0002839 | −3.4 % | −2.6 % |
+| PVEng p38 | 311.69 | 0.961 | 0.0002537 | 0.0002481 | −2.2 % | −0.6 % |
+| Class slides, chart read EX1 | 20 | 12 | 0.0028 | 0.00275 | −1.8 % | −1.8 % |
+| Class slides, chart read EX2 | 32 | 1.75 | 0.0045 | 0.004051 | −10.0 % | −4.6 % |
+| Class slides, chart read EX3 | 48.08 | 1.81 | 0.0022 | 0.002114 | −3.9 % | +1.5 % |
 
-The equation is lower than the reference in 12 of these 15 points and at most 3.5 % higher. These points are too few, and
-some of them are straight-line interpolations that sit above the table curve, so they understate how high the equation
-can read. The wider check below replaces the earlier −8.9 % to +3.5 % statement on the page.
+The formula is below every reference. Two points, PVEng p23 and class slides EX2, are 10.0 % low, just inside the ±10 % band
+(−9.999 % and −9.985 %). The band was not changed. The PVEng and LIGO values are interpolated between table points, which
+reads above the table's own curve; the slide values are chart readings.
 
 ### Wider check against Table G (27 Dec 2026)
 
 140 Table G points (Do/t 150 to 1000) from the owner's II-D Metric extracts, compared outside the repository. The table
-values stay out of the repository (owner decision R10.11); only the ranges are given. Plus means the equation reads high,
+values stay out of the repository (owner decision R10.11); only the ranges are given. Plus means the formula reads high,
 which raises Pa.
 
-| L/Do | Points | Equation vs Table G |
-|---|---|---|
-| below 0.1 | 28 | up to +58 % |
-| 0.1 to 0.3 | 25 | −0.1 % to +3.5 % |
-| 0.3 to 1 | 24 | +0.1 % to +1.0 % |
-| 1 to 5 | 25 | +0.5 % to +6.2 % |
-| 5 to 15 | 25 | +2.8 % to +15.3 % |
-| 15 to 50 | 13 | −4.1 % to +15.2 % |
+| L/Do | Points | Formula now | W–T alone, before |
+|---|---|---|---|
+| below 0.1 | 28 | −0.2 % to +0.3 % | +0.2 % to +57.8 % |
+| 0.1 to 0.3 | 25 | −0.2 % to +0.3 % | −0.1 % to +3.5 % |
+| 0.3 to 1 | 24 | −0.8 % to +0.2 % | +0.1 % to +1.0 % |
+| 1 to 5 | 25 | −4.8 % to −0.7 % | +0.5 % to +6.2 % |
+| 5 to 15 | 25 | −5.1 % to +0.1 % | +2.8 % to +15.3 % |
+| 15 to 50 | 13 | −4.1 % to +0.2 % | −4.1 % to +15.2 % |
 
-- The equation is above the table at 130 of the 140 points (median +1.1 %). The long-cylinder floor 1.1(t/Do)² never read
-  more than 0.2 % high, so the page warns only where the short-cylinder line governs.
-- For Do/t 10 to 150 there are almost no table points. Against the von Mises buckling pressure for simply supported ends
-  (hydrostatic, lowest number of lobes; Report 385 above) the equation is up to 15 % high for L/Do 1 to 15.
-- That von Mises form, with the peaks between lobe numbers bridged by a straight line on log axes, matches the same 140
-  points within −5.1 % to +0.3 %. It is a candidate to replace the equation. It is not coded, because it changes results
-  and needs the owner's yes.
+- Formula now: within −5.1 % to +0.3 %, median −0.1 %. W–T alone: −4.1 % to +57.8 %, median +1.1 %, high at 130 of 140.
+- Away from the lobe changes the von Mises value agrees with the table to its printed rounding, which is why it is trusted.
+- Below Do/t 150 only the six public values above are on file. The formula is 0 to 10 % below them, so the lower of the two
+  formulas is kept there as well.
+
+### Change in results (Do/t 4 to 1000, L/Do 0.05 to 50)
+
+No result rises. The largest drop in A, and in Pa where the pipe buckles elastically, is:
+
+| Do/t | L/Do 0.05–0.1 | 0.1–0.3 | 0.3–1 | 1–5 | 5–15 | 15–50 |
+|---|---|---|---|---|---|---|
+| 4–10 | 0 | 0 | −3 % | −11 % | 0 | 0 |
+| 10–20 | 0 | −4 % | −4 % | −12 % | 0 | 0 |
+| 20–40 | 0 | −16 % | −3 % | −13 % | −13 % | 0 |
+| 40–80 | −35 % | −21 % | −3 % | −13 % | −13 % | 0 |
+| 80–150 | −51 % | −10 % | −2 % | −11 % | −13 % | 0 |
+| 150–300 | −37 % | −4 % | −2 % | −10 % | −13 % | −12 % |
+| 300–1000 | −11 % | −1 % | −2 % | −9 % | −13 % | −13 % |
+
+Thick or short pipe yields before it buckles, so Pa falls less there. With the Annex 3-D B for A333 Gr 6 at 180 °C the drop is
+about 4 % at most below Do/t 40 and about 2 % at most for L/Do below 1 at Do/t 40 to 1000.
 
 Reference sources:
 - COMPRESS 5.x output, LIGO Vacuum Equipment Final Design Report Vol II Att. 3, Process Systems International, 1996:
@@ -128,7 +152,7 @@ The estimate is below the chart (conservative) at every asserted point. The slid
 room-temperature yield instead of yield at 500 °F, B comes out 19 % high, so the yield and tensile strength at
 design temperature must be entered (Section II-D Tables Y-1 and U).
 
-### Chart-free run on the workbook geometry (equation A + Annex 3-D B), for information
+### Chart-free run on the workbook geometry (formula A + Annex 3-D B), for information
 
 | NPS | 2 | 3 | 4 | 6 | 8 | 10 | 12 | 14 | 16 | 18 | 20 | 24 | 42 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -155,14 +179,19 @@ workbook is higher.
 - NPS 42 with the Table G value of A (0.000119) and the elastic rule gives Pa = 1.59 bar, against 2.01 bar in the
   workbook, so that column overstates Pa by about 26 %. NPS 24 the other way: 3.61 bar against 2.64 bar.
 
-## B31.3 pipe with Do/t < 10
+## Stress limit for Do/t < 10: VIII-1 or B31.3
 
-ASME B31.3 para. 304.1.3 sends external pressure design to UG-28 but is quoted as setting S for Do/t < 10 to the lesser of
-1.5 × the Table A-1 stress and 0.9 × yield at temperature, not 2 × the allowable stress
-(https://www.piping-world.com/calculation-for-straight-pipe-under-external-pressure; the Code text is not on file). This calculation keeps the
-VIII-1 rule. Entering 0.75 × the Table A-1 stress gives the B31.3 limit. With the Annex 3-D Factor B at 20 °C the choice
-matters only for strong, very thick pipe: at Do/t 3 the VIII-1 rule is 13 % higher for X52, 15 % for X60 and 4 % for
-S31803, and equal for A106 B, TP316 and P22 at Do/t 3 to 9.9.
+The user chooses the rule in "Stress limit rule for Do/t < 10":
+
+- `ASME_VIII_1_UG_28`: S = lesser of 2 × the allowable stress and 0.9 × yield. Unchanged. Left unselected, this rule applies and
+  the result carries the warning `THICK_WALL_STRESS_RULE_NOT_CHOSEN`, so earlier saved cases give the same Pa.
+- `ASME_B31_3_304_1_3`: S = lesser of 1.5 × the B31.3 Table A-1 stress and 0.9 × yield.
+
+The 1.5 × was read on a public page that quotes B31.3 304.1.3
+(https://www.piping-world.com/calculation-for-straight-pipe-under-external-pressure). The Code text is not on file, so the engineer
+has to confirm it. The full stress is entered for either rule. PR 581 told users to enter 0.75 × the stress; that advice is
+gone, and the B31.3 result warns against reducing the stress twice. A case saved with the 0.75 × stress and no rule still
+gives the B31.3 limit, because 2 × 0.75 = 1.5.
 
 ## Not covered
 

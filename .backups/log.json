@@ -1,5 +1,5 @@
 {
-  "lastId": 1854,
+  "lastId": 1865,
   "entries": [
     {
       "id": 1,
@@ -13188,6 +13188,83 @@
       "file": "tests/flange-leakage-nc3658-registry.test.mjs",
       "context": "sign-off pack wording corrections",
       "backupFile": "1854_tests_flange_leakage_nc3658_registry_test_mjs.bak"
+    },
+    {
+      "id": 1855,
+      "timestamp": "2026-12-27 15:39:05",
+      "file": "converters/engineering-calculations/pipe/external-pressure-ug28.js",
+      "context": "UG-28 Factor A, B31.3 304.1.3 stress rule, 20,000 psi bolting gate",
+      "backupFile": "1855_converters_engineering_calculations_pipe_external_pressure_ug28_js.bak"
+    },
+    {
+      "id": 1856,
+      "timestamp": "2026-12-27 15:39:05",
+      "file": "converters/engineering-calculations/adapters/pipe-external-pressure.js",
+      "context": "UG-28 Factor A, B31.3 304.1.3 stress rule, 20,000 psi bolting gate",
+      "backupFile": "1856_converters_engineering_calculations_adapters_pipe_external_pressure_js.bak"
+    },
+    {
+      "id": 1857,
+      "timestamp": "2026-12-27 15:39:05",
+      "file": "converters/engineering-calculations/pipe/EXTERNAL_PRESSURE_UG28_BASIS.md",
+      "context": "UG-28 Factor A, B31.3 304.1.3 stress rule, 20,000 psi bolting gate",
+      "backupFile": "1857_converters_engineering_calculations_pipe_EXTERNAL_PRESSURE_UG28_BASIS_md.bak"
+    },
+    {
+      "id": 1858,
+      "timestamp": "2026-12-27 15:39:05",
+      "file": "converters/engineering-calculations/flange/nc3658-3.js",
+      "context": "UG-28 Factor A, B31.3 304.1.3 stress rule, 20,000 psi bolting gate",
+      "backupFile": "1858_converters_engineering_calculations_flange_nc3658_3_js.bak"
+    },
+    {
+      "id": 1859,
+      "timestamp": "2026-12-27 15:39:06",
+      "file": "converters/engineering-calculations/adapters/flange-leakage-nc3658.js",
+      "context": "UG-28 Factor A, B31.3 304.1.3 stress rule, 20,000 psi bolting gate",
+      "backupFile": "1859_converters_engineering_calculations_adapters_flange_leakage_nc3658_js.bak"
+    },
+    {
+      "id": 1860,
+      "timestamp": "2026-12-27 15:39:06",
+      "file": "converters/engineering-calculations/flange/NC3658_3_BASIS.md",
+      "context": "UG-28 Factor A, B31.3 304.1.3 stress rule, 20,000 psi bolting gate",
+      "backupFile": "1860_converters_engineering_calculations_flange_NC3658_3_BASIS_md.bak"
+    },
+    {
+      "id": 1861,
+      "timestamp": "2026-12-27 15:39:06",
+      "file": "converters/engineering-calculations/validation/suites/external-pressure.js",
+      "context": "UG-28 Factor A, B31.3 304.1.3 stress rule, 20,000 psi bolting gate",
+      "backupFile": "1861_converters_engineering_calculations_validation_suites_external_pressure_js.bak"
+    },
+    {
+      "id": 1862,
+      "timestamp": "2026-12-27 15:39:06",
+      "file": "converters/engineering-calculations/validation/suites/flange-leakage-nc3658.js",
+      "context": "UG-28 Factor A, B31.3 304.1.3 stress rule, 20,000 psi bolting gate",
+      "backupFile": "1862_converters_engineering_calculations_validation_suites_flange_leakage_nc3658_js.bak"
+    },
+    {
+      "id": 1863,
+      "timestamp": "2026-12-27 15:39:06",
+      "file": "converters/engineering-calculations/validation/analysis-formatter.js",
+      "context": "UG-28 Factor A, B31.3 304.1.3 stress rule, 20,000 psi bolting gate",
+      "backupFile": "1863_converters_engineering_calculations_validation_analysis_formatter_js.bak"
+    },
+    {
+      "id": 1864,
+      "timestamp": "2026-12-27 15:39:06",
+      "file": "tests/pipe-external-pressure-registry.test.mjs",
+      "context": "UG-28 Factor A, B31.3 304.1.3 stress rule, 20,000 psi bolting gate",
+      "backupFile": "1864_tests_pipe_external_pressure_registry_test_mjs.bak"
+    },
+    {
+      "id": 1865,
+      "timestamp": "2026-12-27 15:39:06",
+      "file": "tests/flange-leakage-nc3658-registry.test.mjs",
+      "context": "UG-28 Factor A, B31.3 304.1.3 stress rule, 20,000 psi bolting gate",
+      "backupFile": "1865_tests_flange_leakage_nc3658_registry_test_mjs.bak"
     }
   ]
 }
