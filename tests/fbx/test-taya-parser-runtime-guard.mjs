@@ -9,9 +9,9 @@ import {
 const root = new URL('../../', import.meta.url);
 const readText = (path) => readFile(new URL(path, root), 'utf8');
 
-const [buildScript, workflow, bindingText] = await Promise.all([
+const [buildScript, qualifier, bindingText] = await Promise.all([
   readText('scripts/fbx/build-ufbx-wasm.sh'),
-  readText('.github/workflows/fbx-governed-wasm.yml'),
+  readText('scripts/fbx/qualify-taya-browser.mjs'),
   readText('Benchmarks/fbx BM/StaggedJsonBMforFBX.source-binding.json'),
 ]);
 const binding = JSON.parse(bindingText);
@@ -26,10 +26,9 @@ assert.match(buildScript, /b\.ignore_geometry=false;b\.retain_dom=false;b\.targe
   'normalized scene must own geometry without retaining a duplicate FBX DOM');
 assert.match(buildScript, /source-scene memory profile source drift/,
   'the build must fail closed if the governed source transformation drifts');
-assert.match(workflow, /workflow_dispatch:/,
-  'governed WASM qualification must support an explicit run');
-assert.match(workflow, /pull_request:[\s\S]*branches:\s*\n\s*- main/,
-  'governed WASM qualification must run for main-targeted PRs');
+assert.ok(qualifier.includes(`const EXPECTED_SHA256 = '${binding.source.sha256}'`));
+assert.ok(qualifier.includes('assert.equal(sourceInfo.size, EXPECTED_BYTES,'));
+assert.ok(qualifier.includes('assert.equal(await sha256(sourcePath), EXPECTED_SHA256,'));
 
 {
   const result = blockedResult(

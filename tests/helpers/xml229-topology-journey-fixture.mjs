@@ -2,9 +2,11 @@
 const node=(n,type,x,y,extra='')=>'<Node><NodeNumber>'+n+'</NodeNumber>'+
  '<ComponentType>'+type+'</ComponentType><Position>'+x+' '+y+' 0</Position>'+
  '<Weight>0</Weight><BoreMm>100</BoreMm><OutsideDiameter>114</OutsideDiameter>'+
- '<WallThickness>6</WallThickness>'+extra+'</Node>';
+ '<WallThickness>6</WallThickness><MaterialCode>1</MaterialCode>'+extra+'</Node>';
 export const xml229TopologyJourneyXml='<PipeStressExport><Pipe><Branch>'+
  '<Branchname>/ASIM-1836-8"-P8810021-31441C4-PP/B4</Branchname>'+
+ '<Pressure><Pressure1>10</Pressure1></Pressure><FluidDensity>1000</FluidDensity>'+
+ '<Temperature><Temperature1>85</Temperature1><Temperature3>25</Temperature3></Temperature>'+
  node(10,'PIPE',-100,0,'<Rigid>0</Rigid>')+
  node(20,'PIPE',0,0,'<Rigid>0</Rigid>')+
  node(30,'ELBO',0,0,'<Endpoint>0</Endpoint><ComponentRefNo>ELBO-1</ComponentRefNo><BendRadius>150</BendRadius>')+

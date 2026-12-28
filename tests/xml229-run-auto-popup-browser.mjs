@@ -33,7 +33,7 @@ try{
  const errors=[];page.on('pageerror',error=>errors.push(String(error)));
  // The UI uses the actual shipped button, popup, Final commit and source
  // participation modules. Only the authenticated source Worker is stubbed.
- await page.route('**/xml-cii-adapted-p4-verified-weight-panel.js',route=>
+ await page.route(url=>url.pathname.endsWith('/xml-cii-adapted-p4-verified-weight-panel.js'),route=>
   route.fulfill({contentType:'text/javascript',body:
    'export const getXml229CurrentWorkerHeldReview=()=>window.__worker;'}));
  await page.goto('http://127.0.0.1:'+server.address().port+'/test.html');
@@ -61,9 +61,11 @@ try{
   const decisions=[];
   window.__rows=rows;window.__decisions=decisions;
   window.__worker={
-   receipt:{basisId,sourceId},closed:false,
-   readCompletion:async()=>({basisId,verifiedPhysicalCount:100,
-    counts:{final:rows.filter(x=>x.finalKg!==null).length,
+   receipt:{basisId,sourceId,physicalCount:100,originalJsonSha256:'a'.repeat(64),sourceGenerationId:'source-generation'},closed:false,
+   readCompletion:async()=>({basisId,sourceId,verifiedPhysicalCount:100,verifiedFactCount:700,
+    schema:'XML229.P4.RunAdvisory.v1',engineeringFactsVerified:true,ciiReleaseAuthorized:false,
+    previewStatus:'FULL_SOURCE_FACTS_VERIFIED',originalJsonSha256:'a'.repeat(64),sourceGenerationId:'source-generation',
+    counts:{source:0,match1:0,final:rows.filter(x=>x.finalKg!==null).length,
      unresolved:rows.filter(x=>x.finalKg===null).length}}),
    readPage:async({offset,limit,filter,query})=>{
     if(filter!=='all'||query!=='')throw Error('Unexpected filter');
@@ -81,7 +83,7 @@ try{
     return {decisionRevision:'revision-'+decisions.length};
    },
   };
-  const receipt={schema:'XML229.OriginalStagedSourceReceipt.v1',sourceId};
+  const receipt={schema:'XML229.OriginalStagedSourceReceipt.v1',sourceId,sha256:'a'.repeat(64),generationId:'source-generation'};
   const stateRef={current:{activePhaseId:'preview',xml229StagedSourceReceipt:receipt,
    sourceBatch:{activeSourceId:sourceId,sources:[{
     sourceId,xml229StagedSourceReceipt:receipt}]},sourceText:'<PipeStressExport/>',

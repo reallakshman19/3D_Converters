@@ -85,6 +85,7 @@ jobs:
           FBX_SCHEMA_PYTHON: .venv-fbx-schema/bin/python
         run: |
           node tests/fbx/run-all.mjs
+          node tests/fbx/test-taya-parser-runtime-guard.mjs
           node tests/fbx/test-source-graph-v2.mjs
           node tests/fbx/test-v1-compatibility.mjs
           node tests/fbx/test-family-mapping.mjs
