@@ -770,9 +770,10 @@ const CONVERTER_DEFS = {
     label: 'UXML ↔ CII v14',
     ...UXML_CII_INPUTS,
     description: 'Export validated CAESAR neutral v14. Open CII v14, v11, and compact AVEVA PSI 4.5 (2014-format) as editable UXML. The audit records version-specific losses and exchange warnings.',
-    defaults: { ...UXML_CII_DEFAULTS, allowLossy: false },
+    defaults: { ...UXML_CII_DEFAULTS, preserveSource: true, allowLossy: false },
     fields: [
       ...UXML_CII_FIELDS,
+      { key: 'preserveSource', label: 'Include full original v14 in UXML and restore unchanged files exactly (overrides renumbering)', type: 'checkbox' },
       { key: 'allowLossy', label: 'Allow loss of v14-only extension fields on import (listed in the audit)', type: 'checkbox' },
     ],
   },

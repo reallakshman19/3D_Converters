@@ -5629,6 +5629,12 @@ async function _3DModelConv_tryBuildProjectFromOutput(output) {
   }
 
   const lowerName = name.toLowerCase();
+  if (lowerName.endsWith('.uxml')) {
+    try {
+      const { uxmlPreview } = await import('./uxml-preview.js');
+      return {ok:true, project:uxmlPreview(text,name), adapterName:'UXML axes', outputName:name};
+    } catch (error) { return {ok:false, reason:error.message}; }
+  }
   if (lowerName.endsWith('.xml')) {
     try {
       const inputXmlCiiProject = buildInputXmlCiiGeometryPreviewProject(text, name);
@@ -5729,6 +5735,7 @@ async function _3DModelConv_buildPreviewFromOutputs(outputs) {
     const nameA = _toText(a?.name).toLowerCase();
     const nameB = _toText(b?.name).toLowerCase();
     const score = (name) => {
+      if (name.endsWith('.uxml')) return -2;
       if (name.endsWith('.xml') && name.includes('inputxml_cii_geometry_preview')) return -1;
       if (name.endsWith('.json') && name.includes('managed_stage')) return 0;
       if (name.endsWith('.json')) return 1;
@@ -5742,6 +5749,7 @@ async function _3DModelConv_buildPreviewFromOutputs(outputs) {
 
   let lastReason = 'No previewable output found.';
   for (const output of prioritized) {
+    if (/\.(audit\.json|trace\.csv)$/i.test(output.name)) continue;
     const result = await _3DModelConv_tryBuildProjectFromOutput(output);
     if (result.ok) return result;
     lastReason = result.reason || lastReason;
@@ -9550,6 +9558,10 @@ export function renderModelConvertersTab(container) {
       renderOutputs(outputs);
 
       let previewOutputs = outputs;
+      if (selectedConverter === 'uxml_cii_v14' && primaryBytes && /\.uxml$/i.test(primaryFile?.name)
+          && outputs.some(o => /_restored\.cii$/i.test(o.name))) {
+        previewOutputs = [{name: primaryFile.name, text: _decodeTextUtf8(primaryBytes)}];
+      }
       if (selectedConverter === 'stagedjson_to_inputxml' && primaryFile && stagedJsonPreviewText) {
         previewOutputs = [
           {
