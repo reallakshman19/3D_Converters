@@ -39,11 +39,6 @@ jobs:
 
       - uses: actions/checkout@v4
         with:
-          # This unrelated benchmark contains a character invalid in Windows paths.
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /*
-            !/Benchmarks/XML->CII2019
           fetch-depth: 0
           ref: ${{ github.head_ref || github.ref_name }}
 

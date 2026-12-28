@@ -256,12 +256,21 @@ def _validate(model: InputModel) -> None:
             )
 
 
+def _numeric_cells(row: str, expected: int) -> list[str]:
+    # A negative E13 value can occupy the whole field, with no separator.
+    cells = row.split()
+    if len(cells) < expected and len(row.rstrip()) == PREFIX + expected * WIDTH and not row[:PREFIX].strip():
+        return [_field(row, i) for i in range(expected)]
+    return cells
+
+
 def _units(rows: Sequence[str], label: str) -> tuple[tuple[float, ...], tuple[str, ...]]:
     if len(rows) != rules.UNITS_TOTAL_LINES:
         raise MergeError(f"{label}: UNITS must contain {rules.UNITS_TOTAL_LINES} rows")
     numeric: list[float] = []
-    for row in rows[:rules.UNITS_CONSTANT_LINES]:
-        numeric.extend(_float(token, f"{label}: UNITS") for token in row.split())
+    for i, row in enumerate(rows[:rules.UNITS_CONSTANT_LINES]):
+        cells = _numeric_cells(row, 4 if i == rules.UNITS_CONSTANT_LINES - 1 else 6)
+        numeric.extend(_float(token, f"{label}: UNITS") for token in cells)
     labels = tuple(" ".join(row.split()).casefold() for row in rows[rules.UNITS_CONSTANT_LINES:])
     return tuple(numeric), labels
 
@@ -379,7 +388,7 @@ def _coords(models: Sequence[InputModel], allow_overlap: bool) -> list[str]:
     for model in models:
         rows = model.sections.get("COORDS", [])
         for row in rows[1:]:
-            tokens = row.split()
+            tokens = _numeric_cells(row, 4)
             if len(tokens) < 4:
                 raise MergeError(f"{model.label}: incomplete COORDS row")
             node = _offset_int(_integer(tokens[0], f"{model.label}: COORDS node"), model.offset, f"{model.label}: COORDS node")

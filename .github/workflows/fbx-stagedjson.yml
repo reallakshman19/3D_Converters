@@ -32,12 +32,6 @@ jobs:
           ) | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
 
       - uses: actions/checkout@v4
-        with:
-          # This unrelated benchmark contains a character invalid in Windows paths.
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /*
-            !/Benchmarks/XML->CII2019
       - name: Install pinned governed WASI SDK
         shell: pwsh
         run: |
