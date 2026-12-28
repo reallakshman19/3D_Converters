@@ -39,6 +39,7 @@ used instead. The field help names the few method constants used when blank, suc
 | M-19 | Thermowell factors and limits | `PIPE.THERMOWELL.STRESS` | `fatigueLimitMPa` (MPa), `environmentFactor`, `dampingRatio`, `strouhalNumber`, `steadyDragCoefficient`, `cyclicDragCoefficient`, `liftCoefficient`, `hf`, `haFluid`, `haSensor`, `hc`, `gsp`, `kt`, `shankPressureRatingMPa` (MPa), `tipPressureRatingMPa` (MPa) | ASME PTC 19.3 TW, licensed copy | D-16 |
 | M-20 | Shoe stiffener plate thickness, NPS 6 to 24 | CL-A1 page, All inputs | Plate thickness b (mm), with the gusset geometry | The shoe fabricator or the drawing's owner. **Fill from R50** puts the shoe web there, and now lists the stiffener as a value to enter | D-15 |
 | M-21 | Molecular weight and process data of the AIV sources | AIV page, source rows | Flow, pressures, temperature, molecular weight | Process data. Gas mixtures have no table entry | D-04 |
+| M-22 | Clamp installation basis | CL-A1 page, Design | Interface friction coefficient, minimum and maximum prescribed service pressure (MPa), installation pressure target (MPa), nut factor, bolt stress limit (MPa) | Your clamp calculation; none is built in. **Load R50 data** fills them from your own file, which stays in your browser. A check without its value is reported as not run | R10.14 |
 
 ## 2. Known issues and limits
 
@@ -101,7 +102,7 @@ Values, sources and assumptions are in `converters/engineering-calculations/supp
 
 | ID | Issue or limit | What to do | Roadmap |
 |---|---|---|---|
-| K-29 | NPS 12 with the drawing's M12 bolt: the clamp strip check in the ear fill fails. The drawing's torque is shown for reference only. | Settle the bolt with the drawing's owner (Q-02) | R10.14 |
+| K-29 | NPS 12 with the drawing's M12 bolt: the clamp strip check in the ear fill failed with the owner's installation values. The page now needs those values typed (M-22) before it runs. The drawing's torque is shown for reference only. | Settle the bolt with the drawing's owner (Q-02) | R10.14 |
 | K-30 | Shoe stiffener thickness for NPS 6 to 24 is not on shoe drawings CL-S1 and CL-S2. | Type it (M-20) | D-15 |
 | K-31 | Contact stiffness is for bare steel on steel, not the stainless foil used on SS and DSS lines. Several other fill values are trial values, marked as such on the page. | Replace trial values before relying on a check | R10.14 |
 | K-32 | Some slip checks do not fully converge. The page marks them with an amber warning. | Do not use a result with that mark | R10.13 |

@@ -10,7 +10,8 @@
  * solved by CL-A1's own solver, then by fea-core's runClA1, and is compared by
  * fea-core-shadow.mjs (the same code the page uses).
  * Cases: every R50 FEA evidence case of the seven checks (embedded report), and
- * "Fill from R50" for every historical pipe size on each check it makes ready.
+ * "Fill from R50" for every drawing size on each check it makes ready, with the
+ * pressures and friction the page asks the user to type set to STUDY_INPUTS.
  * --quick: one case per check and joint model, two sizes (for the test file).
  * --check: compares with the committed receipt and exits 1 on any difference or
  *   any case that is not IDENTICAL, PASS, NEAR_ZERO, PATH_DIFFERS, NOT_CONVERGED or refused by both.
@@ -48,9 +49,21 @@ export async function loadApp(root) {
 const block = (html, id) => html.match(new RegExp(`id="${id}">([\\s\\S]*?)</script>`))[1];
 const blankBand = () => ({ sourcePopulationPending: true, geometry: {}, installation: { mode: 'closure' }, mu: null, splits: [[{}], [{}]] });
 
+/**
+ * Invented round numbers for this corpus only. The page has no built-in pressures or
+ * friction; a user types them. These come from no calculation and recommend nothing.
+ */
+export const STUDY_INPUTS = Object.freeze({ mu: 0.35, pmin: 1.2, pmax: 2.5, pinstall: 5 });
+
+function typeStudyInputs(state) {
+  const { mu, ...pressures } = STUDY_INPUTS;
+  for (const band of state.bands) { band.mu = mu; Object.assign(band.empirical, pressures); }
+  return state;
+}
+
 function r50Design(app, db, nps) {
   const s = { schema: 'CL-A1.R02', serviceModel: 'empirical', inputPopulationMode: 'trial', assemblyBasis: 'drawing', source: {}, bands: [blankBand()], loads: {}, offset: [null, null, null], section: {}, welds: [], weldAllow: null };
-  return app.history.applyAllHistory(s, db, { nps, blankBand }).ok ? s : null;
+  return app.history.applyAllHistory(s, db, { nps, blankBand }).ok ? typeStudyInputs(s) : null;
 }
 
 /** The parity corpus: [id, check, case] through All inputs, as the page sends it. */

@@ -11072,21 +11072,21 @@
       "id": 1564,
       "timestamp": "2026-12-23 05:01:20",
       "file": "converters/engineering-calculations/supports/cl-a1/fea-master-r50.mjs",
-      "context": "R7.2 CL-A1 ear bolt force from 0014",
+      "context": "R7.2 CL-A1 ear bolt force",
       "backupFile": "1558_converters_engineering_calculations_supports_cl_a1_fea_master_r50_mjs.bak"
     },
     {
       "id": 1565,
       "timestamp": "2026-12-23 05:01:20",
       "file": "converters/engineering-calculations/supports/cl-a1/fea-master-ear.mjs",
-      "context": "R7.2 CL-A1 ear bolt force from 0014",
+      "context": "R7.2 CL-A1 ear bolt force",
       "backupFile": "1559_converters_engineering_calculations_supports_cl_a1_fea_master_ear_mjs.bak"
     },
     {
       "id": 1566,
       "timestamp": "2026-12-23 05:01:20",
       "file": "converters/engineering-calculations/supports/cl-a1/INPUT_BASIS.md",
-      "context": "R7.2 CL-A1 ear bolt force from 0014",
+      "context": "R7.2 CL-A1 ear bolt force",
       "backupFile": "1560_converters_engineering_calculations_supports_cl_a1_INPUT_BASIS_md.bak"
     },
     {
@@ -11289,35 +11289,35 @@
       "id": 1583,
       "timestamp": "2026-12-23 06:41:00",
       "file": "converters/engineering-calculations/supports/cl-a1/fea-master-ear-bolt.mjs",
-      "context": "R7.3 ear bolt from drawing -0022, force per ear from 0014 row 41 / 2",
+      "context": "R7.3 ear bolt from drawing -0022, corrected force per ear",
       "backupFile": "1583_converters_engineering_calculations_supports_cl_a1_fea_master_ear_bolt_mjs.bak"
     },
     {
       "id": 1584,
       "timestamp": "2026-12-23 06:41:00",
       "file": "converters/engineering-calculations/supports/cl-a1/fea-master-r50.mjs",
-      "context": "R7.3 ear bolt from drawing -0022, force per ear from 0014 row 41 / 2",
+      "context": "R7.3 ear bolt from drawing -0022, corrected force per ear",
       "backupFile": "1584_converters_engineering_calculations_supports_cl_a1_fea_master_r50_mjs.bak"
     },
     {
       "id": 1585,
       "timestamp": "2026-12-23 06:41:00",
       "file": "converters/engineering-calculations/supports/cl-a1/INPUT_BASIS.md",
-      "context": "R7.3 ear bolt from drawing -0022, force per ear from 0014 row 41 / 2",
+      "context": "R7.3 ear bolt from drawing -0022, corrected force per ear",
       "backupFile": "1585_converters_engineering_calculations_supports_cl_a1_INPUT_BASIS_md.bak"
     },
     {
       "id": 1586,
       "timestamp": "2026-12-23 06:41:00",
       "file": "tests/cl-a1-fea-ear-bolt.test.mjs",
-      "context": "R7.3 ear bolt from drawing -0022, force per ear from 0014 row 41 / 2",
+      "context": "R7.3 ear bolt from drawing -0022, corrected force per ear",
       "backupFile": "1586_tests_cl_a1_fea_ear_bolt_test_mjs.bak"
     },
     {
       "id": 1587,
       "timestamp": "2026-12-23 06:41:00",
       "file": "tests/cl-a1-fea-ear-fill.test.mjs",
-      "context": "R7.3 ear bolt from drawing -0022, force per ear from 0014 row 41 / 2",
+      "context": "R7.3 ear bolt from drawing -0022, corrected force per ear",
       "backupFile": "1587_tests_cl_a1_fea_ear_fill_test_mjs.bak"
     },
     {
@@ -11541,28 +11541,28 @@
       "id": 1619,
       "timestamp": "2026-12-23 09:47:35",
       "file": "converters/engineering-calculations/supports/cl-a1/fea-master-ear-bolt.mjs",
-      "context": "R7.4 bolt-limited ear force and strip stress check (0014 note B52 method)",
+      "context": "R7.4 bolt-limited ear force and strip stress check",
       "backupFile": "1619_converters_engineering_calculations_supports_cl_a1_fea_master_ear_bolt_mjs.bak"
     },
     {
       "id": 1620,
       "timestamp": "2026-12-23 09:47:36",
       "file": "converters/engineering-calculations/supports/cl-a1/fea-master-r50.mjs",
-      "context": "R7.4 bolt-limited ear force and strip stress check (0014 note B52 method)",
+      "context": "R7.4 bolt-limited ear force and strip stress check",
       "backupFile": "1620_converters_engineering_calculations_supports_cl_a1_fea_master_r50_mjs.bak"
     },
     {
       "id": 1621,
       "timestamp": "2026-12-23 09:47:36",
       "file": "converters/engineering-calculations/supports/cl-a1/INPUT_BASIS.md",
-      "context": "R7.4 bolt-limited ear force and strip stress check (0014 note B52 method)",
+      "context": "R7.4 bolt-limited ear force and strip stress check",
       "backupFile": "1621_converters_engineering_calculations_supports_cl_a1_INPUT_BASIS_md.bak"
     },
     {
       "id": 1622,
       "timestamp": "2026-12-23 09:47:36",
       "file": "tests/cl-a1-fea-ear-bolt.test.mjs",
-      "context": "R7.4 bolt-limited ear force and strip stress check (0014 note B52 method)",
+      "context": "R7.4 bolt-limited ear force and strip stress check",
       "backupFile": "1622_tests_cl_a1_fea_ear_bolt_test_mjs.bak"
     },
     {
@@ -12304,7 +12304,7 @@
       "id": 1728,
       "timestamp": "2026-12-26 04:26:50",
       "file": "converters/engineering-calculations/supports/cl-a1/linked-inputs.mjs",
-      "context": "label 0014's own bolt as comparison only (R10.14)",
+      "context": "label the calculation bolt as comparison only (R10.14)",
       "backupFile": "1728_converters_engineering_calculations_supports_cl_a1_linked_inputs_mjs.bak"
     },
     {

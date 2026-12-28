@@ -107,7 +107,7 @@ export function mountDesignPath(doc,select,{getDesign,getLibrary,getNominalSizes
   if(r.ok){select('results');const quick=doc.getElementById('quick-results');if(quick){const n=el(doc,'p',r.message);n.className='cl-a1-history-summary';quick.prepend(n);}}
   else (historySize??nominal).focus();
  });
- if(useHistory){useHistory.className='cl-a1-history-load primary';useHistory.title='Fills drawing, fit, pressure, bolts, workbook loads, shoe and weld geometry and stress limits from R50 for the chosen NPS. Values you entered are kept.';}
+ if(useHistory){useHistory.className='cl-a1-history-load primary';useHistory.title='Fills drawing, fit, workbook loads, shoe and weld geometry and stress limits for the chosen NPS. Pressures, friction, nut factor and bolt stress limit are typed by you, or filled from your own R50 file once loaded. Values you entered are kept.';}
  button(startActions,'Enter actual pipe dimensions',()=>{show('geometry');reveal(geometry());});
  const useCatalogue=button(startActions,'Select size from catalogue',()=>{
   show('geometry');
@@ -118,7 +118,7 @@ export function mountDesignPath(doc,select,{getDesign,getLibrary,getNominalSizes
  const icon=doc.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('width','17');icon.setAttribute('height','17');icon.setAttribute('aria-hidden','true');
  const path=doc.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M4 14v5h16v-5M12 3v11m-4-4 4 4 4-4');path.setAttribute('fill','none');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','1.7');icon.append(path);loadR50.prepend(icon);
  loadR50.className='cl-a1-r50-load';
- add(first,'p','R50\'s catalogue, workbook cases and FEA evidence are built into this page. Use Load R50 data only to replace them with a newer R50 file on this browser. No upload or automatic benchmark selection.').className='cl-a1-design-help';
+ add(first,'p','The clamp drawing table, published pipe sizes, structural workbook cases and most FEA evidence are built into this page. Clamp pressures, friction, nut factor and bolt stress limit are not: type them, or use Load R50 data to open your own R50 file, which also brings back its torque records. The file stays in this browser; nothing is uploaded.').className='cl-a1-design-help';
  if(useHistory){historyStatus=add(first,'p');historyStatus.id='cl-a1-history-status';historyStatus.setAttribute('role','status');historyStatus.className='cl-a1-design-help';}
  const r50Status=add(first,'p');r50Status.id='cl-a1-r50-load-status';r50Status.setAttribute('role','status');r50Status.className='cl-a1-design-help';
  if(doc.getElementById('embedded-example-case'))button(startActions,'Open worked example',()=>doc.getElementById('open-example')?.click());
@@ -165,7 +165,7 @@ export function mountDesignPath(doc,select,{getDesign,getLibrary,getNominalSizes
    for(const size of sizes)add(nominal,'option','NPS '+size).value=size;
   }
   nominal.value=s?.bands?.[Number(band.value||0)]?.nominalSizeHint??'';
-  const guide=catalogue?'Pick a historical NPS and press Use all historical data to fill every input from R50 in one step. Or set NPS and the actual OD series yourself in Geometry.':sizeState==='unavailable'?'Nominal sizes could not load. Enter actual dimensions or load a private catalogue.':sizes.length?'NPS is available by default. It does not set the actual OD or wall thickness. Enter measured dimensions, or link a catalogue.':'Loading nominal pipe sizes…';
+  const guide=catalogue?'Pick a historical NPS and press Use all historical data to fill the drawing, loads, shoe and stress limits in one step, then type the blank pressure, friction and bolt inputs. Or set NPS and the actual OD series yourself in Geometry.':sizeState==='unavailable'?'Nominal sizes could not load. Enter actual dimensions or load a private catalogue.':sizes.length?'NPS is available by default. It does not set the actual OD or wall thickness. Enter measured dimensions, or link a catalogue.':'Loading nominal pipe sizes…';
   if(startHelp.textContent!==guide)startHelp.textContent=guide;
   const position=DESIGN_INPUT_TABS.findIndex(([key])=>key===current),target=DESIGN_INPUT_TABS[position+1];
   step.textContent='Step '+(position+1)+' of '+DESIGN_INPUT_TABS.length;

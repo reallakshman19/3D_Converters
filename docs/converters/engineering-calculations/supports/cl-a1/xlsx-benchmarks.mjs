@@ -11,7 +11,8 @@ export function validateBenchmarkData(d){
  if(d?.schema!=='CL-A1.xlsx-benchmarks.v1'||!Array.isArray(d.records)||!d.records.length||!Array.isArray(d.sources))throw Error('Use the original XLSX benchmark evidence JSON.');
  if(new Set(d.records.map(r=>r.id)).size!==d.records.length||new Set(d.sources.map(s=>s.id)).size!==d.sources.length)throw Error('Duplicate benchmark identity.');
  for(const r of d.records){const s=d.sources.find(s=>s.id===r.sourceId);if(!s||!/^[a-f0-9]{64}$/i.test(s.sha256)||!['torque','structure'].includes(r.kind)||!finite(r.nps)||!r.cells)throw Error('Invalid benchmark identity or source.');}
- if(!finite(d.basis?.nutFactor)||d.basis.nutFactor<=0||!finite(d.basis?.stressCriterion)||d.basis.stressCriterion<=0||d.basis.torqueRounding!==5||d.basis.stressRounding!==10)throw Error('Historical workbook basis is missing or unsupported.');
+ // Only torque records need the historical torque basis; structural records do not use it.
+ if((d.basis||d.records.some(r=>r.kind==='torque'))&&(!finite(d.basis?.nutFactor)||d.basis.nutFactor<=0||!finite(d.basis?.stressCriterion)||d.basis.stressCriterion<=0||d.basis.torqueRounding!==5||d.basis.stressRounding!==10))throw Error('Historical workbook basis is missing or unsupported.');
  return d;
 }
 export function runWorkbookCase(d,r){
@@ -28,7 +29,7 @@ export function runWorkbookCase(d,r){
   const round=Math.ceil(t.torque/d.basis.torqueRounding)*d.basis.torqueRounding,stress=Math.ceil(1000*round/(d.basis.nutFactor*h.bolt*h.groupArea)/d.basis.stressRounding)*d.basis.stressRounding;
   out.checks=[['Maximum normal',26,p.max.normal,'N'],['Minimum normal',27,p.min.normal,'N'],['Maximum friction',31,p.max.axial,'N'],['Minimum friction',32,p.min.axial,'N'],['Installation total two-split force',41,p.installation?.totalTwoSplitForce,'N'],['Historical group force',41,t.force,'N'],['Historical group stress',42,t.stress,'MPa'],['Historical group torque',44,t.torque,'N·m'],['Rounded group torque',46,round,'N·m'],['Rounded group stress',47,stress,'MPa']].map(([l,k,a,u])=>checked(l,c(k),a,u));
   out.warnings.push('Historical worksheet group-area / group-force convention. Do not treat rounded group torque as an individual bolt tightening requirement.');
-  if(stress>d.basis.stressCriterion)out.warnings.push('Original rounded group stress exceeds historical 225 MPa screen. A numerical match does not mean acceptable design.');
+  if(stress>d.basis.stressCriterion)out.warnings.push('Original rounded group stress exceeds the historical screen. A numerical match does not mean acceptable design.');
   if(r.nps!==r.lookupNps)out.warnings.push(`Original nominal heading NPS ${r.nps}; actual lookup NPS ${r.lookupNps}. Do not substitute actual pipe geometry.`);
  }else{
   const {loadRow:L,geometryRow:G,axialRow:A,combinedRow:C,weldRow:W}=r;

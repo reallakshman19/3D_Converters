@@ -1,19 +1,37 @@
 # CL-A1 "Fill from R50" — input basis
 
-Every value that **All inputs → Fill from R50** sets beyond the R50 data, with its source.
+Every value that **All inputs → Fill from R50** sets beyond the R50 data, with its source, and the values you type.
 Code: `fea-master-sourced.mjs` (values) and `fea-master-r50.mjs` (where they are applied).
 Owner decisions are dated. The owner's project files are cited by document number, sheet and cell,
 not by link, because this repository is public.
+
+## Values you type
+
+The page has no built-in value for these six (since 28 Dec 2026). Type them on the
+**Design** tab from your own clamp calculation, or use **Load R50 data** with your own R50 file, which stays in your
+browser and fills them for the sizes it covers.
+
+| Input | Units | Where on the Design tab | Without it |
+|---|---|---|---|
+| Interface friction coefficient | none | Loads & grip | No grip result; twist slip and shift-and-twist slip wait |
+| Minimum prescribed service pressure | MPa | Loads & grip | No grip result; pipe wall, clamp ring and slip checks wait |
+| Maximum prescribed service pressure | MPa | Loads & grip | No band normal force range; the clamp strip check is reported as not run |
+| Installation pressure target | MPa | Installation | No bolt force, torque or bolt stress; no force on the clamp ear |
+| Nut factor | none | Installation, each split | No target torque; the drawing torque check is reported as not run |
+| Bolt stress limit | MPa | Installation, each split | No bolt utilization; the bolt stress check is reported as not run |
+
+A check that lacks one of these says so. It never shows a pass.
 
 ## Sourced values
 
 | Input | Value | Units | Source | Kind |
 |---|---|---|---|---|
-| Pipe wall (pipe inner radius = Rₒ − wall) | STD wall by outside diameter, 2.77 to 9.525 | mm | Torque calc workbook STD-00-000000-CX-1206-00001-0014 (A2), sheet `Pipe Sch`, column M (STD), rows 12–47 ("Tabulated Piping Wall Thicknesses", ANSI B36.10M-2004 / B36.19M-1985). Schedule chosen by the owner, 19 Dec 2026 | Direct reading |
-| Pipe wall, NPS 42 and 48 | 9.525 (0.375 in) | mm | ASME B36.10M standard weight (STD). Not in the workbook. Public table: [ASME B36.10 pipe dimensions (projectmaterials)](https://blog.projectmaterials.com/pipes/pipe-dimensions-asme-36-10-19/); official values are in ASME B36.10M itself | Published standard value |
-| Shoe web strip free length; joint plate length | 100 | mm | Shoe height E = 100 mm for every size: workbook `Clamped Shoe p1&2`!J14 and row 14; Clamp.pdf (CAL-STD-2-3417-11) p.6; torque calc PDF (CX-1206-00001-0014) pp.7–8 | Direct reading, applied as the free length |
+| Pipe outside diameter, CS/LTCS/SS/DSS | NPS ½ to 48 | mm | ASME B36.10M. Public table: [ASME B36.10 pipe dimensions (projectmaterials)](https://blog.projectmaterials.com/pipes/pipe-dimensions-asme-36-10-19/). NPS 42 is held as 1066 (the standard's 1,066.8 without its decimal, as on the clamp drawing) | Published standard value |
+| Pipe outside diameter, CuNi 90/10 | NPS ½ to 36 | mm | EEMUA 144. Public table: [Wieland offshore brochure](https://www.wieland.com/en/Media/Files/brochures/offshore.pdf). NPS 42 and 48 have no public source here, so type the radius | Published standard value |
+| Pipe wall (pipe inner radius = Rₒ − wall) | STD wall by outside diameter, 2.77 to 9.525 | mm | ASME B36.10M standard weight (STD). Schedule chosen by the owner, 19 Dec 2026. Public table: [ASME B36.10 pipe dimensions (projectmaterials)](https://blog.projectmaterials.com/pipes/pipe-dimensions-asme-36-10-19/); official values are in ASME B36.10M itself | Published standard value |
+| Shoe web strip free length; joint plate length | 100 | mm | Normal minimum shoe height, 100 mm: shoe drawings CL-S1 and CL-S2 Rev 01, Table A (below) | Direct reading, applied as the free length |
 | Shoe web depth (unchanged R50 value) | 250 / 300 / 400 | mm | Equals "MINI. SHOE LENGTH 200°" in drawing STD-00-000000-MP-4337-00001-0022 Rev 01 (2–3": 250, 4–12": 300, 14–24": 400) | Confirms R50 |
-| Normal contact (penalty) stiffness kₙ | 3,000 | N/mm³ | Measured steel-on-steel joint stiffness at CL-A1's pressures (below). Chosen by the owner, 19 Dec 2026 | Published test data |
+| Normal contact (penalty) stiffness kₙ | 3,000 | N/mm³ | Measured steel-on-steel joint stiffness at 1 to 6 MPa (below). Chosen by the owner, 19 Dec 2026 | Published test data |
 
 ### Contact stiffness basis
 
@@ -25,12 +43,13 @@ CL-A1 enters kₙ in N/mm³ (contact pressure per mm of closure). 1 MPa/µm = 1,
   Based on Parabolic Cylindrical Asperities (Materials, 2023, PMC10004469)](https://pmc.ncbi.nlm.nih.gov/articles/PMC10004469/).
 - **Power law, dry steel-on-steel, Ra 0.8 µm:** kₙ = 3.26254 MPa/µm × (p / 1 MPa)^0.604 (Huang et al., 1993,
   as given in [Wu et al., Frontiers in Mechanical Engineering, 2026](https://www.frontiersin.org/journals/mechanical-engineering/articles/10.3389/fmech.2026.2051029/full)).
-  At CL-A1's historical pressures: 0.75 MPa → 2,740 N/mm³; 1.5 MPa → 4,170 N/mm³; 3 MPa (installation) → 6,340 N/mm³.
+  For example 1 MPa → 3,260 N/mm³; 2 MPa → 4,960 N/mm³; 5 MPa → 8,620 N/mm³.
 - **Chosen value:** 3,000 N/mm³, inside both ranges at 1 to 3 MPa for as-rolled surfaces.
-- **Numerical check:** `../cl-a1-studies/contact-stiffness-study.mjs` solves the 52 "Fill from R50" slip cases at
-  kₙ = 100 to 100,000 N/mm³. From 3,000 to 10,000 N/mm³ the key result changes by a median of 0.12 %
-  (bolt seating) and 0.04 % (twist); the one shift-and-twist case that converges at both changes by 1.5 %.
-  At 3,000 N/mm³, 34 of the 52 cases converge (23 at the R50 trial value of 100).
+- **Numerical check:** `../cl-a1-studies/contact-stiffness-study.mjs` solves the 60 "Fill from R50" slip cases at
+  kₙ = 100 to 100,000 N/mm³. Pressures and friction are invented round numbers set in the study, because the page has
+  none built in. From 3,000 to 10,000 N/mm³ the key result changes by a median of 0.12 % (bolt seating), 0.05 % (twist)
+  and 1.5 % (shift and twist, 3 cases). NPS ½ and ¾ change by far more in one twist case and one shift-and-twist case,
+  so check those two sizes at more than one kₙ. At 3,000 N/mm³, 36 of the 60 cases converge (24 at the R50 trial value of 100).
 - FE software defaults are numerical, not physical, and are not used as the basis:
   [Abaqus/Standard](https://docs.software.vt.edu/abaqusv2024/English/SIMACAEITNRefMap/simaitn-c-contactconstraints.htm)
   defaults to 10 × the underlying element stiffness;
@@ -48,7 +67,7 @@ repository; the facts below are read from them and written in our own words.
   depth = root depth" therefore follows the drawings and is no longer listed as a gap. Code:
   `fea-master-sourced.mjs` (`RECTANGULAR_WEB`).
 - **Shoe height:** Table A gives a normal shoe height of 100 mm minimum (250 mm maximum for NPS 2 and 3, 300 mm for
-  NPS 4 to 48). The fill's 100 mm free web length (torque calc 0014, `Clamped Shoe p1&2` row 14) is that minimum.
+  NPS 4 to 48). The fill's 100 mm free web length is that minimum.
 - **Member M:** cut IPE220 for NPS 2 to 6, cut HE220A for NPS 8 to 16, cut HE300A for NPS 18 to 24, and a built-up
   section of 16 mm and 20 mm plates for NPS 30 to 48 (width A 450, 500, 700 and 700 mm for NPS 30, 36, 42 and 48).
   These sections are recorded here only; the fill still takes the web depth and thickness from the R50 trial.
@@ -70,48 +89,25 @@ repository; the facts below are read from them and written in our own words.
   thickness B (the ear bends through its thickness), strip width = ear root width A; perforated plate length =
   lever + D, plate width = A, plate thickness = B, hole radius = G/2 at the lever from the root, centred on the
   width as drawn in detail 1. Code: `fea-master-ear.mjs`.
-- Bolt force per ear (owner's choice of source, 23 Dec 2026; reading corrected 23 Dec 2026, R7.3): the ear fill
-  puts the force on one ear from torque calc workbook STD-00-000000-CX-1206-00001-0014, sheet `Clamped Shoe p1&2`,
-  on the ear root strip as the end transverse force Fy, with Fx = 0 and Mz = 0 (the bolt line is the strip end).
-  Row 41 = row 11 pipe OD × row 18 clamp width × row 36 clamp strip stress 3 MPa, per DN column P to AC and AF to AI.
-  Row 38 is one bolt's minor area × row 20 (the number of bolts), for example U38 = 2 × 144.12 = 288.24 mm² for
-  2 × M16, and row 42 = row 41 / row 38. So row 41 is the force carried by all the clamp's bolts together and
-  row 42 is the stress in each bolt. The clamp is split on two sides and each ear holds one side's bolts, so the
-  force on one ear = row 41 / 2 (DN150: 23,850 / 2 = 11,925 N) and the force in one bolt = row 41 / row 20.
-  (PR 530 read row 38 as one bolt's area and put the whole of row 41 on one ear, twice the force; that reading
-  is replaced here.) The value stays editable and its cell reference shows next to it.
-  Code: `fea-master-ear-bolt.mjs`.
-  - Bolt size: taken from drawing -0022 Rev 02, clamp table, column BOLTS DIA x Lg (M12 x 45 for NPS 1/2 to 12,
-    M20 x 120 for 14 to 20, M24 x 145 for 24 to 36, M30 x 145 for 42 and 48). Each passes the drawing's hole G
-    (14, 22, 26, 33 mm, about 2 to 3 mm clearance). 0014's own bolt (row 19: M16 for NPS 4 to 12, M24 for 42 and
-    48, M8 and M10 for NPS 1 and 1-1/2) does not match the drawing and is kept for comparison only.
-  - Bolt stress and bolt limit (R7.4, 23 Dec 2026): stress in one bolt = force in one bolt / one bolt's minor area
-    (ISO 724 d3 = d - 1.22687 P, coarse pitch). Torque calc 0014's criterion is 225 MPa (cell G50, note B52: 75 % of
-    proof stress; a screening criterion, not a code allowable). Where row 41 would stress the drawing bolt above
-    225 MPa, the force in each bolt is capped at 225 MPa × the minor area. This is the method 0014 itself uses for
-    DN300 (note B52: "the bolt torque is calculated based on maximum bolt stress = 225MPa ... Stress in clamp strip is
-    back-calculated to ensure that it is greater than the maximum static stress required"). The force on one ear is
-    then the capped force × the bolts per ear, and the matching torque per bolt is 0.2 × F × d (Shigley eq. 8-16, the
-    formula 0014 cites in J47).
-  - Clamp strip check: strip stress at the capped force = force on all bolts / (row 11 OD × row 18 clamp width). It
-    must be at least 0014's maximum static stress, 1.5 MPa (row 21, J24), which is the stress 0014's allowable friction
-    loads come from (rows 29 and 34). Below 1.5 MPa the clamp carries strip stress / 1.5 of those loads.
-
-    | NPS | Drawing bolt | Force per bolt at 225 MPa | Torque per bolt | Strip stress | Result |
-    | --- | --- | --- | --- | --- | --- |
-    | 10 | M12 (76.25 mm²) | 17,156 N (row 41 / 2 = 32,040 N) | 41.2 N·m | 2 × 17,156 / (267 × 80) = 1.606 MPa | PASS |
-    | 12 | M12 (76.25 mm²) | 17,156 N (row 41 / 2 = 38,868 N) | 41.2 N·m | 2 × 17,156 / (323.9 × 80) = 1.324 MPa | FAIL, 88 % of 0014's friction load |
-    | 14 | M20 (225.19 mm²) | 50,668 N (row 41 / 2 = 55,200 N) | 202.7 N·m | 2 × 50,668 / (368 × 100) = 2.754 MPa | PASS |
-
-    Every other size stays below 225 MPa with 0014's full 3 MPa strip stress. NPS 12 needs 255 MPa in an M12 (35 %
-    of the A320 L7 105 ksi minimum yield) to reach 1.5 MPa, or a bigger bolt, which the 14 mm hole does not take.
-    The drawing's own torque column (310 and 375 N·m at NPS 10 and 12) is far above the 41 N·m an M12 takes at 225 MPa
-    and is not used.
-  - NPS map: 1, 1-1/2, 2, 3, 4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 28, 32, 42 and 48 to DN 25 to 1200. Sizes with no
-    column, or with no drawing row (for example NPS 1/2, 3/4, 5, 28, 30, 32 and 36), get no force and show a message instead.
-  - The sheet's ODs are its own (DN150 = 159 mm, DN250 = 267 mm), not the B36.10M ODs CL-A1 uses elsewhere, so
-    the listed force is used as written.
-  - The superseded bolted-shoe calc 3427571 A (friction 0.5, strip stress 2.2 MPa) is not used.
+- Bolt force per ear (worked from typed values since 28 Dec 2026): the ear fill puts the force on one ear on the ear
+  root strip as the end transverse force Fy, with Fx = 0 and Mz = 0 (the bolt line is the strip end).
+  - Force on one ear = D × b × p / 2, with D the pipe outside diameter, b the clamp band width from drawing -0022 and p
+    the installation pressure target you type. D × b × p is the pull on both splits together; each split, and so the ear on
+    each side of it, carries half. Force in one bolt = that force / the fasteners in the split. This is the Design tab's
+    own formula, so the two tabs agree.
+  - Bolt size: drawing -0022 Rev 02, clamp table, column BOLTS DIA x Lg (M12 x 45 for NPS 1/2 to 12, M20 x 120 for 14 to
+    20, M24 x 145 for 24 to 36, M30 x 145 for 42 and 48). Each passes the drawing's hole G (14, 22, 26, 33 mm, about 2 to
+    3 mm clearance).
+  - Bolt limit: stress in one bolt = force in one bolt / thread minor area (ISO 724, d3 = d − 1.22687 P, coarse pitch).
+    Where that exceeds the bolt stress limit you type, the force in each bolt is capped at limit × minor area.
+    Torque per bolt = K × F × d (Shigley eq. 8-16) with the nut factor K you type.
+  - Clamp strip check: strip stress at the (capped) bolt force = force on both splits / (D × b). It must reach the maximum
+    prescribed service pressure you type; if it does not, the check fails and the page gives the share of the friction
+    load the clamp still carries. Without a typed limit or maximum pressure, the check is reported as not run.
+  - Before 28 Dec 2026 the fill used another set of outside diameters and band widths, so at some sizes the force on the
+    ear is different now, even with the same pressure typed.
+  - Sizes with no drawing row (for example NPS 5, 28 and 32) get no force and show a message instead.
+    Code: `fea-master-ear-bolt.mjs`.
 - The perforated-ear joint is a planar model in the ear plane. The bolt clamp force acts through the ear
   thickness, out of that plane, so the joint loads and the hole bearing pressure stay blank and are listed as
   the gap.

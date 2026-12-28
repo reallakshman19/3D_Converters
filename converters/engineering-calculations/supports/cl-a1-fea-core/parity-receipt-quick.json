@@ -8,94 +8,13 @@
   "entry": "adapters/cl-a1/index.js"
  },
  "corpus": "quick",
- "cases": 19,
+ "cases": 20,
  "tally": {
-  "IDENTICAL": 15,
-  "PASS": 3,
+  "PASS": 5,
+  "IDENTICAL": 14,
   "NOT_CONVERGED": 1
  },
  "rows": [
-  {
-   "id": "annulus-2",
-   "check": "annulus",
-   "clA1": {
-    "hash": "e14def1f6a46b6b0"
-   },
-   "solver": "cl-pressure",
-   "verdict": "IDENTICAL",
-   "convergence": {
-    "clA1": {
-     "converged": true,
-     "accepted": null,
-     "steps": null
-    },
-    "feaCore": {
-     "converged": true,
-     "accepted": null,
-     "steps": null
-    }
-   },
-   "values": 22669,
-   "identical": 22669,
-   "mismatches": 0,
-   "pathDifferences": 0,
-   "maxRelativeDifference": 0,
-   "listed": []
-  },
-  {
-   "id": "split-2",
-   "check": "split",
-   "clA1": {
-    "hash": "d1d5deea1afd3eaa"
-   },
-   "solver": "cl-split",
-   "verdict": "IDENTICAL",
-   "convergence": {
-    "clA1": {
-     "converged": true,
-     "accepted": null,
-     "steps": null
-    },
-    "feaCore": {
-     "converged": true,
-     "accepted": null,
-     "steps": null
-    }
-   },
-   "values": 22781,
-   "identical": 22781,
-   "mismatches": 0,
-   "pathDifferences": 0,
-   "maxRelativeDifference": 0,
-   "listed": []
-  },
-  {
-   "id": "normal-1",
-   "check": "normal",
-   "clA1": {
-    "hash": "6ed2f49cd65fa6b9"
-   },
-   "solver": "cl-normal",
-   "verdict": "IDENTICAL",
-   "convergence": {
-    "clA1": {
-     "converged": true,
-     "accepted": null,
-     "steps": null
-    },
-    "feaCore": {
-     "converged": true,
-     "accepted": null,
-     "steps": null
-    }
-   },
-   "values": 1356,
-   "identical": 1356,
-   "mismatches": 0,
-   "pathDifferences": 0,
-   "maxRelativeDifference": 0,
-   "listed": []
-  },
   {
    "id": "friction-1",
    "check": "friction",
@@ -313,6 +232,60 @@
    "listed": []
   },
   {
+   "id": "r50-fill-nps-0.5-annulus",
+   "check": "annulus",
+   "clA1": {
+    "hash": "7709c0694e118a0a"
+   },
+   "solver": "cl-pressure",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22669,
+   "identical": 22669,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-0.5-split",
+   "check": "split",
+   "clA1": {
+    "hash": "044cde8e54f8edda"
+   },
+   "solver": "cl-split",
+   "verdict": "IDENTICAL",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": null,
+     "steps": null
+    }
+   },
+   "values": 22781,
+   "identical": 22781,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 0,
+   "listed": []
+  },
+  {
    "id": "r50-fill-nps-0.5-normal",
    "check": "normal",
    "clA1": {
@@ -340,10 +313,64 @@
    "listed": []
   },
   {
+   "id": "r50-fill-nps-0.5-friction",
+   "check": "friction",
+   "clA1": {
+    "hash": "ac00cf0776b3fafe"
+   },
+   "solver": "cl-rotation",
+   "verdict": "PASS",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    }
+   },
+   "values": 5117,
+   "identical": 5099,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 1.734723475976807e-18,
+   "listed": []
+  },
+  {
+   "id": "r50-fill-nps-0.5-vector",
+   "check": "vector",
+   "clA1": {
+    "hash": "1dd7a979532738fe"
+   },
+   "solver": "cl-combined",
+   "verdict": "PASS",
+   "convergence": {
+    "clA1": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
+    }
+   },
+   "values": 6604,
+   "identical": 4732,
+   "mismatches": 0,
+   "pathDifferences": 0,
+   "maxRelativeDifference": 7.357590052463086e-11,
+   "listed": []
+  },
+  {
    "id": "r50-fill-nps-8-annulus",
    "check": "annulus",
    "clA1": {
-    "hash": "0f927fa674e86f02"
+    "hash": "430c06fddebf637f"
    },
    "solver": "cl-pressure",
    "verdict": "IDENTICAL",
@@ -370,7 +397,7 @@
    "id": "r50-fill-nps-8-split",
    "check": "split",
    "clA1": {
-    "hash": "fcb61a6329ea3c52"
+    "hash": "426fcb5757ba2121"
    },
    "solver": "cl-split",
    "verdict": "IDENTICAL",
@@ -424,7 +451,7 @@
    "id": "r50-fill-nps-8-friction",
    "check": "friction",
    "clA1": {
-    "hash": "1e8a093526c144d7"
+    "hash": "f7c0fd496c40fe51"
    },
    "solver": "cl-rotation",
    "verdict": "PASS",
@@ -441,96 +468,96 @@
     }
    },
    "values": 5117,
-   "identical": 5092,
+   "identical": 4256,
    "mismatches": 0,
    "pathDifferences": 0,
-   "maxRelativeDifference": 2.7755575615628914e-17,
+   "maxRelativeDifference": 1.0424446568983198e-10,
    "listed": []
   },
   {
    "id": "r50-fill-nps-8-vector",
    "check": "vector",
    "clA1": {
-    "hash": "39a6b479805b5d92"
+    "hash": "575cc5ee7267ac2d"
    },
    "solver": "cl-combined",
    "verdict": "NOT_CONVERGED",
    "convergence": {
     "clA1": {
      "converged": false,
-     "accepted": 2,
-     "steps": 3
-    },
-    "feaCore": {
-     "converged": false,
      "accepted": 3,
      "steps": 4
+    },
+    "feaCore": {
+     "converged": true,
+     "accepted": 6,
+     "steps": 6
     }
    },
-   "values": 1361,
-   "identical": 1360,
-   "mismatches": 30,
+   "values": 1360,
+   "identical": 1358,
+   "mismatches": 32,
    "pathDifferences": 0,
    "maxRelativeDifference": 0,
    "listed": [
     {
      "path": "steps[].rotation",
-     "clA1": 3,
-     "feaCore": 4,
+     "clA1": 4,
+     "feaCore": 6,
      "limit": "same length"
     },
     {
      "path": "steps[].axial",
-     "clA1": 3,
-     "feaCore": 4,
+     "clA1": 4,
+     "feaCore": 6,
      "limit": "same length"
     },
     {
      "path": "steps[].outer",
-     "clA1": 3,
-     "feaCore": 4,
+     "clA1": 4,
+     "feaCore": 6,
      "limit": "same length"
     },
     {
      "path": "steps[].innerCount",
-     "clA1": 3,
-     "feaCore": 4,
+     "clA1": 4,
+     "feaCore": 6,
      "limit": "same length"
     },
     {
      "path": "steps[].capResidual",
-     "clA1": 3,
-     "feaCore": 4,
+     "clA1": 4,
+     "feaCore": 6,
      "limit": "same length"
     },
     {
      "path": "steps[].residual",
-     "clA1": 2,
-     "feaCore": 3,
+     "clA1": 3,
+     "feaCore": 6,
      "limit": "same length"
     },
     {
      "path": "steps[].normal",
-     "clA1": 2,
-     "feaCore": 3,
+     "clA1": 3,
+     "feaCore": 6,
      "limit": "same length"
     },
     {
      "path": "steps[].torque",
-     "clA1": 2,
-     "feaCore": 3,
+     "clA1": 3,
+     "feaCore": 6,
      "limit": "same length"
     },
     {
      "path": "steps[].driveMoment",
-     "clA1": 2,
-     "feaCore": 3,
+     "clA1": 3,
+     "feaCore": 6,
      "limit": "same length"
     },
     {
      "path": "steps[].interfaceMomentDefect",
-     "clA1": 2,
-     "feaCore": 3,
+     "clA1": 3,
+     "feaCore": 6,
      "limit": "same length"
     }
    ]
