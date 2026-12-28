@@ -56,6 +56,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Install browser module dependencies for Node imports
+        run: npm install --no-save --package-lock=false --ignore-scripts three@0.160.1 mdb-reader@2 buffer@6 playwright-core@1.55.0
       - name: Install pinned schema validator environment
         run: |
           python3 -m venv .venv-fbx-schema

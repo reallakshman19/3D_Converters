@@ -71,9 +71,9 @@ function editRegex(value) {
 try {
   renderRegex();
   let outcome = runReport();
-  assert(outcome.gate.blocking, 'Stale authored regex must fail closed on baseline');
-  assert(outcome.gate.message.includes('28 of 28'), 'Expected initial 28/28 veto');
-  assert(runApp.querySelector('[data-action="run"]')?.disabled, 'Blocked Run button enabled');
+  assert(!outcome.gate.blocking && outcome.gate.status==='unresolved-enrichment' && outcome.gate.severity==='warning', 'Stale regex must warn on baseline');
+  assert(outcome.gate.message.includes('28 of 28'), 'Expected initial 28/28 warning');
+  assert(runApp.querySelector('[data-action="run"]')?.disabled===false, 'Unresolved enrichment must allow Run');
   assert(outcome.result.rejectedRows.length===28, 'Initial Regex Tester must reject stale regex');
   // A real DOM click selects token authority while preserving the authored regex for undo.
   clickRole(4,'Line Key');
@@ -92,21 +92,21 @@ try {
   // Rehydrate the exact persisted config, not just the in-memory editor state.
   stateRef.current.regexTesterConfig=saved;
   outcome=runReport();
-  assert(!outcome.gate.blocking,'Saved/reloaded TOKEN authority failed Run readiness');
-  // A manual regex edit switches effective method back to regex; missing capture remains a hard veto.
+  assert(outcome.gate.status==='ready','Saved/reloaded TOKEN authority failed Run readiness');
+  // A manual regex edit switches effective method back to regex; missing capture remains a review warning.
   renderRegex();
   editRegex('(NEVER)');
   assert(stateRef.current.outputRunReadinessReport===null, 'Regex edit must invalidate cached ready Run report');
   assert(stateRef.current.regexTesterConfig.formats[0].lineKey.extractMode==='REGEX','Regex edit did not take authority');
   outcome=runReport();
-  assert(outcome.gate.blocking,'Invalid authored regex bypassed Run refusal');
+  assert(!outcome.gate.blocking && outcome.gate.status==='unresolved-enrichment' && outcome.gate.severity==='warning','Invalid regex must preserve the warning');
   assert(outcome.gate.message.includes('28 UNMATCHED; 0 AMBIGUOUS'),'Wrong diagnosed failure mode');
   const detailed=JSON.parse(outcome.gate.detail);
   assert(detailed.length===20,'Run diagnostics must be bounded to first 20');
   assert(detailed[0].formatCandidates?.[0]?.reasons?.lineKey==='REGEX_NO_MATCH_OR_CAPTURE','Missing per-format Line Key cause');
   assert(runApp.textContent.includes('Branch format diagnosis (first 20 failed occurrences)'),'Rendered Run diagnosis absent');
   assert(runApp.textContent.includes('lineKey: REGEX_NO_MATCH_OR_CAPTURE'),'Rendered UI lacks exact cause');
-  assert(runApp.querySelector('[data-action="run"]')?.disabled,'Failed Run gate enabled conversion');
+  assert(runApp.querySelector('[data-action="run"]')?.disabled===false,'Warning prevented conversion');
   assert(runApp.querySelectorAll('script,img,iframe').length===0,'Diagnostics injected markup');
   renderRegex();
   editRegex('(S8811000)');

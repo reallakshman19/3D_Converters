@@ -20,7 +20,7 @@ assert.deepEqual(
     conversionStatus:'STAGEDJSON_PASS',
     outputs:[{ name:'TAY-A.staged.json', text:JSON.stringify(branches) }],
   }),
-  { branches, outputName:'TAY-A.staged.json' },
+  { branches, outputName:'TAY-A.staged.json', authority:'APPROVED_MAPPING_OUTPUT', releaseStatus:'' },
 );
 assert.equal(extractFbxStagedRun({
   conversionStatus:'SOURCE_GRAPH_JSON_PASS',

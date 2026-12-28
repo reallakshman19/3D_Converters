@@ -3,6 +3,8 @@
  * original XML/JSON user path, root/docs, and combined in-range envelope.
  * This is a diagnostic. A green legacy foreground CSV is NOT worker acceptance.
  */
+// The POS-only default resolves 25 former POS/PS matches by position.
+// No PS identifiers may leak into this mode. The 241-row evidence export is unchanged.
 import assert from 'node:assert/strict';
 import {readFile,open,mkdir,writeFile,unlink} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -23,7 +25,7 @@ const json='Benchmarks/1885Sjson/Sjson.json';
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const original=await readFile(json);
 assert.equal(sha(original),'6b2c8b01ab0ba6ec8e9e7c42eb4a719668ffd2dc4dbe4790d27cf426a1f60288');
-const expected={node:{bytes:57945,hash:'0d8bb4482ed4a9d0d116faeac5e68ce564f07b6bba2dd73dfc3676b72ec2eddc'},evidence:{bytes:50399,hash:'653485ff968bf478fa0001488432bb210a9ce6e85a901e9cc19f368f53a24809'}};
+const expected={node:{bytes:57384,hash:'d8480ab42acf447c0a90be99e978eb8bb7b60e592a5228c22482e330c4443e44'},evidence:{bytes:50399,hash:'653485ff968bf478fa0001488432bb210a9ce6e85a901e9cc19f368f53a24809'}};
 const result={schema:'LFJ226.O1.W07.DefaultRoute.v1',case:mode,route,head:process.env.EXACT_HEAD||null,
   ownerBound:{bytes:104857600,occurrences:2000000},generated:mode==='combined-optin',
   generatedIsNotSemanticGolden:true,expectedWorker:opted,steps:[],downloads:[],workers:[],

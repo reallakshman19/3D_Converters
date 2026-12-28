@@ -80,7 +80,7 @@ const auditSchema = await loadJson('../../contracts/fbx/fbx-selected-zone-packag
   ];
   for (const instance of malformedAudits) {
     assert.ok(validate(auditSchema, instance).length > 0,
-      'malformed audit must be rejected');
+      'malformed audit must be rejected at mutation '+malformedAudits.indexOf(instance));
   }
 }
 

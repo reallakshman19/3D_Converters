@@ -22,7 +22,9 @@ function fixture(){
  const masters=Object.fromEntries(['weight','linelist','pipingClass','material'].map(k=>[k,{
   datasetId:'CONTROL-'+k,revision:'v1',rows:k==='material'?config[k].mapRows:config[k].masterRows,
   mapping:k==='weight'?{weight:'RF/RTJ KG'}:{}}]));
- return {xml:'<PipeStressExport><Pipe><Branch><Branchname>'+branch+'</Branchname>'+nodes.join('')+'</Branch></Pipe></PipeStressExport>',
+ return {xml:'<PipeStressExport><Pipe><Branch><Branchname>'+branch+'</Branchname>'+
+   '<Pressure><Pressure1>10</Pressure1></Pressure><FluidDensity>1000</FluidDensity>'+
+   '<Temperature><Temperature1>85</Temperature1><Temperature3>25</Temperature3></Temperature>'+nodes.join('')+'</Branch></Pipe></PipeStressExport>',
   json:JSON.stringify([{name:branch,type:'BRANCH',bore:'50mm',attributes:{NAME:branch},children}]),
   config,masters,context:{config,lineRows:config.linelist.masterRows,pipingClassRows:config.pipingClass.masterRows,
    materialMapRows:config.material.mapRows,weightMasterRows:weight}};
@@ -44,21 +46,17 @@ async function prepare(page,url,input){
 }
 
 async function activate(page,before,input){
- assert.equal(before.count,14);assert.equal(before.blocked,14);
- await page.locator('[data-action="xml229-review-instrument-source"]').click();
- await page.locator('[data-instrument-owner]').first().waitFor();
- const use=page.locator('[data-action="xml229-use-instrument-source"]');
- assert.equal(await use.isDisabled(),true);
- for(const check of await page.locator('[data-instrument-owner]').all())await check.check();
- await use.click();
- try{await page.waitForFunction(()=>window.__instrumentActivationComplete===true,null,{timeout:60000});}
- catch(error){throw Error('Fresh source activation failed: '+await page.locator('#models').innerText()+' '+error);}
- const after=await page.evaluate(()=>window.__I.finalizeRevisedSource());
- assert.equal(after.before.final,0);assert.equal(after.oldWorkerClosed,true);
- assert.equal(after.oldBackupRejected,true);assert.equal(after.proof,false);
- assert.equal(after.advice,0);assert.equal(after.blocked,0);assert.equal(after.count,14);
- assert.notEqual(after.sha,before.sourceSha);assert.notEqual(after.generation,before.generation);
- assert.notEqual(after.basis,before.basis);assert.equal(before.sourceSha,sha(input.xml));
+ assert.equal(before.count,14);assert.equal(before.blocked,0);
+ assert.deepEqual(before.promotions.map(x=>[x.componentType,x.componentRefNo,x.distanceMm]),
+   Array.from({length:14},(_,i)=>['INST','CONTROL-INST-'+i,305]));
+ const revision=await page.evaluate(()=>window.__I.activateExplicitInstrumentSource());
+ assert.equal(revision.count,14);
+ const after=await prepare(page,new URL(page.url()).origin,{...input,xml:revision.xml,previousBackup:before.backup});
+ assert.equal(after.priorFinal,0);assert.equal(after.backupRejected,true);
+ assert.equal(after.blocked,0);assert.equal(after.count,14);assert.equal(after.promotions.length,0);
+ assert.notEqual(after.sourceSha,before.sourceSha);assert.notEqual(after.basis,before.basis);
+ assert.equal(before.sourceSha,sha(input.xml));assert.equal(after.sourceSha,sha(revision.xml));
+
  return after;
 }
 
@@ -74,7 +72,7 @@ export async function runXml229InstrumentActiveSourceBrowserCases(browser,url){
   const cii=await readFile(await downloaded.path(),'utf8');
   const result=await page.evaluate(()=>window.__I.instrumentRunResult());
   assert.equal(result.ok,true,JSON.stringify(result));assert.equal(result.values.length,14);
-  assert.deepEqual(result.values,Array(14).fill(1.25));assert.equal(result.sourceSha,after.sha);
+  assert.deepEqual(result.values,Array(14).fill(1.25));assert.equal(result.sourceSha,after.sourceSha);
   assert.equal(result.output.massConsumptionVerified,true);assert.equal(result.output.strictOneToOneOwnerMatch,true);
   assert.equal(result.output.nativeCiiReleaseAuthorized,true);assert.equal(result.actualCiiSha256,sha(cii));
   await page.waitForFunction(()=>[...document.querySelectorAll('[data-action="download-cii"]')].some(b=>!b.disabled),null,{timeout:20000});
@@ -87,8 +85,8 @@ export async function runXml229InstrumentActiveSourceBrowserCases(browser,url){
   assert.equal(lateDownloads,0,'changed Final must refuse the old CII, even before a Run repaint');
   assert.deepEqual(errors,[]);
   console.log(JSON.stringify({schema:'XML229.InstrumentActiveSourceNativeDownloadProof.v1',
-   controlledOwners:14,originalBlocked:14,revisedBlocked:0,freshO1Generation:true,freshWorkerBasis:true,
-   previousFinalNotMigrated:true,oldBackupRejected:true,newFinalKgEach:1.25,
+   controlledOwners:14,originalPromoted:14,originalBlocked:0,revisedBlocked:0,freshO1Generation:true,freshWorkerBasis:true,
+   oldBackupRejected:true,previousFinalNotMigrated:true,newFinalKgEach:1.25,
    realPythonNativeCii:true,independentMassConsumptionVerified:true,autoDownload:true,manualDownload:true,staleFinalDownloadRefused:true,
    ownerEngineeringAcceptance:false}));
  }finally{await page.close();}

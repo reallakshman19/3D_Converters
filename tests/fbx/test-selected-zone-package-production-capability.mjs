@@ -42,7 +42,7 @@ assert.doesNotMatch(supportProjection, /displayName.*RAW_TYPE|domSourceName.*RAW
 assert.match(hostEvidence, /ADMITTED_AUTO_PIPE_CLASSIFICATIONS_ONLY/);
 assert.match(hostEvidence, /nearestPipeFallbackUsed: false/);
 assert.match(hostEvidence, /restraintSubtypeEvaluated: false/);
-assert.match(hostAssociation, /DUPLICATE_CYLINDER_HOST_AUTHORITY/);
+assert.match(hostEvidence, /DUPLICATE_CYLINDER_HOST_AUTHORITY/);
 assert.match(assemblyRelations, /rootCandidate/);
 assert.doesNotMatch(assemblyRelations, /aabb|distance|proximity/i);
 assert.match(assemblyEvidence, /EXACT_FBX_OCCURRENCE_ANCESTRY_ONLY/);
@@ -56,10 +56,10 @@ assert.match(validationSupport, /SUPPORT_HOST_ASSOCIATION_BINDING/);
 assert.match(validationSupport, /SUPPORT_ASSEMBLY_BINDING/);
 assert.match(validationSupport, /supportAssemblyEvidenceDigest/);
 assert.match(exporter, /qualification PASS/);
-assert.match(exporter, /generic support assemblies proved/);
+assert.match(exporter, /supportAssemblySummaryText/);
 assert.match(exporter, /data-fbx-support-host-policy/);
 assert.match(exporter, /No nearest-pipe fallback/);
-assert.match(exporter, /Sibling candidates are not grouped/);
+assert.match(assemblyReview, /Sibling candidates are not grouped/);
 assert.doesNotMatch([analysis, liveInput, supportProjection, hostEvidence,
   hostAssociation, assemblyRelations, assemblyEvidence, builder].join('\n'),
   /Math\.random|Date\.now|localeCompare/);

@@ -24,9 +24,11 @@ assert.match(addon, /data-fbx-support-host-policy/);
 assert.match(addon, /title="\$\{POLICY_TEXT\}"/,
   'the support and assembly policy must be visible through icon hover');
 assert.match(addon, /No nearest-pipe fallback/);
-assert.match(addon, /Sibling candidates are not grouped/);
+const review = await read('tabs/model-converters/converters/fbx/support-assembly/review-model.js');
+assert.match(addon, /SUPPORT_ASSEMBLY_POLICY_TEXT,\s*\]\.join/);
+assert.match(review, /Sibling candidates are not grouped/);
 assert.match(addon, /support hosts proved/);
-assert.match(addon, /generic support assemblies proved/);
+assert.match(review, /generic support assemblies proved/);
 assert.match(addon, /button\.disabled = !latestInputs/,
   'the package control must remain disabled until live analysis inputs exist');
 assert.match(addon, /inputs \|\| latestInputs/,

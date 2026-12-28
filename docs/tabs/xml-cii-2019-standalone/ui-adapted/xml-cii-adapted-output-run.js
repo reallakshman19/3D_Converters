@@ -167,7 +167,7 @@ function renderChecklist(parent, report) {
 
 function renderFormatFailures(parent, report) {
   const authority = rows(report.checklistRows).find(item => item.id === 'branch-format-authority');
-  if (!authority?.blocking || !authority.detail) return;
+  if (!authority?.detail || authority.status === 'ready') return;
   let failures = [];
   try { failures = JSON.parse(authority.detail); } catch { return; }
   if (!Array.isArray(failures) || !failures.length) return;

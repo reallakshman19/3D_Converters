@@ -1,3 +1,4 @@
+import {tmpdir} from 'node:os';
 /**
  * TAB3-O1-R9-W15: joint Owner Option-A upper-corner qualification.
  * SYNTHETIC GENERATED 100MiB + exactly 2m original values, containing the
@@ -5,6 +6,8 @@
  * Actual default standalone root / checked-in raw docs Chromium Worker flow.
  * Does not assert all JSON shapes or a numeric Owner frame-gap SLA.
  */
+// The POS-only default resolves 25 former POS/PS matches by position.
+// No PS identifiers may leak into this mode. The 241-row evidence export is unchanged.
 import assert from 'node:assert/strict';
 import {open,readFile,mkdir,writeFile,unlink} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -19,7 +22,7 @@ const rootFile='Benchmarks/1885Sjson/Sjson.json';
 const xmlFile='Benchmarks/1885Sjson/FirstpassXML';
 const originalSha='6b2c8b01ab0ba6ec8e9e7c42eb4a719668ffd2dc4dbe4790d27cf426a1f60288';
 const protectedCsv={
-  node:{rows:216,bytes:57945,sha256:'0d8bb4482ed4a9d0d116faeac5e68ce564f07b6bba2dd73dfc3676b72ec2eddc'},
+  node:{rows:216,bytes:57384,sha256:'d8480ab42acf447c0a90be99e978eb8bb7b60e592a5228c22482e330c4443e44'},
   evidence:{rows:241,bytes:50399,sha256:'653485ff968bf478fa0001488432bb210a9ce6e85a901e9cc19f368f53a24809'}
 };
 const TARGET_BYTES=104857600,TARGET_OCC=2000000,PADS=4000;
@@ -61,7 +64,7 @@ function atPointer(doc,path){
   return v?.[key];
  },doc);
 }
-const filePath='/tmp/lfj226-o1-W15-joint-'+variant+'-'+process.pid+'.json';
+const filePath=tmpdir()+'/lfj226-o1-W15-joint-'+variant+'-'+process.pid+'.json';
 const rec={schema:'LFJ226.O1.W15.JointInclusive.v1',
   target:{bytes:TARGET_BYTES,occurrences:TARGET_OCC},
   route,variant,exactHead:head,generated:true,authenticEmbeddedPrefix:true,
@@ -217,7 +220,8 @@ try{
  rec.replacementStatus=await page.locator('[data-lfj-o1-status]').textContent();
  rec.staleExportControls=await page.locator('[data-lfj-o1-action^="export-"]').count();
  assert.equal(rec.staleExportControls,0,'replaced source must revoke old CSV');
- await page.locator('[data-action="download-node-wise-trace-csv"]').click().catch(()=>{});
+ const legacyDownload=page.locator('[data-action="download-node-wise-trace-csv"]');
+ if(await legacyDownload.isVisible() && await legacyDownload.isEnabled()) await legacyDownload.click();
  await page.waitForTimeout(400);
  assert.equal(rec.downloadEvents,before,'no stale downloaded CSV after invalid replacement');
  rec.frame=await page.evaluate(()=>({...window.__o1w15}));

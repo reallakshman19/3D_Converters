@@ -3,6 +3,8 @@
  * Test original browser workflow, no synthetic scope or NC semantic golden.
  * Source-indexed Worker path must never be made main-thread stagedJsonText.
  */
+// The POS-only default resolves 25 former POS/PS matches by position.
+// No PS identifiers may leak into this mode. The 241-row evidence export is unchanged.
 import assert from 'node:assert/strict';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -77,7 +79,7 @@ try{
  },null,{timeout:180000});
  const scopedStatus=await page.locator('[data-lfj-o1-status]').textContent();
  assert.ok(scopedStatus.startsWith('O1 matched trace source-path verified'),scopedStatus);
- const expected=[['node','0d8bb4482ed4a9d0d116faeac5e68ce564f07b6bba2dd73dfc3676b72ec2eddc',216],
+ const expected=[['node','d8480ab42acf447c0a90be99e978eb8bb7b60e592a5228c22482e330c4443e44',216],
    ['evidence','653485ff968bf478fa0001488432bb210a9ce6e85a901e9cc19f368f53a24809',241]];
  record.scopedCsv=[];
  for(const [type,expectedHash,rows] of expected){
