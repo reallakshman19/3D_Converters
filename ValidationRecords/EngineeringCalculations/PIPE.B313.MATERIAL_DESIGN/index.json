@@ -2,14 +2,14 @@
   "schema": "EngineeringValidationRecordManifest.v1",
   "calculationId": "PIPE.B313.MATERIAL_DESIGN",
   "title": "ASME B31.3 material factors and wall selection",
-  "testedRevision": "825da2ed3e933956b7d557c57643734826cd5571",
+  "testedRevision": "d98ad00e0e699d48e8a780a54189cdc14ce333cc",
   "status": "PASS",
   "summary": {
-    "cases": 8,
-    "passedCases": 8,
+    "cases": 10,
+    "passedCases": 10,
     "failedCases": 0,
-    "checks": 17,
-    "passedChecks": 17,
+    "checks": 21,
+    "passedChecks": 21,
     "byBasis": {
       "PUBLISHED": {
         "cases": 1,
@@ -17,13 +17,13 @@
         "largestRelativeDeviation": 1.8189894035458566e-16
       },
       "HAND": {
-        "cases": 3,
-        "passed": 3,
+        "cases": 4,
+        "passed": 4,
         "largestRelativeDeviation": 1.617160843376316e-16
       },
       "REFUSAL": {
-        "cases": 4,
-        "passed": 4,
+        "cases": 5,
+        "passed": 5,
         "largestRelativeDeviation": 0
       }
     },
@@ -49,7 +49,7 @@
     "covered": [
       "Material and route lookup at an exact temperature",
       "Wall thickness from the looked-up factors",
-      "Typed-in factors",
+      "Typed-in factors, in their own fields or as JSON",
       "Standard wall and schedule selection"
     ],
     "outOfScope": [
@@ -96,6 +96,15 @@
       "project": "HAND_OVERRIDE.project.json"
     },
     {
+      "caseId": "HAND_TYPED_FACTORS",
+      "label": "Same case with S, E, W and Y typed in their own fields",
+      "basis": "HAND",
+      "sourceId": "hand",
+      "status": "PASS",
+      "record": "HAND_TYPED_FACTORS.pdf",
+      "project": "HAND_TYPED_FACTORS.project.json"
+    },
+    {
       "caseId": "REFUSE_NO_MATERIAL",
       "label": "Refusal: no material given",
       "basis": "REFUSAL",
@@ -121,6 +130,15 @@
       "status": "PASS",
       "record": "REFUSE_TEMPERATURE.pdf",
       "project": "REFUSE_TEMPERATURE.project.json"
+    },
+    {
+      "caseId": "REFUSE_FACTOR_TWICE",
+      "label": "Refusal: S typed in its own field and in Factor overrides",
+      "basis": "REFUSAL",
+      "sourceId": "hand",
+      "status": "PASS",
+      "record": "REFUSE_FACTOR_TWICE.pdf",
+      "project": "REFUSE_FACTOR_TWICE.project.json"
     },
     {
       "caseId": "REFUSE_STRICT",
