@@ -5,6 +5,9 @@ import {
 import { calculateB313MaterialDesign } from '../../b313-material-factors/index.js';
 import { ownerSewyRiderFor } from '../../b313-material-factors/owner-basis-rider.js';
 import {
+  B313_TYPED_FACTOR_FIELDS, mergeTypedFactors, typedFactorErrors, typedFactorProvenance, typedFactorWarnings,
+} from './b313-typed-factors.js';
+import {
   ENGINEERING_CALCULATION_CONTRACT_VERSION,
   createEngineeringCalculationError,
 } from '../contracts.js';
@@ -211,6 +214,7 @@ function materialDefinition(deps) {
       { key: 'outsideDiameter', label: 'Outside diameter', type: 'number', required: true, quantity: 'length', canonicalUnit: 'mm', minExclusive: 0 },
       ...allowanceFields,
       negativeMillToleranceField,
+      ...B313_TYPED_FACTOR_FIELDS,
       { key: 'factorOverrides', label: 'Factor overrides', type: 'object' },
       { key: 'dn', label: 'DN', type: 'number', quantity: 'dimensionless', canonicalUnit: null, minExclusive: 0 },
       { key: 'nps', label: 'NPS', type: 'number', quantity: 'dimensionless', canonicalUnit: null, minExclusive: 0 },
@@ -224,12 +228,15 @@ function materialDefinition(deps) {
       { key: 'selectedSchedule', label: 'Selected schedule', type: 'string' },
     ],
     validateInput(input) {
+      const twice = typedFactorErrors(input);
+      if (twice.length) return { ok: false, errors: twice };
       if (input.material || input.materialId || input.materialFamily) return { ok: true, errors: [], warnings: [] };
       return { ok: false, errors: [createEngineeringCalculationError('INPUT_REQUIRED', 'A material, materialId, or materialFamily is required.', {}, 'material')] };
     },
     calculate(input, runtime) {
       const result = deps.calculateMaterialDesign({
         ...input,
+        factorOverrides: mergeTypedFactors(input),
         material: materialIdentity(input),
         designTemperature: input.designTemperature,
         temperatureUnit: 'C',
@@ -245,9 +252,10 @@ function materialDefinition(deps) {
       const wall = result.pipeWall?.selected ?? null;
       // R10.18: the rider goes with any result whose S, E, W or Y came from the owner's 2016/2018 table.
       const rider = ownerSewyRiderFor(result.materialFactors.factorSources);
+      const warnings = [...(rider ? [{ code: 'B313_OWNER_2016_2018_BASIS', message: rider }] : []), ...typedFactorWarnings(input)];
       return {
         ok: true,
-        ...(rider ? { warnings: [{ code: 'B313_OWNER_2016_2018_BASIS', message: rider }] } : {}),
+        ...(warnings.length ? { warnings } : {}),
         outputs: {
           materialId: result.materialFactors.material.materialId,
           allowableStressMPa: result.materialFactors.factors.allowableStressMPa,
@@ -263,7 +271,7 @@ function materialDefinition(deps) {
         checks: [],
         assessment: null,
         qualification,
-        provenance: { domainApi: 'calculateB313MaterialDesign', material: result.materialFactors.material, factorSources: result.materialFactors.factorSources, pipeWallSource: result.pipeWall?.source ?? null },
+        provenance: { domainApi: 'calculateB313MaterialDesign', material: result.materialFactors.material, factorSources: result.materialFactors.factorSources, pipeWallSource: result.pipeWall?.source ?? null, ...typedFactorProvenance(input) },
         evidence: { domainResult: result },
       };
     },

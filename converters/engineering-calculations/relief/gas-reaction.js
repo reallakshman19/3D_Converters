@@ -29,6 +29,12 @@ function nonNegative(value, field) {
   return number;
 }
 
+// Z is optional: blank means an ideal gas, and the result reports which one was used.
+function compressibility(value) {
+  if (value === undefined || value === null || value === '') return { compressibilityFactor: 1, compressibilityBasis: 'IDEAL_GAS' };
+  return { compressibilityFactor: positive(value, 'compressibilityFactor'), compressibilityBasis: 'ENTERED' };
+}
+
 function normalize(input) {
   const k = positive(input.specificHeatRatio, 'specificHeatRatio');
   if (!(k > 1)) fail('specificHeatRatio', 'specificHeatRatio must be greater than 1.');
@@ -42,6 +48,7 @@ function normalize(input) {
     exitAreaM2: positive(input.exitAreaM2, 'exitAreaM2'),
     closedSystemFlowAreaM2: positive(input.closedSystemFlowAreaM2, 'closedSystemFlowAreaM2'),
     dynamicLoadFactor: positive(input.dynamicLoadFactor, 'dynamicLoadFactor'),
+    ...compressibility(input.compressibilityFactor),
   });
 }
 
@@ -64,11 +71,12 @@ function openDischarge(input) {
   });
 }
 
-// Steady closed-system momentum force at the flow area, using the set-pressure gas density: W²·R·T/(Ps·A).
+// Steady closed-system momentum force at the flow area, using the set-pressure gas density
+// ρ = Ps·M/(Z·R·T): W²·Z·R·T/(M·Ps·A). The open-discharge equations above have no Z term.
 function closedSystemForce(input) {
   const setPressureAbsPa = input.setPressureGaugePa + input.atmosphericPressurePa;
   const specificGasConstant = UNIVERSAL_GAS_CONSTANT / input.molecularWeight;
-  return input.massFlowKgS ** 2 * specificGasConstant * input.temperatureK / (setPressureAbsPa * input.closedSystemFlowAreaM2);
+  return input.massFlowKgS ** 2 * input.compressibilityFactor * specificGasConstant * input.temperatureK / (setPressureAbsPa * input.closedSystemFlowAreaM2);
 }
 
 export function calculateGasReliefReaction(raw = {}) {

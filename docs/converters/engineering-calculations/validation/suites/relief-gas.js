@@ -69,6 +69,21 @@ function handCase() {
   };
 }
 
+function realGasCase() {
+  // Same case with Z = 0.85: the density rises by 1/Z, so F3 = ρ v² A falls to Z times the ideal-gas force.
+  const ideal = handCase();
+  const density = 1e6 / (0.85 * (8314.462618 / 28.97) * 300);
+  const velocity = 2 / (density * 0.001);
+  return {
+    id: 'GAS_HAND_REAL_GAS_Z', label: 'Hand case: typed Z = 0.85 in the closed-system force', basis: 'HAND', source: 'hand-closed-form',
+    request: { inputs: { ...ideal.request.inputs, compressibilityFactor: 0.85, compressibilitySource: 'Hand case' } },
+    checks: [
+      { label: 'F3 = ρ v² A with ρ = Ps·M/(Z·R·T)', unit: 'N', expected: density * velocity ** 2 * 0.001, actual: out('closedSystemForce'), tolerance: 1e-12 },
+      { label: 'Z is marked as typed in', unit: '', expected: 'ENTERED', actual: (result) => result.intermediates.compressibilityBasis },
+    ],
+  };
+}
+
 const BUILDERS = Object.freeze({ RVCALC_IMPERIAL: imperialCase, RVCALC_METRIC: metricCase, GAS_FLOW_REV_A: revACase });
 
 export const RELIEF_GAS_VALIDATION_SUITE = Object.freeze({
@@ -79,15 +94,16 @@ export const RELIEF_GAS_VALIDATION_SUITE = Object.freeze({
   sources: Object.freeze([
     { id: 'rvcalc', label: 'RVCalc -Metric.xlsx, Imperial and Metric sheets', detail: 'CRF-4-1, Extended calc2 (byte-identical to RVCalc - Revised.xlsx).' },
     { id: 'gas-flow-rev-a', label: 'Relief Valve Reaction Force Gas Flow Calculation Rev A.xls', detail: 'CRF-4-1, Enhanced stress report/extended calc, sheet RVALVE.' },
-    { id: 'hand-closed-form', label: 'Closed-form hand case', detail: 'Ideal-gas density at outlet conditions, F3 = ρ v² A.' },
+    { id: 'hand-closed-form', label: 'Closed-form hand case', detail: 'Gas density at set pressure and relieving temperature (ideal, or with a typed Z), F3 = ρ v² A.' },
   ]),
   scope: Object.freeze({
-    covered: ['F1 momentum, P2 exit pressure, F2 pressure thrust (open system)', 'F4 = DLF × F1 (user-entered DLF, no default)', 'F3 closed-system force'],
+    covered: ['F1 momentum, P2 exit pressure, F2 pressure thrust (open system)', 'F4 = DLF × F1 (user-entered DLF, no default)', 'F3 closed-system force, with an ideal gas or a typed Z'],
     outOfScope: ['Gas Flow Rev A sheet’s own F2 (a different method, not compared)', 'Two-phase or liquid flow (liquid has its own calc)', 'Discharge piping and support design'],
   }),
   toleranceNote: 'Exact API 520 forms: 1e-12. Sheet-rounded constants: 0.1 % to 0.4 % as noted on each row.',
   buildCases: (fixtures) => [
     ...fixtures.workbook.cases.filter((item) => BUILDERS[item.id]).map((item) => BUILDERS[item.id](item)),
     handCase(),
+    realGasCase(),
   ],
 });

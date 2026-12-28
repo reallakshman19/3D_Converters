@@ -54,6 +54,11 @@ function handCases() {
       num('Pressure design thickness t', 'mm', 2.446220930232558, 'pressureDesignThicknessMm'),
       { label: 'S is marked as typed in', unit: '', expected: 'CALLER_OVERRIDE', actual: (r) => r.intermediates.factorSources.S.authority },
     ], 'There is no table row at 50 C, so the typed factors are the only source.'),
+    hand('HAND_TYPED_FACTORS', 'Same case with S, E, W and Y typed in their own fields', { ...TP304_TUBE, materialId: 'DSS-A790-S31803', designTemperature: 50, designPressure: 5, outsideDiameter: 168.3, allowableStress: 170, qualityFactorE: 1, weldStrengthReductionW: 1, coefficientY: 0.4, typedFactorSource: 'Hand case' }, [
+      num('Pressure design thickness t', 'mm', 2.446220930232558, 'pressureDesignThicknessMm'),
+      { label: 'S is marked as typed in', unit: '', expected: 'CALLER_OVERRIDE', actual: (r) => r.intermediates.factorSources.S.authority },
+      { label: 'The stated source is kept', unit: '', expected: 'Hand case', actual: (r) => r.provenance.typedFactors.source },
+    ], 't = P D / (2 (S E W + P Y)) = 5 × 168.3 / (2 × (170 + 2)).'),
   ];
 }
 
@@ -65,6 +70,7 @@ function refusalCases() {
     refusal('REFUSE_NO_MATERIAL', 'Refusal: no material given', without('materialId'), 'INPUT_REQUIRED'),
     refusal('REFUSE_NO_CORROSION', 'Refusal: corrosion allowance left blank (no silent zero)', without('corrosionAllowance'), 'INPUT_REQUIRED'),
     refusal('REFUSE_TEMPERATURE', 'Refusal: 200 C has no table row (no interpolation)', { ...A106_NPS10, designTemperature: 200 }, 'B313_FACTOR_DATA_INCOMPLETE'),
+    refusal('REFUSE_FACTOR_TWICE', 'Refusal: S typed in its own field and in Factor overrides', { ...A106_NPS10, allowableStress: 138, factorOverrides: { S: 130 } }, 'TYPED_FACTOR_GIVEN_TWICE'),
     refusal('REFUSE_STRICT', 'Refusal: strict mode does not accept screening rows', { ...A106_NPS10 }, 'B313_FACTOR_DATA_INCOMPLETE', { qualificationMode: 'strict' }),
   ];
 }
@@ -79,7 +85,7 @@ export const PIPE_B313_MATERIAL_DESIGN_VALIDATION_SUITE = Object.freeze({
     { id: 'hand', label: 'Hand calculation', detail: 'The table row at the exact temperature, then t = P D / (2 (S E W + P Y)). NPS 10 walls from ASME B36.10M.' },
   ]),
   scope: Object.freeze({
-    covered: ['Material and route lookup at an exact temperature', 'Wall thickness from the looked-up factors', 'Typed-in factors', 'Standard wall and schedule selection'],
+    covered: ['Material and route lookup at an exact temperature', 'Wall thickness from the looked-up factors', 'Typed-in factors, in their own fields or as JSON', 'Standard wall and schedule selection'],
     outOfScope: [
       'The material table: S, E, W and Y are the owner\'s screening values. Only S for TP304 at room temperature is confirmed here by a published source.',
       'Temperatures between table rows (refused, not interpolated) and materials outside the six held.',
