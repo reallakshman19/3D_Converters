@@ -39,6 +39,13 @@ export function typedFactorErrors(input) {
   ));
 }
 
+/** Adds what to do next when the table has no value at this temperature. */
+export function withTypedFactorHint(result) {
+  if (result?.code !== 'B313_FACTOR_DATA_INCOMPLETE') return result;
+  const missing = (result.details?.missing ?? []).join(', ');
+  return { ...result, message: `The material table has no ${missing || 'complete set of factors'} at this temperature. Type ${missing ? 'them' : 'the factors'} in the typed S, E, W and Y fields, with their source.` };
+}
+
 /** Says which factors were typed and where they come from. */
 export function typedFactorWarnings(input) {
   const typed = typedRows(input);

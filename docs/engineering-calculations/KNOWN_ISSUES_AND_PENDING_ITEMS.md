@@ -88,7 +88,7 @@ used instead. The field help names the few method constants used when blank, suc
 | K-20 | Gas relief | Z enters the closed-system force only. The open-system and pop forces follow the API 520 equations, which have no Z. Two-phase flow is not covered. | Type Z for a real gas (M-11) | D-04 |
 | K-21 | Liquid relief | A workbook method: API 520 gives no liquid reaction force equation. Non-flashing liquid only. | Assess flashing outside the app | D-04 |
 | K-22 | Cavitation (EI T2.9) | No published worked example was found, so the benchmarks are hand cases. The vapour pressure table holds pure liquids only. | Type Pv for a mixture (M-15) | D-08 |
-| K-23 | FIT | Outside diameters between 219.1 and 273 mm are refused: the method gives no support family there. | Assess outside the app | R3 |
+| K-23 | FIT | Outside diameters of 60 to 762 mm only. Between 219.1 and 273 mm a medium or flexible support is refused, because the method gives no support family there. | Assess outside the app | R3 |
 | K-24 | AIV | The line and case result is a candidate only, even with every welded discontinuity entered. | Engineer reviews the line | R10.12 |
 | K-25 | Surge (EI T2.8) | Liquid valve closure holds for closing times up to 30 s and upstream lengths up to 100 m. | Use a transient study outside this range | D-09 |
 | K-26 | Deadleg (EI T2.6) | One operating point per run, gas lines only. EI asks for the whole range of flow, pressure, temperature and molecular weight. | Run the range | R6.3 |

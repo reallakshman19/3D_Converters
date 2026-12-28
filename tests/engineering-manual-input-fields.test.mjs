@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import { calculateEngineering, getEngineeringCalculationDefinition } from '../converters/engineering-calculations/index.js';
+import { buildCaseLedgerDetails } from '../converters/engineering-calculations/validation/analysis-formatter.js';
 
 const GAS = 'RELIEF.GAS.REACTION_FORCE';
 const MATERIAL = 'PIPE.B313.MATERIAL_DESIGN';
@@ -51,6 +52,7 @@ test('material design refuses a temperature with no table row until the factors 
   const refused = material();
   assert.equal(refused.ok, false);
   assert.equal(refused.errors[0].code, 'B313_FACTOR_DATA_INCOMPLETE');
+  assert.match(refused.errors[0].message, /no S, E, W, Y at this temperature\. Type them in the typed S, E, W and Y fields/);
   const typed = material({ allowableStress: 170, qualityFactorE: 1, weldStrengthReductionW: 1, coefficientY: 0.4, typedFactorSource: 'Project datasheet' });
   assert.equal(typed.ok, true, JSON.stringify(typed.errors));
   near(typed.outputs.pressureDesignThicknessMm, 5 * 168.3 / (2 * (170 + 5 * 0.4)));
@@ -69,6 +71,14 @@ test('one typed factor replaces the table value, is named, and the rest stay fro
   assert.match(note.message, /material table: S\./);
   assert.ok(codes(typed).includes('B313_OWNER_2016_2018_BASIS'));
   assert.deepEqual(codes(table), ['B313_OWNER_2016_2018_BASIS']);
+});
+
+test('the step table says which factors were typed', () => {
+  const how = (extra) => buildCaseLedgerDetails(MATERIAL, {}, material({ materialId: 'CS-A106-B', designTemperature: 120, ...extra }))
+    .analysisSteps.slice(0, 2).map((row) => row.formula);
+  assert.deepEqual(how({}), ['Material master at the design temperature', 'Material master for the route and temperature']);
+  assert.deepEqual(how({ allowableStress: 100 }), ['Typed by the user', 'Material master for the route and temperature']);
+  assert.deepEqual(how({ qualityFactorE: 0.85 }), ['Material master at the design temperature', 'Material master for the route and temperature; E typed by the user']);
 });
 
 test('typed stress follows its unit, and the JSON form still works alone but not twice', () => {

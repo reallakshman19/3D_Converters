@@ -5,7 +5,7 @@ import {
 import { calculateB313MaterialDesign } from '../../b313-material-factors/index.js';
 import { ownerSewyRiderFor } from '../../b313-material-factors/owner-basis-rider.js';
 import {
-  B313_TYPED_FACTOR_FIELDS, mergeTypedFactors, typedFactorErrors, typedFactorProvenance, typedFactorWarnings,
+  B313_TYPED_FACTOR_FIELDS, mergeTypedFactors, typedFactorErrors, typedFactorProvenance, typedFactorWarnings, withTypedFactorHint,
 } from './b313-typed-factors.js';
 import {
   ENGINEERING_CALCULATION_CONTRACT_VERSION,
@@ -248,7 +248,7 @@ function materialDefinition(deps) {
         qualificationMode: runtime.options.qualificationMode ?? 'strict',
       });
       const qualification = materialQualification(result);
-      if (!result?.ok) return failureFragment(result, qualification);
+      if (!result?.ok) return failureFragment(withTypedFactorHint(result), qualification);
       const wall = result.pipeWall?.selected ?? null;
       // R10.18: the rider goes with any result whose S, E, W or Y came from the owner's 2016/2018 table.
       const rider = ownerSewyRiderFor(result.materialFactors.factorSources);

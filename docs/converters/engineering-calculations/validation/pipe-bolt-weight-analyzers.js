@@ -30,14 +30,23 @@ function b313ThicknessAnalysis(kit, o = {}, i = {}) {
   ];
 }
 
-function b313MaterialAnalysis(kit, o = {}, _i = {}, d = {}) {
+// Which of the named factors the user typed (as a field or as JSON) instead of the material table.
+function typedNote(sources, symbols) {
+  const typed = symbols.filter((symbol) => sources?.[symbol]?.authority === 'CALLER_OVERRIDE');
+  if (!typed.length) return '';
+  return typed.length === symbols.length ? 'Typed by the user' : `; ${typed.join(' and ')} typed by the user`;
+}
+
+const factorBasis = (table, note) => (note.startsWith(';') ? `${table}${note}` : note || table);
+
+function b313MaterialAnalysis(kit, o = {}, i = {}, d = {}) {
   const { step, fmtVal } = kit;
   const pair = joiner(fmtVal);
   const selected = o.selectedNominalWallMm === undefined || o.selectedNominalWallMm === null ? []
     : [step('Selected wall / schedule', 'First standard wall that meets T', pair(o.selectedNominalWallMm, o.selectedSchedule), 'mm / -')];
   return [
-    step('Allowable stress S', 'Material master at the design temperature', o.allowableStressMPa, 'MPa'),
-    step('Factors E / W / Y', 'Material master for the route and temperature', pair(o.qualityFactorE, o.weldStrengthReductionW, o.coefficientY)),
+    step('Allowable stress S', factorBasis('Material master at the design temperature', typedNote(i.factorSources, ['S'])), o.allowableStressMPa, 'MPa'),
+    step('Factors E / W / Y', factorBasis('Material master for the route and temperature', typedNote(i.factorSources, ['E', 'W', 'Y'])), pair(o.qualityFactorE, o.weldStrengthReductionW, o.coefficientY)),
     ...wallSteps(kit, { ...o, totalAllowanceMm: d.calculation?.totalAllowanceMm }, d.calculation?.manufacturingTolerance),
     ...selected,
   ];
