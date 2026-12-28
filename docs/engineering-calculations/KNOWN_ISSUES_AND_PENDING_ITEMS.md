@@ -2,7 +2,7 @@
 
 Owner decision, 28 Dec 2026: reference data that is not on file is **manual input**. The user types it, with its source, and
 the work goes on without waiting for it. This page lists what is typed, what each calculation does not do, what waits for the
-engineer's signature, and the questions still open. State of the code: main `eea0749a` plus the pull request that adds this page.
+engineer's signature, and the questions still open. State of the code: main `057ecaef` (pull request 584).
 
 **How to use the IDs.** `M` manual input, `K` known issue or limit, `S` waiting for sign-off, `T` test checks, `Q` open question.
 An ID is never reused: close an entry by changing its status, not by deleting it. `D-` and `R` numbers are the roadmap's.
@@ -128,20 +128,18 @@ status changes later in a separate pull request that the owner approves.
 | S-04 | External pressure (UG-28) | A from Fig. G at any size, or by formula for Do/t of 150 or more; B from the chart | Waiting |
 | S-05 | Flange leakage (NC-3658.3) | Design and Levels A and B, where the project names the rule | Waiting |
 
-## 4. Test checks that fail on every pull request
+## 4. Test checks that used to fail on every pull request
 
-These 18 checks failed on pull requests 581 and 582 alike. They belong to the XML-CII programme, not to these calculations.
-A calculation pull request is judged on `eng-calc-test-set` and on whether any check outside this list fails.
+Closed 28 Dec 2026. These 18 checks failed on pull requests 581, 582 and 584 alike. They belong to the XML-CII programme, not to
+these calculations, and pull request 583 repaired them. Any check that fails now needs a look, whichever part of the repo it covers.
 
-| ID | Checks | What fails |
-|---|---|---|
-| T-01 | `focused-regressions`, `worker-line-list`, `c05-ledger-mirror`, `c05-current-node`, `c05-6-node-contracts`, `consumer-authority-contracts`, `persistence-status-retry`, `scale-contracts` | XML-CII source files differ from their `docs/` copies, or a file chain they expect has moved on |
-| T-02 | `c05-1-baseline`, `c05-5-4-final`, `c06-final` | They test the file scope of one earlier pull request, so any other one fails |
-| T-03 | `p0-applicable`, `p0-custody` | XML-CII B31.3 live preview row check |
-| T-04 | `independent-js-cii-mass-check (22)`, `independent-js-cii-mass-check (24)`, `native-python-source-transfer` | XML229 native mass and piping class regressions |
-| T-05 | `browser-worker-scale`, `screenshot-acceptance` | XML-CII weight worker browser check, and a cache label missing from `index.html` |
-
-A pull request that touches XML-CII files also starts further XML-CII checks that already fail on main.
+| ID | Checks | What failed | Status |
+|---|---|---|---|
+| T-01 | `focused-regressions`, `worker-line-list`, `c05-ledger-mirror`, `c05-current-node`, `c05-6-node-contracts`, `consumer-authority-contracts`, `persistence-status-retry`, `scale-contracts` | XML-CII source files differ from their `docs/` copies, or a file chain they expect has moved on | Closed by PR 583 |
+| T-02 | `c05-1-baseline`, `c05-5-4-final`, `c06-final` | They test the file scope of one earlier pull request, so any other one fails | Closed by PR 583 |
+| T-03 | `p0-applicable`, `p0-custody` | XML-CII B31.3 live preview row check | Closed by PR 583 |
+| T-04 | `independent-js-cii-mass-check (22)`, `independent-js-cii-mass-check (24)`, `native-python-source-transfer` | XML229 native mass and piping class regressions | Closed by PR 583 |
+| T-05 | `browser-worker-scale`, `screenshot-acceptance` | XML-CII weight worker browser check, and a cache label missing from `index.html` | Closed by PR 583 |
 
 ## 5. Open questions
 
