@@ -130,13 +130,14 @@ status changes later in a separate pull request that the owner approves.
 
 ## 4. Test checks that used to fail on every pull request
 
-Closed 28 Dec 2026. These 18 checks failed on pull requests 581, 582 and 584 alike. They belong to the XML-CII programme, not to
-these calculations, and pull request 583 repaired them. Any check that fails now needs a look, whichever part of the repo it covers.
+These 18 checks failed on pull requests 581, 582 and 584 alike. They belong to the XML-CII programme, not to these calculations.
+Pull request 583 repaired 17 of them on 28 Dec 2026. Only `c06-final` still fails, on any pull request that adds a work report,
+because it compares main with one old commit. Any other check that fails now needs a look, whichever part of the repo it covers.
 
 | ID | Checks | What failed | Status |
 |---|---|---|---|
 | T-01 | `focused-regressions`, `worker-line-list`, `c05-ledger-mirror`, `c05-current-node`, `c05-6-node-contracts`, `consumer-authority-contracts`, `persistence-status-retry`, `scale-contracts` | XML-CII source files differ from their `docs/` copies, or a file chain they expect has moved on | Closed by PR 583 |
-| T-02 | `c05-1-baseline`, `c05-5-4-final`, `c06-final` | They test the file scope of one earlier pull request, so any other one fails | Closed by PR 583 |
+| T-02 | `c05-1-baseline`, `c05-5-4-final`, `c06-final` | They test the file scope of one earlier pull request, so any other one fails | First two closed by PR 583. `c06-final` is open |
 | T-03 | `p0-applicable`, `p0-custody` | XML-CII B31.3 live preview row check | Closed by PR 583 |
 | T-04 | `independent-js-cii-mass-check (22)`, `independent-js-cii-mass-check (24)`, `native-python-source-transfer` | XML229 native mass and piping class regressions | Closed by PR 583 |
 | T-05 | `browser-worker-scale`, `screenshot-acceptance` | XML-CII weight worker browser check, and a cache label missing from `index.html` | Closed by PR 583 |
