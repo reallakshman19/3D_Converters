@@ -55,7 +55,9 @@ try{
  record.scopeAfter={count:await scope.count(),disabled:await scope.isDisabled(),
    options:await scope.locator('option').allTextContents(),selected:await scope.inputValue()};
  record.originalCsvControls=await page.locator('[data-lfj-o1-action^="export-"]').count();
- assert.equal(record.originalCsvControls,2);
+ assert.deepEqual(await page.locator('[data-lfj-o1-action^="export-"]').evaluateAll(
+  buttons=>buttons.map(button=>button.dataset.lfjO1Action).sort()),
+  ['export-evidence','export-node','export-sidecar']);
  assert.ok(record.workers.some(w=>w.includes('source-browser-worker.mjs'))&&
    record.workers.some(w=>w.includes('lfj-o1-resolver-domain-worker.mjs')));
  await page.waitForFunction(()=>{

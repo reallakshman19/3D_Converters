@@ -137,7 +137,9 @@ try{
  await page.locator('[data-field="staged-json-file"]').setInputFiles(originalJson);
  assert.ok((await committed()).startsWith('LFJ source index COMMITTED'));
  assert.ok((await build()).startsWith('O1 matched trace source-path verified'));
- assert.equal(await page.locator('[data-lfj-o1-action^="export-"]').count(),2);
+ assert.deepEqual(await page.locator('[data-lfj-o1-action^="export-"]').evaluateAll(
+  buttons=>buttons.map(button=>button.dataset.lfjO1Action).sort()),
+  ['export-evidence','export-node','export-sidecar']);
  await refuse(countFile,'OCCURRENCE_LIMIT','count-out-revokes-old-CSV');
  record.frame=await page.evaluate(()=>({...window.__w10}));
  record.pass=record.frame.frames>0&&record.pageErrors.length===0;

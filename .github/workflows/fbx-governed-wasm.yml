@@ -39,6 +39,11 @@ jobs:
 
       - uses: actions/checkout@v4
         with:
+          # This unrelated benchmark contains a character invalid in Windows paths.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/Benchmarks/XML->CII2019
           fetch-depth: 0
           ref: ${{ github.head_ref || github.ref_name }}
 
@@ -158,8 +163,17 @@ jobs:
           node tests/fbx/test-static-guards.mjs
           node tests/fbx/test-runtime-003-static-guards.mjs
 
-      - name: Commit qualified parser artifacts
+      - name: Check whether this PR updates parser inputs
+        id: parser
         if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git diff --name-only "$BASE"...HEAD -- third_party/ufbx > "$RUNNER_TEMP/parser-inputs"
+          if test -s "$RUNNER_TEMP/parser-inputs"; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Commit qualified parser artifacts
+        if: github.event_name == 'pull_request' && steps.parser.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
