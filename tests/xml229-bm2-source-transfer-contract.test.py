@@ -253,10 +253,11 @@ class SourceTransferRegression(unittest.TestCase):
                 "sourceType":"SUPPORT","sourceAttrs":attrs}]},
                 "_originalDtxrStampedOwners":[owner] if stamped else []}
         conflicting_mapper=cfg()
-        conflicting_mapper["supportTypeMapper"]={
-            "rows":[{"kind":"REST","aliases":["GUIDE"]}]}
+        conflicting_mapper["supportMapping"]={"version":2,"rules":[
+            {"id":"user-guide-conflict","kind":"REST","field":"DTXR",
+             "enabled":True,"priority":1,"source":"staged-json","match":"regex","pattern":"GUIDE"}]}
         with self.assertRaisesRegex(ValueError,
-                                    "NATIVE_PREFINAL_RESTRAINT_KIND_AMBIGUOUS"):
+                                    "NATIVE_PREFINAL_RESTRAINT_TYPE_KIND_CONFLICT"):
             patched._apply_staged_position_restraints(
                 make_node("GUI","6",source="generated"),
                 "",conflicting_mapper,branch)
@@ -442,11 +443,14 @@ class SourceTransferRegression(unittest.TestCase):
                     if values and float(values[0]) == 3430:
                         native_rows.append((int(float(values[1])), float(values[3])))
                 return xml_rows, native_rows
-            before_tab7, cii_before_tab7 = run("CRADLE RETAINER STYLE-314", {}, "17")
+            # NODETYPE 17 already maps to REST. Isolate the alias by omitting NODETYPE.
+            _, default_rest = run("CRADLE RETAINER STYLE-314", {}, "17")
+            self.assertIn((14, 6.0), default_rest)
+            before_tab7, cii_before_tab7 = run("CRADLE RETAINER STYLE-314", {}, "")
             from_tab7, cii_after_tab7 = run("CRADLE RETAINER STYLE-314",
                             {"supportTypeMapper": {"rows": [
                                 {"kind": "REST", "aliases": ["CRADLE RETAINER"]}]}},
-                            "17")
+                            "")
             self.assertEqual(from_tab7, [("+Y", "6.0")])
             self.assertIn((14, 6.0), cii_after_tab7)
             self.assertNotEqual(cii_before_tab7, cii_after_tab7)

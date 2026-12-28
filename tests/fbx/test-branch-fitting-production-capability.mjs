@@ -132,7 +132,7 @@ async function main() {
   });
   assert.equal(captured.status, 'MAPPED_STAGE_AVAILABLE');
   assert.equal(captured.stagedBranches[0].children[0].type, 'OLET');
-  assert.match(mappedStageStatusText(captured.status), /selected-zone OLET review/);
+  assert.match(mappedStageStatusText(captured.status), /selected-zone component evidence and complete multi-family release/);
   assert.equal(extractMappedStagedBranches({ conversionStatus: 'SOURCE_GRAPH_JSON_PASS' }).stagedBranches, null);
   const scoped = scopeMappedStagedBranches([{ type: 'BRANCH', children: [
     { type: 'OLET', attributes: { sourceOccurrenceId: 'occ:1' } },

@@ -2,7 +2,7 @@
   "schema": "InputXmlBrowserRuntimeManifest.v1",
   "runtimeVersion": "1.0.0",
   "pyodideVersion": "0.27.2",
-  "sourceRevision": "sha256:a705d8f46e7f4114f23f4702dc98100f15a04f7b886745cefe19f43c2a79f91a",
+  "sourceRevision": "sha256:fa3a7e4b810496185eef59acda57f4478bb1f8704bc253aee34c62788da08ae4",
   "assets": [
     {
       "kind": "contract",
@@ -575,8 +575,8 @@
       "kind": "runtime",
       "url": "../converters/scripts/cii_syntax_check_2019.py",
       "target": "/repo/converters/scripts/cii_syntax_check_2019.py",
-      "bytes": 43963,
-      "sha256": "c2e4cc8014da54ed1ea6a516d11d778de60d304feef181dcfe3397e031b6dc74"
+      "bytes": 43887,
+      "sha256": "30e9a19da557e6844a2980d0906fc0b708d1b2fb0867cf787cdec27ea2ff73ac"
     },
     {
       "kind": "runtime",
@@ -1472,5 +1472,5 @@
       "version": "6.14.2"
     }
   ],
-  "manifestHashSha256": "f26c50c9d02f058bb959566eae885532c20d1f3ee5e6ee4c0f5c55e59c4e4917"
+  "manifestHashSha256": "36645a96eef6ca8309ca91f364ef8f49364d50676c6c5ab5ec730bc4311f727a"
 }

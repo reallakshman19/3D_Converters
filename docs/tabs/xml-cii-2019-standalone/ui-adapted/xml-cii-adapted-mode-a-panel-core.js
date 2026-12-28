@@ -81,11 +81,11 @@ export function renderModeASourceInventory(parent, stateRef) {
   const input = parent.querySelector?.('[data-field="source-file"]');
   if (input) {
     input.multiple = true;
-    input.accept = '.xml,.XML';
-    input.title = 'Select one or more PSI116 XML files. Each file remains a separate model.';
+    input.accept = '.xml,.XML,.uxml,.UXML';
+    input.title = 'Select one or more PSI116 XML or UXML files. Each file remains a separate model.';
   }
   if (!sources.length) {
-    panel.appendChild(createElement('div', 'Choose one or more XML files above. Duplicate file content will be skipped.', 'xml-cii-phase-help'));
+    panel.appendChild(createElement('div', 'Choose one or more XML or UXML files above. Duplicate file content will be skipped.', 'xml-cii-phase-help'));
     parent.appendChild(panel);
     return;
   }

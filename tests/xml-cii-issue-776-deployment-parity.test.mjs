@@ -81,7 +81,9 @@ for (const sourcePath of [`${branchRoot}xml-cii-branch-scope.js`, ...branchScope
   assert.equal(docs, source, `branch-scope cache docs mirror drift: ${sourcePath}`);
   for (const importedFile of branchScopeCacheEdges.get(sourcePath) || []) {
     const outputCacheModules = new Set(['xml-cii-adapted-mode-a-state.js', 'xml-cii-adapted-mode-a-panel-core.js', 'xml-cii-adapted-mode-a-batch-scope-panel.js', 'xml-cii-adapted-mode-a-panel.js', 'xml-cii-workflow-ui-adapter.js', 'xml-cii-adapted-controls.js', 'xml-cii-adapted-source-mode.js', 'xml-cii-adapted-phase-panels.js', 'xml-cii-adapted-phase-panels-smart.js', 'xml-cii-adapted-phase-panels-branch-scope.js', 'xml-cii-adapted-mode-a-propagation.js', 'xml-cii-adapted-phase-panels-mode-a.js', 'xml-cii-adapted-workflow-shell-mode-a-core.js']);
-    const expectedRelease = qualifiedSuccessorEdgeReleases.get(`${sourcePath}::${importedFile}`)
+    const updated = ['xml-cii-workflow-ui-adapter.js','xml-cii-adapted-controls.js','xml-cii-adapted-source-mode.js'].includes(importedFile)
+      ? '20261113-x4-1' : /^xml-cii-adapted-(phase-panels.*|workflow-shell-mode-a-core)\.js$/.test(importedFile) ? '20261113-x5a-2' : null;
+    const expectedRelease = updated || qualifiedSuccessorEdgeReleases.get(`${sourcePath}::${importedFile}`)
       || moduleRelease(importedFile, outputCacheModules.has(importedFile) ? liveAcceptanceRelease : branchScopeRelease);
     assert.ok(source.includes(`${importedFile}?v=${expectedRelease}`),
       `branch-scope cache release edge missing: ${sourcePath} -> ${importedFile}`);
@@ -89,7 +91,7 @@ for (const sourcePath of [`${branchRoot}xml-cii-branch-scope.js`, ...branchScope
 }
 
 const qualifiedSuccessorPathReleases = new Map([
-  ['tabs/xml-cii-2019-standalone-tab.js', '20261008-p0-mode-b-parity-1'],
+  ['tabs/xml-cii-2019-standalone-tab.js', '20261113-x5a-2'],
   ['tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-regex-smart-evidence.js', '20261007-c05-6-2-consumer-authority-1'],
   ['tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-master-dataset-runtime.js', '20261007-c05-6-2-consumer-authority-1'],
   ['tabs/xml-cii-2019-standalone/workers/master-dataset-import-coordinator.js', '20261007-c05-6-2-consumer-authority-1'],
@@ -114,14 +116,15 @@ const screenshotRepairPaths = [
 ];
 for (const path of screenshotRepairPaths) {
   const source = await readFile(new URL('../' + path, import.meta.url), 'utf8');
-  const expectedRelease = qualifiedSuccessorPathReleases.get(path)
+  const expectedRelease = ['index.html','main-rhbg-fitguard.js'].includes(path) ? '20261214-pua1-r10-1' :
+    path.endsWith('easy-bulk-v6.js') ? '20261113-x5a-2' : qualifiedSuccessorPathReleases.get(path)
     || (activated.has(path) ? activation.release : (path.includes('master-dataset') || path.includes('/workers/') ? screenshotRepairRelease : liveAcceptanceRelease));
   assert.ok(source.includes(expectedRelease), `live acceptance cache chain missing ${expectedRelease}: ${path}`);
 }
 
 const standaloneTabSource = await readFile(new URL('../tabs/xml-cii-2019-standalone-tab.js', import.meta.url), 'utf8');
 assert.ok(standaloneTabSource.includes(
-  'xml-cii-adapted-workflow-shell-mode-a-easy-bulk-v6.js?v=20261008-p0-mode-b-parity-1',
+  'xml-cii-adapted-workflow-shell-mode-a-easy-bulk-v6.js?v=20261113-x5a-2',
 ), 'standalone live entrypoint must activate the corrected P0 Mode B shell');
 
 const appSource = await readFile(new URL('../core/app.js', import.meta.url), 'utf8');

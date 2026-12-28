@@ -1,10 +1,8 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import {
-  calculateUfbxBuildSourceIdentity,
-  calculateUfbxSourceIdentity,
-} from '../../scripts/fbx/qualify-ufbx-wasm.mjs';
+import {governedSourceHashes} from './governed-source-checkout.mjs';
+const checkout=await governedSourceHashes();
 import {
   observeParserEvidence,
 } from '../../tabs/model-converters/converters/fbx/parser-provenance.js';
@@ -23,10 +21,10 @@ const wasmBytes = new Uint8Array(await readFile(new URL('fbx_parser.wasm', base)
 const identity = await observeParserEvidence({ provenance, wasmBytes });
 
 assert.equal(provenance.upstreamRevision, UFBX_UPSTREAM_REVISION);
-assert.equal(provenance.sourceSha256, await calculateUfbxSourceIdentity());
-assert.equal(provenance.buildSourceSha256, await calculateUfbxBuildSourceIdentity());
+assert.equal(provenance.sourceSha256, checkout.source);
+assert.equal(provenance.buildSourceSha256, checkout.build);
 assert.equal(provenance.buildScriptSha256,
-  digest(await readFile(new URL('scripts/fbx/build-ufbx-wasm.sh', root))));
+  checkout.script);
 assert.equal(provenance.wasmSha256, digest(wasmBytes));
 assert.equal(provenance.wasmByteLength, wasmBytes.byteLength);
 assert.equal(identity.wasmSha256, provenance.wasmSha256);

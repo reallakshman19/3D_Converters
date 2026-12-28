@@ -1,4 +1,6 @@
 /** Real authored UI O1 Firstpass XML+JSON -> native indexed domain Worker -> both CSVs. */
+// The POS-only default resolves 25 former POS/PS matches by position.
+// No PS identifiers may leak into this mode. The 241-row evidence export is unchanged.
 import assert from 'node:assert/strict';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -17,7 +19,7 @@ try{
  // Exact original fixture identities, distinct from generated capacity tests.
  assert.equal(record.original.jsonSha256,'6b2c8b01ab0ba6ec8e9e7c42eb4a719668ffd2dc4dbe4790d27cf426a1f60288');
  assert.equal(record.original.xmlSha256,'feee5a5a6399207337e63bc56c8afb001fe37ab30c6a7a9283333ec60f6eea38');
- const golden={node:{rows:216,sha256:'0d8bb4482ed4a9d0d116faeac5e68ce564f07b6bba2dd73dfc3676b72ec2eddc'},
+ const golden={node:{rows:216,sha256:'d8480ab42acf447c0a90be99e978eb8bb7b60e592a5228c22482e330c4443e44'},
    evidence:{rows:241,sha256:'653485ff968bf478fa0001488432bb210a9ce6e85a901e9cc19f368f53a24809'}};
  // These output hashes are frozen Firstpass regression snapshots from the
  // prior real-UI independent run, NOT independent engineering semantic truth.

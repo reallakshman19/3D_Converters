@@ -34,10 +34,10 @@ assert.match(integration, /addEventListener\('change',[\s\S]*true\)/);
 
 assert.match(tab, /installCiiVer14MergeAddon/);
 assert.match(tab, /installCiiMergeDropdownIntegration/);
-assert.match(tab, /cii-merge-dropdown-integration\.js\?v=20260816-cii-merge-dropdown-1/);
+assert.match(tab, /cii-merge-dropdown-integration\.js\?v=20260816-cii-v11-v14-dropdown-release-4/);
 assert.match(tab, /installSafely\('cii-merge-dropdown-integration'/);
-assert.match(managed, /20260816-cii-merge-dropdown-1/);
-assert.match(index, /20260816-cii-merge-dropdown-1/);
-assert.match(shim, /20260816-cii-merge-dropdown-1/);
+assert.match(managed, /ModelConvertersTab\.js\?v=20261008-txt-tree-ux-r5-1/);
+assert.match(index, /ModelConvertersTab-fbx2-managed-reference\.js\?v=20261008-txt-tree-ux-r5-1/);
+assert.match(shim, /model-converters\/index\.js\?v=20261008-txt-tree-ux-r5-1/);
 
 console.log('CII Ver 14 merge dropdown wiring: PASS');

@@ -13,16 +13,16 @@ export async function handleXml229InstrumentNativeRequest(req,res){
  const dir=await mkdtemp(join(tmpdir(),'instrument-native-browser-'));
  try{
   const input=join(dir,'source.xml'),staged=join(dir,'source.json'),packet=join(dir,'packet.json');
-  const output=join(dir,'actual.cii'),proof=join(dir,'proof.json');
+  const enriched=join(dir,'enriched.xml'),output=join(dir,'actual.cii'),proof=join(dir,'proof.json');
   await writeFile(input,job.sourceText);await writeFile(staged,job.stagedJsonText);
   await writeFile(packet,JSON.stringify(job.xml229NativeFinalPacket));
   const args=['converters/scripts/xml_to_cii2019_runtime_custody.py',
-   '--input',input,'--output',output,'--weight-scale','10',
+   '--input',input,'--output',output,'--enriched-output',enriched,'--weight-scale','10',
    '--staged-json',staged,'--support-config-json',job.supportConfigJson,
    '--xml229-native-final-packet',packet,'--xml229-native-mass-proof',proof];
   if(job.options?.useRestraintTypeBasedOnJson===false)args.push('--no-use-restraint-type-based-on-json');
   execFileSync('python3',args,{encoding:'utf8',timeout:120000});
-  const result={ok:true,ciiText:await readFile(output,'utf8'),
+  const result={ok:true,enrichedText:await readFile(enriched,'utf8'),ciiText:await readFile(output,'utf8'),
    xml229NativeMassDiagnostic:JSON.parse(await readFile(proof,'utf8'))};
   res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify(result));
  }catch(error){

@@ -1,3 +1,5 @@
+import {keepStationIdentity} from './station-identity.js';
+import {loopVectors} from './loop-vectors.js';
 /**
  * UXML (uxml-topology-v1, piping-adapter dialect) -> PSI116 XML (<PipeStressExport>).
  *
@@ -185,14 +187,14 @@ function engineRank({ row, shared, restrained, named, end }) {
   return row.type === 'RIGID' || row.rigid === '2' ? 400 : 0;
 }
 /** The numbered rows of one branch in groups: XML->CII(2019) joins each group into one node and keeps `kept.row`. */
-export function joinedPoints(rows, shared) {
+export function joinedPoints(rows, shared, threshold = ENGINE_CONTRACT_MM) {
   const nodes = rows.filter((r) => r.numbered);
   const written = (p) => ({ x: +fmt(p.x), y: +fmt(p.y), z: +fmt(p.z) });
   const groups = [];
   nodes.forEach((row, i) => {
     const own = { row, shared: shared.has(row.number), restrained: !!row.restraints?.length, named: !!row.name, end: i === 0 || i === nodes.length - 1 };
     const group = groups[groups.length - 1];
-    if (!group || dist(written(group.kept.row.pos), written(row.pos)) > ENGINE_CONTRACT_MM) { groups.push({ rows: [row], kept: own }); return; }
+    if (!group || dist(written(group.kept.row.pos), written(row.pos)) > threshold) { groups.push({ rows: [row], kept: own }); return; }
     group.rows.push(row);
     const both = { restrained: group.kept.restrained || own.restrained, named: group.kept.named || own.named };
     group.kept = { ...(engineRank(own) > engineRank(group.kept) ? own : group.kept), ...both };
@@ -201,6 +203,9 @@ export function joinedPoints(rows, shared) {
 }
 
 export function convertUxmlToPsiXml(doc, options = {}) {
+  const retainShort = options.keepCiiStations === true && options.keepShortCiiSpans === true &&
+    doc.components.some(fromCii);
+  const threshold = retainShort ? 0 : ENGINE_CONTRACT_MM;
   const ix = indexDocument(doc);
   const diagnostics = [];
   const trace = [];
@@ -411,7 +416,7 @@ export function convertUxmlToPsiXml(doc, options = {}) {
     return [...up.keys()].filter((x) => find(x) === x).length;
   }
   const readFromCii = (doc.components || []).some(fromCii);
-  const queue = [];
+  const queue = [], outletCentres = new Map();
   const visited = new Set();
   const unmappedMaterials = new Set();
   const zeroStated = new Set();
@@ -462,7 +467,7 @@ export function convertUxmlToPsiXml(doc, options = {}) {
     const same = (a, b) => a.every((v, i) => v === b[i]);
     for (const b of branches) {
       let before = null; // the row kept for the group before this one
-      const groups = joinedPoints(b.rows, shared);
+      const groups = joinedPoints(b.rows, shared, threshold);
       groups.forEach((group, g) => {
         const first = group.rows[0]; const last = group.rows[group.rows.length - 1]; const engineRow = group.kept.row;
         const endsHere = g > 0; // an element ends on the first point (a line's first point has none)
@@ -606,7 +611,12 @@ export function convertUxmlToPsiXml(doc, options = {}) {
       const pair = runPortsOf(comp);
       if (readFromCii && port.role === 'OLET_BRANCH_OUT') {
         branchWalked.add(comp.id);
-        diag('error', 'UXML_CII_OLET_TO_OLET', `The line out of ${startLabel} ends on the branch side of olet ${comp.id}: a line between two olets (a bypass, for example) cannot be written yet.`, { uxmlId: comp.id });
+        const target = outletCentres.get(comp.id);
+        if (target && target.number !== startRow?.number) {
+          push({ type: 'BRAN', endpoint: 2, numbered: true, ...takeEnd(target.pos, target.number),
+            pos: target.pos, conn: 'BRAN', ...rowBase(comp, lastSection.od, lastSection.wall, lineProc) });
+          loopsClosed.add(comp.id);
+        } else diag('error', 'UXML_CII_OLET_TO_OLET', `The line out of ${startLabel} ends on the branch side of olet ${comp.id}: a line between two olets (a bypass, for example) cannot be written yet.`, { uxmlId: comp.id });
         break;
       }
       if (!pair || !pair.includes(port.role)) { diag('error', 'UXML_CII_RUN_PORT_UNKNOWN', `${comp.type} ${comp.id} entered by unknown port ${port.role}.`, { uxmlId: comp.id }); break; }
@@ -751,6 +761,7 @@ export function convertUxmlToPsiXml(doc, options = {}) {
             const centre = push({ type: 'OLET', endpoint: 0, numbered: true, ...takeEnd(c), pos: c, sifText: sifText(e.comp), ...endsBefore(e), ...rowBase(e.comp, sec.od, sec.wall, proc) });
             push({ type: 'OLET', endpoint: 2, numbered: false, pos: c, ...rowBase(e.comp, sec.od, sec.wall, proc) });
             trace.push({ uxmlId: e.comp.id, uxmlType: 'OLET', psiType: 'OLET', node: centre.number, position: posText(c), note: `weight not carried; header ${comp.id} at ${fmt(e.station)} mm` });
+            outletCentres.set(e.comp.id, centre);
             queue.push({ port: e.outPort?.connectsTo, centre, via: e.comp.id, branchPoint: e.branchPoint, parent: { proc, materialNumber: branch.materialNumber, ref: comp.pipelineRef } });
           }
         }
@@ -774,19 +785,27 @@ export function convertUxmlToPsiXml(doc, options = {}) {
           const b = next?.type === 'PIPE' ? portPoint(ix, runExit(next, nextPort.role)) : null;
           const uOut = b ? unit(sub(b, elbow.cp)) : null;
           if (uOut && offLine(elbow.second, elbow.cp, uOut) > COINCIDENT_MM) diag('error', 'UXML_CII_ELBOW_GEOMETRY', `Elbow ${corner.id}: EP2 is off the outgoing pipe ${next.id}.`, { uxmlId: corner.id });
-          else if (b && dist(elbow.second, elbow.cp) > dist(b, elbow.cp) + ELBOW_TOL_MM) diag('error', 'UXML_CII_ELBOW_GEOMETRY', `Elbow ${corner.id}: its outgoing tangent is longer than pipe ${next.id}.`, { uxmlId: corner.id });
+          else if (b && dist(elbow.second, elbow.cp) > dist(b, elbow.cp) + ELBOW_TOL_MM) diag(readFromCii && fromCii(corner) ? 'warning' : 'error', 'UXML_CII_ELBOW_GEOMETRY', `Elbow ${corner.id}: its outgoing tangent is longer than pipe ${next.id}.`, { uxmlId: corner.id });
         }
         if (!corner && !isOpenEnd(exitPort)) {
-          // Keep an explicit node when a source SIF sits on a joint. Other same-section joints can stay implicit.
+          // Keep an explicit node when a source SIF sits on a joint. Keep other source stations when selected.
           const nextPort = ix.ports.get(exitPort.connectsTo);
           const next = ix.components.get(nextPort?.componentId);
           const inlineSif = readFromCii && (hasInlineSif(ix.anchors.get(exitPort.anchorId)) || hasInlineSif(ix.anchors.get(nextPort?.anchorId)));
-          if (inlineSif && dist(branch.lastNumbered, pOut) > COINCIDENT_MM) {
+          if ((inlineSif || (options.keepCiiStations === true && readFromCii && fromCii(comp) && next?.type === 'PIPE' && fromCii(next))) && dist(branch.lastNumbered, pOut) > COINCIDENT_MM) {
             push({ type: 'ATTA', endpoint: 0, numbered: true, pos: pOut, ...base });
           }
           if (next?.type === 'PIPE') {
             const ns = pipeSection(next);
-            if (ns.od !== sec.od || ns.wall !== sec.wall) diag('error', 'UXML_CII_SECTION_CHANGE_AT_PIPE_JOINT', `Pipes ${comp.id} and ${next.id} differ in OD or wall with no reducer or component between them.`, { uxmlId: comp.id });
+            if (ns.od !== sec.od || ns.wall !== sec.wall) {
+              const explicit = readFromCii && fromCii(next) && fromCii(comp);
+              if (explicit && dist(branch.lastNumbered, pOut) > COINCIDENT_MM) {
+                push({ type: 'ATTA', endpoint: 0, numbered: true, pos: pOut, ...base });
+              }
+              // The neutral writer reads OD and wall from the start node.
+              if (explicit) Object.assign(branch.lastNumberedRow, { od: ns.od, wall: ns.wall });
+              diag(explicit ? 'warning' : 'error', 'UXML_CII_SECTION_CHANGE_AT_PIPE_JOINT', `Pipes ${comp.id} and ${next.id} differ in OD or wall with no reducer or component between them.`, { uxmlId: comp.id });
+            }
           }
         }
         trace.push({ uxmlId: comp.id, uxmlType: 'PIPE', psiType: '(implicit)', node: '', position: `${posText(pIn)} -> ${posText(pOut)}`, note: `OD ${sec.od ?? '?'} wall ${sec.wall ?? '?'}` });
@@ -1013,8 +1032,8 @@ export function convertUxmlToPsiXml(doc, options = {}) {
     // The engine merges nodes within ENGINE_CONTRACT_MM, so the first element ends at the first
     // numbered node beyond that distance.
     const start = b.rows.indexOf(first);
-    const merged = b.rows.slice(start + 1).filter((r) => r.numbered && dist(r.pos, first.pos) <= ENGINE_CONTRACT_MM);
-    const nextNumbered = b.rows.slice(start + 1).find((r) => r.numbered && dist(r.pos, first.pos) > ENGINE_CONTRACT_MM);
+    const merged = b.rows.slice(start + 1).filter((r) => r.numbered && dist(r.pos, first.pos) <= threshold);
+    const nextNumbered = b.rows.slice(start + 1).find((r) => r.numbered && dist(r.pos, first.pos) > threshold);
     if (!(nextNumbered && restrained.has(nextNumbered.number)) && !merged.some((r) => restrained.has(r.number))) continue;
     const at = b.rows.findIndex((r, i) => i > start && dist(r.pos, first.pos) > COINCIDENT_MM);
     const nextPoint = at > 0 ? b.rows[at] : null;
@@ -1088,11 +1107,15 @@ export function convertUxmlToPsiXml(doc, options = {}) {
   if (insulationReplaced.length) diag('warning', 'UXML_CII_INSULATION_DENSITY_REPLACED', `XML->CII(2019) writes its own insulation density (kg/m3): ${insulationReplaced.join('; ')}.`);
 
   const releaseBlocked = diagnostics.some((d) => d.severity === 'error');
-  const xmlText = writePsi(branches, { ...options, pressureFactor: pressureFactor ?? 1 });
+  const retainIds = options.keepCiiStations === true && options.keepStationIdentity === true &&
+    doc.components.some(fromCii) && doc.anchors.some(a=>a.meta?.ciiStationId);
+  if(retainIds)keepStationIdentity(doc,branches,trace,diag);
+  const xmlText = writePsi(branches, { ...options, retainIds, retainShort, pressureFactor: pressureFactor ?? 1 });
   const numbered = branches.flatMap((b) => b.rows).filter((r) => r.numbered).length;
   return {
     schema: UXML_TO_PSI_SCHEMA,
     xmlText,
+    loopVectors: options.keepLoopVectors ? loopVectors(doc,branches) : [],
     trace,
     diagnostics,
     releaseBlocked,
@@ -1197,7 +1220,7 @@ function writePsi(branches, options) {
   const project = t(options.sourceName).replace(/\.[^.]+$/, '').replace(/[^\w.-]+/g, '_') || 'uxml';
   const lines = [
     '<?xml version="1.0" encoding="utf-8"?>',
-    `<PipeStressExport xmlns="${XML_NS}">`,
+    `<PipeStressExport xmlns="${XML_NS}"${options.retainIds ? ' uxmlStationIds="true"' : ''}${options.retainShort ? ' uxmlKeepShort="true"' : ''}>`,
     tag('DateTime', t(options.dateTime) || new Date().toISOString(), ''),
     tag('Source', 'UXML -> CII', ''),
     tag('Version', '1', ''),

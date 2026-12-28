@@ -1,9 +1,12 @@
+import {tmpdir} from 'node:os';
 /**
  * TAB3-O1-W10, AIM 3DC-XML-CII v2.2.0.
  * True default-user root vs tracked docs vs GENERATED docs Chromium asset
  * graph. Explicitly NO Pages/deployed proof. Independent original SHA/CSV
  * oracle, plus real UI byte+count refusal and frame responsiveness witness.
  */
+// The POS-only default resolves 25 former POS/PS matches by position.
+// No PS identifiers may leak into this mode. The 241-row evidence export is unchanged.
 import assert from 'node:assert/strict';
 import {readFile,open,truncate,unlink,mkdir,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -16,7 +19,7 @@ const originalXml='Benchmarks/1885Sjson/FirstpassXML';
 const originalJson='Benchmarks/1885Sjson/Sjson.json';
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const expected={json:'6b2c8b01ab0ba6ec8e9e7c42eb4a719668ffd2dc4dbe4790d27cf426a1f60288',
-  node:{bytes:57945,sha256:'0d8bb4482ed4a9d0d116faeac5e68ce564f07b6bba2dd73dfc3676b72ec2eddc',rows:216},
+  node:{bytes:57384,sha256:'d8480ab42acf447c0a90be99e978eb8bb7b60e592a5228c22482e330c4443e44',rows:216},
   evidence:{bytes:50399,sha256:'653485ff968bf478fa0001488432bb210a9ce6e85a901e9cc19f368f53a24809',rows:241}};
 assert.equal(hash(await readFile(originalJson)),expected.json,'authentic original Firstpass hash');
 const record={schema:'LFJ226.O1.W10.ActualRouteAssetParity.v1',variant,route,
@@ -28,8 +31,8 @@ record.downloadEvents=0;
 const start=performance.now();
 function note(phase,detail){record.steps.push({phase,atMs:Math.round(performance.now()-start),detail});}
 async function prepareEdges(){
- byteFile='/tmp/lfj226-w10-byte-'+process.pid+'.json';
- countFile='/tmp/lfj226-w10-count-'+process.pid+'.json';
+ byteFile=tmpdir()+'/lfj226-w10-byte-'+process.pid+'.json';
+ countFile=tmpdir()+'/lfj226-w10-count-'+process.pid+'.json';
  // Admission must reject original bytes without parsing or foreground read.
  const fh=await open(byteFile,'w');await fh.close();
  await truncate(byteFile,104857601);
@@ -82,7 +85,8 @@ async function refuse(file,code,label){
  assert.equal(await page.locator('[data-lfj-o1-action^="export-"]').count(),0,
   label+' must remove prior CSV export controls');
  const previous=record.downloadEvents;
- await page.locator('[data-action="download-node-wise-trace-csv"]').click().catch(()=>{});
+ const legacyDownload=page.locator('[data-action="download-node-wise-trace-csv"]');
+ if(await legacyDownload.isVisible() && await legacyDownload.isEnabled()) await legacyDownload.click();
  await page.waitForTimeout(350);
  assert.equal(record.downloadEvents,previous,'no stale browser download after refusal');
  record.steps.push({phase:label,code,status,zeroControls:true,
@@ -137,7 +141,9 @@ try{
  await page.locator('[data-field="staged-json-file"]').setInputFiles(originalJson);
  assert.ok((await committed()).startsWith('LFJ source index COMMITTED'));
  assert.ok((await build()).startsWith('O1 matched trace source-path verified'));
- assert.equal(await page.locator('[data-lfj-o1-action^="export-"]').count(),2);
+ assert.deepEqual(await page.locator('[data-lfj-o1-action^="export-"]').evaluateAll(
+  buttons=>buttons.map(button=>button.dataset.lfjO1Action).sort()),
+  ['export-evidence','export-node','export-sidecar']);
  await refuse(countFile,'OCCURRENCE_LIMIT','count-out-revokes-old-CSV');
  record.frame=await page.evaluate(()=>({...window.__w10}));
  record.pass=record.frame.frames>0&&record.pageErrors.length===0;

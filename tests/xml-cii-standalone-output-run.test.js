@@ -106,7 +106,12 @@ function readyXmlState() {
   const ui = await import(pathToFileURL(path.join(tempRoot, 'tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-output-run.js')).href);
   const stateApi = await import(pathToFileURL(path.join(tempRoot, 'tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-state.js')).href);
 
-  const xmlReport = helper.buildStandaloneOutputRunReadiness(readyXmlState());
+  const { captureXml229XmlOnlyApproval } = await import(pathToFileURL(path.join(tempRoot, 'tabs/xml-cii-2019-standalone/integration/xml229-output-participation.mjs')).href);
+  const xmlState = readyXmlState();
+  const held = helper.buildStandaloneOutputRunReadiness(xmlState);
+  assert(held.checklistRows.some(row => row.id === 'xml229-original-json-engineering-authority' && row.blocking));
+  xmlState.xml229XmlOnlyApproval = captureXml229XmlOnlyApproval(xmlState);
+  const xmlReport = helper.buildStandaloneOutputRunReadiness(xmlState);
   assert.strictEqual(xmlReport.summary.sourceMode, 'xml');
   assert.strictEqual(xmlReport.summary.blockingCount, 0);
   assert(xmlReport.checklistRows.some((row) => row.id === 'regex'));
@@ -139,7 +144,10 @@ function readyXmlState() {
 
   const topologyBlocked = helper.buildStandaloneOutputRunReadiness({ ...readyXmlState(), options: { outputMode: 'both', analyzeTopology: true, generateTopoFix: true, topologyActionIds: [] } });
   assert(topologyBlocked.checklistRows.find((row) => row.id === 'topofix-action-ids')?.blocking);
-  const topologyReady = helper.buildStandaloneOutputRunReadiness({ ...readyXmlState(), options: topologyOptions });
+  const selected = { ...xmlState, options: topologyOptions };
+  assert(helper.buildStandaloneOutputRunReadiness(selected).checklistRows.some(row => row.id === "topofix-prefinal-review" && row.blocking));
+  selected.xml229XmlOnlyApproval = captureXml229XmlOnlyApproval(selected);
+  const topologyReady = helper.buildStandaloneOutputRunReadiness(selected);
   assert.strictEqual(topologyReady.checklistRows.filter((row) => row.id.startsWith('topo') && row.blocking).length, 0);
   assert.strictEqual(topologyReady.manifest.topology.useTopoFixForCii, true);
 

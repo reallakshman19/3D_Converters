@@ -39,5 +39,5 @@ try {
   await browser.close();
 }
 
-// Exercise persisted prefix/manual/class-fill controls with the real 41-branch source.
+// Exercise persisted prefix and source-keyed rating and mass controls with the real 41-branch source.
 await import('../tests/browser/xml-cii-weight-rating-input-e2e.mjs');

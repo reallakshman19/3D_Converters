@@ -87,7 +87,8 @@ const currentConsumerParents = new Map([
 ]);
 
 for (const path of releasePaths) {
-  const expectedRelease = activated.has(path) ? activation.release : (path.includes('master-dataset') || path.includes('/workers/') ? release : liveAcceptanceRelease);
+  const expectedRelease = path.endsWith('easy-bulk-v6.js') ? '20261113-x5a-2' : ['index.html','main-rhbg-fitguard.js'].includes(path) ? '20261214-pua1-r10-1' :
+    path==='core/app.js' ? '20261216-fea-handoff-1' : activated.has(path) ? activation.release : (path.includes('master-dataset') || path.includes('/workers/') ? release : liveAcceptanceRelease);
   const source = await read(path);
   if (path === 'tabs/xml-cii-2019-standalone-tab.js') {
     // The tab is a thin entrypoint. Its current direct shell import is newer
@@ -96,7 +97,7 @@ for (const path of releasePaths) {
     assert.match(source, /import \{ renderXmlCiiAdaptedWorkflowShell \} from '\.\/xml-cii-2019-standalone\/ui-adapted\/xml-cii-adapted-workflow-shell-mode-a-easy-bulk-v6\.js\?v=[^']+'/);
     assert.match(source, /disposeCore\?\.\(\)/, 'tab must release its active shell on unmount');
     const liveShell = await read('tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-workflow-shell-mode-a-easy-bulk-v6.js');
-    assert.ok(liveShell.includes(activation.release),
+    assert.ok(liveShell.includes('xml-cii-adapted-workflow-shell-mode-a-core.js?v=20261113-x5a-2'),
       'live shell must still load the activated shared Weight owners');
   } else if (currentConsumerParents.has(path)) {
     const importingParent = await read(currentConsumerParents.get(path));

@@ -1,3 +1,4 @@
+import { placeCiiNodes, markReviewPositions } from './cii-placement.js';
 /**
  * CII model (cii-reader.js) -> UXML document (uxml-topology-v1, piping-adapter dialect).
  *
@@ -46,11 +47,14 @@ export function convertCiiToUxml(model, options = {}) {
   // Standalone review export retains the connected element axes at unknown
   // junctions. Never synthesize a tee run or choose an arbitrary bend exit.
   const review = options.isoDrawReview === true;
+  const recover = review && options.sourceVersion === 14;
   const diag = (severity, code, message, context = {}) => diagnostics.push({
-    severity: review && ['CII_UXML_NODE_DEGREE','CII_UXML_TEE_RUN_NOT_STRAIGHT',
+    severity: recover && ['CII_HANGER_NOT_SUPPORTED', 'CII_UXML_NODE_POSITION_CONFLICT',
+      'CII_UXML_RESTRAINT_CNODE', 'CII_UXML_RESTRAINT_TYPE_NOT_MAPPED'].includes(code) ? 'warning' : review && ['CII_UXML_NODE_DEGREE','CII_UXML_TEE_RUN_NOT_STRAIGHT',
       'CII_UXML_BEND_AT_BRANCH','CII_UXML_SIF_CONFLICT','CII_UXML_SECTION_MISSING',
       'CII_UXML_BEND_ON_COMPONENT'].includes(code) ? 'warning' : severity, code, message, ...context });
-  for (const i of model.issues || []) diag(i.severity, i.code, i.message, i.element ? { element: i.element } : {});
+  for (const i of model.issues || []) diag(i.severity, i.code, recover && i.code === 'CII_HANGER_NOT_SUPPORTED'
+    ? i.message.split(';')[0] + '. Spring hanger omitted from geometry.' : i.message, i.element ? { element: i.element } : {});
   if (options.unreadableTrace) diag('warning', 'CII_UXML_TRACE_UNREADABLE', `${options.unreadableTrace} is not a stage 1 trace CSV (uxmlId, uxmlType, position); components keep CII names.`);
   const source = String(options.sourceName || 'model.cii');
   const project = source.replace(/\.[^.]+$/, '').replace(/[^\w.-]+/g, '_') || 'cii';
@@ -82,35 +86,7 @@ export function convertCiiToUxml(model, options = {}) {
   // ---- node graph and positions ----
   const at = new Map(); // node -> [{ el, end: 'from' | 'to' }]
   for (const e of els) for (const end of ['from', 'to']) { if (!at.has(e[end])) at.set(e[end], []); at.get(e[end]).push({ el: e, end }); }
-  const cii = new Map(); // node -> CII-frame position
-  const conflicts = new Set();
-  let widest = 0;
-  const clash = (node, gap) => { conflicts.add(node); widest = Math.max(widest, gap); };
-  const place = (startNode, p) => {
-    const stack = [startNode];
-    cii.set(startNode, p);
-    while (stack.length) {
-      const n = stack.pop();
-      for (const { el, end } of at.get(n) || []) {
-        const other = end === 'from' ? el.to : el.from;
-        const s = end === 'from' ? 1 : -1;
-        const q = { x: cii.get(n).x + s * el.delta[0], y: cii.get(n).y + s * el.delta[1], z: cii.get(n).z + s * el.delta[2] };
-        if (cii.has(other)) { const gap = dist(cii.get(other), q); if (gap > POS_TOL_MM) clash(other, gap); continue; }
-        cii.set(other, q); stack.push(other);
-      }
-    }
-  };
-  if (!model.coords.length) {
-    if (els.length) { diag('warning', 'CII_UXML_COORDS_MISSING', `The file has no COORDS; node ${els[0].from} is placed at the origin.`); place(els[0].from, { x: 0, y: 0, z: 0 }); }
-  }
-  for (const c of model.coords) {
-    if (!at.has(c.node)) { diag('error', 'CII_UXML_COORDS_NODE_UNKNOWN', `COORDS names node ${c.node}, which no element uses.`); continue; }
-    if (cii.has(c.node)) { const gap = dist(cii.get(c.node), c); if (gap > POS_TOL_MM) clash(c.node, gap); continue; }
-    place(c.node, { x: c.x, y: c.y, z: c.z });
-  }
-  if (conflicts.size) diag('error', 'CII_UXML_NODE_POSITION_CONFLICT', `Node(s) ${[...conflicts].slice(0, 8).join(', ')} are reached at two positions up to ${fmt(widest)} mm apart (at most ${POS_TOL_MM} mm is read): a loop that does not close, or COORDS that disagree with the element lengths.`);
-  const unplaced = [...at.keys()].filter((n) => !cii.has(n));
-  if (unplaced.length) diag('error', 'CII_UXML_NODE_NOT_PLACED', `${unplaced.length} node(s) have no path to a COORDS node: ${unplaced.slice(0, 8).join(', ')}.`);
+  const cii = placeCiiNodes(model, at, diag, recover);
   if (diagnostics.some((d) => d.severity === 'error')) return done();
   const toEnu = model.izup === 1 ? (p) => ({ x: p.x, y: p.y, z: p.z }) : (p) => ({ x: p.x, y: -p.z, z: p.y });
   const pos = new Map([...cii].map(([n, p]) => [n, toEnu(p)]));
@@ -538,7 +514,7 @@ export function convertCiiToUxml(model, options = {}) {
     if (!host) { diag('error', 'CII_UXML_SUPPORT_NOT_HOSTED', `Node ${n}: no element component ends at the restraint node.`); continue; }
     const restraints = [];
     for (const s of slots) {
-      if (s.cnode !== 0) { diag('error', 'CII_UXML_RESTRAINT_CNODE', `Node ${n}: restraint type ${s.type} connects to node ${s.cnode}; connected restraints are not written.`); continue; }
+      if (s.cnode !== 0) { diag('error', 'CII_UXML_RESTRAINT_CNODE', `Node ${n}: restraint type ${s.type} connects to node ${s.cnode}; connected restraints are not written.`, {slot:{...s, el:s.el.index}}); continue; }
       if (s.stiffness < 0) { diag('error', 'CII_UXML_RESTRAINT_STIFFNESS_INVALID', `Node ${n}: restraint stiffness must be nonnegative.`); continue; }
       const code = Math.round(s.type);
       const stiff = s.stiffness > 0 && s.stiffness < RIGID_STIFFNESS ? s.stiffness : null;
@@ -552,7 +528,7 @@ export function convertCiiToUxml(model, options = {}) {
       else if (AXIS_CODES[code]) {
         if (cosinesFit(AXIS_CODES[code], s.cosines)) restraints.push({ ...axisRestraint(AXIS_CODES[code], model.izup), ...common });
         else diag('error', 'CII_UXML_RESTRAINT_SKEWED', `Node ${n}: restraint type ${code} names a global axis, but its direction cosines are ${s.cosines.join(', ')}; a skewed restraint is not written.`);
-      } else diag('error', 'CII_UXML_RESTRAINT_TYPE_NOT_MAPPED', `Node ${n}: CII restraint type ${code} is not written (anchor, guide, limit and the X/Y/Z axes are).`);
+      } else diag('error', 'CII_UXML_RESTRAINT_TYPE_NOT_MAPPED', `Node ${n}: CII restraint type ${code} is not written (anchor, guide, limit and the X/Y/Z axes are).`, {slot:{...s, el:s.el.index}});
       if (stiff !== null) diag('warning', 'CII_UXML_RESTRAINT_STIFFNESS', `Node ${n}: restraint type ${code} has stiffness ${stiff} N/cm, carried in UXML as ${stiff / 10} N/mm.`);
     }
     if (!restraints.length) continue;
@@ -581,6 +557,8 @@ export function convertCiiToUxml(model, options = {}) {
   if (unusedRows.length) diag('warning', 'CII_UXML_TRACE_ROWS_NOT_USED', `${unusedRows.length} trace row(s) lie on the model but name no component of that kind in the CII: ${some(unusedRows.map((l) => `${l.type} ${l.id}`), 8)}.`);
 
   assignCiiStations(doc, els, endPort, startShift);
+
+  if (recover) markReviewPositions(doc, diagnostics);
 
   // ---- named losses ----
   const restrained = new Set(els.flatMap((e) => (e.ptr.restraint > 0 ? model.restraints[e.ptr.restraint - 1].slots.map((s) => s.node) : [])));

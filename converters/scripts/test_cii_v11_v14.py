@@ -151,10 +151,10 @@ class CiiV11V14BenchmarkTests(unittest.TestCase):
         source = self.m14["MISCEL_1"]
         self.assertGreaterEqual(len(source), 4)
 
-        # Reproduce the actual structural corruption: one G13.6 value causes the
-        # old generic REAL renderer to rewrite neighboring I13 integer fields.
+        # The generic formatter now preserves mixed I13/G13.6 rows too.
         generic = mod._generic_numeric_convert(source[-4], 11)
-        self.assertIn(".", _fixed_13(generic, 0))
+        self.assertEqual(generic, source[-4])
+        self.assertRegex(_fixed_13(generic, 0), r"^[+-]?\d+$")
 
         converted = _section_map(mod.convert_bytes(self.v14, 11).data)["MISCEL_1"]
         self.assertEqual(converted, source)
@@ -294,7 +294,8 @@ class CiiV11V14BenchmarkTests(unittest.TestCase):
         converted = mod._convert_allowables(rows, 14, 11, True, audit)
         self.assertEqual(len(converted), 26)
         self.assertEqual(len(audit.loss_events), 1)
-        self.assertIn("154-168", audit.loss_events[0])
+        self.assertIn("item(s) 154;", audit.loss_events[0])
+        self.assertIn("1-153", audit.loss_events[0])
 
     def test_v11_allowables_upgrade_places_extension_after_item_153(self) -> None:
         values = [float(index) for index in range(1, 154)]

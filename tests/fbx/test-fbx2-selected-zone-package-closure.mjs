@@ -39,9 +39,9 @@ function compactDigest(value) {
 function globalIndex() {
   const records = [
     {
-      sourceOccurrenceId: 'occ:pipe', sourceModelObjectId: 'model:pipe',
+      sourceOccurrenceId: 'occ:pipe', sourceModelObjectId: '100',
       parentOccurrenceId: 'occ:zone', fullAncestryOccurrenceIds: ['occ:zone', 'occ:pipe'],
-      fullAncestrySourceObjectIds: ['model:zone', 'model:pipe'],
+      fullAncestrySourceObjectIds: ['101', '100'],
       assignedZoneId: 'occ:zone', assignedZoneLabel: '/SMALL',
       geometryObjectIds: ['1'], displayName: 'Pipe', domSubtype: 'Mesh', rawType: 'PIPE',
       sourceProperties: {}, exactTagValues: ['PIPE-1'], worldMatrixMm: [],
@@ -49,10 +49,10 @@ function globalIndex() {
       worldCentroidMm: [0, 0, 0],
     },
     {
-      sourceOccurrenceId: 'occ:support', sourceModelObjectId: 'model:support',
+      sourceOccurrenceId: 'occ:support', sourceModelObjectId: '102',
       parentOccurrenceId: 'occ:ps',
       fullAncestryOccurrenceIds: ['occ:root', 'occ:ps', 'occ:support'],
-      fullAncestrySourceObjectIds: ['model:root', 'model:ps', 'model:support'],
+      fullAncestrySourceObjectIds: ['104', '105', '102'],
       assignedZoneId: null, assignedZoneLabel: null, geometryObjectIds: [],
       displayName: 'REST-1', domSubtype: 'Null', rawType: 'REST',
       sourceProperties: {}, exactTagValues: ['REST-1'], worldMatrixMm: [],
@@ -60,11 +60,11 @@ function globalIndex() {
       worldCentroidMm: [0, 0, 100000],
     },
     {
-      sourceOccurrenceId: 'occ:support-mesh', sourceModelObjectId: 'model:support-mesh',
+      sourceOccurrenceId: 'occ:support-mesh', sourceModelObjectId: '103',
       parentOccurrenceId: 'occ:support',
       fullAncestryOccurrenceIds: ['occ:root', 'occ:ps', 'occ:support', 'occ:support-mesh'],
       fullAncestrySourceObjectIds: [
-        'model:root', 'model:ps', 'model:support', 'model:support-mesh',
+        '104', '105', '102', '103',
       ],
       assignedZoneId: 'occ:support-zone', assignedZoneLabel: '/PS',
       geometryObjectIds: ['2'], displayName: 'REST mesh', domSubtype: 'Mesh', rawType: null,
@@ -73,10 +73,10 @@ function globalIndex() {
       worldCentroidMm: [0, 0, 100000],
     },
     {
-      sourceOccurrenceId: 'occ:unrelated-mesh', sourceModelObjectId: 'model:unrelated',
+      sourceOccurrenceId: 'occ:unrelated-mesh', sourceModelObjectId: '106',
       parentOccurrenceId: 'occ:other',
       fullAncestryOccurrenceIds: ['occ:root', 'occ:other', 'occ:unrelated-mesh'],
-      fullAncestrySourceObjectIds: ['model:root', 'model:other', 'model:unrelated'],
+      fullAncestrySourceObjectIds: ['104', '107', '106'],
       assignedZoneId: 'occ:support-zone', assignedZoneLabel: '/PS',
       geometryObjectIds: ['3'], displayName: 'Unrelated', domSubtype: 'Mesh', rawType: null,
       sourceProperties: {}, exactTagValues: [], worldMatrixMm: [],
@@ -104,7 +104,7 @@ function supportEvidence() {
   const associations = [{
     managedRecordId: 'B-1::REST-1', branchId: 'B-1', managedReference: 'REST-1',
     status: 'PASS', disposition: 'MATCHED_CROSS_ZONE_SUPPORT',
-    sourceOccurrenceId: 'occ:support', sourceModelObjectId: 'model:support',
+    sourceOccurrenceId: 'occ:support', sourceModelObjectId: '102',
     supportToken: 'REST', supportLabel: 'REST-1', structureAnchorOccurrenceId: 'occ:ps',
     structureLabel: 'PS-1', assignedZoneIds: ['occ:support-zone'],
     selectedDescendantOccurrenceIds: ['occ:support-mesh'], selectedGeometryObjectIds: ['2'],
@@ -162,7 +162,7 @@ function result(id, family, occurrenceId, disposition) {
 const { manifest, buffersByGeometryId } = await buildSelectedZoneGeometryManifest({
   completeSourceGraphSha256: COMPLETE_SOURCE_GRAPH_SHA256,
   sourceIdentity: sourceIdentityFixture(),
-  geometries: [quadGeometry('1', 'occ:pipe', 'model:pipe')],
+  geometries: [quadGeometry('1', 'occ:pipe', '100')],
 });
 const index = globalIndex(), support = supportEvidence();
 const run = {

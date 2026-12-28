@@ -50,8 +50,8 @@ try{
   await page.evaluate(async({prefix,inputFormat})=>{
    const {xml229TopologyJourneyState}=await import('/tests/helpers/xml229-topology-journey-fixture.mjs');
    const base=prefix+'/tabs/xml-cii-2019-standalone/ui-adapted/';
-   const intake=await import(base+'xml-cii-adapted-lfj-o1-intake.js');
-   const p4=await import(base+'xml-cii-adapted-p4-verified-weight-panel.js');
+   const intake=await import(base+'xml-cii-adapted-lfj-o1-intake.js?v=20261113-x5a-2');
+   const p4=await import(base+'xml-cii-adapted-p4-verified-weight-panel.js?v=20261113-x5a-2');
    const ui=await import(base+'xml-cii-adapted-output-run.js');
    const ref={current:xml229TopologyJourneyState()};
    if(inputFormat==='CRLF')ref.current.sourceText=ref.current.sourceText.replace(/></g,'>\r\n<')+'\r\n';
@@ -89,7 +89,7 @@ try{
   assert.equal(await page.locator('[data-topofix-action-id]:checked').count(),0);
   assert.equal(await page.locator('[data-action="xml229-topology-commit"]').isDisabled(),true);
   const plan=await page.evaluate(async()=>{
-   const {getXml229TopologyReview}=await import(window.journey.base+'xml229-topology-review-controller.mjs');
+   const {getXml229TopologyReview}=await import(window.journey.base+'xml229-topology-review-controller.mjs?v=20261113-x5a-2');
    const plan=JSON.parse(getXml229TopologyReview(window.journey.ref).result.topologyFixPlanText);
    return {actionId:plan.actions.find(a=>a.disposition==='SAFE_DROP_PIPE_GEOMETRY').action_id,
     planSha:plan.source.sha256,originalSha:window.journey.originalSha};
@@ -99,7 +99,7 @@ try{
   await page.locator('[data-action="xml229-topology-commit"]').click();
   await page.waitForFunction(()=>document.querySelector('[data-action="xml229-topology-fresh-weight"]')?.disabled===false,null,{timeout:120000});
   const committedSource=await page.evaluate(async()=>{
-   const j=window.journey,{getXml229TopologyReview}=await import(j.base+'xml229-topology-review-controller.mjs');
+   const j=window.journey,{getXml229TopologyReview}=await import(j.base+'xml229-topology-review-controller.mjs?v=20261113-x5a-2');
    const result=getXml229TopologyReview(j.ref).result;
    return {sourceUnchanged:j.ref.current.sourceText===j.originalText,
     lineageSha:JSON.parse(result.topoFixLineageText).sourceXmlSha256,

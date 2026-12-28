@@ -27,7 +27,7 @@ assert.equal(primary.required, true);
 assert.ok(secondary.accept.includes('.zip'));
 assert.ok(secondary.label.includes('managed-stage JSON/ZIP'));
 assert.equal(secondary.required, false);
-assert.equal(FBX_REVIEW_UI_BUILD, '20260804-fbx-secondary-preview-1');
+assert.equal(FBX_REVIEW_UI_BUILD, '20260804-fbx-multifamily-release-1');
 
 const selected = { name: 'sample.zone.selected-zone.json', text: '[]' };
 const report = { name: 'sample.fbx-conversion-report.json', text: '{}' };

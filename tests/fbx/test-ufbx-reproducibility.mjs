@@ -1,10 +1,8 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import {
-  calculateUfbxBuildSourceIdentity,
-  calculateUfbxSourceIdentity,
-} from '../../scripts/fbx/qualify-ufbx-wasm.mjs';
+import {governedSourceHashes} from './governed-source-checkout.mjs';
+const checkout=await governedSourceHashes();
 import { acceptUfbxWasmProvenance } from '../../tabs/model-converters/converters/fbx/ufbx-provenance.js';
 import {
   acceptUfbxWasmReproducibility,
@@ -19,8 +17,8 @@ const evidence = acceptUfbxWasmReproducibility(source, provenance);
 const wasm = new Uint8Array(await readFile(new URL('fbx_parser.wasm', base)));
 const digest = createHash('sha256').update(wasm).digest('hex');
 
-assert.equal(evidence.sourceSha256, await calculateUfbxSourceIdentity());
-assert.equal(evidence.buildSourceSha256, await calculateUfbxBuildSourceIdentity());
+assert.equal(evidence.sourceSha256, checkout.source);
+assert.equal(evidence.buildSourceSha256, checkout.build);
 assert.equal(evidence.committed.sha256, digest);
 assert.equal(evidence.committed.byteLength, wasm.byteLength);
 assert.deepEqual(evidence.builds[0], evidence.builds[1]);

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
 const VERSION = '20260729-inputxml-live-release-1';
-const SHELL_VERSION = '20260928-rvm-full-scope-core-1';
+const SHELL_VERSION = '20261008-txt-tree-ux-r5-1';
 const WORKER = `py-worker.js?v=${VERSION}`;
 
 async function read(path) {
@@ -23,15 +23,15 @@ const runner = await read('tabs/model-converters/converters/inputxml-to-cii2019.
 const workflow = await read('.github/workflows/inputxml-pages-live-release.yml');
 
 for (const [label, source, expected] of [
-  ['app runtime shell', appRuntime, `model-converters-tab.js?v=${SHELL_VERSION}`],
+  ['app runtime shell', appRuntime, `model-converters-tab.js?v=20261001-single-weight-owners-1`],
   ['tab shim canonical', tabShim, `model-converters/index.js?v=${SHELL_VERSION}`],
   ['tab shim fallback', tabShim, `model-converters/legacy-adapter.js?v=${SHELL_VERSION}`],
-  ['canonical model tab', index, `ModelConvertersTab.js?v=${SHELL_VERSION}`],
+  ['canonical model tab', index, `ModelConvertersTab-fbx2-managed-reference.js?v=${SHELL_VERSION}`],
   ['worker cache installer', modelTab, `xml-cii-rich-worker-cache-bust.js?v=${VERSION}`],
-  ['legacy adapter', modelTab, `legacy-adapter.js?v=${VERSION}`],
+  ['legacy adapter', modelTab, `legacy-adapter.js?v=${SHELL_VERSION}`],
   ['converter registry', modelTab, `converter-registry.js?v=${VERSION}`],
   ['InputXML runner', modelTab, `inputxml-to-cii2019.js?v=${VERSION}`],
-  ['workflow bridge', bridge, `legacy-adapter.js?v=${VERSION}`],
+  ['workflow bridge', bridge, `legacy-adapter.js?v=20261001-single-weight-owners-1`],
   ['registry runner', registry, `inputxml-to-cii2019.js?v=${VERSION}`],
 ]) assert.equal(source.includes(expected), true, `${label} must bind ${expected}`);
 

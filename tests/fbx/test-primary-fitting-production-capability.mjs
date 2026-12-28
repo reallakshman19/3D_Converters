@@ -156,7 +156,7 @@ async function main() {
   assert.match(files[4], /FbxElbowPortEvidence\.v1\.json/);
   assert.match(files[4], /FbxTeePortEvidence\.v1\.json/);
   assert.match(files[4], /FbxReducerPortEvidence\.v1\.json/);
-  assert.match(files[5], /selected-zone component evidence review/);
+  assert.match(files[5], /selected-zone component evidence and complete multi-family release/);
   assert.doesNotMatch(files[0], /engineeringAttributesInferred\s*:\s*true/);
   console.log('PASS test-primary-fitting-production-capability');
 }

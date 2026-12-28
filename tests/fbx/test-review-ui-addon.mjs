@@ -19,7 +19,7 @@ assert.deepEqual(
   [FBX_CONVERT_OPERATION, FBX_REVIEW_OPERATION],
 );
 assert.equal(converter.options.find((option) => option.key === 'reviewMaxItemsPerShard')?.type, 'number');
-assert.match(converter.description, /bounded-memory review execution remains available through the Node CLI/i);
+assert.match(converter.description, /Mapping review bundles remain non-authoritative/i);
 
 const graphText = '{"schema":"FbxSourceGraph.v2"}\n';
 const reportText = JSON.stringify({

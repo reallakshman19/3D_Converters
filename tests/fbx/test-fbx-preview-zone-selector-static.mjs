@@ -21,8 +21,8 @@ assert.match(addon, new RegExp(registryUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'
 assert.match(addon, /buildFbxSourceGraphPreviewProject/);
 assert.match(addon, /buildFbxSourceGraphZoneExport/);
 assert.match(addon, /buildFbxStagedJsonZoneExport/);
-assert.match(addon, /Download zone StagedJSON/);
-assert.match(addon, /Download zone source graph/);
+assert.match(addon, /data-fbx-zone-staged-download[^>]*>Download StagedJSON</);
+assert.match(addon, /data-fbx-zone-source-download[^>]*>Source graph</);
 assert.match(addon, /STAGEDJSON_PASS/);
 assert.match(addon, /fbx_to_stagedjson/);
 assert.match(addon, /extractFbxSelectedZoneRecommendation/);
@@ -37,7 +37,7 @@ assert.doesNotMatch(sourceExporter, /converter-registry|convertFbxToStagedJson|m
 assert.doesNotMatch(stagedExporter, /converter-registry|convertFbxToStagedJson|mapping-package|Blob|document\./);
 assert.ok(shell.indexOf('installFbxPreviewZoneSelector(container)') < shell.indexOf('renderLegacyModelConvertersTab(container, ctx)'));
 assert.match(shell, /fbx-preview-zone-selector\.js\?v=[^'"]+/);
-assert.match(index, /ModelConvertersTab\.js\?v=[^'"]+/);
+assert.match(index, /ModelConvertersTab-fbx2-managed-reference\.js\?v=[^'"]+/);
 assert.match(shim, /model-converters\/index\.js\?v=[^'"]+/);
 for (const test of [
   'test-fbx-source-graph-preview-zones.mjs',

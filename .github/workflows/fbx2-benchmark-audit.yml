@@ -10,6 +10,7 @@ on:
       - 'scripts/fbx/audit-fbx2-weld-tolerance.mjs'
       - 'scripts/fbx/qualify-fbx2-benchmark.mjs'
       - 'scripts/fbx/qualify-fbx2-real.mjs'
+      - 'scripts/fbx/check-fbx2-pr-baseline.mjs'
       - 'scripts/fbx/run-fbx2-small-benchmark.mjs'
       - 'scripts/fbx/fbx2-small-benchmark/**'
       - 'tabs/model-converters/converters/fbx/**'
@@ -38,6 +39,9 @@ jobs:
         uses: actions/setup-python@v6
         with:
           python-version: '3.13'
+
+      - name: Install the pinned benchmark schema validator
+        run: python -m pip install -r scripts/fbx/schema-validator-requirements.txt
 
       - name: Validate audit sources
         run: |
@@ -119,7 +123,10 @@ jobs:
           node scripts/fbx/qualify-fbx2-benchmark.mjs \
             --audit artifacts/fbx2-benchmark-audit.json \
             --output artifacts/fbx2-benchmark-qualification.json
-          node scripts/fbx/qualify-fbx2-real.mjs \
+          # Validate the exact historical baseline on PRs. Manual qualification stays strict.
+          flags=()
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then flags+=(--allow-blocked); fi
+          node scripts/fbx/qualify-fbx2-real.mjs "${flags[@]}" \
             --fbx "$fbx_path" \
             --managed "$managed_path" \
             --input-zip Benchmarks/FBX2/STF_2026Jul23-1554_binary.zip \
@@ -127,6 +134,9 @@ jobs:
             --zone '/GLRD-1000-CU-PI-P' \
             --artifact-root artifacts \
             --receipt artifacts/fbx2-real-qualification.json
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            node scripts/fbx/check-fbx2-pr-baseline.mjs artifacts/fbx2-real-qualification.json
+          fi
           node scripts/fbx/audit-fbx2-support-names.mjs \
             --fbx "$fbx_path" \
             --input-zip Benchmarks/FBX2/STF_2026Jul23-1554_binary.zip \

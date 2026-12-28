@@ -517,15 +517,15 @@ test('C05.5.5 retry custody remains reachable through successor C05 and P0 impor
   // The retry handler/worker must keep the original retry-generation boundary.
   const retry = '20261006-c05-5-5-persistence-retry-1';
   const authority = '20261007-c05-6-2-consumer-authority-1';
-  const modeB = '20261008-p0-mode-b-parity-1';
+  const modeB = '20261113-x5a-2';
   const graph = [
     ['tabs/xml-cii-2019-standalone-tab.js', modeB],
-    ['tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-workflow-shell-mode-a-easy-bulk-v6.js', modeB, authority],
+    ['tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-workflow-shell-mode-a-easy-bulk-v6.js', modeB, 'xml-cii-adapted-workflow-shell-mode-a-core.js?v=20261113-x5a-2'],
     ['tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-phase-panels-mode-a.js', authority],
     ['tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-events-mode-a-consolidated-review-v2.js', modeB],
     ['tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-events-mode-a-cii-zip.js', modeB],
     ['tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-events-mode-a.js', modeB],
-    ['tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-phase-panels-smart.js', retry, authority],
+    ['tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-phase-panels-smart.js', modeB, authority],
     ['tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-events-smart.js', modeB],
     ['tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-phase-panels.js', retry],
     ['tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-events.js', retry, modeB],

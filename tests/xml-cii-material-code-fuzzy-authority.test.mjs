@@ -107,6 +107,7 @@ test('Preview wrapper chains Material Code authority before Rating authority', a
   const source = await readFile(new URL('../tabs/xml-cii-2019-standalone/ui-adapted/xml-cii-adapted-preview-dryrun.js', import.meta.url), 'utf8');
   assert.match(source, /applyPreviewMaterialCodeAuthority/);
   assert.match(source, /result: wallResult/);
-  assert.match(source, /result: materialResult/);
+  assert.match(source, /result:\s*materialResult/);
+  assert.match(source, /applyPreviewRatingAuthority\(\{[^}]+result:\s*bodyResult/);
   assert(source.indexOf('applyPreviewMaterialCodeAuthority') < source.lastIndexOf('applyPreviewRatingAuthority'));
 });

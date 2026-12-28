@@ -13,7 +13,8 @@ test('every typed native lineage/restraint error is reportable without source di
   const scripts=(await Promise.all(SCRIPT_PATHS.map(path=>
     readFile(new URL(path,import.meta.url),'utf8')))).join('\n');
   const emitted=[...new Set([...scripts.matchAll(/['"](NATIVE_[A-Z0-9_]+)['"]/g)]
-    .map(match=>match[1]))];
+    .map(match=>match[1]).flatMap(code=>code==='NATIVE_PREFINAL_RESTRAINT_'
+      ? ['FRICTION','STIFFNESS'].map(field=>code+field+'_AMBIGUOUS') : [code]))];
   assert(emitted.length>=50,'native validation code set must be read from Python');
   const secret='secret://customer/source.xml Traceback private=xyz';
   for(const code of emitted){

@@ -5629,6 +5629,12 @@ async function _3DModelConv_tryBuildProjectFromOutput(output) {
   }
 
   const lowerName = name.toLowerCase();
+  if (lowerName.endsWith('.uxml')) {
+    try {
+      const { uxmlPreview } = await import('./uxml-preview.js');
+      return {ok:true, project:uxmlPreview(text,name), adapterName:'UXML axes', outputName:name};
+    } catch (error) { return {ok:false, reason:error.message}; }
+  }
   if (lowerName.endsWith('.xml')) {
     try {
       const inputXmlCiiProject = buildInputXmlCiiGeometryPreviewProject(text, name);
@@ -5729,6 +5735,7 @@ async function _3DModelConv_buildPreviewFromOutputs(outputs) {
     const nameA = _toText(a?.name).toLowerCase();
     const nameB = _toText(b?.name).toLowerCase();
     const score = (name) => {
+      if (name.endsWith('.uxml')) return -2;
       if (name.endsWith('.xml') && name.includes('inputxml_cii_geometry_preview')) return -1;
       if (name.endsWith('.json') && name.includes('managed_stage')) return 0;
       if (name.endsWith('.json')) return 1;
@@ -5742,6 +5749,7 @@ async function _3DModelConv_buildPreviewFromOutputs(outputs) {
 
   let lastReason = 'No previewable output found.';
   for (const output of prioritized) {
+    if (/\.(audit\.json|trace\.csv)$/i.test(output.name)) continue;
     const result = await _3DModelConv_tryBuildProjectFromOutput(output);
     if (result.ok) return result;
     lastReason = result.reason || lastReason;
@@ -6169,6 +6177,18 @@ export function renderModelConvertersTab(container) {
           <small id="model-converters-secondary-name">No file selected.</small>
         </label>
 
+        <div id="cii-history-panel" hidden>
+          <style>#cii-history-panel{background:#112339;border:1px solid #35506c;padding:12px;border-radius:8px;font-size:13px;line-height:1.6} #cii-history-panel p{margin-top:8px;color:#a7c5df}</style>
+          <strong>Round-trip history</strong>
+          <label class="model-converters-file">History ZIP · optional for UXML
+            <input type="file" id="cii-history-file" accept=".zip">
+          </label>
+          <label><input type="checkbox" id="cii-history-save" checked> Create or update history + project ZIP</label><br>
+          <label><input type="checkbox" id="cii-history-use" checked> Compare with history on return</label><br>
+          <label><input type="checkbox" id="cii-history-recover"> Preselect recovery for missing items</label>
+          <button type="button" class="model-converters-download-btn" id="cii-history-compare">Compare with history</button>
+          <p>History includes the private CII. Native edits preserve numbering. For a separate history only, turn off embedding in Advanced options.</p>
+        </div>
         <details class="model-converters-advanced">
           <summary>Advanced options</summary>
           <div id="model-converters-advanced-fields" class="model-converters-advanced-fields"></div>
@@ -9340,6 +9360,7 @@ export function renderModelConvertersTab(container) {
       masterSampleBtnEl.dataset.converterId = def.id;
     }
 
+    container.querySelector('#cii-history-panel').hidden = selectedConverter !== 'uxml_cii_v14';
     const showSecondary = !!def.secondaryLabel;
     secondaryWrapEl.style.display = showSecondary ? '' : 'none';
     if (showSecondary) {
@@ -9415,6 +9436,13 @@ export function renderModelConvertersTab(container) {
     secondaryNameEl.textContent = secondaryFile ? secondaryFile.name : 'No file selected.';
   });
 
+  container.querySelector('#cii-history-compare').onclick=()=>{
+    container.querySelector('#cii-history-use').checked=true;
+    if (!primaryFile || (!/\.zip$/i.test(primaryFile.name) && (!container.querySelector('#cii-history-file').files.length || /\.cii$/i.test(primaryFile.name)))) {
+      setStatus('Select UXML and history, or open a project ZIP.','warn');return;
+    }
+    runBtnEl.click();
+  };
   runBtnEl.addEventListener('click', async () => {
     const converter = getConverterById(selectedConverter);
     if (!converter) {
@@ -9502,6 +9530,14 @@ export function renderModelConvertersTab(container) {
         inputFiles.push({ role: 'secondary', name: effectiveSecondaryName || 'staged_source.json', bytes: effectiveSecondaryBytes });
       }
 
+      if (selectedConverter === 'uxml_cii_v14') {
+        const control=id=>container.querySelector('#cii-history-'+id);
+        const history=control('file').files[0];
+        if(history) inputFiles.push({role:'history',name:history.name,bytes:await history.arrayBuffer()});
+        runValues.generateHistory=control('save').checked;
+        runValues.useHistory=control('use').checked;
+        runValues.recoverMissing=control('recover').checked;
+      }
       // Inject host view callbacks into option overrides
       runValues.openXmlCiiZeroRigidWeightPopup = async (issues) => {
         return await _openXmlCiiZeroRigidWeightPopup(issues);
@@ -9550,6 +9586,10 @@ export function renderModelConvertersTab(container) {
       renderOutputs(outputs);
 
       let previewOutputs = outputs;
+      if (selectedConverter === 'uxml_cii_v14' && primaryBytes && /\.uxml$/i.test(primaryFile?.name)
+          && outputs.some(o => /_restored\.cii$/i.test(o.name))) {
+        previewOutputs = [{name: primaryFile.name, text: _decodeTextUtf8(primaryBytes)}];
+      }
       if (selectedConverter === 'stagedjson_to_inputxml' && primaryFile && stagedJsonPreviewText) {
         previewOutputs = [
           {
@@ -9580,7 +9620,9 @@ export function renderModelConvertersTab(container) {
       setLogs(logLines);
 
       const reviewOnly = response.reviewOnly === true;
-      if (reviewOnly) {
+      if (reviewOnly && selectedConverter==='uxml_cii_v14' && response.reviewMessage && outputs.some(o=>o.name.endsWith('.history.audit.json'))) {
+        setStatus(response.reviewMessage,'warn');
+      } else if (reviewOnly) {
         setStatus(`GEOMETRY REVIEW ONLY — NOT FOR ANALYSIS: ${output.name}`, 'warn');
       } else if (response.blocked) {
         setStatus(`BLOCKED: ${output.name}`, 'bad');

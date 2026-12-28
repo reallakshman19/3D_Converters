@@ -25,6 +25,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -48,7 +50,8 @@ jobs:
       - name: Verify immutable InputXML CII core is not in successor diff
         shell: bash
         run: |
-          if git diff --name-only "${{ github.event.pull_request.base.sha }}" "${{ github.sha }}" | grep -Fx 'converters/scripts/inputxml_to_cii2019.py'; then
+          git diff --name-only "${{ github.event.pull_request.base.sha || 'origin/main' }}" "${{ github.sha }}" > "$RUNNER_TEMP/cii14-changed.txt"
+          if grep -Fx 'converters/scripts/inputxml_to_cii2019.py' "$RUNNER_TEMP/cii14-changed.txt"; then
             echo 'ERROR: immutable inputxml_to_cii2019.py is present in the Ver 14 successor diff.' >&2
             exit 1
           fi

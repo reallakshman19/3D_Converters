@@ -126,7 +126,7 @@ class Bm2SupportSourceWitness(unittest.TestCase):
                 raise ValueError(code)
         datum = {"type": "SUPPORT", "desc": "Cradle Retainer Style-314",
                  "attrs": {"DTXR": "Cradle Retainer Style-314",
-                           "NODETYPE": "17", "NAME": "/PS-EDITED"}}
+                           "NAME": "/PS-EDITED"}}
         self.assertNotIn("REST", kinds([datum], require, {}))
         cfg = {"supportTypeMapper": {"rows": [
             {"kind": "REST", "aliases": ["Cradle Retainer"]},
@@ -192,7 +192,7 @@ class Bm2SupportSourceWitness(unittest.TestCase):
                     "field": "DTXR", "pattern": "GUIDE", "match": "equals",
                     "kind": "GUIDE"}
         with self.assertRaisesRegex(ValueError, "NATIVE_PREFINAL_RESTRAINT_KIND_AMBIGUOUS"):
-            kinds([datum], require, {"supportMapping": {"rules": [rule, conflict]}})
+            kinds([datum], require, {"supportMapping": {"version": 2, "rules": [rule, conflict]}})
         rule["match"], rule["pattern"] = "regex", "["
         with self.assertRaisesRegex(ValueError, "NATIVE_PREFINAL_RESTRAINT_CONFIG_INVALID"):
             kinds([datum], require, cfg)

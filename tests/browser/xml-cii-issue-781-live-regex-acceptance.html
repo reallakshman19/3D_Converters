@@ -85,11 +85,11 @@ try {
   assert(stateRef.current.regexTesterResult.branchSamples.length === 41, 'Expected all 41 real branch samples');
 
   clickRole(4, 'Line Key');
-  assert(stateRef.current.regexTesterConfig.formats[0].lineKey.tokenPosition === '4',
-    'Format 1 manual Line Key click must replace the previous selected column');
+  assert(stateRef.current.regexTesterConfig.formats[0].lineKey.tokenPosition === '3,4',
+    'Format 1 Line Key click must append in selection order');
   clickRole(4, 'Line Key');
-  assert(stateRef.current.regexTesterConfig.formats[0].lineKey.tokenPosition === '',
-    'Format 1 repeated manual Line Key click must deselect the sole selected column');
+  assert(stateRef.current.regexTesterConfig.formats[0].lineKey.tokenPosition === '3',
+    'Format 1 repeated click must keep the original column');
 
   stateRef.current = makeState(sourceText);
   stateRef.current.regexTesterConfig.formats[0].lineKey.tokenPosition = '3,4';
@@ -97,8 +97,8 @@ try {
   assert(stateRef.current.regexTesterConfig.formats[0].lineKey.tokenPosition === '3,4',
     'Untouched legacy comma-separated Line Key selection must survive render/load');
   clickRole(3, 'Line Key');
-  assert(stateRef.current.regexTesterConfig.formats[0].lineKey.tokenPosition === '3',
-    'Manual Line Key click over a legacy comma selection must explicitly reconcile to the clicked column');
+  assert(stateRef.current.regexTesterConfig.formats[0].lineKey.tokenPosition === '4',
+    'Clicking 3 must leave column 4 selected');
 
   stateRef.current = makeState(sourceText);
   render(stateRef);
@@ -106,11 +106,11 @@ try {
   assert(stateRef.current.regexTesterConfig.activeFormatIndex === 1,
     'Format 2 selector did not activate the alternative format');
   clickRole(4, 'Line Key');
-  assert(stateRef.current.regexTesterConfig.formats[1].lineKey.tokenPosition === '4',
-    'Format 2 manual Line Key click must replace the previous selected column');
+  assert(stateRef.current.regexTesterConfig.formats[1].lineKey.tokenPosition === '3,4',
+    'Format 2 Line Key click must append in selection order');
   clickRole(4, 'Line Key');
-  assert(stateRef.current.regexTesterConfig.formats[1].lineKey.tokenPosition === '',
-    'Format 2 repeated manual Line Key click must deselect the sole selected column');
+  assert(stateRef.current.regexTesterConfig.formats[1].lineKey.tokenPosition === '3',
+    'Format 2 repeated click must keep the original column');
 
   stateRef.current = makeState(sourceText);
   render(stateRef);

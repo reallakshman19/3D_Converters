@@ -27,7 +27,9 @@ jobs:
           fetch-depth: 0
       - name: Pin direct-main checkout and test source
         run: |
-          test "$(git merge-base HEAD origin/main)" = "4f14beb37bc0b719453c52a116c1c5d7183d2fd0"
+          base="${{ github.event.pull_request.base.sha || github.sha }}"
+          git merge-base --is-ancestor 4f14beb37bc0b719453c52a116c1c5d7183d2fd0 "$base"
+          test "$(git merge-base HEAD "$base")" = "$base"
           node --check scripts/lfj-226-o1-default-route-browser.mjs
           echo "W07_ACTUAL_HEAD=$(git rev-parse HEAD)"
       - uses: actions/setup-node@v4

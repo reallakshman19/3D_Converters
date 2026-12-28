@@ -1,3 +1,4 @@
+import {applyLoopVectors} from '../../../converters/uxml-cii/loop-vectors.js';
 import { fromUxmlXml } from '../../../vendor/from-uxml-xml.js';
 import { convertUxmlToPsiXml, uxmlPsiTraceToCsv } from '../../../converters/uxml-cii/uxml-to-psi-xml.js';
 import { convertCiiTextToUxml, parseStage1Trace } from '../../../converters/uxml-cii/cii-to-uxml.js';
@@ -50,6 +51,10 @@ export async function run(context, extras = {}) {
   const result = convertUxmlToPsiXml(doc, {
     sourceName: primary.name,
     nodeStart: options.nodeStart,
+    keepLoopVectors: options.keepLoopVectors === true,
+    keepStationIdentity: options.keepStationIdentity === true,
+    keepShortCiiSpans: options.keepShortCiiSpans === true,
+    keepCiiStations: options.keepCiiStations === true,
     nodeStep: options.nodeStep,
     allowUnwrittenSprings: options.allowUnwrittenSprings === true,
     statedUnits,
@@ -90,6 +95,13 @@ export async function run(context, extras = {}) {
   });
   const engineOutputs = Array.isArray(ciiResponse?.outputs) ? ciiResponse.outputs : [];
   const ciiOutputs = engineOutputs.filter((o) => /\.cii$/i.test(o?.name || ''));
+  if(ciiOutputs.length===1&&result.loopVectors?.length){
+    const restored=applyLoopVectors(ciiOutputs[0].text,result.loopVectors);
+    ciiOutputs[0]={...ciiOutputs[0],text:restored.text};
+    audit.loopVectors=restored.applied;
+    auditOutput.text=JSON.stringify(audit,null,2);
+    diagLines.push('Review loop closure. Restored '+restored.applied.length+' of '+result.loopVectors.length+' matched source vectors.');
+  }
   const otherOutputs = engineOutputs.filter((o) => !/\.cii$/i.test(o?.name || ''));
   if (!ciiOutputs.length) context.setStatus?.('XML->CII(2019) returned no CII; see the logs.', 'warn');
   else context.setStatus?.(`UXML -> CII done: ${ciiOutputs[0].name}.`, 'ok');
