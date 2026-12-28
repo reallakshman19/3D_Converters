@@ -41,7 +41,7 @@ export function supportChanges(rows,info,base){
       const expected=[...(r.editor.includes('GUIDE')?['guide']:[]),...(r.editor.includes('STOP')?['stop']:[])];
       if(s?.code!==14||s.node!==r.node||slots.length!==expected.length+1||r.sides.length!==expected.length||
          !expected.every(role=>r.sides.some(c=>c.role===role&&c.neg===c.pos&&slots.some(x=>
-           x.node===r.node&&!x.cnode&&x.record===s.record&&x.code===(role==='guide'?8:9)&&x.gap===c.neg)))){
+           x.node===r.node&&!x.cnode&&x.record===s.record&&x.code===(role==='guide'?8:9)&&Number.isFinite(c.neg)&&c.neg>=0&&x.gap>=0&&x.ownerRecords.length===1)))){
         r.status='Side restraint conflict · source retained';continue;
       }
     }
@@ -50,6 +50,14 @@ export function supportChanges(rows,info,base){
       (s.code===1?r.source!=='ANCHOR':r.source!=='REST')||
       info.hangers.some(h=>h.node===r.node)||s.vector.some((x,i)=>x!==(s.code===14&&i===1?1:0))){
       r.status='Matched · retain complex or conflicting native data';continue;
+    }
+    for(const side of r.sides||[]){
+      const native=slots.find(x=>x.code===(side.role==='guide'?8:9));
+      if(native.gap===side.neg)continue;
+      r.status='Proposed lateral gap edit';
+      changes.push({kind:'support',id:r.id,decision:r.id+'/'+side.role,node:r.node,record:native.ownerRecords[0],
+        restraint:native.record,slot:native.slot,before:native.label,oldGap:native.gap,gap:side.neg,
+        axis:side.axis,side:side.role,code:native.code,friction:native.friction});
     }
     if(s.code===14&&s.gap===r.gap)continue;
     r.status='Proposed rest edit';
@@ -65,6 +73,11 @@ export function verifySupports(before,after,changes){
     const t=after[i];
     if(!c){
       if(JSON.stringify(s.sourceLines)!==JSON.stringify(t.sourceLines))throw Error('Unrelated restraint changed');
+    }else if(c.side){
+      if(t.gap!==c.gap||t.code!==c.code||t.node!==c.node||
+        t.sourceLines[0].slice(0,41)!==s.sourceLines[0].slice(0,41)||
+        t.sourceLines[0].slice(54)!==s.sourceLines[0].slice(54)||
+        t.sourceLines.slice(1).join()!==s.sourceLines.slice(1).join())throw Error('Side gap readback mismatch');
     }else if(t.node!==s.node||t.code!==14||t.gap!==c.gap||t.stiffness!==s.stiffness||
       t.friction!==s.friction||t.cnode!==s.cnode||t.vector.join()!=='0,1,0')throw Error('Rest readback mismatch');
   });

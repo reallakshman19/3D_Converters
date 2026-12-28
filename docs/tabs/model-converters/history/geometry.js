@@ -53,7 +53,7 @@ export function readEditor(text,base){
       b.point={x,y,z};
     }
   }
-  return {current,projection:{message:'Iso Draw review. Matched pipe moves and simple rest changes only. Other supports and tangent positions retain source values.',ignored,tangents,splits,supports:supportReview(review,base),
+  return {current,projection:{message:'Iso Draw review. Matched pipe moves and verified rest, guide and stop changes only. Other supports and tangent positions retain source values.',ignored,tangents,splits,supports:supportReview(review,base),
     diagnostics:review.diagnostics}};
 }
 

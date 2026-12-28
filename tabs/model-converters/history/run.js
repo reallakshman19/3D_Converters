@@ -138,7 +138,7 @@ export async function reconcile(primary,side,options,reopen,regenerate){
       r.outputs.push(binary(stem+'-'+rev+'-original.cii',src));return r;
     }
   }
-  for(const c of report.changes)if(c.kind==='support'&&picks[c.id]==='retain')c.kind='retain';
+  for(const c of report.changes)if(c.kind==='support'&&picks[c.decision||c.id]==='retain')c.kind='retain';
   if(split&&picks.newNode!==undefined)split.newNode=Number(picks.newNode);
   try{planGeometry(index,report.changes,base,info);}
   catch(error){
@@ -172,6 +172,9 @@ export async function reconcile(primary,side,options,reopen,regenerate){
       (wall&&byId.get(e.id).derived.engineeringGeometry.wallThicknessMm!==wall.value))throw Error('Native readback mismatch '+old.record);
   });
   verifySupports(info.slots,dependencies(check,graph).slots,report.changes);
+  const confirm=report.changes.filter(c=>c.kind==='support'&&c.side&&
+    !byId.get(c.id)?.rawAttributes?.['PIPETOOLS-SUPPORT-CLEARANCES']).map(c=>c.node);
+  if(confirm.length)report.confirmSideAt=confirm;
   report.outputHash=await hash(bytes);
   report.readbackJunctions=junctions(check,graph);
   if(report.changes.some(c=>c.bends?.length)){
@@ -184,7 +187,7 @@ export async function reconcile(primary,side,options,reopen,regenerate){
   if(options.generateHistory!==false)outputs.push(...await checkpoint(files,manifest.sourceName,bytes,model.text,report,rev));
   else outputs.push(model);
   outputs.push(audit(stem+'.dependencies',info));
-  const message=(report.bendReview?'Check bend fit after rotation. Short legs in mm '+report.bendReview.after.map(x=>x.node+' ('+x.shortfallMm.toFixed(4)+')').join(', ')+'. ':'')+(projection?'Review projection · verified pipe, split and rest changes only. ':'')+report.mode+' · '+check.count+' elements. Verify geometry and supports before analysis.';
+  const message=(confirm.length?'Confirm guide or stop sides in Iso Draw at '+confirm.join(', ')+'. ':'')+(report.bendReview?'Check bend fit after rotation. Short legs in mm '+report.bendReview.after.map(x=>x.node+' ('+x.shortfallMm.toFixed(4)+')').join(', ')+'. ':'')+(projection?'Review projection · verified pipe, split and support changes only. ':'')+report.mode+' · '+check.count+' elements. Verify geometry and supports before analysis.';
   outputs.push(...result.outputs.filter(o=>o.name.endsWith('.audit.json')));
   return {ok:true,reviewOnly:true,reviewMessage:message,outputs,logs:{stdout:[message],stderr:result.logs.stderr}};
 }

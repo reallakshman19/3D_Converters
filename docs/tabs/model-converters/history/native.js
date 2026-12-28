@@ -43,6 +43,11 @@ export function writeNative(index,changes){
       const i=lines.findIndex(l=>l.trim()==='#$ RESTRANT')+1+24*(change.restraint-1)+4*(change.slot-1);
       if(+field(lines[i],0)!==change.node||+field(lines[lines.findIndex(l=>l.trim()==='#$ UNITS')+1],0)!==25.4)
         throw Error('Unverified rest node or units');
+      if(change.side){
+        if(+field(lines[i],1)!==change.code||+field(lines[i],3)!==change.oldGap)throw Error('Side restraint changed');
+        lines[i]=lines[i].slice(0,41)+number13(change.gap)+lines[i].slice(54);
+        continue;
+      }
       lines[i]=lines[i].slice(0,15)+number13(14)+field(lines[i],2)+number13(change.gap)+lines[i].slice(54);
       lines[i+1]=lines[i+1].slice(0,15)+number13(1)+lines[i+1].slice(28);
       continue;

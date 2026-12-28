@@ -1,3 +1,4 @@
+import {loopVectors} from './loop-vectors.js';
 /**
  * UXML (uxml-topology-v1, piping-adapter dialect) -> PSI116 XML (<PipeStressExport>).
  *
@@ -185,14 +186,14 @@ function engineRank({ row, shared, restrained, named, end }) {
   return row.type === 'RIGID' || row.rigid === '2' ? 400 : 0;
 }
 /** The numbered rows of one branch in groups: XML->CII(2019) joins each group into one node and keeps `kept.row`. */
-export function joinedPoints(rows, shared) {
+export function joinedPoints(rows, shared, threshold = ENGINE_CONTRACT_MM) {
   const nodes = rows.filter((r) => r.numbered);
   const written = (p) => ({ x: +fmt(p.x), y: +fmt(p.y), z: +fmt(p.z) });
   const groups = [];
   nodes.forEach((row, i) => {
     const own = { row, shared: shared.has(row.number), restrained: !!row.restraints?.length, named: !!row.name, end: i === 0 || i === nodes.length - 1 };
     const group = groups[groups.length - 1];
-    if (!group || dist(written(group.kept.row.pos), written(row.pos)) > ENGINE_CONTRACT_MM) { groups.push({ rows: [row], kept: own }); return; }
+    if (!group || dist(written(group.kept.row.pos), written(row.pos)) > threshold) { groups.push({ rows: [row], kept: own }); return; }
     group.rows.push(row);
     const both = { restrained: group.kept.restrained || own.restrained, named: group.kept.named || own.named };
     group.kept = { ...(engineRank(own) > engineRank(group.kept) ? own : group.kept), ...both };
@@ -201,6 +202,9 @@ export function joinedPoints(rows, shared) {
 }
 
 export function convertUxmlToPsiXml(doc, options = {}) {
+  const retainShort = options.keepCiiStations === true && options.keepShortCiiSpans === true &&
+    doc.components.some(fromCii);
+  const threshold = retainShort ? 0 : ENGINE_CONTRACT_MM;
   const ix = indexDocument(doc);
   const diagnostics = [];
   const trace = [];
@@ -462,7 +466,7 @@ export function convertUxmlToPsiXml(doc, options = {}) {
     const same = (a, b) => a.every((v, i) => v === b[i]);
     for (const b of branches) {
       let before = null; // the row kept for the group before this one
-      const groups = joinedPoints(b.rows, shared);
+      const groups = joinedPoints(b.rows, shared, threshold);
       groups.forEach((group, g) => {
         const first = group.rows[0]; const last = group.rows[group.rows.length - 1]; const engineRow = group.kept.row;
         const endsHere = g > 0; // an element ends on the first point (a line's first point has none)
@@ -1027,8 +1031,8 @@ export function convertUxmlToPsiXml(doc, options = {}) {
     // The engine merges nodes within ENGINE_CONTRACT_MM, so the first element ends at the first
     // numbered node beyond that distance.
     const start = b.rows.indexOf(first);
-    const merged = b.rows.slice(start + 1).filter((r) => r.numbered && dist(r.pos, first.pos) <= ENGINE_CONTRACT_MM);
-    const nextNumbered = b.rows.slice(start + 1).find((r) => r.numbered && dist(r.pos, first.pos) > ENGINE_CONTRACT_MM);
+    const merged = b.rows.slice(start + 1).filter((r) => r.numbered && dist(r.pos, first.pos) <= threshold);
+    const nextNumbered = b.rows.slice(start + 1).find((r) => r.numbered && dist(r.pos, first.pos) > threshold);
     if (!(nextNumbered && restrained.has(nextNumbered.number)) && !merged.some((r) => restrained.has(r.number))) continue;
     const at = b.rows.findIndex((r, i) => i > start && dist(r.pos, first.pos) > COINCIDENT_MM);
     const nextPoint = at > 0 ? b.rows[at] : null;
@@ -1102,11 +1106,12 @@ export function convertUxmlToPsiXml(doc, options = {}) {
   if (insulationReplaced.length) diag('warning', 'UXML_CII_INSULATION_DENSITY_REPLACED', `XML->CII(2019) writes its own insulation density (kg/m3): ${insulationReplaced.join('; ')}.`);
 
   const releaseBlocked = diagnostics.some((d) => d.severity === 'error');
-  const xmlText = writePsi(branches, { ...options, pressureFactor: pressureFactor ?? 1 });
+  const xmlText = writePsi(branches, { ...options, retainShort, pressureFactor: pressureFactor ?? 1 });
   const numbered = branches.flatMap((b) => b.rows).filter((r) => r.numbered).length;
   return {
     schema: UXML_TO_PSI_SCHEMA,
     xmlText,
+    loopVectors: options.keepLoopVectors ? loopVectors(doc,branches) : [],
     trace,
     diagnostics,
     releaseBlocked,
@@ -1211,7 +1216,7 @@ function writePsi(branches, options) {
   const project = t(options.sourceName).replace(/\.[^.]+$/, '').replace(/[^\w.-]+/g, '_') || 'uxml';
   const lines = [
     '<?xml version="1.0" encoding="utf-8"?>',
-    `<PipeStressExport xmlns="${XML_NS}">`,
+    `<PipeStressExport xmlns="${XML_NS}"${options.retainShort ? ' uxmlKeepShort="true"' : ''}>`,
     tag('DateTime', t(options.dateTime) || new Date().toISOString(), ''),
     tag('Source', 'UXML -> CII', ''),
     tag('Version', '1', ''),

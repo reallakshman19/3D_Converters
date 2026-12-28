@@ -108,13 +108,13 @@ export async function review(report,revision,options,base,info){
         ?base.supports.find(s=>s.componentId===c.id)?.hostCandidates?.[0]?.componentId||c.id:c.id);
     }
     if(c.kind==='support'){
-      add('strong','Node '+c.node+' · '+c.before+' gap '+c.oldGap+' → +Y rest gap '+c.gap+' mm · μ '+c.friction+(c.retainedAxes?' · retained '+c.retainedAxes.join(' and '):''),row);
+      add('strong','Node '+c.node+' · '+c.before+' gap '+c.oldGap+' → '+(c.side?c.side+' ±'+c.axis:'+Y rest')+' gap '+c.gap+' mm · μ '+c.friction+(c.retainedAxes?' · retained '+c.retainedAxes.join(' and '):''),row);
       const select=add('select','',row);
       select.style.cssText=style;
-      select.setAttribute('aria-label','Rest at '+c.node);
-      select.add(new Option('Apply rest edit','apply'));
+      select.setAttribute('aria-label',(c.side||'Rest')+' at '+c.node);
+      select.add(new Option(c.side?'Apply '+c.side+' gap':'Apply rest edit','apply'));
       select.add(new Option('Retain native restraint','retain'));
-      selections.push([c.id,select]);continue;
+      selections.push([c.decision||c.id,select]);continue;
     }
     if(c.kind==='move'){if(c.bends?.length)add('strong','Review adjacent bends '+c.bends.join(', ')+' · ',row);add('strong','Station '+c.node+' · Δ XYZ '+c.delta.join(', ')+' mm',row);continue;}
     if(c.kind==='merge'){add('strong','Rejoin split at '+c.newNode+' using verified parent',row);continue;}
