@@ -1,0 +1,126 @@
+import {encode,decode,hash,zip,unzip} from './archive.js';
+import {nativeIndex,writeNative} from './native.js';
+import {compare,review} from './compare.js';
+import {arrayBufferToBase64} from '../core/output-utils.js';
+import {fromUxmlXml} from '../../../vendor/from-uxml-xml.js';
+import {toUxmlXml} from '../../../converters/uxml-cii/uxml-writer.js';
+
+const json=o=>JSON.stringify(o,null,2);
+const binary=(name,bytes)=>({name,base64:arrayBufferToBase64(bytes),mime:'application/octet-stream'});
+const audit=(stem,report)=>({name:stem+'.history.audit.json',text:json(report),mime:'application/json'});
+const schema='cii-history/v1';
+const stemOf=name=>name.replace(/\.[^.]+$/,'').replace(/[^\w-]+/g,'_');
+async function checkpoint(files,name,bytes,text,report,parent=null){
+  const rev=parent?'R'+(Number(parent.slice(1))+1):'R0';
+  const graph=fromUxmlXml(text),sourceHash=await hash(bytes);
+  const project=parent?await hash(files.get('R0/original.CII')):sourceHash;
+  graph.header.ciiHistory={project,revision:rev,sourceHash};
+  const model=toUxmlXml(graph),prefix=rev+'/';
+  const {elements,owners}=nativeIndex(bytes,graph);
+  files.set(prefix+'original.CII',bytes);
+  files.set(prefix+'baseline.uxml',encode(model));
+  files.set(prefix+'elements.json',encode(json({elements,owners})));
+  files.set(prefix+'revision.json',encode(json({rev,parent,sourceHash,report})));
+  files.delete('manifest.json');
+  const sums={};
+  for(const [k,v] of files)sums[k]=await hash(v);
+  files.set('manifest.json',encode(json({schema,project,head:rev,sourceName:name,files:sums})));
+  const stem=stemOf(name)+'-'+rev,history=await zip(files);
+  const modelName=stem+'.uxml',historyName=stem+'.ciihistory.zip';
+  const bundle=await zip(new Map([[modelName,encode(model)],[historyName,history]]));
+  return [{name:modelName,text:model,mime:'application/xml'},binary(historyName,history),binary(stem+'.project.zip',bundle)];
+}
+export async function startHistory(result,primary){
+  const model=result.outputs[0];
+  const report=JSON.parse(result.outputs.find(o=>o.name.endsWith('_cii_uxml.audit.json')).text);
+  const [working,...files]=await checkpoint(new Map(),primary.name,new Uint8Array(primary.bytes),model.text,report);
+  Object.assign(model,working);
+  result.outputs.push(...files);
+  result.logs.stdout.push('R0 saved. Project ZIP includes private original CII and editable UXML.');
+}
+async function open(files){
+  const manifest=JSON.parse(decode(files.get('manifest.json')));
+  if(![schema,'cii-history/example-0.1'].includes(manifest.schema)||!/^R\d+$/.test(manifest.head))throw Error('Unknown history format');
+  for(const [k,v] of files){
+    if(k!=='manifest.json'&&await hash(v)!==manifest.files[k])throw Error('History hash mismatch '+k);
+  }
+  for(const k of Object.keys(manifest.files))if(!files.has(k))throw Error('Incomplete history');
+  return manifest;
+}
+export async function unpackProject(primary){
+  const entries=await unzip(primary.bytes);
+  const pick=ext=>{
+    const matches=[...entries].filter(([k])=>k.endsWith(ext));
+    if(matches.length!==1)throw Error('Project requires one '+ext);
+    return {name:matches[0][0],bytes:matches[0][1]};
+  };
+  return [{...pick('.uxml'),role:'primary'},{...pick('.ciihistory.zip'),role:'history'}];
+}
+export function notice(stem,report,message){
+  return {ok:true,reviewOnly:true,reviewMessage:message,outputs:[audit(stem,{...report,message})],
+    logs:{stdout:[],stderr:[message]}};
+}
+export async function reconcile(primary,side,options,reopen,regenerate){
+  const files=await unzip(side.bytes),manifest=await open(files);
+  const rev=manifest.head,prefix=rev+'/',src=files.get(prefix+'original.CII');
+  const baseline=decode(files.get(prefix+'baseline.uxml'));
+  const base=fromUxmlXml(baseline),text=decode(primary.bytes),current=fromUxmlXml(text);
+  current.sources=current.sources.filter(s=>s.kind!=="cii14-source-v1");
+  if(base.header.modelId!==current.header.modelId||base.header.createdAt!==current.header.createdAt||
+     json(base.header.ciiHistory)!==json(current.header.ciiHistory))throw Error('Different project or parent revision');
+  if(manifest.schema===schema&&(base.header.ciiHistory?.sourceHash!==await hash(src)||
+    base.header.ciiHistory?.revision!==rev||base.header.ciiHistory?.project!==await hash(files.get('R0/original.CII'))))throw Error('Revision binding failed');
+  const index=nativeIndex(src,base),stem=stemOf(manifest.sourceName);
+  const report={revision:rev,elements:index.count,inputHash:await hash(primary.bytes),...compare(base,current,index)};
+  report.sourceHash=await hash(src);
+  report.unchangedPrimary=index.count-new Set(report.changes.filter(c=>c.record).map(c=>c.record)).size;
+  if(report.unsupported.length)delete report.unchangedPrimary;
+  report.auxiliaryReferences=Object.values(index.owners).reduce((n,refs)=>n+refs.length,0);
+  const picks=await review(report,rev,options,base);
+  if(picks.action==='audit')return notice(stem,report,'Comparison only');
+  if(picks.action==='original'){
+    const r=notice(stem,report,'Original revision only. Edits excluded.');
+    r.outputs.unshift(binary(stem+'-'+rev+'-original.cii',src));return r;
+  }
+  if(report.unsupported.length){
+    const r=await regenerate();
+    r.outputs.push(audit(stem,report));r.logs.stderr.unshift('Outside native scope. Geometry regeneration may omit native data.');
+    return r;
+  }
+  for(const item of report.changes){
+    if(item.kind==='wall')continue;
+    const choice=picks[item.id];
+    if(choice==='recover'||(choice==='remove'&&item.removable)){item.was=item.kind;item.kind=choice;}
+    else {
+      const r=notice(stem,report,'Unresolved omission. Original available separately. Pending changes excluded.');
+      r.outputs.push(binary(stem+'-'+rev+'-original.cii',src));return r;
+    }
+  }
+  const bytes=writeNative(index,report.changes);
+  const removed=report.changes.filter(c=>c.kind==='remove');
+  const result=await reopen({role:'primary',name:manifest.sourceName,bytes});
+  const model=result.outputs.find(o=>o.name.endsWith('.uxml'));
+  if(!result.ok||!model){
+    const r=notice(stem,report,'Native readback failed. See diagnostics for unresolved geometry.');
+    r.outputs.push(binary(stem+'-'+rev+'-original.cii',src),...result.outputs);
+    r.logs.stderr.push(...result.logs.stderr);
+    return r;
+  }
+  const graph=fromUxmlXml(model.text),check=nativeIndex(bytes,graph);
+  if(check.count!==index.count-removed.length)throw Error('Readback count mismatch');
+  const retained=index.elements.filter(e=>!removed.some(c=>c.record===e.record));
+  const byId=new Map(graph.components.map(c=>[c.id,c]));
+  check.elements.forEach((e,i)=>{
+    const old=retained[i],wall=report.changes.find(c=>c.record===old.record&&c.kind==='wall');
+    if(e.from!==old.from||e.to!==old.to||json(e.pointers)!==json(old.pointers)||
+      (wall&&byId.get(e.id).derived.engineeringGeometry.wallThicknessMm!==wall.value))throw Error('Native readback mismatch '+old.record);
+  });
+  report.outputHash=await hash(bytes);
+  report.mode=removed.length?'deletion review':report.changes.some(c=>c.kind==='wall')?'native edit':'source recovery';
+  const outputs=[binary(stem+'-'+rev+'-export.cii',bytes),audit(stem,report)];
+  if(options.generateHistory!==false)outputs.push(...await checkpoint(files,manifest.sourceName,bytes,model.text,report,rev));
+  else outputs.push(model);
+  const message=report.mode+' · '+check.count+' elements. Verify geometry and supports before analysis.';
+  outputs.push(...result.outputs.filter(o=>o.name.endsWith('.audit.json')));
+  return {ok:true,reviewOnly:true,reviewMessage:message,outputs,logs:{stdout:[message],stderr:result.logs.stderr}};
+}

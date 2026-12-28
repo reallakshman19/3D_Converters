@@ -769,6 +769,8 @@ const CONVERTER_DEFS = {
     id: 'uxml_cii_v14',
     label: 'UXML ↔ CII v14',
     ...UXML_CII_INPUTS,
+    primaryAccept: UXML_CII_INPUTS.primaryAccept + ',.zip',
+    primaryLabel: 'UXML, CII or history project ZIP',
     description: 'Export validated CAESAR neutral v14. Open CII v14, v11, and compact AVEVA PSI 4.5 (2014-format) as editable UXML. The audit records version-specific losses and exchange warnings.',
     defaults: { ...UXML_CII_DEFAULTS, preserveSource: true, allowLossy: false },
     fields: [
