@@ -101,7 +101,13 @@ export function directGaps(base,current,info){
         component.rawAttributes[key]===edited.rawAttributes[key])continue;
     const support=current.supports.find(s=>s.id===original.id);
     if(!support?.restraint||original.supportKind!=='REST')continue;
-    const before=JSON.parse(component.rawAttributes[key]),after=JSON.parse(edited.rawAttributes[key]);
+    let before,after;
+    try {
+      before=JSON.parse(component.rawAttributes[key]);
+      after=JSON.parse(edited.rawAttributes[key]);
+    } catch { continue; } // Leave the edit untouched for the normal difference review.
+    if(![before,after].every(value=>Array.isArray(value?.clearances)&&
+      value.clearances.every(row=>row&&typeof row.role==='string')))continue;
     const copy=structuredClone(original),slots=[copy.restraint,...(copy.restraint.additionalRestraints||[])];
     const sides=after.clearances.filter(c=>c.role!=='rest');
     if(!sides.length||before.clearances.length!==slots.length||after.clearances.length!==slots.length)continue;

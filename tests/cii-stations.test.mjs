@@ -45,3 +45,38 @@ test('7 mm gap is inclusive, reviewed, reversible and independent of the CII IDs
   doc.components[1].rawAttributes['CII-MATERIAL-NUMBER']=99;
   assert.equal(proposeRepairs(doc,7).candidates[0].eligible,false);
 });
+
+import {keepStationIdentity} from '../converters/uxml-cii/station-identity.js';
+import {directGaps,supportChanges} from '../tabs/model-converters/history/support-edits.js';
+
+test('generated numbers converge only when the CII position has one station',()=>{
+  const pos={x:0,y:10,z:7};
+  for(const stations of [[1540],[1540,1550],[]]){
+    const anchors=stations.map(ciiStationId=>({point:pos,meta:{ciiStationId}}));
+    const rows=[10,20,30].map(number=>({numbered:true,number,pos}));
+    const trace=[{node:'20/30'},{node:30}];
+    keepStationIdentity({anchors},[{rows}],trace,()=>{});
+    assert.deepEqual(rows.map(r=>r.number),stations.length===1?[10,10,10]:[10,20,30]);
+    assert.deepEqual(trace.map(t=>t.node),stations.length===1?['10/10',10]:['20/30',30]);
+  }
+});
+
+test('asymmetric stop and guide values survive review without issuing a single-gap write',()=>{
+  for(const role of ['guide','stop']){
+    const sides=[{role,neg:3,pos:9,axis:'X'}];
+    const row={node:530,status:'Matched',sides};
+    assert.deepEqual(supportChanges([row],{slots:[]},{}),[]);
+    assert.deepEqual(row.unequal,sides);
+    assert.match(row.status,/3 .*9 mm/);
+  }
+});
+
+test('unreadable exchange clearances remain available for difference review',()=>{
+  const model=value=>({components:[{id:'a',rawAttributes:{'PIPETOOLS-SUPPORT-CLEARANCES':value}}],
+    supports:[{id:'s',componentId:'a',supportKind:'REST',restraint:{}}]});
+  for(const value of ['{','null','{"clearances":[null]}']){
+    const edited=model(value);
+    assert.deepEqual(directGaps(model('{"clearances":[]}'),edited,{}),[]);
+    assert.deepEqual(edited,model(value));
+  }
+});

@@ -29,7 +29,9 @@ jobs:
           fetch-depth: 0
       - name: Verify direct-main and syntax before browser
         run: |
-          test "$(git merge-base HEAD origin/main)" = "4f14beb37bc0b719453c52a116c1c5d7183d2fd0"
+          base="${{ github.event.pull_request.base.sha || github.sha }}"
+          git merge-base --is-ancestor 4f14beb37bc0b719453c52a116c1c5d7183d2fd0 "$base"
+          test "$(git merge-base HEAD "$base")" = "$base"
           node --check scripts/lfj-226-o1-worker-intake-browser.mjs
           node --check scripts/lfj-226-o1-resolver-domain-browser.mjs
           node --check scripts/lfj-226-o1-source-authority-browser.mjs
