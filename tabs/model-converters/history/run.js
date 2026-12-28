@@ -1,5 +1,8 @@
 import {encode,decode,hash,zip,unzip} from './archive.js';
-import {nativeIndex,writeNative} from './native.js';
+import {readEditor,geometryChanges} from './geometry.js';
+import {junctions} from './junctions.js';
+import {dependencies} from './dependencies.js';
+import {nativeIndex,writeNative,planGeometry,verifyVector,joinSplit} from './native.js';
 import {compare,review} from './compare.js';
 import {arrayBufferToBase64} from '../core/output-utils.js';
 import {fromUxmlXml} from '../../../vendor/from-uxml-xml.js';
@@ -16,7 +19,9 @@ async function checkpoint(files,name,bytes,text,report,parent=null){
   const project=parent?await hash(files.get('R0/original.CII')):sourceHash;
   graph.header.ciiHistory={project,revision:rev,sourceHash};
   const model=toUxmlXml(graph),prefix=rev+'/';
-  const {elements,owners}=nativeIndex(bytes,graph);
+  const native=nativeIndex(bytes,graph);
+  const {elements,owners}=native;
+  files.set(prefix+'dependencies.json',encode(json(dependencies(native,graph))));
   files.set(prefix+'original.CII',bytes);
   files.set(prefix+'baseline.uxml',encode(model));
   files.set(prefix+'elements.json',encode(json({elements,owners})));
@@ -63,24 +68,53 @@ export function notice(stem,report,message){
 export async function reconcile(primary,side,options,reopen,regenerate){
   const files=await unzip(side.bytes),manifest=await open(files);
   const rev=manifest.head,prefix=rev+'/',src=files.get(prefix+'original.CII');
-  const baseline=decode(files.get(prefix+'baseline.uxml'));
-  const base=fromUxmlXml(baseline),text=decode(primary.bytes),current=fromUxmlXml(text);
+  let baseline=decode(files.get(prefix+'baseline.uxml'));
+  let base=fromUxmlXml(baseline),source=src;
+  const {current,projection}=readEditor(decode(primary.bytes),base);
+  const prior=JSON.parse(decode(files.get(prefix+'revision.json')));
+  let merge,joined;
+  if(prior.parent&&current.header.ciiHistory?.revision===prior.parent&&prior.report?.changes?.length===1&&prior.report.changes[0].kind==='split'){
+    const parent=fromUxmlXml(decode(files.get(prior.parent+'/baseline.uxml')));
+    source=files.get(prior.parent+'/original.CII');
+    if(await hash(src)!==prior.report.outputHash||await hash(source)!==prior.report.sourceHash)
+      throw Error('Split lineage mismatch');
+    joined=joinSplit(nativeIndex(src,base),prior.report.changes[0],nativeIndex(source,parent));
+    if(await hash(joined)!==prior.report.sourceHash)throw Error('Merged records differ from original');
+    base=parent;
+    merge={...prior.report.changes[0],kind:'merge'};
+  }
   current.sources=current.sources.filter(s=>s.kind!=="cii14-source-v1");
   if(base.header.modelId!==current.header.modelId||base.header.createdAt!==current.header.createdAt||
      json(base.header.ciiHistory)!==json(current.header.ciiHistory))throw Error('Different project or parent revision');
-  if(manifest.schema===schema&&(base.header.ciiHistory?.sourceHash!==await hash(src)||
+  if(!merge&&manifest.schema===schema&&(base.header.ciiHistory?.sourceHash!==await hash(src)||
     base.header.ciiHistory?.revision!==rev||base.header.ciiHistory?.project!==await hash(files.get('R0/original.CII'))))throw Error('Revision binding failed');
-  const index=nativeIndex(src,base),stem=stemOf(manifest.sourceName);
-  const report={revision:rev,elements:index.count,inputHash:await hash(primary.bytes),...compare(base,current,index)};
+  const index=nativeIndex(source,base),stem=stemOf(manifest.sourceName);
+  const info=dependencies(index,base);
+  info.junctions=junctions(index,base);
+  let edits=[],issue;
+  try {edits=geometryChanges(base,current,index);}
+  catch(e){issue=e.message;}
+  const report={revision:rev,projection,elements:index.count,inputHash:await hash(primary.bytes),...compare(base,current,index)};
+  if(issue)report.unsupported.push({reason:issue});
+  if(merge&&(edits.length||report.unsupported.length||report.changes.length))throw Error('Merge requires the exact unsplit parent');
+  report.changes.push(...(merge?[merge]:edits));
   report.sourceHash=await hash(src);
-  report.unchangedPrimary=index.count-new Set(report.changes.filter(c=>c.record).map(c=>c.record)).size;
+  report.nativeContext={secondAxes:info.twoWayOrSigned.length,connected:info.connected.length,hangers:info.hangers.length,
+    bends:base.components.filter(c=>c.type==='ELBOW').length,olets:base.components.filter(c=>c.type==='OLET').length};
+  const split=edits.find(c=>c.kind==='split');
+  if(split)split.newNode=index.elements.reduce((max,e)=>Math.max(max,e.from,e.to),0)+1;
+  report.unchangedPrimary=index.count-new Set(report.changes.filter(c=>c.record).flatMap(c=>c.records||[c.record])).size;
   if(report.unsupported.length)delete report.unchangedPrimary;
   report.auxiliaryReferences=Object.values(index.owners).reduce((n,refs)=>n+refs.length,0);
-  const picks=await review(report,rev,options,base);
+  const picks=await review(report,rev,options,base,info);
   if(picks.action==='audit')return notice(stem,report,'Comparison only');
   if(picks.action==='original'){
     const r=notice(stem,report,'Original revision only. Edits excluded.');
     r.outputs.unshift(binary(stem+'-'+rev+'-original.cii',src));return r;
+  }
+  if(report.unsupported.length&&projection){
+    const r=notice(stem,report,'Review project changes outside verified station scope. Original available separately.');
+    r.outputs.push(binary(stem+'-'+rev+'-original.cii',src));return r;
   }
   if(report.unsupported.length){
     const r=await regenerate();
@@ -88,7 +122,7 @@ export async function reconcile(primary,side,options,reopen,regenerate){
     return r;
   }
   for(const item of report.changes){
-    if(item.kind==='wall')continue;
+    if(['wall','move','split','merge'].includes(item.kind))continue;
     const choice=picks[item.id];
     if(choice==='recover'||(choice==='remove'&&item.removable)){item.was=item.kind;item.kind=choice;}
     else {
@@ -96,7 +130,13 @@ export async function reconcile(primary,side,options,reopen,regenerate){
       r.outputs.push(binary(stem+'-'+rev+'-original.cii',src));return r;
     }
   }
-  const bytes=writeNative(index,report.changes);
+  if(split&&picks.newNode!==undefined)split.newNode=Number(picks.newNode);
+  try{planGeometry(index,report.changes,base,info);}
+  catch(error){
+    const r=notice(stem,report,error.message+'. Original revision available separately.');
+    r.outputs.push(binary(stem+'-'+rev+'-original.cii',src));return r;
+  }
+  const bytes=joined??writeNative(index,report.changes);
   const removed=report.changes.filter(c=>c.kind==='remove');
   const result=await reopen({role:'primary',name:manifest.sourceName,bytes});
   const model=result.outputs.find(o=>o.name.endsWith('.uxml'));
@@ -107,20 +147,24 @@ export async function reconcile(primary,side,options,reopen,regenerate){
     return r;
   }
   const graph=fromUxmlXml(model.text),check=nativeIndex(bytes,graph);
-  if(check.count!==index.count-removed.length)throw Error('Readback count mismatch');
+  if(check.count!==index.elements.length-removed.length)throw Error('Readback count mismatch');
   const retained=index.elements.filter(e=>!removed.some(c=>c.record===e.record));
   const byId=new Map(graph.components.map(c=>[c.id,c]));
   check.elements.forEach((e,i)=>{
     const old=retained[i],wall=report.changes.find(c=>c.record===old.record&&c.kind==='wall');
+    verifyVector(old,check,e);
     if(e.from!==old.from||e.to!==old.to||json(e.pointers)!==json(old.pointers)||
       (wall&&byId.get(e.id).derived.engineeringGeometry.wallThicknessMm!==wall.value))throw Error('Native readback mismatch '+old.record);
   });
   report.outputHash=await hash(bytes);
-  report.mode=removed.length?'deletion review':report.changes.some(c=>c.kind==='wall')?'native edit':'source recovery';
+  report.readbackJunctions=junctions(check,graph);
+  report.preservedNativeSlots=info.slots.length;
+  report.mode=merge?'merge verified split':split?'split':edits.length?'connected geometry edit':removed.length?'deletion review':report.changes.some(c=>c.kind==='wall')?'native edit':'source recovery';
   const outputs=[binary(stem+'-'+rev+'-export.cii',bytes),audit(stem,report)];
   if(options.generateHistory!==false)outputs.push(...await checkpoint(files,manifest.sourceName,bytes,model.text,report,rev));
   else outputs.push(model);
-  const message=report.mode+' · '+check.count+' elements. Verify geometry and supports before analysis.';
+  outputs.push(audit(stem+'.dependencies',info));
+  const message=(projection?'Review projection · straight station changes only. ':'')+report.mode+' · '+check.count+' elements. Verify geometry and supports before analysis.';
   outputs.push(...result.outputs.filter(o=>o.name.endsWith('.audit.json')));
   return {ok:true,reviewOnly:true,reviewMessage:message,outputs,logs:{stdout:[message],stderr:result.logs.stderr}};
 }

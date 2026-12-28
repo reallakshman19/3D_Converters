@@ -1,3 +1,4 @@
+import {showDependencies} from './dependencies.js';
 import {inspect} from './inspect.js';
 const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'
   ?Object.fromEntries(Object.keys(v).sort().map(k=>[k,canonical(v[k])])):v;
@@ -64,7 +65,7 @@ export function compare(base,current,index){
   return {changes,unsupported};
 }
 
-export async function review(report,revision,options,base){
+export async function review(report,revision,options,base,info){
   if(typeof document==='undefined')return options.historyDecisions||{};
   const dialog=document.createElement('dialog');
   dialog.id='cii-history-review';
@@ -76,6 +77,9 @@ export async function review(report,revision,options,base){
   add('p',report.elements+' elements · '+report.changes.length+' changes · '+report.unsupported.length+' outside native patch scope');
   add('p','Unchanged records retain their original node numbers, loads and auxiliary data. Verify the result before analysis.');
   const highlight=inspect(dialog,base);
+  showDependencies(add,info,highlight,base);
+  if(report.projection)add('p',report.projection.message+' '+report.projection.ignored.length+' excluded positions.');
+  let nodeInput;
   const selections=[];
   const style='margin:5px;padding:8px;background:#183758;color:white;border:1px solid #44749c;border-radius:6px;cursor:pointer';
   for(const c of report.changes){
@@ -86,6 +90,13 @@ export async function review(report,revision,options,base){
       const locate=add('button','Locate',row);
       locate.style.cssText=style;
       locate.onclick=()=>highlight(c.id);
+    }
+    if(c.kind==='move'){add('strong','Station '+c.node+' · Δ XYZ '+c.delta.join(', ')+' mm',row);continue;}
+    if(c.kind==='merge'){add('strong','Rejoin split at '+c.newNode+' using verified parent',row);continue;}
+    if(c.kind==='split'){
+      add('strong','New CII node ',row);
+      nodeInput=add('input','',row);nodeInput.type='number';nodeInput.min=1;nodeInput.value=c.newNode;
+      nodeInput.setAttribute('aria-label','New CII node');continue;
     }
     if(c.kind==='wall'){add('strong',c.before+' → '+c.value+' mm',row);continue;}
     if(report.unsupported.length)continue;
@@ -122,5 +133,5 @@ export async function review(report,revision,options,base){
   dialog.showModal();
   const action=await new Promise(resolve=>dialog.onclose=()=>resolve(dialog.returnValue||'audit'));
   dialog.remove();
-  return {action,...Object.fromEntries(selections.map(([id,s])=>[id,s.value]))};
+  return {action,newNode:nodeInput?.value,...Object.fromEntries(selections.map(([id,s])=>[id,s.value]))};
 }
