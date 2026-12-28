@@ -1,0 +1,49 @@
+{
+  "schema": "EngineeringValidationCase.v1",
+  "calculationId": "RELIEF.GAS.REACTION_FORCE",
+  "caseId": "GAS_HAND_REAL_GAS_Z",
+  "label": "Hand case: typed Z = 0.85 in the closed-system force",
+  "basis": "HAND",
+  "source": {
+    "label": "Closed-form hand case",
+    "detail": "Gas density at set pressure and relieving temperature (ideal, or with a typed Z), F3 = ρ v² A.",
+    "url": null
+  },
+  "note": "",
+  "request": {
+    "inputs": {
+      "massFlowRate": 2,
+      "reliefTemperature": 300,
+      "specificHeatRatio": 1.4,
+      "molecularWeight": 28.97,
+      "setPressure": 898675,
+      "atmosphericPressure": 101325,
+      "dischargeExitArea": 0.01,
+      "closedSystemFlowArea": 0.001,
+      "dynamicLoadFactor": 1.5,
+      "compressibilityFactor": 0.85,
+      "compressibilitySource": "Hand case"
+    },
+    "inputUnits": {}
+  },
+  "expected": [
+    {
+      "quantity": "F3 = ρ v² A with ρ = Ps·M/(Z·R·T)",
+      "unit": "N",
+      "value": 292.74255679530546,
+      "tolerance": 1e-12,
+      "note": ""
+    },
+    {
+      "quantity": "Z is marked as typed in",
+      "unit": "",
+      "value": "ENTERED",
+      "tolerance": null,
+      "note": ""
+    }
+  ],
+  "loadable": true,
+  "recordStatus": "PASS",
+  "testedRevision": "d98ad00e0e699d48e8a780a54189cdc14ce333cc",
+  "designAuthority": false
+}

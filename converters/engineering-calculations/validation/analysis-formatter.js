@@ -62,7 +62,7 @@ function gasReliefAnalysis(o = {}) {
   return [
     step('Momentum thrust F1', 'API 520: (W/366)·√(kT/((k+1)M))', o.momentumForce, 'N'),
     step('Exit pressure P2 & area force F2', 'P2 = W/(366·A)·√(T/(k(k+1)M))', `${fmtVal(o.exitPressure)} Pa → F2=${fmtVal(o.pressureForce)}`, 'N'),
-    step('Open / Closed / Dynamic Pop', 'Open=F1+F2; Closed=W²RT/(Ps·A); Dyn=DLF·F1', `${fmtVal(o.openSystemForce)} / ${fmtVal(o.closedSystemForce)} / ${fmtVal(o.dynamicForce)}`, 'N'),
+    step('Open / Closed / Dynamic Pop', 'Open=F1+F2; Closed=W²ZRT/(M·Ps·A); Dyn=DLF·F1', `${fmtVal(o.openSystemForce)} / ${fmtVal(o.closedSystemForce)} / ${fmtVal(o.dynamicForce)}`, 'N'),
   ];
 }
 

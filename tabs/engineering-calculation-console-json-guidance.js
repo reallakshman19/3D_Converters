@@ -41,7 +41,7 @@ const GUIDANCE = Object.freeze({
       example: Object.freeze({ family: 'DSS' }),
     }),
     factorOverrides: Object.freeze({
-      help: 'Optional explicit B31.3 factor overrides. Keys follow the material-factor API: S allowable stress in MPa, and dimensionless E, W, and Y.',
+      help: 'Older JSON form of the typed S, E, W and Y fields, kept so saved requests still open. Use the typed fields instead; a factor given in both places is refused.',
       example: Object.freeze({ S: 170, E: 1, W: 1, Y: 0.4 }),
     }),
   }),

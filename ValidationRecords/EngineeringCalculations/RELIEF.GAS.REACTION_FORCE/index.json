@@ -2,14 +2,14 @@
   "schema": "EngineeringValidationRecordManifest.v1",
   "calculationId": "RELIEF.GAS.REACTION_FORCE",
   "title": "Gas / vapour relief reaction force (API 520 Part II)",
-  "testedRevision": "92ec149",
+  "testedRevision": "d98ad00e0e699d48e8a780a54189cdc14ce333cc",
   "status": "PASS",
   "summary": {
-    "cases": 4,
-    "passedCases": 4,
+    "cases": 5,
+    "passedCases": 5,
     "failedCases": 0,
-    "checks": 16,
-    "passedChecks": 16,
+    "checks": 18,
+    "passedChecks": 18,
     "byBasis": {
       "WORKBOOK": {
         "cases": 3,
@@ -17,8 +17,8 @@
         "largestRelativeDeviation": 0.0032025633952713324
       },
       "HAND": {
-        "cases": 1,
-        "passed": 1,
+        "cases": 2,
+        "passed": 2,
         "largestRelativeDeviation": 1.650491358708446e-16
       }
     },
@@ -42,14 +42,14 @@
     {
       "id": "hand-closed-form",
       "label": "Closed-form hand case",
-      "detail": "Ideal-gas density at outlet conditions, F3 = ρ v² A."
+      "detail": "Gas density at set pressure and relieving temperature (ideal, or with a typed Z), F3 = ρ v² A."
     }
   ],
   "scope": {
     "covered": [
       "F1 momentum, P2 exit pressure, F2 pressure thrust (open system)",
       "F4 = DLF × F1 (user-entered DLF, no default)",
-      "F3 closed-system force"
+      "F3 closed-system force, with an ideal gas or a typed Z"
     ],
     "outOfScope": [
       "Gas Flow Rev A sheet’s own F2 (a different method, not compared)",
@@ -93,6 +93,15 @@
       "status": "PASS",
       "record": "GAS_HAND_RHO_V2_A.pdf",
       "project": "GAS_HAND_RHO_V2_A.project.json"
+    },
+    {
+      "caseId": "GAS_HAND_REAL_GAS_Z",
+      "label": "Hand case: typed Z = 0.85 in the closed-system force",
+      "basis": "HAND",
+      "sourceId": "hand-closed-form",
+      "status": "PASS",
+      "record": "GAS_HAND_REAL_GAS_Z.pdf",
+      "project": "GAS_HAND_REAL_GAS_Z.project.json"
     }
   ],
   "designAuthority": false

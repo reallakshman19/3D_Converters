@@ -50,7 +50,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 825da2ed3e93) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: d98ad00e0e69) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -541,7 +541,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 825da2ed3e93) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: d98ad00e0e69) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -769,7 +769,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 825da2ed3e93) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: d98ad00e0e69) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -872,7 +872,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 3626 >>
+<< /Length 3658 >>
 stream
 q
 0.08 0.24 0.34 rg
@@ -907,7 +907,7 @@ BT
 0.28 0.33 0.41 rg
 /F1 7.5 Tf
 40 23.89 Td
-(Benchmark comparison only; no design authority or code compliance. Tested: 825da2ed3e93) Tj
+(Benchmark comparison only; no design authority or code compliance. Tested: d98ad00e0e69) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -1086,7 +1086,7 @@ BT
 0.09 0.15 0.21 rg
 /F1 9 Tf
 52 612.19 Td
-(Typed-in factors) Tj
+(Typed-in factors, in their own fields or as JSON) Tj
 ET
 BT
 0.28 0.33 0.41 rg
@@ -1174,9 +1174,9 @@ xref
 0000009693 00000 n 
 0000011607 00000 n 
 0000011751 00000 n 
-0000015430 00000 n 
+0000015462 00000 n 
 trailer
 << /Size 14 /Root 1 0 R /Info 5 0 R >>
 startxref
-15574
+15606
 %%EOF

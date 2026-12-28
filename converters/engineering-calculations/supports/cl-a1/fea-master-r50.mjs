@@ -26,6 +26,8 @@ export const R50_GAPS=[
  ['jointLength','Free length of the joint plate'],['tipDepth','Gusset tip depth (rectangular, from shoe drawings CL-S1/CL-S2 Rev 01)'],
  ['ear','Ear lever, thickness and root width (no R50 ear data)']
 ];
+// Roadmap D-15: CL-S1 and CL-S2 draw these plates for NPS 6 to 24 but give no thickness, so it is typed by hand.
+export const STIFFENER_GAP=['stiffener','Shoe stiffener plate thickness (not on drawings CL-S1/CL-S2 for NPS 6 to 24; this fill checks the shoe web, so to check a stiffener type its thickness in Plate thickness b)'];
 const ASSUMED='Assumption';
 const tryTransfer=(design,kind,options,current)=>{try{return liveDesignTransfer(design,kind,{band:0,...options},current).patch;}catch{return {};}};
 const pos=v=>typeof v==='number'&&Number.isFinite(v)&&v>0;
@@ -83,6 +85,7 @@ export function r50Master(design,{strip='web'}={}){
  put('integration','segment',SOURCE.view);put('kn',CONTACT_STIFFNESS.value,CONTACT_STIFFNESS.source);
  for(const [k,v] of Object.entries(R50_TRIAL))if(!(k in values))put(k,v,SOURCE.trial);
  const gaps=R50_GAPS.filter(([k])=>(k==='ear'&&!ear)||(k!=='ear'&&(!(k in values)||sources[k].startsWith(SOURCE.trial)||sources[k].startsWith(ASSUMED)))).filter(([k])=>!(ear&&k==='tipDepth'));
+ const nps=design.bands[0].linkedInputs.nps;if(!ear&&nps>=6&&nps<=24)gaps.push(STIFFENER_GAP);
  if(ear&&!bolt)gaps.push(['earForce',EAR_FORCE_NOTE+' (strip Fx, Fy, Mz)']);
  if(ear)gaps.push(['earPlane',EAR_PLANE_NOTE]);
  if(bolt)gaps.push(...bolt.notes);
