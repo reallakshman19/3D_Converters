@@ -1,8 +1,9 @@
+import {supportChanges,verifySupports} from './support-edits.js';
 import {encode,decode,hash,zip,unzip} from './archive.js';
 import {readEditor,geometryChanges} from './geometry.js';
 import {junctions} from './junctions.js';
 import {dependencies} from './dependencies.js';
-import {nativeIndex,writeNative,planGeometry,verifyVector,joinSplit} from './native.js';
+import {applyJoin,joinOptions,nativeIndex,writeNative,planGeometry,verifyVector,joinSplit} from './native.js';
 import {compare,review} from './compare.js';
 import {arrayBufferToBase64} from '../core/output-utils.js';
 import {fromUxmlXml} from '../../../vendor/from-uxml-xml.js';
@@ -92,7 +93,7 @@ export async function reconcile(primary,side,options,reopen,regenerate){
   const info=dependencies(index,base);
   info.junctions=junctions(index,base);
   let edits=[],issue;
-  try {edits=geometryChanges(base,current,index);}
+  try {edits=geometryChanges(base,current,index);edits.push(...supportChanges(projection?.supports,info,base));}
   catch(e){issue=e.message;}
   const report={revision:rev,projection,elements:index.count,inputHash:await hash(primary.bytes),...compare(base,current,index)};
   if(issue)report.unsupported.push({reason:issue});
@@ -106,6 +107,7 @@ export async function reconcile(primary,side,options,reopen,regenerate){
   report.unchangedPrimary=index.count-new Set(report.changes.filter(c=>c.record).flatMap(c=>c.records||[c.record])).size;
   if(report.unsupported.length)delete report.unchangedPrimary;
   report.auxiliaryReferences=Object.values(index.owners).reduce((n,refs)=>n+refs.length,0);
+  if(!projection&&!report.changes.length&&!report.unsupported.length)info.joins=joinOptions(index,info,base);
   const picks=await review(report,rev,options,base,info);
   if(picks.action==='audit')return notice(stem,report,'Comparison only');
   if(picks.action==='original'){
@@ -122,7 +124,7 @@ export async function reconcile(primary,side,options,reopen,regenerate){
     return r;
   }
   for(const item of report.changes){
-    if(['wall','move','split','merge'].includes(item.kind))continue;
+    if(['wall','move','split','merge','support'].includes(item.kind))continue;
     const choice=picks[item.id];
     if(choice==='recover'||(choice==='remove'&&item.removable)){item.was=item.kind;item.kind=choice;}
     else {
@@ -130,11 +132,18 @@ export async function reconcile(primary,side,options,reopen,regenerate){
       r.outputs.push(binary(stem+'-'+rev+'-original.cii',src));return r;
     }
   }
+  for(const c of report.changes)if(c.kind==='support'&&picks[c.id]==='retain')c.kind='retain';
   if(split&&picks.newNode!==undefined)split.newNode=Number(picks.newNode);
   try{planGeometry(index,report.changes,base,info);}
   catch(error){
     const r=notice(stem,report,error.message+'. Original revision available separately.');
     r.outputs.push(binary(stem+'-'+rev+'-original.cii',src));return r;
+  }
+  const choice=info.joins?.find(c=>c.node===Number(picks.joinNode));
+  if(choice){
+    report.join=choice;
+    report.changes.push(applyJoin(index,choice));
+    report.unchangedPrimary-=2;
   }
   const bytes=joined??writeNative(index,report.changes);
   const removed=report.changes.filter(c=>c.kind==='remove');
@@ -156,15 +165,16 @@ export async function reconcile(primary,side,options,reopen,regenerate){
     if(e.from!==old.from||e.to!==old.to||json(e.pointers)!==json(old.pointers)||
       (wall&&byId.get(e.id).derived.engineeringGeometry.wallThicknessMm!==wall.value))throw Error('Native readback mismatch '+old.record);
   });
+  verifySupports(info.slots,dependencies(check,graph).slots,report.changes);
   report.outputHash=await hash(bytes);
   report.readbackJunctions=junctions(check,graph);
   report.preservedNativeSlots=info.slots.length;
-  report.mode=merge?'merge verified split':split?'split':edits.length?'connected geometry edit':removed.length?'deletion review':report.changes.some(c=>c.kind==='wall')?'native edit':'source recovery';
+  report.mode=choice?'explicit pipe join':merge?'merge verified split':split?'split':edits.length?'connected geometry edit':removed.length?'deletion review':report.changes.some(c=>c.kind==='wall')?'native edit':'source recovery';
   const outputs=[binary(stem+'-'+rev+'-export.cii',bytes),audit(stem,report)];
   if(options.generateHistory!==false)outputs.push(...await checkpoint(files,manifest.sourceName,bytes,model.text,report,rev));
   else outputs.push(model);
   outputs.push(audit(stem+'.dependencies',info));
-  const message=(projection?'Review projection · straight station changes only. ':'')+report.mode+' · '+check.count+' elements. Verify geometry and supports before analysis.';
+  const message=(projection?'Review projection · matched pipe and rest changes only. ':'')+report.mode+' · '+check.count+' elements. Verify geometry and supports before analysis.';
   outputs.push(...result.outputs.filter(o=>o.name.endsWith('.audit.json')));
   return {ok:true,reviewOnly:true,reviewMessage:message,outputs,logs:{stdout:[message],stderr:result.logs.stderr}};
 }

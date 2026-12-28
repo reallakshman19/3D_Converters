@@ -41,9 +41,33 @@ for(const stem of ['BM_CII','BUD-16-SYS-009','SYS-001A-14-10-26']){
   writeFileSync(join(out,stem+'-'+mode+'.json'),r.outputs[1].text);
   const side=decode(r.outputs.find(o=>o.name.endsWith('.ciihistory.zip')));
   writeFileSync(join(out,stem+'-'+mode+'.ciihistory.zip'),side);
-  if(mode==='split')split=file('history','split.zip',side);
+  if(mode==='split'){
+    split=file('history','split.zip',side);
+    const change=JSON.parse(r.outputs[1].text).changes[0];
+    if(change.restraintEndpoint){
+      // Join from the current graph, without providing an undo export.
+      const baseline=r.outputs.find(o=>o.name.endsWith('.uxml'));
+      const joinNode=({BM:341,BU:640,SY:25905})[stem.slice(0,2)];
+      const joined=await run({inputFiles:[file('primary',baseline.name,Buffer.from(baseline.text)),split],
+        options:{historyDecisions:{joinNode}}},{versionAdapter:nativeVersionAdapter});
+      assert.equal(JSON.parse(joined.outputs[1].text).join.node,joinNode);
+      if(stem==='BM_CII')assert.deepEqual(decode(joined.outputs[0]),original);
+    }
+  }
   if(mode==='undo')assert.ok(bytes.equals(original));
   if(mode==='move'){
+    const report=JSON.parse(r.outputs[1].text);
+    const support=report.changes.find(c=>c.kind==='support');
+    if(support){
+      assert.deepEqual([support.node,support.gap],({BM:[10,0],BU:[70,2],SY:[20090,4]})[stem.slice(0,2)]);
+      assert.equal(report.changes.filter(c=>c.rotatedRecords?.length).length,2);
+      if(stem.startsWith('BUD')){
+        assert.equal(report.projection.tangents.length,9);
+        assert.equal(report.projection.ignored.length,0);
+        assert.equal(report.projection.supports.length,51);
+        assert.ok(report.projection.supports.every(s=>!s.status.startsWith('Unverified')));
+      }
+    }
     edited=bytes;
     project=decode(r.outputs.find(o=>o.name.endsWith('.project.zip')));
     assert.ok(!edited.equals(original));

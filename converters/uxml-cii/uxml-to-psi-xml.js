@@ -411,7 +411,7 @@ export function convertUxmlToPsiXml(doc, options = {}) {
     return [...up.keys()].filter((x) => find(x) === x).length;
   }
   const readFromCii = (doc.components || []).some(fromCii);
-  const queue = [];
+  const queue = [], outletCentres = new Map();
   const visited = new Set();
   const unmappedMaterials = new Set();
   const zeroStated = new Set();
@@ -606,7 +606,12 @@ export function convertUxmlToPsiXml(doc, options = {}) {
       const pair = runPortsOf(comp);
       if (readFromCii && port.role === 'OLET_BRANCH_OUT') {
         branchWalked.add(comp.id);
-        diag('error', 'UXML_CII_OLET_TO_OLET', `The line out of ${startLabel} ends on the branch side of olet ${comp.id}: a line between two olets (a bypass, for example) cannot be written yet.`, { uxmlId: comp.id });
+        const target = outletCentres.get(comp.id);
+        if (target && target.number !== startRow?.number) {
+          push({ type: 'BRAN', endpoint: 2, numbered: true, ...takeEnd(target.pos, target.number),
+            pos: target.pos, conn: 'BRAN', ...rowBase(comp, lastSection.od, lastSection.wall, lineProc) });
+          loopsClosed.add(comp.id);
+        } else diag('error', 'UXML_CII_OLET_TO_OLET', `The line out of ${startLabel} ends on the branch side of olet ${comp.id}: a line between two olets (a bypass, for example) cannot be written yet.`, { uxmlId: comp.id });
         break;
       }
       if (!pair || !pair.includes(port.role)) { diag('error', 'UXML_CII_RUN_PORT_UNKNOWN', `${comp.type} ${comp.id} entered by unknown port ${port.role}.`, { uxmlId: comp.id }); break; }
@@ -751,6 +756,7 @@ export function convertUxmlToPsiXml(doc, options = {}) {
             const centre = push({ type: 'OLET', endpoint: 0, numbered: true, ...takeEnd(c), pos: c, sifText: sifText(e.comp), ...endsBefore(e), ...rowBase(e.comp, sec.od, sec.wall, proc) });
             push({ type: 'OLET', endpoint: 2, numbered: false, pos: c, ...rowBase(e.comp, sec.od, sec.wall, proc) });
             trace.push({ uxmlId: e.comp.id, uxmlType: 'OLET', psiType: 'OLET', node: centre.number, position: posText(c), note: `weight not carried; header ${comp.id} at ${fmt(e.station)} mm` });
+            outletCentres.set(e.comp.id, centre);
             queue.push({ port: e.outPort?.connectsTo, centre, via: e.comp.id, branchPoint: e.branchPoint, parent: { proc, materialNumber: branch.materialNumber, ref: comp.pipelineRef } });
           }
         }
@@ -774,7 +780,7 @@ export function convertUxmlToPsiXml(doc, options = {}) {
           const b = next?.type === 'PIPE' ? portPoint(ix, runExit(next, nextPort.role)) : null;
           const uOut = b ? unit(sub(b, elbow.cp)) : null;
           if (uOut && offLine(elbow.second, elbow.cp, uOut) > COINCIDENT_MM) diag('error', 'UXML_CII_ELBOW_GEOMETRY', `Elbow ${corner.id}: EP2 is off the outgoing pipe ${next.id}.`, { uxmlId: corner.id });
-          else if (b && dist(elbow.second, elbow.cp) > dist(b, elbow.cp) + ELBOW_TOL_MM) diag('error', 'UXML_CII_ELBOW_GEOMETRY', `Elbow ${corner.id}: its outgoing tangent is longer than pipe ${next.id}.`, { uxmlId: corner.id });
+          else if (b && dist(elbow.second, elbow.cp) > dist(b, elbow.cp) + ELBOW_TOL_MM) diag(readFromCii && fromCii(corner) ? 'warning' : 'error', 'UXML_CII_ELBOW_GEOMETRY', `Elbow ${corner.id}: its outgoing tangent is longer than pipe ${next.id}.`, { uxmlId: corner.id });
         }
         if (!corner && !isOpenEnd(exitPort)) {
           // Keep an explicit node when a source SIF sits on a joint. Other same-section joints can stay implicit.
@@ -786,7 +792,15 @@ export function convertUxmlToPsiXml(doc, options = {}) {
           }
           if (next?.type === 'PIPE') {
             const ns = pipeSection(next);
-            if (ns.od !== sec.od || ns.wall !== sec.wall) diag('error', 'UXML_CII_SECTION_CHANGE_AT_PIPE_JOINT', `Pipes ${comp.id} and ${next.id} differ in OD or wall with no reducer or component between them.`, { uxmlId: comp.id });
+            if (ns.od !== sec.od || ns.wall !== sec.wall) {
+              const explicit = readFromCii && fromCii(next) && fromCii(comp);
+              if (explicit && dist(branch.lastNumbered, pOut) > COINCIDENT_MM) {
+                push({ type: 'ATTA', endpoint: 0, numbered: true, pos: pOut, ...base });
+              }
+              // The neutral writer reads OD and wall from the start node.
+              if (explicit) Object.assign(branch.lastNumberedRow, { od: ns.od, wall: ns.wall });
+              diag(explicit ? 'warning' : 'error', 'UXML_CII_SECTION_CHANGE_AT_PIPE_JOINT', `Pipes ${comp.id} and ${next.id} differ in OD or wall with no reducer or component between them.`, { uxmlId: comp.id });
+            }
           }
         }
         trace.push({ uxmlId: comp.id, uxmlType: 'PIPE', psiType: '(implicit)', node: '', position: `${posText(pIn)} -> ${posText(pOut)}`, note: `OD ${sec.od ?? '?'} wall ${sec.wall ?? '?'}` });

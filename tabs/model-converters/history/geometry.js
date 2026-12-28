@@ -1,3 +1,4 @@
+import {supportReview} from './support-edits.js';
 import {fromUxmlXml} from '../../../vendor/from-uxml-xml.js';
 const xyz=p=>[p.x,p.y,p.z];
 const sub=(a,b)=>a.map((v,i)=>v-b[i]);
@@ -14,18 +15,29 @@ export function readEditor(text,base){
   const original=review.sources.find(s=>s.id==='original-exchange');
   if(!original?.sourceText||review.adapter.isoDocState?.unit!=='mm')throw Error('Missing original exchange or unsupported units');
   const current=fromUxmlXml(original.sourceText);
-  const groups=new Map(),components=map(base.components),ignored=[],seen=new Set();
+  const groups=new Map(),components=map(base.components),ignored=[],tangents=[],seen=new Set();
   for(const a of current.anchors){
     const key=station(a);
     if(!key)continue;
     if(!groups.has(key))groups.set(key,[]);
     groups.get(key).push(a);
   }
+  const pipeIds=new Set();
+  for(const seg of review.segments){
+    const id=seg.meta?.sourceComponentId;
+    if(components.get(id)?.type!=='PIPE')continue;
+    if(pipeIds.has(id))ignored.push({station:id,point:[],reason:'Split in review sketch only. Source pipe retained.'});
+    pipeIds.add(id);
+  }
   for(const a of review.anchors){
     const key=station(a),members=groups.get(key);
     if(!members||!Array.isArray(a.point)||a.point.length!==3||!a.point.every(Number.isFinite))continue;
     if(members.some(b=>dist(xyz(b.point),a.point)<1e-5))continue;
     if(members.length!==2||members.some(b=>components.get(b.componentId)?.type!=='PIPE'||!/^EP[12]$/.test(b.role))){
+      const corner=members.find(b=>b.role==='CP'&&components.get(b.componentId)?.type==='ELBOW');
+      const tangent=corner&&base.anchors.find(b=>b.componentId===corner.componentId&&
+        /^EP[12]$/.test(b.role)&&dist(xyz(b.point),a.point)<1e-5);
+      if(tangent){tangents.push({station:key,id:tangent.id,point:a.point});continue;}
       ignored.push({station:key,point:a.point});continue;
     }
     if(seen.has(key))throw Error('Repeated review station '+key);
@@ -37,14 +49,14 @@ export function readEditor(text,base){
       b.point={x,y,z};
     }
   }
-  return {current,projection:{message:'Iso Draw review. Only matched straight station moves are applied. Other sketch edits, supports and tangent positions stay at source values.',ignored,
+  return {current,projection:{message:'Iso Draw review. Matched pipe moves and simple rest changes only. Other supports and tangent positions retain source values.',ignored,tangents,supports:supportReview(review,base),
     diagnostics:review.diagnostics}};
 }
 
 function split(base,current,index,child){
   const parent=child.rawAttributes['ISO-SPLIT-PARENT'];
   const e=index.elements.find(r=>r.id===parent);
-  if(!e||e.type!=='PIPE'||Object.keys(e.pointers).length)throw Error('Split needs an unencumbered pipe');
+  if(!e||e.type!=='PIPE'||Object.keys(e.pointers).some(k=>k!=='RESTRANT'&&k!=='NODENAME'))throw Error('Split needs a pipe with at most a restraint pointer');
   const original=map(base.components).get(parent),first=map(current.components).get(parent);
   const anchors=map(current.anchors);
   const [a,b]=original.anchorIds.map(k=>anchors.get(k));
@@ -63,6 +75,18 @@ function split(base,current,index,child){
   if(!same(props,original.rawAttributes)||!same(child.derived.engineeringGeometry,original.derived.engineeringGeometry)
     ||child.type!=='PIPE'||!same(first.rawAttributes,original.rawAttributes)||!same(first.derived.engineeringGeometry,original.derived.engineeringGeometry))
     throw Error('Split section or process changed');
+  // A support on the original far end now references the second child.
+  const sources=map(base.supports);
+  for(const support of current.supports){
+    for(const [i,h] of support.hostCandidates.entries()){
+      if(h.componentId!==child.id)continue;
+      const prior=sources.get(support.id)?.hostCandidates[i];
+      if(prior?.componentId!==parent||h.segmentId!==child.id+':SEG'||
+         Math.abs(prior.stationMm-length)>1e-5||Math.abs(h.stationMm+offset-length)>1e-5)
+        throw Error('Split support moved');
+      Object.assign(h,{componentId:parent,segmentId:prior.segmentId,stationMm:prior.stationMm});
+    }
+  }
   // Collapse the proven split for independent comparison of the rest of the graph.
   const ids=new Set([parent,child.id]);
   for(const key of ['components','anchors','ports','segments']){

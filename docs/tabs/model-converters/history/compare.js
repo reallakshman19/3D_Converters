@@ -79,7 +79,22 @@ export async function review(report,revision,options,base,info){
   const highlight=inspect(dialog,base);
   showDependencies(add,info,highlight,base);
   if(report.projection)add('p',report.projection.message+' '+report.projection.ignored.length+' excluded positions.');
-  let nodeInput;
+  if(report.projection){
+    const {ignored,supports,tangents}=report.projection;
+    const list=add('details','');
+    add('summary',supports.length+' source supports · '+tangents.length+' verified bend tangents · '+ignored.length+' excluded positions',list);
+    for(const r of supports)add('p',r.id+' · '+r.node+' · '+r.status,list);
+    for(const a of tangents)add('p','Station '+a.station+' · '+a.id+' · retained corner',list);
+    for(const a of ignored)add('p','Station '+a.station+' · '+(a.reason||'excluded XYZ '+a.point.join(', ')),list);
+  }
+  let nodeInput,join;
+  if(info.joins?.length){
+    const label=add('label','Join compatible pipes · removes the middle node ',dialog);
+    join=add('select','',label);
+    join.setAttribute('aria-label','Join pipes');
+    join.add(new Option('Keep all stations',''));
+    for(const c of info.joins)join.add(new Option(c.from+' → '+c.node+' → '+c.to,c.node));
+  }
   const selections=[];
   const style='margin:5px;padding:8px;background:#183758;color:white;border:1px solid #44749c;border-radius:6px;cursor:pointer';
   for(const c of report.changes){
@@ -89,7 +104,17 @@ export async function review(report,revision,options,base,info){
     if(c.record){
       const locate=add('button','Locate',row);
       locate.style.cssText=style;
-      locate.onclick=()=>highlight(c.id);
+      locate.onclick=()=>highlight(c.kind==='support'
+        ?base.supports.find(s=>s.componentId===c.id)?.hostCandidates?.[0]?.componentId||c.id:c.id);
+    }
+    if(c.kind==='support'){
+      add('strong','Node '+c.node+' · '+c.before+' gap '+c.oldGap+' → +Y rest gap '+c.gap+' mm · μ '+c.friction,row);
+      const select=add('select','',row);
+      select.style.cssText=style;
+      select.setAttribute('aria-label','Rest at '+c.node);
+      select.add(new Option('Apply rest edit','apply'));
+      select.add(new Option('Retain native restraint','retain'));
+      selections.push([c.id,select]);continue;
     }
     if(c.kind==='move'){add('strong','Station '+c.node+' · Δ XYZ '+c.delta.join(', ')+' mm',row);continue;}
     if(c.kind==='merge'){add('strong','Rejoin split at '+c.newNode+' using verified parent',row);continue;}
@@ -112,8 +137,8 @@ export async function review(report,revision,options,base,info){
   if(report.unsupported.length)add('p','Regeneration uses the regular geometry converter. Original-only properties may be lost.');
   const all=add('button','Recover all missing');
   all.style.cssText=style;
-  all.hidden=!selections.length;
-  all.onclick=()=>selections.forEach(([,s])=>s.value='recover');
+  all.hidden=!selections.some(([,s])=>s.querySelector('[value=recover]'));
+  all.onclick=()=>selections.forEach(([,s])=>{if(s.querySelector('[value=recover]'))s.value='recover';});
   const actions=[['Export audit only','audit'],['Download original revision','original'],
     [report.unsupported.length?'Regenerate from geometry':'Apply and export','apply']];
   for(const [label,action] of actions){
@@ -133,5 +158,5 @@ export async function review(report,revision,options,base,info){
   dialog.showModal();
   const action=await new Promise(resolve=>dialog.onclose=()=>resolve(dialog.returnValue||'audit'));
   dialog.remove();
-  return {action,newNode:nodeInput?.value,...Object.fromEntries(selections.map(([id,s])=>[id,s.value]))};
+  return {action,joinNode:join?.value,newNode:nodeInput?.value,...Object.fromEntries(selections.map(([id,s])=>[id,s.value]))};
 }

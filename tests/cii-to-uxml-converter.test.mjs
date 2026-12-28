@@ -962,7 +962,11 @@ test('review r3 M2 and nits: named limits, names, COORDS spacing, material 0, tr
     elements: [{ from: 10, to: 20, d: [1000, 0, 0], ptr: { sif: 1 } }, { from: 20, to: 30, d: [2000, 0, 0], ptr: { sif: 2 } }, { from: 30, to: 40, d: [1000, 0, 0] }, { from: 20, to: 50, d: [0, 0, -800], ...small }, { from: 50, to: 60, d: [2000, 0, 0], ...small }, { from: 60, to: 30, d: [0, 0, 800], ...small }],
     sifs: [[{ node: 20, type }], [{ node: 30, type }]], coords: [[10, 0, 0, 0]],
   });
-  assert.deepEqual(codes(s1of(bypass(5)), 'error'), ['UXML_CII_OLET_TO_OLET']);
+  const loop = s1of(bypass(5));
+  assert.deepEqual(codes(loop, 'error'), []);
+  const ring = readCii(H.runEngine(python, root, loop.xmlText)).elements;
+  assert.equal(ring.length, 6);
+  assert.equal(ring.at(-1).to, ring[1].to);
   assert.deepEqual(codes(s1of(bypass(3)), 'error'), []);
   // A name on a node without a restraint is named; a support's name is not.
   const named = conv(cii(hand1((x) => { x.nodenames.push({ from: 'PLAIN-30', to: '' }); x.elements[2].ptr.nodename = 2; })));
