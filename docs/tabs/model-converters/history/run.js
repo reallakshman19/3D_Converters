@@ -1,3 +1,4 @@
+import {projectSplit} from './review-split.js';
 import {supportChanges,verifySupports} from './support-edits.js';
 import {encode,decode,hash,zip,unzip} from './archive.js';
 import {readEditor,geometryChanges} from './geometry.js';
@@ -95,6 +96,11 @@ export async function reconcile(primary,side,options,reopen,regenerate){
   let edits=[],issue;
   try {edits=geometryChanges(base,current,index);edits.push(...supportChanges(projection?.supports,info,base));}
   catch(e){issue=e.message;}
+  projectSplit(projection,index,edits);
+  for(const c of edits.filter(x=>x.kind==='move')){
+    const ends=index.elements.filter(e=>c.records.includes(e.record)).flatMap(e=>[e.from,e.to]);
+    c.bends=index.elements.filter(e=>e.pointers.BEND&&ends.includes(e.to)).map(e=>e.to);
+  }
   const report={revision:rev,projection,elements:index.count,inputHash:await hash(primary.bytes),...compare(base,current,index)};
   if(issue)report.unsupported.push({reason:issue});
   if(merge&&(edits.length||report.unsupported.length||report.changes.length))throw Error('Merge requires the exact unsplit parent');
@@ -168,13 +174,17 @@ export async function reconcile(primary,side,options,reopen,regenerate){
   verifySupports(info.slots,dependencies(check,graph).slots,report.changes);
   report.outputHash=await hash(bytes);
   report.readbackJunctions=junctions(check,graph);
+  if(report.changes.some(c=>c.bends?.length)){
+    const legs=report.readbackJunctions.shortBends;
+    report.bendReview={before:info.junctions.shortBends,after:legs};
+  }
   report.preservedNativeSlots=info.slots.length;
   report.mode=choice?'explicit pipe join':merge?'merge verified split':split?'split':edits.length?'connected geometry edit':removed.length?'deletion review':report.changes.some(c=>c.kind==='wall')?'native edit':'source recovery';
   const outputs=[binary(stem+'-'+rev+'-export.cii',bytes),audit(stem,report)];
   if(options.generateHistory!==false)outputs.push(...await checkpoint(files,manifest.sourceName,bytes,model.text,report,rev));
   else outputs.push(model);
   outputs.push(audit(stem+'.dependencies',info));
-  const message=(projection?'Review projection · matched pipe and rest changes only. ':'')+report.mode+' · '+check.count+' elements. Verify geometry and supports before analysis.';
+  const message=(report.bendReview?'Check bend fit after rotation. Short legs in mm '+report.bendReview.after.map(x=>x.node+' ('+x.shortfallMm.toFixed(4)+')').join(', ')+'. ':'')+(projection?'Review projection · verified pipe, split and rest changes only. ':'')+report.mode+' · '+check.count+' elements. Verify geometry and supports before analysis.';
   outputs.push(...result.outputs.filter(o=>o.name.endsWith('.audit.json')));
   return {ok:true,reviewOnly:true,reviewMessage:message,outputs,logs:{stdout:[message],stderr:result.logs.stderr}};
 }

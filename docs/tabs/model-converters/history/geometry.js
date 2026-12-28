@@ -1,3 +1,4 @@
+import {reviewSplit} from './review-split.js';
 import {supportReview} from './support-edits.js';
 import {fromUxmlXml} from '../../../vendor/from-uxml-xml.js';
 const xyz=p=>[p.x,p.y,p.z];
@@ -22,11 +23,14 @@ export function readEditor(text,base){
     if(!groups.has(key))groups.set(key,[]);
     groups.get(key).push(a);
   }
-  const pipeIds=new Set();
+  const pipeIds=new Set(),splits=[];
   for(const seg of review.segments){
     const id=seg.meta?.sourceComponentId;
     if(components.get(id)?.type!=='PIPE')continue;
-    if(pipeIds.has(id))ignored.push({station:id,point:[],reason:'Split in review sketch only. Source pipe retained.'});
+    if(pipeIds.has(id)){
+      const candidate=reviewSplit(review,base,id);
+      if(candidate)splits.push(candidate);else ignored.push({station:id,point:[],reason:'Split in review sketch only. Source pipe retained.'});
+    }
     pipeIds.add(id);
   }
   for(const a of review.anchors){
@@ -49,7 +53,7 @@ export function readEditor(text,base){
       b.point={x,y,z};
     }
   }
-  return {current,projection:{message:'Iso Draw review. Matched pipe moves and simple rest changes only. Other supports and tangent positions retain source values.',ignored,tangents,supports:supportReview(review,base),
+  return {current,projection:{message:'Iso Draw review. Matched pipe moves and simple rest changes only. Other supports and tangent positions retain source values.',ignored,tangents,splits,supports:supportReview(review,base),
     diagnostics:review.diagnostics}};
 }
 

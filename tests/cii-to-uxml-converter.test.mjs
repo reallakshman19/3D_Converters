@@ -1073,6 +1073,10 @@ test('review r4 M1 through the engine: a piece of 6 mm or less keeps its values 
   // The same inside a pipe: pieces with the same values are one pipe, and no node is added where nothing changes.
   const plain = convertUxmlToPsiXml(conv(cii(line(P(1000), P(1000), P(1000)))).doc, { sourceName: 'h', dateTime: 'x' });
   assert.equal(plain.summary.numberedRows, 2);
+  const retained = convertUxmlToPsiXml(conv(cii(line(P(1000), P(1000), P(1000)))).doc,
+    { sourceName: 'h', dateTime: 'x', keepCiiStations: true });
+  assert.equal(retained.summary.numberedRows, 4);
+  assert.equal(readCii(H.runEngine(python, root, retained.xmlText)).elements.length, 3);
 });
 
 test('review r4 M2 through the engine: a flange next to a short piece keeps its weight, size and rigid record', { skip: !python && 'python not found' }, () => {

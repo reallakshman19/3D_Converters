@@ -7,10 +7,23 @@ export function supportReview(review,base){
     const matches=rows.filter(r=>r.node===node);
     const r=matches[0],meta=r?.meta?.isoSupport;
     const entry={node,id:s.componentId,source:s.supportKind,editor:r?.supportKind};
+    if(!matches.length&&node){
+      const stations=review.anchors.filter(a=>Number(a.meta?.ciiStationId)===node);
+      if(stations.length===1&&stations[0].meta.sourceNodeId===String(node)&&
+         s.hostCandidates.some(h=>review.segments.some(seg=>seg.meta?.sourceComponentId===h.componentId&&
+           [seg.startAnchorId,seg.endAnchorId].includes(stations[0].id))))
+        return {...entry,station:stations[0].id,status:'Source station verified · editor omitted restraint, native retained'};
+    }
     if(matches.length!==1||!node||!meta||base.supports.filter(t=>t.supportAnchorId===s.supportAnchorId).length!==1||
       (meta.sourceSupportId?meta.sourceSupportId!==s.id:meta.supportLabel!==s.componentId))
       return {...entry,status:'Unverified identity · retain source'};
-    const contact=r.contacts?.[0];
+    const contact=r.contacts?.find(c=>c.axis==='z');
+    if(['REST_GUIDE','REST_STOP','REST_GUIDE_STOP'].includes(r.supportKind)&&meta.preset===r.supportKind&&
+      contact?.sign===1&&contact.normalStiffnessNPerMm==null&&Number.isFinite(contact.gapMm)&&contact.gapMm>=0&&
+      meta.clearances?.some(c=>c.role==='rest'&&c.axis==='Z'&&c.neg===contact.gapMm&&c.pos==='free')){
+      return {...entry,gap:contact.gapMm,friction:contact.frictionCoefficient,
+        sides:meta.clearances.filter(c=>c.role!=='rest'),status:'Matched'};
+    }
     if(r.supportKind!=='REST'||meta.preset!=='REST'||r.contacts?.length!==1||
       contact.axis!=='z'||contact.sign!==1||contact.normalStiffnessNPerMm!=null||
       !Number.isFinite(contact.gapMm)||contact.gapMm<0||meta.clearances?.[0]?.neg!==contact.gapMm)
@@ -22,8 +35,17 @@ export function supportChanges(rows,info,base){
   const changes=[];
   for(const r of rows||[]){
     if(r.status!=='Matched')continue;
-    const slots=info.slots.filter(s=>s.node===r.node||s.cnode===r.node),s=slots[0];
-    if(slots.length!==1||s.cnode||s.ownerRecords.length!==1||![1,14].includes(s.code)||
+    const slots=info.slots.filter(s=>s.node===r.node||s.cnode===r.node);
+    const s=slots.find(x=>x.code===14)||slots[0];
+    if(r.sides){
+      const expected=[...(r.editor.includes('GUIDE')?['guide']:[]),...(r.editor.includes('STOP')?['stop']:[])];
+      if(s?.code!==14||s.node!==r.node||slots.length!==expected.length+1||r.sides.length!==expected.length||
+         !expected.every(role=>r.sides.some(c=>c.role===role&&c.neg===c.pos&&slots.some(x=>
+           x.node===r.node&&!x.cnode&&x.record===s.record&&x.code===(role==='guide'?8:9)&&x.gap===c.neg)))){
+        r.status='Side restraint conflict · source retained';continue;
+      }
+    }
+    if(!s||(!r.sides&&slots.length!==1)||s.cnode||s.ownerRecords.length!==1||![1,14].includes(s.code)||
       base.header.axes.source.up!=='+Y'||s.friction!==r.friction||s.gap<0||
       (s.code===1?r.source!=='ANCHOR':r.source!=='REST')||
       info.hangers.some(h=>h.node===r.node)||s.vector.some((x,i)=>x!==(s.code===14&&i===1?1:0))){
@@ -32,7 +54,7 @@ export function supportChanges(rows,info,base){
     if(s.code===14&&s.gap===r.gap)continue;
     r.status='Proposed rest edit';
     changes.push({kind:'support',id:r.id,node:r.node,record:s.ownerRecords[0],restraint:s.record,
-      slot:s.slot,before:s.label,oldGap:s.gap,gap:r.gap,friction:s.friction});
+      retainedAxes:r.sides?.map(c=>c.role),slot:s.slot,before:s.label,oldGap:s.gap,gap:r.gap,friction:s.friction});
   }
   return changes;
 }

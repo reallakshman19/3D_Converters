@@ -90,8 +90,8 @@ export function planGeometry(index,changes,base,info){
     const next=old.map((v,i)=>v+(moves.get(e.to)?.[i]||0)-(moves.get(e.from)?.[i]||0));
     const scale=Math.hypot(...next)/Math.hypot(...old);
     if(old.some((v,i)=>Math.abs(v*scale-next[i])>1e-5)){
-      if(old.reduce((sum,v,i)=>sum+v*next[i],0)<=0||e.pointers.BEND||e.pointers.OFFSETS)
-        throw Error('Reversal or bend-dependent movement');
+      if(old.reduce((sum,v,i)=>sum+v*next[i],0)<=0||e.pointers.OFFSETS)
+        throw Error('Reversal or offset-dependent movement');
       for(const c of changes)if(c.kind==='move'&&c.records.includes(e.record))
         (c.rotatedRecords??=[]).push(e.record);
     }
@@ -109,7 +109,7 @@ export function planGeometry(index,changes,base,info){
   for(const h of info.hangers)used.add(h.node);
   const node=split.newNode;
   if(!Number.isSafeInteger(node)||node<1||node>9999999||used.has(node))throw Error('Choose an unused station number');
-  const left=old.map(v=>+(v*split.ratio).toFixed(6));
+  const left=old.map(v=>+(v*split.ratio).toPrecision(7));
   const right=old.map((v,i)=>+(v-left[i]).toFixed(6));
   const a=lines.slice(e.line,e.line+15),b=a.slice();
   const first={...e.pointers},second={...e.pointers};

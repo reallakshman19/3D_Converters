@@ -50,6 +50,7 @@ export async function run(context, extras = {}) {
   const result = convertUxmlToPsiXml(doc, {
     sourceName: primary.name,
     nodeStart: options.nodeStart,
+    keepCiiStations: options.keepCiiStations === true,
     nodeStep: options.nodeStep,
     allowUnwrittenSprings: options.allowUnwrittenSprings === true,
     statedUnits,

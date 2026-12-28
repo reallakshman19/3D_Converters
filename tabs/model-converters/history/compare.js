@@ -108,7 +108,7 @@ export async function review(report,revision,options,base,info){
         ?base.supports.find(s=>s.componentId===c.id)?.hostCandidates?.[0]?.componentId||c.id:c.id);
     }
     if(c.kind==='support'){
-      add('strong','Node '+c.node+' · '+c.before+' gap '+c.oldGap+' → +Y rest gap '+c.gap+' mm · μ '+c.friction,row);
+      add('strong','Node '+c.node+' · '+c.before+' gap '+c.oldGap+' → +Y rest gap '+c.gap+' mm · μ '+c.friction+(c.retainedAxes?' · retained '+c.retainedAxes.join(' and '):''),row);
       const select=add('select','',row);
       select.style.cssText=style;
       select.setAttribute('aria-label','Rest at '+c.node);
@@ -116,9 +116,12 @@ export async function review(report,revision,options,base,info){
       select.add(new Option('Retain native restraint','retain'));
       selections.push([c.id,select]);continue;
     }
-    if(c.kind==='move'){add('strong','Station '+c.node+' · Δ XYZ '+c.delta.join(', ')+' mm',row);continue;}
+    if(c.kind==='move'){if(c.bends?.length)add('strong','Review adjacent bends '+c.bends.join(', ')+' · ',row);add('strong','Station '+c.node+' · Δ XYZ '+c.delta.join(', ')+' mm',row);continue;}
     if(c.kind==='merge'){add('strong','Rejoin split at '+c.newNode+' using verified parent',row);continue;}
     if(c.kind==='split'){
+      const lengths=[c.offset,c.offset*(1-c.ratio)/c.ratio];
+      add('strong','Child spans ≈ '+lengths.map(n=>n.toFixed(3)).join(' + ')+' mm. ',row);
+      if(Math.min(...lengths)<=6)add('strong','Short span may combine during standalone regeneration. ',row);
       add('strong','New CII node ',row);
       nodeInput=add('input','',row);nodeInput.type='number';nodeInput.min=1;nodeInput.value=c.newNode;
       nodeInput.setAttribute('aria-label','New CII node');continue;

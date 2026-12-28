@@ -783,11 +783,11 @@ export function convertUxmlToPsiXml(doc, options = {}) {
           else if (b && dist(elbow.second, elbow.cp) > dist(b, elbow.cp) + ELBOW_TOL_MM) diag(readFromCii && fromCii(corner) ? 'warning' : 'error', 'UXML_CII_ELBOW_GEOMETRY', `Elbow ${corner.id}: its outgoing tangent is longer than pipe ${next.id}.`, { uxmlId: corner.id });
         }
         if (!corner && !isOpenEnd(exitPort)) {
-          // Keep an explicit node when a source SIF sits on a joint. Other same-section joints can stay implicit.
+          // Keep an explicit node when a source SIF sits on a joint. Keep other source stations when selected.
           const nextPort = ix.ports.get(exitPort.connectsTo);
           const next = ix.components.get(nextPort?.componentId);
           const inlineSif = readFromCii && (hasInlineSif(ix.anchors.get(exitPort.anchorId)) || hasInlineSif(ix.anchors.get(nextPort?.anchorId)));
-          if (inlineSif && dist(branch.lastNumbered, pOut) > COINCIDENT_MM) {
+          if ((inlineSif || (options.keepCiiStations === true && readFromCii && fromCii(comp) && next?.type === 'PIPE' && fromCii(next))) && dist(branch.lastNumbered, pOut) > COINCIDENT_MM) {
             push({ type: 'ATTA', endpoint: 0, numbered: true, pos: pOut, ...base });
           }
           if (next?.type === 'PIPE') {
