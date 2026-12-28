@@ -29,11 +29,11 @@ printf '%s\n' "$COMPILER_VERSION" | grep -Eq '(^| )clang version 18([. ]|$)' \
 
 LINKER_CANDIDATE="$("$COMPILER_PATH" --target=wasm32-wasi -print-prog-name=wasm-ld)"
 if [[ "$LINKER_CANDIDATE" == */* ]]; then
-  LINKER_PATH="$(realpath "$LINKER_CANDIDATE")"
+  LINKER_PATH="$LINKER_CANDIDATE"
 else
   command -v "$LINKER_CANDIDATE" >/dev/null 2>&1 \
     || fail "linker not found: $LINKER_CANDIDATE"
-  LINKER_PATH="$(realpath "$(command -v "$LINKER_CANDIDATE")")"
+  LINKER_PATH="$(command -v "$LINKER_CANDIDATE")"
 fi
 LINKER_VERSION="$("$LINKER_PATH" --version)"
 printf '%s\n' "$LINKER_VERSION" | grep -Eq '(^| )LLD 18([. ]|$)' \

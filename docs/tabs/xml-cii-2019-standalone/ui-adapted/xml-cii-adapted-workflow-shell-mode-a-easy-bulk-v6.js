@@ -1,7 +1,9 @@
+import { showSourceReceipt } from './xml-cii-source-receipt.js';
 import { clearElement, createElement } from './xml-cii-adapted-dom.js?v=20260813-mode-a-consolidated-1';
 import { renderHeader, renderPhaseRail } from './xml-cii-adapted-workflow-shell-mode-a-core.js?v=20261113-x5a-2';
 import { createXmlCiiAdaptedWorkflowState } from './xml-cii-adapted-state.js?v=20261001-weight-output-2';
 import { renderActivePhase } from './xml-cii-adapted-phase-panels-mode-a.js?v=20261113-x5a-2';
+import { installUxmlStageDownloads } from './xml-cii-adapted-uxml-stage-downloads.js?v=20261113-x5a-2';
 import { bindAdaptedWorkflowEvents } from './xml-cii-adapted-events-mode-a-consolidated-review-v2.js?v=20261113-x5a-2';
 import { createXmlCiiBranchScopedStateRef, ensureXmlCiiBranchSelectionInRef } from './xml-cii-adapted-branch-scope-state.js?v=20260930-issue781-branch-scope-1';
 import { createXmlCiiModeAStateRef } from './xml-cii-adapted-mode-a-state.js?v=20261001-weight-output-2';
@@ -15,6 +17,8 @@ import { hydratePersistedMasterDatasets } from '../workers/master-dataset-startu
 import { disposeAdaptedGeometryPreviews } from './xml-cii-adapted-cii-preview-canvas.js?v=20261001-weight-output-2';
 import { xmlCiiProcessingMode } from './xml-cii-adapted-processing-mode.js?v=20261113-x5a-2';
 import { installLfjO1SourceIntake } from './xml-cii-adapted-lfj-o1-intake.js?v=20261113-x5a-2';
+import { uninstallNativeRunDelegation } from './xml-cii-adapted-events-mode-a.js?v=20261113-x5a-2';
+import { isV045Phase, v055MasterGate, v045ViewRef, renderV045ActivePhase, bindV045WorkflowEvents, installV045WorkspaceHooks, pruneSupersededRestoreFailures } from './xml-cii-v055-seam.js?v=20261113-x5a-2';
 
 let activeWorkflowState = createXmlCiiAdaptedWorkflowState();
 installRigidReviewActionsEnhancement();
@@ -36,6 +40,9 @@ export function renderXmlCiiAdaptedWorkflowShell(container, initialState) {
   const stateRef = createXmlCiiModeAStateRef(baseRef);
   const render = () => {
     ensureXmlCiiBranchSelectionInRef(stateRef);
+    // v0.55: a fresh import replaces a failed startup restore of that master.
+    const pruned = pruneSupersededRestoreFailures(stateRef.current);
+    if (pruned !== stateRef.current) stateRef.current = pruned;
     activeWorkflowState = stateRef.current;
     const scrollStates = [];
     container.querySelectorAll('.xml-cii-main-workspace, .model-converters-left, .xml-cii-standalone-output pre, .xml-cii-standalone-card pre').forEach((el, idx) => {
@@ -77,13 +84,34 @@ function renderWorkflow(container, stateRef, render) {
     main.style.minWidth = '0';
     main.style.flex = '1';
   }
-  renderActivePhase(main, effectiveRef, render);
-  installModeAConsolidatedPreviewEasyUiFromWorkspace(main, effectiveRef);
-  installModeAConsolidatedWeightEasyUiFromWorkspace(main, effectiveRef);
-  installModeACompactMultiUi(main, stateRef.current);
+  // v0.55: steps 6-10 come from v0.45 (xml-cii-v055-seam.js); steps 1-5 stay 3D_Converters.
+  const v045Phase = isV045Phase(stateRef.current?.activePhaseId);
+  const v045Ref = v045Phase ? v045ViewRef(effectiveRef, stateRef.current) : null;
+  if (v045Phase) {
+    const masterGate = v055MasterGate(stateRef, render);
+    if (masterGate) main.appendChild(masterGate);
+    else {
+      renderV045ActivePhase(main, v045Ref, render);
+      installV045WorkspaceHooks(main, v045Ref, v045Ref.current);
+    }
+  } else {
+    renderActivePhase(main, effectiveRef, render);
+    installModeAConsolidatedPreviewEasyUiFromWorkspace(main, effectiveRef);
+    installModeAConsolidatedWeightEasyUiFromWorkspace(main, effectiveRef);
+    installModeACompactMultiUi(main, stateRef.current);
+  }
+  // E2c step 4: UXML stage downloads on steps 1, 3, 4, 6; the job is built as step 10's Run builds it.
+  installUxmlStageDownloads(main, stateRef, effectiveRef);
+  showSourceReceipt(main,stateRef.current);
   workspace.appendChild(main);
   root.appendChild(workspace);
   container.appendChild(root);
   installLfjO1SourceIntake(container, stateRef);
-  bindAdaptedWorkflowEvents(container, effectiveRef, render);
+  if (v045Phase) {
+    // The 3D_Converters capture-phase Run listener must not answer a v0.45 Run button.
+    uninstallNativeRunDelegation(container);
+    bindV045WorkflowEvents(container, v045Ref, render);
+  } else {
+    bindAdaptedWorkflowEvents(container, effectiveRef, render);
+  }
 }

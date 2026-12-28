@@ -772,10 +772,11 @@ const CONVERTER_DEFS = {
     primaryAccept: UXML_CII_INPUTS.primaryAccept + ',.zip',
     primaryLabel: 'UXML, CII or history project ZIP',
     description: 'Export validated CAESAR neutral v14. Open CII v14, v11, and compact AVEVA PSI 4.5 (2014-format) as editable UXML. The audit records version-specific losses and exchange warnings.',
-    defaults: { ...UXML_CII_DEFAULTS, keepCiiStations: true, keepShortCiiSpans: true, keepLoopVectors: true, preserveSource: true, allowLossy: false },
+    defaults: { ...UXML_CII_DEFAULTS, keepCiiStations: true, keepShortCiiSpans: true, keepStationIdentity: true, keepLoopVectors: true, preserveSource: true, allowLossy: false },
     fields: [
       ...UXML_CII_FIELDS,
       { key: 'keepCiiStations', label: 'Keep original pipe stations when regenerating from UXML', type: 'checkbox' },
+      { key: 'keepStationIdentity', label: 'Preserve CII station identity across coincident branches when keeping stations', type: 'checkbox' },
       { key: 'keepShortCiiSpans', label: 'Keep positive spans up to 6 mm when keeping CII stations', type: 'checkbox' },
       { key: 'keepLoopVectors', label: 'Restore recorded CII vectors on unchanged loop spans (check closure)', type: 'checkbox' },
       { key: 'preserveSource', label: 'Include full original v14 in UXML and restore unchanged files exactly (overrides renumbering)', type: 'checkbox' },

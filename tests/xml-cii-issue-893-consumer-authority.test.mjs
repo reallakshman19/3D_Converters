@@ -274,7 +274,7 @@ test('C05.6.2 Weight Match result authority validates datasetId revision and fin
 
 test('C05.6.2 changed source/docs mirrors remain byte-identical and cache chain is coherent', async () => {
   const version = '20261007-c05-6-2-consumer-authority-1';
-  const successorModeB = '20261008-p0-mode-b-parity-1';
+  const successorModeB = '20261113-x5a-2';
   const mirrorPaths = [
     'tabs/xml-cii-2019-standalone/workers/master-dataset-service.js',
     'tabs/xml-cii-2019-standalone/workers/master-dataset-import-coordinator.js',
@@ -303,7 +303,7 @@ test('C05.6.2 changed source/docs mirrors remain byte-identical and cache chain 
     // The entrypoint was advanced by P0 Mode-B on 2026-10-08 after C05.6.2.
     // Demand the successor cache generation there, while retaining C05.6.2
     // import-chain custody in its remaining modules and byte-identical docs.
-    const expectedGeneration = sourcePath === 'tabs/xml-cii-2019-standalone-tab.js'
+    const expectedGeneration = sourcePath === 'tabs/xml-cii-2019-standalone-tab.js'||sourcePath.endsWith('easy-bulk-v6.js')
       ? successorModeB : version;
     assert.ok(source.includes(expectedGeneration),
       sourcePath + ' missing current documented consumer-authority cache generation');

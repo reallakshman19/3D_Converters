@@ -672,7 +672,8 @@ def _parse_xml_document(path: Path, *, preserve_rigid_weight_owners: bool = Fals
     # Owner decision (12 Nov): join coincident islands on the governed Final
     # path too. Each join is recorded in COINCIDENT_ISLAND_JOINS so the Final
     # geometry check can verify it explicitly instead of seeing a merge.
-    branches = _merge_coincident_orphan_nodes(branches)
+    if root.get("uxmlStationIds") != "true" or preserve_finalized_geometry:
+        branches = _merge_coincident_orphan_nodes(branches)
 
     return XmlDocument(metadata=metadata, branches=branches)
 

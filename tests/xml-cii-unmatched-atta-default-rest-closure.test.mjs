@@ -207,10 +207,10 @@ test('deployed UI chain selects the fresh restraint-closure runner', async () =>
   const api = await readFile(fileURLToPath(new URL('../tabs/xml-cii-2019-standalone/xml-cii-workflow-api-atta-default.js', import.meta.url)), 'utf8');
   const parity = await readFile(fileURLToPath(new URL('../tabs/xml-cii-2019-standalone/xml-cii-standalone-run-parity-atta-default.js', import.meta.url)), 'utf8');
 
-  assert.match(tab, /workflow-shell-atta-default\.js\?v=20260803-atta-default-rest-closure-1/);
-  assert.match(shell, /xml-cii-adapted-events-smart\.js\?v=20260803-atta-default-rest-closure-1/);
-  assert.match(events, /xml-cii-adapted-run-workflow-atta-default\.js\?v=20260803-atta-default-rest-closure-1/);
-  assert.match(runner, /xml-cii-workflow-api-atta-default\.js\?v=20260803-atta-default-rest-closure-1/);
+  assert.match(tab, /workflow-shell-mode-a-easy-bulk-v6\.js\?v=20261113-x5a-2/);
+  assert.match(shell, /xml-cii-adapted-events-smart\.js\?v=20261113-x5a-2/);
+  assert.match(events, /xml-cii-adapted-run-workflow-atta-default\.js\?v=20261113-x5a-2/);
+  assert.match(runner, /xml-cii-workflow-api-atta-default\.js\?v=20261113-x5a-2/);
   assert.match(api, /runParityEnricher: enrichStandaloneXmlForRun/);
   assert.match(parity, /closeGovernedAttaDefaultRestraintsXml/);
   assert.match(parity, /createStandaloneRunParityEvidence/);

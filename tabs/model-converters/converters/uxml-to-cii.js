@@ -52,6 +52,7 @@ export async function run(context, extras = {}) {
     sourceName: primary.name,
     nodeStart: options.nodeStart,
     keepLoopVectors: options.keepLoopVectors === true,
+    keepStationIdentity: options.keepStationIdentity === true,
     keepShortCiiSpans: options.keepShortCiiSpans === true,
     keepCiiStations: options.keepCiiStations === true,
     nodeStep: options.nodeStep,

@@ -50,6 +50,7 @@ const RUNTIME_ROOT_DIRECTORIES = Object.freeze([
   'uxml',
   'validation',
   'validators',
+  'v045',
   'vendor',
   'view',
   'viewer3d',

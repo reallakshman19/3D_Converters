@@ -38,6 +38,13 @@ export function supportChanges(rows,info,base){
     const slots=info.slots.filter(s=>s.node===r.node||s.cnode===r.node);
     const s=slots.find(x=>x.code===14)||slots[0];
     if(r.sides){
+      const unequal=r.sides.filter(c=>Number.isFinite(c.neg)&&Number.isFinite(c.pos)&&c.neg!==c.pos);
+      if(unequal.length){
+        r.unequal=unequal.map(({axis,role,neg,pos})=>({axis,role,neg,pos}));
+        r.status='Unequal gaps '+unequal.map(c=>c.role+' −'+c.axis+' '+c.neg+' / +'+c.axis+' '+c.pos+' mm').join(', ')+
+          ' · cannot write two values to one native slot. Original station restraints retained.';
+        continue;
+      }
       const expected=[...(r.editor.includes('GUIDE')?['guide']:[]),...(r.editor.includes('STOP')?['stop']:[])];
       if(s?.code!==14||s.node!==r.node||slots.length!==expected.length+1||r.sides.length!==expected.length||
          !expected.every(role=>r.sides.some(c=>c.role===role&&c.neg===c.pos&&slots.some(x=>
@@ -81,4 +88,41 @@ export function verifySupports(before,after,changes){
     }else if(t.node!==s.node||t.code!==14||t.gap!==c.gap||t.stiffness!==s.stiffness||
       t.friction!==s.friction||t.cnode!==s.cnode||t.vector.join()!=='0,1,0')throw Error('Rest readback mismatch');
   });
+}
+
+// A lossless Iso Draw export edits both the clearance attribute and the
+// structured restraint. Require both copies and the native slot to agree.
+export function directGaps(base,current,info){
+  const key='PIPETOOLS-SUPPORT-CLEARANCES', changes=[];
+  for(const original of base.supports){
+    const component=base.components.find(c=>c.id===original.componentId);
+    const edited=current.components.find(c=>c.id===original.componentId);
+    if(!component?.rawAttributes?.[key]||!edited?.rawAttributes?.[key]||
+        component.rawAttributes[key]===edited.rawAttributes[key])continue;
+    const support=current.supports.find(s=>s.id===original.id);
+    if(!support?.restraint||original.supportKind!=='REST')continue;
+    const before=JSON.parse(component.rawAttributes[key]),after=JSON.parse(edited.rawAttributes[key]);
+    const copy=structuredClone(original),slots=[copy.restraint,...(copy.restraint.additionalRestraints||[])];
+    const sides=after.clearances.filter(c=>c.role!=='rest');
+    if(!sides.length||before.clearances.length!==slots.length||after.clearances.length!==slots.length)continue;
+    const actual=[support.restraint,...(support.restraint.additionalRestraints||[])];
+    const roles={14:'rest',8:'guide',9:'stop'};
+    const valid=slots.every((slot,i)=>{
+      const role=roles[slot.ciiRestraintCode],old=before.clearances[i],row=after.clearances[i];
+      if(!role||old.role!==role||row.role!==role||old.neg!==(slot.gap??0)||!Number.isFinite(row.neg)||
+        row.neg<0||row.neg!==actual[i]?.gap||(role==='rest'?row.pos!=='free':row.pos!==row.neg))return false;
+      slot.gap=row.neg;old.neg=row.neg;old.pos=row.pos;
+      return true;
+    });
+    if(!valid||JSON.stringify(copy)!==JSON.stringify(support)||JSON.stringify(before)!==JSON.stringify(after))continue;
+    const row={id:component.id,node:component.rawAttributes['CII-NODE'],source:'REST',status:'Matched',
+      gap:copy.restraint.gap,friction:copy.restraint.frictionCoefficient,sides,
+      editor:['REST',...sides.map(s=>s.role.toUpperCase())].join('_')};
+    const proposals=supportChanges([row],info,base);
+    if(!proposals.length)continue;
+    changes.push(...proposals);
+    edited.rawAttributes[key]=component.rawAttributes[key];
+    support.restraint=structuredClone(original.restraint);
+  }
+  return changes;
 }

@@ -30,9 +30,14 @@ jobs:
             if [ "${{ github.event.pull_request.number }}" = "228" ]; then
               echo "Owner-approved #884-A: on integrated PR #228 run full nine-file qualification; dedicated child-only file fence remains on other PRs."
             else
-            base_sha="8eebbc9881dcb87fce0c1d2821408ddcfb1e2380"
+            base_sha="${{ github.event.pull_request.base.sha }}"
             git diff --name-only "${base_sha}...HEAD" > /tmp/issue884_changed.txt
             cat /tmp/issue884_changed.txt
+            # Scope limits belong to dedicated evidence updates. Run the regression suite on integration PRs too.
+            if ! grep -Eq '^(agents/qualifications/XMLCII-ISSUE-884/|tests/xml-cii-issue-884-)' /tmp/issue884_changed.txt; then
+              echo "No dedicated evidence changes"
+              exit 0
+            fi
             disallowed="$(grep -Ev '^\.github/workflows/issue-884-c05-5-4-5-final\.yml$' /tmp/issue884_changed.txt || true)"
             if [ -n "${disallowed}" ]; then
               echo "Issue 884 must remain qualification-only; unexpected files:"

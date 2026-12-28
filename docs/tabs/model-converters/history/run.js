@@ -1,5 +1,5 @@
 import {projectSplit} from './review-split.js';
-import {supportChanges,verifySupports} from './support-edits.js';
+import {directGaps,supportChanges,verifySupports} from './support-edits.js';
 import {encode,decode,hash,zip,unzip} from './archive.js';
 import {readEditor,geometryChanges} from './geometry.js';
 import {junctions} from './junctions.js';
@@ -94,7 +94,7 @@ export async function reconcile(primary,side,options,reopen,regenerate){
   const info=dependencies(index,base);
   info.junctions=junctions(index,base);
   let edits=[],issue;
-  try {edits=geometryChanges(base,current,index);edits.push(...supportChanges(projection?.supports,info,base));}
+  try {edits=geometryChanges(base,current,index);edits.push(...(projection?supportChanges(projection.supports,info,base):directGaps(base,current,info)));}
   catch(e){issue=e.message;}
   projectSplit(projection,index,edits);
   for(const c of edits.filter(x=>x.kind==='move')){
@@ -187,7 +187,8 @@ export async function reconcile(primary,side,options,reopen,regenerate){
   if(options.generateHistory!==false)outputs.push(...await checkpoint(files,manifest.sourceName,bytes,model.text,report,rev));
   else outputs.push(model);
   outputs.push(audit(stem+'.dependencies',info));
-  const message=(confirm.length?'Confirm guide or stop sides in Iso Draw at '+confirm.join(', ')+'. ':'')+(report.bendReview?'Check bend fit after rotation. Short legs in mm '+report.bendReview.after.map(x=>x.node+' ('+x.shortfallMm.toFixed(4)+')').join(', ')+'. ':'')+(projection?'Review projection · verified pipe, split and support changes only. ':'')+report.mode+' · '+check.count+' elements. Verify geometry and supports before analysis.';
+  const unequal=projection?.supports.filter(r=>r.unequal).map(r=>r.node)||[];
+  const message=(unequal.length?'Unequal gaps excluded. Original restraints retained at '+unequal.join(', ')+'. ':'')+(confirm.length?'Confirm guide or stop sides in Iso Draw at '+confirm.join(', ')+'. ':'')+(report.bendReview?'Check bend fit after rotation. Short legs in mm '+report.bendReview.after.map(x=>x.node+' ('+x.shortfallMm.toFixed(4)+')').join(', ')+'. ':'')+(projection?'Review projection · verified pipe, split and support changes only. ':'')+report.mode+' · '+check.count+' elements. Verify geometry and supports before analysis.';
   outputs.push(...result.outputs.filter(o=>o.name.endsWith('.audit.json')));
   return {ok:true,reviewOnly:true,reviewMessage:message,outputs,logs:{stdout:[message],stderr:result.logs.stderr}};
 }

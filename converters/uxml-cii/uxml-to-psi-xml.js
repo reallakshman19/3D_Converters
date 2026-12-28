@@ -1,3 +1,4 @@
+import {keepStationIdentity} from './station-identity.js';
 import {loopVectors} from './loop-vectors.js';
 /**
  * UXML (uxml-topology-v1, piping-adapter dialect) -> PSI116 XML (<PipeStressExport>).
@@ -1106,7 +1107,10 @@ export function convertUxmlToPsiXml(doc, options = {}) {
   if (insulationReplaced.length) diag('warning', 'UXML_CII_INSULATION_DENSITY_REPLACED', `XML->CII(2019) writes its own insulation density (kg/m3): ${insulationReplaced.join('; ')}.`);
 
   const releaseBlocked = diagnostics.some((d) => d.severity === 'error');
-  const xmlText = writePsi(branches, { ...options, retainShort, pressureFactor: pressureFactor ?? 1 });
+  const retainIds = options.keepCiiStations === true && options.keepStationIdentity === true &&
+    doc.components.some(fromCii) && doc.anchors.some(a=>a.meta?.ciiStationId);
+  if(retainIds)keepStationIdentity(doc,branches,trace,diag);
+  const xmlText = writePsi(branches, { ...options, retainIds, retainShort, pressureFactor: pressureFactor ?? 1 });
   const numbered = branches.flatMap((b) => b.rows).filter((r) => r.numbered).length;
   return {
     schema: UXML_TO_PSI_SCHEMA,
@@ -1216,7 +1220,7 @@ function writePsi(branches, options) {
   const project = t(options.sourceName).replace(/\.[^.]+$/, '').replace(/[^\w.-]+/g, '_') || 'uxml';
   const lines = [
     '<?xml version="1.0" encoding="utf-8"?>',
-    `<PipeStressExport xmlns="${XML_NS}"${options.retainShort ? ' uxmlKeepShort="true"' : ''}>`,
+    `<PipeStressExport xmlns="${XML_NS}"${options.retainIds ? ' uxmlStationIds="true"' : ''}${options.retainShort ? ' uxmlKeepShort="true"' : ''}>`,
     tag('DateTime', t(options.dateTime) || new Date().toISOString(), ''),
     tag('Source', 'UXML -> CII', ''),
     tag('Version', '1', ''),

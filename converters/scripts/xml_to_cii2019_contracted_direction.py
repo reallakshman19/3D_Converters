@@ -396,6 +396,9 @@ def _apply_node_aliases(document: base.XmlDocument) -> base.XmlDocument:
 def _parse_xml_document_with_component_topology(path: Path) -> base.XmlDocument:
     _activate_component_topology(path)
     document = _ORIGINAL_PARSE_XML_DOCUMENT(path)
+    # CII-derived PSI has already reconciled branch identities against the source stations.
+    if next(ET.iterparse(path, events=("start",)))[1].get("uxmlStationIds") == "true":
+        return document
     _discover_document_topology(document)
     return _apply_node_aliases(document)
 

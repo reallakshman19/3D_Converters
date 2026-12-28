@@ -81,6 +81,7 @@ export async function review(report,revision,options,base,info){
   if(report.projection)add('p',report.projection.message+' '+report.projection.ignored.length+' excluded positions.');
   if(report.projection){
     const {ignored,supports,tangents}=report.projection;
+    for(const r of supports.filter(r=>r.unequal))add('p','Station '+r.node+' · '+r.status);
     const list=add('details','');
     add('summary',supports.length+' source supports · '+tangents.length+' verified bend tangents · '+ignored.length+' excluded positions',list);
     for(const r of supports)add('p',r.id+' · '+r.node+' · '+r.status,list);
