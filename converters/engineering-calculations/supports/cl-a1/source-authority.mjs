@@ -2,6 +2,7 @@ import {drawingFit,drawingSourceReconciliation} from './drawing-applicability.mj
 const finite=v=>typeof v==='number'&&Number.isFinite(v);
 const positive=v=>finite(v)&&v>0;
 const text=v=>typeof v==='string'&&v.trim().length>0;
+const isPublishedStandard=s=>s?.kind==='public standard'&&/^https:\/\//.test(s.url??'');
 const arrays=['drawing','historical','legacy','schedule','historicalStructural','structuralErrors','classificationConflicts'];
 function sourceRecord(row,kind,index){return {...row,id:row.id??`r01:${kind}:${index+1}`,sourceId:row.sourceId??null,revision:row.revision??null,locator:row.locator??null};}
 function normalizeSource(data){
@@ -18,7 +19,7 @@ function normalizeSource(data){
  if(!legacy){
   const sources=normalized.sources;
   // A published standard is identified by its title and a public page; every file source still needs its SHA-256.
-  if(!Array.isArray(sources)||sources.some(s=>!text(s.id)||!text(s.revision)||!text(s.fileName)||(s.kind==='public standard'?!/^https:\/\//.test(s.url??''):!/^[a-f0-9]{64}$/i.test(s.sha256)))||new Set(sources.map(s=>s.id)).size!==sources.length)throw Error('Explicit source identities, revision and SHA-256 required for v1 library.');
+  if(!Array.isArray(sources)||sources.some(s=>!text(s.id)||!text(s.revision)||!text(s.fileName)||!isPublishedStandard(s)&&(s.kind==='public standard'||!/^[a-f0-9]{64}$/i.test(s.sha256)))||new Set(sources.map(s=>s.id)).size!==sources.length)throw Error('Explicit source identities, revision and SHA-256 required for v1 library.');
   if(records.some(r=>!text(r.locator)||!sources.some(s=>s.id===r.sourceId&&s.revision===r.revision)))throw Error('Record source/revision/locator is unresolved.');
   // The built-in catalogue has no historical records; a private file that has them must carry its formula basis.
   if((normalized.historical.length||data.historicalBasis)&&(!positive(data.historicalBasis?.nutFactor)||!positive(data.historicalBasis?.stressCriterion)||!sources.some(s=>s.id===data.historicalBasis?.sourceId)))throw Error('Historical formula basis must be explicit in the source library.');
@@ -79,7 +80,9 @@ function auditBandSource(band,library=null){
  if(o){
   if(!library)warnings.push('Applied OD source library unavailable; retained actual values used without source verification.');
   if(library&&!referenceMatches(library,o,'schedule'))warnings.push('Applied OD reference is absent or changed in the loaded library; retained actual values used.');
-  if(!o.sha256||!o.revision||!o.locator)warnings.push('OD schedule provenance incomplete.');
+  // A published standard has a title and a public page instead of a file SHA-256 (same rule as normalizeSource).
+  const published=!!library?.sources?.some(s=>s.id===o.sourceId&&s.revision===o.revision&&isPublishedStandard(s));
+  if(!o.sha256&&!published||!o.revision||!o.locator)warnings.push('OD schedule provenance incomplete.');
   if(!finite(g.radius)||Math.abs(2*g.radius-o.od)>1e-8)warnings.push('Actual pipe OD differs from selected source; manual radius used.');
   if(d&&d.nps!==o.nps)warnings.push('Drawing designation and selected OD schedule designation differ; not equivalent.');
  }
