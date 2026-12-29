@@ -9,63 +9,63 @@
   30000,
   100000
  ],
- "cases": 52,
+ "cases": 60,
  "tally": [
   {
    "kn": 100,
-   "converged": 23,
-   "of": 52,
+   "converged": 24,
+   "of": 60,
    "normal": 17,
-   "friction": 3,
+   "friction": 4,
    "vector": 3
   },
   {
    "kn": 300,
-   "converged": 28,
-   "of": 52,
+   "converged": 33,
+   "of": 60,
    "normal": 20,
-   "friction": 7,
-   "vector": 1
+   "friction": 10,
+   "vector": 3
   },
   {
    "kn": 1000,
-   "converged": 32,
-   "of": 52,
+   "converged": 37,
+   "of": 60,
    "normal": 20,
-   "friction": 10,
-   "vector": 2
+   "friction": 11,
+   "vector": 6
   },
   {
    "kn": 3000,
-   "converged": 34,
-   "of": 52,
+   "converged": 36,
+   "of": 60,
    "normal": 20,
-   "friction": 10,
+   "friction": 12,
    "vector": 4
   },
   {
    "kn": 10000,
-   "converged": 37,
-   "of": 52,
+   "converged": 39,
+   "of": 60,
    "normal": 19,
    "friction": 11,
-   "vector": 7
+   "vector": 9
   },
   {
    "kn": 30000,
-   "converged": 35,
-   "of": 52,
+   "converged": 39,
+   "of": 60,
    "normal": 19,
-   "friction": 11,
-   "vector": 5
+   "friction": 10,
+   "vector": 10
   },
   {
    "kn": 100000,
-   "converged": 36,
-   "of": 52,
+   "converged": 45,
+   "of": 60,
    "normal": 20,
-   "friction": 10,
-   "vector": 6
+   "friction": 13,
+   "vector": 12
   }
  ],
  "rows": [
@@ -134,6 +134,155 @@
    ]
   },
   {
+   "id": "r50-fill-nps-0.5-friction",
+   "check": "friction",
+   "trialKn": 3000,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -5659.666013,
+     "normal": 5769.212882
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -5660.003373,
+     "normal": 9326.667895
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -3422.173563,
+     "normal": 12045.05372
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -3423.056596,
+     "normal": 13496.48281
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -3424.883335,
+     "normal": 13863.63661
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -1151.489395,
+     "normal": 14095.78391
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -1151.489395,
+     "normal": 14279.68117
+    }
+   ],
+   "relativeChange": [
+    0.00005960420476,
+    0.3953760559,
+    0.0002579662285,
+    0.0005333726207,
+    0.6637872644,
+    0
+   ]
+  },
+  {
+   "id": "r50-fill-nps-0.5-vector",
+   "check": "vector",
+   "trialKn": 3000,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -3422.173563,
+     "normal": 12045.05372,
+     "axialForce": -3024.698805
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -3423.056596,
+     "normal": 13496.48281,
+     "axialForce": -3024.698805
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -1966.974076,
+     "normal": 13863.98373,
+     "axialForce": -1734.328302
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -1151.489395,
+     "normal": 14095.78391,
+     "axialForce": -1013.950821
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -1151.489395,
+     "normal": 14279.68117,
+     "axialForce": -1013.950821
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    0.0002579662285,
+    0.4253749476,
+    0.4145884234,
+    0
+   ]
+  },
+  {
    "id": "r50-fill-nps-0.75-normal",
    "check": "normal",
    "trialKn": 3000,
@@ -195,6 +344,155 @@
     0.02547261596,
     0.007776639718,
     0.003645313387
+   ]
+  },
+  {
+   "id": "r50-fill-nps-0.75-friction",
+   "check": "friction",
+   "trialKn": 3000,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -11229.39132,
+     "normal": 5517.180374
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -6818.758576,
+     "normal": 9277.900131
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -6824.672022,
+     "normal": 9840.360815
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -2302.461166,
+     "normal": 9918.828903
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -2302.461166,
+     "normal": 10124.32392
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -2302.461166,
+     "normal": 10198.27348
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    0.0008664806134,
+    0.66262684,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "r50-fill-nps-0.75-vector",
+   "check": "vector",
+   "trialKn": 3000,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 1000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 3000,
+     "converged": false,
+     "accepted": 5,
+     "steps": 6,
+     "key": -4388.788359,
+     "normal": 9840.933914,
+     "axialForce": -2469.242573
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -2302.461166,
+     "normal": 9918.828903,
+     "axialForce": -1291.599963
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -2302.461166,
+     "normal": 10124.32392,
+     "axialForce": -1291.599963
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -2302.461166,
+     "normal": 10198.27348,
+     "axialForce": -1291.599963
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    null,
+    null,
+    0,
+    0
    ]
   },
   {
@@ -582,45 +880,45 @@
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -6664.730346,
+     "key": -7773.146434,
      "normal": 3925.833362,
-     "axialForce": -1144.960431
+     "axialForce": -1335.810843
     },
     {
      "kn": 10000,
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -6766.492013,
+     "key": -7891.79538,
      "normal": 3985.887319,
-     "axialForce": -1162.476923
+     "axialForce": -1356.247478
     },
     {
      "kn": 30000,
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -6796.140046,
+     "key": -7926.363276,
      "normal": 4003.384538,
-     "axialForce": -1167.580509
+     "axialForce": -1362.201876
     },
     {
      "kn": 100000,
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -6806.578335,
+     "key": -7938.533696,
      "normal": 4009.544913,
-     "axialForce": -1169.377368
+     "axialForce": -1364.298287
     }
    ],
    "relativeChange": [
     null,
     null,
     null,
-    0.01503905817,
-    0.004362481173,
-    0.001533558932
+    0.01503446811,
+    0.00436112941,
+    0.001533081608
    ]
   },
   {
@@ -713,15 +1011,15 @@
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -24489.81222,
-     "normal": 2707.552484
+     "key": -27226.77263,
+     "normal": 2707.552485
     },
     {
      "kn": 3000,
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -25081.68027,
+     "key": -27226.77263,
      "normal": 2772.988421
     },
     {
@@ -729,33 +1027,33 @@
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -25295.65049,
-     "normal": 2796.644609
+     "key": -27226.77263,
+     "normal": 2796.64461
     },
     {
      "kn": 30000,
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -25357.45703,
-     "normal": 2803.477835
+     "key": -27226.77263,
+     "normal": 2803.477834
     },
     {
      "kn": 100000,
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -25379.16072,
+     "key": -27226.77263,
      "normal": 2805.87736
     }
    ],
    "relativeChange": [
     null,
     null,
-    0.02359762359,
-    0.008458775159,
-    0.002437410815,
-    0.0008551776097
+    0,
+    0,
+    0,
+    0
    ]
   },
   {
@@ -786,54 +1084,54 @@
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -7058.185623,
+     "key": -8232.381334,
      "normal": 2707.552484,
-     "axialForce": -777.7992892
+     "axialForce": -907.4541492
     },
     {
      "kn": 3000,
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -7228.491251,
+     "key": -8430.965311,
      "normal": 2772.988421,
-     "axialForce": -796.5998436
+     "axialForce": -929.3891855
     },
     {
      "kn": 10000,
-     "converged": false,
-     "accepted": 4,
-     "steps": 5,
-     "key": -7290.056388,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -8502.752391,
      "normal": 2796.644609,
-     "axialForce": -803.3965911
+     "axialForce": -937.3191123
     },
     {
      "kn": 30000,
-     "converged": false,
-     "accepted": 4,
-     "steps": 5,
-     "key": -7307.839517,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -8523.488074,
      "normal": 2803.477835,
-     "axialForce": -805.3598741
+     "axialForce": -939.6097218
     },
     {
      "kn": 100000,
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -7314.084125,
+     "key": -8530.769474,
      "normal": 2805.87736,
-     "axialForce": -806.0492918
+     "axialForce": -940.4140821
     }
    ],
    "relativeChange": [
     null,
     null,
-    0.02356032844,
-    null,
-    null,
-    null
+    0.02355412099,
+    0.008442804953,
+    0.002432769638,
+    0.0008535455122
    ]
   },
   {
@@ -926,7 +1224,7 @@
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -41156.67239,
+     "key": -48016.11779,
      "normal": 3086.364634
     },
     {
@@ -934,7 +1232,7 @@
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -41913.76237,
+     "key": -48899.38943,
      "normal": 3143.139285
     },
     {
@@ -942,7 +1240,7 @@
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -42185.36695,
+     "key": -49216.26144,
      "normal": 3163.507084
     },
     {
@@ -950,7 +1248,7 @@
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -42263.61601,
+     "key": -49307.55202,
      "normal": 3169.375029
     },
     {
@@ -958,17 +1256,17 @@
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -42291.07181,
+     "key": -49339.58378,
      "normal": 3171.433957
     }
    ],
    "relativeChange": [
     null,
     null,
-    0.01806304033,
+    0.01806304026,
     0.00643836002,
-    0.001851452085,
-    0.0006492103138
+    0.001851452288,
+    0.0006492101786
    ]
   },
   {
@@ -996,48 +1294,48 @@
     },
     {
      "kn": 1000,
-     "converged": false,
-     "accepted": 4,
-     "steps": 5,
-     "key": -16694.28383,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -19470.96247,
      "normal": 3086.364634,
-     "axialForce": -846.3167488
+     "axialForce": -987.4264573
     },
     {
      "kn": 3000,
      "converged": false,
-     "accepted": 2,
-     "steps": 3,
-     "key": null,
-     "normal": null,
-     "axialForce": null
+     "accepted": 4,
+     "steps": 5,
+     "key": -19828.53324,
+     "normal": 3143.139285,
+     "axialForce": -1005.596504
     },
     {
      "kn": 10000,
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -17110.49056,
+     "key": -19956.80576,
      "normal": 3163.507084,
-     "axialForce": -867.4806817
+     "axialForce": -1012.115026
     },
     {
      "kn": 30000,
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -17142.14702,
+     "key": -19993.76045,
      "normal": 3169.375029,
-     "axialForce": -869.090574
+     "axialForce": -1013.993013
     },
     {
      "kn": 100000,
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -17153.25445,
+     "key": -20006.72694,
      "normal": 3171.433957,
-     "axialForce": -869.6554491
+     "axialForce": -1014.651955
     }
    ],
    "relativeChange": [
@@ -1045,8 +1343,8 @@
     null,
     null,
     null,
-    0.001846703331,
-    0.000647540677
+    0.001848311131,
+    0.0006481065113
    ]
   },
   {
@@ -1139,7 +1437,7 @@
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -71740.70743,
+     "key": -83697.49201,
      "normal": 4184.351557
     },
     {
@@ -1147,7 +1445,7 @@
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -72658.98368,
+     "key": -84768.81429,
      "normal": 4237.910976
     },
     {
@@ -1155,7 +1453,7 @@
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -72985.95906,
+     "key": -85150.28557,
      "normal": 4256.982156
     },
     {
@@ -1163,7 +1461,7 @@
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -73079.92185,
+     "key": -85259.90882,
      "normal": 4262.462632
     },
     {
@@ -1171,17 +1469,17 @@
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -73112.86596,
+     "key": -85298.34362,
      "normal": 4264.384134
     }
    ],
    "relativeChange": [
     null,
     null,
-    0.01263816535,
-    0.004479976481,
-    0.001285753838,
-    0.0004505925129
+    0.01263816521,
+    0.00447997652,
+    0.001285753779,
+    0.0004505925715
    ]
   },
   {
@@ -1210,47 +1508,47 @@
     {
      "kn": 1000,
      "converged": false,
-     "accepted": 3,
-     "steps": 4,
-     "key": -35570.89223,
+     "accepted": 4,
+     "steps": 5,
+     "key": -41489.43929,
      "normal": 4184.351556,
-     "axialForce": -1090.134903
+     "axialForce": -1271.923292
     },
     {
      "kn": 3000,
      "converged": false,
-     "accepted": 2,
-     "steps": 3,
-     "key": null,
-     "normal": null,
-     "axialForce": null
+     "accepted": 4,
+     "steps": 5,
+     "key": -42019.54168,
+     "normal": 4237.910976,
+     "axialForce": -1288.213409
     },
     {
      "kn": 10000,
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -36187.46672,
+     "key": -42208.28988,
      "normal": 4256.982156,
-     "axialForce": -1109.065632
+     "axialForce": -1294.013996
     },
     {
      "kn": 30000,
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -36233.98985,
+     "key": -42262.52958,
      "normal": 4262.462632,
-     "axialForce": -1110.494101
+     "axialForce": -1295.680916
     },
     {
      "kn": 100000,
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -36250.30118,
+     "key": -42281.54638,
      "normal": 4264.384134,
-     "axialForce": -1110.994935
+     "axialForce": -1296.265353
     }
    ],
    "relativeChange": [
@@ -1258,8 +1556,8 @@
     null,
     null,
     null,
-    0.001283963764,
-    0.0004499639857
+    0.001283399279,
+    0.000449765953
    ]
   },
   {
@@ -1341,18 +1639,18 @@
     },
     {
      "kn": 300,
-     "converged": true,
-     "accepted": 6,
-     "steps": 6,
-     "key": -81871.92897,
-     "normal": 3243.094829
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
     },
     {
      "kn": 1000,
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -83660.4467,
+     "key": -97603.85448,
      "normal": 3313.941244
     },
     {
@@ -1360,7 +1658,7 @@
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -84185.89446,
+     "key": -98216.87687,
      "normal": 3334.755176
     },
     {
@@ -1373,28 +1671,28 @@
     },
     {
      "kn": 30000,
-     "converged": true,
-     "accepted": 6,
-     "steps": 6,
-     "key": -84424.50535,
-     "normal": 3344.206987
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
     },
     {
      "kn": 100000,
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -84443.12071,
+     "key": -98516.97416,
      "normal": 3344.944373
     }
    ],
    "relativeChange": [
     null,
-    0.02137829525,
-    0.006241517814,
+    null,
+    0.006241517848,
     null,
     null,
-    0.0002204485083
+    null
    ]
   },
   {
@@ -1416,63 +1714,63 @@
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -52705.77801,
+     "key": -61486.56875,
      "normal": 3243.094829,
-     "axialForce": -744.5125132
+     "axialForce": -868.6329764
     },
     {
      "kn": 1000,
-     "converged": false,
-     "accepted": 4,
-     "steps": 5,
-     "key": -53856.77388,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -62829.17093,
      "normal": 3313.941244,
-     "axialForce": -760.7804016
+     "axialForce": -887.6144417
     },
     {
      "kn": 3000,
      "converged": false,
-     "accepted": 3,
-     "steps": 4,
-     "key": -54194.91992,
+     "accepted": 4,
+     "steps": 5,
+     "key": -63223.6064,
      "normal": 3334.755176,
-     "axialForce": -765.5597815
+     "axialForce": -893.1910669
     },
     {
      "kn": 10000,
      "converged": false,
-     "accepted": 4,
-     "steps": 5,
-     "key": -54314.27621,
+     "accepted": 3,
+     "steps": 4,
+     "key": -63362.83114,
      "normal": 3342.101957,
-     "axialForce": -767.2467837
+     "axialForce": -895.1594787
     },
     {
      "kn": 30000,
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -54348.47461,
+     "key": -63402.7223,
      "normal": 3344.206986,
-     "axialForce": -767.7301508
+     "axialForce": -895.7234767
     },
     {
      "kn": 100000,
-     "converged": false,
-     "accepted": 4,
-     "steps": 5,
-     "key": -54360.45425,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -63416.69609,
      "normal": 3344.944373,
-     "axialForce": -767.8994735
+     "axialForce": -895.9210443
     }
    ],
    "relativeChange": [
     null,
+    0.02136908955,
     null,
     null,
     null,
-    null,
-    null
+    0.0002203487545
    ]
   },
   {
@@ -1554,18 +1852,18 @@
     },
     {
      "kn": 300,
-     "converged": false,
-     "accepted": 4,
-     "steps": 5,
-     "key": -76616.37414,
-     "normal": 2331.245219
-    },
-    {
-     "kn": 1000,
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -77529.16631,
+     "key": -89385.76983,
+     "normal": 2331.24522
+    },
+    {
+     "kn": 1000,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -90450.69403,
      "normal": 2359.019209
     },
     {
@@ -1573,7 +1871,7 @@
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -77793.97255,
+     "key": -90759.63464,
      "normal": 2367.076603
     },
     {
@@ -1581,16 +1879,16 @@
      "converged": false,
      "accepted": 4,
      "steps": 5,
-     "key": -77887.08257,
+     "key": -90868.263,
      "normal": 2369.909709
     },
     {
      "kn": 30000,
-     "converged": false,
-     "accepted": 2,
-     "steps": 3,
-     "key": null,
-     "normal": null
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -90899.34747,
+     "normal": 2370.720415
     },
     {
      "kn": 100000,
@@ -1604,7 +1902,7 @@
    "relativeChange": [
     null,
     null,
-    0.003403942893,
+    null,
     null,
     null,
     null
@@ -1627,56 +1925,56 @@
     {
      "kn": 300,
      "converged": false,
-     "accepted": 5,
-     "steps": 6,
-     "key": -56583.72602,
-     "normal": 2331.245219,
-     "axialForce": -471.5297243
-    },
-    {
-     "kn": 1000,
-     "converged": false,
-     "accepted": 2,
-     "steps": 3,
+     "accepted": 1,
+     "steps": 2,
      "key": null,
      "normal": null,
      "axialForce": null
+    },
+    {
+     "kn": 1000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -66799.6881,
+     "normal": 2359.019209,
+     "axialForce": -556.6834131
     },
     {
      "kn": 3000,
      "converged": false,
-     "accepted": 2,
-     "steps": 3,
-     "key": null,
-     "normal": null,
-     "axialForce": null
+     "accepted": 3,
+     "steps": 4,
+     "key": -67027.81946,
+     "normal": 2367.076603,
+     "axialForce": -558.5850799
     },
     {
      "kn": 10000,
      "converged": false,
-     "accepted": 2,
-     "steps": 3,
-     "key": null,
-     "normal": null,
-     "axialForce": null
+     "accepted": 4,
+     "steps": 5,
+     "key": -67108.03396,
+     "normal": 2369.909709,
+     "axialForce": -559.2537364
     },
     {
      "kn": 30000,
      "converged": false,
-     "accepted": 4,
-     "steps": 5,
-     "key": -57541.778,
+     "accepted": 3,
+     "steps": 4,
+     "key": -67130.98767,
      "normal": 2370.720415,
-     "axialForce": -479.5150371
+     "axialForce": -559.4450753
     },
     {
      "kn": 100000,
-     "converged": true,
-     "accepted": 6,
+     "converged": false,
+     "accepted": 5,
      "steps": 6,
-     "key": -57548.66764,
+     "key": -67139.02519,
      "normal": 2371.004292,
-     "axialForce": -479.5724621
+     "axialForce": -559.512075
     }
    ],
    "relativeChange": [
@@ -1767,18 +2065,18 @@
     },
     {
      "kn": 300,
-     "converged": false,
-     "accepted": 4,
-     "steps": 5,
-     "key": -114924.2357,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -134078.275,
      "normal": 2805.425014
     },
     {
      "kn": 1000,
-     "converged": true,
-     "accepted": 6,
-     "steps": 6,
-     "key": -115993.6612,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -135325.9381,
      "normal": 2831.530848
     },
     {
@@ -1791,26 +2089,26 @@
     },
     {
      "kn": 10000,
-     "converged": true,
-     "accepted": 6,
-     "steps": 6,
-     "key": -116411.492,
-     "normal": 2841.730552
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
     },
     {
      "kn": 30000,
-     "converged": true,
-     "accepted": 6,
-     "steps": 6,
-     "key": -116442.5623,
-     "normal": 2842.489009
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
     },
     {
      "kn": 100000,
-     "converged": true,
-     "accepted": 6,
-     "steps": 6,
-     "key": -116453.4408,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -135862.3475,
      "normal": 2842.754565
     }
    ],
@@ -1819,8 +2117,8 @@
     null,
     null,
     null,
-    0.0002668294083,
-    0.00009341501569
+    null,
+    null
    ]
   },
   {
@@ -1830,30 +2128,30 @@
    "runs": [
     {
      "kn": 100,
-     "converged": false,
-     "accepted": 2,
-     "steps": 3,
-     "key": null,
-     "normal": null,
-     "axialForce": null
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -105394.2079,
+     "normal": 2733.421314,
+     "axialForce": -565.2779804
     },
     {
      "kn": 300,
      "converged": false,
-     "accepted": 1,
-     "steps": 2,
-     "key": null,
-     "normal": null,
-     "axialForce": null
+     "accepted": 4,
+     "steps": 5,
+     "key": -108170.3672,
+     "normal": 2805.425014,
+     "axialForce": -580.1698319
     },
     {
      "kn": 1000,
-     "converged": true,
-     "accepted": 6,
+     "converged": false,
+     "accepted": 5,
      "steps": 6,
-     "key": -93580.8049,
+     "key": -109176.8957,
      "normal": 2831.530849,
-     "axialForce": -501.9102711
+     "axialForce": -585.5690822
     },
     {
      "kn": 3000,
@@ -1866,30 +2164,30 @@
     },
     {
      "kn": 10000,
-     "converged": true,
-     "accepted": 6,
-     "steps": 6,
-     "key": -93917.8882,
-     "normal": 2841.730552,
-     "axialForce": -503.7183681
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
     },
     {
      "kn": 30000,
      "converged": false,
-     "accepted": 3,
-     "steps": 4,
-     "key": -93942.95399,
+     "accepted": 5,
+     "steps": 6,
+     "key": -109599.3948,
      "normal": 2842.489009,
-     "axialForce": -503.8528197
+     "axialForce": -587.8354707
     },
     {
      "kn": 100000,
-     "converged": false,
-     "accepted": 5,
+     "converged": true,
+     "accepted": 6,
      "steps": 6,
-     "key": -93951.73014,
+     "key": -109609.6335,
      "normal": 2842.754565,
-     "axialForce": -503.8998946
+     "axialForce": -587.8903933
     }
    ],
    "relativeChange": [
@@ -1975,7 +2273,7 @@
      "converged": false,
      "accepted": 4,
      "steps": 5,
-     "key": -107875.2166,
+     "key": -125854.4194,
      "normal": 2220.339953
     },
     {
@@ -1983,56 +2281,56 @@
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -109803.2763,
+     "key": -128103.8223,
      "normal": 2260.024211
     },
     {
      "kn": 1000,
-     "converged": false,
-     "accepted": 2,
-     "steps": 3,
-     "key": null,
-     "normal": null
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -128910.2292,
+     "normal": 2274.250945
     },
     {
      "kn": 3000,
-     "converged": false,
-     "accepted": 2,
-     "steps": 3,
-     "key": null,
-     "normal": null
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -129142.4992,
+     "normal": 2278.348684
     },
     {
      "kn": 10000,
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -110763.4215,
+     "key": -129223.9918,
      "normal": 2279.786383
     },
     {
      "kn": 30000,
-     "converged": true,
-     "accepted": 6,
-     "steps": 6,
-     "key": -110783.395,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -129247.2941,
      "normal": 2280.197488
     },
     {
      "kn": 100000,
-     "converged": false,
-     "accepted": 4,
-     "steps": 5,
-     "key": -110790.3874,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -129255.452,
      "normal": 2280.34141
     }
    ],
    "relativeChange": [
     null,
+    0.006255569515,
+    0.00179855587,
+    0.000630630573,
     null,
-    null,
-    null,
-    0.0001802932651,
     null
    ]
   },
@@ -2044,65 +2342,65 @@
     {
      "kn": 100,
      "converged": false,
-     "accepted": 3,
-     "steps": 4,
-     "key": -91786.57859,
-     "normal": 2220.339953,
-     "axialForce": -349.9662578
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
     },
     {
      "kn": 300,
      "converged": false,
-     "accepted": 4,
-     "steps": 5,
-     "key": -93427.06623,
-     "normal": 2260.024211,
-     "axialForce": -356.2214133
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
     },
     {
      "kn": 1000,
      "converged": false,
-     "accepted": 2,
-     "steps": 3,
-     "key": null,
-     "normal": null,
-     "axialForce": null
+     "accepted": 3,
+     "steps": 4,
+     "key": -109684.1412,
+     "normal": 2274.250945,
+     "axialForce": -418.2101869
     },
     {
      "kn": 3000,
      "converged": false,
-     "accepted": 5,
-     "steps": 6,
-     "key": -94184.57206,
-     "normal": 2278.348684,
-     "axialForce": -359.1097766
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
     },
     {
      "kn": 10000,
-     "converged": false,
-     "accepted": 4,
-     "steps": 5,
-     "key": -94244.00447,
-     "normal": 2279.786384,
-     "axialForce": -359.336392
-    },
-    {
-     "kn": 30000,
-     "converged": false,
-     "accepted": 4,
-     "steps": 5,
-     "key": -94260.99885,
-     "normal": 2280.197488,
-     "axialForce": -359.4011915
-    },
-    {
-     "kn": 100000,
      "converged": false,
      "accepted": 2,
      "steps": 3,
      "key": null,
      "normal": null,
      "axialForce": null
+    },
+    {
+     "kn": 30000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -109970.9305,
+     "normal": 2280.197488,
+     "axialForce": -419.3037379
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -109977.8716,
+     "normal": 2280.34141,
+     "axialForce": -419.3302048
     }
    ],
    "relativeChange": [
@@ -2111,7 +2409,7 @@
     null,
     null,
     null,
-    null
+    0.00006311360548
    ]
   },
   {
@@ -2186,17 +2484,17 @@
     {
      "kn": 100,
      "converged": false,
-     "accepted": 4,
-     "steps": 5,
-     "key": -130792.4248,
-     "normal": 2452.051459
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
     },
     {
      "kn": 300,
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -132666.0675,
+     "key": -154777.0787,
      "normal": 2487.177868
     },
     {
@@ -2204,7 +2502,7 @@
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -133334.5884,
+     "key": -155557.0198,
      "normal": 2499.711069
     },
     {
@@ -2220,7 +2518,7 @@
      "converged": false,
      "accepted": 4,
      "steps": 5,
-     "key": -133594.2506,
+     "key": -155859.959,
      "normal": 2504.579126
     },
     {
@@ -2228,25 +2526,25 @@
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -133613.5251,
+     "key": -155882.446,
      "normal": 2504.940478
     },
     {
      "kn": 100000,
-     "converged": true,
-     "accepted": 6,
-     "steps": 6,
-     "key": -133620.2725,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -155890.3179,
      "normal": 2505.066975
     }
    ],
    "relativeChange": [
     null,
-    0.005013859555,
+    0.005013859876,
     null,
     null,
     null,
-    0.00005049682862
+    null
    ]
   },
   {
@@ -2256,15 +2554,33 @@
    "runs": [
     {
      "kn": 100,
-     "converged": true,
-     "accepted": 6,
+     "converged": false,
+     "accepted": 5,
      "steps": 6,
-     "key": -113998.5742,
+     "key": -132998.1992,
      "normal": 2452.051459,
-     "axialForce": -360.6127753
+     "axialForce": -420.7162787
     },
     {
      "kn": 300,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -134903.4251,
+     "normal": 2487.177868,
+     "axialForce": -426.7433232
+    },
+    {
+     "kn": 1000,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -135583.2149,
+     "normal": 2499.711069,
+     "axialForce": -428.8937912
+    },
+    {
+     "kn": 3000,
      "converged": false,
      "accepted": 1,
      "steps": 2,
@@ -2273,16 +2589,7 @@
      "axialForce": null
     },
     {
-     "kn": 1000,
-     "converged": false,
-     "accepted": 3,
-     "steps": 4,
-     "key": -116214.309,
-     "normal": 2499.711069,
-     "axialForce": -367.6220021
-    },
-    {
-     "kn": 3000,
+     "kn": 10000,
      "converged": false,
      "accepted": 2,
      "steps": 3,
@@ -2291,19 +2598,10 @@
      "axialForce": null
     },
     {
-     "kn": 10000,
-     "converged": true,
-     "accepted": 6,
-     "steps": 6,
-     "key": -116440.6289,
-     "normal": 2504.579126,
-     "axialForce": -368.3379403
-    },
-    {
      "kn": 30000,
      "converged": false,
-     "accepted": 1,
-     "steps": 2,
+     "accepted": 2,
+     "steps": 3,
      "key": null,
      "normal": null,
      "axialForce": null
@@ -2311,11 +2609,11 @@
     {
      "kn": 100000,
      "converged": false,
-     "accepted": 1,
-     "steps": 2,
-     "key": null,
-     "normal": null,
-     "axialForce": null
+     "accepted": 4,
+     "steps": 5,
+     "key": -135873.7145,
+     "normal": 2505.066975,
+     "axialForce": -429.8127669
     }
    ],
    "relativeChange": [
@@ -2398,46 +2696,30 @@
    "runs": [
     {
      "kn": 100,
-     "converged": true,
-     "accepted": 6,
-     "steps": 6,
-     "key": -139879.8496,
-     "normal": 2294.616955
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
     },
     {
      "kn": 300,
      "converged": false,
-     "accepted": 2,
-     "steps": 3,
-     "key": null,
-     "normal": null
+     "accepted": 4,
+     "steps": 5,
+     "key": -164925.8479,
+     "normal": 2318.979863
     },
     {
      "kn": 1000,
      "converged": false,
-     "accepted": 2,
-     "steps": 3,
-     "key": null,
-     "normal": null
+     "accepted": 4,
+     "steps": 5,
+     "key": -165541.0142,
+     "normal": 2327.629559
     },
     {
      "kn": 3000,
-     "converged": true,
-     "accepted": 6,
-     "steps": 6,
-     "key": -142043.6742,
-     "normal": 2330.112765
-    },
-    {
-     "kn": 10000,
-     "converged": true,
-     "accepted": 6,
-     "steps": 6,
-     "key": -142096.7322,
-     "normal": 2330.983139
-    },
-    {
-     "kn": 30000,
      "converged": false,
      "accepted": 2,
      "steps": 3,
@@ -2445,19 +2727,35 @@
      "normal": null
     },
     {
-     "kn": 100000,
+     "kn": 10000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 30000,
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -142117.208,
-     "normal": 2331.319029
+     "key": -165797.2154,
+     "normal": 2331.231937
+    },
+    {
+     "kn": 100000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
     }
    ],
    "relativeChange": [
     null,
     null,
     null,
-    0.0003733935269,
+    null,
     null,
     null
    ]
@@ -2479,8 +2777,8 @@
     {
      "kn": 300,
      "converged": false,
-     "accepted": 1,
-     "steps": 2,
+     "accepted": 2,
+     "steps": 3,
      "key": null,
      "normal": null,
      "axialForce": null
@@ -2488,47 +2786,47 @@
     {
      "kn": 1000,
      "converged": false,
-     "accepted": 3,
-     "steps": 4,
-     "key": -127310.6312,
-     "normal": 2327.629559,
-     "axialForce": -308.3328308
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
     },
     {
      "kn": 3000,
      "converged": false,
-     "accepted": 5,
-     "steps": 6,
-     "key": -127446.4509,
-     "normal": 2330.112765,
-     "axialForce": -308.6617755
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
     },
     {
      "kn": 10000,
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -127494.0562,
+     "key": -148743.0052,
      "normal": 2330.98314,
-     "axialForce": -308.7770719
+     "axialForce": -360.2405208
     },
     {
      "kn": 30000,
-     "converged": false,
-     "accepted": 3,
-     "steps": 4,
-     "key": -127507.6643,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -148758.8813,
      "normal": 2331.231937,
-     "axialForce": -308.8100296
+     "axialForce": -360.2789717
     },
     {
      "kn": 100000,
      "converged": false,
      "accepted": 3,
      "steps": 4,
-     "key": -127512.4278,
+     "key": -148764.4387,
      "normal": 2331.319029,
-     "axialForce": -308.8215665
+     "axialForce": -360.2924314
     }
    ],
    "relativeChange": [
@@ -2536,7 +2834,7 @@
     null,
     null,
     null,
-    null,
+    0.000106723712,
     null
    ]
   },
@@ -2611,26 +2909,26 @@
    "runs": [
     {
      "kn": 100,
-     "converged": true,
-     "accepted": 6,
-     "steps": 6,
-     "key": -137528.8019,
-     "normal": 2006.255316
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
     },
     {
      "kn": 300,
-     "converged": true,
-     "accepted": 6,
-     "steps": 6,
-     "key": -138660.8743,
-     "normal": 2022.769865
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
     },
     {
      "kn": 1000,
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -139061.5154,
+     "key": -162238.4346,
      "normal": 2028.614375
     },
     {
@@ -2638,40 +2936,40 @@
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -139176.4099,
+     "key": -162372.4782,
      "normal": 2030.290443
     },
     {
      "kn": 10000,
-     "converged": true,
-     "accepted": 6,
-     "steps": 6,
-     "key": -139216.6678,
-     "normal": 2030.877721
-    },
-    {
-     "kn": 30000,
-     "converged": true,
-     "accepted": 6,
-     "steps": 6,
-     "key": -139228.1744,
-     "normal": 2031.045578
-    },
-    {
-     "kn": 100000,
      "converged": false,
      "accepted": 2,
      "steps": 3,
      "key": null,
      "normal": null
+    },
+    {
+     "kn": 30000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -162437.5691,
+     "normal": 2031.104334
     }
    ],
    "relativeChange": [
-    0.008164324693,
-    0.00288103505,
-    0.0008255314251,
-    0.000289174426,
-    0.00008264562866,
+    null,
+    null,
+    0.0008255315278,
+    null,
+    null,
     null
    ]
   },
@@ -2683,65 +2981,65 @@
     {
      "kn": 100,
      "converged": false,
-     "accepted": 2,
-     "steps": 3,
+     "accepted": 1,
+     "steps": 2,
      "key": null,
      "normal": null,
      "axialForce": null
     },
     {
      "kn": 300,
-     "converged": false,
-     "accepted": 3,
-     "steps": 4,
-     "key": -127028.7371,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -148200.1682,
      "normal": 2022.769865,
-     "axialForce": -243.293687
+     "axialForce": -283.8428853
     },
     {
      "kn": 1000,
      "converged": false,
-     "accepted": 1,
-     "steps": 2,
-     "key": null,
-     "normal": null,
-     "axialForce": null
+     "accepted": 4,
+     "steps": 5,
+     "key": -148628.3712,
+     "normal": 2028.614375,
+     "axialForce": -284.6630149
     },
     {
      "kn": 3000,
      "converged": false,
-     "accepted": 1,
-     "steps": 2,
-     "key": null,
-     "normal": null,
-     "axialForce": null
+     "accepted": 3,
+     "steps": 4,
+     "key": -148751.1698,
+     "normal": 2030.290443,
+     "axialForce": -284.8982089
     },
     {
      "kn": 10000,
      "converged": false,
-     "accepted": 5,
-     "steps": 6,
-     "key": -127537.9051,
+     "accepted": 3,
+     "steps": 4,
+     "key": -148794.1973,
      "normal": 2030.877721,
-     "axialForce": -244.2688843
+     "axialForce": -284.9806186
     },
     {
      "kn": 30000,
-     "converged": false,
-     "accepted": 1,
-     "steps": 2,
-     "key": null,
-     "normal": null,
-     "axialForce": null
-    },
-    {
-     "kn": 100000,
      "converged": false,
      "accepted": 2,
      "steps": 3,
      "key": null,
      "normal": null,
      "axialForce": null
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -148810.8002,
+     "normal": 2031.104334,
+     "axialForce": -285.0124179
     }
    ],
    "relativeChange": [
@@ -2824,66 +3122,66 @@
    "runs": [
     {
      "kn": 100,
-     "converged": false,
-     "accepted": 2,
-     "steps": 3,
-     "key": null,
-     "normal": null
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -206929.5734,
+     "normal": 2327.666743
     },
     {
      "kn": 300,
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -178891.965,
+     "key": -208707.2925,
      "normal": 2347.663583
     },
     {
      "kn": 1000,
-     "converged": false,
-     "accepted": 2,
-     "steps": 3,
-     "key": null,
-     "normal": null
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -209336.7322,
+     "normal": 2354.743894
     },
     {
      "kn": 3000,
-     "converged": false,
-     "accepted": 2,
-     "steps": 3,
-     "key": null,
-     "normal": null
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -209517.2699,
+     "normal": 2356.774691
     },
     {
      "kn": 10000,
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -179640.4559,
+     "key": -209580.5319,
      "normal": 2357.486297
     },
     {
      "kn": 30000,
      "converged": false,
-     "accepted": 2,
-     "steps": 3,
-     "key": null,
-     "normal": null
+     "accepted": 4,
+     "steps": 5,
+     "key": -209598.6137,
+     "normal": 2357.689693
     },
     {
      "kn": 100000,
-     "converged": false,
-     "accepted": 2,
-     "steps": 3,
-     "key": null,
-     "normal": null
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -209604.943,
+     "normal": 2357.760889
     }
    ],
    "relativeChange": [
-    null,
-    null,
-    null,
-    null,
+    0.008517762263,
+    0.003006828727,
+    0.0008616840993,
+    0.0003018505556,
     null,
     null
    ]
@@ -2896,41 +3194,32 @@
     {
      "kn": 100,
      "converged": false,
-     "accepted": 4,
-     "steps": 5,
-     "key": -165038.2498,
-     "normal": 2327.666743,
-     "axialForce": -255.8102955
-    },
-    {
-     "kn": 300,
-     "converged": false,
-     "accepted": 1,
-     "steps": 2,
+     "accepted": 2,
+     "steps": 3,
      "key": null,
      "normal": null,
      "axialForce": null
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -194198.7442,
+     "normal": 2347.663583,
+     "axialForce": -301.0094642
     },
     {
      "kn": 1000,
      "converged": false,
-     "accepted": 4,
-     "steps": 5,
-     "key": -166958.0965,
-     "normal": 2354.743894,
-     "axialForce": -258.7860813
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
     },
     {
      "kn": 3000,
-     "converged": true,
-     "accepted": 6,
-     "steps": 6,
-     "key": -167102.0856,
-     "normal": 2356.774691,
-     "axialForce": -259.0092663
-    },
-    {
-     "kn": 10000,
      "converged": false,
      "accepted": 1,
      "steps": 2,
@@ -2939,10 +3228,19 @@
      "axialForce": null
     },
     {
+     "kn": 10000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -195011.2787,
+     "normal": 2357.486297,
+     "axialForce": -302.2689053
+    },
+    {
      "kn": 30000,
      "converged": false,
-     "accepted": 1,
-     "steps": 2,
+     "accepted": 2,
+     "steps": 3,
      "key": null,
      "normal": null,
      "axialForce": null
@@ -2950,11 +3248,11 @@
     {
      "kn": 100000,
      "converged": false,
-     "accepted": 2,
-     "steps": 3,
-     "key": null,
-     "normal": null,
-     "axialForce": null
+     "accepted": 4,
+     "steps": 5,
+     "key": -195033.9928,
+     "normal": 2357.760889,
+     "axialForce": -302.3041126
     }
    ],
    "relativeChange": [
@@ -3040,7 +3338,7 @@
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -172470.5605,
+     "key": -201215.6539,
      "normal": 1884.924158
     },
     {
@@ -3048,23 +3346,23 @@
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -173466.3677,
+     "key": -202377.429,
      "normal": 1895.807297
     },
     {
      "kn": 1000,
      "converged": false,
-     "accepted": 2,
-     "steps": 3,
-     "key": null,
-     "normal": null
+     "accepted": 4,
+     "steps": 5,
+     "key": -202787.2261,
+     "normal": 1899.646147
     },
     {
      "kn": 3000,
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -173918.2423,
+     "key": -202904.6161,
      "normal": 1900.745818
     },
     {
@@ -3072,32 +3370,32 @@
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -173953.487,
-     "normal": 1901.131003
+     "key": -202945.7348,
+     "normal": 1901.131004
     },
     {
      "kn": 30000,
-     "converged": true,
-     "accepted": 6,
-     "steps": 6,
-     "key": -173963.5592,
-     "normal": 1901.241085
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
     },
     {
      "kn": 100000,
-     "converged": false,
-     "accepted": 4,
-     "steps": 5,
-     "key": -173967.085,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -202961.5992,
      "normal": 1901.279617
     }
    ],
    "relativeChange": [
-    0.005740635566,
+    0.005740635731,
     null,
     null,
-    0.000202609908,
-    0.00005789833254,
+    0.0002026093332,
+    null,
     null
    ]
   },
@@ -3111,24 +3409,24 @@
      "converged": true,
      "accepted": 6,
      "steps": 6,
-     "key": -163886.6111,
+     "key": -191201.0419,
      "normal": 1884.924158,
-     "axialForce": -176.1749187
+     "axialForce": -205.5374488
     },
     {
      "kn": 300,
      "converged": false,
-     "accepted": 1,
-     "steps": 2,
-     "key": null,
-     "normal": null,
-     "axialForce": null
+     "accepted": 5,
+     "steps": 6,
+     "key": -192304.9947,
+     "normal": 1895.807297,
+     "axialForce": -206.724179
     },
     {
      "kn": 1000,
      "converged": false,
-     "accepted": 1,
-     "steps": 2,
+     "accepted": 2,
+     "steps": 3,
      "key": null,
      "normal": null,
      "axialForce": null
@@ -3136,17 +3434,17 @@
     {
      "kn": 3000,
      "converged": false,
-     "accepted": 1,
-     "steps": 2,
-     "key": null,
-     "normal": null,
-     "axialForce": null
+     "accepted": 3,
+     "steps": 4,
+     "key": -192805.9433,
+     "normal": 1900.745818,
+     "axialForce": -207.2626901
     },
     {
      "kn": 10000,
      "converged": false,
-     "accepted": 2,
-     "steps": 3,
+     "accepted": 1,
+     "steps": 2,
      "key": null,
      "normal": null,
      "axialForce": null
@@ -3163,11 +3461,11 @@
     {
      "kn": 100000,
      "converged": false,
-     "accepted": 3,
-     "steps": 4,
-     "key": -165308.6527,
-     "normal": 1901.279617,
-     "axialForce": -177.7035877
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
     }
    ],
    "relativeChange": [
@@ -3244,6 +3542,155 @@
    ]
   },
   {
+   "id": "r50-fill-nps-30-friction",
+   "check": "friction",
+   "trialKn": 3000,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -196223.4231,
+     "normal": 1471.491737
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -196929.4785,
+     "normal": 1476.78649
+    },
+    {
+     "kn": 1000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 3000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 10000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -197273.7481,
+     "normal": 1479.368191
+    },
+    {
+     "kn": 30000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -197283.3484,
+     "normal": 1479.440182
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "r50-fill-nps-30-vector",
+   "check": "vector",
+   "trialKn": 3000,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 1000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 3000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -190786.7431,
+     "normal": 1479.18158,
+     "axialForce": -131.4311615
+    },
+    {
+     "kn": 10000,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -190810.8122,
+     "normal": 1479.368191,
+     "axialForce": -131.4477425
+    },
+    {
+     "kn": 30000,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 100000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
    "id": "r50-fill-nps-36-normal",
    "check": "normal",
    "trialKn": 3000,
@@ -3305,6 +3752,155 @@
     0.0001476540258,
     0.002123134375,
     0.001049758613
+   ]
+  },
+  {
+   "id": "r50-fill-nps-36-friction",
+   "check": "friction",
+   "trialKn": 3000,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -210410.769,
+     "normal": 1315.478393
+    },
+    {
+     "kn": 300,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -210927.2162,
+     "normal": 1318.707197
+    },
+    {
+     "kn": 1000,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -211108.5722,
+     "normal": 1319.841026
+    },
+    {
+     "kn": 3000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    },
+    {
+     "kn": 10000,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -211178.6071,
+     "normal": 1320.278881
+    },
+    {
+     "kn": 30000,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -211183.7965,
+     "normal": 1320.311327
+    },
+    {
+     "kn": 100000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "id": "r50-fill-nps-36-vector",
+   "check": "vector",
+   "trialKn": 3000,
+   "runs": [
+    {
+     "kn": 100,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 300,
+     "converged": false,
+     "accepted": 3,
+     "steps": 4,
+     "key": -206051.8585,
+     "normal": 1318.707197,
+     "axialForce": -98.66069494
+    },
+    {
+     "kn": 1000,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 3000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 10000,
+     "converged": false,
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 30000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    },
+    {
+     "kn": 100000,
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
+    }
+   ],
+   "relativeChange": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
    ]
   },
   {
@@ -3379,42 +3975,42 @@
     {
      "kn": 100,
      "converged": false,
-     "accepted": 4,
-     "steps": 5,
-     "key": -178627.7575,
+     "accepted": 3,
+     "steps": 4,
+     "key": -208399.0504,
      "normal": 1117.121685
     },
     {
      "kn": 300,
      "converged": false,
-     "accepted": 2,
-     "steps": 3,
-     "key": null,
-     "normal": null
+     "accepted": 4,
+     "steps": 5,
+     "key": -208771.1338,
+     "normal": 1119.116235
     },
     {
      "kn": 1000,
-     "converged": true,
-     "accepted": 6,
-     "steps": 6,
-     "key": -179058.5803,
-     "normal": 1119.816012
-    },
-    {
-     "kn": 3000,
-     "converged": true,
-     "accepted": 6,
-     "steps": 6,
-     "key": -179090.5758,
-     "normal": 1120.016109
-    },
-    {
-     "kn": 10000,
      "converged": false,
      "accepted": 2,
      "steps": 3,
      "key": null,
      "normal": null
+    },
+    {
+     "kn": 3000,
+     "converged": false,
+     "accepted": 3,
+     "steps": 4,
+     "key": -208939.0051,
+     "normal": 1120.016109
+    },
+    {
+     "kn": 10000,
+     "converged": false,
+     "accepted": 4,
+     "steps": 5,
+     "key": -208952.0731,
+     "normal": 1120.08616
     },
     {
      "kn": 30000,
@@ -3426,17 +4022,17 @@
     },
     {
      "kn": 100000,
-     "converged": true,
-     "accepted": 6,
-     "steps": 6,
-     "key": -179106.0977,
-     "normal": 1120.113182
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
     }
    ],
    "relativeChange": [
     null,
     null,
-    0.0001786554086,
+    null,
     null,
     null,
     null
@@ -3449,36 +4045,36 @@
    "runs": [
     {
      "kn": 100,
-     "converged": true,
-     "accepted": 6,
-     "steps": 6,
-     "key": -175564.5245,
-     "normal": 1117.121685,
-     "axialForce": -61.79912932
+     "converged": false,
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null,
+     "axialForce": null
     },
     {
      "kn": 300,
      "converged": false,
-     "accepted": 2,
-     "steps": 3,
-     "key": null,
-     "normal": null,
-     "axialForce": null
+     "accepted": 5,
+     "steps": 6,
+     "key": -205190.9811,
+     "normal": 1119.116236,
+     "axialForce": -72.22771299
     },
     {
      "kn": 1000,
-     "converged": false,
-     "accepted": 1,
-     "steps": 2,
-     "key": null,
-     "normal": null,
-     "axialForce": null
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -205319.2857,
+     "normal": 1119.816012,
+     "axialForce": -72.2728765
     },
     {
      "kn": 3000,
      "converged": false,
-     "accepted": 2,
-     "steps": 3,
+     "accepted": 1,
+     "steps": 2,
      "key": null,
      "normal": null,
      "axialForce": null
@@ -3497,18 +4093,18 @@
      "converged": false,
      "accepted": 4,
      "steps": 5,
-     "key": -176033.5608,
+     "key": -205372.4875,
      "normal": 1120.106176,
-     "axialForce": -61.96423123
+     "axialForce": -72.29160368
     },
     {
      "kn": 100000,
      "converged": false,
-     "accepted": 3,
-     "steps": 4,
-     "key": -176034.6618,
-     "normal": 1120.113182,
-     "axialForce": -61.96461878
+     "accepted": 1,
+     "steps": 2,
+     "key": null,
+     "normal": null,
+     "axialForce": null
     }
    ],
    "relativeChange": [
@@ -3592,10 +4188,10 @@
     {
      "kn": 100,
      "converged": false,
-     "accepted": 3,
-     "steps": 4,
-     "key": -177386.8718,
-     "normal": 970.1223506
+     "accepted": 2,
+     "steps": 3,
+     "key": null,
+     "normal": null
     },
     {
      "kn": 300,
@@ -3662,12 +4258,12 @@
    "runs": [
     {
      "kn": 100,
-     "converged": false,
-     "accepted": 5,
+     "converged": true,
+     "accepted": 6,
      "steps": 6,
-     "key": -175046.5128,
-     "normal": 970.1223506,
-     "axialForce": -47.12008314
+     "key": -204220.9316,
+     "normal": 970.1223509,
+     "axialForce": -54.97343053
     },
     {
      "kn": 300,
@@ -3681,32 +4277,14 @@
     {
      "kn": 1000,
      "converged": false,
-     "accepted": 4,
-     "steps": 5,
-     "key": -175366.8689,
-     "normal": 971.8977913,
-     "axialForce": -47.20631851
+     "accepted": 3,
+     "steps": 4,
+     "key": -204594.6803,
+     "normal": 971.8977912,
+     "axialForce": -55.07403847
     },
     {
      "kn": 3000,
-     "converged": true,
-     "accepted": 6,
-     "steps": 6,
-     "key": -175390.6457,
-     "normal": 972.029564,
-     "axialForce": -47.21271892
-    },
-    {
-     "kn": 10000,
-     "converged": false,
-     "accepted": 3,
-     "steps": 4,
-     "key": -175398.969,
-     "normal": 972.0756931,
-     "axialForce": -47.21495942
-    },
-    {
-     "kn": 30000,
      "converged": false,
      "accepted": 1,
      "steps": 2,
@@ -3715,13 +4293,31 @@
      "axialForce": null
     },
     {
-     "kn": 100000,
+     "kn": 10000,
+     "converged": false,
+     "accepted": 3,
+     "steps": 4,
+     "key": -204632.1304,
+     "normal": 972.0756928,
+     "axialForce": -55.08411952
+    },
+    {
+     "kn": 30000,
      "converged": false,
      "accepted": 2,
      "steps": 3,
      "key": null,
      "normal": null,
      "axialForce": null
+    },
+    {
+     "kn": 100000,
+     "converged": true,
+     "accepted": 6,
+     "steps": 6,
+     "key": -204635.8768,
+     "normal": 972.0934868,
+     "axialForce": -55.08512798
     }
    ],
    "relativeChange": [

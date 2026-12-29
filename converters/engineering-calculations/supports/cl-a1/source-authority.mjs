@@ -17,9 +17,11 @@ function normalizeSource(data){
  if(normalized.schedule.some(r=>!positive(r.od)||!positive(r.dn)||!positive(r.nps)||!text(r.series)))throw Error('Invalid source OD schedule record.');
  if(!legacy){
   const sources=normalized.sources;
-  if(!Array.isArray(sources)||sources.some(s=>!text(s.id)||!text(s.revision)||!text(s.fileName)||!/^[a-f0-9]{64}$/i.test(s.sha256))||new Set(sources.map(s=>s.id)).size!==sources.length)throw Error('Explicit source identities, revision and SHA-256 required for v1 library.');
+  // A published standard is identified by its title and a public page; every file source still needs its SHA-256.
+  if(!Array.isArray(sources)||sources.some(s=>!text(s.id)||!text(s.revision)||!text(s.fileName)||(s.kind==='public standard'?!/^https:\/\//.test(s.url??''):!/^[a-f0-9]{64}$/i.test(s.sha256)))||new Set(sources.map(s=>s.id)).size!==sources.length)throw Error('Explicit source identities, revision and SHA-256 required for v1 library.');
   if(records.some(r=>!text(r.locator)||!sources.some(s=>s.id===r.sourceId&&s.revision===r.revision)))throw Error('Record source/revision/locator is unresolved.');
-  if(!positive(data.historicalBasis?.nutFactor)||!positive(data.historicalBasis?.stressCriterion)||!sources.some(s=>s.id===data.historicalBasis?.sourceId))throw Error('Historical formula basis must be explicit in the source library.');
+  // The built-in catalogue has no historical records; a private file that has them must carry its formula basis.
+  if((normalized.historical.length||data.historicalBasis)&&(!positive(data.historicalBasis?.nutFactor)||!positive(data.historicalBasis?.stressCriterion)||!sources.some(s=>s.id===data.historicalBasis?.sourceId)))throw Error('Historical formula basis must be explicit in the source library.');
  }
  return normalized;
 }

@@ -37,8 +37,12 @@ export function applyAllHistory(state,db,{nps,blankBand}={}){
  if(first.linkedInputs.nps!==size){changeSelection(first,db,'nps',size);first.sourcePopulationPending=true;}
  delete first.nominalSizeHint;
  syncAssembly(state,db,blankBand);populateSourceTrials(state,db,{force:true});syncAssembly(state,db,blankBand);
- done.push(`${state.bands.length===2?'two bands':'one band'} from the NPS ${size} drawing, with historical fit, friction and bolt settings`);
- if(state.bands.every(b=>pos(b.empirical?.pinstall)))done.push('historical installation pressure');else missing.push('installation pressure target (R50 has no historical pressure for this size)');
+ done.push(`${state.bands.length===2?'two bands':'one band'} from the NPS ${size} drawing, with drawing fit and bolts`);
+ const has=p=>state.bands.every(b=>{const v=p.split('.').reduce((o,k)=>o?.[k],b);return typeof v==='number'&&Number.isFinite(v);});
+ const typed=[['mu','friction coefficient'],['empirical.pmin','minimum service pressure'],['empirical.pmax','maximum service pressure'],['empirical.pinstall','installation pressure target'],['empirical.groups.0.K','nut factor'],['empirical.groups.0.allow','bolt stress limit']];
+ const filled=typed.filter(([p])=>has(p)).map(([,n])=>n),blank=typed.filter(([p])=>!has(p)).map(([,n])=>n);
+ if(filled.length)done.push(filled.join(', '));
+ if(blank.length)missing.push(`${blank.join(', ')} (type ${blank.length===1?'it':'them'}, or load your own R50 file)`);
  const loads=Object.values(state.loads??{}).some(v=>typeof v==='number'&&Number.isFinite(v));
  if(state.serviceLoadTrial?.mode==='workbook'&&loads)done.push('workbook loads');else missing.push('loads (R50 has no workbook loads for this size)');
  const hasShoe=state.empiricalPlate?.plates?.length||state.welds?.length||state.shoeTemplate?.type;

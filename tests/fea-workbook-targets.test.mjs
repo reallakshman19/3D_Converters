@@ -7,7 +7,7 @@ function fixture(){
   // Schema/parser control only. Private R50 is exercised independently in the real browser.
   const cells=Object.fromEntries(Object.entries({10:150,11:168.3,18:65,20:2,21:6,22:2,29:.3,36:4,38:240,39:16,46:200})
     .map(([i,value])=>[i,{cell:'H'+i,value}]));
-  return {schema:'CL-A1.xlsx-benchmarks.v1',basis:{nutFactor:.2,stressCriterion:225,torqueRounding:5,stressRounding:10},
+  return {schema:'CL-A1.xlsx-benchmarks.v1',basis:{nutFactor:.2,stressCriterion:310,torqueRounding:5,stressRounding:10},
     sources:[{id:'control',fileName:'schema control, not evidence',revision:'01',sha256:'a'.repeat(64)}],
     records:[{id:'control-case',sourceId:'control',kind:'torque',nps:6,lookupNps:6,dn:150,lookupOd:168.3,sheet:'Sample',cells},
       {id:'other',sourceId:'control',kind:'structure',nps:6,cells:{}}]};

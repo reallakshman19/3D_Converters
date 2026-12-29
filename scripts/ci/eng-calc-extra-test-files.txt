@@ -34,6 +34,7 @@ tests/cl-a1-fea-ear-bolt.test.mjs
 tests/cl-a1-fea-ear-fill.test.mjs
 tests/cl-a1-fea-master.test.mjs
 tests/cl-a1-one-click-history.test.mjs
+tests/cl-a1-public-catalogue.test.mjs
 tests/cl-a1-r02-coupled-contact.test.mjs
 tests/cl-a1-r02-coupled-integration.test.mjs
 tests/cl-a1-r02-integrated.test.mjs

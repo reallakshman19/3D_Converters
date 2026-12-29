@@ -31,13 +31,13 @@ export function renderEmpiricalStability(host,state,ui){
  if(s.column==null)action(d,'Enable Euler column check',()=>{s.column={}});else if(typeof s.column==='object'){fields(grid(d),s.column,[['E','Column Young modulus (MPa)'],['effectiveLength','Actual effective column length (mm)']]);action(d,'Remove Euler column check',()=>{delete s.column});}
  action(d,'Remove stability checks',()=>{delete state.empiricalStability});
 }
-// R10.14 / R10.13.5: the bolt, its source and the 225 MPa screen in words; FEA cap and drawing torque notes.
+// R10.14 / R10.13.5: the bolt, its source and the historical screen in words; FEA cap and drawing torque notes.
 function showBolts(host,bolts,band,ui){
  const {table,warning}=ui,db=ui.state?.sourceLibrary;
  for(const x of bolts)table(host,band?boltRows(x,band,db):Object.entries(x).filter(([,v])=>v===null||typeof v!=='object').map(([k,v])=>['Split '+x.split+' '+k,v]));
  if(!band)return;
- const cap=feaCapNote(band,db,bolts.find(x=>x.historicalScreen?.ratio>1));if(cap)warning(host,cap);
- const torque=drawingTorqueCheck(band,db);if(torque?.warning)warning(host,torque.warning);
+ const cap=feaCapNote(band,db,bolts.find(x=>x.historicalScreen?.ratio>1||x.utilization>1));if(cap)warning(host,cap);
+ const torque=drawingTorqueCheck(band,db);if(torque?.warning)warning(host,torque.warning);if(torque?.needs)warning(host,torque.needs);
 }
 export function showEmpiricalDesign(host,r,ui){
  const {el,table,warning,fmt}=ui;const e=r.empiricalDesign;host.append(el('h3','Empirical prescribed-pressure results'));

@@ -21,9 +21,11 @@ test('size list says which sizes have no shoe or no limits',()=>{
  assert.equal(historicalCoverage(db,1).label,'NPS 1 (no shoe, no stress limits)');
  assert.equal(historicalCoverage(db,30).label,'NPS 30 (no shoe)');
 });
-test('one action fills every historical input for a covered size',()=>{
+test('one action fills every built-in input for a covered size and lists the values to type',()=>{
  const s=empty(),r=applyAllHistory(s,db,{nps:6,blankBand});
- assert.equal(r.ok,true);assert.deepEqual(r.missing,[]);
+ assert.equal(r.ok,true);
+ assert.deepEqual(r.missing,['friction coefficient, minimum service pressure, maximum service pressure, installation pressure target, nut factor, bolt stress limit (type them, or load your own R50 file)']);
+ assert.equal(s.bands[0].mu??null,null);assert.equal(s.bands[0].empirical?.pinstall??null,null);
  assert.equal(s.bands.length,2);assert.ok(s.bands.every(b=>b.linkedInputs.nps===6));
  assert.equal(s.serviceLoadTrial.mode,'workbook');assert.ok(s.welds.length&&s.empiricalPlate.plates.length);
  assert.equal(s.structuralCriterion.basis,'historical');assert.equal(s.structuralCriterion.fy,245);
@@ -33,7 +35,7 @@ test('kept: entered pipe material and project criteria; reported: what R50 lacks
  const r=applyAllHistory(s,db,{nps:6,blankBand});
  assert.equal(s.source.pipeMaterial,'SS');assert.equal(s.structuralCriterion.fy,300);assert.match(r.message,/project stress criteria \(kept\)/);
  const small=applyAllHistory(empty(),db,{nps:1,blankBand});
- assert.match(small.message,/Still needed: loads.*shoe and weld geometry.*stress limits/);
+ assert.match(small.message,/Still needed: friction coefficient.*; loads.*shoe and weld geometry.*stress limits/);
  assert.equal(applyAllHistory(empty(),db,{nps:5,blankBand}).ok,false);
  assert.equal(applyAllHistory(empty(),null,{nps:6}).ok,false);
 });

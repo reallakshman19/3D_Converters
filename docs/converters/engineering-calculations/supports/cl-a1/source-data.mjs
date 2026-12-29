@@ -15,7 +15,7 @@ function reconcile(data){
  });
 }
 function torqueReference(h,basis){
- const {nutFactor:K,stressCriterion:criterion}=basis;
+ const {nutFactor:K,stressCriterion:criterion}=basis??{};
  if(![h.od,h.width,h.groupArea,h.bolt,K,criterion].every(v=>finite(v)&&v>0)||![h.pinstall,h.pmin,h.pmax,h.mu,h.torqueRounded].every(v=>finite(v)&&v>=0))return {dn:h.dn,id:h.id,status:'INVALID_SOURCE',criterion,torqueBasis:'Invalid or missing source inputs; no historical arithmetic claimed.',comparisons:[],arithmeticMatch:false,aboveHistoricalCriterion:false};
  const force=h.od*h.width*h.pinstall,stress=force/h.groupArea,torque=K*force*h.bolt/1000;
  const normalMin=Math.PI*h.od*h.width*h.pmin,normalMax=Math.PI*h.od*h.width*h.pmax,friction=normalMin*h.mu,frictionMax=normalMax*h.mu;
@@ -24,7 +24,7 @@ function torqueReference(h,basis){
  return {dn:h.dn,id:h.id,status:'HISTORICAL_REFERENCE',force,stress,torque,friction,normalMin,normalMax,frictionMax,equalShareTorque,roundedStress,criterion,torqueBasis:'Historical group-force formula; equal-sharing individual equivalent only, no field torque recommendation.',comparisons,arithmeticMatch:near(force,h.groupForce)&&near(stress,h.stress)&&near(torque,h.torqueExact)&&near(friction,h.frictionMin),aboveHistoricalCriterion:finite(roundedStress)&&roundedStress>criterion};
 }
 function sourceDiagnostics(data){
- const rows=reconcile(data),basis=data.historicalBasis??{nutFactor:.2,stressCriterion:225,formula:'R01 historical worksheet replay only'};
+ const rows=reconcile(data),basis=data.historicalBasis??null;
  const hist=data.historical.map(h=>({...torqueReference(h,basis),identity:historicalIdentity(data,h),original:h}));
  const legacy=data.legacy.map(r=>{
   const modes=[['friction',r.friction],['weld',r.weld],['attachment',r.attachment]],valid=modes.every(v=>finite(v[1])),minimum=valid?Math.min(...modes.map(v=>v[1])):null;

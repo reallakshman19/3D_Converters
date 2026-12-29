@@ -40,7 +40,7 @@ function makeTorqueBand(r,data,db,state,{supplement}){
   addNote(state,`Historical ${n}-bolt group allocated symmetrically as ${n/2} per split (explicit equal-sharing trial); individual minor area ${Number((a/n).toPrecision(8))} mm². Zero prevailing torque reproduces the original formula, not measured tightening. Group torque is not an individual tightening setting.`);
  }else addNote(state,'Workbook bolt count/area cannot support a positive, equal two-split allocation. Individual inputs remain unresolved.');
  const screen=historicalStrengthReference(db);if(screen&&data.basis.stressCriterion===screen.limit){l.historicalStrengthScreen=true;for(const q of b.empirical.groups){q.allow=screen.limit;q.allowBasis='historical-workbook';}for(let i=0;i<2;i++){const p=`empirical.groups.${i}.allow`;delete l.manual[p];l.expected[p]=screen.limit;}}
- if(screen)addNote(state,'225 MPa historical bolt screen is distinct from actual grade- and temperature-dependent allowables.');
+ if(screen)addNote(state,'The historical bolt screen is distinct from actual grade- and temperature-dependent allowables.');
  refreshLinkedBand(b,db);return b;
 }
 function loadStructure(state,r,db,data,{geometryTrial}){

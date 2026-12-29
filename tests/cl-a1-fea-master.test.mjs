@@ -1,17 +1,15 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFile} from 'node:fs/promises';
+import {TYPED,typedDesign} from './helpers/cl-a1-typed.mjs';
 const dir='../converters/engineering-calculations/supports/cl-a1/';
 const F=await import(dir+'fea-master-fields.mjs');
 const {r50Master,SOURCE}=await import(dir+'fea-master-r50.mjs');
-const {applyAllHistory}=await import(dir+'historical-preset.mjs');
-const {parseSource}=await import(dir+'source-data.mjs');
 const {compareCase}=await import(dir+'empirical-fea-report.mjs');
 const {checkReceipt}=await import(dir+'benchmark-template-links.mjs');
 const {checkStatus}=await import(dir+'fea-master-view.mjs');
 const html=await readFile(new URL(dir+'index.html',import.meta.url),'utf8');
 const report=JSON.parse(html.match(/id="embedded-empirical-fea-report">([\s\S]*?)<\/script>/)[1]);
-const db=parseSource(html.match(/id="embedded-source-library">([\s\S]*?)<\/script>/)[1]);
 const solvers={
  annulus:(await import(dir+'continuum-fea.mjs')).solveAnnulus,split:(await import(dir+'split-continuum.mjs')).solveSplit,
  normal:(await import(dir+'contact-continuum.mjs')).solveContact,friction:(await import(dir+'friction-continuum.mjs')).solveFriction,
@@ -19,14 +17,9 @@ const solvers={
  joint:(await import(dir+'joint-continuum.mjs')).solveJoint
 };
 const throughMaster=f=>F.caseFromMaster(f.module,F.masterFromCase(f.module,f.input));
-const r50Design=nps=>{
- const blankBand=()=>({sourcePopulationPending:true,geometry:{},installation:{mode:'closure'},mu:null,splits:[[{}],[{}]]});
- const s={schema:'CL-A1.R02',serviceModel:'empirical',inputPopulationMode:'trial',assemblyBasis:'drawing',source:{},bands:[blankBand()],loads:{},offset:[null,null,null],section:{},welds:[],weldAllow:null};
- assert.equal(applyAllHistory(s,db,{nps,blankBand}).ok,true);return s;
-};
 test('every R50 benchmark case of the seven checks passes through All inputs unchanged',()=>{
  const cases=report.cases.filter(f=>F.CHECK_MAPS[f.module]);
- assert.equal(cases.length,153);
+ assert.equal(cases.length,138);
  for(const f of cases)assert.deepEqual(throughMaster(f),f.input,f.id);
  const fields=new Set(F.MASTER_FIELDS.map(f=>f[0]));
  assert.equal(fields.size,F.MASTER_FIELDS.length);
@@ -42,7 +35,7 @@ test('results through All inputs equal the check\'s own solve and the stored R50
   assert.ok(check.numericalMatch,f.id+' differs from its stored receipt');
   assert.deepEqual(r,solvers[f.module](structuredClone(f.input)),f.id);
  }
- assert.deepEqual(Object.keys(seen).sort(),['annulus','friction','jointfillet','jointgusset','jointhole','local','normal','split','vector']);
+ assert.deepEqual(Object.keys(seen).sort(),['friction','jointfillet','jointgusset','jointhole','local','vector']); // pipe wall, ring and bolt seating have no built-in stored case; the fill test below solves them
 });
 test('a check receives only the inputs its own choices use',()=>{
  const m={clampRi:110,pipeRi:98,pipeE:2e5,profile:'uniform',betaLeft:1,pipeMode:'free-fit',jointModel:'gusset',holeRadius:7,tipDepth:20,leg:6};
@@ -53,27 +46,33 @@ test('a check receives only the inputs its own choices use',()=>{
  assert.equal(joint.tipDepth,20);assert.ok(!('holeRadius' in joint)&&!('leg' in joint));
  assert.deepEqual(F.checksUsing('pipeRo'),['Pipe wall','Clamp ring','Bolt seating','Twist slip','Shift and twist slip']);
 });
-test('R50 fill gives the pipe ring check every input, each with its source',()=>{
- for(const [nps,wall,row] of [[6,7.112,27],[8,8.1788,28]]){
-  const r=r50Master(r50Design(nps)),ann=F.caseFromMaster('annulus',r.values);
+test('the fill gives the pipe ring check every input, each with its source',()=>{
+ for(const [nps,wall] of [[6,7.112],[8,8.1788]]){
+  const r=r50Master(typedDesign(nps)),ann=F.caseFromMaster('annulus',r.values);
   assert.equal(r.ok,true);assert.deepEqual(Object.keys(ann).sort(),['E','mode','nr','nt','nu','pi','po','ri','ro']);
-  assert.equal(r.sources.pipeRo,SOURCE.drawing);assert.match(r.sources.pipeRi,new RegExp(`'Pipe Sch'!M${row}: STD wall`));
-  assert.ok(Math.abs(ann.ri-(ann.ro-wall))<1e-9);assert.equal(ann.po,.75);assert.equal(r.sources.pipePo,SOURCE.pressure);
+  assert.equal(r.sources.pipeRo,SOURCE.drawing);assert.match(r.sources.pipeRi,/ASME B36\.10M/);
+  assert.ok(Math.abs(ann.ri-(ann.ro-wall))<1e-9);assert.equal(ann.po,TYPED.pmin);assert.equal(r.sources.pipePo,SOURCE.pressure);
   for(const id of F.CHECKS.map(c=>c[0]))assert.equal(checkStatus(id,r.values).ready,true,id+' NPS '+nps);
   assert.equal(r.values.localLength,100);assert.equal(r.values.jointLength,100);assert.match(r.sources.localLength,/Shoe height E = 100 mm/);
   assert.equal(r.values.tipDepth,r.values.jointDepth);assert.match(r.sources.tipDepth,/^Shoe drawings CL-S1 and CL-S2 Rev 01: .*no taper, so tip depth = root depth$/);
   assert.deepEqual(r.gaps.map(g=>g[0]),nps>=6&&nps<=24?['ear','stiffener']:['ear']); // D-15: stiffener thickness is typed. R10.12: tip depth now comes from CL-S1/CL-S2 Rev 01, so it is no longer a gap
   assert.equal(r.values.kn,3000);assert.match(r.sources.kn,/Steel-on-steel joint stiffness/);
  }
- const big=r50Master(r50Design(42));
- assert.equal(big.ok,true);assert.ok(Math.abs(big.values.pipeRi-(big.values.pipeRo-9.525))<1e-9);assert.match(big.sources.pipeRi,/^ASME B36.10M STD wall 0.375 in/);
+ const big=r50Master(typedDesign(42));
+ assert.equal(big.ok,true);assert.ok(Math.abs(big.values.pipeRi-(big.values.pipeRo-9.525))<1e-9);assert.match(big.sources.pipeRi,/^ASME B36\.10M STD wall 9\.525 mm/);
  assert.ok(!big.gaps.some(g=>g[0]==='pipeRi'));
- const r=r50Master(r50Design(8));
+ const r=r50Master(typedDesign(8));
  assert.equal(r.values.pipeRo,109.55);assert.equal(r.values.clampRi,110.3);assert.equal(r.values.localLimit,245);assert.equal(r.sources.localLimit,SOURCE.limit);
  assert.equal(r50Master({bands:[{}]}).ok,false);
 });
-test('the R50-filled cases solve with the unchanged solvers',()=>{
- const m=r50Master(r50Design(8)).values;
+test('with no pressure or friction typed the pipe, ring and slip checks wait and the fill says why',()=>{
+ const r=r50Master(typedDesign(8,{}));
+ assert.equal(r.ok,true);assert.ok(!('pipePo' in r.values)&&!('mu' in r.values));
+ assert.deepEqual(r.gaps.map(g=>g[0]).filter(k=>['pipePo','mu'].includes(k)),['pipePo','mu']);
+ for(const id of ['annulus','split','friction','vector'])assert.equal(checkStatus(id,r.values).ready,false,id);
+});
+test('the filled cases solve with the unchanged solvers',()=>{
+ const m=r50Master(typedDesign(8)).values;
  for(const id of ['annulus','split','normal','friction','vector']){const r=solvers[id](F.caseFromMaster(id,m));assert.ok(r&&typeof r==='object',id);}
  const ann=solvers.annulus(F.caseFromMaster('annulus',m));assert.ok(ann.peakVM>0&&ann.residual<1e-8);
 });

@@ -3,10 +3,10 @@
 // Anything R50 does not hold is either an R50 FEA trial constant (labelled as such) or left blank.
 import {liveDesignTransfer} from './fea-live-design.mjs';
 import {stdWall,SHOE_HEIGHT,RECTANGULAR_WEB,CONTACT_STIFFNESS} from './fea-master-sourced.mjs';
-import {earGeometry,EAR_FORCE_NOTE,EAR_PLANE_NOTE} from './fea-master-ear.mjs';
-import {earBoltForce} from './fea-master-ear-bolt.mjs';
+import {earGeometry,earForceNote,EAR_PLANE_NOTE} from './fea-master-ear.mjs';
+import {earBoltForce,earBoltInputs,missingEarInputs,drawingBolt} from './fea-master-ear-bolt.mjs';
 export const SOURCE={
- drawing:'R50 drawing',pressure:'R50 historical pressure (pmin)',friction:'R50 historical friction',loads:'R50 workbook loads',
+ drawing:'R50 drawing',pressure:'Design tab: minimum prescribed service pressure',friction:'Design tab: interface friction',loads:'R50 workbook loads',
  limit:'R50 historical limit (S275), not a project allowable',trial:'R50 FEA trial value, not your actual value',
  ideal:'Ideal balanced cut force p × R × b',view:'Check default'
 };
@@ -21,10 +21,15 @@ export const R50_TRIAL={
 export const TRIAL_WALL=.10; // R50 annulus trials: wall = 10% of the outer radius
 // Inputs R50 cannot supply; shown by name so they are never guessed.
 export const R50_GAPS=[
- ['pipeRi','Actual pipe wall thickness (STD from your workbook where it lists the size; otherwise a trial or assumed wall)'],
+ ['pipeRi','Actual pipe wall thickness (STD from ASME B36.10M where it lists the size; otherwise a trial or assumed wall)'],
  ['localLength','Free length of the ear, web or weld strip'],
  ['jointLength','Free length of the joint plate'],['tipDepth','Gusset tip depth (rectangular, from shoe drawings CL-S1/CL-S2 Rev 01)'],
  ['ear','Ear lever, thickness and root width (no R50 ear data)']
+];
+// Typed on the Design tab; the checks that need them stay not ready until then.
+export const TYPED_GAPS=[
+ ['pipePo','Service pressure on the pipe and clamp, and the cut forces from it: type the minimum prescribed service pressure on the Design tab (Loads & grip) and fill again'],
+ ['mu','Friction coefficient: type it on the Design tab (Loads & grip) and fill again']
 ];
 // Roadmap D-15: CL-S1 and CL-S2 draw these plates for NPS 6 to 24 but give no thickness, so it is typed by hand.
 export const STIFFENER_GAP=['stiffener','Shoe stiffener plate thickness (not on drawings CL-S1/CL-S2 for NPS 6 to 24; this fill checks the shoe web, so to check a stiffener type its thickness in Plate thickness b)'];
@@ -38,7 +43,7 @@ function limits(design){
  return {section:c.fy/c.gammaM0,weld,basis:c.basis};
 }
 // Ear fill (owner's choice, 22 Dec 2026): the ear root strip and the perforated-ear joint take their sizes from
-// clamp drawing -0022. The ear strip takes the bolt force from torque calc 0014 (owner's choice, 23 Dec 2026);
+// clamp drawing -0022. The ear strip takes the bolt force worked from the installation inputs typed on the Design tab;
 // that force acts through the ear thickness, so the planar perforated-ear loads stay blank.
 function fillEarForce(put,bolt){
  if(!bolt)return;
@@ -71,7 +76,7 @@ export function r50Master(design,{strip='web'}={}){
  const web=tryTransfer(design,'fea-local',{plate:0,axes:'XY'},{region:'web'}),lim=limits(design),limitSrc=lim.basis==='project'?'Your project stress criteria':SOURCE.limit;
  const ear=strip==='ear'?earGeometry(design.bands[0].linkedInputs.nps):null;
  if(strip==='ear'&&!ear)return {values:{},sources:{},gaps:R50_GAPS,ok:false,message:'Drawing -0022 has no ear row for NPS '+design.bands[0].linkedInputs.nps+'.'};
- const bolt=ear?earBoltForce(design.bands[0].linkedInputs.nps,2*ear.holeRadius.value):null;
+ const typed=ear?earBoltInputs(design.bands[0]):null,bolt=ear?earBoltForce(design.bands[0].linkedInputs.nps,2*ear.holeRadius.value,typed):null;
  if(ear){fillEar(put,ear,lim,limitSrc);fillEarForce(put,bolt);}
  else if(pos(web.depth)){
   put('localRegion','web',SOURCE.drawing+' (shoe web; no R50 ear data)');put('localDepth',web.depth,SOURCE.drawing+' (shoe plate width)');put('localWidth',web.width,SOURCE.drawing+' (shoe plate thickness)');
@@ -86,9 +91,10 @@ export function r50Master(design,{strip='web'}={}){
  for(const [k,v] of Object.entries(R50_TRIAL))if(!(k in values))put(k,v,SOURCE.trial);
  const gaps=R50_GAPS.filter(([k])=>(k==='ear'&&!ear)||(k!=='ear'&&(!(k in values)||sources[k].startsWith(SOURCE.trial)||sources[k].startsWith(ASSUMED)))).filter(([k])=>!(ear&&k==='tipDepth'));
  const nps=design.bands[0].linkedInputs.nps;if(!ear&&nps>=6&&nps<=24)gaps.push(STIFFENER_GAP);
- if(ear&&!bolt)gaps.push(['earForce',EAR_FORCE_NOTE+' (strip Fx, Fy, Mz)']);
+ gaps.push(...TYPED_GAPS.filter(([k])=>!(k in values)));
+ if(ear&&!bolt)gaps.push(['earForce',earForceNote(drawingBolt(nps)?missingEarInputs(typed):[])]);
  if(ear)gaps.push(['earPlane',EAR_PLANE_NOTE]);
  if(bolt)gaps.push(...bolt.notes);
- const earText=ear?', with the ear sizes from drawing -0022'+(bolt?' and the bolt force on one ear from torque calc 0014':''):'';
+ const earText=ear?', with the ear sizes from drawing -0022'+(bolt?' and the bolt force on one ear from your installation inputs':''):'';
  return {values,sources,gaps,ok:true,message:'Filled from R50 for NPS '+design.bands[0].linkedInputs.nps+earText+'. Values marked as an R50 FEA trial are not your actual values.'};
 }
