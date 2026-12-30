@@ -23,7 +23,7 @@ const binary=(name,bytes)=>({name,base64:arrayBufferToBase64(bytes),mime:'applic
 const audit=(stem,report)=>({name:stem+'.history.audit.json',text:json(report),mime:'application/json'});
 const schema='cii-history/v1';
 const stemOf=name=>name.replace(/\.[^.]+$/,'').replace(/[^\w-]+/g,'_');
-async function checkpoint(files,name,bytes,text,report,parent=null,embed=false){
+async function checkpoint(files,name,bytes,text,report,parent=null,embed=false,external=true){
   const rev=parent?'R'+(Number(parent.slice(1))+1):'R0';
   const graph=fromUxmlXml(text),sourceHash=await hash(bytes);
   const project=parent?await hash(files.get('R0/original.CII')):sourceHash;
@@ -76,16 +76,16 @@ async function checkpoint(files,name,bytes,text,report,parent=null,embed=false){
   files.set('manifest.json',encode(json({schema,project,head:rev,sourceName:name,files:sums})));
   const stem=stemOf(name)+'-'+rev,history=await zip(files);
   const modelName=stem+'.uxml',historyName=stem+'.ciihistory.zip';
-  const bundle=await zip(new Map([[modelName,encode(model)],[historyName,history]]));
+  const bundle=external?await zip(new Map([[modelName,encode(model)],[historyName,history]])):null;
   let standalone=embed?await embedHistory(model,history):model;
   if(embed&&readCiiVersion(new TextDecoder().decode(bytes))===14)
     standalone=(await legacySourceText(standalone,bytes)).text;
-  return [{name:modelName,text:standalone,mime:'application/xml'},binary(historyName,history),binary(stem+'.project.zip',bundle)];
+  return [{name:modelName,text:standalone,mime:'application/xml'},...(external?[binary(historyName,history),binary(stem+'.project.zip',bundle)]:[])];
 }
 export async function startHistory(result,primary,{embed=false,external=true}={}){
   const model=result.outputs[0];
   const report=JSON.parse(result.outputs.find(o=>o.name.endsWith('_cii_uxml.audit.json')).text);
-  const [working,...files]=await checkpoint(new Map(),primary.name,new Uint8Array(primary.bytes),model.text,report,null,embed);
+  const [working,...files]=await checkpoint(new Map(),primary.name,new Uint8Array(primary.bytes),model.text,report,null,embed,external);
   Object.assign(model,working);
   if(external)result.outputs.push(...files);
   result.logs.stdout.push(embed?'R0 native revision embedded in UXML; supported edits do not require an external history ZIP.':'R0 saved. Project ZIP includes private original CII and editable UXML.');
@@ -279,7 +279,7 @@ export async function reconcile(primary,side,options,reopen,regenerate){
   report.mode=choice?'explicit pipe join':merge?'merge verified split':split?'split':edits.some(c=>['move','support'].includes(c.kind))?'connected geometry edit':removed.length?'deletion review':report.changes.some(c=>['wall','process','support-property'].includes(c.kind))?'native edit':'source recovery';
   const outputs=[binary(stem+'-'+rev+'-export.cii',bytes),audit(stem,report)];
   if(options.generateHistory!==false||options.preserveSource!==false){
-    const [working,...external]=await checkpoint(files,manifest.sourceName,bytes,model.text,report,rev,options.preserveSource!==false);
+    const [working,...external]=await checkpoint(files,manifest.sourceName,bytes,model.text,report,rev,options.preserveSource!==false,options.generateHistory!==false);
     outputs.push(working,...(options.generateHistory!==false?external:[]));
   } else outputs.push(model);
   outputs.push(audit(stem+'.dependencies',info));

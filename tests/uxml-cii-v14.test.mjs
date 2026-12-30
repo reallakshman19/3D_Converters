@@ -362,7 +362,7 @@ test('three-layer conflicts and explicit source holds block the ordinary PSI wri
 
 test('native module mirrors identical for self-contained revision route',()=>{
   for(const file of ['converters/uxml-cii/engineering-authority.js','tabs/model-converters/history/embedded.js',
-    'tabs/model-converters/history/native-fields.js','tabs/model-converters/history/native-custody.js','tabs/model-converters/history/native-rest-baseline.js','tabs/model-converters/history/pts-review-source.js','tabs/model-converters/history/native-reference-inventory.js','tabs/model-converters/history/native-lineage.js',
+    'tabs/model-converters/history/native-fields.js','tabs/model-converters/history/native-custody.js','tabs/model-converters/history/native-rest-baseline.js','tabs/model-converters/history/pts-review-source.js','tabs/model-converters/history/archive.js','tabs/model-converters/history/native-reference-inventory.js','tabs/model-converters/history/native-lineage.js',
     'tabs/model-converters/history/run.js','tabs/model-converters/history/native.js','tabs/model-converters/history/compare.js'])
     assert.deepEqual(readFileSync(join(root,file)),readFileSync(join(root,'docs',file)),file);
 });
@@ -457,4 +457,14 @@ test('actual reviewed native split emits distinct child lineage and retains unto
   const undone=fromUxmlXml(undo.outputs.find(o=>o.name.endsWith('.uxml')).text);
   assert.equal(undone.components.find(c=>c.id===parent.id).sourceRefs.find(r=>r.sourceId==='cii-native-index').physicalUid,uid);
 
+});
+
+
+test('archive writer rejects histories beyond the same memory budget as readback',async()=>{
+ const {assertZipBudget,HISTORY_MEMORY_BUDGET,zip,unzip}=await import('../tabs/model-converters/history/archive.js');
+ assert.equal(assertZipBudget([HISTORY_MEMORY_BUDGET-12,12]),HISTORY_MEMORY_BUDGET);
+ assert.throws(()=>assertZipBudget([HISTORY_MEMORY_BUDGET,1]),/memory budget/);
+ assert.throws(()=>assertZipBudget([-1]),/Invalid ZIP32/);
+ const files=new Map([['record.json',new TextEncoder().encode('{"retained":true}')]]),readback=await unzip(await zip(files));
+ assert.deepEqual(readback.get('record.json'),files.get('record.json'));
 });
