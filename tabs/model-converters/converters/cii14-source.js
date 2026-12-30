@@ -1,3 +1,4 @@
+import { fromUxmlXml } from '../../../vendor/from-uxml-xml.js';
 import { arrayBufferToBase64, baseNameWithoutExtension, decodeTextUtf8 } from '../core/output-utils.js';
 import { readCiiVersion } from '../../../converters/uxml-cii/cii-reader.js';
 
@@ -52,7 +53,9 @@ export async function restoreSource(context, primary, text, validate) {
   const audit = { converter:context.converterId, inputName:primary.name, mode:'unchanged-source-restore',
     bytes:bytes.length, digest:hash, version:14, message };
   context.setStatus?.(message, 'ok');
-  return {ok:true, blocked:false, outputs:[
+  const doc=fromUxmlXml(model);
+  const reviewOnly=String(doc.header?.analysisRelease).toUpperCase()==='BLOCKED'||doc.header?.purpose==='geometry-review-only';
+  return {ok:true, blocked:false, ...(reviewOnly?{reviewOnly:true,reviewMessage:'Original bytes restored; source analysis remains HOLD.'}:{}), outputs:[
     {name:stem+'_restored.cii', base64:data, text:original, mime:'application/octet-stream'},
     {name:stem+'_restore.audit.json', text:JSON.stringify(audit,null,2), mime:'application/json'},
     ...checked.outputs.filter(o=>o.name.endsWith('.json'))

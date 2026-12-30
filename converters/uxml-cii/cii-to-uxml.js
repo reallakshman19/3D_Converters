@@ -47,7 +47,7 @@ export function convertCiiToUxml(model, options = {}) {
   // Standalone review export retains the connected element axes at unknown
   // junctions. Never synthesize a tee run or choose an arbitrary bend exit.
   const review = options.isoDrawReview === true;
-  const recover = review && options.sourceVersion === 14;
+  const recover = review && (options.sourceVersion === 14 || options.nativeCustody === true);
   const diag = (severity, code, message, context = {}) => diagnostics.push({
     severity: recover && ['CII_HANGER_NOT_SUPPORTED', 'CII_UXML_NODE_POSITION_CONFLICT',
       'CII_UXML_RESTRAINT_CNODE', 'CII_UXML_RESTRAINT_TYPE_NOT_MAPPED'].includes(code) ? 'warning' : review && ['CII_UXML_NODE_DEGREE','CII_UXML_TEE_RUN_NOT_STRAIGHT',

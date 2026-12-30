@@ -1,10 +1,14 @@
+import {nativeProcessValues} from './native-fields.js';
+import {readCiiVersion} from '../../../converters/uxml-cii/cii-reader.js';
+import {verifyScalarCustody,nativeSectionInventory} from './native-custody.js';
+import {embedHistory,stripHistory} from './embedded.js';
 import {projectSplit} from './review-split.js';
 import {directGaps,supportChanges,verifySupports} from './support-edits.js';
 import {encode,decode,hash,zip,unzip} from './archive.js';
 import {readEditor,geometryChanges} from './geometry.js';
 import {junctions} from './junctions.js';
 import {dependencies} from './dependencies.js';
-import {applyJoin,joinOptions,nativeIndex,writeNative,planGeometry,verifyVector,joinSplit} from './native.js';
+import {applyJoin,joinOptions,opaqueTopologyFamilies,nativeIndex,writeNative,planGeometry,verifyVector,joinSplit} from './native.js';
 import {compare,review} from './compare.js';
 import {arrayBufferToBase64} from '../core/output-utils.js';
 import {fromUxmlXml} from '../../../vendor/from-uxml-xml.js';
@@ -15,19 +19,39 @@ const binary=(name,bytes)=>({name,base64:arrayBufferToBase64(bytes),mime:'applic
 const audit=(stem,report)=>({name:stem+'.history.audit.json',text:json(report),mime:'application/json'});
 const schema='cii-history/v1';
 const stemOf=name=>name.replace(/\.[^.]+$/,'').replace(/[^\w-]+/g,'_');
-async function checkpoint(files,name,bytes,text,report,parent=null){
+async function checkpoint(files,name,bytes,text,report,parent=null,embed=false){
   const rev=parent?'R'+(Number(parent.slice(1))+1):'R0';
   const graph=fromUxmlXml(text),sourceHash=await hash(bytes);
   const project=parent?await hash(files.get('R0/original.CII')):sourceHash;
   graph.header.ciiHistory={project,revision:rev,sourceHash};
-  const model=toUxmlXml(graph),prefix=rev+'/';
-  const native=nativeIndex(bytes,graph);
-  const {elements,owners}=native;
+  const prefix=rev+'/',native=nativeIndex(bytes,graph);
+  const {elements,owners,control,seeds}=native;
+  // Source references bind the projected component to a native record within
+  // its immutable revision, not to a mutable display node number.
+  graph.sources=graph.sources.filter(s=>s.id!=='cii-native-index');
+  graph.sources.push({id:'cii-native-index',kind:'cii-native-revision-index',project,revision:rev,
+    sha256:sourceHash,dialect:readCiiVersion(new TextDecoder().decode(bytes)),records:elements.length});
+  const records=new Map(elements.map(e=>[e.id,e])),projectionCorrections=[];
+  for(const c of graph.components){
+    const e=records.get(c.id);
+    if(!e)continue;
+    // The dialect bridge can round native values in the preview. Use the original
+    // native fields (not the rounded bridge) as the revision's engineering basis.
+    for(const [key,value] of Object.entries(nativeProcessValues(native,e))){
+      const prior=c.rawAttributes[key]??null;
+      if(prior!==value)projectionCorrections.push({componentId:c.id,key,bridge:prior,native:value});
+      if(value===null)delete c.rawAttributes[key];else c.rawAttributes[key]=value;
+    }
+    c.sourceRefs=[...(c.sourceRefs||[]).filter(r=>r.sourceId!=='cii-native-index'),
+      {sourceId:'cii-native-index',record:e.record,section:'ELEMENTS',revision:rev,from:e.from,to:e.to,pointers:e.pointers}];
+  }
+  const model=toUxmlXml(graph);
   files.set(prefix+'dependencies.json',encode(json(dependencies(native,graph))));
   files.set(prefix+'original.CII',bytes);
   files.set(prefix+'baseline.uxml',encode(model));
-  files.set(prefix+'elements.json',encode(json({elements,owners})));
-  files.set(prefix+'revision.json',encode(json({rev,parent,sourceHash,report})));
+  files.set(prefix+'elements.json',encode(json({elements,owners,control,seeds})));
+  files.set(prefix+'native-sections.json',encode(json(await nativeSectionInventory(native))));
+  files.set(prefix+'revision.json',encode(json({rev,parent,sourceHash,report,projectionCorrections})));
   files.delete('manifest.json');
   const sums={};
   for(const [k,v] of files)sums[k]=await hash(v);
@@ -35,15 +59,15 @@ async function checkpoint(files,name,bytes,text,report,parent=null){
   const stem=stemOf(name)+'-'+rev,history=await zip(files);
   const modelName=stem+'.uxml',historyName=stem+'.ciihistory.zip';
   const bundle=await zip(new Map([[modelName,encode(model)],[historyName,history]]));
-  return [{name:modelName,text:model,mime:'application/xml'},binary(historyName,history),binary(stem+'.project.zip',bundle)];
+  return [{name:modelName,text:embed?await embedHistory(model,history):model,mime:'application/xml'},binary(historyName,history),binary(stem+'.project.zip',bundle)];
 }
-export async function startHistory(result,primary){
+export async function startHistory(result,primary,{embed=false,external=true}={}){
   const model=result.outputs[0];
   const report=JSON.parse(result.outputs.find(o=>o.name.endsWith('_cii_uxml.audit.json')).text);
-  const [working,...files]=await checkpoint(new Map(),primary.name,new Uint8Array(primary.bytes),model.text,report);
+  const [working,...files]=await checkpoint(new Map(),primary.name,new Uint8Array(primary.bytes),model.text,report,null,embed);
   Object.assign(model,working);
-  result.outputs.push(...files);
-  result.logs.stdout.push('R0 saved. Project ZIP includes private original CII and editable UXML.');
+  if(external)result.outputs.push(...files);
+  result.logs.stdout.push(embed?'R0 native revision embedded in UXML; supported edits do not require an external history ZIP.':'R0 saved. Project ZIP includes private original CII and editable UXML.');
 }
 async function open(files){
   const manifest=JSON.parse(decode(files.get('manifest.json')));
@@ -70,6 +94,8 @@ export function notice(stem,report,message){
 export async function reconcile(primary,side,options,reopen,regenerate){
   const files=await unzip(side.bytes),manifest=await open(files);
   const rev=manifest.head,prefix=rev+'/',src=files.get(prefix+'original.CII');
+  if(!src||options.expectedVersion&&readCiiVersion(new TextDecoder().decode(src))!==options.expectedVersion)
+    throw Error('Native revision dialect does not match selected converter');
   let baseline=decode(files.get(prefix+'baseline.uxml'));
   let base=fromUxmlXml(baseline),source=src;
   const {current,projection}=readEditor(decode(primary.bytes),base);
@@ -85,7 +111,7 @@ export async function reconcile(primary,side,options,reopen,regenerate){
     base=parent;
     merge={...prior.report.changes[0],kind:'merge'};
   }
-  current.sources=current.sources.filter(s=>s.kind!=="cii14-source-v1");
+  stripHistory(current);
   if(base.header.modelId!==current.header.modelId||base.header.createdAt!==current.header.createdAt||
      json(base.header.ciiHistory)!==json(current.header.ciiHistory))throw Error('Different project or parent revision');
   if(!merge&&manifest.schema===schema&&(base.header.ciiHistory?.sourceHash!==await hash(src)||
@@ -113,6 +139,14 @@ export async function reconcile(primary,side,options,reopen,regenerate){
   report.unchangedPrimary=index.count-new Set(report.changes.filter(c=>c.record).flatMap(c=>c.records||[c.record])).size;
   if(report.unsupported.length)delete report.unchangedPrimary;
   report.auxiliaryReferences=Object.values(index.owners).reduce((n,refs)=>n+refs.length,0);
+  if(options.embeddedNative&&!options.historyDecisions&&!projection&&!merge&&!report.changes.length&&!report.unsupported.length){
+    const checked=await reopen({role:'primary',name:manifest.sourceName,bytes:src});
+    if(!checked.ok||!checked.outputs.some(o=>o.name.endsWith('.uxml')))throw Error('Embedded original native readback failed');
+    const message='Restored exact original native revision; analysis qualification not asserted.';
+    const restored=notice(stem,{...report,outputHash:await hash(src),mode:'embedded exact restore'},message);
+    restored.outputs.unshift(binary(stem+'-'+rev+'-restored.cii',src));
+    return restored;
+  }
   if(!projection&&!report.changes.length&&!report.unsupported.length)info.joins=joinOptions(index,info,base);
   const picks=await review(report,rev,options,base,info);
   if(picks.action==='audit')return notice(stem,report,'Comparison only');
@@ -120,23 +154,22 @@ export async function reconcile(primary,side,options,reopen,regenerate){
     const r=notice(stem,report,'Original revision only. Edits excluded.');
     r.outputs.unshift(binary(stem+'-'+rev+'-original.cii',src));return r;
   }
-  if(report.unsupported.length&&projection){
-    const r=notice(stem,report,'Review project changes outside verified station scope. Original available separately.');
-    r.outputs.push(binary(stem+'-'+rev+'-original.cii',src));return r;
-  }
   if(report.unsupported.length){
-    const r=await regenerate();
-    r.outputs.push(audit(stem,report));r.logs.stderr.unshift('Outside native scope. Geometry regeneration may omit native data.');
-    return r;
+    const message='Native export held: changes outside verified native scope. No geometry fallback; original revision remains available.';
+    return {...notice(stem,{...report,releaseBlocked:true},message),ok:false,blocked:true,blockedMessage:message};
   }
   for(const item of report.changes){
-    if(['wall','move','split','merge','support'].includes(item.kind))continue;
+    if(['wall','process','move','split','merge','support'].includes(item.kind))continue;
     const choice=picks[item.id];
     if(choice==='recover'||(choice==='remove'&&item.removable)){item.was=item.kind;item.kind=choice;}
     else {
       const r=notice(stem,report,'Unresolved omission. Original available separately. Pending changes excluded.');
       r.outputs.push(binary(stem+'-'+rev+'-original.cii',src));return r;
     }
+  }
+  if(report.changes.some(c=>c.kind==='remove')&&(opaqueTopologyFamilies(index).length||info.unindexedHangers)){
+    const message='Deletion held: opaque native dependencies must be mapped before topology changes.';
+    return {...notice(stem,{...report,releaseBlocked:true},message),ok:false,blocked:true,blockedMessage:message};
   }
   for(const c of report.changes)if(c.kind==='support'&&picks[c.decision||c.id]==='retain')c.kind='retain';
   if(split&&picks.newNode!==undefined)split.newNode=Number(picks.newNode);
@@ -152,6 +185,8 @@ export async function reconcile(primary,side,options,reopen,regenerate){
     report.unchangedPrimary-=2;
   }
   const bytes=joined??writeNative(index,report.changes);
+  const scalarOnly=report.changes.every(c=>['wall','process','recover','retain'].includes(c.kind));
+  if(scalarOnly)verifyScalarCustody(source,bytes,index,report.changes);
   const removed=report.changes.filter(c=>c.kind==='remove');
   const result=await reopen({role:'primary',name:manifest.sourceName,bytes});
   const model=result.outputs.find(o=>o.name.endsWith('.uxml'));
@@ -168,6 +203,9 @@ export async function reconcile(primary,side,options,reopen,regenerate){
   check.elements.forEach((e,i)=>{
     const old=retained[i],wall=report.changes.find(c=>c.record===old.record&&c.kind==='wall');
     verifyVector(old,check,e);
+    const process=report.changes.find(c=>c.record===old.record&&c.kind==='process');
+    if(process&&process.fields.some(f=>nativeProcessValues(check,e)[f.key]!==f.value))
+      throw Error('Native process readback mismatch '+old.record);
     if(e.from!==old.from||e.to!==old.to||json(e.pointers)!==json(old.pointers)||
       (wall&&byId.get(e.id).derived.engineeringGeometry.wallThicknessMm!==wall.value))throw Error('Native readback mismatch '+old.record);
   });
@@ -182,10 +220,12 @@ export async function reconcile(primary,side,options,reopen,regenerate){
     report.bendReview={before:info.junctions.shortBends,after:legs};
   }
   report.preservedNativeSlots=info.slots.length;
-  report.mode=choice?'explicit pipe join':merge?'merge verified split':split?'split':edits.length?'connected geometry edit':removed.length?'deletion review':report.changes.some(c=>c.kind==='wall')?'native edit':'source recovery';
+  report.mode=choice?'explicit pipe join':merge?'merge verified split':split?'split':edits.length?'connected geometry edit':removed.length?'deletion review':report.changes.some(c=>['wall','process'].includes(c.kind))?'native edit':'source recovery';
   const outputs=[binary(stem+'-'+rev+'-export.cii',bytes),audit(stem,report)];
-  if(options.generateHistory!==false)outputs.push(...await checkpoint(files,manifest.sourceName,bytes,model.text,report,rev));
-  else outputs.push(model);
+  if(options.generateHistory!==false||options.preserveSource!==false){
+    const [working,...external]=await checkpoint(files,manifest.sourceName,bytes,model.text,report,rev,options.preserveSource!==false);
+    outputs.push(working,...(options.generateHistory!==false?external:[]));
+  } else outputs.push(model);
   outputs.push(audit(stem+'.dependencies',info));
   const unequal=projection?.supports.filter(r=>r.unequal).map(r=>r.node)||[];
   const message=(unequal.length?'Unequal gaps excluded. Original restraints retained at '+unequal.join(', ')+'. ':'')+(confirm.length?'Confirm guide or stop sides in Iso Draw at '+confirm.join(', ')+'. ':'')+(report.bendReview?'Check bend fit after rotation. Short legs in mm '+report.bendReview.after.map(x=>x.node+' ('+x.shortfallMm.toFixed(4)+')').join(', ')+'. ':'')+(projection?'Review projection · verified pipe, split and support changes only. ':'')+report.mode+' · '+check.count+' elements. Verify geometry and supports before analysis.';

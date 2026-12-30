@@ -1,3 +1,7 @@
+import {readCiiVersion} from '../../../converters/uxml-cii/cii-reader.js';
+import {extractHistory} from '../history/embedded.js';
+import {startHistory,reconcile,notice,unpackProject} from '../history/run.js';
+import {hash} from '../history/archive.js';
 import {applyLoopVectors} from '../../../converters/uxml-cii/loop-vectors.js';
 import { fromUxmlXml } from '../../../vendor/from-uxml-xml.js';
 import { convertUxmlToPsiXml, uxmlPsiTraceToCsv } from '../../../converters/uxml-cii/uxml-to-psi-xml.js';
@@ -39,10 +43,51 @@ function readStatedUnits(text) {
   try { const v = JSON.parse(json); return v && typeof v === 'object' ? v : {}; } catch { return {}; }
 }
 
-export async function run(context, extras = {}) {
+function nativeHold(message) {
+  return {...notice('native', {releaseBlocked:true},message),ok:false,blocked:true,blockedMessage:message};
+}
+
+// V11 files can use the same native revision contract without a dialect bridge.
+// V14 wrappers call runCore for their already-validated bridge model.
+export async function run(context,extras={}){
+  let files=context.inputFiles;
+  let primary=primaryInput(context);
+  if(/\.project\.zip$/i.test(primary.name)){
+    try{files=await unpackProject(primary);primary=files.find(f=>f.role==='primary');}
+    catch(e){return nativeHold(e.message);}
+  }
+  const text=decodeTextUtf8(primary.bytes),options=context.options||{};
+  if(isCiiInput(primary.name,text)){
+    if(readCiiVersion(text)!==11)return runCore(context,extras);
+    const result=await runCore({...context,inputFiles:files},{...extras,sourceVersion:11,nativeCustody:true});
+    if(!result.ok)return result;
+    const originalName=result.outputs[0].name;
+    try{await startHistory(result,primary,{embed:true,external:options.generateHistory===true});
+      if(options.generateHistory!==true)result.outputs[0].name=originalName;}
+    catch(e){return nativeHold('Native V11 revision unavailable: '+e.message);}
+    return result;
+  }
+  try{
+    const embedded=await extractHistory(text),external=files.find(f=>f.role==='history');
+    if(embedded&&external&&await hash(embedded.bytes)!==await hash(external.bytes))return nativeHold('External and embedded histories differ.');
+    const side=external||embedded;
+    if(side){
+      if(options.useHistory===false)return nativeHold('Native history disabled.');
+      const reopen=file=>runCore({...context,converterId:'history-readback',inputFiles:[file]},
+        {...extras,sourceVersion:11,nativeCustody:true});
+      return await reconcile(primary,side,{...options,preserveSource:true,expectedVersion:11,embeddedNative:!!embedded&&!external},reopen);
+    }
+    const doc=fromUxmlXml(text);
+    if(doc.header?.ciiHistory||/^CII (11|14)$/.test(doc.header?.axes?.source?.format||'')||doc.sources.some(s=>s.kind==='cii14-source-v1'))
+      return nativeHold('CII-origin UXML requires a valid native revision or original-source route. No geometry fallback.');
+  }catch(e){return nativeHold('Native history could not be applied. '+e.message);}
+  return runCore({...context,inputFiles:files},extras);
+}
+
+export async function runCore(context, extras = {}) {
   const primary = primaryInput(context);
   const text = decodeTextUtf8(primary.bytes);
-  if (isCiiInput(primary.name, text)) return runCiiToUxml(context, primary, text, extras.sourceVersion);
+  if (isCiiInput(primary.name, text)) return runCiiToUxml(context, primary, text, extras.sourceVersion,extras.nativeCustody);
   const stem = baseNameWithoutExtension(primary.name);
   const doc = fromUxmlXml(text);
   // The reader fills unit defaults; pass the units the file states so "assumed" is reported.
@@ -94,7 +139,7 @@ export async function run(context, extras = {}) {
     options: { ...(extras.xmlToCiiDefaults || {}), createEnrichedXml: false },
   });
   const engineOutputs = Array.isArray(ciiResponse?.outputs) ? ciiResponse.outputs : [];
-  const ciiOutputs = engineOutputs.filter((o) => /\.cii$/i.test(o?.name || ''));
+  const ciiOutputs = ciiResponse?.ok === false || ciiResponse?.blocked ? [] : engineOutputs.filter((o) => /\.cii$/i.test(o?.name || ''));
   if(ciiOutputs.length===1&&result.loopVectors?.length){
     const restored=applyLoopVectors(ciiOutputs[0].text,result.loopVectors);
     ciiOutputs[0]={...ciiOutputs[0],text:restored.text};
@@ -130,11 +175,11 @@ function ciiTraceToCsv(rows) {
 }
 
 /** Stage 2: CII -> UXML, in the browser (no Python). */
-async function runCiiToUxml(context, primary, text, sourceVersion) {
+async function runCiiToUxml(context, primary, text, sourceVersion,nativeCustody) {
   const stem = baseNameWithoutExtension(primary.name);
   const traceFile = context?.inputFiles?.find((file) => file.role === 'secondary' && file.bytes);
   const labels = traceFile ? parseStage1Trace(decodeTextUtf8(traceFile.bytes)) : null;
-  const options = { sourceName: primary.name, sourceVersion, labels: labels || [], unreadableTrace: traceFile && !labels ? traceFile.name : '' };
+  const options = { sourceName: primary.name, sourceVersion, nativeCustody, labels: labels || [], unreadableTrace: traceFile && !labels ? traceFile.name : '' };
   const strict = convertCiiTextToUxml(text, options);
   let result = strict;
   // Reuse Standalone's axis-preserving conversion for uncertain junctions.
@@ -172,7 +217,19 @@ async function runCiiToUxml(context, primary, text, sourceVersion) {
       doc.diagnostics.push(...diagnostics);
     }
   }
-  const reviewOnly = result!==strict;
+  // Audit warnings are part of the interchange document, not only a detached log.
+  result.doc.diagnostics=result.diagnostics.map((d,i)=>({id:'CII-DIAG-'+(i+1),...d}));
+  const uncarried=result.diagnostics.filter(d=>['CII_NOT_CARRIED','CII_HANGER_NOT_SUPPORTED',
+    'CII_EXPANSION_JOINT_NOT_SUPPORTED','CII_OFFSETS_NOT_SUPPORTED','CII_BEND_DATA_NOT_CARRIED',
+    'CII_UXML_RESTRAINT_CNODE','CII_UXML_RESTRAINT_TYPE_NOT_MAPPED'].includes(d.code));
+  result.doc.lossContract=uncarried.map((d,i)=>({id:'CII-LOSS-'+(i+1),severity:'warning',code:d.code,
+    message:d.message,status:'UNRESOLVED',scope:'engineering projection; original may be retained in native packet'}));
+  if(uncarried.length){
+    result.doc.header.analysisRelease='BLOCKED';
+    result.doc.header.purpose='geometry-review-only';
+    result.doc.header.notes='Geometry retained; native engineering records need review.';
+  }
+  const reviewOnly = result!==strict||uncarried.length>0;
   const audit = {
     schema: 'cii-to-uxml-audit/v1',
     converter: context.converterId || 'uxml_cii',

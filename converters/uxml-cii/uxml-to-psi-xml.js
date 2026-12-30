@@ -1,3 +1,4 @@
+import {engineeringConflicts} from './engineering-authority.js';
 import {keepStationIdentity} from './station-identity.js';
 import {loopVectors} from './loop-vectors.js';
 /**
@@ -210,6 +211,19 @@ export function convertUxmlToPsiXml(doc, options = {}) {
   const diagnostics = [];
   const trace = [];
   const diag = (severity, code, message, context = {}) => diagnostics.push({ severity, code, message, ...context });
+  // Geometry generation cannot satisfy a source-native analysis hold or a loss contract.
+  const held = String(doc.header?.analysisRelease || '').toUpperCase() === 'BLOCKED'
+    || doc.header?.purpose === 'geometry-review-only';
+  if (held) diag('error', 'UXML_CII_SOURCE_REVIEW_HOLD', 'Source is geometry review only; resolve engineering/source authority before regeneration.');
+  for (const entry of doc.diagnostics || []) {
+    if (String(entry.severity).toLowerCase() === 'error' || String(entry.sourceSeverity).toLowerCase() === 'error')
+      diag('error', 'UXML_CII_SOURCE_DIAGNOSTIC_HOLD', entry.message || entry.code || 'Unresolved source error', {sourceCode: entry.code});
+  }
+  for (const entry of doc.lossContract || []) {
+    diag('error', 'UXML_CII_SOURCE_LOSS_HOLD', entry.message || entry.reason || entry.code || 'Unresolved source loss', {sourceCode: entry.code});
+  }
+  for(const c of doc.components || [])for(const conflict of engineeringConflicts(c))
+    diag('error','UXML_CII_FIELD_AUTHORITY_CONFLICT',c.id+' '+conflict.key+': '+conflict.reason,{componentId:c.id,...conflict});
   const nodeStart = num(options.nodeStart) ?? 10;
   const nodeStep = num(options.nodeStep) ?? 10;
   if (!Number.isInteger(nodeStart) || nodeStart < 1 || !Number.isInteger(nodeStep) || nodeStep < 1) {

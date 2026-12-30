@@ -137,3 +137,115 @@ test('the Pages mirror contains the exact UXML/CII v14 route and reader modules'
     assert.deepEqual(readFileSync(join(root, file)), readFileSync(join(root, 'docs', file)), file);
   }
 });
+
+test('native-preserving route embeds a revision without external ZIP; native scalar edit, restore, and tamper gates', {skip:!python&&'python not found'}, async()=>{
+  const {toUxmlXml}=await import('../converters/uxml-cii/uxml-writer.js');
+  const initial=await openCompact(compactSource());
+  const workerRunner={async runJob(job){
+    return {ok:true,outputs:[{name:'native_v11.cii',text:runEngine(python,root,new TextDecoder().decode(job.inputFiles[0].bytes))}]};
+  }};
+  const opts={...route.defaults,generateHistory:false};
+  const extras={versionAdapter:nativeVersionAdapter};
+  const execute=(inputFiles,options={})=>run({inputFiles,options:{...opts,...options},workerRunner},extras);
+  const native=await execute([input('fixture.uxml',initial.outputs[0].text)]);
+  assert.ok(native.ok,JSON.stringify(native.logs));
+  const source=native.outputs.find(o=>o.name.endsWith('.cii')).text;
+  const imported=await execute([input('fixture.cii',source)]);
+  assert.ok(imported.ok,JSON.stringify(imported.logs));
+  const ux=imported.outputs.find(o=>o.name.endsWith('.uxml'));
+  assert.ok(ux);
+  assert.ok(!imported.outputs.some(o=>o.name.endsWith('.ciihistory.zip')));
+  const graph=fromUxmlXml(ux.text);
+  const payload=graph.sources.find(s=>s.kind==='cii-native-history-v1');
+  assert.ok(payload,'native revision packet');
+  const asNative=result=>Buffer.from(result.outputs.find(o=>o.name.endsWith('.cii')).base64,'base64');
+  const restore=await execute([input('reserialized.uxml',toUxmlXml(graph).replaceAll('  <','    <'))]);
+  assert.equal(restore.reviewOnly,true);
+  assert.deepEqual(asNative(restore),Buffer.from(source));
+  const pipe=graph.components.find(c=>c.type==='PIPE');
+  pipe.derived.engineeringGeometry.wallThicknessMm=+(pipe.derived.engineeringGeometry.wallThicknessMm+0.1).toFixed(3);
+  const changed=await execute([input('edited.uxml',toUxmlXml(graph))],{historyDecisions:{action:'apply'}});
+  assert.ok(changed.ok,JSON.stringify(changed.logs));assert.equal(changed.reviewOnly,true);
+  const a=source.split(/\r?\n/),b=asNative(changed).toString().split(/\r?\n/);
+  assert.equal(a.filter((line,i)=>line!==b[i]).length,1);
+  const revision=changed.outputs.find(o=>o.name.endsWith('.uxml'));
+  const again=await execute([input('again.uxml',revision.text)]);
+  assert.deepEqual(asNative(again),asNative(changed));
+  const next=fromUxmlXml(revision.text);
+  const nextPipe=next.components.find(c=>c.id===pipe.id);
+  nextPipe.rawAttributes['TEMPERATURE-1']=321;
+  nextPipe.rawAttributes['PRESSURE-1']=777;
+  const process=await execute([input('process.uxml',toUxmlXml(next))],{historyDecisions:{action:'apply'}});
+  assert.ok(process.ok,JSON.stringify(process.logs));
+  assert.equal(process.reviewOnly,true);
+  assert.equal(fromUxmlXml(process.outputs.find(o=>o.name.endsWith('.uxml')).text).components.find(c=>c.id===pipe.id).rawAttributes['TEMPERATURE-1'],321);
+  const requireHold=async(g,options={})=>{
+    const result=await execute([input('bad.uxml',toUxmlXml(g))],{historyDecisions:{action:'apply'},...options});
+    assert.equal(result.blocked,true,JSON.stringify(result.logs));
+    assert.ok(result.outputs.every(o=>!o.name.endsWith('.cii')));
+  };
+  const missing=structuredClone(graph);missing.sources=[];
+  await requireHold(missing);
+  const corrupt=structuredClone(graph);const cp=corrupt.sources.find(s=>s.kind==='cii-native-history-v1');
+  cp.payload=(cp.payload[0]==='A'?'B':'A')+cp.payload.slice(1);
+  await requireHold(corrupt);
+  const duplicate=structuredClone(graph);duplicate.sources.push(structuredClone(payload));
+  await requireHold(duplicate);
+  const unsupported=structuredClone(graph);unsupported.components.find(c=>c.id===pipe.id).rawAttributes.MATERIAL='UNVERIFIED';
+  await requireHold(unsupported);
+  await requireHold(graph,{useHistory:false});
+});
+
+test('three-layer conflicts and explicit source holds block the ordinary PSI writer', async()=>{
+  const {convertUxmlToPsiXml}=await import('../converters/uxml-cii/uxml-to-psi-xml.js');
+  const initial=await openCompact(compactSource());
+  const graph=fromUxmlXml(initial.outputs[0].text);
+  const pipe=graph.components.find(c=>c.type==='PIPE');
+  pipe.rawAttributes['TEMPERATURE-1']=100;
+  pipe.derived.engineeringAttributes={'TEMPERATURE-1':300};
+  const conflict=convertUxmlToPsiXml(graph);
+  assert.equal(conflict.releaseBlocked,true);
+  assert.ok(conflict.diagnostics.some(d=>d.code==='UXML_CII_FIELD_AUTHORITY_CONFLICT'));
+  delete pipe.derived.engineeringAttributes;
+  graph.header.analysisRelease='BLOCKED';
+  graph.lossContract.push({id:'lost',reason:'FORCMNT not retained'});
+  graph.diagnostics.push({id:'hold',severity:'ERROR',code:'NATIVE_UNRESOLVED'});
+  const held=convertUxmlToPsiXml(graph);
+  assert.equal(held.releaseBlocked,true);
+  for(const code of ['UXML_CII_SOURCE_REVIEW_HOLD','UXML_CII_SOURCE_DIAGNOSTIC_HOLD','UXML_CII_SOURCE_LOSS_HOLD'])
+    assert.ok(held.diagnostics.some(d=>d.code===code));
+});
+
+test('native module mirrors identical for self-contained revision route',()=>{
+  for(const file of ['converters/uxml-cii/engineering-authority.js','tabs/model-converters/history/embedded.js',
+    'tabs/model-converters/history/native-fields.js','tabs/model-converters/history/native-custody.js',
+    'tabs/model-converters/history/run.js','tabs/model-converters/history/native.js','tabs/model-converters/history/compare.js'])
+    assert.deepEqual(readFileSync(join(root,file)),readFileSync(join(root,'docs',file)),file);
+});
+
+test('V11 native import and edit use the same self-contained revision with dialect fence', {skip:!python&&'python not found'},async()=>{
+  const {run:run11}=await import('../tabs/model-converters/converters/uxml-to-cii.js');
+  const {toUxmlXml}=await import('../converters/uxml-cii/uxml-writer.js');
+  const {convertUxmlToPsiXml}=await import('../converters/uxml-cii/uxml-to-psi-xml.js');
+  const fixture=await openCompact(compactSource());
+  const psi=convertUxmlToPsiXml(fromUxmlXml(fixture.outputs[0].text));
+  assert.equal(psi.releaseBlocked,false);
+  const native11=runEngine(python,root,psi.xmlText);
+  const ctx=(name,text,options={})=>({inputFiles:[input(name,text)],options:{generateHistory:false,...options}});
+  const imported=await run11(ctx('native11.cii',native11));
+  assert.ok(imported.ok,JSON.stringify(imported.logs));
+  const ux=imported.outputs.find(o=>o.name.endsWith('.uxml'));
+  const graph=fromUxmlXml(ux.text);
+  assert.ok(graph.sources.some(s=>s.kind==='cii-native-history-v1'));
+  const restored=await run11(ctx('native11.uxml',ux.text));
+  assert.equal(Buffer.from(restored.outputs.find(o=>o.name.endsWith('.cii')).base64,'base64').toString(),native11);
+  const p=graph.components.find(c=>c.type==='PIPE');p.derived.engineeringGeometry.wallThicknessMm=+(p.derived.engineeringGeometry.wallThicknessMm+.1).toFixed(3);
+  const edit=await run11(ctx('edit11.uxml',toUxmlXml(graph),{historyDecisions:{action:'apply'}}));
+  assert.ok(edit.ok,JSON.stringify(edit.logs));assert.equal(edit.reviewOnly,true);
+  const changed=Buffer.from(edit.outputs.find(o=>o.name.endsWith('.cii')).base64,'base64').toString();
+  assert.equal(readCiiVersion(changed),11);
+  const a=native11.split(/\r?\n/),b=changed.split(/\r?\n/);
+  assert.equal(a.filter((l,i)=>l!==b[i]).length,1);
+  const cross=await run(ctx('wrong-version.uxml',ux.text),{versionAdapter:nativeVersionAdapter});
+  assert.equal(cross.blocked,true);assert.ok(cross.outputs.every(o=>!o.name.endsWith('.cii')));
+});
