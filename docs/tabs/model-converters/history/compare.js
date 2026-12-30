@@ -1,3 +1,5 @@
+import {processEdits,scalarPipeEligible,isPipeProperty} from './native-fields.js';
+import {engineeringConflicts} from '../../../converters/uxml-cii/engineering-authority.js';
 import {showDependencies} from './dependencies.js';
 import {inspect} from './inspect.js';
 const canonical=v=>Array.isArray(v)?v.map(canonical):v&&typeof v==='object'
@@ -21,6 +23,8 @@ export function compare(base,current,index){
       continue;
     }
     if(same(c,next))continue;
+    const conflicts=engineeringConflicts(next);
+    if(conflicts.length){unsupported.push({id,reason:'Conflicting engineering authority',conflicts});continue;}
     const geometry=c.derived?.engineeringGeometry;
     const value=next.derived?.engineeringGeometry?.wallThicknessMm;
     const clone=structuredClone(next);
@@ -37,7 +41,21 @@ export function compare(base,current,index){
       changes.push({id,record:e?.record,kind:'missing fields',fields:omitted});
       continue;
     }
-    if(e?.type==='PIPE'&&geometry?.wallThicknessMm>0&&clone.derived?.engineeringGeometry){
+    if(e&&!omitted.length){
+      const fields=processEdits(c.rawAttributes,next.rawAttributes);
+      if(fields?.length){
+        if(fields.some(f=>isPipeProperty(f.key))&&!scalarPipeEligible(e)){
+          unsupported.push({id,reason:'Native property edit requires a non-fitting pipe record'});continue;
+        }
+        const restored=structuredClone(next);
+        for(const change of fields){
+          if(change.before===null)delete restored.rawAttributes[change.key];
+          else restored.rawAttributes[change.key]=change.before;
+        }
+        if(same(c,restored)){changes.push({id,record:e.record,kind:'process',fields});continue;}
+      }
+    }
+    if(scalarPipeEligible(e)&&geometry?.wallThicknessMm>0&&clone.derived?.engineeringGeometry){
       clone.derived.engineeringGeometry.wallThicknessMm=geometry.wallThicknessMm;
       if(same(c,clone)){
         const item={id,record:e.record,before:geometry.wallThicknessMm};
@@ -100,12 +118,12 @@ export async function review(report,revision,options,base,info){
   const style='margin:5px;padding:8px;background:#183758;color:white;border:1px solid #44749c;border-radius:6px;cursor:pointer';
   for(const c of report.changes){
     const row=add('p',c.id+'  '+(c.from?c.from+' → '+c.to:'')+' · '+c.kind+' ');
-    if(c.fields)add('strong',c.fields.join(', ')+' ',row);
+    if(c.fields)add('strong',['process','support-property'].includes(c.kind)?c.fields.map(f=>f.key+(c.kind==='support-property'&&f.key==='stiffness'?' (native N/cm)':'')+': '+(f.before??'not set')+' → '+f.value).join(', '):c.fields.join(', ')+' ',row);
     row.style.cssText='border-bottom:1px solid #324961;padding:7px 0';
     if(c.record){
       const locate=add('button','Locate',row);
       locate.style.cssText=style;
-      locate.onclick=()=>highlight(c.kind==='support'
+      locate.onclick=()=>highlight(['support','support-property'].includes(c.kind)
         ?base.supports.find(s=>s.componentId===c.id)?.hostCandidates?.[0]?.componentId||c.id:c.id);
     }
     if(c.kind==='support'){
@@ -128,6 +146,7 @@ export async function review(report,revision,options,base,info){
       nodeInput.setAttribute('aria-label','New CII node');continue;
     }
     if(c.kind==='wall'){add('strong',c.before+' → '+c.value+' mm',row);continue;}
+    if(c.kind==='process'||c.kind==='support-property')continue;
     if(report.unsupported.length)continue;
     const select=add('select','',row);
     select.style.cssText=style;
@@ -138,13 +157,13 @@ export async function review(report,revision,options,base,info){
     selections.push([c.id,select]);
   }
   for(const u of report.unsupported.slice(0,30))add('p',(u.id||'')+' '+u.reason);
-  if(report.unsupported.length)add('p','Regeneration uses the regular geometry converter. Original-only properties may be lost.');
+  if(report.unsupported.length)add('p','Unsupported changes hold native export. Download the audit or original revision; no geometry fallback.');
   const all=add('button','Recover all missing');
   all.style.cssText=style;
   all.hidden=!selections.some(([,s])=>s.querySelector('[value=recover]'));
   all.onclick=()=>selections.forEach(([,s])=>{if(s.querySelector('[value=recover]'))s.value='recover';});
   const actions=[['Export audit only','audit'],['Download original revision','original'],
-    [report.unsupported.length?'Regenerate from geometry':'Apply and export','apply']];
+    [report.unsupported.length?'Download blocked audit':'Apply and export','apply']];
   for(const [label,action] of actions){
     const button=add('button',label);
     button.style.cssText='margin:6px;padding:9px;background:#146ab3;color:white;border:0;border-radius:6px;cursor:pointer';

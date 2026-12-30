@@ -1,3 +1,4 @@
+import { fromUxmlXml } from '../../../vendor/from-uxml-xml.js';
 import { arrayBufferToBase64, baseNameWithoutExtension, decodeTextUtf8 } from '../core/output-utils.js';
 import { readCiiVersion } from '../../../converters/uxml-cii/cii-reader.js';
 
@@ -10,6 +11,14 @@ async function digest(model, data) {
   return arrayBufferToBase64(await crypto.subtle.digest('SHA-256', bytes));
 }
 
+// Temporary compatibility witness for downstream reviewers that still consume
+// the original v14-only source marker. It is embedded, never a second sidecar.
+export async function legacySourceText(text,bytes){
+  if(!text.includes(marker)||text.includes(prefix))throw Error('Missing Sources or duplicate legacy source.');
+  const data=arrayBufferToBase64(bytes),hash=await digest(text,data);
+  return {text:text.replace(marker,marker+prefix+hash+'.'+data+suffix),hash,data};
+}
+
 // Bind every serialized field and the original bytes. No normalization of edits.
 // This detects stale data, not authorship. Revalidate the neutral before use.
 export async function preserveSource(result, primary) {
@@ -17,11 +26,9 @@ export async function preserveSource(result, primary) {
   if (!model) return;
   const audit = result.outputs.find(o => o.name.endsWith('_cii_uxml.audit.json'));
   try {
-    if (!model.text.includes(marker)) throw Error('No Sources section.');
-    const data = arrayBufferToBase64(primary.bytes);
-    const hash = await digest(model.text, data);
-    const item = prefix + hash + '.' + data + suffix;
-    model.text = model.text.replace(marker, marker + item);
+    const packet=await legacySourceText(model.text,primary.bytes);
+    const hash=packet.hash;
+    model.text=packet.text;
     audit.text = JSON.stringify({...JSON.parse(audit.text), embeddedSource: {
       version:14, bytes:primary.bytes.byteLength, digest:hash, scope:'unchanged UXML only'
     }}, null, 2);
@@ -52,7 +59,9 @@ export async function restoreSource(context, primary, text, validate) {
   const audit = { converter:context.converterId, inputName:primary.name, mode:'unchanged-source-restore',
     bytes:bytes.length, digest:hash, version:14, message };
   context.setStatus?.(message, 'ok');
-  return {ok:true, blocked:false, outputs:[
+  const doc=fromUxmlXml(model);
+  const reviewOnly=String(doc.header?.analysisRelease).toUpperCase()==='BLOCKED'||doc.header?.purpose==='geometry-review-only';
+  return {ok:true, blocked:false, ...(reviewOnly?{reviewOnly:true,reviewMessage:'Original bytes restored; source analysis remains HOLD.'}:{}), outputs:[
     {name:stem+'_restored.cii', base64:data, text:original, mime:'application/octet-stream'},
     {name:stem+'_restore.audit.json', text:JSON.stringify(audit,null,2), mime:'application/json'},
     ...checked.outputs.filter(o=>o.name.endsWith('.json'))

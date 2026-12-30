@@ -1,4 +1,5 @@
 // Local ZIP32 subset for history and project downloads. No filesystem extraction.
+export const HISTORY_MEMORY_BUDGET=256*1024*1024;
 export const encode=s=>new TextEncoder().encode(s);
 export const decode=b=>new TextDecoder('utf-8',{fatal:true}).decode(b);
 export async function hash(b){
@@ -32,7 +33,17 @@ function header(size,fields){
   for(const [offset,value,width] of fields) v[width===4?'setUint32':'setUint16'](offset,value,true);
   return v.buffer;
 }
+export function assertZipBudget(sizes){
+  let total=0,count=0;
+  for(const size of sizes){
+    if(!Number.isSafeInteger(size)||size<0||++count>65535)throw Error('Invalid ZIP32 size or entry count');
+    total+=size;
+    if(total>HISTORY_MEMORY_BUDGET)throw Error('History exceeds browser memory budget; no unreadable archive written');
+  }
+  return total;
+}
 export async function zip(files){
+  assertZipBudget(Array.from(files.values(),b=>b.byteLength));
   const data=[],dir=[];
   let offset=0,size=0;
   for(const [path,bytes] of files){
@@ -57,7 +68,7 @@ export async function unzip(bytes){
     if(n(i)!==0x02014b50||n(start)!==0x04034b50||u(i+8)&1||![0,8].includes(method)
        ||files.has(name)||name.includes('..')||!/^([\w.-]+\/)*[\w.-]+$/.test(name))throw Error('Invalid ZIP entry');
     total+=len;
-    if(total>256*1024*1024)throw Error('History exceeds browser memory budget');
+    if(total>HISTORY_MEMORY_BUDGET)throw Error('History exceeds browser memory budget');
     const pos=start+30+u(start+26)+u(start+28);
     const body=b.slice(pos,pos+n(i+20)),raw=method?await stream(body,len):body;
     if(raw.length!==len||crc(raw)!==n(i+16))throw Error('History CRC mismatch');

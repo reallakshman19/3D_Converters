@@ -94,7 +94,9 @@ try {
   // ledger. Rating and mass are committed by source identity with Save, not
   // by the old Weight Match table's row number.
   await page.locator('[data-phase="weight-match"]').click();
-  await page.locator('[data-phase6-advanced] summary').click();
+  // The nested keyword/factor rules disclosure is a second summary. Match the intended outer disclosure by label.
+  const advanced = page.locator('[data-phase6-advanced] summary').filter({hasText:/Advanced matching rules and physical-mass/});
+  await advanced.click();
   await page.locator('#mc-wm-refresh').click();
   await page.locator('[data-phase6-validation]').waitFor({state:'attached'});
   const open = page.locator('[data-phase6-open-review]');

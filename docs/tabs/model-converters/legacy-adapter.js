@@ -6179,15 +6179,15 @@ export function renderModelConvertersTab(container) {
 
         <div id="cii-history-panel" hidden>
           <style>#cii-history-panel{background:#112339;border:1px solid #35506c;padding:12px;border-radius:8px;font-size:13px;line-height:1.6} #cii-history-panel p{margin-top:8px;color:#a7c5df}</style>
-          <strong>Round-trip history</strong>
-          <label class="model-converters-file">History ZIP · optional for UXML
+          <strong>Native-preserving round trip</strong>
+          <label class="model-converters-file">External history ZIP · optional when embedded
             <input type="file" id="cii-history-file" accept=".zip">
           </label>
           <label><input type="checkbox" id="cii-history-save" checked> Create or update history + project ZIP</label><br>
-          <label><input type="checkbox" id="cii-history-use" checked> Compare with history on return</label><br>
+          <label><input type="checkbox" id="cii-history-use" checked> Use embedded or external native history on return</label><br>
           <label><input type="checkbox" id="cii-history-recover"> Preselect recovery for missing items</label>
           <button type="button" class="model-converters-download-btn" id="cii-history-compare">Compare with history</button>
-          <p>History includes the private CII. Native edits preserve numbering. For a separate history only, turn off embedding in Advanced options.</p>
+          <p>UXML embeds the private original CII and revision data when available. Supported edits preserve native records; unsupported changes are held. External history is optional backup. Export remains subject to engineering review.</p>
         </div>
         <details class="model-converters-advanced">
           <summary>Advanced options</summary>
@@ -9360,7 +9360,7 @@ export function renderModelConvertersTab(container) {
       masterSampleBtnEl.dataset.converterId = def.id;
     }
 
-    container.querySelector('#cii-history-panel').hidden = selectedConverter !== 'uxml_cii_v14';
+    container.querySelector('#cii-history-panel').hidden = !['uxml_cii','uxml_cii_v14'].includes(selectedConverter);
     const showSecondary = !!def.secondaryLabel;
     secondaryWrapEl.style.display = showSecondary ? '' : 'none';
     if (showSecondary) {
@@ -9438,8 +9438,8 @@ export function renderModelConvertersTab(container) {
 
   container.querySelector('#cii-history-compare').onclick=()=>{
     container.querySelector('#cii-history-use').checked=true;
-    if (!primaryFile || (!/\.zip$/i.test(primaryFile.name) && (!container.querySelector('#cii-history-file').files.length || /\.cii$/i.test(primaryFile.name)))) {
-      setStatus('Select UXML and history, or open a project ZIP.','warn');return;
+    if (!primaryFile || !/\.(uxml|zip)$/i.test(primaryFile.name)) {
+      setStatus('Select self-contained UXML, UXML with external history, or a project ZIP.','warn');return;
     }
     runBtnEl.click();
   };
@@ -9530,7 +9530,7 @@ export function renderModelConvertersTab(container) {
         inputFiles.push({ role: 'secondary', name: effectiveSecondaryName || 'staged_source.json', bytes: effectiveSecondaryBytes });
       }
 
-      if (selectedConverter === 'uxml_cii_v14') {
+      if (['uxml_cii','uxml_cii_v14'].includes(selectedConverter)) {
         const control=id=>container.querySelector('#cii-history-'+id);
         const history=control('file').files[0];
         if(history) inputFiles.push({role:'history',name:history.name,bytes:await history.arrayBuffer()});
@@ -9586,8 +9586,8 @@ export function renderModelConvertersTab(container) {
       renderOutputs(outputs);
 
       let previewOutputs = outputs;
-      if (selectedConverter === 'uxml_cii_v14' && primaryBytes && /\.uxml$/i.test(primaryFile?.name)
-          && outputs.some(o => /_restored\.cii$/i.test(o.name))) {
+      if (['uxml_cii','uxml_cii_v14'].includes(selectedConverter) && primaryBytes && /\.uxml$/i.test(primaryFile?.name)
+          && outputs.some(o => /[-_]restored\.cii$/i.test(o.name))) {
         previewOutputs = [{name: primaryFile.name, text: _decodeTextUtf8(primaryBytes)}];
       }
       if (selectedConverter === 'stagedjson_to_inputxml' && primaryFile && stagedJsonPreviewText) {
@@ -9620,12 +9620,12 @@ export function renderModelConvertersTab(container) {
       setLogs(logLines);
 
       const reviewOnly = response.reviewOnly === true;
-      if (reviewOnly && selectedConverter==='uxml_cii_v14' && response.reviewMessage && outputs.some(o=>o.name.endsWith('.history.audit.json'))) {
+      if (response.blocked) {
+        setStatus(response.blockedMessage || `BLOCKED: ${output.name}`, 'bad');
+      } else if (reviewOnly && ['uxml_cii','uxml_cii_v14'].includes(selectedConverter) && response.reviewMessage && outputs.some(o=>o.name.endsWith('.history.audit.json'))) {
         setStatus(response.reviewMessage,'warn');
       } else if (reviewOnly) {
         setStatus(`GEOMETRY REVIEW ONLY — NOT FOR ANALYSIS: ${output.name}`, 'warn');
-      } else if (response.blocked) {
-        setStatus(`BLOCKED: ${output.name}`, 'bad');
       } else if (selectedConverter !== 'pcf_continuity_check') {
         setStatus(`Completed: ${output.name}`, 'ok');
       }
