@@ -4,7 +4,20 @@ on:
   pull_request:
     paths:
       - '.github/workflows/issue-905-c06-5-final-qualification.yml'
-      - 'agents/PR*_workreport.md'
+      - 'agents/PR906_workreport.md'
+      - 'agents/PR907_workreport.md'
+      - 'agents/PR911_workreport.md'
+      - 'agents/PR912_workreport.md'
+      - 'agents/WIP-905-C06-5-final-qualification_workreport.md'
+      - 'scripts/qualify-c06-final-scope.mjs'
+      - 'tests/c06-final-scope-policy.test.mjs'
+      - 'scripts/run-xml-cii-issue-902-p2810042-combined-e2e.mjs'
+      - 'scripts/run-xml-cii-issue-903-p2810042-topology-delta-e2e.mjs'
+      - 'tests/xml-cii-issue-901-p2810042-source-baseline.test.mjs'
+      - 'tests/xml-cii-c06/**'
+      - 'tests/fixtures/xml-cii-p2810042-c06-full-fixture.js'
+      - 'tests/browser/xml-cii-issue-902-p2810042-combined-e2e.*'
+      - 'tests/browser/xml-cii-issue-903-p2810042-topology-delta-e2e.*'
   workflow_dispatch:
 
 permissions:
@@ -19,6 +32,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
@@ -27,17 +41,16 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Prove C06 stack is qualification-only
-        shell: bash
+      - name: Test C06 scope policy and attest exact-head scope
+        env:
+          C06_EVENT_NAME: ${{ github.event_name }}
+          C06_PR_NUMBER: ${{ github.event.pull_request.number }}
+          C06_HEAD_REF: ${{ github.head_ref }}
+          C06_PR_BASE: ${{ github.event.pull_request.base.sha }}
+          C06_EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
-          set -euo pipefail
-          base=71d3a1a53b9274f8491704367fe9330d526a8cc9
-          git diff --name-only "$base" HEAD | sort > c06-changed-files.txt
-          git diff --stat "$base" HEAD > c06-diff-stat.txt
-          if grep -E '^(tabs/|converters/|docs/tabs/|docs/converters/)' c06-changed-files.txt; then
-            echo "Unexpected C06 runtime/docs-runtime change" >&2
-            exit 1
-          fi
+          node --test tests/c06-final-scope-policy.test.mjs
+          node scripts/qualify-c06-final-scope.mjs
       - name: Run C06.1 source baseline and modular contracts
         run: |
           node --test tests/xml-cii-issue-901-p2810042-source-baseline.test.mjs
@@ -63,6 +76,7 @@ jobs:
           path: |
             c06-changed-files.txt
             c06-diff-stat.txt
+            c06-scope-receipt.json
             ValidationRecords/xml-cii-issue-902-p2810042-combined.json
             ValidationRecords/xml-cii-issue-902-p2810042-final.xml
             ValidationRecords/xml-cii-issue-902-p2810042.cii
