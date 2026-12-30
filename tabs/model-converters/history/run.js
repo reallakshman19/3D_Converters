@@ -139,7 +139,9 @@ export async function reconcile(primary,side,options,reopen,regenerate){
   report.unchangedPrimary=index.count-new Set(report.changes.filter(c=>c.record).flatMap(c=>c.records||[c.record])).size;
   if(report.unsupported.length)delete report.unchangedPrimary;
   report.auxiliaryReferences=Object.values(index.owners).reduce((n,refs)=>n+refs.length,0);
-  if(options.embeddedNative&&!options.historyDecisions&&!projection&&!merge&&!report.changes.length&&!report.unsupported.length){
+  if(options.requireUnchangedNative&&(projection||merge||report.changes.length||report.unsupported.length))
+    throw Error('Review recovery requires the unchanged native revision; edited projection excluded');
+  if((options.embeddedNative||options.requireUnchangedNative)&&!options.historyDecisions&&!projection&&!merge&&!report.changes.length&&!report.unsupported.length){
     const checked=await reopen({role:'primary',name:manifest.sourceName,bytes:src});
     if(!checked.ok||!checked.outputs.some(o=>o.name.endsWith('.uxml')))throw Error('Embedded original native readback failed');
     const message='Restored exact original native revision; analysis qualification not asserted.';

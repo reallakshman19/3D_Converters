@@ -194,6 +194,30 @@ test('native-preserving route embeds a revision without external ZIP; native sca
   const unsupported=structuredClone(graph);unsupported.components.find(c=>c.id===pipe.id).rawAttributes.MATERIAL='UNVERIFIED';
   await requireHold(unsupported);
   await requireHold(graph,{useHistory:false});
+
+  // Model the actual versioned ISO3D review envelope: source XML is escaped
+  // as nested JSON, source map must match, and only explicit original recovery is allowed.
+  const {startHistory}=await import('../tabs/model-converters/history/run.js');
+  const reviewGraph=fromUxmlXml(ux.text);
+  reviewGraph.sources=reviewGraph.sources.filter(s=>s.kind!=='cii-native-history-v1'&&s.id!=='cii-native-index');
+  delete reviewGraph.header.ciiHistory;
+  reviewGraph.header.analysisRelease='BLOCKED';reviewGraph.header.purpose='geometry-review-only';
+  const reviewImport=structuredClone(imported);
+  reviewImport.outputs.find(o=>o.name.endsWith('.uxml')).text=toUxmlXml(reviewGraph);
+  await startHistory(reviewImport,input('fixture.cii',source),{embed:true,external:false});
+  const reviewXml=reviewImport.outputs.find(o=>o.name.endsWith('.uxml')).text;
+  const esc=v=>JSON.stringify(v).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  const wrap=(sourceGraph)=>'<UXML schemaVersion="uxml-topology-v1-cii14-review"><Header data="'+esc({analysisRelease:'BLOCKED',purpose:'geometry-review-only'})+'"/><Adapter data="'+esc({
+    kind:'ISO3D_ROUNDTRIP_ADAPTER',isoDocState:{ciiReviewArchive:{review:{schema:'iso-cii14-source-review/v1',rawText:reviewXml,analysisRelease:'BLOCKED'},sourceMap:{graph:sourceGraph}}}})+'"/></UXML>';
+  const archive=wrap(fromUxmlXml(reviewXml));
+  const noChoice=await execute([input('review.uxml',archive)]);
+  assert.equal(noChoice.blocked,true);
+  const recover=await execute([input('review.uxml',archive)],{historyDecisions:{action:'original'}});
+  assert.ok(recover.ok,JSON.stringify(recover.logs));assert.equal(recover.reviewOnly,true);
+  assert.deepEqual(asNative(recover),Buffer.from(source));
+  assert.match(recover.reviewMessage,/sketch edits excluded/);
+  const corruptMap=fromUxmlXml(reviewXml);corruptMap.header.modelId='wrong';
+  assert.equal((await execute([input('review.uxml',wrap(corruptMap))],{historyDecisions:{action:'original'}})).blocked,true);
 });
 
 test('three-layer conflicts and explicit source holds block the ordinary PSI writer', async()=>{
@@ -218,7 +242,7 @@ test('three-layer conflicts and explicit source holds block the ordinary PSI wri
 
 test('native module mirrors identical for self-contained revision route',()=>{
   for(const file of ['converters/uxml-cii/engineering-authority.js','tabs/model-converters/history/embedded.js',
-    'tabs/model-converters/history/native-fields.js','tabs/model-converters/history/native-custody.js',
+    'tabs/model-converters/history/native-fields.js','tabs/model-converters/history/native-custody.js','tabs/model-converters/history/pts-review-source.js',
     'tabs/model-converters/history/run.js','tabs/model-converters/history/native.js','tabs/model-converters/history/compare.js'])
     assert.deepEqual(readFileSync(join(root,file)),readFileSync(join(root,'docs',file)),file);
 });

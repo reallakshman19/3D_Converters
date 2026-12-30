@@ -1,3 +1,4 @@
+import {isPtsReviewArchive,ptsOriginalSource,confirmPtsOriginal} from '../history/pts-review-source.js';
 import {extractHistory} from '../history/embedded.js';
 import {hash} from '../history/archive.js';
 import { fromUxmlXml } from '../../../vendor/from-uxml-xml.js';
@@ -91,6 +92,22 @@ export async function run(context, extras = {}) {
   const text=decodeTextUtf8(input.bytes);
   const ordinary=()=>convert({...context,inputFiles:files.filter(f=>f!==external)},extras);
   if(isCiiInput(input.name,text))return ordinary();
+  if(isPtsReviewArchive(text)){
+    try{
+      const original=ptsOriginalSource(text);
+      if(!await confirmPtsOriginal(options))return held('review','CII14 review archive: original recovery requires explicit approval; sketch edits not applied.');
+      const restored=await run({...context,inputFiles:[{role:'primary',name:'review-original.uxml',bytes:encodeTextUtf8(original)},...(external?[external]:[])],
+        options:{...options,useHistory:true,historyDecisions:undefined,requireUnchangedNative:true,generateHistory:false}},extras);
+      if(!restored.ok)return restored;
+      const message='Original CII revision recovered from PipingTools review archive; all sketch edits excluded. Analysis remains HOLD.';
+      restored.logs.stdout.unshift(message);
+      const native=restored.outputs.find(isNeutralOutput);
+      if(!native)return held('review','Original native revision unavailable.');
+      native.name=baseNameWithoutExtension(input.name)+'-original.cii';
+      restored.outputs.push({name:'review-original.audit.json',text:JSON.stringify({reviewOnly:true,analysisRelease:'BLOCKED',mode:'original-only',sketchEditsApplied:false,message},null,2),mime:'application/json'});
+      return {...restored,reviewOnly:true,reviewMessage:message};
+    }catch(e){return held('review',e.message);}
+  }
   let embedded;
   try {
     embedded=await extractHistory(text);
