@@ -11,6 +11,14 @@ async function digest(model, data) {
   return arrayBufferToBase64(await crypto.subtle.digest('SHA-256', bytes));
 }
 
+// Temporary compatibility witness for downstream reviewers that still consume
+// the original v14-only source marker. It is embedded, never a second sidecar.
+export async function legacySourceText(text,bytes){
+  if(!text.includes(marker)||text.includes(prefix))throw Error('Missing Sources or duplicate legacy source.');
+  const data=arrayBufferToBase64(bytes),hash=await digest(text,data);
+  return {text:text.replace(marker,marker+prefix+hash+'.'+data+suffix),hash,data};
+}
+
 // Bind every serialized field and the original bytes. No normalization of edits.
 // This detects stale data, not authorship. Revalidate the neutral before use.
 export async function preserveSource(result, primary) {
@@ -18,11 +26,9 @@ export async function preserveSource(result, primary) {
   if (!model) return;
   const audit = result.outputs.find(o => o.name.endsWith('_cii_uxml.audit.json'));
   try {
-    if (!model.text.includes(marker)) throw Error('No Sources section.');
-    const data = arrayBufferToBase64(primary.bytes);
-    const hash = await digest(model.text, data);
-    const item = prefix + hash + '.' + data + suffix;
-    model.text = model.text.replace(marker, marker + item);
+    const packet=await legacySourceText(model.text,primary.bytes);
+    const hash=packet.hash;
+    model.text=packet.text;
     audit.text = JSON.stringify({...JSON.parse(audit.text), embeddedSource: {
       version:14, bytes:primary.bytes.byteLength, digest:hash, scope:'unchanged UXML only'
     }}, null, 2);

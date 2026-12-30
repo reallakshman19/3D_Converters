@@ -1,3 +1,4 @@
+import {legacySourceText} from '../converters/cii14-source.js';
 import {nativeProcessValues} from './native-fields.js';
 import {readCiiVersion} from '../../../converters/uxml-cii/cii-reader.js';
 import {verifyScalarCustody,nativeSectionInventory} from './native-custody.js';
@@ -59,7 +60,10 @@ async function checkpoint(files,name,bytes,text,report,parent=null,embed=false){
   const stem=stemOf(name)+'-'+rev,history=await zip(files);
   const modelName=stem+'.uxml',historyName=stem+'.ciihistory.zip';
   const bundle=await zip(new Map([[modelName,encode(model)],[historyName,history]]));
-  return [{name:modelName,text:embed?await embedHistory(model,history):model,mime:'application/xml'},binary(historyName,history),binary(stem+'.project.zip',bundle)];
+  let standalone=embed?await embedHistory(model,history):model;
+  if(embed&&readCiiVersion(new TextDecoder().decode(bytes))===14)
+    standalone=(await legacySourceText(standalone,bytes)).text;
+  return [{name:modelName,text:standalone,mime:'application/xml'},binary(historyName,history),binary(stem+'.project.zip',bundle)];
 }
 export async function startHistory(result,primary,{embed=false,external=true}={}){
   const model=result.outputs[0];
@@ -110,6 +114,17 @@ export async function reconcile(primary,side,options,reopen,regenerate){
     if(await hash(joined)!==prior.report.sourceHash)throw Error('Merged records differ from original');
     base=parent;
     merge={...prior.report.changes[0],kind:'merge'};
+  }
+  // Legacy consumers still need the exact v14 source snapshot. A legitimate
+  // model edit invalidates its whole-document hash, but its native bytes must
+  // still match the immutable revision packet. Never accept two source truths.
+  const snapshots=current.sources.filter(s=>s.kind==='cii14-source-v1');
+  if(snapshots.length>1)throw Error('Duplicate legacy native source');
+  if(snapshots.length){
+    const parts=String(snapshots[0].payload||'').split('.');
+    if(parts.length!==2||!parts[0]||!parts[1])throw Error('Malformed legacy native source');
+    const compatibility=Uint8Array.from(atob(parts[1]),c=>c.charCodeAt(0));
+    if(await hash(compatibility)!==await hash(source))throw Error('Legacy and native revision source bytes differ');
   }
   stripHistory(current);
   if(base.header.modelId!==current.header.modelId||base.header.createdAt!==current.header.createdAt||

@@ -158,6 +158,7 @@ test('native-preserving route embeds a revision without external ZIP; native sca
   const graph=fromUxmlXml(ux.text);
   const payload=graph.sources.find(s=>s.kind==='cii-native-history-v1');
   assert.ok(payload,'native revision packet');
+  assert.ok(graph.sources.some(s=>s.kind==='cii14-source-v1'),'legacy source compatibility witness');
   const asNative=result=>Buffer.from(result.outputs.find(o=>o.name.endsWith('.cii')).base64,'base64');
   const restore=await execute([input('reserialized.uxml',toUxmlXml(graph).replaceAll('  <','    <'))]);
   assert.equal(restore.reviewOnly,true);
@@ -189,6 +190,8 @@ test('native-preserving route embeds a revision without external ZIP; native sca
   const corrupt=structuredClone(graph);const cp=corrupt.sources.find(s=>s.kind==='cii-native-history-v1');
   cp.payload=(cp.payload[0]==='A'?'B':'A')+cp.payload.slice(1);
   await requireHold(corrupt);
+  const staleLegacy=structuredClone(graph);const legacy=staleLegacy.sources.find(s=>s.kind==='cii14-source-v1');const [h,d]=legacy.payload.split('.');legacy.payload=h+'.'+(d[0]==='A'?'B':'A')+d.slice(1);
+  await requireHold(staleLegacy);
   const duplicate=structuredClone(graph);duplicate.sources.push(structuredClone(payload));
   await requireHold(duplicate);
   const unsupported=structuredClone(graph);unsupported.components.find(c=>c.id===pipe.id).rawAttributes.MATERIAL='UNVERIFIED';
@@ -199,7 +202,7 @@ test('native-preserving route embeds a revision without external ZIP; native sca
   // as nested JSON, source map must match, and only explicit original recovery is allowed.
   const {startHistory}=await import('../tabs/model-converters/history/run.js');
   const reviewGraph=fromUxmlXml(ux.text);
-  reviewGraph.sources=reviewGraph.sources.filter(s=>s.kind!=='cii-native-history-v1'&&s.id!=='cii-native-index');
+  reviewGraph.sources=reviewGraph.sources.filter(s=>!['cii-native-history-v1','cii14-source-v1'].includes(s.kind)&&s.id!=='cii-native-index');
   delete reviewGraph.header.ciiHistory;
   reviewGraph.header.analysisRelease='BLOCKED';reviewGraph.header.purpose='geometry-review-only';
   const reviewImport=structuredClone(imported);
