@@ -1,10 +1,13 @@
+import {restoreNativeRestBaseline} from './native-rest-baseline.js';
+import {initialNativeLineage,nextNativeLineage,loadNativeLineage} from './native-lineage.js';
+import {auditTopologyFootprint} from './native-reference-inventory.js';
 import {legacySourceText} from '../converters/cii14-source.js';
 import {nativeProcessValues} from './native-fields.js';
 import {readCiiVersion} from '../../../converters/uxml-cii/cii-reader.js';
 import {verifyScalarCustody,nativeSectionInventory} from './native-custody.js';
 import {embedHistory,stripHistory} from './embedded.js';
 import {projectSplit} from './review-split.js';
-import {directGaps,supportChanges,verifySupports} from './support-edits.js';
+import {directGaps,directRestProperties,supportChanges,verifySupports} from './support-edits.js';
 import {encode,decode,hash,zip,unzip} from './archive.js';
 import {readEditor,geometryChanges} from './geometry.js';
 import {junctions} from './junctions.js';
@@ -26,7 +29,17 @@ async function checkpoint(files,name,bytes,text,report,parent=null,embed=false){
   const project=parent?await hash(files.get('R0/original.CII')):sourceHash;
   graph.header.ciiHistory={project,revision:rev,sourceHash};
   const prefix=rev+'/',native=nativeIndex(bytes,graph);
-  const {elements,owners,control,seeds}=native;
+  const {elements,owners,control,seeds,referenceInventory}=native;
+  let lineage;
+  if(!parent)lineage=initialNativeLineage(project,elements);
+  else{
+    const {current,cache}=loadNativeLineage(files,project,parent);
+    const merge=report.changes?.some(c=>c.kind==='merge');
+    const ancestor=merge&&cache.get(JSON.parse(decode(files.get(parent+'/revision.json'))).parent);
+    lineage=nextNativeLineage(current.lineage,current.elements,elements,rev,report,
+      {ancestor:ancestor?.lineage,ancestorElements:ancestor?.elements});
+  }
+  const lineageByRecord=new Map(lineage.records.map(r=>[r.record,r]));
   // Source references bind the projected component to a native record within
   // its immutable revision, not to a mutable display node number.
   graph.sources=graph.sources.filter(s=>s.id!=='cii-native-index');
@@ -44,14 +57,18 @@ async function checkpoint(files,name,bytes,text,report,parent=null,embed=false){
       if(value===null)delete c.rawAttributes[key];else c.rawAttributes[key]=value;
     }
     c.sourceRefs=[...(c.sourceRefs||[]).filter(r=>r.sourceId!=='cii-native-index'),
-      {sourceId:'cii-native-index',record:e.record,section:'ELEMENTS',revision:rev,from:e.from,to:e.to,pointers:e.pointers}];
+      {sourceId:'cii-native-index',record:e.record,section:'ELEMENTS',revision:rev,from:e.from,to:e.to,pointers:e.pointers,physicalUid:lineageByRecord.get(e.record).uid,fromUid:lineageByRecord.get(e.record).fromUid,toUid:lineageByRecord.get(e.record).toUid}];
   }
+  const sourceDependencies=dependencies(native,graph);
+  projectionCorrections.push(...restoreNativeRestBaseline(graph,native,sourceDependencies));
   const model=toUxmlXml(graph);
-  files.set(prefix+'dependencies.json',encode(json(dependencies(native,graph))));
+  files.set(prefix+'dependencies.json',encode(json(sourceDependencies)));
   files.set(prefix+'original.CII',bytes);
   files.set(prefix+'baseline.uxml',encode(model));
   files.set(prefix+'elements.json',encode(json({elements,owners,control,seeds})));
   files.set(prefix+'native-sections.json',encode(json(await nativeSectionInventory(native))));
+  files.set(prefix+'native-references.json',encode(json(referenceInventory)));
+  files.set(prefix+'native-lineage.json',encode(json(lineage)));
   files.set(prefix+'revision.json',encode(json({rev,parent,sourceHash,report,projectionCorrections})));
   files.delete('manifest.json');
   const sums={};
@@ -132,10 +149,16 @@ export async function reconcile(primary,side,options,reopen,regenerate){
   if(!merge&&manifest.schema===schema&&(base.header.ciiHistory?.sourceHash!==await hash(src)||
     base.header.ciiHistory?.revision!==rev||base.header.ciiHistory?.project!==await hash(files.get('R0/original.CII'))))throw Error('Revision binding failed');
   const index=nativeIndex(source,base),stem=stemOf(manifest.sourceName);
-  const info=dependencies(index,base);
+  const historyLineage=loadNativeLineage(files,manifest.project,rev).current.lineage;
+  const info=dependencies(index,base),inventory=index.referenceInventory;
+  info.referenceCustody={ok:inventory.ok,status:inventory.topologyAuthority??(inventory.opaque.length||!inventory.ok?'HOLD':'REFERENCE_REVIEW_REQUIRED'),
+    totalOwners:inventory.owners.length,totalNodeReferences:inventory.references.length,
+    materialOwners:inventory.elements.filter(e=>e.materialOwner).length,
+    families:Object.entries(inventory.references.reduce((m,r)=>(m[r.family]=(m[r.family]||0)+1,m),{})),
+    opaque:inventory.opaque,errors:inventory.errors,witnesses:inventory.references.slice(0,40)};
   info.junctions=junctions(index,base);
   let edits=[],issue;
-  try {edits=geometryChanges(base,current,index);edits.push(...(projection?supportChanges(projection.supports,info,base):directGaps(base,current,info)));}
+  try {edits=geometryChanges(base,current,index);if(!projection)edits.push(...directRestProperties(base,current,index,info));edits.push(...(projection?supportChanges(projection.supports,info,base):directGaps(base,current,info)));}
   catch(e){issue=e.message;}
   projectSplit(projection,index,edits);
   for(const c of edits.filter(x=>x.kind==='move')){
@@ -146,11 +169,13 @@ export async function reconcile(primary,side,options,reopen,regenerate){
   if(issue)report.unsupported.push({reason:issue});
   if(merge&&(edits.length||report.unsupported.length||report.changes.length))throw Error('Merge requires the exact unsplit parent');
   report.changes.push(...(merge?[merge]:edits));
+  if(report.changes.some(c=>c.kind==='support-property')&&report.changes.some(c=>!['support-property','wall','process'].includes(c.kind)))
+    report.unsupported.push({reason:'Native rest property edit must be a scalar-only revision'});
   report.sourceHash=await hash(src);
   report.nativeContext={secondAxes:info.twoWayOrSigned.length,connected:info.connected.length,hangers:info.hangers.length,
     bends:base.components.filter(c=>c.type==='ELBOW').length,olets:base.components.filter(c=>c.type==='OLET').length};
   const split=edits.find(c=>c.kind==='split');
-  if(split)split.newNode=index.elements.reduce((max,e)=>Math.max(max,e.from,e.to),0)+1;
+  if(split)split.newNode=[index.referenceInventory.reservedNodeIds,historyLineage.everNodeNumbers].reduce((max,ids)=>ids.reduce((m,n)=>Math.max(m,n),max),0)+1;
   report.unchangedPrimary=index.count-new Set(report.changes.filter(c=>c.record).flatMap(c=>c.records||[c.record])).size;
   if(report.unsupported.length)delete report.unchangedPrimary;
   report.auxiliaryReferences=Object.values(index.owners).reduce((n,refs)=>n+refs.length,0);
@@ -176,7 +201,7 @@ export async function reconcile(primary,side,options,reopen,regenerate){
     return {...notice(stem,{...report,releaseBlocked:true},message),ok:false,blocked:true,blockedMessage:message};
   }
   for(const item of report.changes){
-    if(['wall','process','move','split','merge','support'].includes(item.kind))continue;
+    if(['wall','process','move','split','merge','support','support-property'].includes(item.kind))continue;
     const choice=picks[item.id];
     if(choice==='recover'||(choice==='remove'&&item.removable)){item.was=item.kind;item.kind=choice;}
     else {
@@ -190,10 +215,20 @@ export async function reconcile(primary,side,options,reopen,regenerate){
   }
   for(const c of report.changes)if(c.kind==='support'&&picks[c.decision||c.id]==='retain')c.kind='retain';
   if(split&&picks.newNode!==undefined)split.newNode=Number(picks.newNode);
+  const footprint={newNodes:split?[split.newNode]:[],movedNodes:report.changes.filter(c=>c.kind==='move').map(c=>c.node),
+    removedElements:report.changes.filter(c=>c.kind==='remove').map(c=>c.record)};
+  if(Object.values(footprint).some(a=>a.length)){
+    const custody=auditTopologyFootprint(index.referenceInventory,footprint);
+    if(split&&historyLineage.everNodeNumbers.includes(split.newNode))custody.blockers.push({code:'HISTORICAL_NODE_NUMBER_RESERVED',node:split.newNode});
+    if(custody.blockers.length){
+      const message='Topology mutation held by native node-reference custody.';
+      return {...notice(stem,{...report,referenceCustody:custody,releaseBlocked:true},message),ok:false,blocked:true,blockedMessage:message};
+    }
+  }
   try{planGeometry(index,report.changes,base,info);}
   catch(error){
-    const r=notice(stem,report,error.message+'. Original revision available separately.');
-    r.outputs.push(binary(stem+'-'+rev+'-original.cii',src));return r;
+    const message=error.message+'. Native export held; original revision is available separately.';
+    return {...notice(stem,{...report,releaseBlocked:true},message),ok:false,blocked:true,blockedMessage:message};
   }
   const choice=info.joins?.find(c=>c.node===Number(picks.joinNode));
   if(choice){
@@ -202,7 +237,7 @@ export async function reconcile(primary,side,options,reopen,regenerate){
     report.unchangedPrimary-=2;
   }
   const bytes=joined??writeNative(index,report.changes);
-  const scalarOnly=report.changes.every(c=>['wall','process','recover','retain'].includes(c.kind));
+  const scalarOnly=report.changes.every(c=>['wall','process','support-property','recover','retain'].includes(c.kind));
   if(scalarOnly)verifyScalarCustody(source,bytes,index,report.changes);
   const removed=report.changes.filter(c=>c.kind==='remove');
   const result=await reopen({role:'primary',name:manifest.sourceName,bytes});
@@ -227,6 +262,10 @@ export async function reconcile(primary,side,options,reopen,regenerate){
       (wall&&byId.get(e.id).derived.engineeringGeometry.wallThicknessMm!==wall.value))throw Error('Native readback mismatch '+old.record);
   });
   verifySupports(info.slots,dependencies(check,graph).slots,report.changes);
+  for(const c of report.changes.filter(c=>c.kind==='support-property')){
+    const restraint=graph.supports.find(s=>s.id===c.supportId)?.restraint;
+    if(!restraint||c.fields.some(f=>restraint[f.key]!==(f.uxmlValue??f.value)))throw Error('Native rest UXML readback mismatch');
+  }
   const confirm=report.changes.filter(c=>c.kind==='support'&&c.side&&
     !byId.get(c.id)?.rawAttributes?.['PIPETOOLS-SUPPORT-CLEARANCES']).map(c=>c.node);
   if(confirm.length)report.confirmSideAt=confirm;
@@ -237,7 +276,7 @@ export async function reconcile(primary,side,options,reopen,regenerate){
     report.bendReview={before:info.junctions.shortBends,after:legs};
   }
   report.preservedNativeSlots=info.slots.length;
-  report.mode=choice?'explicit pipe join':merge?'merge verified split':split?'split':edits.length?'connected geometry edit':removed.length?'deletion review':report.changes.some(c=>['wall','process'].includes(c.kind))?'native edit':'source recovery';
+  report.mode=choice?'explicit pipe join':merge?'merge verified split':split?'split':edits.some(c=>['move','support'].includes(c.kind))?'connected geometry edit':removed.length?'deletion review':report.changes.some(c=>['wall','process','support-property'].includes(c.kind))?'native edit':'source recovery';
   const outputs=[binary(stem+'-'+rev+'-export.cii',bytes),audit(stem,report)];
   if(options.generateHistory!==false||options.preserveSource!==false){
     const [working,...external]=await checkpoint(files,manifest.sourceName,bytes,model.text,report,rev,options.preserveSource!==false);

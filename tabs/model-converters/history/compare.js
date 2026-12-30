@@ -1,4 +1,4 @@
-import {processEdits} from './native-fields.js';
+import {processEdits,scalarPipeEligible,isPipeProperty} from './native-fields.js';
 import {engineeringConflicts} from '../../../converters/uxml-cii/engineering-authority.js';
 import {showDependencies} from './dependencies.js';
 import {inspect} from './inspect.js';
@@ -44,6 +44,9 @@ export function compare(base,current,index){
     if(e&&!omitted.length){
       const fields=processEdits(c.rawAttributes,next.rawAttributes);
       if(fields?.length){
+        if(fields.some(f=>isPipeProperty(f.key))&&!scalarPipeEligible(e)){
+          unsupported.push({id,reason:'Native property edit requires a non-fitting pipe record'});continue;
+        }
         const restored=structuredClone(next);
         for(const change of fields){
           if(change.before===null)delete restored.rawAttributes[change.key];
@@ -52,7 +55,7 @@ export function compare(base,current,index){
         if(same(c,restored)){changes.push({id,record:e.record,kind:'process',fields});continue;}
       }
     }
-    if(e?.type==='PIPE'&&geometry?.wallThicknessMm>0&&clone.derived?.engineeringGeometry){
+    if(scalarPipeEligible(e)&&geometry?.wallThicknessMm>0&&clone.derived?.engineeringGeometry){
       clone.derived.engineeringGeometry.wallThicknessMm=geometry.wallThicknessMm;
       if(same(c,clone)){
         const item={id,record:e.record,before:geometry.wallThicknessMm};
@@ -115,12 +118,12 @@ export async function review(report,revision,options,base,info){
   const style='margin:5px;padding:8px;background:#183758;color:white;border:1px solid #44749c;border-radius:6px;cursor:pointer';
   for(const c of report.changes){
     const row=add('p',c.id+'  '+(c.from?c.from+' → '+c.to:'')+' · '+c.kind+' ');
-    if(c.fields)add('strong',c.kind==='process'?c.fields.map(f=>f.key+': '+(f.before??'not set')+' → '+f.value).join(', '):c.fields.join(', ')+' ',row);
+    if(c.fields)add('strong',['process','support-property'].includes(c.kind)?c.fields.map(f=>f.key+(c.kind==='support-property'&&f.key==='stiffness'?' (native N/cm)':'')+': '+(f.before??'not set')+' → '+f.value).join(', '):c.fields.join(', ')+' ',row);
     row.style.cssText='border-bottom:1px solid #324961;padding:7px 0';
     if(c.record){
       const locate=add('button','Locate',row);
       locate.style.cssText=style;
-      locate.onclick=()=>highlight(c.kind==='support'
+      locate.onclick=()=>highlight(['support','support-property'].includes(c.kind)
         ?base.supports.find(s=>s.componentId===c.id)?.hostCandidates?.[0]?.componentId||c.id:c.id);
     }
     if(c.kind==='support'){
@@ -143,7 +146,7 @@ export async function review(report,revision,options,base,info){
       nodeInput.setAttribute('aria-label','New CII node');continue;
     }
     if(c.kind==='wall'){add('strong',c.before+' → '+c.value+' mm',row);continue;}
-    if(c.kind==='process')continue;
+    if(c.kind==='process'||c.kind==='support-property')continue;
     if(report.unsupported.length)continue;
     const select=add('select','',row);
     select.style.cssText=style;

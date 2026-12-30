@@ -31,6 +31,17 @@ export function dependencies(index,base){
     twoWayOrSigned:slots.filter(s=>s.code>=36&&s.code<=47)};
 }
 export function showDependencies(add,info,focus,graph){
+  const custody=info.referenceCustody;
+  if(custody){
+    const native=add('details','');
+    add('summary','Native custody · '+custody.totalOwners+' IEL owners · '+custody.totalNodeReferences+' node references',native);
+    add('p','Material ordinals '+custody.materialOwners+' · '+custody.status+' · '+custody.opaque.length+' opaque / '+custody.errors.length+' errors. Raw source is preserved; inventory alone does not authorize a topology change.',native);
+    add('p',custody.families.map(([name,count])=>name+' '+count).join(' · '),native);
+    for(const issue of [...custody.errors,...custody.opaque].slice(0,15))
+      add('p',(issue.family||issue.code||'Native')+' '+(issue.record??'')+' · '+(issue.reason||issue.detail||''),native);
+    const witnesses=add('details','',native);add('summary','First '+custody.witnesses.length+' raw references · full inventory in revision packet',witnesses);
+    for(const r of custody.witnesses)add('p',r.family+' #'+r.record+' · node '+r.node+' · '+r.role+' · source line '+r.line+' field '+r.field,witnesses);
+  }
   const {sections,shortBends,bypasses}=info.junctions;
   const geometry=add('details','');
   add('summary',sections.length+' section transitions · '+shortBends.length+' short bend legs · '+bypasses.length+' outlet bypasses',geometry);

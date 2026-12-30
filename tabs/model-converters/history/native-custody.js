@@ -1,3 +1,4 @@
+import {nativeProcessCoordinate} from './native-fields.js';
 import {hash} from './archive.js';
 const asBinary=bytes=>{
   let s='';
@@ -22,9 +23,13 @@ export function verifyScalarCustody(original,output,index,changes){
   for(const change of changes){
     const e=index.elements[change.record-1];
     if(change.kind==='wall')permit(e.line+1,0);
+    if(change.kind==='support-property'){
+      const line=index.lines.findIndex(l=>l.trim()==='#$ RESTRANT')+1+24*(change.restraint-1)+4*(change.slot-1);
+      for(const f of change.fields)permit(line,f.col);
+    }
     if(change.kind==='process')for(const edit of change.fields){
-      const [kind,slot]=edit.key.split('-'),p=(kind==='TEMPERATURE'?9:18)+Number(slot)-1;
-      permit(e.line+Math.floor(p/6),p%6);
+      const at=nativeProcessCoordinate(index,e,edit.key);
+      if(at)permit(at.line,at.col);
     }
   }
   for(let i=0;i<a.length;i++)if(a[i]!==b[i]){

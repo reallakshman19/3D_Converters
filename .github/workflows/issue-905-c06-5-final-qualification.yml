@@ -18,6 +18,12 @@ on:
       - 'tests/fixtures/xml-cii-p2810042-c06-full-fixture.js'
       - 'tests/browser/xml-cii-issue-902-p2810042-combined-e2e.*'
       - 'tests/browser/xml-cii-issue-903-p2810042-topology-delta-e2e.*'
+      # Runtime changes still exercise the C06 regression suites; only the
+      # historical qualification-only restriction is workstream-specific.
+      - 'tabs/**'
+      - 'converters/**'
+      - 'docs/tabs/**'
+      - 'docs/converters/**'
   workflow_dispatch:
 
 permissions:

@@ -1,4 +1,5 @@
-import {processField} from './native-fields.js';
+import {auditNativeReferences} from './native-reference-inventory.js';
+import {processField,nativeWallAndAllowance,scalarPipeEligible} from './native-fields.js';
 // Source byte offsets remain valid even for non-UTF8 project descriptions.
 const keys='BEND RIGID EXPJT RESTRANT DISPLMNT FORCMNT UNIFORM WIND OFFSETS ALLOWBLS SIF&TEES NODENAME REDUCERS FLANGES EQUIPMNT'.split(' ');
 const controlRows=[
@@ -52,7 +53,8 @@ export function nativeIndex(bytes,graph){
   if(!Number.isSafeInteger(seedCount)||seedCount<0||coord+1+seedCount>lines.length)throw Error('Invalid coordinate seed count');
   const seeds=coord?lines.slice(coord+1,coord+1+seedCount).map(l=>Number(field(l,0))):[];
   if(seeds.some(n=>!Number.isSafeInteger(n)||n<=0))throw Error('Invalid coordinate seed');
-  return {elements,owners,control,seeds,lines,nl,ctrl,start,misc,count,metric:+field(lines[units+3],3)===25.4};
+  const referenceInventory=auditNativeReferences(source);
+  return {elements,owners,control,seeds,referenceInventory,lines,nl,ctrl,start,misc,count,metric:+field(lines[units+3],3)===25.4};
 }
 function number13(value){
   const formatted=value.toExponential(6).replace(/e([+-])(\d+)$/,(_,sign,n)=>'E'+sign+n.padStart(2,'0'));
@@ -65,6 +67,17 @@ export function writeNative(index,changes){
     const {record,kind,value}=change;
     const e=index.elements[record-1];
     if(kind==='remove'){removed.add(record-1);continue;}
+    if(kind==='support-property'){
+      const i=lines.findIndex(l=>l.trim()==='#$ RESTRANT')+1+24*(change.restraint-1)+4*(change.slot-1);
+      const own=index.owners['RESTRANT/'+change.restraint];
+      if(!own||own.length!==1||own[0]!==record||e.pointers.RESTRANT!==change.restraint||
+        +field(lines[i],0)!==change.node||+field(lines[i],1)!==change.code||+field(lines[i],5)!==0)throw Error('Unverified native rest property owner');
+      for(const f of change.fields){
+        if(![2,4].includes(f.col)||+field(lines[i],f.col)!==f.before)throw Error('Native rest property baseline mismatch');
+        const at=2+13*f.col;lines[i]=lines[i].slice(0,at)+number13(f.value)+lines[i].slice(at+13);
+      }
+      continue;
+    }
     if(kind==='support'){
       const i=lines.findIndex(l=>l.trim()==='#$ RESTRANT')+1+24*(change.restraint-1)+4*(change.slot-1);
       if(+field(lines[i],0)!==change.node||+field(lines[lines.findIndex(l=>l.trim()==='#$ UNITS')+1],0)!==25.4)
@@ -80,14 +93,17 @@ export function writeNative(index,changes){
     }
     if(kind==='process'){
       for(const f of change.fields){
-        const {line,col,value}=processField(index,e,f),start=2+13*col;
+        const at=processField(index,e,f);if(!at)continue;
+        const {line,col,value}=at,start=2+13*col;
         lines[line]=lines[line].slice(0,start)+number13(value)+lines[line].slice(start+13);
       }
       continue;
     }
     if(kind!=='wall')continue;
     const l=lines[e.line+1];
-    if(!metric||Math.abs(+field(l,0)-change.before)>1e-6)throw Error('Source wall units or baseline mismatch');
+    if(!scalarPipeEligible(e)||!metric||Math.abs(+field(l,0)-change.before)>1e-6)throw Error('Source wall units or baseline mismatch');
+    const basis=nativeWallAndAllowance(index,e);
+    if(!basis||value<=basis.allowance)throw Error('Edited wall must exceed native corrosion allowance');
     lines[e.line+1]=l.slice(0,2)+number13(value)+l.slice(15);
   }
   if(removed.size){
@@ -142,7 +158,7 @@ export function planGeometry(index,changes,base,info){
   split.nativeOffset=Math.hypot(...old)*split.ratio;
   // The exchange rounds both endpoints to hundredths of a millimetre.
   if(Math.abs(Math.hypot(...old)-split.offset/split.ratio)>Math.sqrt(3)*.01)throw Error('Source span mismatch');
-  const used=new Set([...elements.flatMap(x=>[x.from,x.to]),...index.seeds]);
+  const used=new Set([...elements.flatMap(x=>[x.from,x.to]),...index.seeds,...(index.referenceInventory?.reservedNodeIds||[])]);
   for(const s of info.slots){used.add(s.node);used.add(s.cnode);}
   for(const a of base.components)for(const n of bendNodeIds(a))used.add(Number(n));
   for(const h of info.hangers)used.add(h.node);
@@ -213,8 +229,8 @@ export function joinOptions(index,info,base){
   const choices=[];
   const material=i=>field(lines[misc+Math.floor(i/6)],i%6);
   const coord=lines.findIndex(l=>l.trim()==='#$ COORDS')+1;
-  if(!coord||!misc||info.unindexedHangers||opaqueTopologyFamilies(index).length)return choices;
-  const protectedNodes=new Set(lines.slice(coord+1,coord+1+Number(lines[coord])).map(l=>+field(l,0)));
+  if(!coord||!misc||info.unindexedHangers||opaqueTopologyFamilies(index).length||!index.referenceInventory?.ok||index.referenceInventory.opaque.length)return choices;
+  const protectedNodes=new Set([...lines.slice(coord+1,coord+1+Number(lines[coord])).map(l=>+field(l,0)),...Object.keys(index.referenceInventory.byNode).map(Number)]);
   for(const s of info.slots){protectedNodes.add(s.node);protectedNodes.add(s.cnode);}
   for(const h of info.hangers)protectedNodes.add(h.node);
   for(const c of base.components)for(const n of bendNodeIds(c))protectedNodes.add(+n);

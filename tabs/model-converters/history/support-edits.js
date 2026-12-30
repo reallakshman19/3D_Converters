@@ -76,10 +76,16 @@ export function supportChanges(rows,info,base){
 export function verifySupports(before,after,changes){
   if(before.length!==after.length)throw Error('Restraint count changed');
   before.forEach((s,i)=>{
-    const c=changes.find(x=>x.kind==='support'&&x.restraint===s.record&&x.slot===s.slot);
+    const c=changes.find(x=>['support','support-property'].includes(x.kind)&&x.restraint===s.record&&x.slot===s.slot);
     const t=after[i];
     if(!c){
       if(JSON.stringify(s.sourceLines)!==JSON.stringify(t.sourceLines))throw Error('Unrelated restraint changed');
+    }else if(c.kind==='support-property'){
+      const mask=line=>c.fields.reduce((v,f)=>v.slice(0,2+13*f.col)+' '.repeat(13)+v.slice(15+13*f.col),line);
+      if(t.record!==s.record||t.slot!==s.slot||t.node!==s.node||t.code!==s.code||t.cnode!==s.cnode||
+        t.ownerRecords.join()!==s.ownerRecords.join()||mask(t.sourceLines[0])!==mask(s.sourceLines[0])||
+        t.sourceLines.slice(1).join()!==s.sourceLines.slice(1).join()||
+        c.fields.some(f=>(f.col===2?t.stiffness:t.friction)!==f.value))throw Error('Native rest property readback mismatch');
     }else if(c.side){
       if(t.gap!==c.gap||t.code!==c.code||t.node!==c.node||
         t.sourceLines[0].slice(0,41)!==s.sourceLines[0].slice(0,41)||
@@ -129,6 +135,62 @@ export function directGaps(base,current,info){
     changes.push(...proposals);
     edited.rawAttributes[key]=component.rawAttributes[key];
     support.restraint=structuredClone(original.restraint);
+  }
+  return changes;
+}
+
+// Direct, user-edited UXML only: qualify a single explicit native one-way
+// vertical rest slot, never infer an axis, translate an anchor or normalize an
+// unset sentinel. Source native N/cm is prerequisite for typed stiffness.
+const stableSupport=v=>JSON.stringify(v,(_k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);
+function nativeRestUnits(index){
+  const u=index.lines.findIndex(l=>l.trim()==='#$ UNITS')+1;
+  if(!u)return false;
+  const label=String(index.lines[u+6+13]||'').toUpperCase().replace(/\s|\./g,'');
+  const nativeFactor=Number(index.lines[u+2].slice(15,28));
+  const lengthLabel=String(index.lines[u+6]||'').toUpperCase().replace(/\s|\./g,'');
+  const lengthFactor=Number(index.lines[u].slice(2,15));
+  return lengthLabel==='MM'&&Math.abs(lengthFactor/25.4-1)<=.005&&label==='N/CM'&&Number.isFinite(nativeFactor)&&Math.abs(nativeFactor/1.75127-1)<=.005;
+}
+export function directRestProperties(base,current,index,info){
+  const changes=[];
+  if(!nativeRestUnits(index)||info.unindexedHangers)return changes;
+  const up=base.header.axes.source.up,code=up==='+Y'?14:up==='+Z'?15:null;
+  if(code===null)return changes;
+  for(const support of base.supports){
+    const old=support.restraint,next=current.supports.find(s=>s.id===support.id),edited=next?.restraint;
+    if(!old||!edited||old.kind!=='REST'||old.frame!=='GLOBAL'||old.direction!=='Z'||old.unilateral!==true||
+      old.ciiRestraintCode!==code||old.additionalRestraints?.length||edited.additionalRestraints?.length)continue;
+    const c=base.components.find(c=>c.id===support.componentId),after=current.components.find(x=>x.id===support.componentId);
+    const node=c?.rawAttributes?.['CII-NODE'],carrier=c?.rawAttributes?.['CII-ELEMENT'];
+    if(!Number.isSafeInteger(node)||stableSupport(c)!==stableSupport(after)||
+      base.supports.filter(s=>base.components.find(x=>x.id===s.componentId)?.rawAttributes?.['CII-NODE']===node).length!==1)continue;
+    if(index.elements.some(e=>e.pointers.BEND&&e.to===node)||base.components.some(c=>{const nodes=c.rawAttributes?.['CII-BEND-NODES'];return (Array.isArray(nodes)?nodes:String(nodes||'').split(/\s+/)).map(Number).includes(node);}))continue;
+    const slots=info.slots.filter(s=>s.node===node||s.cnode===node),s=slots[0];
+    if(slots.length!==1||s.node!==node||s.cnode!==0||s.code!==code||s.ownerRecords.length!==1||s.ownerRecords[0]!==carrier||
+      info.hangers.some(h=>h.node===node)||s.vector.some((x,i)=>x!==(i===code-13?1:0))||
+      s.gap<0||s.gap!==(old.gap??0)||s.friction<0||old.frictionCoefficient!==s.friction)continue;
+    const e=index.elements[carrier-1];
+    if(!e||['BEND','RIGID','EXPJT','OFFSETS','SIF&TEES','REDUCERS','FLANGES','EQUIPMNT'].some(k=>e.pointers[k])||
+      e.pointers.RESTRANT!==s.record||![e.from,e.to].includes(node))continue;
+    const oldFinite=old.stiffness!==null&&old.stiffness!==undefined;
+    if(oldFinite?!(old.stiffness>0&&s.stiffness>0&&s.stiffness<1e12&&old.stiffness===s.stiffness/10):!(s.stiffness>=1e12&&old.ciiRigidStiffnessNPerCm===s.stiffness))continue;
+    const fields=[];
+    if(edited.frictionCoefficient!==old.frictionCoefficient){
+      if(typeof edited.frictionCoefficient!=='number'||!Number.isFinite(edited.frictionCoefficient)||edited.frictionCoefficient<0)continue;
+      fields.push({key:'frictionCoefficient',col:4,before:s.friction,value:edited.frictionCoefficient});
+    }
+    if(edited.stiffness!==old.stiffness){
+      if(!oldFinite||typeof edited.stiffness!=='number'||!Number.isFinite(edited.stiffness)||edited.stiffness<=0||edited.stiffness>=1e11)continue;
+      fields.push({key:'stiffness',col:2,before:s.stiffness,value:+(edited.stiffness*10).toPrecision(15),uxmlValue:edited.stiffness});
+    }
+    if(!fields.length)continue;
+    const normalized=structuredClone(next);
+    for(const f of fields)normalized.restraint[f.key]=old[f.key];
+    if(stableSupport(normalized)!==stableSupport(support))continue;
+    changes.push({kind:'support-property',id:support.componentId,supportId:support.id,node,record:carrier,
+      restraint:s.record,slot:s.slot,code,fields});
+    next.restraint=structuredClone(old);
   }
   return changes;
 }
